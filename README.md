@@ -14,6 +14,26 @@ uv sync
 uv run quant
 ```
 
+## Airflow and Spark
+
+Docker Compose provides Airflow, PostgreSQL, and a Spark master/worker pair.
+
+```sh
+mkdir -p dags logs plugins
+cp .env.example .env
+docker compose up airflow-init
+docker compose up -d
+```
+
+Open Airflow at <http://localhost:8000> or <http://localhost:8080>. Use the
+`AIRFLOW_ADMIN_USERNAME` and `AIRFLOW_ADMIN_PASSWORD` values from your local
+`.env` file to sign in. Do not commit `.env`.
+Spark master is available at <http://localhost:18081>.
+
+Run the example DAG from the Airflow UI with the `example_spark_job` DAG. Stop
+the services with `docker compose down`; add `-v` when you also want to remove
+the Airflow PostgreSQL data.
+
 ## Project Structure
 
 ```text
