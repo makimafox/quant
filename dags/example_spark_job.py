@@ -5,7 +5,11 @@ from airflow.providers.standard.operators.bash import BashOperator
 from airflow.sdk import DAG
 
 
-spark_job_path = Path(__file__).resolve().with_name("spark_job.py")
+def get_spark_job_path() -> Path:
+    return Path(__file__).resolve().with_name("spark_job.py")
+
+
+spark_job_path = get_spark_job_path()
 spark_submit_command = f"""
 set -euo pipefail
 echo "Running Spark job: {spark_job_path}"
