@@ -1,7 +1,9 @@
 # Data Ingestion Catalog & Schema Guide
 
 > [!NOTE]
-> **สถานะภาพรวม:** ดึงข้อมูลสำเร็จครบ **27 รายการหลัก (32 ซีรีส์ / 269,488 แถว)** บันทึกเป็นไฟล์ CSV ที่ `src/quant/data/raw/`
+> **โครงสร้างจัดเก็บ 2 ระดับ:**
+> - **Layer 1 (Raw):** `src/quant/data/raw/` เก็บไฟล์ดิบจาก API ทั้ง 32 ซีรีส์ (269,488 แถว)
+> - **Layer 2 (Cleaned):** `src/quant/data/cleaned/` เก็บไฟล์สำเร็จรูปที่ผ่านการคลีนและพร้อมนำเข้า Database ให้ DS (4 ไฟล์)
 
 ---
 
