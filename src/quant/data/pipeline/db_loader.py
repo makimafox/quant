@@ -50,7 +50,7 @@ class WarehouseLoader:
 
         self.user = user or os.getenv("WAREHOUSE_USER", "quant")
         self.password = password or os.getenv("WAREHOUSE_PASSWORD", "quant_password")
-        self.host = host or os.getenv("WAREHOUSE_HOST", "localhost")
+        self.host = host or os.getenv("WAREHOUSE_HOST", "127.0.0.1")
         self.port = int(port or os.getenv("WAREHOUSE_PORT", "5433"))
         self.database = database or os.getenv("WAREHOUSE_DB", "quant_warehouse")
 
@@ -203,10 +203,12 @@ class WarehouseLoader:
             conflict_cols = [c.strip() for c in conflict_target.split(",")]
             update_cols = [c for c in cols if c not in conflict_cols]
             update_set = ", ".join([f"{c} = EXCLUDED.{c}" for c in update_cols])
+            select_cols = [f"{c}::date" if "date" in c else c for c in cols]
+            select_col_list = ", ".join(select_cols)
 
             upsert_sql = f"""
                 INSERT INTO {target_table} ({col_list})
-                SELECT {col_list} FROM {staging_table}
+                SELECT {select_col_list} FROM {staging_table}
                 ON CONFLICT ({conflict_target})
                 DO UPDATE SET {update_set};
                 DROP TABLE IF EXISTS {staging_table};
