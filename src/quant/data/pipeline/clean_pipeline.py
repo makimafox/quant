@@ -91,6 +91,14 @@ class CleanDataPipeline:
             # Sanity check: drop non-positive prices
             df = df[df["close"] > 0]
 
+            # Real-world OHLC consistency rule:
+            # High must always be >= max(open, close, low)
+            # Low must always be <= min(open, close, high)
+            ohlc_cols = [c for c in ["open", "high", "low", "close"] if c in df.columns]
+            if len(ohlc_cols) == 4:
+                df["high"] = df[ohlc_cols].max(axis=1)
+                df["low"] = df[ohlc_cols].min(axis=1)
+
             # Select and order columns
             selected_cols = ["trade_date", "symbol", "open", "high", "low", "close", "adj_close", "volume"]
             available = [c for c in selected_cols if c in df.columns]
