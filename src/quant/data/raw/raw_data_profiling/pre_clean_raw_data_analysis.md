@@ -72,7 +72,58 @@
 
 รูปแบบนี้ควรถูกจัดเป็น shared source/release gap หรือ ingestion anomaly จนกว่าจะตรวจสอบ response จาก FRED เพิ่ม ไม่ควรเติมค่าทันทีแล้วลบหลักฐานว่า raw เคย missing
 
-## 5. ทำไมหลาย files จึง missing วันเดียวกัน
+## 5. Date range, cadence และ temporal gaps
+
+ใน `raw_data_quality_profile.ipynb` เพิ่มการดูช่วงวันที่และความถี่แยกจาก missingness แล้ว เพราะการมีวันที่อยู่ในไฟล์ไม่ได้แปลว่าค่า numeric ในวันนั้นมีอยู่เสมอ
+
+- Raw files มีช่วงประวัติและความถี่ไม่เท่ากัน จึงไม่ควรบังคับให้ทุก series มีวันเริ่มต้น/วันสิ้นสุดเดียวกันก่อนตรวจสอบ source และ expected frequency
+- `GC_F_raw.csv` ซึ่งเป็น market series หลักมีข้อมูลประมาณ `2000-08-30` ถึง `2026-09-18` รวม 6,538 observations ขณะที่ macro series บางชุดเป็น monthly และบาง series มีประวัติย้อนหลังยาวกว่ามาก
+- Calendar gap ที่ใหญ่ที่สุดจากวันที่มี observation อยู่ประมาณ 31 วัน และเกิดกับ monthly series จึงเป็น cadence ที่คาดหมายได้ ไม่ควรถูกลบหรือเติมเหมือน daily gap
+- ต้องแยก calendar gap ออกจาก value-missing run: calendar gap คือไม่มีแถวในช่วงนั้น ส่วน value-missing run คือมีแถวและมีวันที่ แต่ค่า numeric หาย
+- Value-missing run ที่ยาวที่สุดคือ `DGS20_raw.csv` จำนวน 1,761 rows ตั้งแต่ `1987-01-01` ถึง `1993-09-30` โดยมีแถวและวันที่อยู่ครบ แต่ `value` หายต่อเนื่อง จึงไม่ใช่ holiday gap ปกติ
+
+ผลนี้ทำให้กฎ cleaning ต้องพิจารณา `expected_frequency`, จุดเริ่มต้นของ series และความยาวของ missing run แยกกัน ไม่ใช่ใช้ `ffill()` กับทุกไฟล์ด้วยกฎเดียว
+
+## 6. Numeric ranges, zero values และ domain signals
+
+Numeric profiling แสดง `count`, `unique`, `min`, `p25`, `median`, `p75`, `max`, `range`, จำนวน/สัดส่วนศูนย์, จำนวนค่าติดลบ, ค่า infinite และจำนวน IQR flags ของทุก numeric column เพื่อให้เห็น scale และค่าที่ต้อง review ก่อนแปลง feature
+
+### Zero volume ต้องตีความตามประเภทของ instrument
+
+พบ zero volume ในหลาย market files ไม่ได้มีความหมายเดียวกัน:
+
+- `GC_F_raw.csv`: 418 rows หรือ 6.39% และมี zero กระจุกตัวในช่วงปี 2000–2007 จำนวน 378 rows; raw source มีค่า `0` อยู่แล้ว ไม่ได้เกิดจากการเติมค่าใน feature table
+- `GSPC_raw.csv`: 5,497 rows หรือ 22.17% และ `VIX_raw.csv`: 9,248 rows หรือ 100%; index series เหล่านี้อาจไม่มี volume ที่มีความหมายแบบ futures/หุ้น
+- `DX-Y_NYB_raw.csv` มี zero เกือบทั้งหมด และ silver/industrial/energy futures มี zero ในสัดส่วนต่างกัน จึงต้องกำหนด policy ตาม instrument ก่อนใช้ volume เป็น feature
+
+ข้อเสนอคือเก็บค่า raw เดิมไว้ และสร้าง flag เช่น `volume_is_zero` หรือ `volume_is_available` ใน clean/feature layer แทนการเปลี่ยนศูนย์เป็น missing ทันที ส่วน series ที่ volume ไม่ใช่ข้อมูลที่ meaningful ควร exclude volume-based features โดยตรง
+
+### Negative values และ range ที่อาจเป็นเหตุการณ์จริง
+
+- `CL_F_raw.csv` มีราคาติดลบในช่วงเหตุการณ์น้ำมันเดือนเมษายน 2020; ไม่ควรลบทิ้งเพียงเพราะราคาติดลบ แต่ต้องระวัง transformation ที่ใช้ `log(price)` ซึ่งใช้กับค่าติดลบไม่ได้
+- `DFII10` และ `STLFSI4` มีค่าติดลบได้ตามความหมายของ real yield และ financial stress index
+- `GOLD_COT` มี `net_speculative_position` ติดลบได้ เพราะเป็นผลต่างระหว่าง long และ short position ไม่ใช่ invalid record
+- IQR flags และช่วง `min`/`max` เป็น review signals เท่านั้น ไม่ใช่หลักฐานว่าต้อง winsorize หรือลบข้อมูล เพราะ financial series มี genuine extreme events และ regime changes
+
+### OHLC consistency ต้องตรวจแยกจาก numeric outlier
+
+Domain validation พบแถวที่ `high` ต่ำกว่าค่าใดค่าหนึ่งใน `open/close/low` หรือ `low` สูงกว่าค่าใดค่าหนึ่งใน `open/close/high` หลายไฟล์ ได้แก่:
+
+- `GC_F_raw.csv`: high 236 rows, low 228 rows
+- `SI_F_raw.csv`: high 129 rows, low 115 rows
+- `HG_F_raw.csv`: high 170 rows, low 134 rows
+- `BZ_F_raw.csv`: high 34 rows, low 42 rows
+- `NG_F_raw.csv`: high 19 rows, low 13 rows
+- `ES_F_raw.csv`: high 8 rows, low 2 rows
+- `CL_F_raw.csv`: high 4 rows, low 4 rows
+
+ยังไม่ควรแก้ค่าเหล่านี้ใน raw layer ต้องตรวจว่าเกิดจาก source adjustment, rounding, column semantics หรือคุณภาพของ historical data ก่อน จากนั้นจึงเลือกว่าจะ flag, exclude เฉพาะ feature ที่ได้รับผลกระทบ หรือใช้ price field อื่น
+
+### สิ่งที่ผ่านจากการตรวจระดับโครงสร้าง
+
+จาก raw snapshot ปัจจุบันไม่พบ duplicate full rows, duplicate date keys หรือค่า `+/-inf` ในการตรวจชุดนี้ แต่ยังต้องคง automated validation ไว้ เพราะผลนี้ขึ้นกับไฟล์ raw ณ วันที่รัน
+
+## 7. ทำไมหลาย files จึง missing วันเดียวกัน
 
 การที่หลาย series หายพร้อมกันไม่ได้แปลว่าไฟล์เสียทีละไฟล์เสมอไป สาเหตุที่เป็นไปได้ตาม pattern ของ raw data คือ:
 
@@ -82,7 +133,7 @@
 4. **Shared source/release gap** — เช่น CPI และ UNRATE หายตรงกันในเดือนเดียวกัน
 5. **Series-specific long gap** — เช่น DGS20 มีช่วงหายต่อเนื่องหลายปี ซึ่งไม่ควรถูกจัดเป็น holiday gap ปกติ
 
-## 6. การตีความ missing ก่อน cleaning
+## 8. การตีความ missing ก่อน cleaning
 
 ควรแยก missing ออกเป็นประเภทก่อนเลือกวิธีจัดการ:
 
@@ -94,7 +145,7 @@
 | Long historical gap | DGS20 ช่วง 1987–1993 | ไม่ควรเติมอัตโนมัติ; อาจกำหนด series start date หรือคงเป็น NaN |
 | Monthly release gap | CPI/UNRATE วันที่ `2025-10-01` | ตรวจ source/API ก่อน; อย่าเติมใน raw หรือ cleaned source โดยไม่มี provenance |
 
-## 7. สิ่งที่ต้องระวังก่อนเข้าสู่ EDA และ modeling
+## 9. สิ่งที่ต้องระวังก่อนเข้าสู่ EDA และ modeling
 
 - Raw layer ควรเก็บ missing ไว้เหมือนเดิมเพื่อให้ตรวจสอบย้อนหลังได้
 - ไม่ควรใช้ `ffill()` กับ FRED ทุก frequency ด้วยกฎเดียวกัน
@@ -104,7 +155,7 @@
 - ไม่ควรเติม CFTC position เป็นศูนย์โดยอัตโนมัติ เพราะ missing ไม่ได้หมายความว่า position เป็นศูนย์
 - Master feature table ควรแยก structural missing ออกจาก missing ที่เกิดจากวันหยุด และควรตรวจ null หลัง feature-building อีกครั้ง
 
-## 8. ข้อสรุป
+## 10. ข้อสรุป
 
 Missing values ใน raw data ส่วนใหญ่มีรูปแบบที่อธิบายได้จากกลุ่มข้อมูลและปฏิทินตลาด ไม่ได้หมายความว่าข้อมูลเสียทั้งหมด แต่ก็ไม่ควรเติมทุกค่าแบบเหมารวม
 
