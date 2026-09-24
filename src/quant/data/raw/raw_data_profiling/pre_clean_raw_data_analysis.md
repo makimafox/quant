@@ -1,6 +1,6 @@
 # Pre-Clean Raw Data Analysis
 
-เอกสารนี้สรุปผลการตรวจสอบข้อมูลใน `src/quant/data/raw/` ก่อนเข้าสู่ cleaning pipeline โดยเน้น missing values, ความสัมพันธ์ระหว่าง series และประเด็นที่ต้องตัดสินใจก่อนทำ EDA หรือ modeling
+เอกสารนี้สรุปผลการตรวจสอบข้อมูลใน `src/quant/data/raw/` ก่อนเข้าสู่ cleaning pipeline โดยเน้น missing values, ความสัมพันธ์ระหว่าง series, ช่วงปีที่ใช้ได้จริง, ปฏิทิน/เวลาที่ตลาดเปิด และประเด็นที่ต้องตัดสินใจก่อนทำ EDA หรือ modeling
 
 การตรวจนี้เป็น read-only analysis: raw CSV จะไม่ถูกแก้ไข เติมค่า หรือลบแถวใด ๆ
 
@@ -209,7 +209,7 @@ Credit spreads มีประวัติสั้นกว่ากลุ่�
 | Monthly macro | `merge_asof` จาก observation date วันที่ 1 ของเดือน | เพิ่ม `available_at`/vintage และ join ตามวันข้อมูลพร้อมใช้; อาจใช้ lag ชั่วคราวที่ระบุ assumption ชัด | Historical release calendar หรือแหล่งข้อมูล point-in-time |
 | Weekly COT | `merge_asof` จาก report date และเติมตัวเลข null เป็น 0 | จับคู่ตาม publication/available date, จำกัดอายุค่า และรักษา missing เป็น missing | วัน/เวลาประกาศจริง, holiday delays และเวลาตัดสินใจเทรด |
 | Weekly stress | รวมใน daily mapping แล้ว `ffill()` master ทั้งตาราง | แยกเป็น weekly feature มี observation/available date และ age | วันเผยแพร่และ maximum age ที่ใช้ได้ |
-| Cross-source calendar | Gold เป็น base, left join วันเดียวกัน แล้ว `master.ffill()` ทุกคอลัมน์ | ติด flag source absent / source missing / carried; จำกัดการ carry ราย feature; คำนวณ return ตามนิยามวันที่มีราคาเทรดจริง | ความหมายของ daily return และตลาดที่ถือว่าเปิดในแต่ละวัน |
+| Cross-source calendar | Gold เป็น base, left join วันเดียวกัน แล้ว `master.ffill()` ทุกคอลัมน์ | ใช้ปฏิทินรายตลาดและราย instrument; ติด flag source absent / source missing / carried; จำกัดการ carry ราย feature; คำนวณ return ตามนิยามวันที่มีราคาเทรดจริง | ความหมายของ daily return, เวลาตัดสินใจ และตลาดที่ถือว่าเปิดในแต่ละวัน |
 | Market price | ลบ close <= 0 และเขียน high/low ทับด้วย extrema | รักษาราคาดิบกับ quality flag; review OHLC ราย instrument; กำหนด negative-price policy เฉพาะสินทรัพย์ | จะใช้ close, adjusted close หรือ continuous futures อย่างไร |
 | Volume | บางจุด `.fillna(0)` และใช้ volume ใน master จาก raw | แยก zero, missing, unavailable และ not applicable; ตัด volume feature ของ index ที่ไม่มีความหมาย | volume definition ของแต่ละ ticker/แหล่ง |
 | Master lineage | Clean 3 ตารางก่อน แต่ master อ่าน raw ใหม่ | ให้ master ใช้ standardized/validated layer เดียวกัน หรือแชร์ transformation เดียว; เพิ่ม reconciliation test | เลือก policy ของ negative WTI และ OHLC ที่จะใช้ทั้งสอง output |
@@ -219,7 +219,70 @@ Credit spreads มีประวัติสั้นกว่ากลุ่�
 
 เอกสารนี้เป็นข้อเสนอเพื่อ review; ยังไม่ได้เปลี่ยน cleaning pipeline ปัจจุบัน
 
-## 12. ข้อสรุป
+## 12. Snapshot, ปีที่วิเคราะห์ได้ และการเลือกชุด feature
+
+Notebook section 14–15 เพิ่ม audit เรื่องวันที่ดึงข้อมูลและ coverage รายปีจาก raw จริง: ไฟล์ที่ตรวจมี `ingested_at` เหมือนกันทุก observation ภายในไฟล์ โดยชุดนี้ดึงราว `2026-09-20 17:11–17:12 UTC`; gold raw จบ `2026-09-18`, COT จบ `2026-09-15` และ CPI จบ observation month `2026-08-01` การดึงย้อนหลังในวันเดียวกัน **ไม่ใช่** เวลาที่ observation แต่ละแถวเผยแพร่ และไม่ใช่หลักฐานว่า series ต่าง frequency ต้องจบวันเดียวกัน รายงาน freshness ควรใช้ snapshot time + ความถี่ + publication calendar แยกกัน ไม่ใช้เพียง `max(date)` เทียบกับวันนี้
+
+ภาพ heatmap ใน notebook แสดงสัดส่วนวันที่ series daily มี **ค่าจริงใน raw** บน gold calendar แยกรายปี ขอบเขตสี 0–100% จึงเผยทั้งช่วงก่อน source เริ่มและวันไม่มีค่า แต่ไม่ได้พิสูจน์ว่า observation นั้นพร้อมใช้ก่อนเวลาตัดสินใจซื้อขาย Weekly/monthly audit นับ report/observation จริงแทนการนับค่าที่ carry บน gold dates: ปี 2025 CPI และ UNRATE มีค่า 11 เดือน (จากช่องว่างเดือนตุลาคมที่พบก่อนหน้า), PCE และ M2 มี 12 เดือน; ปี 2026 ยังเป็นปีไม่ครบ โดย weekly COT/STLFSI4 มี 37 observations และ monthly แต่ละชุดมี 7–8 observations ตาม series ตารางชุด feature ต่อไปนี้วัดเพียง non-null ใน **saved master ปัจจุบัน** ไม่ใช่ point-in-time-safe modeling window:
+
+| Feature bundle ใน notebook | Non-null gold dates | วันแรก | Calendar years ที่ปรากฏ |
+| :--- | ---: | :--- | ---: |
+| Gold + S&P 500 + Treasury 2Y/10Y | 6,538 | 2000-08-30 | 27 |
+| ข้างต้น + real yield | 5,957 | 2003-01-02 | 24 |
+| ข้างต้น + Brent | 4,816 | 2007-07-30 | 20 |
+| ข้างต้น + COT net | 2,192 | 2018-01-02 | 9 |
+| ทุก 31 features ใน saved master | 756 | 2023-09-19 | 4 |
+
+All-feature window มี 73 วันในปี 2023, 252 วันในปี 2024, 252 วันในปี 2025 และ 179 วันในปี 2026 ถึง 18 กันยายน จึงไม่ควรตีความว่าเป็นข้อมูลเต็มสี่ปีหรือพอสำหรับ model ทุกประเภท แม้ bundle หลักมีประวัติ 27 calendar years ก็ยังอาจรั่วข้อมูล macro ผ่าน observation-date join และ daily close ผ่าน cutoff ที่ไม่ชัด ควรเลือก feature subset หลังตั้ง target/horizon และวัดประวัติใหม่ภายใต้กฎ availability ที่ถูกต้อง; แยก train/validation/test ตามเวลาและพิจารณาช่วง regime เปลี่ยนโดยไม่แอบเลือกช่วงจากผล test
+
+## 13. ตลาดเปิด/ปิด, early close และเวลาใช้ข้อมูล
+
+Notebook section 16 พบ **6 gold raw dates ที่ไม่มี S&P 500 raw row**: `2001-09-14`, `2006-09-04`, `2007-01-02`, `2023-11-23`, `2025-01-09`, `2025-07-04` ขณะที่ saved master ให้ `sp500_return_1d = 0` ทั้ง 6 วันหลัง `ffill()` นี่คือ **artificial flat return จากการ carry ราคา** ไม่ใช่หลักฐานว่า S&P 500 ซื้อขายแล้วราคาไม่เปลี่ยน ตัวอย่าง 2025-01-09 เป็นวันปิดตลาดหุ้นสหรัฐฯ แบบพิเศษ; บางวันที่ gold มี bar แต่ S&P ไม่มีอาจเป็นวันหยุดปกติ, special closure หรือ vendor/source gap ต้องตรวจเหตุผลรายวันก่อนติดสถานะ ข้อมูล ES, WTI และ VIX ก็มี/ไม่มี row ไม่พร้อมกัน จึงห้ามใช้ปฏิทิน NYSE หรือ Gold เดียวทับทุก instrument
+
+ทั้ง 10 yfinance raw files มี local `timestamp` เป็น `00:00:00` ครบทุกแถวและมี UTC offset 2 แบบตาม DST; `date`/`timestamp` ในชุดนี้จึงเป็น **bar/session label** ไม่ใช่เวลาปิด bar, เวลาที่ vendor ส่ง หรือเวลาที่เทรดได้ ควรตรวจ metadata ของ ticker/source รวมถึง contract roll และ adjusted/unadjusted price ก่อนใช้ราคาข้ามปี
+
+กฎที่เสนอให้ตัดสินใจก่อนแก้ pipeline:
+
+| กรณี | แนวทางข้อมูลสำหรับ gold-date feature | เหตุผล/สถานะที่ควรบันทึก |
+| :--- | :--- | :--- |
+| ตลาดต้นทางเปิดและมี bar ที่ปิดแล้วก่อน decision cutoff | ใช้ observation ล่าสุดที่ `available_at_utc <= decision_at_utc`; สร้าง return บน **วันซื้อขายจริงของสินทรัพย์นั้น** แล้วค่อย align เข้าปฏิทิน gold | `observed`, source session date, bar end, value age |
+| Gold เปิด แต่ NYSE/VIX หรือสินทรัพย์อื่นปิด | คง close ล่าสุดได้เฉพาะ feature แบบ *last known level* ถ้ากำหนด maximum age ไว้; ให้ return ของสินทรัพย์ที่ปิดเป็น `NaN` / not applicable ไม่ใช่ 0; ห้ามนับเป็น observation ใหม่ | `market_closed`, `carried`, age; ไม่เติม volume เป็น 0 โดยปริยาย |
+| วันตลาดเปิดแต่ raw ไม่มี row หรือมี row ค่าเสีย | แยก `vendor_gap` กับ `invalid_value`; ตรวจ vendor/ปฏิทินก่อนใช้ fallback, จำกัด age และ flag | ห้ามสรุปว่าเป็น holiday จาก weekday หรือจากการไม่มี row อย่างเดียว |
+| Early close / session ย่อ | ใช้เวลา **ปิดจริงของวันและผลิตภัณฑ์นั้น**; ถ้า cutoff ก่อน bar ปิด ต้องใช้ bar ก่อนหน้า | `early_close`, session end, vendor available time; ระวัง DST |
+| Gold ปิด แต่ตลาดอื่นเปิด | ไม่มีแถวใน gold-base master ตามนิยามปัจจุบัน; เก็บ event/observation ใน source table เพื่อให้มีผลใน gold session ถัดไปหลัง availability | อย่าทิ้งข้อมูลต้นทางหรือกำหนดว่าเป็น missing ของ gold โดยอัตโนมัติ |
+| Monthly/weekly macro และ COT | Align ตาม historical publication/availability time และ vintage; เลือก latest known ภายใน cutoff, จำกัด staleness ตามความถี่ | observation period/report date ไม่ใช่ release time |
+
+NYSE ระบุ normal core session 09:30–16:00 Eastern และ early-close/holiday แยกต่างหาก ขณะที่ CME ระบุ schedule ตามผลิตภัณฑ์และเปลี่ยนแปลงได้ ดังนั้นต้องใช้ venue/product calendar ที่ระบุ version และ exception ไม่ใช่เพียง `weekday < 5` หรือกฎ `+3 days` ตายตัว แหล่งตรวจ: [NYSE hours and holidays](https://www.nyse.com/trade/hours-calendars), [CME holiday/trading hours](https://www.cmegroup.com/trading-hours.html) และ [NYSE special closure 2025-01-09](https://www.nyse.com/publicdocs/nyse/markets/american-options/rule-interpretations/2025/National_Day_of_Mourning_20250102.pdf)
+
+CFTC ระบุโดยทั่วไป COT อ้างอิงวันอังคารและออกวันศุกร์ 15:30 Eastern แต่ holiday เปลี่ยนกำหนดได้; ขณะเดียวกัน CFTC ระบุว่าหน้าเว็บมี release dates ย้อนหลังเพียงช่วงจำกัด จึง **ยังไม่ควรอ้างว่าเรามี historical release calendar ครบ** ([CFTC COT FAQ](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm)) FRED รองรับแนวคิด real-time period/vintage เพื่อทบทวนค่าที่ทราบ ณ เวลานั้น แต่ raw CSV ปัจจุบันไม่มี vintage/release field และต้องตรวจความครอบคลุมของข้อมูลที่ดึงได้จริงก่อนอ้างว่า backtest ป้องกัน revisions แล้ว ([FRED real-time periods](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html), [FRED observations API](https://fred.stlouisfed.org/docs/api/fred/series_observations.html))
+
+## 14. Database ปัจจุบัน: ใช้ทำ DE ได้ แต่ยังไม่เก็บ point-in-time lineage
+
+ตรวจจาก DDL และ loader ใน `src/quant/data/pipeline/db_loader.py` (ยัง **ไม่ได้ยืนยัน live PostgreSQL schema**):
+
+| ตาราง | คีย์/ข้อมูลปัจจุบัน | สิ่งที่ขาดสำหรับข้อเสนอ cleaning/EDA/modeling |
+| :--- | :--- | :--- |
+| `market_prices` | `(symbol, trade_date)` และ OHLCV | session/bar-end UTC, venue/product calendar, adjustment/roll method, closure/quality flags, source snapshot |
+| `macro_indicators` | `(series_id, obs_date)` และ value เดียว | release/available time, vintage/realtime range, original vs imputed value, age, missing reason; PK ปัจจุบันทับ revision |
+| `cot_positioning` | `(commodity, report_date)` และ position | published/available time, holiday delay, report revision, missing policy |
+| `quant_daily_features` | `trade_date` เป็น PK และ `updated_at` | decision cutoff, feature-set/policy version, run/snapshot ID, source-observation lineage, quality flags/age; upsert ทับค่าของ version เดิม |
+
+`load_table()` ใช้ staging + upsert เท่านั้น; หากกฎใหม่ตัดแถวเดิมออก แถวค้างใน DB **ไม่ถูกลบเอง** และ `CREATE TABLE IF NOT EXISTS` ไม่เปลี่ยน schema ของตารางที่มีอยู่ ต้องวาง migration/backfill/reconciliation แบบ transaction พร้อมตรวจ row count และ source-to-feature mapping ก่อน release ใหม่ ไม่ควรแก้ DB ด้วยการล้างข้อมูลเดิมทันที
+
+ข้อเสนอเป็นสองชั้นเพื่อไม่ทำ warehouse ปัจจุบันพัง: (1) คง 4 ตารางเดิมสำหรับ exploration/compatibility, เพิ่ม raw snapshot/run metadata และตาราง observation-version ที่เก็บ `obs_date`, `available_at_utc`, `ingested_at_utc`, vintage/source, original value, status; (2) สร้าง feature run/lineage ที่อ้าง `trade_date`, `decision_at_utc`, policy version, source observation/version, age และ imputation flags แล้วเผยแพร่ current-view ให้ consumer เดิม ตารางกว้างตัวเดียวที่มีแต่ `trade_date` ใช้เป็น exploratory snapshot ได้ แต่ไม่ควรถูกเรียกว่า point-in-time-safe backtest จนกว่าจะทำข้างต้น
+
+## 15. แผนแก้ตามลำดับและ decision gate
+
+1. ระบุโจทย์ prediction: target ของ gold คืออะไร, forecast horizon, เวลาตัดสินใจซื้อขาย (พร้อม timezone), ราคาไหนเป็น completed bar/label และจะใช้ gold session เป็น base หรือไม่
+2. เก็บ/ตรวจ version ของปฏิทิน NYSE, CME product และ exception/early close; เทียบกับ raw presence โดยแยก venue closure, unexpected source gap และ pre-history; อย่าลบ raw
+3. หา historical `available_at` และ vintage ของ COT/FRED เท่าที่พิสูจน์ได้; หากหาไม่ได้ ให้แยก exploratory feature จาก backtest-safe feature หรือทำ lag scenario พร้อม disclaimer ไม่อ้างว่า leakage-free
+4. กำหนด cleaning policy ราย instrument/frequency และ maximum staleness, preserve original, เพิ่ม flags; สร้าง return ก่อน calendar alignment และทำ clean market/master ให้ใช้ validated source เดียวกัน
+5. เลือก feature bundle ที่ได้ช่วงข้อมูลเหมาะกับโจทย์; ทำ data quality tests (closure vs gap, freshness, max age, duplicate key, negative/zero/OHLC, no future available_at, reconciliation, stale DB rows) และทดสอบ split ตามเวลา
+6. ออกแบบ DB migration/versioning + backfill ที่ตรวจนับได้ แล้วค่อยปรับ pipeline และ warehouse **หลังได้รับความเห็นชอบ**; ตรวจผล notebook และ EDA อีกครั้งก่อน modeling
+
+สิ่งที่ต้องตัดสินจากผู้ใช้ก่อนแก้จริง: **target/horizon และ decision cutoff**, ต้องการ feature bundle ยาวหรือทุก 31 features, และยอมรับ feature ที่ไม่มี historical release/vintage ในงาน EDA เท่านั้นหรือจะหา source เพิ่มสำหรับ backtest
+
+## 16. ข้อสรุป
 
 Missing ใน raw data ส่วนใหญ่มีรูปแบบที่สัมพันธ์กับปฏิทินตลาดและประวัติของแต่ละ series แต่ EDA ยังพบความเสี่ยงที่กระทบ modeling มากกว่า missing count เพียงอย่างเดียว: วันสังเกตข้อมูลถูกใช้แทนวันเผยแพร่, การ carry ค่าเก่าข้ามช่วงยาว, master อ่าน raw ต่างจาก clean market และ feature history ของแต่ละกลุ่มเริ่มไม่พร้อมกัน
 
