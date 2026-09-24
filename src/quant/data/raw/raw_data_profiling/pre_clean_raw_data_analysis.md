@@ -45,7 +45,7 @@
 
 ### ประเด็นสำคัญของ `DGS20`
 
-`DGS20_raw.csv` มี missing สูงสุด 2,409 cells และไม่ได้เป็น missing แบบสุ่มทั้งหมด โดยพบช่วง missing ต่อเนื่องประมาณ 1,761 rows ตั้งแต่ `1987-01-01` ถึง `1993-09-30`
+`DGS20_raw.csv` มี missing สูงสุด 2,409 cells และไม่ได้เป็น missing แบบสุ่มทั้งหมด โดยพบช่วง missing ต่อเนื่อง 1,761 rows ตั้งแต่ `1987-01-01` ถึง `1993-09-30`
 
 ดังนั้นห้ามสรุปว่า missing ของ DGS20 ทั้งหมดเป็น holiday gap ระยะสั้น และห้าม forward-fill ข้ามช่วงหลายปีโดยอัตโนมัติ
 
@@ -155,20 +155,85 @@ Domain validation พบแถวที่ `high` ต่ำกว่าค่า
 - ไม่ควรเติม CFTC position เป็นศูนย์โดยอัตโนมัติ เพราะ missing ไม่ได้หมายความว่า position เป็นศูนย์
 - Master feature table ควรแยก structural missing ออกจาก missing ที่เกิดจากวันหยุด และควรตรวจ null หลัง feature-building อีกครั้ง
 
-## 10. ข้อสรุป
+## 10. สิ่งที่ EDA เพิ่มเติมบอกเกี่ยวกับการรวมข้อมูล
 
-Missing values ใน raw data ส่วนใหญ่มีรูปแบบที่อธิบายได้จากกลุ่มข้อมูลและปฏิทินตลาด ไม่ได้หมายความว่าข้อมูลเสียทั้งหมด แต่ก็ไม่ควรเติมทุกค่าแบบเหมารวม
+Notebook ส่วนที่ 8–13 แสดงผลจาก raw snapshot ปัจจุบันทีละประเด็น: daily join บนปฏิทิน gold, ความพร้อมใช้ร่วมกันของ series, weekly/monthly timing, ผลของ `ffill()`, ผลของกฎ market cleaning และ coverage ของ feature table ที่บันทึกไว้
+
+### Daily: ต้องแยกช่วงก่อน series เริ่มออกจาก missing ในช่วงที่มีข้อมูล
+
+Gold base calendar มี 6,538 trading dates ตั้งแต่ `2000-08-30` ถึง `2026-09-18` สำหรับ series ที่ใช้ใน master:
+
+| Source | Gold dates ก่อนเริ่ม source | Missing date ภายในช่วง source | ผลต่อ feature |
+| :--- | ---: | ---: | :--- |
+| Credit spreads ทั้ง 3 ชุด | 5,782 ต่อชุด | 0 | ไม่มีข้อมูลก่อน `2023-09-19`; ห้ามเติมย้อนหลัง |
+| Gold COT | 4,346 (จาก saved master) | รายงานรายสัปดาห์ | เริ่ม `2018-01-02`; ต้อง align ตามวันที่เผยแพร่ |
+| Brent futures | 1,722 | 53 | เริ่มช้ากว่า gold และมีบางวันที่ gold เทรดแต่ Brent ไม่มีแถว |
+| Real yield (`DFII10`) | 581 | 0 ในช่วง overlap | ต้องแยกช่วงก่อนเริ่มจาก 44 แถวที่มีวันที่แต่ value หายบน gold calendar |
+| S&P 500 index | 0 | 6 | `ffill()` อาจสร้าง close ค้างและผลตอบแทน 0 ในวัน gold เทรดแต่ S&P 500 ไม่มีแถว |
+
+Raw DGS2 กับ DGS10 มีวันที่ร่วมกัน 13,123 แถว และมีค่าพร้อมกัน 12,571 แถว; missing ร่วมกัน 552 แถว ไม่มีกรณีที่ค่าหายเพียงข้างเดียวในช่วงวันที่ทับกัน จึงควรคำนวณ yield curve จากค่าที่พร้อมในวันเดียวกัน และติด flag ถ้าวันนั้นใช้ค่าที่ carry มาแทน observation ใหม่
+
+Credit spreads มีประวัติสั้นกว่ากลุ่ม Treasury มาก จึงเป็นตัวกำหนดช่วง modeling หากบังคับใช้ทุก feature พร้อมกัน ส่วนความสัมพันธ์ของ missing ระหว่าง series ช่วยตั้งกฎตามกลุ่ม แต่ไม่พิสูจน์ว่าเติมค่าด้วยวิธีเดียวกันได้ทุกกรณี
+
+### Weekly: COT และ financial stress มีจังหวะต่างจาก daily
+
+`GOLD_COT_raw.csv` มี 455 รายงานตั้งแต่ `2018-01-02` ถึง `2026-09-15` ส่วนใหญ่ลงวันที่อังคาร (450 แถว; อีก 5 แถวเป็นวันจันทร์) ขณะที่ `STLFSI4_raw.csv` มี 1,707 แถว ลงวันที่ศุกร์ทั้งหมดและห่างกัน 7 วันทุกคู่
+
+ไฟล์ COT มี `date` ซึ่งเป็น observation date และ `ingested_at` ของการดึงข้อมูลครั้งนี้ แต่ไม่มี historical publication timestamp ปัจจุบัน `merge_asof(..., direction="backward")` จึงให้ค่า COT ของสัปดาห์นั้นตั้งแต่วันอังคาร หากลองเลื่อน available date ออกไป 3 วันปฏิทินเป็น **scenario เท่านั้น** ค่า COT ที่จับคู่กับ gold trading date จะต่างจากปัจจุบัน 1,343 วัน ผลนี้แสดงว่าการใช้วันอ้างอิงแทนวันเผยแพร่มีผลมาก; ยังไม่ใช่หลักฐานว่าวันเผยแพร่จริงคือ 3 วันถัดมา
+
+`STLFSI4` ถูกจัดใน `macro_daily_mapping` ทั้งที่ catalog ระบุ Weekly และ raw ลงวันที่ศุกร์ ค่าเดียวจะถูก carry ไปหลาย gold trading dates ควรระบุ `observation_date`, `available_at`, age และ cadence เป็น weekly อย่างชัดเจนก่อนใช้เป็น feature
+
+### Monthly: observation date ไม่ใช่วันที่ตลาดรู้ค่า
+
+`CPIAUCSL`, `PCEPI`, `UNRATE`, `M2SL` ทุกแถวลงวันที่ 1 ของเดือน และ raw ไม่มี historical release date ในการ join ปัจจุบันค่าของเดือนเดียวกันถูกกำหนดให้ gold trading dates 6,502–6,504 วันจากทั้งหมด 6,538 วัน (ประมาณ 99.4–99.5%) ตัวเลขนี้เป็น **การจับคู่ตาม observation date** ไม่ได้ยืนยันว่าข้อมูลถูกเผยแพร่แล้วในวันเหล่านั้น
+
+ก่อน modeling ต้องหาวันเผยแพร่จริงหรือ vintage ที่ใช้ย้อนหลังได้ แล้ว align ด้วย `available_at <= เวลาที่ตัดสินใจเทรด` หากหาวันเผยแพร่ไม่ได้ ให้ระบุ assumption ของ lag อย่างโปร่งใส หรือไม่ใช้ monthly feature ใน backtest ที่ต้อง point-in-time ถูกต้อง Missing ของ CPI/UNRATE วันที่ `2025-10-01` ต้องยังเป็นเหตุการณ์ที่ตรวจสอบได้
+
+### ผลของ cleaning pipeline ปัจจุบันที่วัดจากข้อมูลจริง
+
+- `clean_macro_indicators()` ใช้ `ffill()` กับ FRED 21 ชุด รวมถึง daily และ monthly: raw missing ทั้ง 7,204 cells ถูกเติมทั้งหมดใน snapshot นี้; ไม่มี leading missing ที่ถูก drop
+- `DGS20` มีค่าเก่าถูก carry ไปถึง 2,465 calendar days นับจาก observation ที่มีค่าครั้งสุดท้าย ข้าม missing run 1,761 แถวในช่วง 1987–1993
+- `CPIAUCSL` และ `UNRATE` วันที่ `2025-10-01` ถูกเติมด้วยค่าจากเดือนก่อน (อายุ 30 วัน) ทำให้ cleaned macro ดูเหมือนไม่มี missing
+- `clean_market_prices()` จะเปลี่ยน high ของ gold 236 แถวและ low 228 แถวเพื่อบังคับ OHLC consistency; ตัวเลขนี้ยังไม่อธิบายสาเหตุของความต่างต้นทาง
+- WTI (`CL_F_raw.csv`) วันที่ `2020-04-20` มี close ประมาณ `-37.63`: clean market table ไม่มีแถวนี้เพราะกฎ `close > 0` แต่ saved `quant_daily_features.csv` ยังมี `crude_oil_close` ประมาณ `-37.63` ในวันเดียวกัน เพราะ master กลับไปอ่าน raw โดยตรง
+- Raw gold volume เท่ากับศูนย์ 418 แถวอยู่แล้ว และมี 378 แถวในปี 2000–2007; VIX volume เป็นศูนย์ทุกแถวใน snapshot นี้ จึงไม่ควรใช้กฎ volume เดียวกันกับ futures และ index
+- Saved master มี missing 28,345 cells; credit spread แต่ละตัวหาย 5,782 gold dates, COT แต่ละตัวหาย 4,346 dates และ Brent หาย 1,722 dates มีเพียง 756 แถวที่ทุก feature ปัจจุบันมีค่า เริ่ม `2023-09-19` ถึง `2026-09-18`
+
+ผลของ saved CSV เป็น snapshot ณ วันที่สร้างไฟล์; หลัง ingestion ใหม่ต้องรัน pipeline และตรวจ coverage ซ้ำก่อนใช้ตัวเลขเป็นเกณฑ์ตัดสินใจ
+
+## 11. เทียบกฎปัจจุบันกับแนวทางที่จะปรับเมื่อได้รับอนุมัติ
+
+| เรื่อง | Cleaning pipeline ปัจจุบัน | แนวทางแก้ที่เสนอ | สิ่งที่ต้องยืนยันก่อนลงมือ |
+| :--- | :--- | :--- | :--- |
+| FRED missing | `clean_macro_indicators()` เติมทุก series โดยไม่จำกัดความเก่า แล้วลบ leading NaN | เก็บ original value และ missing/imputed flag; daily ใช้ calendar และ maximum staleness เฉพาะกรณี; monthly/weekly ใช้กฎของตัวเอง; DGS20 ช่วงยาวคง missing | ขอบเขต carry ที่ยอมรับได้ต่อ series และการจัดการวันหยุด |
+| Monthly macro | `merge_asof` จาก observation date วันที่ 1 ของเดือน | เพิ่ม `available_at`/vintage และ join ตามวันข้อมูลพร้อมใช้; อาจใช้ lag ชั่วคราวที่ระบุ assumption ชัด | Historical release calendar หรือแหล่งข้อมูล point-in-time |
+| Weekly COT | `merge_asof` จาก report date และเติมตัวเลข null เป็น 0 | จับคู่ตาม publication/available date, จำกัดอายุค่า และรักษา missing เป็น missing | วัน/เวลาประกาศจริง, holiday delays และเวลาตัดสินใจเทรด |
+| Weekly stress | รวมใน daily mapping แล้ว `ffill()` master ทั้งตาราง | แยกเป็น weekly feature มี observation/available date และ age | วันเผยแพร่และ maximum age ที่ใช้ได้ |
+| Cross-source calendar | Gold เป็น base, left join วันเดียวกัน แล้ว `master.ffill()` ทุกคอลัมน์ | ติด flag source absent / source missing / carried; จำกัดการ carry ราย feature; คำนวณ return ตามนิยามวันที่มีราคาเทรดจริง | ความหมายของ daily return และตลาดที่ถือว่าเปิดในแต่ละวัน |
+| Market price | ลบ close <= 0 และเขียน high/low ทับด้วย extrema | รักษาราคาดิบกับ quality flag; review OHLC ราย instrument; กำหนด negative-price policy เฉพาะสินทรัพย์ | จะใช้ close, adjusted close หรือ continuous futures อย่างไร |
+| Volume | บางจุด `.fillna(0)` และใช้ volume ใน master จาก raw | แยก zero, missing, unavailable และ not applicable; ตัด volume feature ของ index ที่ไม่มีความหมาย | volume definition ของแต่ละ ticker/แหล่ง |
+| Master lineage | Clean 3 ตารางก่อน แต่ master อ่าน raw ใหม่ | ให้ master ใช้ standardized/validated layer เดียวกัน หรือแชร์ transformation เดียว; เพิ่ม reconciliation test | เลือก policy ของ negative WTI และ OHLC ที่จะใช้ทั้งสอง output |
+| Modeling window | Master มี pre-history null จำนวนมาก แม้คำอธิบายระบุ zero NaNs | เลือกช่วงที่ feature พร้อมตามโจทย์ หรือเลือก feature subset ให้ได้ประวัติยาวขึ้น; รายงาน completeness หลังเลือก | target, forecast horizon และ feature ที่จำเป็นจริง |
+
+ลำดับการแก้ที่แนะนำ: (1) กำหนด target/เวลาตัดสินใจและข้อมูลที่มี ณ เวลานั้น, (2) แก้ release alignment ของ monthly/weekly, (3) กำหนดกฎ missing และ staleness รายกลุ่ม, (4) ทำ market cleaning กับ master ให้ใช้ policy เดียวกัน, (5) เลือก feature window และเพิ่ม validation/report ก่อน EDA/modeling
+
+เอกสารนี้เป็นข้อเสนอเพื่อ review; ยังไม่ได้เปลี่ยน cleaning pipeline ปัจจุบัน
+
+## 12. ข้อสรุป
+
+Missing ใน raw data ส่วนใหญ่มีรูปแบบที่สัมพันธ์กับปฏิทินตลาดและประวัติของแต่ละ series แต่ EDA ยังพบความเสี่ยงที่กระทบ modeling มากกว่า missing count เพียงอย่างเดียว: วันสังเกตข้อมูลถูกใช้แทนวันเผยแพร่, การ carry ค่าเก่าข้ามช่วงยาว, master อ่าน raw ต่างจาก clean market และ feature history ของแต่ละกลุ่มเริ่มไม่พร้อมกัน
 
 ลำดับที่เหมาะสมคือ:
 
 ```text
-Raw profiling
-    -> classify missing pattern
-    -> define group-specific cleaning rule
-    -> clean with imputation flags
-    -> validate gap length and remaining nulls
-    -> EDA
-    -> modeling
+Raw profiling and cadence review
+    -> define observation and availability time
+    -> choose feature set and research window
+    -> group-specific cleaning with provenance flags
+    -> reconcile clean tables with master features
+    -> validate completeness and staleness
+    -> EDA on prepared features
+    -> time-aware modeling
 ```
 
-โดยเฉพาะ `DGS20` และ `CPIAUCSL`/`UNRATE` ควรถูก review เป็นพิเศษก่อนให้ cleaning pipeline เติมค่า
+ควรตัดสินใจเรื่อง release alignment และ feature window ก่อนปรับ pipeline แล้วจึงกำหนดกฎเฉพาะสำหรับ `DGS20`, `CPIAUCSL`/`UNRATE`, COT, market OHLC และ volume ตามผลข้างต้น
