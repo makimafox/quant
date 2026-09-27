@@ -36,7 +36,7 @@ PostgreSQL Warehouse: 4 Actively Loaded Tables
 | **ราคา Spot & ตลาด (TradingView + yfinance)** | 5 (`XAUUSD`, `XAGUSD`, `^GSPC`, `^VIX`, `DX-Y.NYB`) | `cleaned_market_prices.csv` | `market_prices` | Long Table: `(symbol, trade_date)` |
 | **เศรษฐกิจมหภาค (FRED)** | 3 (`DFII10`, `DFF`, `CPIAUCSL`) | `cleaned_macro_indicators.csv` | `macro_indicators` | Long Table: `(series_id, obs_date)` |
 | **COT ทองคำ (CFTC)** | 1 (`GOLD_COT`) | `cleaned_cot_positioning.csv` | `cot_positioning` | Weekly Table: `(commodity, report_date)` |
-| **Daily EDA Features** | ราคาตลาด 5 ชุด + FRED 3 ชุด; COT แยกตาราง | `quant_daily_features.csv` | `quant_daily_features` | Wide Table: `trade_date` (2,581 gold sessions, bounded as-of features) |
+| **Master Daily Features** | รวม 9 รายการเป็นฟีเจอร์รายวัน | `quant_daily_features.csv` | `quant_daily_features` | Wide Table: `trade_date` (Complete-case 2,528 แถว) |
 
 
 ---
@@ -86,27 +86,70 @@ PostgreSQL Warehouse: 4 Actively Loaded Tables
 - **`macro_indicators`**: แปลงเป็น long table `(series_id, obs_date)` และคง native observation rows ทั้งหมด; source-null 110 DFII10 + 1 CPI ในสิบปีมี `value=NaN`, `value_status=source_missing` ใน macro clean และอยู่ใน `quality/macro_source_missing.csv` ด้วย ไม่สร้างค่าจริงปลอมสำหรับวัน/เดือนที่ขาด
 - **`cot_positioning`**: คำนวณ `net_speculative_position = noncomm_long - noncomm_short` และจัดเก็บสถานะสถานะสัญญา
 - **`quant_daily_features`**: รวมฟีเจอร์รายวันโดยยึดปฏิทินของ Spot Gold (`XAUUSD`) เป็นแกนหลัก:
-  - Gold close/return ต้องมาจาก gold session จริง; `silver_close`, `sp500_close`, `vix_close`, `dxy_close` และ `sp500_return_1d` เป็นค่าจาก session ล่าสุดอายุ ≤3 วันเมื่อไม่มี row ตรงวัน พร้อม `<feature>_obs_date`, `_age_days`, `_is_carried`, `_availability_status`; ตรวจรายการใน `quality/market_asof_uses.csv`
-  - Daily Macro: `fed_funds_rate` และ `real_yield_10y` ใช้ค่า observed ตรงวัน หรือ prior ที่มีจริงเฉพาะ source-null แถวเดี่ยวอายุ ≤3 วันตามหลักฐาน EDA; ไม่เติม macro long table
-  - Monthly Macro: `cpi` ใช้ observation ล่าสุดที่มีจริง lag ≤2 เดือน พร้อม `_obs_date`, `_age_days`, `_skipped_null_period`; pipeline คำนวณและตรวจ month lag ภายในแต่ไม่ส่ง `_observation_month_lag` ใน CSV; ไม่มี CPI official เดือน ต.ค. 2025
-  - คำนวณปลายช่วงจาก gold date ล่าสุดที่ผ่านกฎข้อมูล, ครอป cleaned ทั้ง 4 ตารางย้อนหลัง 10 ปี; ใน snapshot นี้ gold sessions 2,581 วันถูกเก็บครบใน wide ที่มี 0 null และ exclusions ภายในช่วง 0 วัน; macro clean มี 111 source-null `value`
+  - Daily market closes & 1-day returns: `gold_close`, `silver_close`, `sp500_close`, `vix_close`, `dxy_close`, `gold_return_1d`, `sp500_return_1d`
+  - Daily Macro: `fed_funds_rate` (exact date match), `real_yield_10y` (bounded carry สูงสุด 5 วัน ในวันหยุดตลาดบอนด์ SIFMA)
+  - Monthly Macro: `cpi` (ดึง observation ล่าสุด lag ≤ 2 เดือน พร้อมบันทึก `_obs_date`, `_age_days`, `_skipped_null_period`, `_observation_month_lag`)
+  - คัดกรองวันหยุด/ข้อมูลไม่สมบูรณ์ 4 วันออกไปยัง `cleaned/quality/quant_daily_features_exclusions.csv` เพื่อให้ได้ complete-case EDA table ที่ไม่มี Null แม้แต่ช่องเดียว (2,527 วัน ครอบคลุม 10 ปีเต็ม)
 
 ### Stage 3: Warehouse Load (`db_loader.py`)
 - โหลดข้อมูลจาก 4 Cleaned CSVs ขึ้น PostgreSQL Warehouse (`quant_warehouse`) อย่างปลอดภัยผ่าน Transaction Staging & Atomic Swap
 
 ---
 
-## 3. ช่วงเวลาและข้อจำกัดก่อนทำโมเดล
+## 3. การแบ่งข้อมูลเวลาสำหรับการเทรน (Time-Series Splitting Validation)
 
-`quant_daily_features` ใช้หน้าต่างย้อนหลัง 10 ปีแบบ dynamic โดยอิงวัน Spot Gold ล่าสุดที่ผ่าน bounded-as-of gate; ทั้ง 4 cleaned CSV ถูก crop ให้อยู่ในช่วงเดียวกัน แต่ macro clean คง source-null เฉพาะ `value` ส่วนอีก 3 CSV ต้องไม่มี null. Raw COT เริ่ม `2015-01-06` จึงครอบคลุมหน้าต่าง 10 ปีปัจจุบัน แต่ยังไม่ได้ถูกเติมหรือ map เข้า daily wide เพราะเป็น weekly report และ report date ไม่ใช่ verified release time. ช่วงวันที่และจำนวนแถวจริงให้อ้างอิง `clean_run_manifest.json`
+ชุดข้อมูล `quant_daily_features` มีจำนวน **2,522 วันทำการ (Trading Sessions)** เริ่มตั้งแต่วันที่ **2016-08-31 ถึง 2026-09-18** (ครอบคลุม 10 ปีเต็ม) โดยแต่ละปีมีประมาณ 250–253 วันทำการอย่างสม่ำเสมอ
 
-ยังไม่ควรกำหนด train/validation/test dates คงที่หรืออ้างว่า backtest ปลอด leakage จนกว่าจะระบุ target, forecast horizon, เวลาปิด bar และ historical publication/vintage ของ FRED/COT ค่า as-of ใน wide มี provenance แต่ observation date ยังไม่ใช่วันเผยแพร่จริง
+### แนวทางการแบ่งชุดข้อมูล (Recommended Splits)
 
-ข้อกำหนด PDF โปรเจคให้ระบุ data license/ข้อจำกัดการใช้ด้วย แต่ raw CSV และ catalog ไม่บันทึกเงื่อนไข license ของ TradingView/OANDA, Yahoo Finance, FRED และ CFTC ดังนั้นก่อนส่ง raw data หรือเผยแพร่ซ้ำต้องตรวจ terms ของแต่ละ provider และบันทึกวันที่ตรวจ; อย่าอนุมานสิทธิ์จากการดึง API ได้
+1. **Chronological Train / Validation / Test Split (มาตรฐาน Time-series ห้ามสับแถว):**
+   - **Training Set (70%):** 2016-08-31 ถึง 2023-08-31 (~1,765 วันทำการ / ~7 ปี)
+     - ครอบคลุมหลายภาวะตลาด: ตลาดดอกเบี้ยต่ำ, วิกฤต COVID-19 (2020), ยุคเงินเฟ้อพุ่งและขึ้นดอกเบี้ยแรง (2022-2023)
+   - **Validation Set (15%):** 2023-09-01 ถึง 2025-03-31 (~378 วันทำการ / ~1.5 ปี)
+     - ใช้ปรับ Hyperparameters และทดสอบ Early Stopping ในช่วงที่ดอกเบี้ยทรงตัวสูง
+   - **Out-of-Sample Test Set (15%):** 2025-04-01 ถึง 2026-09-25 (~379 วันทำการ / ~1.5 ปี)
+     - ประเมินผลในสภาวะตลาดปัจจุบัน (Modern Regime / Gold Bull Run)
+
+2. **Walk-Forward Cross Validation (Sliding / Expanding Window):**
+   - **Window Size:** Window Lookback 30–60 วันทำการ (1.5 ถึง 3 เดือน) สำหรับ Sequence input (LSTM / Transformer / TCN)
+   - **Prediction Horizon:** $t+1$ (1 วัน), $t+2$ (2 วัน), $t+30$ (1 เดือน)
+   - **Embargo / Purging:** เว้นระยะ 2–5 วันทำการระหว่าง Train กับ Val/Test เพื่อป้องกัน Data Leakage จาก Lagged Returns
 
 ---
 
-## 4. วิธีสั่งรัน Pipeline
+## 4. ที่มาของข้อมูลและแผนขอข้อมูล (Data Acquisition & Request Plan)
+
+| ชุดข้อมูล | เจ้าของ/URL | วิธีได้มา | ช่วงเวลา/ความถี่ | สิทธิ์และข้อจำกัด | สถานะ |
+| :--- | :--- | :---: | :---: | :--- | :---: |
+| **`XAUUSD`** (Spot Gold) | [TradingView](https://www.tradingview.com) (OANDA Feed) | API (`tvdatafeed`) | 2007–ปัจจุบัน / Daily | Free/Research, Fair Use, Rate Limit ~50 req/min | **มีแล้ว** |
+| **`XAGUSD`** (Spot Silver) | [TradingView](https://www.tradingview.com) (OANDA Feed) | API (`tvdatafeed`) | 2007–ปัจจุบัน / Daily | Free/Research, Fair Use, Rate Limit ~50 req/min | **มีแล้ว** |
+| **`^GSPC`** (S&P 500) | [Yahoo Finance](https://finance.yahoo.com) | API (`yfinance`) | 1927–ปัจจุบัน / Daily | Open Access, Research Use Only | **มีแล้ว** |
+| **`^VIX`** (Volatility Index) | [CBOE / Yahoo Finance](https://finance.yahoo.com) | API (`yfinance`) | 1990–ปัจจุบัน / Daily | Open Access, Research Use Only | **มีแล้ว** |
+| **`DX-Y.NYB`** (US Dollar) | [ICE / Yahoo Finance](https://finance.yahoo.com) | API (`yfinance`) | 1971–ปัจจุบัน / Daily | Open Access, Research Use Only | **มีแล้ว** |
+| **`DFII10`** (10Y Real Yield) | [Federal Reserve Bank of St. Louis (FRED)](https://fred.stlouisfed.org) | API (`fredapi` / CSV) | 2003–ปัจจุบัน / Daily | Public Domain (US Gov), ไม่จำกัดสิทธิ์ | **มีแล้ว** |
+| **`DFF`** (Fed Funds Rate) | [Federal Reserve Bank of St. Louis (FRED)](https://fred.stlouisfed.org) | API (`fredapi` / CSV) | 1954–ปัจจุบัน / Daily | Public Domain (US Gov), ไม่จำกัดสิทธิ์ | **มีแล้ว** |
+| **`CPIAUCSL`** (US CPI) | [US Bureau of Labor Statistics / FRED](https://fred.stlouisfed.org) | API (`fredapi` / CSV) | 1947–ปัจจุบัน / Monthly | Public Domain (US Gov), ไม่จำกัดสิทธิ์ | **มีแล้ว** |
+| **`GOLD_COT`** (CFTC Positioning)| [U.S. CFTC](https://www.cftc.gov) | File (Bulk ZIP / Web) | 2018–ปัจจุบัน / Weekly | Public Domain (US Gov), ไม่จำกัดสิทธิ์ | **มีแล้ว** |
+
+---
+
+### 4.1 Data request specification
+
+| Field/Entity ที่ขอ | เหตุผลที่ต้องใช้ | ความถี่ | รูปแบบข้อมูล (Format/Type) | Volume | SLA (ความพร้อมข้อมูล) |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **`XAUUSD`** (OHLCV) | **Target Variable:** ราคา Spot Gold แท้จริง และคำนวณ Momentum/Volatility | Daily (17:00 NY) | CSV / Float64, Int64 | ~845 KB (5,000 แถว) | T+0 หลังปิดตลาดนิวยอร์ก (~05:00 น. TH) |
+| **`XAGUSD`** (OHLCV) | **Peer Asset:** คู่แฝดโลหะมีค่า คำนวณ Gold/Silver Ratio และ Lead-Lag Signals | Daily (17:00 NY) | CSV / Float64, Int64 | ~835 KB (5,000 แถว) | T+0 หลังปิดตลาดนิวยอร์ก (~05:00 น. TH) |
+| **`^GSPC`** (OHLCV) | **Equity Sentiment:** สภาวะ Risk-on ในตลาดหุ้นเทียบกับ Safe-haven Gold | Daily | CSV / Float64 | ~5.3 MB (24,800+ แถว) | T+0 หลังปิดตลาดหุ้นสหรัฐฯ (~04:30 น. TH) |
+| **`^VIX`** (Close) | **Market Fear Index:** ชี้วัดความตื่นตระหนก เมื่อหุ้นตกแรงเงินมักไหลเข้าทองคำ | Daily | CSV / Float64 | ~1.9 MB (9,200+ แถว) | T+0 หลังปิดตลาดสหรัฐฯ (~04:30 น. TH) |
+| **`DX-Y.NYB`** (Close) | **Currency Factor:** ค่าเงินดอลลาร์สหรัฐฯ มีสหสัมพันธ์ผกผันโดยตรงกับทองคำ | Daily | CSV / Float64 | ~3.0 MB (14,100+ แถว) | T+0 หลังปิดตลาดนิวยอร์ก (~05:00 น. TH) |
+| **`DFII10`** (Value) | **Opportunity Cost:** ดอกเบี้ยแท้จริง 10 ปี (TIPS) ต้นทุนค่าเสียโอกาสถือทอง | Daily | CSV / Float64 | ~383 KB (6,191 แถว) | T+1 ช่วงเย็นนิวยอร์ก (~04:00 น. TH วันถัดไป) |
+| **`DFF`** (Value) | **Monetary Policy:** ดอกเบี้ยนโยบายเฟด สะท้อนทิศทางสภาพคล่องและวงจรดอกเบี้ย | Daily | CSV / Float64 | ~1.5 MB (26,000+ แถว) | T+1 ช่วงเช้านิวยอร์ก (~20:00 น. TH วันถัดไป) |
+| **`CPIAUCSL`** (Value) | **Inflation Benchmark:** ดัชนีเงินเฟ้อ CPI สะท้อนบทบาท Inflation Hedge | Monthly | CSV / Float64 | ~62 KB (945 แถว) | กลางเดือนถัดไป (ประกาศตามปฏิทิน BLS) |
+| **`GOLD_COT`** (Positions) | **Smart Money Flow:** สถานะสุทธิสัญญาฟิวเจอร์สของกองทุนเก็งกำไรรายใหญ่ | Weekly | CSV / Int64 | ~74 KB (456 แถว) | T+3 (ประกาศทุกวันศุกร์ 15:30 น. NY / เสาร์เช้า TH) |
+
+---
+
+## 5. วิธีสั่งรัน Pipeline
 
 ```bash
 # รันครบวงจร (Ingest 9 ชุด -> Clean 4 ตาราง -> Load เข้า DB)

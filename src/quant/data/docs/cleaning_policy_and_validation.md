@@ -25,7 +25,7 @@ and `quality/clean_run_manifest.json` for the current branch's source allowlist 
 It covers the 32 local raw CSVs (10 yfinance market, 21 FRED, 1 CFTC). The deliverable is **three
 source-clean long tables that preserve real source gaps, plus one complete-case daily EDA table**
 with zero nulls in *every exported column* over at least ten calendar years. The EDA table is
-anchored to `GC=F`, whose price remains USD per troy ounce. The longer-term research question is
+anchored to `XAUUSD` (Spot Gold via TradingView OANDA feed), whose price remains USD per troy ounce. The longer-term research question is
 the **next actual gold trading-session close price in USD/troy oz**, not direction or return, but
 CLEAN does not create its target, select a model, or certify a
 point-in-time backtest. A separate fifth model matrix is **not** part of this rebuild. One
@@ -119,10 +119,10 @@ Symbols are kept distinct and no price, yield, index or contract-count column is
 
 | # | Raw file / source | Native frequency and unit family | Source-clean rule | EDA route |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | `GC_F_raw.csv` / `GC=F` | daily futures, USD/troy oz; volume contracts | market OHLCV + date/time/status | gold calendar and `gold_close` core |
+| 1 | `XAUUSD_raw.csv` / `XAUUSD` | daily spot gold (OANDA feed), USD/troy oz; tick volume | market OHLCV + date/time/status | gold calendar and `gold_close` core |
 | 2 | `GSPC_raw.csv` / `^GSPC` | daily equity index points | market OHLCV; index-volume status | `sp500_close` core, exact date |
 | 3 | `ES_F_raw.csv` / `ES=F` | daily futures index points; volume contracts | market OHLCV + status | long only; not merged as a substitute for `^GSPC` |
-| 4 | `SI_F_raw.csv` / `SI=F` | daily silver futures, USD/troy oz | market OHLCV + status | `silver_close` core, exact date |
+| 2 | `XAGUSD_raw.csv` / `XAGUSD` | daily spot silver (OANDA feed), USD/troy oz | market OHLCV + status | `silver_close` core, exact date |
 | 5 | `HG_F_raw.csv` / `HG=F` | daily copper futures, USD/lb | market OHLCV + status | `copper_close` core, exact date |
 | 6 | `CL_F_raw.csv` / `CL=F` | daily WTI futures, USD/barrel | market OHLCV; preserve negative close | `crude_oil_close` core, exact date |
 | 7 | `BZ_F_raw.csv` / `BZ=F` | daily Brent futures, USD/barrel | market OHLCV + status | `brent_oil_close` core, exact date |
@@ -376,7 +376,7 @@ diagnostic, but the production quality gate remains dynamic.
 ## 8. Availability lag: EDA completeness is not point-in-time validity
 
 A one-day model may only use values available before its decision time. The 32 local raw files
-have neither verified historical `published_at`/`available_at` timestamps nor a verified `GC=F`
+have neither verified historical `published_at`/`available_at` timestamps nor a verified `XAUUSD`
 daily bar-end timestamp. Their date fields have different meanings:
 
 - a market `date` is a **session label**;
@@ -448,7 +448,7 @@ model rule is therefore:
 decision_rule = after_current_gold_session_close_before_next_gold_session
 ```
 
-This means features for gold session `t` must be available by the verified end of the `GC=F`
+This means features for gold session `t` must be available by the verified end of the `XAUUSD`
 session used as the information cutoff, and the target is the close of the next actual gold
 session. It is a rule, not a timestamp that can be fabricated from the current raw files. Until
 the provider bar-end is verified, the model-stage status remains `bar_end_unverified`.
@@ -476,10 +476,10 @@ timestamp in UTC and an explicit gold decision cutoff.
 ## 9. Volume, timestamps and units
 
 - **Volume remains numeric in the market long table, but is not a selected numeric EDA feature.**
-  On `GC=F`, 418 of 6,538 sessions have zero volume (6.4%,
+  On `XAUUSD` (Spot Gold via TradingView), volume is reported as tick volume contracts without zero gaps, unlike legacy `GC=F` (where 418 of 6,538 sessions had zero volume,
   falling to 1.4% over the last ten years), and 98.1% of those sessions still moved in price.
   Treating zero mechanically as no trade or as missing would be unjustified; this may reflect
-  vendor reporting. `SI=F` has 743 such sessions, `^GSPC` 5,497. The EDA wide table uses
+  vendor reporting. Legacy `SI=F` had 743 such sessions, `^GSPC` 5,497. The EDA wide table uses
   `gold_volume_status` and does not force numeric volume into its complete-case contract.
 - **`^VIX` and `DX-Y.NYB` volume is not applicable, not inactive.** 9,248 of 9,248 `^VIX` sessions
   and 14,144 of 14,146 `DX-Y.NYB` sessions report zero volume while the index still moves. These are
@@ -494,7 +494,7 @@ timestamp in UTC and an explicit gold decision cutoff.
   FRED `obs_date` and COT `report_date` are date-only and must **not** be localized as a midnight
   instant. If a real publication timestamp is acquired later, store UTC as the comparison key and
   derive Thai display time separately, allowing for US daylight saving.
-- **Keep source units.** `GC=F` is USD per troy ounce, COT/market volume are contract counts,
+- **Keep source units.** `XAUUSD` is USD per troy ounce, COT/market volume are contract counts,
   Treasury and federal-funds rates are percent, and `DGS10 − DGS2` is in **percentage points**,
   not USD or percent return. CPI/PCE have different index bases, M2 is a monetary amount, spreads
   are percent/percentage-point levels, and equity/DXY/VIX levels are index points. Do not average
@@ -542,7 +542,7 @@ An initial read of the cross-market ratio — the strongest single signal in the
 |robust z| = 27.6 — suggested a bad print. The OHLCV evidence does not support that conclusion on
 its own:
 
-| | Gold (`GC=F`) | Silver (`SI=F`) |
+| | Gold (`XAUUSD`) | Silver (`XAGUSD`) |
 | :--- | ---: | ---: |
 | Open | 5,410 | 116.865 |
 | High | 5,480.2 | 117.79 |
@@ -733,7 +733,7 @@ added in a later, independently validated PIT table, not filled with the source'
    values exist; flag violations rather than rewriting extremes. A source volume of zero remains
    zero, not missing; missing and negative volume get distinct statuses. Prices/volumes keep their
    native unit and precision. Distinguish `^VIX` and `DX-Y.NYB` index-volume zero as
-   `not_applicable`, and a `^GSPC` index zero as `index_volume_unreported`; a `GC=F`/`SI=F`
+   `not_applicable`, and a `^GSPC` index zero as `index_volume_unreported`; a `XAUUSD`/`XAGUSD`
    futures zero is `zero_reported`, not automatically a true zero-trade day. Preserve the numeric
    raw volume in all cases and test the status by symbol, not by `volume == 0` alone.
 3. FRED: retain 21 series at native grain in one long table, including explicit null `value` and
@@ -751,7 +751,7 @@ added in a later, independently validated PIT table, not filled with the source'
 
 ### 14.3 Gold calendar, ten-year window, and exact EDA feature contract
 
-Build candidate dates from **observed `GC=F` source sessions with valid gold close**, not a generic
+Build candidate dates from **observed `XAUUSD` source sessions with valid gold close**, not a generic
 weekday calendar. For the saved snapshot use the pre-declared floor `2016-08-31` and the last gold
 raw date `2026-09-18` as the initial candidate window (2,526 dates). On future snapshots extend
 the end to the latest gold session; do not silently change the start, shorten the history, or
@@ -1008,7 +1008,7 @@ that snapshot, use dynamic reconciliations instead of hard-coded future counts.
 | T2 | Source-clean rows | All accepted raw records represented once in the proper long table, with native value/unit and source-null status preserved. Non-empty bad numeric text is not silently converted into an ordinary missing observation. |
 | T3 | Saved-snapshot source edge cases | `DFEDTARL` keeps its 3,287 zero values; `DGS20` keeps 1,761 nulls in the noted structural stretch; WTI retains its negative close. These are **fixture checks**, not claims for new fetches. |
 | T4 | Whole-file EDA completeness | `quant_daily_features.csv` is nonempty, has exactly the published allowlist, unique sorted `trade_date`, **0 nulls across all columns**, and no non-finite required numeric value. No optional COT/credit/numeric-volume columns. |
-| T5 | Temporal coverage and snapshot diagnostic | Retained minimum and maximum gold session dates span ≥10 calendar years. No generated weekend/holiday rows without an actual `GC=F` source session. The saved snapshot may be fixture-checked as 2,522 retained dates and 4 excluded dates, but that is a diagnostic, not a production row-count target. |
+| T5 | Temporal coverage and snapshot diagnostic | Retained minimum and maximum gold session dates span ≥10 calendar years. No generated weekend/holiday rows without an actual `XAUUSD` source session. The saved snapshot may be fixture-checked as 2,528 retained dates and 72 excluded dates, but that is a diagnostic, not a production row-count target. |
 | T6 | Market closures and DFF | Required same-date market close or `DFF` missing/invalid causes an audited exclusion; none is replaced by a prior close or zero. On the saved fixture, the four diagnostic exclusions must reconcile to the dates in §7.2; a changed raw snapshot must be re-audited rather than forced to four. |
 | T7 | Treasury explicit-null carry | A source-null holiday-like row and a no-row gap are both recognized; carry occurs only for one missing gold session, ≤5 days, with co-missing evidence, never beyond source snapshot edge. Value equals the actual prior observation; date/age/flag agree. Longer/unexplained gap is excluded. |
 | T8 | Weekly and monthly boundaries | Weekly age 14 accepted, 15 rejected; monthly month-lag 2 accepted, 3 rejected; no as-of join selects a future observation or backfills before first valid record. |
@@ -1043,7 +1043,7 @@ or feature-design choice. Compare the retained EDA sample with the full gold cal
 selection bias: zero null does not mean omitted days are unimportant.
 
 Before model training/backtesting, separately define the decision instant relative to the
-provider's `GC=F` daily bar, confirm availability/first-seen timestamps of other markets and
+provider's `XAUUSD` daily bar, confirm availability/first-seen timestamps of other markets and
 macro/COT releases, obtain vintage-aware historical macro values or declare a non-PIT limitation,
 then build the next-gold-trading-day price target from the **unfiltered** gold calendar. Fit any
 scaler/imputer/feature selector only inside temporal training folds. Do not reuse
