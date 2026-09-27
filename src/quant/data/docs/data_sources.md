@@ -35,7 +35,7 @@ PostgreSQL Warehouse: 4 Actively Loaded Tables
 | **ราคาตลาด (yfinance)** | 5 (`GC=F`, `SI=F`, `^GSPC`, `^VIX`, `DX-Y.NYB`) | `cleaned_market_prices.csv` | `market_prices` | Long Table: `(symbol, trade_date)` |
 | **เศรษฐกิจมหภาค (FRED)** | 3 (`DFII10`, `DFF`, `CPIAUCSL`) | `cleaned_macro_indicators.csv` | `macro_indicators` | Long Table: `(series_id, obs_date)` |
 | **COT ทองคำ (CFTC)** | 1 (`GOLD_COT`) | `cleaned_cot_positioning.csv` | `cot_positioning` | Weekly Table: `(commodity, report_date)` |
-| **Master Daily Features** | รวม 9 รายการเป็นฟีเจอร์รายวัน | `quant_daily_features.csv` | `quant_daily_features` | Wide Table: `trade_date` (Complete-case 2,522 แถว) |
+| **Master Daily Features** | รวม 9 รายการเป็นฟีเจอร์รายวัน | `quant_daily_features.csv` | `quant_daily_features` | Wide Table: `trade_date` (Complete-case 2,527 แถว) |
 
 ---
 
@@ -82,7 +82,7 @@ PostgreSQL Warehouse: 4 Actively Loaded Tables
   - Daily market closes & 1-day returns: `gold_close`, `silver_close`, `sp500_close`, `vix_close`, `dxy_close`, `gold_return_1d`, `sp500_return_1d`
   - Daily Macro: `fed_funds_rate` (exact date match), `real_yield_10y` (bounded carry สูงสุด 5 วัน ในวันหยุดตลาดบอนด์ SIFMA)
   - Monthly Macro: `cpi` (ดึง observation ล่าสุด lag ≤ 2 เดือน พร้อมบันทึก `_obs_date`, `_age_days`, `_skipped_null_period`, `_observation_month_lag`)
-  - คัดกรองวันหยุด/ข้อมูลไม่สมบูรณ์ 4 วันออกไปยัง `cleaned/quality/quant_daily_features_exclusions.csv` เพื่อให้ได้ complete-case EDA table ที่ไม่มี Null แม้แต่ช่องเดียว (2,522 วัน ครอบคลุม 10 ปีเต็ม)
+  - คัดกรองวันหยุด/ข้อมูลไม่สมบูรณ์ 4 วันออกไปยัง `cleaned/quality/quant_daily_features_exclusions.csv` เพื่อให้ได้ complete-case EDA table ที่ไม่มี Null แม้แต่ช่องเดียว (2,527 วัน ครอบคลุม 10 ปีเต็ม)
 
 ### Stage 3: Warehouse Load (`db_loader.py`)
 - โหลดข้อมูลจาก 4 Cleaned CSVs ขึ้น PostgreSQL Warehouse (`quant_warehouse`) อย่างปลอดภัยผ่าน Transaction Staging & Atomic Swap
@@ -91,7 +91,7 @@ PostgreSQL Warehouse: 4 Actively Loaded Tables
 
 ## 3. การแบ่งข้อมูลเวลาสำหรับการเทรน (Time-Series Splitting Validation)
 
-ชุดข้อมูล `quant_daily_features` มีจำนวน **2,522 วันทำการ (Trading Sessions)** เริ่มตั้งแต่วันที่ **2016-08-31 ถึง 2026-09-18** (ครอบคลุม 10 ปีเต็ม) โดยแต่ละปีมีประมาณ 250–253 วันทำการอย่างสม่ำเสมอ
+ชุดข้อมูล `quant_daily_features` มีจำนวน **2,527 วันทำการ (Trading Sessions)** เริ่มตั้งแต่วันที่ **2016-08-31 ถึง 2026-09-25** (ครอบคลุม 10 ปีเต็ม) โดยแต่ละปีมีประมาณ 250–253 วันทำการอย่างสม่ำเสมอ
 
 ### แนวทางการแบ่งชุดข้อมูล (Recommended Splits)
 
@@ -100,7 +100,7 @@ PostgreSQL Warehouse: 4 Actively Loaded Tables
      - ครอบคลุมหลายภาวะตลาด: ตลาดดอกเบี้ยต่ำ, วิกฤต COVID-19 (2020), ยุคเงินเฟ้อพุ่งและขึ้นดอกเบี้ยแรง (2022-2023)
    - **Validation Set (15%):** 2023-09-01 ถึง 2025-03-31 (~378 วันทำการ / ~1.5 ปี)
      - ใช้ปรับ Hyperparameters และทดสอบ Early Stopping ในช่วงที่ดอกเบี้ยทรงตัวสูง
-   - **Out-of-Sample Test Set (15%):** 2025-04-01 ถึง 2026-09-18 (~379 วันทำการ / ~1.5 ปี)
+   - **Out-of-Sample Test Set (15%):** 2025-04-01 ถึง 2026-09-25 (~379 วันทำการ / ~1.5 ปี)
      - ประเมินผลในสภาวะตลาดปัจจุบัน (Modern Regime / Gold Bull Run)
 
 2. **Walk-Forward Cross Validation (Sliding / Expanding Window):**
