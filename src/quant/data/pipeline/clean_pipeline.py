@@ -1,405 +1,476 @@
-"""Clean Data Pipeline for Quant Research.
+"""Validate 32 raw sources and publish four exploratory CLEAN datasets.
 
-Processes Raw CSVs from src/quant/data/raw/ (Layer 1) into Cleaned Datasets
-at src/quant/data/cleaned/ (Layer 2), fully prepared for PostgreSQL insertion and Data Scientists.
-
-Produced Cleaned Datasets:
-1. cleaned_market_prices.csv    - All 10 OHLCV market assets (Gold, S&P 500, Commodities, VIX, DXY)
-2. cleaned_macro_indicators.csv  - All 21 FRED series (Interest rates, Treasury yields, Inflation, Spreads)
-3. cleaned_cot_positioning.csv   - CFTC Gold Commitments of Traders & Open Interest
-4. quant_daily_features.csv      - Master wide analytical table (Zero NaNs, Daily aligned for EDA & ML)
-
-Usage as CLI:
-    python -m quant.data.pipeline.clean_pipeline
+The daily table uses FRED observation dates. Historical release times and
+vintages are unavailable in these files, so this is not a PIT model view.
 """
 
-import argparse
+from bisect import bisect_right
+import hashlib
+import json
 from pathlib import Path
+import shutil
+import tempfile
 import time
-from typing import Dict
-import pandas as pd
+
 import numpy as np
+import pandas as pd
+
+
+MARKET = {
+    "GC_F": "GC=F", "GSPC": "^GSPC", "ES_F": "ES=F", "SI_F": "SI=F",
+    "HG_F": "HG=F", "CL_F": "CL=F", "BZ_F": "BZ=F", "NG_F": "NG=F",
+    "VIX": "^VIX", "DX-Y_NYB": "DX-Y.NYB",
+}
+FRED = (
+    "DFF", "DFEDTARU", "DFEDTARL", "DGS2", "DGS10", "DFII10",
+    "DGS1MO", "DGS3MO", "DGS6MO", "DGS1", "DGS5", "DGS20", "DGS30",
+    "CPIAUCSL", "PCEPI", "UNRATE", "M2SL", "STLFSI4",
+    "BAMLC0A0CM", "BAMLH0A0HYM2", "BAMLC0A4CBBB",
+)
+MARKET_FEATURES = {
+    "GC=F": "gold_close", "^GSPC": "sp500_close", "SI=F": "silver_close",
+    "HG=F": "copper_close", "CL=F": "crude_oil_close",
+    "BZ=F": "brent_oil_close", "NG=F": "natgas_close",
+    "^VIX": "vix_close", "DX-Y.NYB": "dxy_close",
+}
+DAILY_FRED = {
+    "DFF": "fed_funds_rate", "DGS2": "treasury_2y", "DGS10": "treasury_10y",
+    "DFII10": "real_yield_10y",
+}
+LOW_FREQUENCY = {
+    "STLFSI4": "financial_stress_index", "CPIAUCSL": "cpi",
+    "PCEPI": "pce_price_index", "UNRATE": "unemployment_rate",
+    "M2SL": "m2_money_supply",
+}
+TREASURY = ("DGS2", "DGS10", "DFII10")
+MONTHLY = ("CPIAUCSL", "PCEPI", "UNRATE", "M2SL")
+WEEKLY_MAX_AGE_DAYS = 14
+TREASURY_MAX_AGE_DAYS = 5
+EDA_START_DATE = "2016-08-31"
+FEATURE_STATUS = "exploratory_observation_date_aligned_not_pit"
+CLEAN_POLICY_VERSION = "observation_date_eda_v1"
+AUDIT_COLUMNS = (
+    "trade_date", "failed_columns", "mechanism", "source_series", "source_state",
+    "used_obs_date", "age_or_period_lag", "rule_id", "detail",
+)
+OUTLIER_REVIEW_DATES = {"2026-01-26", "2026-01-30"}
+
+
+def _wide_columns():
+    columns = ["trade_date", *MARKET_FEATURES.values(), *DAILY_FRED.values(),
+               *LOW_FREQUENCY.values(), "yield_curve_10y_2y", "gold_return_1d",
+               "sp500_return_1d", "gold_volume_status", "gold_ohlc_valid",
+               "market_availability_status", "outlier_review_status", "feature_status"]
+    for feature in (*DAILY_FRED.values(), *LOW_FREQUENCY.values()):
+        columns.extend((f"{feature}_obs_date", f"{feature}_age_days",
+                        f"{feature}_is_carried", f"{feature}_availability_status"))
+    for feature in LOW_FREQUENCY.values():
+        columns.append(f"{feature}_skipped_null_period")
+    for series in MONTHLY:
+        columns.append(f"{LOW_FREQUENCY[series]}_observation_month_lag")
+    columns.extend(("yield_curve_10y_2y_is_carried", "yield_curve_10y_2y_age_days"))
+    return tuple(columns)
+
+
+WIDE_COLUMNS = _wide_columns()
+CORE_MEASUREMENTS = tuple((*MARKET_FEATURES.values(), *DAILY_FRED.values(),
+                           *LOW_FREQUENCY.values()))
 
 
 class CleanDataPipeline:
-    """Pipeline for cleaning, standardizing, and preparing financial & macro data."""
+    def __init__(self, raw_dir=None, cleaned_dir=None):
+        base = Path(__file__).resolve().parents[1]
+        self.raw_dir = Path(raw_dir) if raw_dir else base / "raw"
+        self.cleaned_dir = Path(cleaned_dir) if cleaned_dir else base / "cleaned"
+        self.market = self.macro = self.cot = self.exclusions = None
 
-    def __init__(
-        self,
-        raw_dir: Path | str | None = None,
-        cleaned_dir: Path | str | None = None,
-    ):
-        base_path = Path(__file__).resolve().parents[1]
-        self.raw_dir = Path(raw_dir) if raw_dir else base_path / "raw"
-        self.cleaned_dir = Path(cleaned_dir) if cleaned_dir else base_path / "cleaned"
-        self.cleaned_dir.mkdir(parents=True, exist_ok=True)
+    def _require(self, files):
+        expected = set(files)
+        actual = {path.name for path in self.raw_dir.glob("*_raw.csv")}
+        if actual != expected:
+            raise ValueError(f"Raw inventory mismatch: missing={sorted(expected - actual)}, "
+                             f"unexpected={sorted(actual - expected)}")
 
     @staticmethod
-    def _atomic_save(df: pd.DataFrame, target_path: Path) -> None:
-        """Atomically write DataFrame to CSV via temporary file."""
-        tmp_path = target_path.with_suffix(".tmp")
-        df.to_csv(tmp_path, index=False)
-        tmp_path.replace(target_path)
+    def _validate_source(df, filename, required, date_col, symbol=None, source=None):
+        absent = set(required) - set(df.columns)
+        if absent:
+            raise ValueError(f"{filename}: missing columns {sorted(absent)}")
+        if df.empty:
+            raise ValueError(f"{filename}: empty source")
+        dates = pd.to_datetime(df[date_col], errors="coerce")
+        if dates.isna().any():
+            raise ValueError(f"{filename}: {int(dates.isna().sum())} invalid dates")
+        if dates.dt.strftime("%Y-%m-%d").duplicated().any():
+            raise ValueError(f"{filename}: duplicate observation dates")
+        if symbol is not None and not df["symbol"].eq(symbol).all():
+            raise ValueError(f"{filename}: unexpected source symbol")
+        if source is not None and not df["source"].eq(source).all():
+            raise ValueError(f"{filename}: unexpected source provider")
 
-    # -------------------------------------------------------------------------
-    # 1. Clean Market OHLCV Prices (yfinance)
-    # -------------------------------------------------------------------------
-    def clean_market_prices(self) -> pd.DataFrame:
-        """Standardize, validate, and clean market OHLCV price series."""
-        print("\n[1/4] Cleaning Market OHLCV Price Data...")
-        market_files = {
-            "GC_F_raw.csv": "GC=F",
-            "GSPC_raw.csv": "^GSPC",
-            "ES_F_raw.csv": "ES=F",
-            "SI_F_raw.csv": "SI=F",
-            "HG_F_raw.csv": "HG=F",
-            "CL_F_raw.csv": "CL=F",
-            "BZ_F_raw.csv": "BZ=F",
-            "NG_F_raw.csv": "NG=F",
-            "VIX_raw.csv": "^VIX",
-            "DX-Y_NYB_raw.csv": "DX-Y.NYB",
-        }
+    @staticmethod
+    def _numeric(series, filename, column, integer=False):
+        tokens = series.astype("string").str.strip()
+        missing = tokens.isna() | tokens.isin(("", "."))
+        values = pd.to_numeric(tokens.mask(missing), errors="coerce")
+        invalid = ~missing & (values.isna() | ~np.isfinite(
+            values.to_numpy(dtype=float, na_value=np.nan)))
+        if invalid.any():
+            raise ValueError(f"{filename}: invalid {column} value {tokens.loc[invalid].iloc[0]!r}")
+        if integer:
+            noninteger = values.notna() & values.mod(1).ne(0)
+            if noninteger.any():
+                raise ValueError(f"{filename}: non-integer {column}")
+            return values.astype("Int64")
+        return values.astype(float)
 
-        dfs = []
-        for filename, expected_symbol in market_files.items():
-            path = self.raw_dir / filename
-            if not path.exists():
-                print(f"  Warning: File {filename} not found, skipping.")
-                continue
+    def clean_market_prices(self):
+        frames = []
+        for name, symbol in MARKET.items():
+            filename = f"{name}_raw.csv"
+            df = pd.read_csv(self.raw_dir / filename, dtype=str, keep_default_na=False)
+            self._validate_source(df, filename,
+                                  ("date", "symbol", "source", "timestamp_utc", "open", "high",
+                                   "low", "close", "adj_close", "volume"),
+                                  "date", symbol, "yfinance")
+            df["trade_date"] = pd.to_datetime(df["date"], errors="coerce").dt.strftime("%Y-%m-%d")
+            timestamp = pd.to_datetime(df["timestamp_utc"], utc=True, errors="coerce")
+            if timestamp.isna().any():
+                raise ValueError(f"{filename}: invalid UTC session-label timestamp")
+            df["source_timestamp_th"] = timestamp.dt.tz_convert("Asia/Bangkok").dt.strftime(
+                "%Y-%m-%dT%H:%M:%S%z")
+            for col in ("open", "high", "low", "close", "adj_close"):
+                df[col] = self._numeric(df[col], filename, col)
+            df["volume"] = self._numeric(df["volume"], filename, "volume", integer=True)
+            valid_close = np.isfinite(df["close"]) & df["close"].ne(0)
+            if symbol != "CL=F":
+                valid_close &= df["close"] > 0
+            df["price_status"] = np.where(valid_close, "observed", "invalid_close")
+            # Flag inconsistent OHLC; never fabricate a new high/low. WTI may be negative.
+            df["ohlc_valid"] = (
+                np.isfinite(df[["open", "high", "low", "close"]]).all(axis=1)
+                & df["high"].ge(df[["open", "low", "close"]].max(axis=1))
+                & df["low"].le(df[["open", "high", "close"]].min(axis=1))
+            )
+            zero_status = ("not_applicable" if symbol in ("^VIX", "DX-Y.NYB") else
+                           "index_volume_unreported" if symbol == "^GSPC" else "zero_reported")
+            df["volume_status"] = np.select(
+                [df["volume"].isna(), df["volume"].lt(0).fillna(False),
+                 df["volume"].eq(0).fillna(False)],
+                ["missing", "invalid_negative", zero_status], default="observed")
+            cols = ["trade_date", "symbol", "open", "high", "low", "close",
+                    "adj_close", "volume", "price_status", "ohlc_valid", "volume_status",
+                    "source_timestamp_th"]
+            frames.append(df[cols])
+        result = pd.concat(frames, ignore_index=True).sort_values(
+            ["symbol", "trade_date"]).reset_index(drop=True)
+        self.market = result
+        return result
 
-            df = pd.read_csv(path)
+    def clean_macro_indicators(self):
+        frames = []
+        for series in FRED:
+            filename = f"{series}_raw.csv"
+            df = pd.read_csv(self.raw_dir / filename, dtype=str, keep_default_na=False)
+            self._validate_source(df, filename, ("date", "value", "symbol", "source"),
+                                  "date", series, "fred")
+            df["obs_date"] = pd.to_datetime(df["date"], errors="coerce").dt.strftime("%Y-%m-%d")
+            df["value"] = self._numeric(df["value"], filename, "value")
+            df["series_id"] = series
+            df["value_status"] = np.where(df["value"].isna(), "source_missing", "observed")
+            frames.append(df[["obs_date", "series_id", "value", "value_status"]])
+        result = pd.concat(frames, ignore_index=True).sort_values(
+            ["series_id", "obs_date"]).reset_index(drop=True)
+        self.macro = result
+        return result
 
-            # Standardize date column
-            if "date" in df.columns:
-                df["trade_date"] = pd.to_datetime(df["date"]).dt.strftime("%Y-%m-%d")
-            elif "timestamp" in df.columns:
-                df["trade_date"] = pd.to_datetime(df["timestamp"]).dt.strftime("%Y-%m-%d")
-            else:
-                df["trade_date"] = pd.to_datetime(df.iloc[:, 0]).dt.strftime("%Y-%m-%d")
-
-            # Numeric columns
-            for col in ["open", "high", "low", "close", "adj_close"]:
-                if col in df.columns:
-                    df[col] = pd.to_numeric(df[col], errors="coerce")
-            
-            if "volume" in df.columns:
-                df["volume"] = pd.to_numeric(df["volume"], errors="coerce").fillna(0).astype("int64")
-
-            # Ensure symbol
-            df["symbol"] = expected_symbol
-
-            # Sanity check: drop non-positive prices
-            df = df[df["close"] > 0]
-
-            # Real-world OHLC consistency rule:
-            # High must always be >= max(open, close, low)
-            # Low must always be <= min(open, close, high)
-            ohlc_cols = [c for c in ["open", "high", "low", "close"] if c in df.columns]
-            if len(ohlc_cols) == 4:
-                df["high"] = df[ohlc_cols].max(axis=1)
-                df["low"] = df[ohlc_cols].min(axis=1)
-
-            # Select and order columns
-            selected_cols = ["trade_date", "symbol", "open", "high", "low", "close", "adj_close", "volume"]
-            available = [c for c in selected_cols if c in df.columns]
-            clean_sub = df[available].copy()
-
-            # Deduplicate & sort
-            clean_sub = clean_sub.drop_duplicates(subset=["symbol", "trade_date"]).sort_values("trade_date")
-            dfs.append(clean_sub)
-
-        combined = pd.concat(dfs, ignore_index=True)
-        combined = combined.sort_values(["symbol", "trade_date"]).reset_index(drop=True)
-
-        target_file = self.cleaned_dir / "cleaned_market_prices.csv"
-        self._atomic_save(combined, target_file)
-        print(f"  -> Saved: {target_file.name} ({len(combined):,} rows across {combined['symbol'].nunique()} assets)")
-        return combined
-
-    # -------------------------------------------------------------------------
-    # 2. Clean Macro Economic Indicators (FRED)
-    # -------------------------------------------------------------------------
-    def clean_macro_indicators(self) -> pd.DataFrame:
-        """Standardize, validate, and clean FRED macroeconomic time series."""
-        print("\n[2/4] Cleaning Macroeconomic Series (FRED)...")
-        fred_files = [
-            "DFF_raw.csv", "DFEDTARU_raw.csv", "DFEDTARL_raw.csv",
-            "DGS2_raw.csv", "DGS10_raw.csv", "DFII10_raw.csv",
-            "DGS1MO_raw.csv", "DGS3MO_raw.csv", "DGS6MO_raw.csv",
-            "DGS1_raw.csv", "DGS5_raw.csv", "DGS20_raw.csv", "DGS30_raw.csv",
-            "CPIAUCSL_raw.csv", "PCEPI_raw.csv", "UNRATE_raw.csv", "M2SL_raw.csv",
-            "STLFSI4_raw.csv", "BAMLC0A0CM_raw.csv", "BAMLH0A0HYM2_raw.csv", "BAMLC0A4CBBB_raw.csv"
-        ]
-
-        dfs = []
-        for filename in fred_files:
-            path = self.raw_dir / filename
-            if not path.exists():
-                continue
-
-            df = pd.read_csv(path)
-            series_id = filename.replace("_raw.csv", "")
-
-            # Standardize date
-            date_col = "date" if "date" in df.columns else df.columns[0]
-            df["obs_date"] = pd.to_datetime(df[date_col]).dt.strftime("%Y-%m-%d")
-
-            # Value column
-            val_col = "value" if "value" in df.columns else df.columns[1]
-            df["value"] = pd.to_numeric(df[val_col], errors="coerce")
-
-            df["series_id"] = series_id
-
-            # Deduplicate on date & sort chronologically
-            df = df.drop_duplicates(subset=["series_id", "obs_date"]).sort_values("obs_date")
-
-            # Forward-fill holiday gaps for daily yield/rate series so business days have continuous data
-            df["value"] = df["value"].ffill()
-
-            # Keep only rows with value (drop early NaNs prior to series commencement)
-            df = df.dropna(subset=["value"])
-
-            clean_sub = df[["obs_date", "series_id", "value"]].copy()
-            dfs.append(clean_sub)
-
-        combined = pd.concat(dfs, ignore_index=True)
-        combined = combined.sort_values(["series_id", "obs_date"]).reset_index(drop=True)
-
-        target_file = self.cleaned_dir / "cleaned_macro_indicators.csv"
-        self._atomic_save(combined, target_file)
-        print(f"  -> Saved: {target_file.name} ({len(combined):,} rows across {combined['series_id'].nunique()} series)")
-        return combined
-
-    # -------------------------------------------------------------------------
-    # 3. Clean CFTC Commitments of Traders (Positioning)
-    # -------------------------------------------------------------------------
-    def clean_cot_positioning(self) -> pd.DataFrame:
-        """Standardize and clean CFTC Gold Commitments of Traders report."""
-        print("\n[3/4] Cleaning CFTC COT Positioning Data...")
-        path = self.raw_dir / "GOLD_COT_raw.csv"
-        if not path.exists():
-            print("  Warning: GOLD_COT_raw.csv not found.")
-            return pd.DataFrame()
-
-        df = pd.read_csv(path)
-        df["report_date"] = pd.to_datetime(df["date"]).dt.strftime("%Y-%m-%d")
+    def clean_cot_positioning(self):
+        df = pd.read_csv(self.raw_dir / "GOLD_COT_raw.csv", dtype=str, keep_default_na=False)
+        self._validate_source(df, "GOLD_COT_raw.csv",
+                              ("date", "open_interest", "noncomm_long", "noncomm_short",
+                               "noncomm_spread", "comm_long", "comm_short", "reportable_long",
+                               "reportable_short", "nonreportable_long", "nonreportable_short",
+                               "symbol", "source"), "date", "GOLD_COT", "cftc")
+        df["report_date"] = pd.to_datetime(df["date"], errors="coerce").dt.strftime("%Y-%m-%d")
         df["commodity"] = "GOLD"
-
-        numeric_cols = [
-            "open_interest", "noncomm_long", "noncomm_short", "noncomm_spread",
-            "comm_long", "comm_short", "reportable_long", "reportable_short",
-            "nonreportable_long", "nonreportable_short"
-        ]
-        for col in numeric_cols:
-            if col in df.columns:
-                df[col] = pd.to_numeric(df[col], errors="coerce").fillna(0).astype("int64")
-
-        # Net Speculative Position (Speculators Long - Short)
+        numbers = ["open_interest", "noncomm_long", "noncomm_short", "noncomm_spread",
+                   "comm_long", "comm_short", "reportable_long", "reportable_short",
+                   "nonreportable_long", "nonreportable_short"]
+        for col in numbers:
+            df[col] = self._numeric(df[col], "GOLD_COT_raw.csv", col, integer=True)
         df["net_speculative_position"] = df["noncomm_long"] - df["noncomm_short"]
+        cols = ["report_date", "commodity", "open_interest", "net_speculative_position"] + numbers[1:]
+        result = df[cols].sort_values("report_date").reset_index(drop=True)
+        self.cot = result
+        return result
 
-        cols = ["report_date", "commodity", "open_interest", "net_speculative_position"] + [
-            c for c in numeric_cols if c != "open_interest"
-        ]
-        clean_df = df[cols].drop_duplicates(subset=["commodity", "report_date"]).sort_values("report_date").reset_index(drop=True)
-
-        target_file = self.cleaned_dir / "cleaned_cot_positioning.csv"
-        self._atomic_save(clean_df, target_file)
-        print(f"  -> Saved: {target_file.name} ({len(clean_df):,} weekly reports, 2018–2026)")
-        return clean_df
-
-    # -------------------------------------------------------------------------
-    # 4. Master Feature Table for Data Scientists (Wide Aligned Table)
-    # -------------------------------------------------------------------------
-    def build_quant_daily_features(self) -> pd.DataFrame:
-        """Create wide daily master features table aligned to business trading days.
-
-        Combines:
-        - Gold, S&P 500, Crude Oil, Silver, Copper, NatGas, VIX, DXY close prices & returns
-        - Fed Funds Rate, 2Y Yield, 10Y Yield, 10Y Real Yield, 10Y-2Y Yield Curve Spread
-        - Corporate, High-Yield, and BBB Spreads
-        - Monthly Macro (CPI, PCE, Unemployment, M2) forward-filled without lookahead
-        - Weekly Gold COT Positioning & Open Interest forward-filled
-        """
-        print("\n[4/4] Building Master Feature Table (quant_daily_features.csv)...")
-
-        # 1. Base calendar: Gold Futures trading days (since 2000-08-30)
-        gold_raw = pd.read_csv(self.raw_dir / "GC_F_raw.csv")
-        gold_dates = pd.to_datetime(gold_raw["date"]).dt.strftime("%Y-%m-%d").unique()
-        master = pd.DataFrame({"trade_date": sorted(gold_dates)})
-
-        # 2. Add Market Asset Closes & Returns
-        market_mapping = {
-            "GC_F_raw.csv": ("gold_close", "gold_volume"),
-            "GSPC_raw.csv": ("sp500_close", "sp500_volume"),
-            "SI_F_raw.csv": ("silver_close", "silver_volume"),
-            "HG_F_raw.csv": ("copper_close", "copper_volume"),
-            "CL_F_raw.csv": ("crude_oil_close", "crude_oil_volume"),
-            "BZ_F_raw.csv": ("brent_oil_close", None),
-            "NG_F_raw.csv": ("natgas_close", None),
-            "VIX_raw.csv": ("vix_close", None),
-            "DX-Y_NYB_raw.csv": ("dxy_close", None),
-        }
-
-        for file, (close_name, vol_name) in market_mapping.items():
-            path = self.raw_dir / file
-            if not path.exists():
-                continue
-            df = pd.read_csv(path)
-            d_col = "date" if "date" in df.columns else df.columns[0]
-            df["trade_date"] = pd.to_datetime(df[d_col]).dt.strftime("%Y-%m-%d")
-
-            cols_to_use = ["trade_date"]
-            rename_dict = {}
-            if "close" in df.columns:
-                cols_to_use.append("close")
-                rename_dict["close"] = close_name
-            if vol_name and "volume" in df.columns:
-                cols_to_use.append("volume")
-                rename_dict["volume"] = vol_name
-
-            sub = df[cols_to_use].rename(columns=rename_dict).drop_duplicates(subset=["trade_date"])
-            master = master.merge(sub, on="trade_date", how="left")
-
-        # 3. Add Macro Daily Yields & Rates (FRED)
-        macro_daily_mapping = {
-            "DFF_raw.csv": "fed_funds_rate",
-            "DGS2_raw.csv": "treasury_2y",
-            "DGS10_raw.csv": "treasury_10y",
-            "DFII10_raw.csv": "real_yield_10y",
-            "BAMLC0A0CM_raw.csv": "corp_bond_spread",
-            "BAMLH0A0HYM2_raw.csv": "high_yield_spread",
-            "BAMLC0A4CBBB_raw.csv": "bbb_corp_spread",
-            "STLFSI4_raw.csv": "financial_stress_index",
-        }
-
-        for file, col_name in macro_daily_mapping.items():
-            path = self.raw_dir / file
-            if not path.exists():
-                continue
-            df = pd.read_csv(path)
-            d_col = "date" if "date" in df.columns else df.columns[0]
-            v_col = "value" if "value" in df.columns else df.columns[1]
-            df["trade_date"] = pd.to_datetime(df[d_col]).dt.strftime("%Y-%m-%d")
-            df[col_name] = pd.to_numeric(df[v_col], errors="coerce")
-            sub = df[["trade_date", col_name]].drop_duplicates(subset=["trade_date"])
-            master = master.merge(sub, on="trade_date", how="left")
-
-        # 4. Add Monthly Macro (CPI, PCE, Unemployment, M2) using merge_asof (point-in-time)
-        monthly_mapping = {
-            "CPIAUCSL_raw.csv": "cpi",
-            "PCEPI_raw.csv": "pce_price_index",
-            "UNRATE_raw.csv": "unemployment_rate",
-            "M2SL_raw.csv": "m2_money_supply",
-        }
-
-        master["dt"] = pd.to_datetime(master["trade_date"])
-        for file, col_name in monthly_mapping.items():
-            path = self.raw_dir / file
-            if not path.exists():
-                continue
-            df = pd.read_csv(path)
-            d_col = "date" if "date" in df.columns else df.columns[0]
-            v_col = "value" if "value" in df.columns else df.columns[1]
-            df["dt"] = pd.to_datetime(df[d_col])
-            df[col_name] = pd.to_numeric(df[v_col], errors="coerce")
-            sub = df[["dt", col_name]].dropna().sort_values("dt")
-
-            master = pd.merge_asof(master.sort_values("dt"), sub, on="dt", direction="backward")
-
-        # 5. Add Weekly COT Gold Sentiment
-        cot_path = self.raw_dir / "GOLD_COT_raw.csv"
-        if cot_path.exists():
-            cot_df = pd.read_csv(cot_path)
-            cot_df["dt"] = pd.to_datetime(cot_df["date"])
-            cot_df["noncomm_long"] = pd.to_numeric(cot_df["noncomm_long"], errors="coerce").fillna(0)
-            cot_df["noncomm_short"] = pd.to_numeric(cot_df["noncomm_short"], errors="coerce").fillna(0)
-            cot_df["gold_cot_net_spec"] = cot_df["noncomm_long"] - cot_df["noncomm_short"]
-            cot_df["gold_cot_open_interest"] = pd.to_numeric(cot_df["open_interest"], errors="coerce").fillna(0)
-
-            cot_sub = cot_df[["dt", "gold_cot_net_spec", "gold_cot_open_interest"]].sort_values("dt")
-            master = pd.merge_asof(master.sort_values("dt"), cot_sub, on="dt", direction="backward")
-
-        # Drop helper dt column
-        master = master.drop(columns=["dt"])
-
-        # 6. Forward-fill holiday gaps in prices & daily macro so trading days are seamless
-        master = master.sort_values("trade_date").reset_index(drop=True)
-        master = master.ffill()
-
-        # 7. Derived Features (Yield Curve 10Y-2Y & Daily Asset Returns)
-        if "treasury_10y" in master.columns and "treasury_2y" in master.columns:
-            master["yield_curve_10y_2y"] = master["treasury_10y"] - master["treasury_2y"]
-
-        if "gold_close" in master.columns:
-            master["gold_return_1d"] = master["gold_close"].pct_change()
-
-        if "sp500_close" in master.columns:
-            master["sp500_return_1d"] = master["sp500_close"].pct_change()
-
-        target_file = self.cleaned_dir / "quant_daily_features.csv"
-        self._atomic_save(master, target_file)
-        print(f"  -> Saved: {target_file.name} ({len(master):,} rows x {len(master.columns)} columns)")
-        return master
-
-    # -------------------------------------------------------------------------
-    # Execution Runner & Summary
-    # -------------------------------------------------------------------------
-    def run_all(self) -> Dict[str, pd.DataFrame]:
-        """Run all cleaning steps in proper order and generate summary report."""
-        start_t = time.time()
-        print("=" * 75)
-        print(f"STARTING CLEAN PIPELINE (Layer 2 Output: {self.cleaned_dir})")
-        print("=" * 75)
-
-        mkt_df = self.clean_market_prices()
-        macro_df = self.clean_macro_indicators()
-        cot_df = self.clean_cot_positioning()
-        features_df = self.build_quant_daily_features()
-
-        elapsed = time.time() - start_t
-        print("\n" + "=" * 75)
-        print("CLEAN PIPELINE SUMMARY REPORT")
-        print("=" * 75)
-        print(f"{'Cleaned Dataset':<32} | {'Rows':<8} | {'Columns':<8} | {'Date Range':<24}")
-        print("-" * 75)
-
-        datasets = [
-            ("cleaned_market_prices.csv", mkt_df, "trade_date"),
-            ("cleaned_macro_indicators.csv", macro_df, "obs_date"),
-            ("cleaned_cot_positioning.csv", cot_df, "report_date"),
-            ("quant_daily_features.csv", features_df, "trade_date"),
-        ]
-
-        for name, df, d_col in datasets:
-            if not df.empty and d_col in df.columns:
-                min_d = str(df[d_col].min())[:10]
-                max_d = str(df[d_col].max())[:10]
-                d_range = f"{min_d} to {max_d}"
-            else:
-                d_range = "N/A"
-            print(f"{name:<32} | {len(df):<8,} | {len(df.columns):<8} | {d_range:<24}")
-
-        print("=" * 75)
-        print(f"All 4 cleaned datasets generated in {elapsed:.2f}s.")
-        print(f"Folder: {self.cleaned_dir}")
-        print("Ready for PostgreSQL database insertion and DS EDA!")
-        print("=" * 75 + "\n")
-
+    @staticmethod
+    def _source_index(macro, series):
+        frame = macro.loc[macro["series_id"].eq(series), ["obs_date", "value"]]
+        valid = frame.loc[frame["value"].notna()]
         return {
-            "market_prices": mkt_df,
-            "macro_indicators": macro_df,
-            "cot_positioning": cot_df,
-            "quant_features": features_df,
+            "by_date": dict(zip(frame["obs_date"], frame["value"])),
+            "dates": valid["obs_date"].tolist(), "values": valid["value"].tolist(),
+            "null_dates": frame.loc[frame["value"].isna(), "obs_date"].tolist(),
+            "last_date": frame["obs_date"].iloc[-1],
         }
 
+    @staticmethod
+    def _prior(index, trade_date):
+        position = bisect_right(index["dates"], trade_date) - 1
+        return ((index["dates"][position], index["values"][position])
+                if position >= 0 else (None, None))
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Clean Data Pipeline for Quant Research (Layer 2)")
-    args = parser.parse_args()
+    @staticmethod
+    def _audit_failure(audit, date, column, mechanism, series, state, rule, detail,
+                       used_date=None, lag=None):
+        audit.append({"trade_date": date, "failed_columns": column,
+                      "mechanism": mechanism, "source_series": series,
+                      "source_state": state, "used_obs_date": used_date,
+                      "age_or_period_lag": lag, "rule_id": rule, "detail": detail})
 
-    pipeline = CleanDataPipeline()
-    pipeline.run_all()
+    def build_quant_daily_features(self):
+        """Complete-case gold-session EDA join with source-date provenance."""
+        market = self.market if self.market is not None else self.clean_market_prices()
+        macro = self.macro if self.macro is not None else self.clean_macro_indicators()
+        market_index = {}
+        for symbol in MARKET_FEATURES:
+            frame = market.loc[market["symbol"].eq(symbol)].sort_values("trade_date").copy()
+            valid = frame.loc[frame["price_status"].eq("observed")].copy()
+            valid["return_1d"] = valid["close"].pct_change(fill_method=None)
+            market_index[symbol] = {
+                "by_date": valid.set_index("trade_date").to_dict("index"),
+                "all_dates": set(frame["trade_date"]),
+            }
+        gold_dates = [date for date in market_index["GC=F"]["by_date"]
+                      if date >= EDA_START_DATE]
+        if not gold_dates:
+            raise ValueError("No valid gold sessions in the configured EDA window")
+        macro_index = {series: self._source_index(macro, series)
+                       for series in (*DAILY_FRED, *LOW_FREQUENCY)}
+        treasury_gap_run = dict.fromkeys(TREASURY, 0)
+        rows, audit = [], []
+
+        for date in gold_dates:
+            row = {"trade_date": date, "feature_status": FEATURE_STATUS,
+                   "market_availability_status": "session_label_only_not_bar_end",
+                   "outlier_review_status": ("unresolved" if date in OUTLIER_REVIEW_DATES
+                                             else "not_flagged")}
+            gold = market_index["GC=F"]["by_date"][date]
+            row["gold_volume_status"] = gold["volume_status"]
+            row["gold_ohlc_valid"] = bool(gold["ohlc_valid"])
+            for symbol, feature in MARKET_FEATURES.items():
+                observed = market_index[symbol]["by_date"].get(date)
+                row[feature] = observed["close"] if observed else np.nan
+                if observed is None:
+                    state = ("invalid_market_value" if date in market_index[symbol]["all_dates"]
+                             else "missing_market_session")
+                    self._audit_failure(audit, date, feature, state, symbol, state,
+                                        "MARKET_EXACT", "Required market close unavailable")
+            row["gold_return_1d"] = gold["return_1d"]
+            sp = market_index["^GSPC"]["by_date"].get(date)
+            row["sp500_return_1d"] = sp["return_1d"] if sp else np.nan
+            for feature, symbol in (("gold_return_1d", "GC=F"),
+                                    ("sp500_return_1d", "^GSPC")):
+                if not pd.notna(row[feature]) or not np.isfinite(row[feature]):
+                    self._audit_failure(audit, date, feature, "missing_derived_return",
+                                        symbol, "no_prior_valid_session", "RETURN_NATIVE_CALENDAR",
+                                        "Return unavailable on the source's own session calendar")
+
+            co_missing = sum(pd.isna(macro_index[series]["by_date"].get(date))
+                             for series in TREASURY)
+            for series, feature in DAILY_FRED.items():
+                source = macro_index[series]
+                raw_value = source["by_date"].get(date)
+                state = ("observed" if pd.notna(raw_value) else
+                         "source_null" if date in source["by_date"] else
+                         "snapshot_edge" if date > source["last_date"] else "no_source_row")
+                used_date, used_value = (date, raw_value) if state == "observed" else (None, None)
+                carried = False
+                if series in TREASURY:
+                    treasury_gap_run[series] = 0 if state == "observed" else treasury_gap_run[series] + 1
+                    if state != "observed":
+                        prior_date, prior_value = self._prior(source, date)
+                        age = ((pd.Timestamp(date) - pd.Timestamp(prior_date)).days
+                               if prior_date else None)
+                        if (state != "snapshot_edge" and prior_date and
+                                treasury_gap_run[series] == 1 and age <= TREASURY_MAX_AGE_DAYS
+                                and co_missing >= 2):
+                            used_date, used_value, carried = prior_date, prior_value, True
+                if used_date is None:
+                    mechanism = ("snapshot_edge" if state == "snapshot_edge" else
+                                 "missing_daily_macro" if series == "DFF" else
+                                 "unqualified_treasury_gap")
+                    self._audit_failure(audit, date, feature, mechanism, series, state,
+                                        "DAILY_EXACT" if series == "DFF" else "TREASURY_BOUNDED",
+                                        "No eligible same-date or bounded prior value")
+                row[feature] = used_value
+                row[f"{feature}_obs_date"] = used_date
+                row[f"{feature}_age_days"] = ((pd.Timestamp(date) - pd.Timestamp(used_date)).days
+                                                if used_date else None)
+                row[f"{feature}_is_carried"] = carried
+                row[f"{feature}_availability_status"] = "unverified_release_time"
+
+            for series, feature in LOW_FREQUENCY.items():
+                source = macro_index[series]
+                used_date, used_value = self._prior(source, date)
+                age = ((pd.Timestamp(date) - pd.Timestamp(used_date)).days
+                       if used_date else None)
+                skipped = bool(used_date and any(used_date < null_date <= date
+                                                 for null_date in source["null_dates"]))
+                if series == "STLFSI4":
+                    allowed = age is not None and age <= WEEKLY_MAX_AGE_DAYS
+                    lag, mechanism, rule = age, "expired_weekly", "WEEKLY_14D"
+                else:
+                    lag = (12 * (int(date[:4]) - int(used_date[:4])) +
+                           int(date[5:7]) - int(used_date[5:7])) if used_date else None
+                    allowed = lag is not None and 0 <= lag <= 2
+                    mechanism, rule = "expired_monthly", "MONTHLY_2_PERIODS"
+                    row[f"{feature}_observation_month_lag"] = lag
+                if not allowed:
+                    state = "outside_coverage" if used_date is None else "expired_observation"
+                    self._audit_failure(audit, date, feature,
+                                        "outside_source_coverage" if used_date is None else mechanism,
+                                        series, state, rule, "No eligible prior non-null observation",
+                                        used_date, lag)
+                row[feature] = used_value if allowed else None
+                row[f"{feature}_obs_date"] = used_date
+                row[f"{feature}_age_days"] = age
+                row[f"{feature}_is_carried"] = skipped
+                row[f"{feature}_availability_status"] = "unverified_release_time"
+                row[f"{feature}_skipped_null_period"] = skipped
+
+            if pd.notna(row["treasury_10y"]) and pd.notna(row["treasury_2y"]):
+                row["yield_curve_10y_2y"] = row["treasury_10y"] - row["treasury_2y"]
+                row["yield_curve_10y_2y_age_days"] = max(
+                    row["treasury_10y_age_days"], row["treasury_2y_age_days"])
+            else:
+                row["yield_curve_10y_2y"] = None
+                row["yield_curve_10y_2y_age_days"] = None
+            row["yield_curve_10y_2y_is_carried"] = (
+                row["treasury_10y_is_carried"] or row["treasury_2y_is_carried"])
+            rows.append(row)
+
+        candidate = pd.DataFrame(rows).reindex(columns=WIDE_COLUMNS)
+        numeric = candidate.select_dtypes(include="number")
+        nonfinite = pd.Series(False, index=candidate.index)
+        for column in numeric:
+            bad = numeric[column].notna() & ~np.isfinite(
+                numeric[column].to_numpy(dtype=float, na_value=np.nan))
+            for index in candidate.index[bad]:
+                self._audit_failure(audit, candidate.at[index, "trade_date"], column,
+                                    "invalid_numeric_value", column, "non_finite",
+                                    "FINITE_VALUE", "Numeric value is not finite")
+            nonfinite |= bad
+        invalid = candidate.isna().any(axis=1) | nonfinite
+        excluded_dates = set(candidate.loc[invalid, "trade_date"])
+        audited_dates = {item["trade_date"] for item in audit}
+        for date in sorted(excluded_dates - audited_dates):
+            failed = candidate.loc[candidate["trade_date"].eq(date)].isna().iloc[0]
+            self._audit_failure(audit, date, ",".join(failed.index[failed]),
+                                "incomplete_required_field", "wide", "missing_metadata",
+                                "WIDE_COMPLETE", "Required wide field is null")
+        unexpected = audited_dates - excluded_dates
+        if unexpected:
+            raise ValueError(f"Audit rejected otherwise complete dates: {sorted(unexpected)}")
+        result = candidate.loc[~invalid, WIDE_COLUMNS].reset_index(drop=True)
+        self.exclusions = pd.DataFrame(audit, columns=AUDIT_COLUMNS).sort_values(
+            ["trade_date", "rule_id", "failed_columns"], kind="stable").reset_index(drop=True)
+        if (result.empty or result.isna().any().any() or
+                result["trade_date"].duplicated().any() or
+                pd.Timestamp(result["trade_date"].max()) <
+                pd.Timestamp(result["trade_date"].min()) + pd.DateOffset(years=10) or
+                len(candidate) != len(result) + len(excluded_dates)):
+            raise ValueError("EDA completeness, ten-year coverage or exclusion reconciliation failed")
+        return result
+
+    def run_all(self):
+        start = time.time()
+        filenames = ("cleaned_market_prices.csv", "cleaned_macro_indicators.csv",
+                     "cleaned_cot_positioning.csv", "quant_daily_features.csv")
+        self._require([*(f"{name}_raw.csv" for name in MARKET),
+                       *(f"{series}_raw.csv" for series in FRED), "GOLD_COT_raw.csv"])
+        result = {"market_prices": self.clean_market_prices(),
+                  "macro_indicators": self.clean_macro_indicators(),
+                  "cot_positioning": self.clean_cot_positioning()}
+        result["quant_features"] = self.build_quant_daily_features()
+        if self.exclusions["trade_date"].isin(result["quant_features"]["trade_date"]).any():
+            raise ValueError("Retained and excluded gold dates overlap")
+
+        raw_hashes = {}
+        for path in sorted(self.raw_dir.glob("*_raw.csv")):
+            with path.open("rb") as handle:
+                raw_hashes[path.name] = hashlib.file_digest(handle, "sha256").hexdigest()
+        snapshot_hash = hashlib.sha256(json.dumps(
+            raw_hashes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        wide = result["quant_features"]
+        manifest = {
+            "policy_version": CLEAN_POLICY_VERSION,
+            "raw_snapshot_sha256": snapshot_hash,
+            "raw_file_sha256": raw_hashes,
+            "outputs": {name: {"rows": len(frame), "null_cells": int(frame.isna().sum().sum())}
+                        for name, frame in result.items()},
+            "candidate_gold_sessions": len(wide) + self.exclusions["trade_date"].nunique(),
+            "excluded_gold_dates": sorted(self.exclusions["trade_date"].unique().tolist()),
+            "carry_counts": {column: int(wide[column].sum()) for column in wide
+                             if column.endswith("_is_carried")},
+            "skipped_null_period_counts": {column: int(wide[column].sum()) for column in wide
+                                           if column.endswith("_skipped_null_period")},
+            "outlier_review_counts": wide["outlier_review_status"].value_counts().to_dict(),
+            "availability_mode": FEATURE_STATUS,
+        }
+
+        self.cleaned_dir.mkdir(parents=True, exist_ok=True)
+        outputs = dict(zip(filenames, result.values()))
+        outputs["quality/quant_daily_features_exclusions.csv"] = self.exclusions
+        manifest_name = "quality/clean_run_manifest.json"
+        artifact_names = (*outputs, manifest_name)
+        with tempfile.TemporaryDirectory(prefix=".clean-build-", dir=self.cleaned_dir) as temp:
+            stage = Path(temp)
+            for name, frame in outputs.items():
+                path = stage / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                frame.to_csv(path, index=False)
+                check = pd.read_csv(path)
+                if len(check) != len(frame) or list(check.columns) != list(frame.columns):
+                    raise ValueError(f"Staged CSV validation failed: {name}")
+                if name == "quant_daily_features.csv" and check.isna().any().any():
+                    raise ValueError("Staged EDA CSV contains nulls")
+            (stage / manifest_name).write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n",
+                                               encoding="utf-8")
+            if json.loads((stage / manifest_name).read_text(encoding="utf-8")) != manifest:
+                raise ValueError("Staged manifest validation failed")
+            backup = stage / "backup"
+            backup.mkdir()
+            for name in artifact_names:
+                old = self.cleaned_dir / name
+                if old.exists():
+                    saved = backup / name
+                    saved.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(old, saved)
+            (self.cleaned_dir / "quality").mkdir(exist_ok=True)
+            published = []
+            try:
+                for name in artifact_names:
+                    (stage / name).replace(self.cleaned_dir / name)
+                    published.append(name)
+            except Exception:
+                for name in published:
+                    saved = backup / name
+                    if saved.exists():
+                        shutil.copy2(saved, self.cleaned_dir / name)
+                    else:
+                        (self.cleaned_dir / name).unlink(missing_ok=True)
+                raise
+        stale = self.cleaned_dir / "gold_model_ready.csv"
+        if stale.exists():
+            stale.unlink()
+        for name, frame in result.items():
+            print(f"{name}: {len(frame):,} rows, {int(frame.isna().sum().sum()):,} null cells")
+        print(f"excluded gold dates: {self.exclusions['trade_date'].nunique():,}")
+        print(f"Cleaned 32 sources into 4 datasets in {time.time() - start:.1f}s: {self.cleaned_dir}")
+        return result
 
 
 if __name__ == "__main__":
-    main()
+    CleanDataPipeline().run_all()

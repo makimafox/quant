@@ -80,7 +80,7 @@ def load_daily_features(
     end_date: Optional[str] = None,
     columns: Optional[List[str]] = None,
 ) -> pd.DataFrame:
-    """Load Master Wide Features dataset (quant_daily_features).
+    """Load exploratory wide features (not point-in-time verified).
 
     Args:
         start_date: Start trade date filter (inclusive, e.g. "2020-01-01").

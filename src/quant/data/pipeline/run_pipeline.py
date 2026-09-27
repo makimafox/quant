@@ -2,8 +2,8 @@
 
 Unified pipeline runner that orchestrates:
 1. Ingest: Fetch raw data from yfinance, FRED, CFTC -> src/quant/data/raw/
-2. Clean:  Clean, standardize, forward-fill, align -> src/quant/data/cleaned/
-3. Load:   Upsert cleaned datasets into PostgreSQL Warehouse container
+2. Clean:  Validate sources, preserve missing, build exploratory and gold views
+3. Load:   Reconcile cleaned snapshots into PostgreSQL Warehouse container
 
 Usage:
     # Run full pipeline (Ingest -> Clean -> Load to DB)
@@ -83,7 +83,7 @@ class EndToEndPipeline:
             print("\n[STAGE 1/3] Skipped Ingestion (--skip-ingest)")
 
         # -------------------------------------------------------------
-        # STAGE 2: CLEAN (Wrangling, Forward-fill, Master Table)
+        # STAGE 2: CLEAN (source validation and derived tables)
         # -------------------------------------------------------------
         if not skip_clean:
             print("\n" + "-" * 75)
