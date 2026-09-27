@@ -1,4 +1,4 @@
-"""Validate 32 raw sources and publish four exploratory CLEAN datasets.
+"""Validate 9 raw sources and publish four exploratory CLEAN datasets.
 
 The daily table uses FRED observation dates. Historical release times and
 vintages are unavailable in these files, so this is not a PIT model view.
@@ -17,33 +17,23 @@ import pandas as pd
 
 
 MARKET = {
-    "GC_F": "GC=F", "GSPC": "^GSPC", "ES_F": "ES=F", "SI_F": "SI=F",
-    "HG_F": "HG=F", "CL_F": "CL=F", "BZ_F": "BZ=F", "NG_F": "NG=F",
+    "GC_F": "GC=F", "SI_F": "SI=F", "GSPC": "^GSPC",
     "VIX": "^VIX", "DX-Y_NYB": "DX-Y.NYB",
 }
-FRED = (
-    "DFF", "DFEDTARU", "DFEDTARL", "DGS2", "DGS10", "DFII10",
-    "DGS1MO", "DGS3MO", "DGS6MO", "DGS1", "DGS5", "DGS20", "DGS30",
-    "CPIAUCSL", "PCEPI", "UNRATE", "M2SL", "STLFSI4",
-    "BAMLC0A0CM", "BAMLH0A0HYM2", "BAMLC0A4CBBB",
-)
+FRED = ("DFII10", "DFF", "CPIAUCSL")
 MARKET_FEATURES = {
-    "GC=F": "gold_close", "^GSPC": "sp500_close", "SI=F": "silver_close",
-    "HG=F": "copper_close", "CL=F": "crude_oil_close",
-    "BZ=F": "brent_oil_close", "NG=F": "natgas_close",
+    "GC=F": "gold_close", "SI=F": "silver_close", "^GSPC": "sp500_close",
     "^VIX": "vix_close", "DX-Y.NYB": "dxy_close",
 }
 DAILY_FRED = {
-    "DFF": "fed_funds_rate", "DGS2": "treasury_2y", "DGS10": "treasury_10y",
+    "DFF": "fed_funds_rate",
     "DFII10": "real_yield_10y",
 }
 LOW_FREQUENCY = {
-    "STLFSI4": "financial_stress_index", "CPIAUCSL": "cpi",
-    "PCEPI": "pce_price_index", "UNRATE": "unemployment_rate",
-    "M2SL": "m2_money_supply",
+    "CPIAUCSL": "cpi",
 }
-TREASURY = ("DGS2", "DGS10", "DFII10")
-MONTHLY = ("CPIAUCSL", "PCEPI", "UNRATE", "M2SL")
+TREASURY = ("DFII10",)
+MONTHLY = ("CPIAUCSL",)
 WEEKLY_MAX_AGE_DAYS = 14
 TREASURY_MAX_AGE_DAYS = 5
 EDA_START_DATE = "2016-08-31"
@@ -58,7 +48,7 @@ OUTLIER_REVIEW_DATES = {"2026-01-26", "2026-01-30"}
 
 def _wide_columns():
     columns = ["trade_date", *MARKET_FEATURES.values(), *DAILY_FRED.values(),
-               *LOW_FREQUENCY.values(), "yield_curve_10y_2y", "gold_return_1d",
+               *LOW_FREQUENCY.values(), "gold_return_1d",
                "sp500_return_1d", "gold_volume_status", "gold_ohlc_valid",
                "market_availability_status", "outlier_review_status", "feature_status"]
     for feature in (*DAILY_FRED.values(), *LOW_FREQUENCY.values()):
@@ -68,7 +58,6 @@ def _wide_columns():
         columns.append(f"{feature}_skipped_null_period")
     for series in MONTHLY:
         columns.append(f"{LOW_FREQUENCY[series]}_observation_month_lag")
-    columns.extend(("yield_curve_10y_2y_is_carried", "yield_curve_10y_2y_age_days"))
     return tuple(columns)
 
 
@@ -87,9 +76,9 @@ class CleanDataPipeline:
     def _require(self, files):
         expected = set(files)
         actual = {path.name for path in self.raw_dir.glob("*_raw.csv")}
-        if actual != expected:
-            raise ValueError(f"Raw inventory mismatch: missing={sorted(expected - actual)}, "
-                             f"unexpected={sorted(actual - expected)}")
+        missing = expected - actual
+        if missing:
+            raise ValueError(f"Raw inventory missing required files: {sorted(missing)}")
 
     @staticmethod
     def _validate_source(df, filename, required, date_col, symbol=None, source=None):
@@ -295,7 +284,7 @@ class CleanDataPipeline:
                                if prior_date else None)
                         if (state != "snapshot_edge" and prior_date and
                                 treasury_gap_run[series] == 1 and age <= TREASURY_MAX_AGE_DAYS
-                                and co_missing >= 2):
+                                and co_missing >= 1):
                             used_date, used_value, carried = prior_date, prior_value, True
                 if used_date is None:
                     mechanism = ("snapshot_edge" if state == "snapshot_edge" else
@@ -318,15 +307,11 @@ class CleanDataPipeline:
                        if used_date else None)
                 skipped = bool(used_date and any(used_date < null_date <= date
                                                  for null_date in source["null_dates"]))
-                if series == "STLFSI4":
-                    allowed = age is not None and age <= WEEKLY_MAX_AGE_DAYS
-                    lag, mechanism, rule = age, "expired_weekly", "WEEKLY_14D"
-                else:
-                    lag = (12 * (int(date[:4]) - int(used_date[:4])) +
-                           int(date[5:7]) - int(used_date[5:7])) if used_date else None
-                    allowed = lag is not None and 0 <= lag <= 2
-                    mechanism, rule = "expired_monthly", "MONTHLY_2_PERIODS"
-                    row[f"{feature}_observation_month_lag"] = lag
+                lag = (12 * (int(date[:4]) - int(used_date[:4])) +
+                       int(date[5:7]) - int(used_date[5:7])) if used_date else None
+                allowed = lag is not None and 0 <= lag <= 2
+                mechanism, rule = "expired_monthly", "MONTHLY_2_PERIODS"
+                row[f"{feature}_observation_month_lag"] = lag
                 if not allowed:
                     state = "outside_coverage" if used_date is None else "expired_observation"
                     self._audit_failure(audit, date, feature,
@@ -340,15 +325,6 @@ class CleanDataPipeline:
                 row[f"{feature}_availability_status"] = "unverified_release_time"
                 row[f"{feature}_skipped_null_period"] = skipped
 
-            if pd.notna(row["treasury_10y"]) and pd.notna(row["treasury_2y"]):
-                row["yield_curve_10y_2y"] = row["treasury_10y"] - row["treasury_2y"]
-                row["yield_curve_10y_2y_age_days"] = max(
-                    row["treasury_10y_age_days"], row["treasury_2y_age_days"])
-            else:
-                row["yield_curve_10y_2y"] = None
-                row["yield_curve_10y_2y_age_days"] = None
-            row["yield_curve_10y_2y_is_carried"] = (
-                row["treasury_10y_is_carried"] or row["treasury_2y_is_carried"])
             rows.append(row)
 
         candidate = pd.DataFrame(rows).reindex(columns=WIDE_COLUMNS)
@@ -397,10 +373,13 @@ class CleanDataPipeline:
         if self.exclusions["trade_date"].isin(result["quant_features"]["trade_date"]).any():
             raise ValueError("Retained and excluded gold dates overlap")
 
+        required_raw_files = [*(f"{name}_raw.csv" for name in MARKET),
+                              *(f"{series}_raw.csv" for series in FRED), "GOLD_COT_raw.csv"]
         raw_hashes = {}
-        for path in sorted(self.raw_dir.glob("*_raw.csv")):
+        for fname in sorted(required_raw_files):
+            path = self.raw_dir / fname
             with path.open("rb") as handle:
-                raw_hashes[path.name] = hashlib.file_digest(handle, "sha256").hexdigest()
+                raw_hashes[fname] = hashlib.file_digest(handle, "sha256").hexdigest()
         snapshot_hash = hashlib.sha256(json.dumps(
             raw_hashes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         wide = result["quant_features"]
@@ -415,7 +394,7 @@ class CleanDataPipeline:
             "carry_counts": {column: int(wide[column].sum()) for column in wide
                              if column.endswith("_is_carried")},
             "skipped_null_period_counts": {column: int(wide[column].sum()) for column in wide
-                                           if column.endswith("_skipped_null_period")},
+                             if column.endswith("_skipped_null_period")},
             "outlier_review_counts": wide["outlier_review_status"].value_counts().to_dict(),
             "availability_mode": FEATURE_STATUS,
         }
@@ -468,7 +447,7 @@ class CleanDataPipeline:
         for name, frame in result.items():
             print(f"{name}: {len(frame):,} rows, {int(frame.isna().sum().sum()):,} null cells")
         print(f"excluded gold dates: {self.exclusions['trade_date'].nunique():,}")
-        print(f"Cleaned 32 sources into 4 datasets in {time.time() - start:.1f}s: {self.cleaned_dir}")
+        print(f"Cleaned 9 sources into 4 datasets in {time.time() - start:.1f}s: {self.cleaned_dir}")
         return result
 
 

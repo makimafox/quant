@@ -41,7 +41,7 @@ INTEGER_COLUMNS = {"volume", "open_interest", "net_speculative_position",
                    "noncomm_long", "noncomm_short", "noncomm_spread", "comm_long",
                    "comm_short", "reportable_long", "reportable_short",
                    "nonreportable_long", "nonreportable_short"}
-BOOLEAN_COLUMNS = {"ohlc_valid", "gold_ohlc_valid", "yield_curve_10y_2y_is_carried"}
+BOOLEAN_COLUMNS = {"ohlc_valid", "gold_ohlc_valid"}
 TEXT_COLUMNS = {"symbol", "series_id", "commodity", "price_status", "volume_status",
                 "value_status", "source_timestamp_th", "gold_volume_status",
                 "market_availability_status", "outlier_review_status", "feature_status"}
@@ -74,7 +74,7 @@ def _column_type(name):
     if name in TEXT_COLUMNS or name.endswith("_availability_status"):
         return String(128 if name == "feature_status" else 64)
     if name in CORE_MEASUREMENTS or name in (
-            "yield_curve_10y_2y", "gold_return_1d", "sp500_return_1d",
+            "gold_return_1d", "sp500_return_1d",
             "open", "high", "low", "close", "adj_close", "value"):
         return DOUBLE_PRECISION()
     raise ValueError(f"No warehouse type declared for column {name}")

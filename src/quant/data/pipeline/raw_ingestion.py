@@ -28,42 +28,19 @@ from quant.data.sources.fred_fetch import FredSource
 from quant.data.sources.cftc_fetch import CFTCSource
 
 
-# Full catalog of all data items tracked in docs/data_sources.md
+# Core catalog of 9 key data items for Gold prediction pipeline
 CATALOG: List[Dict[str, str]] = [
     # --- yfinance (Market & Commodity Prices) ---
-    {"symbol": "GC=F", "source": "yfinance", "name": "Gold Price / Futures", "freq": "Daily"},
-    {"symbol": "^GSPC", "source": "yfinance", "name": "S&P 500 Index", "freq": "Daily"},
-    {"symbol": "ES=F", "source": "yfinance", "name": "S&P 500 Futures", "freq": "Daily"},
+    {"symbol": "GC=F", "source": "yfinance", "name": "Gold Price / Futures (Target)", "freq": "Daily"},
     {"symbol": "SI=F", "source": "yfinance", "name": "Silver Futures", "freq": "Daily"},
-    {"symbol": "HG=F", "source": "yfinance", "name": "Copper Futures", "freq": "Daily"},
-    {"symbol": "CL=F", "source": "yfinance", "name": "WTI Crude Oil Futures", "freq": "Daily"},
-    {"symbol": "BZ=F", "source": "yfinance", "name": "Brent Crude Oil Futures", "freq": "Daily"},
-    {"symbol": "NG=F", "source": "yfinance", "name": "Natural Gas Futures", "freq": "Daily"},
+    {"symbol": "^GSPC", "source": "yfinance", "name": "S&P 500 Index", "freq": "Daily"},
     {"symbol": "^VIX", "source": "yfinance", "name": "CBOE Volatility Index (VIX)", "freq": "Daily"},
     {"symbol": "DX-Y.NYB", "source": "yfinance", "name": "U.S. Dollar Index", "freq": "Daily"},
 
-    # --- FRED (Macroeconomic, Rates, Yields, Credit Spreads) ---
-    {"symbol": "DFF", "source": "fred", "name": "Federal Funds Effective Rate", "freq": "Daily"},
-    {"symbol": "DFEDTARU", "source": "fred", "name": "Fed Funds Target Rate Upper", "freq": "Daily"},
-    {"symbol": "DFEDTARL", "source": "fred", "name": "Fed Funds Target Rate Lower", "freq": "Daily"},
-    {"symbol": "DGS2", "source": "fred", "name": "2-Year Treasury Yield", "freq": "Daily"},
-    {"symbol": "DGS10", "source": "fred", "name": "10-Year Treasury Yield", "freq": "Daily"},
+    # --- FRED (Macroeconomic & Real Yields) ---
     {"symbol": "DFII10", "source": "fred", "name": "10-Year Real Yield (TIPS)", "freq": "Daily"},
-    {"symbol": "DGS1MO", "source": "fred", "name": "Treasury 1-Month Yield", "freq": "Daily"},
-    {"symbol": "DGS3MO", "source": "fred", "name": "Treasury 3-Month Yield", "freq": "Daily"},
-    {"symbol": "DGS6MO", "source": "fred", "name": "Treasury 6-Month Yield", "freq": "Daily"},
-    {"symbol": "DGS1", "source": "fred", "name": "Treasury 1-Year Yield", "freq": "Daily"},
-    {"symbol": "DGS5", "source": "fred", "name": "Treasury 5-Year Yield", "freq": "Daily"},
-    {"symbol": "DGS20", "source": "fred", "name": "Treasury 20-Year Yield", "freq": "Daily"},
-    {"symbol": "DGS30", "source": "fred", "name": "Treasury 30-Year Yield", "freq": "Daily"},
+    {"symbol": "DFF", "source": "fred", "name": "Federal Funds Effective Rate", "freq": "Daily"},
     {"symbol": "CPIAUCSL", "source": "fred", "name": "Consumer Price Index (CPI)", "freq": "Monthly"},
-    {"symbol": "PCEPI", "source": "fred", "name": "PCE Price Index", "freq": "Monthly"},
-    {"symbol": "UNRATE", "source": "fred", "name": "Unemployment Rate", "freq": "Monthly"},
-    {"symbol": "M2SL", "source": "fred", "name": "M2 Money Supply", "freq": "Monthly"},
-    {"symbol": "STLFSI4", "source": "fred", "name": "Financial Stress Index", "freq": "Weekly"},
-    {"symbol": "BAMLC0A0CM", "source": "fred", "name": "US Corporate Bond Spread", "freq": "Daily"},
-    {"symbol": "BAMLH0A0HYM2", "source": "fred", "name": "US High-Yield Spread", "freq": "Daily"},
-    {"symbol": "BAMLC0A4CBBB", "source": "fred", "name": "US BBB Corp Bond Spread", "freq": "Daily"},
 
     # --- CFTC (Futures Commitments of Traders) ---
     {"symbol": "GOLD_COT", "source": "cftc", "name": "Gold COT Positioning & Open Interest", "freq": "Weekly"},
