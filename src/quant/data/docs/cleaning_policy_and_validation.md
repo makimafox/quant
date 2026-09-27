@@ -5,6 +5,11 @@ migration have been run and checked.** The first part retains measurements of th
 pipeline as a historical baseline; §14–16 describe the implemented rules and verification.
 Baseline counts must not be confused with current output counts or PIT-safe model results.
 
+**Current `re-ingestion` branch note:** the active runtime contract consumes 9 core raw files
+(5 market, 3 FRED and 1 CFTC). This document preserves the earlier 32-source audit as
+historical context; use [`data_sources.md`](data_sources.md), [`database_schema.md`](database_schema.md)
+and `quality/clean_run_manifest.json` for the current branch's source allowlist and metrics.
+
 It covers the 32 local raw CSVs (10 yfinance market, 21 FRED, 1 CFTC). The deliverable is **three
 source-clean long tables that preserve real source gaps, plus one complete-case daily EDA table**
 with zero nulls in *every exported column* over at least ten calendar years. The EDA table is
