@@ -17,12 +17,12 @@ import pandas as pd
 
 
 MARKET = {
-    "GC_F": "GC=F", "SI_F": "SI=F", "GSPC": "^GSPC",
+    "XAUUSD": "XAUUSD", "XAGUSD": "XAGUSD", "GSPC": "^GSPC",
     "VIX": "^VIX", "DX-Y_NYB": "DX-Y.NYB",
 }
 FRED = ("DFII10", "DFF", "CPIAUCSL")
 MARKET_FEATURES = {
-    "GC=F": "gold_close", "SI=F": "silver_close", "^GSPC": "sp500_close",
+    "XAUUSD": "gold_close", "XAGUSD": "silver_close", "^GSPC": "sp500_close",
     "^VIX": "vix_close", "DX-Y.NYB": "dxy_close",
 }
 DAILY_FRED = {
@@ -120,8 +120,8 @@ class CleanDataPipeline:
             df = pd.read_csv(self.raw_dir / filename, dtype=str, keep_default_na=False)
             self._validate_source(df, filename,
                                   ("date", "symbol", "source", "timestamp_utc", "open", "high",
-                                   "low", "close", "adj_close", "volume"),
-                                  "date", symbol, "yfinance")
+                                   "low", "close", "adj_close", "volume", "ingested_at"),
+                                  "date", symbol, "tradingview" if symbol in ("XAUUSD", "XAGUSD") else "yfinance")
             df["trade_date"] = pd.to_datetime(df["date"], errors="coerce").dt.strftime("%Y-%m-%d")
             timestamp = pd.to_datetime(df["timestamp_utc"], utc=True, errors="coerce")
             if timestamp.isna().any():
@@ -149,7 +149,7 @@ class CleanDataPipeline:
                 ["missing", "invalid_negative", zero_status], default="observed")
             cols = ["trade_date", "symbol", "open", "high", "low", "close",
                     "adj_close", "volume", "price_status", "ohlc_valid", "volume_status",
-                    "source_timestamp_th"]
+                    "source", "source_timestamp_th", "ingested_at"]
             frames.append(df[cols])
         result = pd.concat(frames, ignore_index=True).sort_values(
             ["symbol", "trade_date"]).reset_index(drop=True)
@@ -161,13 +161,13 @@ class CleanDataPipeline:
         for series in FRED:
             filename = f"{series}_raw.csv"
             df = pd.read_csv(self.raw_dir / filename, dtype=str, keep_default_na=False)
-            self._validate_source(df, filename, ("date", "value", "symbol", "source"),
+            self._validate_source(df, filename, ("date", "value", "symbol", "source", "ingested_at"),
                                   "date", series, "fred")
             df["obs_date"] = pd.to_datetime(df["date"], errors="coerce").dt.strftime("%Y-%m-%d")
             df["value"] = self._numeric(df["value"], filename, "value")
             df["series_id"] = series
             df["value_status"] = np.where(df["value"].isna(), "source_missing", "observed")
-            frames.append(df[["obs_date", "series_id", "value", "value_status"]])
+            frames.append(df[["obs_date", "series_id", "value", "value_status", "source", "ingested_at"]])
         result = pd.concat(frames, ignore_index=True).sort_values(
             ["series_id", "obs_date"]).reset_index(drop=True)
         self.macro = result
@@ -179,7 +179,7 @@ class CleanDataPipeline:
                               ("date", "open_interest", "noncomm_long", "noncomm_short",
                                "noncomm_spread", "comm_long", "comm_short", "reportable_long",
                                "reportable_short", "nonreportable_long", "nonreportable_short",
-                               "symbol", "source"), "date", "GOLD_COT", "cftc")
+                               "symbol", "source", "ingested_at"), "date", "GOLD_COT", "cftc")
         df["report_date"] = pd.to_datetime(df["date"], errors="coerce").dt.strftime("%Y-%m-%d")
         df["commodity"] = "GOLD"
         numbers = ["open_interest", "noncomm_long", "noncomm_short", "noncomm_spread",
@@ -188,7 +188,8 @@ class CleanDataPipeline:
         for col in numbers:
             df[col] = self._numeric(df[col], "GOLD_COT_raw.csv", col, integer=True)
         df["net_speculative_position"] = df["noncomm_long"] - df["noncomm_short"]
-        cols = ["report_date", "commodity", "open_interest", "net_speculative_position"] + numbers[1:]
+        df["market_name"] = df["market_name"].astype("string")
+        cols = ["report_date", "commodity", "market_name", "open_interest", "net_speculative_position"] + numbers[1:] + ["source", "ingested_at"]
         result = df[cols].sort_values("report_date").reset_index(drop=True)
         self.cot = result
         return result
@@ -231,7 +232,7 @@ class CleanDataPipeline:
                 "by_date": valid.set_index("trade_date").to_dict("index"),
                 "all_dates": set(frame["trade_date"]),
             }
-        gold_dates = [date for date in market_index["GC=F"]["by_date"]
+        gold_dates = [date for date in market_index["XAUUSD"]["by_date"]
                       if date >= EDA_START_DATE]
         if not gold_dates:
             raise ValueError("No valid gold sessions in the configured EDA window")
@@ -245,7 +246,7 @@ class CleanDataPipeline:
                    "market_availability_status": "session_label_only_not_bar_end",
                    "outlier_review_status": ("unresolved" if date in OUTLIER_REVIEW_DATES
                                              else "not_flagged")}
-            gold = market_index["GC=F"]["by_date"][date]
+            gold = market_index["XAUUSD"]["by_date"][date]
             row["gold_volume_status"] = gold["volume_status"]
             row["gold_ohlc_valid"] = bool(gold["ohlc_valid"])
             for symbol, feature in MARKET_FEATURES.items():
@@ -259,7 +260,7 @@ class CleanDataPipeline:
             row["gold_return_1d"] = gold["return_1d"]
             sp = market_index["^GSPC"]["by_date"].get(date)
             row["sp500_return_1d"] = sp["return_1d"] if sp else np.nan
-            for feature, symbol in (("gold_return_1d", "GC=F"),
+            for feature, symbol in (("gold_return_1d", "XAUUSD"),
                                     ("sp500_return_1d", "^GSPC")):
                 if not pd.notna(row[feature]) or not np.isfinite(row[feature]):
                     self._audit_failure(audit, date, feature, "missing_derived_return",

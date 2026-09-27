@@ -10,7 +10,7 @@ Usage:
     df = load_daily_features(start_date="2020-01-01")
 
     # 2. Load Specific Asset Market Prices
-    gold_df = load_market_prices(symbol="GC=F")
+    gold_df = load_market_prices(symbol="XAUUSD")
 """
 
 import os
@@ -114,7 +114,7 @@ def load_market_prices(
     """Load Granular Market OHLCV prices (market_prices).
 
     Args:
-        symbol: Asset symbol (e.g. "GC=F", "^GSPC", "CL=F"). If None, loads all symbols.
+        symbol: Asset symbol (e.g. "XAUUSD", "XAGUSD", "^GSPC"). If None, loads all symbols.
         start_date: Start trade date filter (inclusive, e.g. "2020-01-01").
         end_date: End trade date filter (inclusive, e.g. "2026-09-18").
 

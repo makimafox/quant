@@ -1,13 +1,13 @@
 """yfinance data fetcher — connector + CLI in one file.
 
 Usage as CLI:
-    python -m quant.data.sources.yfinance_fetch --symbol GC=F
-    python -m quant.data.sources.yfinance_fetch --symbol ^GSPC --period 10y
+    python -m quant.data.sources.yfinance_fetch --symbol ^GSPC
+    python -m quant.data.sources.yfinance_fetch --symbol DX-Y.NYB --period 10y
 
 Usage as module:
     from quant.data.sources.yfinance_fetch import YFinanceSource
     source = YFinanceSource()
-    result = source.fetch_raw("GC=F")
+    result = source.fetch_raw("^GSPC")
 """
 
 import argparse
@@ -139,8 +139,8 @@ def _print_summary(result: RawDataResult, csv_path: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fetch raw financial data via yfinance and export to CSV")
-    parser.add_argument("--symbol", type=str, default="GC=F",
-                        help="Ticker symbol (e.g. 'GC=F', '^GSPC'). Default: GC=F")
+    parser.add_argument("--symbol", type=str, default="^GSPC",
+                        help="Ticker symbol (e.g. '^GSPC', '^VIX', 'DX-Y.NYB'). Default: ^GSPC")
     parser.add_argument("--period", type=str, default="max",
                         help="Period (e.g. 'max', '10y', '1y'). Default: max")
     parser.add_argument("--interval", type=str, default="1d",

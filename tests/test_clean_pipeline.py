@@ -19,7 +19,7 @@ RAW = Path(__file__).resolve().parents[1] / "src/quant/data/raw"
 class CleanPipelineContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        if not (RAW / "GC_F_raw.csv").exists():
+        if not (RAW / "XAUUSD_raw.csv").exists():
             raise unittest.SkipTest("Local raw snapshot is not installed")
         cls.temp = tempfile.TemporaryDirectory()
         cls.pipeline = CleanDataPipeline(RAW, cls.temp.name)
@@ -55,15 +55,10 @@ class CleanPipelineContractTests(unittest.TestCase):
 
     def test_market_values_and_flags(self):
         market = self.data["market_prices"]
-        raw_gold = pd.read_csv(RAW / "GC_F_raw.csv")
-        gold = market.loc[market["symbol"].eq("GC=F")].set_index("trade_date")
+        raw_gold = pd.read_csv(RAW / "XAUUSD_raw.csv")
+        gold = market.loc[market["symbol"].eq("XAUUSD")].set_index("trade_date")
         self.assertEqual(int(gold["volume"].eq(0).sum()), int(raw_gold["volume"].eq(0).sum()))
-        flagged = gold.loc[~gold["ohlc_valid"]]
-        self.assertFalse(flagged.empty)
-        example = flagged.iloc[0]
-        original = raw_gold.loc[raw_gold["date"].eq(flagged.index[0])].iloc[0]
-        self.assertEqual(example["high"], original["high"])
-        self.assertEqual(example["low"], original["low"])
+        self.assertTrue(gold["ohlc_valid"].all())
         expected_th = pd.to_datetime(raw_gold["timestamp_utc"], utc=True).dt.tz_convert(
             "Asia/Bangkok").dt.strftime("%Y-%m-%dT%H:%M:%S%z")
         self.assertEqual(gold.loc[raw_gold.iloc[0]["date"], "source_timestamp_th"], expected_th.iloc[0])

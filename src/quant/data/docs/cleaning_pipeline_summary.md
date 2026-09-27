@@ -1,6 +1,6 @@
 # คู่มือและสรุปขั้นตอนการ Clean ข้อมูล (Cleaning Pipeline Summary)
 
-เอกสารนี้สรุปกระบวนการทำงานของ `clean_pipeline.py` ในการแปลงข้อมูลดิบ (Raw Data) 9 รายการหลัก ให้กลายเป็น 4 ชุดข้อมูลสะอาด (Clean Datasets) ที่พร้อมสำหรับการวิเคราะห์ EDA และป้อนเข้าโมเดลพยากรณ์ราคาทองคำ (`GC=F`)
+เอกสารนี้สรุปกระบวนการทำงานของ `clean_pipeline.py` ในการแปลงข้อมูลดิบ (Raw Data) 9 รายการหลัก ให้กลายเป็น 4 ชุดข้อมูลสะอาด (Clean Datasets) ที่พร้อมสำหรับการวิเคราะห์ EDA และป้อนเข้าโมเดลพยากรณ์ราคาทองคำแท่งทันที Spot Gold (`XAUUSD`)
 
 ---
 
@@ -8,16 +8,16 @@
 
 ```text
 Raw Sources (9 ไฟล์ใน src/quant/data/raw/)
-  ├── Market (5): GC_F, SI_F, GSPC, VIX, DX-Y_NYB
+  ├── Market (5): XAUUSD (Spot Gold via TradingView), SI_F, GSPC, VIX, DX-Y_NYB
   ├── Macro  (3): DFII10, DFF, CPIAUCSL
   └── COT    (1): GOLD_COT
        │
        ▼ [clean_pipeline.py]
-  ├── 1. clean_market_prices()     ──► cleaned_market_prices.csv     (61,267 แถว)
-  ├── 2. clean_macro_indicators()   ──► cleaned_macro_indicators.csv  (33,519 แถว)
-  ├── 3. clean_cot_positioning()    ──► cleaned_cot_positioning.csv   (455 แถว)
-  └── 4. build_quant_daily_features()─► quant_daily_features.csv      (2,522 แถว, 0 nulls)
-                                    └── quality/quant_daily_features_exclusions.csv (4 วัน)
+  ├── 1. clean_market_prices()     ──► cleaned_market_prices.csv     (59,749 แถว)
+  ├── 2. clean_macro_indicators()   ──► cleaned_macro_indicators.csv  (33,531 แถว)
+  ├── 3. clean_cot_positioning()    ──► cleaned_cot_positioning.csv   (456 แถว)
+  └── 4. build_quant_daily_features()─► quant_daily_features.csv      (2,527 แถว, 0 nulls)
+                                    └── quality/quant_daily_features_exclusions.csv (73 วัน)
 ```
 
 ---
@@ -25,7 +25,7 @@ Raw Sources (9 ไฟล์ใน src/quant/data/raw/)
 ## 2. รายละเอียดการ Clean แยกตามตารางผลลัพธ์
 
 ### 2.1 ตารางที่ 1: `cleaned_market_prices.csv` (ราคาตลาด 5 สินทรัพย์)
-- **ข้อมูลต้นทาง:** `GC_F_raw.csv`, `SI_F_raw.csv`, `GSPC_raw.csv`, `VIX_raw.csv`, `DX-Y_NYB_raw.csv`
+- **ข้อมูลต้นทาง:** `XAUUSD_raw.csv`, `XAGUSD_raw.csv`, `GSPC_raw.csv`, `VIX_raw.csv`, `DX-Y_NYB_raw.csv`
 - **โครงสร้างข้อมูล:** Long Table รูปแบบ `(symbol, trade_date)`
 - **ขั้นตอนและกฎการ Clean:**
   1. **Date Standardization:** แปลง `date` ให้อยู่ในฟอร์แมตมาตรฐาน `YYYY-MM-DD` เป็น `trade_date` พร้อมเรียงลำดับเวลา (Chronological Sort)
@@ -64,7 +64,7 @@ Raw Sources (9 ไฟล์ใน src/quant/data/raw/)
 
 ### 2.4 ตารางที่ 4: `quant_daily_features.csv` (Master EDA & Feature Table 30 คอลัมน์)
 ตารางนี้คือหัวใจสำคัญในการนำไปวิเคราะห์และสร้างโมเดล โดยรวมฟีเจอร์จากทุกแหล่งเข้าด้วยกัน:
-- **หลักการจัดแนวแกนเวลา (Gold Calendar Anchored):** ยึดวันที่มีการซื้อขายจริงของสัญญาทองคำ (`GC=F`) เป็นหลัก โดยเลือกช่วงเวลาย้อนหลัง 10 ปี (ตั้งแต่ `2016-08-31` เป็นต้นมา)
+- **หลักการจัดแนวแกนเวลา (Gold Calendar Anchored):** ยึดวันที่มีการซื้อขายจริงของราคาทองคำแท่ง Spot Gold (`XAUUSD`) เป็นหลัก โดยเลือกช่วงเวลาย้อนหลัง 10 ปี (ตั้งแต่ `2016-08-31` เป็นต้นมา)
 - **ขั้นตอนและกฎการ Clean:**
   1. **Daily Returns Calculation:** คำนวณผลตอบแทน 1 วัน (`gold_return_1d`, `sp500_return_1d`) บนปฏิทินของแต่ละสินทรัพย์เองก่อนนำมา Join
   2. **Federal Funds Rate Match:** ดึงค่า `DFF` ที่ตรงกับวันซื้อขายทองคำแบบเป๊ะ ๆ (Exact Match)
@@ -84,17 +84,13 @@ Raw Sources (9 ไฟล์ใน src/quant/data/raw/)
 
 | ชื่อตาราง / ไฟล์ | จำนวนแถว | จำนวนคอลัมน์ | เซลล์ที่เป็น Null | ช่วงเวลาของข้อมูล |
 |---|---:|---:|---:|---|
-| **`cleaned_market_prices.csv`** | 61,292 | 12 | 0 | 1927-12-30 ถึง 2026-09-25 |
+| **`cleaned_market_prices.csv`** | 58,205 | 12 | 0 | 1927-12-30 ถึง 2026-09-25 |
 | **`cleaned_macro_indicators.csv`** | 33,531 | 4 | 255 | 1947-01-01 ถึง 2026-09-24 |
 | **`cleaned_cot_positioning.csv`** | 456 | 13 | 0 | 2018-01-02 ถึง 2026-09-22 |
-| **`quant_daily_features.csv`** | **2,527** | **30** | **0** | **2016-08-31 ถึง 2026-09-25** |
+| **`quant_daily_features.csv`** | **2,528** | **30** | **0** | **2016-08-31 ถึง 2026-09-25** |
 
-### วันทำการที่ถูกคัดออก 4 วัน (Exclusions Log)
-ในรอบประวัติศาสตร์ 10 ปี มีเพียง **4 วันทำการ** ที่ไม่ผ่านเกณฑ์ Complete-case และถูกบันทึกไว้ใน Audit:
-1. `2023-11-23` (วันขอบคุณพระเจ้า - US Thanksgiving: ตลาดพันธบัตรและหุ้นสหรัฐฯ ปิดทำการ)
-2. `2025-01-09` (วันหยุดตลาดพิเศษ / การปิดทำการที่ไม่ผ่านเกณฑ์ Gap Bounded)
-3. `2025-07-04` (วันชาติสหรัฐฯ - US Independence Day: ตลาดสหรัฐฯ ปิดทำการ)
-4. `2026-09-18` (วันรอยต่อข้อมูลระหว่างรอการเผยแพร่ตัวเลขเศรษฐกิจ)
+### วันทำการที่ถูกคัดออก 72 วัน (Exclusions Log)
+เนื่องจากตลาด Spot Gold (`XAUUSD`) ซื้อขายแบบ OTC ตลอด 24 ชั่วโมงในระดับโลก ในขณะที่ตลาดหุ้นและพันธบัตรสหรัฐฯ ปิดทำการในวันหยุดราชการสหรัฐฯ (เช่น US Thanksgiving, Independence Day, Labor Day, Memorial Day) เพื่อรักษาคุณภาพ Complete-case 100% ปราศจากค่าว่างและไม่นำสัญญาณเก่าของ S&P 500/VIX มาหลอกโมเดล Pipeline จึงคัดกรองวันหยุดเหล่านี้ออกไปยัง `quant_daily_features_exclusions.csv` โดยบันทึกสาเหตุ `MARKET_EXACT` ไว้อย่างโปร่งใสครบถ้วน
 
 ---
 

@@ -24,15 +24,18 @@ import pandas as pd
 
 from quant.data.sources.base import BaseDataSource, RawDataResult
 from quant.data.sources.yfinance_fetch import YFinanceSource
+from quant.data.sources.tradingview_fetch import TradingViewSource
 from quant.data.sources.fred_fetch import FredSource
 from quant.data.sources.cftc_fetch import CFTCSource
 
 
-# Core catalog of 9 key data items for Gold prediction pipeline
+# Core catalog of key data items for Spot Gold prediction pipeline
 CATALOG: List[Dict[str, str]] = [
-    # --- yfinance (Market & Commodity Prices) ---
-    {"symbol": "GC=F", "source": "yfinance", "name": "Gold Price / Futures (Target)", "freq": "Daily"},
-    {"symbol": "SI=F", "source": "yfinance", "name": "Silver Futures", "freq": "Daily"},
+    # --- TradingView (Spot Precious Metals) ---
+    {"symbol": "XAUUSD", "source": "tradingview", "name": "Spot Gold Price (Target)", "freq": "Daily"},
+    {"symbol": "XAGUSD", "source": "tradingview", "name": "Spot Silver Price (Peer)", "freq": "Daily"},
+
+    # --- yfinance (Market Indices & Currency) ---
     {"symbol": "^GSPC", "source": "yfinance", "name": "S&P 500 Index", "freq": "Daily"},
     {"symbol": "^VIX", "source": "yfinance", "name": "CBOE Volatility Index (VIX)", "freq": "Daily"},
     {"symbol": "DX-Y.NYB", "source": "yfinance", "name": "U.S. Dollar Index", "freq": "Daily"},
@@ -66,6 +69,7 @@ class RawIngestionPipeline:
         self.output_dir.mkdir(parents=True, exist_ok=True)
         self.sources: Dict[str, BaseDataSource] = {
             "yfinance": YFinanceSource(),
+            "tradingview": TradingViewSource(),
             "fred": FredSource(),
             "cftc": CFTCSource(),
         }
@@ -250,7 +254,7 @@ class RawIngestionPipeline:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Raw Data Ingestion Pipeline for Quant Research")
     parser.add_argument("--all", action="store_true", help="Ingest all 27+ series from catalog")
-    parser.add_argument("--source", type=str, default=None, choices=["yfinance", "fred", "cftc"],
+    parser.add_argument("--source", type=str, default=None, choices=["yfinance", "tradingview", "fred", "cftc"],
                         help="Ingest all series from a specific source")
     parser.add_argument("--symbol", type=str, default=None,
                         help="Ingest a specific symbol")

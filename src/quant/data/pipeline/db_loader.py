@@ -19,13 +19,13 @@ from quant.data.pipeline.clean_pipeline import (
 
 MARKET_COLUMNS = (
     "trade_date", "symbol", "open", "high", "low", "close", "adj_close",
-    "volume", "price_status", "ohlc_valid", "volume_status", "source_timestamp_th",
+    "volume", "price_status", "ohlc_valid", "volume_status", "source", "source_timestamp_th", "ingested_at",
 )
-MACRO_COLUMNS = ("obs_date", "series_id", "value", "value_status")
+MACRO_COLUMNS = ("obs_date", "series_id", "value", "value_status", "source", "ingested_at")
 COT_COLUMNS = (
-    "report_date", "commodity", "open_interest", "net_speculative_position",
+    "report_date", "commodity", "market_name", "open_interest", "net_speculative_position",
     "noncomm_long", "noncomm_short", "noncomm_spread", "comm_long", "comm_short",
-    "reportable_long", "reportable_short", "nonreportable_long", "nonreportable_short",
+    "reportable_long", "reportable_short", "nonreportable_long", "nonreportable_short", "source", "ingested_at",
 )
 TABLES = (
     ("quant_daily_features.csv", "quant_daily_features", WIDE_COLUMNS, ("trade_date",)),
@@ -42,7 +42,7 @@ INTEGER_COLUMNS = {"volume", "open_interest", "net_speculative_position",
                    "comm_short", "reportable_long", "reportable_short",
                    "nonreportable_long", "nonreportable_short"}
 BOOLEAN_COLUMNS = {"ohlc_valid", "gold_ohlc_valid"}
-TEXT_COLUMNS = {"symbol", "series_id", "commodity", "price_status", "volume_status",
+TEXT_COLUMNS = {"symbol", "series_id", "commodity", "source", "market_name", "ingested_at", "price_status", "volume_status",
                 "value_status", "source_timestamp_th", "gold_volume_status",
                 "market_availability_status", "outlier_review_status", "feature_status"}
 
@@ -72,7 +72,7 @@ def _column_type(name):
             name.endswith("_skipped_null_period")):
         return Boolean()
     if name in TEXT_COLUMNS or name.endswith("_availability_status"):
-        return String(128 if name == "feature_status" else 64)
+        return String(128 if name in ("feature_status", "ingested_at") else 64)
     if name in CORE_MEASUREMENTS or name in (
             "gold_return_1d", "sp500_return_1d",
             "open", "high", "low", "close", "adj_close", "value"):
@@ -225,6 +225,37 @@ class WarehouseLoader:
                 self._validate_staged(conn, target, frame, columns, key)
                 if target in present:
                     conn.execute(text(f'DROP TABLE "old_{target}_{run_id}"'))
+
+            # Performance Optimization: B-Tree Indexes for fast EDA queries
+            indexes = [
+                'CREATE INDEX IF NOT EXISTS idx_market_prices_sym_date ON market_prices (symbol, trade_date);',
+                'CREATE INDEX IF NOT EXISTS idx_market_prices_date ON market_prices (trade_date);',
+                'CREATE INDEX IF NOT EXISTS idx_macro_indicators_series_date ON macro_indicators (series_id, obs_date);',
+                'CREATE INDEX IF NOT EXISTS idx_cot_positioning_rep_date ON cot_positioning (report_date);',
+                'CREATE INDEX IF NOT EXISTS idx_features_trade_date ON quant_daily_features (trade_date);',
+            ]
+            for idx_sql in indexes:
+                conn.execute(text(idx_sql))
+
+            # Analytical View for instant EDA queries
+            view_sql = """
+            CREATE OR REPLACE VIEW view_gold_eda_daily AS
+            SELECT
+                f.trade_date,
+                f.gold_close AS spot_gold_close,
+                f.silver_close AS spot_silver_close,
+                ROUND((f.gold_close / NULLIF(f.silver_close, 0))::numeric, 4) AS gold_silver_ratio,
+                f.sp500_close,
+                f.vix_close,
+                f.dxy_close,
+                f.fed_funds_rate,
+                f.real_yield_10y,
+                f.cpi,
+                f.gold_return_1d,
+                f.sp500_return_1d
+            FROM quant_daily_features f;
+            """
+            conn.execute(text(view_sql))
 
         for _, target, _, _, frame in datasets:
             print(f"[Warehouse] {target}: {len(frame):,} rows, "

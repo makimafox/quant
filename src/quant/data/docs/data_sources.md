@@ -1,6 +1,6 @@
 # Data Sources และ Data Lineage (9 Core Datasets)
 
-เอกสารนี้อธิบายรายการข้อมูล 9 ชุดหลักสำหรับการพยากรณ์ราคาทองคำ (`GC=F`) แหล่งที่มา สถาปัตยกรรมการ Ingest การ Clean และโครงสร้างตารางใน PostgreSQL Warehouse
+เอกสารนี้อธิบายรายการข้อมูล 9 ชุดหลักสำหรับการพยากรณ์ราคาทองคำแท่งทันที Spot Gold (`XAUUSD`) แหล่งที่มา สถาปัตยกรรมการ Ingest การ Clean และโครงสร้างตารางใน PostgreSQL Warehouse
 
 ---
 
@@ -11,9 +11,10 @@ Pipeline ถูกปรับปรุงให้กระชับ โฟก�
 ```text
 External Data Sources (9 Series)
     │
-    ├── yfinance (5 series): GC=F, SI=F, ^GSPC, ^VIX, DX-Y.NYB
-    ├── FRED     (3 series): DFII10, DFF, CPIAUCSL
-    └── CFTC     (1 series): GOLD_COT
+    ├── TradingView (2 series): XAUUSD (Spot Gold Target), XAGUSD (Spot Silver)
+    ├── yfinance    (3 series): ^GSPC, ^VIX, DX-Y.NYB
+    ├── FRED        (3 series): DFII10, DFF, CPIAUCSL
+    └── CFTC        (1 series): GOLD_COT
           = 9 Source Series
     │
     ▼
@@ -32,26 +33,32 @@ PostgreSQL Warehouse: 4 Actively Loaded Tables
 
 | กลุ่มข้อมูล | Source Series | Cleaned CSV | PostgreSQL Table | โครงสร้างตาราง |
 | :--- | :--- | :--- | :--- | :--- |
-| **ราคาตลาด (yfinance)** | 5 (`GC=F`, `SI=F`, `^GSPC`, `^VIX`, `DX-Y.NYB`) | `cleaned_market_prices.csv` | `market_prices` | Long Table: `(symbol, trade_date)` |
+| **ราคา Spot & ตลาด (TradingView + yfinance)** | 5 (`XAUUSD`, `XAGUSD`, `^GSPC`, `^VIX`, `DX-Y.NYB`) | `cleaned_market_prices.csv` | `market_prices` | Long Table: `(symbol, trade_date)` |
 | **เศรษฐกิจมหภาค (FRED)** | 3 (`DFII10`, `DFF`, `CPIAUCSL`) | `cleaned_macro_indicators.csv` | `macro_indicators` | Long Table: `(series_id, obs_date)` |
 | **COT ทองคำ (CFTC)** | 1 (`GOLD_COT`) | `cleaned_cot_positioning.csv` | `cot_positioning` | Weekly Table: `(commodity, report_date)` |
 | **Master Daily Features** | รวม 9 รายการเป็นฟีเจอร์รายวัน | `quant_daily_features.csv` | `quant_daily_features` | Wide Table: `trade_date` (Complete-case 2,527 แถว) |
+
 
 ---
 
 ## 1. รายละเอียดข้อมูลต้นทาง 9 ชุด (Core 9 Data Catalog)
 
-### 1.1 yfinance (5 Series: Market Prices & Volatility)
+### 1.1 TradingView (2 Series: Spot Precious Metals via OANDA)
 
 | # | Ticker | ชื่อข้อมูล | ความถี่ | บทบาท / กลไกทางเศรษฐศาสตร์ (Mechanics) | Raw File |
 | :-: | :--- | :--- | :-: | :--- | :--- |
-| 1 | **`GC=F`** | Gold Futures | Daily | **Target & Own Momentum:** ราคาเป้าหมาย, แนวโน้มย้อนหลัง, ความผันผวนของทองคำเอง | `GC_F_raw.csv` |
-| 2 | **`SI=F`** | Silver Futures | Daily | **Precious Metals Peer:** โลหะมีค่าคู่แฝด (Gold/Silver Ratio, อุปสงค์อุตสาหกรรม) | `SI_F_raw.csv` |
+| 1 | **`XAUUSD`** | Spot Gold (OANDA Feed) | Daily | **Target & Own Momentum:** ราคาทองคำแท่งทันที (Spot Gold) ปิดแท่ง 17:00 น. NY เวลามาตรฐานสากล ไม่มีวันหมดอายุ ไม่มีปัญหา Rollover | `XAUUSD_raw.csv` |
+| 2 | **`XAGUSD`** | Spot Silver (OANDA Feed) | Daily | **Precious Metals Peer:** โลหะมีค่าคู่แฝดในตลาด Spot (Gold/Silver Ratio, อุปสงค์อุตสาหกรรม) ไม่มีปัญหา Rollover | `XAGUSD_raw.csv` |
+
+### 1.2 yfinance (3 Series: Market Indices & Currency)
+
+| # | Ticker | ชื่อข้อมูล | ความถี่ | บทบาท / กลไกทางเศรษฐศาสตร์ (Mechanics) | Raw File |
+| :-: | :--- | :--- | :-: | :--- | :--- |
 | 3 | **`^GSPC`** | S&P 500 Index | Daily | **Risk-On Alternative:** สินทรัพย์เสี่ยงเทียบกับ Safe-Haven (การหมุนเวียนเม็ดเงิน) | `GSPC_raw.csv` |
 | 4 | **`^VIX`** | CBOE Volatility Index | Daily | **Market Fear Index:** มาตรวัดความตื่นตระหนกในตลาดหุ้น เมื่อกลัวเม็ดเงินมักวิ่งเข้าทองคำ | `VIX_raw.csv` |
 | 5 | **`DX-Y.NYB`**| US Dollar Index (DXY) | Daily | **Currency Factor:** ค่าเงินดอลลาร์สหรัฐฯ (ทองคำซื้อขายใน USD จึงมีสหสัมพันธ์ผกผันสูง) | `DX-Y_NYB_raw.csv` |
 
-### 1.2 FRED (3 Series: Macroeconomics, Rates & Inflation)
+### 1.3 FRED (3 Series: Macroeconomics, Rates & Inflation)
 
 | # | Series ID | ชื่อข้อมูล | ความถี่ | บทบาท / กลไกทางเศรษฐศาสตร์ (Mechanics) | Raw File |
 | :-: | :--- | :--- | :-: | :--- | :--- |
@@ -59,7 +66,7 @@ PostgreSQL Warehouse: 4 Actively Loaded Tables
 | 7 | **`DFF`** | Federal Funds Effective Rate | Daily | **Monetary Policy Benchmark:** ดอกเบี้ยนโยบายของเฟด สะท้อนทิศทางสภาพคล่องและวงจรดอกเบี้ย | `DFF_raw.csv` |
 | 8 | **`CPIAUCSL`** | Consumer Price Index (CPI) | Monthly | **Inflation Pressure:** ดัชนีราคาผู้บริโภค ทองคำถูกใช้เป็นสินทรัพย์ป้องกันความเสี่ยงจากเงินเฟ้อระยะยาว | `CPIAUCSL_raw.csv` |
 
-### 1.3 CFTC (1 Series: Positioning & Market Sentiment)
+### 1.4 CFTC (1 Series: Positioning & Market Sentiment)
 
 | # | Series ID | ชื่อข้อมูล | ความถี่ | บทบาท / กลไกทางเศรษฐศาสตร์ (Mechanics) | Raw File |
 | :-: | :--- | :--- | :-: | :--- | :--- |
@@ -78,7 +85,7 @@ PostgreSQL Warehouse: 4 Actively Loaded Tables
 - **`market_prices`**: แปลงเป็นรูปแบบ `(symbol, trade_date)` พร้อมตรวจความถูกต้องของ OHLC และบันทึก `price_status`, `ohlc_valid`, `volume_status`
 - **`macro_indicators`**: แปลงเป็น long table `(series_id, obs_date)` โดยคงค่า Missing ดั้งเดิมของ FRED ไว้ครบถ้วน (`value_status = 'source_missing'`)
 - **`cot_positioning`**: คำนวณ `net_speculative_position = noncomm_long - noncomm_short` และจัดเก็บสถานะสถานะสัญญา
-- **`quant_daily_features`**: รวมฟีเจอร์รายวันโดยยึดปฏิทินของ Gold Futures (`GC=F`) เป็นแกนหลัก:
+- **`quant_daily_features`**: รวมฟีเจอร์รายวันโดยยึดปฏิทินของ Spot Gold (`XAUUSD`) เป็นแกนหลัก:
   - Daily market closes & 1-day returns: `gold_close`, `silver_close`, `sp500_close`, `vix_close`, `dxy_close`, `gold_return_1d`, `sp500_return_1d`
   - Daily Macro: `fed_funds_rate` (exact date match), `real_yield_10y` (bounded carry สูงสุด 5 วัน ในวันหยุดตลาดบอนด์ SIFMA)
   - Monthly Macro: `cpi` (ดึง observation ล่าสุด lag ≤ 2 เดือน พร้อมบันทึก `_obs_date`, `_age_days`, `_skipped_null_period`, `_observation_month_lag`)
@@ -91,7 +98,7 @@ PostgreSQL Warehouse: 4 Actively Loaded Tables
 
 ## 3. การแบ่งข้อมูลเวลาสำหรับการเทรน (Time-Series Splitting Validation)
 
-ชุดข้อมูล `quant_daily_features` มีจำนวน **2,527 วันทำการ (Trading Sessions)** เริ่มตั้งแต่วันที่ **2016-08-31 ถึง 2026-09-25** (ครอบคลุม 10 ปีเต็ม) โดยแต่ละปีมีประมาณ 250–253 วันทำการอย่างสม่ำเสมอ
+ชุดข้อมูล `quant_daily_features` มีจำนวน **2,522 วันทำการ (Trading Sessions)** เริ่มตั้งแต่วันที่ **2016-08-31 ถึง 2026-09-18** (ครอบคลุม 10 ปีเต็ม) โดยแต่ละปีมีประมาณ 250–253 วันทำการอย่างสม่ำเสมอ
 
 ### แนวทางการแบ่งชุดข้อมูล (Recommended Splits)
 
