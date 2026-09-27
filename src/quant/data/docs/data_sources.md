@@ -19,14 +19,14 @@ Layer 1: 32 raw CSV files
     src/quant/data/raw/
     │
     ▼
-Layer 2: 3 cleaned datasets + 1 derived master dataset
+Layer 2: 3 source-clean datasets + 1 exploratory join
     src/quant/data/cleaned/
     │
     ▼
-PostgreSQL Warehouse: 4 tables
+PostgreSQL Warehouse: 4 actively loaded tables
 ```
 
-### ทำไมมี 32 series แต่ cleaned มี 4 ไฟล์/4 ตาราง
+### ทำไมมี 32 series แต่ cleaned มี 4 ไฟล์/4 ตารางที่โหลดอยู่
 
 ข้อมูลที่มีโครงสร้างเหมือนกันจะถูกรวมเป็น long table เดียวเพื่อให้ query และนำไปวิเคราะห์ง่ายขึ้น
 
@@ -37,7 +37,7 @@ PostgreSQL Warehouse: 4 tables
 | COT ทองคำจาก CFTC | 1 | `cleaned_cot_positioning.csv` | `cot_positioning` |
 | ตาราง feature ที่สร้างจากหลายกลุ่ม | ไม่ใช่ source ใหม่ | `quant_daily_features.csv` | `quant_daily_features` |
 
-`quant_daily_features` จึงเป็นตารางที่สร้างขึ้นภายหลัง ไม่ใช่ข้อมูลที่ดึงจาก API โดยตรง
+`quant_daily_features` เป็นตาราง derived ไม่ใช่ source ใหม่. ตาราง `gold_model_ready` จากการรันครั้งเก่าอาจยังอยู่ใน DB เดิม แต่ไม่ได้สร้าง CSV หรือโหลดซ้ำใน pipeline นี้
 
 ## 27 รายการในเอกสารเดิมคืออะไร
 
@@ -141,11 +141,11 @@ Input: raw market 10 ไฟล์ → Output: `cleaned_market_prices.csv`
 
 - แปลงวันที่เป็น `trade_date` รูปแบบ `YYYY-MM-DD`
 - แปลง OHLC และ `adj_close` เป็นตัวเลข
-- แปลง `volume` เป็น integer และแทนค่าว่างด้วย 0
+- เก็บ `volume` ตาม raw; ค่า 0 ที่ source รายงานยังเป็น 0 และมี `volume_status`
 - กำหนด `symbol` จาก catalog ให้ตรงกับ ticker
-- ตัดแถวที่ `close <= 0`
-- ตรวจ OHLC โดยปรับ `high` ให้ไม่น้อยกว่าค่าสูงสุดของ OHLC และ `low` ให้ไม่มากกว่าค่าต่ำสุดของ OHLC
-- ลบข้อมูลซ้ำตาม `(symbol, trade_date)` และเรียงตามวัน
+- เก็บ WTI close ติดลบตาม raw; แถว close ที่ไม่ผ่านกฎมี `price_status`
+- ไม่แก้ `high`/`low` เงียบ ๆ; บันทึก `ohlc_valid`
+- ปฏิเสธ source ที่วันที่ซ้ำหรือ parse ไม่ได้ แล้วเรียงตามวัน
 
 ผลลัพธ์เป็น **granular long table** คือหนึ่งแถวแทนหนึ่งสินทรัพย์ในหนึ่งวัน ไม่ได้รวมทุกสินทรัพย์เป็นคอลัมน์กว้างในไฟล์นี้
 
@@ -158,8 +158,8 @@ Input: FRED 21 ไฟล์ → Output: `cleaned_macro_indicators.csv`
 - แปลงวันที่เป็น `obs_date`
 - แปลงค่าตัวชี้วัดเป็นตัวเลข
 - เติม `series_id` จากชื่อไฟล์ เช่น `DGS10_raw.csv` → `DGS10`
-- ลบข้อมูลซ้ำตาม `(series_id, obs_date)`
-- forward-fill ค่าที่หายภายในแต่ละ series แล้วตัดแถวที่ยังไม่มีค่า
+- ปฏิเสธ source ที่ observation date ซ้ำ/เสีย
+- เก็บ missing จริงทุกค่า รวมช่วง DGS20 ที่หายยาว; `value_status=source_missing` ไม่เติมย้อนหลัง
 
 ผลลัพธ์เป็น **long table** โดยมี schema หลักคือ `(obs_date, series_id, value)` ดังนั้น FRED ทั้ง 21 series จึงอยู่ในตารางเดียวกัน แต่ยังแยกกันด้วย `series_id`
 
@@ -171,35 +171,35 @@ Input: `GOLD_COT_raw.csv` → Output: `cleaned_cot_positioning.csv`
 
 - แปลง `date` เป็น `report_date`
 - เพิ่ม `commodity = GOLD`
-- แปลงคอลัมน์จำนวนสัญญาเป็น integer และแทนค่าว่างด้วย 0
+- แปลงจำนวนสัญญาเป็น integer แบบ nullable; ไม่แทนค่าว่างด้วย 0
 - คำนวณ `net_speculative_position = noncomm_long - noncomm_short`
-- ลบข้อมูลซ้ำตาม `(commodity, report_date)`
+- ปฏิเสธ source ที่ report date ซ้ำ/เสีย
 
 #### 2.4 Master daily features
 
-Input: cleaned/raw หลายกลุ่ม → Output: `quant_daily_features.csv`
+Input: source-clean 3 กลุ่ม → Output: `quant_daily_features.csv`
 
 ตารางนี้ใช้ปฏิทินของ Gold Futures (`GC=F`) เป็นแกนหลัก แล้วค่อยนำข้อมูลอื่นมา join ตามวันที่
 
-ข้อมูลที่ถูกนำเข้า master ปัจจุบันมีดังนี้
+ข้อมูลที่ถูกเลือกเข้า EDA projection ปัจจุบันมีดังนี้ (ต้นทางทั้ง 32 ชุดยังอยู่ในตาราง long)
 
 | กลุ่ม | ข้อมูลที่ถูกนำเข้า master |
 | :--- | :--- |
 | Market | `GC=F`, `^GSPC`, `SI=F`, `HG=F`, `CL=F`, `BZ=F`, `NG=F`, `^VIX`, `DX-Y.NYB` |
-| Daily macro | `DFF`, `DGS2`, `DGS10`, `DFII10`, `BAMLC0A0CM`, `BAMLH0A0HYM2`, `BAMLC0A4CBBB`, `STLFSI4` |
-| Monthly macro | `CPIAUCSL`, `PCEPI`, `UNRATE`, `M2SL` |
-| Weekly sentiment | Gold COT: net speculative position และ open interest |
+| Same-date macro | `DFF` ต้องมีค่าจริงในวันนั้น; `DGS2`, `DGS10`, `DFII10` ใช้ค่าจริงก่อน หากขาดและผ่านเงื่อนไข co-missing จึง carry ได้ไม่เกินหนึ่ง gold session / 5 วัน พร้อม provenance |
+| Weekly/monthly macro | `STLFSI4`, `CPIAUCSL`, `PCEPI`, `UNRATE`, `M2SL` ใช้ observation ล่าสุดที่ไม่เป็น null; weekly ≤14 วัน, monthly lag ≤2 เดือน พร้อมวันต้นทาง อายุ และธงข้าม null |
+| COT/credit spread | เก็บใน long table เท่านั้น; coverage/availability ยังไม่เหมาะสำหรับ wide EDA สิบปี |
 
 จากนั้น pipeline จะ:
 
-- ใช้ backward `merge_asof` กับข้อมูลรายเดือนและรายสัปดาห์ เพื่อใช้ค่าล่าสุดที่มี ณ วันนั้น
-- forward-fill ช่องว่างหลัง merge
+- ใช้ as-of ตาม observation date สำหรับ exploratory EDA เท่านั้น; ไม่อ้างว่าเป็นวันเผยแพร่จริง; null period อาจข้ามได้เฉพาะตามขอบเขต weekly/monthly ที่ระบุ และต้องเก็บ provenance
+- ไม่ forward-fill ราคาต่างตลาดหรือข้ามช่วงหลายปี; วันที่ขาด feature จำเป็นถูกตัดจาก wide และบันทึกใน `cleaned/quality/quant_daily_features_exclusions.csv`
 - คำนวณ `yield_curve_10y_2y = treasury_10y - treasury_2y`
-- คำนวณ `gold_return_1d` และ `sp500_return_1d`
+- คำนวณ `gold_return_1d` และ `sp500_return_1d` บนวันซื้อขายจริงของแต่ละ asset ก่อน join
 
-**สิ่งที่ควรรู้:** ข้อมูลบางชุดยังอยู่ใน `macro_indicators`/`market_prices` แต่ไม่ได้ถูก promote เข้า master โดยตรง ได้แก่ `ES=F`, `DFEDTARU`, `DFEDTARL` และ Treasury maturities อื่น ๆ (`DGS1MO`, `DGS3MO`, `DGS6MO`, `DGS1`, `DGS5`, `DGS20`, `DGS30`) หากต้องการใช้ชุดเหล่านี้ใน modeling ต้องเลือกเพิ่มใน feature-building logic หรือ join จาก granular tables เอง
+**สิ่งที่ควรรู้:** ข้อมูลบางชุดยังอยู่ใน `macro_indicators`/`market_prices`/`cot_positioning` แต่ไม่ได้ถูก promote เข้า wide โดยตรง ได้แก่ `ES=F`, credit spread, COT, `DFEDTARU`, `DFEDTARL` และ Treasury maturities อื่น ๆ (`DGS1MO`, `DGS3MO`, `DGS6MO`, `DGS1`, `DGS5`, `DGS20`, `DGS30`) หากต้องการใช้ชุดเหล่านี้ใน modeling ต้องตรวจ coverage และเวลาที่รู้ข้อมูลจริงก่อน
 
-อีกข้อหนึ่งคือ `merge_asof` ใช้วันที่ observation ไม่ใช่วันที่ประกาศจริงและไม่ได้ใช้ vintage data หากงาน modeling ต้องป้องกัน look-ahead bias อย่างเคร่งครัด ต้องเพิ่ม release date/vintage handling ในขั้นถัดไป
+**สำคัญ:** wide table นี้ไม่มี null ใน 74 คอลัมน์ที่เลือก แต่ `feature_status=exploratory_observation_date_aligned_not_pit`; ไม่ใช่ point-in-time verified modeling table. ก่อนทำ backtest ต้องตรวจ release/vintage, bar availability และ contract roll จริง ดู [cleaning policy](cleaning_policy_and_validation.md)
 
 ## 3. ตารางใน PostgreSQL Warehouse
 
@@ -210,9 +210,9 @@ Input: cleaned/raw หลายกลุ่ม → Output: `quant_daily_features
 | `market_prices` | `(symbol, trade_date)` | ราคาตลาด OHLCV แบบละเอียดของ 10 assets |
 | `macro_indicators` | `(series_id, obs_date)` | FRED ทั้ง 21 series ในรูปแบบ long table |
 | `cot_positioning` | `(commodity, report_date)` | รายงาน COT ทองคำรายสัปดาห์ |
-| `quant_daily_features` | `trade_date` | ตารางกว้างสำหรับ EDA/feature analysis/modeling |
+| `quant_daily_features` | `trade_date` | ตารางกว้างสำหรับ EDA เท่านั้น; 2,522 แถว / 0 null ใน snapshot นี้ |
 
-ถ้าต้องการข้อมูลครบตามต้นทาง ให้ใช้ `market_prices`, `macro_indicators` และ `cot_positioning` ส่วน `quant_daily_features` เป็นตารางพร้อมใช้งานที่เลือก feature มาแล้ว ไม่ใช่สำเนาของข้อมูลครบทุกคอลัมน์
+ถ้าต้องการข้อมูลครบตามต้นทาง ให้ใช้ `market_prices`, `macro_indicators` และ `cot_positioning` ส่วน `quant_daily_features` เป็น exploratory join ที่เลือกเพียงบาง feature และคัดแถวที่ไม่ครบออก ไม่ใช่สำเนาของข้อมูลครบทุกคอลัมน์
 
 ดูชนิดข้อมูลและ data dictionary ของแต่ละตารางเพิ่มเติมได้ที่ [database_schema.md](./database_schema.md)
 
@@ -250,7 +250,7 @@ uv run python src/quant/data/pipeline/run_pipeline.py --check-db
 
 ## 5. Checklist ตรวจว่าข้อมูลครบก่อนทำ EDA
 
-ในปัจจุบัน clean code จะ **ข้ามไฟล์ที่หายไปและพิมพ์ warning** แทนการหยุด pipeline ดังนั้นต้องตรวจจำนวนด้วยตัวเองหลังรัน
+ในปัจจุบัน clean code จะหยุดเมื่อ raw file ที่จำเป็นหายไป หรือ schema/date/key ไม่ผ่าน ไม่ข้าม source เงียบ ๆ
 
 ### ตรวจจำนวน raw/cleaned files
 
@@ -275,16 +275,18 @@ SELECT COUNT(DISTINCT symbol) AS market_series FROM market_prices;
 SELECT COUNT(DISTINCT series_id) AS fred_series FROM macro_indicators;
 SELECT COUNT(*) AS cot_rows FROM cot_positioning;
 SELECT COUNT(*) AS feature_rows FROM quant_daily_features;
+SELECT COUNT(*) AS missing_fred_values FROM macro_indicators WHERE value IS NULL;
 ```
 
-ค่าขั้นต่ำที่ควรได้คือ market 10 series และ FRED 21 series การที่มี 4 ตารางไม่ได้แปลว่าข้อมูลหาย แต่เป็นผลจากการรวมข้อมูลตาม schema และการสร้าง master feature table
+ค่าขั้นต่ำที่ควรได้คือ market 10 series และ FRED 21 series. จำนวนตารางที่โหลดอยู่เป็น 4 เพราะรวม source ตาม schema และสร้างหนึ่งตาราง derived; DB เดิมอาจมีตาราง `gold_model_ready` ที่ไม่ได้อัปเดตแล้ว
 
 ## 6. กฎการเลือก dataset ไปใช้ต่อ
 
 - ทำ EDA ราคาของสินทรัพย์ตัวใดตัวหนึ่ง: ใช้ `market_prices` แล้ว filter ด้วย `symbol`
 - ทำ EDA macro รายตัว: ใช้ `macro_indicators` แล้ว filter ด้วย `series_id`
 - วิเคราะห์ positioning ทองคำ: ใช้ `cot_positioning`
-- เริ่ม feature analysis หรือสร้าง baseline model: ใช้ `quant_daily_features`
+- ทำ EDA ข้าม source: ใช้ `quant_daily_features` โดยตรวจ missing และ timing status
+- สร้าง target ราคาทองวันซื้อขายถัดไปในขั้น modeling ภายหลังจาก gold sessions โดยกำหนด cutoff และตรวจ availability ก่อน
 - ต้องใช้ series ที่ยังไม่อยู่ใน master: ดึงจาก granular table แล้ว join โดยระวังความถี่และวันที่ประกาศ
 
-สรุปคือ pipeline ปัจจุบันดึง **32 source series → 32 raw files → 4 cleaned/database datasets** โดยข้อมูลไม่ได้หาย แต่ถูกจัดรูปแบบและรวมตามประเภทเพื่อให้ใช้งานต่อได้ง่ายขึ้น
+สรุปคือ pipeline ปัจจุบันใช้ **32 source series → 32 raw files → 4 cleaned/actively loaded datasets** โดย source missing ยังอยู่ตามจริงใน long tables และ EDA join; ยังไม่มี model-ready dataset ใหม่
