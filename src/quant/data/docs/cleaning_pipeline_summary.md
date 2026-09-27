@@ -13,10 +13,10 @@ Raw Sources (9 ไฟล์ใน src/quant/data/raw/)
   └── COT    (1): GOLD_COT
        │
        ▼ [clean_pipeline.py]
-  ├── 1. clean_market_prices()     ──► cleaned_market_prices.csv     (61,292 แถว)
-  ├── 2. clean_macro_indicators()   ──► cleaned_macro_indicators.csv  (33,531 แถว)
-  ├── 3. clean_cot_positioning()    ──► cleaned_cot_positioning.csv   (456 แถว)
-  └── 4. build_quant_daily_features()─► quant_daily_features.csv      (2,527 แถว, 0 nulls)
+  ├── 1. clean_market_prices()     ──► cleaned_market_prices.csv     (61,267 แถว)
+  ├── 2. clean_macro_indicators()   ──► cleaned_macro_indicators.csv  (33,519 แถว)
+  ├── 3. clean_cot_positioning()    ──► cleaned_cot_positioning.csv   (455 แถว)
+  └── 4. build_quant_daily_features()─► quant_daily_features.csv      (2,522 แถว, 0 nulls)
                                     └── quality/quant_daily_features_exclusions.csv (4 วัน)
 ```
 
@@ -84,10 +84,10 @@ Raw Sources (9 ไฟล์ใน src/quant/data/raw/)
 
 | ชื่อตาราง / ไฟล์ | จำนวนแถว | จำนวนคอลัมน์ | เซลล์ที่เป็น Null | ช่วงเวลาของข้อมูล |
 |---|---:|---:|---:|---|
-| **`cleaned_market_prices.csv`** | 61,292 | 12 | 0 | 1927-12-30 ถึง 2026-09-25 |
-| **`cleaned_macro_indicators.csv`** | 33,531 | 4 | 255 | 1947-01-01 ถึง 2026-09-24 |
-| **`cleaned_cot_positioning.csv`** | 456 | 13 | 0 | 2018-01-02 ถึง 2026-09-22 |
-| **`quant_daily_features.csv`** | **2,527** | **30** | **0** | **2016-08-31 ถึง 2026-09-25** |
+| **`cleaned_market_prices.csv`** | 61,267 | 12 | 0 | 1927-12-30 ถึง 2026-09-18 |
+| **`cleaned_macro_indicators.csv`** | 33,519 | 4 | 255 | 1947-01-01 ถึง 2026-09-17 |
+| **`cleaned_cot_positioning.csv`** | 455 | 13 | 0 | 2018-01-02 ถึง 2026-09-15 |
+| **`quant_daily_features.csv`** | **2,522** | **30** | **0** | **2016-08-31 ถึง 2026-09-17** |
 
 ### วันทำการที่ถูกคัดออก 4 วัน (Exclusions Log)
 ในรอบประวัติศาสตร์ 10 ปี มีเพียง **4 วันทำการ** ที่ไม่ผ่านเกณฑ์ Complete-case และถูกบันทึกไว้ใน Audit:
