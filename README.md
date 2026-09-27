@@ -40,12 +40,12 @@ The active ingestion catalog consumes 5 market CSVs, 3 FRED series and one gold 
 
 | Cleaned CSV in `src/quant/data/cleaned/` | Sources | Grain / purpose | Rows | Null cells |
 | :--- | :--- | :--- | ---: | ---: |
-| `cleaned_market_prices.csv` | 5 yfinance | One asset per trade date, original OHLCV plus quality flags | 61,267 | 0 |
-| `cleaned_macro_indicators.csv` | 3 FRED | One series per observation date, source missing retained | 33,519 | 255 |
-| `cleaned_cot_positioning.csv` | 1 CFTC | One gold positioning report per report date; quantities are contracts, not gold prices | 455 | 0 |
-| `quant_daily_features.csv` | Selected fields from the source-clean tables | Gold-session complete-case EDA projection with observation-date provenance | 2,522 | 0 |
+| `cleaned_market_prices.csv` | 5 yfinance | One asset per trade date, original OHLCV plus quality flags | 61,292 | 0 |
+| `cleaned_macro_indicators.csv` | 3 FRED | One series per observation date, source missing retained | 33,531 | 255 |
+| `cleaned_cot_positioning.csv` | 1 CFTC | One gold positioning report per report date; quantities are contracts, not gold prices | 456 | 0 |
+| `quant_daily_features.csv` | Selected fields from the source-clean tables | Gold-session complete-case EDA projection with observation-date provenance | 2,527 | 0 |
 
-Counts are from the local September 2026 raw snapshot, not fixed contract numbers. The retained EDA window spans 2016-08-31 to 2026-09-17; four gold sessions were excluded with reasons in `src/quant/data/cleaned/quality/quant_daily_features_exclusions.csv`. `quality/clean_run_manifest.json` records the 9 raw-file hashes, policy version, counts and carry/skipped-period diagnostics. Zero nulls do **not** make the wide table a point-in-time model matrix.
+Counts are from the local September 2026 raw snapshot, not fixed contract numbers. The retained EDA window spans 2016-08-31 to 2026-09-25; four gold sessions were excluded with reasons in `src/quant/data/cleaned/quality/quant_daily_features_exclusions.csv`. `quality/clean_run_manifest.json` records the 9 raw-file hashes, policy version, counts and carry/skipped-period diagnostics. Zero nulls do **not** make the wide table a point-in-time model matrix.
 
 Cleaning policy from the raw-data audit:
 
