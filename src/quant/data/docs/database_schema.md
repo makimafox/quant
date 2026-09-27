@@ -6,10 +6,10 @@ Warehouse service: `postgres-warehouse` ใน `docker-compose.yml`; host จา
 
 | Table | PK | CSV | Rows (snapshot) | Null policy / use |
 | :--- | :--- | :--- | ---: | :--- |
-| `market_prices` | `(symbol, trade_date)` | `cleaned_market_prices.csv` | 61,267 | Original OHLCV (5 assets: `GC=F`, `SI=F`, `^GSPC`, `^VIX`, `DX-Y.NYB`); quality flags |
-| `macro_indicators` | `(series_id, obs_date)` | `cleaned_macro_indicators.csv` | 33,519 | FRED 3 series (`DFII10`, `DFF`, `CPIAUCSL`); `value` nullable: 255 source-missing cells |
-| `cot_positioning` | `(commodity, report_date)` | `cleaned_cot_positioning.csv` | 455 | COT ทองคำรายสัปดาห์; Position counts nullable, no null in current snapshot |
-| `quant_daily_features` | `trade_date` | `quant_daily_features.csv` | 2,522 | Complete-case EDA & feature table; 30 columns, 0 null cells |
+| `market_prices` | `(symbol, trade_date)` | `cleaned_market_prices.csv` | 61,292 | Original OHLCV (5 assets: `GC=F`, `SI=F`, `^GSPC`, `^VIX`, `DX-Y.NYB`); quality flags |
+| `macro_indicators` | `(series_id, obs_date)` | `cleaned_macro_indicators.csv` | 33,531 | FRED 3 series (`DFII10`, `DFF`, `CPIAUCSL`); `value` nullable: 255 source-missing cells |
+| `cot_positioning` | `(commodity, report_date)` | `cleaned_cot_positioning.csv` | 456 | COT ทองคำรายสัปดาห์; Position counts nullable, no null in current snapshot |
+| `quant_daily_features` | `trade_date` | `quant_daily_features.csv` | 2,527 | Complete-case EDA & feature table; 30 columns, 0 null cells |
 
 ---
 
@@ -56,14 +56,14 @@ Warehouse service: `postgres-warehouse` ใน `docker-compose.yml`; host จา
 
 ```sql
 SELECT COUNT(*) AS market_rows, COUNT(DISTINCT symbol) AS symbols FROM market_prices;
--- Expect: 61,267 rows, 5 symbols
+-- Expect: 61,292 rows, 5 symbols
 
 SELECT COUNT(*) AS macro_rows, COUNT(*) FILTER (WHERE value IS NULL) AS missing_values FROM macro_indicators;
--- Expect: 33,519 rows, 255 missing values
+-- Expect: 33,531 rows, 255 missing values
 
 SELECT COUNT(*) AS cot_rows FROM cot_positioning;
--- Expect: 455 rows
+-- Expect: 456 rows
 
 SELECT COUNT(*) AS feature_rows, COUNT(*) FILTER (WHERE gold_close IS NULL) AS missing_gold_close FROM quant_daily_features;
--- Expect: 2,522 rows, 0 missing
+-- Expect: 2,527 rows, 0 missing
 ```
