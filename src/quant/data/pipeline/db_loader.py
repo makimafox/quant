@@ -21,7 +21,8 @@ MARKET_COLUMNS = (
     "trade_date", "symbol", "open", "high", "low", "close", "adj_close",
     "volume", "price_status", "ohlc_valid", "volume_status", "source", "source_timestamp_th", "ingested_at",
 )
-MACRO_COLUMNS = ("obs_date", "series_id", "value", "value_status", "source", "ingested_at")
+MACRO_COLUMNS = ("obs_date", "series_id", "value", "value_status",
+                 "source", "ingested_at", "source_obs_date")
 COT_COLUMNS = (
     "report_date", "commodity", "market_name", "open_interest", "net_speculative_position",
     "noncomm_long", "noncomm_short", "noncomm_spread", "comm_long", "comm_short",
@@ -65,8 +66,7 @@ def load_env_file() -> None:
 def _column_type(name):
     if name in DATE_COLUMNS or name.endswith("_obs_date"):
         return Date()
-    if (name in INTEGER_COLUMNS or name.endswith("_age_days") or
-            name.endswith("_observation_month_lag")):
+    if name in INTEGER_COLUMNS or name.endswith("_age_days"):
         return BigInteger()
     if (name in BOOLEAN_COLUMNS or name.endswith("_is_carried") or
             name.endswith("_skipped_null_period")):
@@ -120,8 +120,14 @@ class WarehouseLoader:
             raise ValueError(f"{csv_path.name}: empty or mismatched column contract")
         if frame[list(key)].isna().any().any() or frame.duplicated(list(key)).any():
             raise ValueError(f"{csv_path.name}: invalid or duplicate primary key")
-        if csv_path.name == "quant_daily_features.csv" and frame.isna().any().any():
-            raise ValueError("EDA CSV has nulls")
+        if csv_path.name == "cleaned_macro_indicators.csv":
+            if (frame.drop(columns="value").isna().any().any() or
+                    not frame["value_status"].isin(("observed", "source_missing")).all() or
+                    not frame["value"].isna().eq(
+                        frame["value_status"].eq("source_missing")).all()):
+                raise ValueError(f"{csv_path.name}: invalid macro source-null contract")
+        elif frame.isna().any().any():
+            raise ValueError(f"{csv_path.name}: CLEAN CSV has unexpected nulls")
         for column in frame.columns:
             if column in DATE_COLUMNS or column.endswith("_obs_date"):
                 parsed = pd.to_datetime(frame[column], errors="coerce")
@@ -150,14 +156,16 @@ class WarehouseLoader:
         if actual_columns != list(columns):
             raise ValueError(f"{table}: warehouse columns differ from CSV")
         metadata = inspect(conn).get_columns(table)
+        is_macro = table == "macro_indicators" or table.startswith("stg_macro_indicators_")
         for item in metadata:
             expected = _column_type(item["name"])
             if item["type"].python_type is not expected.python_type:
                 raise ValueError(f"{table}: warehouse type differs for {item['name']}")
             if isinstance(expected, String) and item["type"].length != expected.length:
                 raise ValueError(f"{table}: warehouse text length differs for {item['name']}")
-            if (table == "quant_daily_features" or item["name"] in key) and item["nullable"]:
-                raise ValueError(f"{table}: required column nullable: {item['name']}")
+            expected_nullable = is_macro and item["name"] == "value"
+            if item["nullable"] != expected_nullable:
+                raise ValueError(f"{table}: unexpected nullability for {item['name']}")
         actual_rows = conn.execute(text(f'SELECT COUNT(*) FROM "{table}"')).scalar_one()
         if actual_rows != len(frame):
             raise ValueError(f"{table}: row count {actual_rows} differs from CSV {len(frame)}")
@@ -167,6 +175,14 @@ class WarehouseLoader:
         csv_nulls = tuple(int(frame[column].isna().sum()) for column in columns)
         if tuple(db_nulls) != csv_nulls:
             raise ValueError(f"{table}: null counts differ from CSV")
+        if is_macro:
+            inconsistent = conn.execute(text(
+                f'SELECT COUNT(*) FROM "{table}" WHERE '
+                "value_status NOT IN ('observed', 'source_missing') OR "
+                "(value IS NULL) <> (value_status = 'source_missing')"
+            )).scalar_one()
+            if inconsistent:
+                raise ValueError(f"{table}: invalid macro source-null status")
         date_column = next(column for column in columns if column in DATE_COLUMNS)
         db_range = conn.execute(text(
             f'SELECT MIN("{date_column}"), MAX("{date_column}") FROM "{table}"')).one()
@@ -209,11 +225,20 @@ class WarehouseLoader:
                     f'ALTER TABLE "{stage}" ADD PRIMARY KEY '
                     f'({", ".join(f"\"{column}\"" for column in key)})'))
                 for column in columns:
-                    if target == "quant_daily_features" or column in key:
-                        conn.execute(text(
-                            f'ALTER TABLE "{stage}" ALTER COLUMN "{column}" SET NOT NULL'))
+                    if target == "macro_indicators" and column == "value":
+                        continue
+                    conn.execute(text(
+                        f'ALTER TABLE "{stage}" ALTER COLUMN "{column}" SET NOT NULL'))
+                if target == "macro_indicators":
+                    conn.execute(text(
+                        f'ALTER TABLE "{stage}" ADD CONSTRAINT chk_macro_source_missing '
+                        "CHECK (value_status IN ('observed', 'source_missing') AND "
+                        "(value IS NULL) = (value_status = 'source_missing'))"))
                 self._validate_staged(conn, stage, frame, columns, key)
 
+            # The view depends on the old feature table OID. Drop it inside the
+            # transaction before swapping tables; rollback restores it on failure.
+            conn.execute(text('DROP VIEW IF EXISTS view_gold_eda_daily'))
             present = set(inspect(conn).get_table_names())
             for _, target, _, _, _ in datasets:
                 if target in present:
@@ -246,13 +271,25 @@ class WarehouseLoader:
                 f.silver_close AS spot_silver_close,
                 ROUND((f.gold_close / NULLIF(f.silver_close, 0))::numeric, 4) AS gold_silver_ratio,
                 f.sp500_close,
+                f.sp500_close_obs_date,
+                f.sp500_close_age_days,
+                f.sp500_close_is_carried,
                 f.vix_close,
+                f.vix_close_obs_date,
+                f.vix_close_is_carried,
                 f.dxy_close,
+                f.dxy_close_obs_date,
+                f.dxy_close_is_carried,
                 f.fed_funds_rate,
                 f.real_yield_10y,
+                f.real_yield_10y_obs_date,
+                f.real_yield_10y_is_carried,
                 f.cpi,
+                f.cpi_obs_date,
+                f.cpi_skipped_null_period,
                 f.gold_return_1d,
-                f.sp500_return_1d
+                f.sp500_return_1d,
+                f.feature_status
             FROM quant_daily_features f;
             """
             conn.execute(text(view_sql))

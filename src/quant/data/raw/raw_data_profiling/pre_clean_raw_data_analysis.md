@@ -1,304 +1,209 @@
-# Pre-Clean Raw Data Analysis
+# วิเคราะห์ raw data ก่อนคลีน — snapshot ของ branch `re-ingestion`
 
-เอกสารนี้สรุปผลการตรวจสอบข้อมูลใน `src/quant/data/raw/` ก่อนเข้าสู่ cleaning pipeline โดยเน้น missing values, ความสัมพันธ์ระหว่าง series, ช่วงปีที่ใช้ได้จริง, ปฏิทิน/เวลาที่ตลาดเปิด และประเด็นที่ต้องตัดสินใจก่อนทำ EDA หรือ modeling
+ปรับปรุงจากผลที่รันจริงใน [raw_data_quality_profile.ipynb](raw_data_quality_profile.ipynb), โค้ด [clean_pipeline.py](../../pipeline/clean_pipeline.py) และ [clean_run_manifest.json](../../cleaned/quality/clean_run_manifest.json) ณ 2026-09-27 ข้อมูลนี้เป็นผลจาก raw snapshot **9 ชุด** ที่ดึงใหม่ (`ingested_at` ในไฟล์อยู่ระหว่าง `2026-09-27T15:51:06`–`15:51:35` UTC) ไม่ใช่ raw 32 ชุดของรอบก่อน Snapshot SHA-256 ที่ notebook คำนวณและตรงกับ manifest คือ `c70629b302c3b1c7053a34ba50cd23b11c6c0efd808b1eefd0ffe1e8c3493c23`; หาก hash เปลี่ยนต้องรัน notebook/clean pipeline และทบทวนตัวเลขในเอกสารนี้ใหม่
 
-การตรวจนี้เป็น read-only analysis: raw CSV จะไม่ถูกแก้ไข เติมค่า หรือลบแถวใด ๆ
+ข้อสรุป: ปัญหาหลักคือ **coverage และความถี่ไม่เท่ากัน** (daily market, daily FRED, monthly CPI, weekly COT) ไม่ใช่ class imbalance ของ target ที่ยังไม่ได้กำหนด Pipeline คงทุก FRED observation row ใน macro long table; source-null มี `value=NaN`, `value_status=source_missing` และ audit แยก จากนั้นสร้าง feature ด้วยค่าจริงล่าสุดตาม observation date พร้อม provenance/อายุ/flag โดยยึดวันทองเป็นแกน หน้าต่าง 10 ปี `2016-09-24`–`2026-09-24` มี gold wide **2,581 วัน, null = 0** (วันแรกจริง `2016-09-26`) Raw COT ย้อนถึง `2015-01-06` แต่ยังแยกเป็น weekly table เพราะ report date ไม่ใช่ release/available date
 
-> Implementation update (2026-09-27): ข้อเสนอ cleaning ในส่วนท้ายของเอกสารนี้เป็นบันทึกการวิเคราะห์ **ก่อนแก้ pipeline** จึงมีข้อความว่า “ยังไม่ได้แก้” ตามบริบทเดิม ปัจจุบันกฎที่ลงมือทำ ผลรัน และข้อจำกัดที่ยังเหลืออยู่บันทึกไว้ใน [cleaning policy and validation](../../docs/cleaning_policy_and_validation.md); ไม่ควรตีความข้อความเก่าเป็นสถานะโค้ดปัจจุบัน
+คำถามที่ EDA นี้ช่วยตั้งสมมติฐานคือ “ผลตอบแทนทองคำรายวันสัมพันธ์กับเงิน, ดอลลาร์, หุ้น/ความผันผวน, real yield และดอกเบี้ยอย่างไรภายในวันที่สังเกตตรงกัน?” ส่วน CPI/COT ตรวจความสัมพันธ์ที่ native monthly/weekly grain แยกต่างหากเพื่อหลีกเลี่ยงการสมมติว่าเป็นค่ารายวัน โจทย์พยากรณ์, horizon, เวลาเทรด และการประเมินโมเดลยังต้องกำหนดเป็นขั้นถัดไป; ผลสหสัมพันธ์ใน notebook ไม่ใช่หลักฐานเชิงเหตุ–ผลหรือผล backtest
 
-## 1. สรุปผลจาก raw data
+## 1. Data collection, grain และช่วงที่มีจริง
 
-- Raw data ทั้งหมดมี 32 files
-- พบ missing values ใน 15 files
-- ทั้ง 15 files เป็นข้อมูลจาก FRED
-- ข้อมูลจาก yfinance ทั้ง 10 files ไม่มี missing values
-- ข้อมูลจาก CFTC (`GOLD_COT_raw.csv`) ไม่มี missing values
-- Missing ที่พบอยู่ใน column `value` ของ FRED files
-- Missing cells รวมทั้งหมด 7,204 cells
+| Raw file / ตัวแปรหลัก | ผู้ให้ข้อมูล; ความถี่ของ observation | shape (แถว × คอลัมน์) | วันแรก–วันสุดท้าย | source null ในตัวแปรหลัก |
+| :--- | :--- | ---: | :--- | ---: |
+| `XAUUSD_raw.csv` / gold close | TradingView OANDA; วันซื้อขาย | 5,000 × 14 | 2007-06-06–2026-09-25 | 0 |
+| `XAGUSD_raw.csv` / silver close | TradingView OANDA; วันซื้อขาย | 5,000 × 14 | 2007-06-06–2026-09-25 | 0 |
+| `GSPC_raw.csv` / S&P 500 close | yfinance; วันซื้อขาย | 24,801 × 14 | 1927-12-30–2026-09-25 | 0 |
+| `VIX_raw.csv` / VIX close | yfinance; วันซื้อขาย | 9,253 × 14 | 1990-01-02–2026-09-25 | 0 |
+| `DX-Y_NYB_raw.csv` / DXY close | yfinance; วันซื้อขาย | 14,151 × 14 | 1971-01-04–2026-09-25 | 0 |
+| `DFII10_raw.csv` / real yield 10Y | FRED; วันสังเกตของ Treasury | 6,191 × 5 | 2003-01-02–2026-09-24 | 254 |
+| `DFF_raw.csv` / effective fed funds | FRED; daily observation รวมวันหยุด | 26,384 × 5 | 1954-07-01–2026-09-24 | 0 |
+| `CPIAUCSL_raw.csv` / CPI | FRED; รายเดือน | 956 × 5 | 1947-01-01–2026-08-01 | 1 |
+| `GOLD_COT_raw.csv` / gold positioning | CFTC; รายสัปดาห์ | 612 × 16 | 2015-01-06–2026-09-22 | 0 |
 
-คำว่า missing ในการตรวจนี้หมายถึงค่าที่ถูกอ่านเป็น `NaN` หลังจากโหลด raw CSV โดยยังคงเก็บ raw CSV ต้นฉบับไว้เหมือนเดิม
+ความยาวประวัติของแต่ละ source ไม่ใช่จำนวนวันที่ join กันได้: `^GSPC` ย้อนหลังไกลแต่มีวันหยุดต่างจาก Spot; COT มีข้อมูลตั้งแต่ปี 2015 แต่เป็นรายงานรายสัปดาห์; CPI แถวหนึ่งแทนเดือน ไม่ใช่ทุกวัน การเติมย้อนหลังไปก่อนวันแรกของ source หรือสร้างแถวสำหรับวันที่ตลาดปิดจะทำให้ coverage ดูดีเกินจริง ทั้ง raw และ cleaned แบบ long ควรเก็บ native grain ไว้
 
-## 2. Treasury yield curve และ real yield
+Raw เก็บ `ingested_at`/session label เพื่อบอกการเก็บและวันที่อ้างอิง แต่ไม่ใช่ historical publication timestamp หรือเวลาที่ bar ปิด ตัวอย่าง TradingView แรกมี timestamp `2007-06-06 04:00:00+00:00` ซึ่งยืนยันได้เพียง timestamp ของแท่ง/label ไม่ยืนยันว่าแท่งปิด 17:00 New York; `volume` ก็เป็นค่าที่ feed รายงาน ไม่ยืนยันหน่วยว่าเป็น contracts หรือ tick volume FRED observation date และ COT report date ไม่ยืนยันว่าข้อมูลเผยแพร่ทันก่อนเวลาตัดสินใจเทรด เงื่อนไขสิทธิ์การใช้/เผยแพร่ซ้ำของแต่ละ provider ก็ไม่ได้อยู่ใน CSV
 
-กลุ่มนี้เป็นอัตราผลตอบแทนพันธบัตรรัฐบาลสหรัฐฯ คนละช่วงอายุ และใช้ปฏิทินการสังเกตข้อมูลของตลาด Treasury ที่เกี่ยวข้องกัน
+## 2. Data understanding: shape, missing, ค่ากลางและความผิดปกติ
 
-| File | Meaning | Frequency | Missing cells |
-| :--- | :--- | :---: | ---: |
-| `DGS1MO_raw.csv` | Treasury yield อายุ 1 เดือน | Daily | 273 |
-| `DGS3MO_raw.csv` | Treasury yield อายุ 3 เดือน | Daily | 492 |
-| `DGS6MO_raw.csv` | Treasury yield อายุ 6 เดือน | Daily | 492 |
-| `DGS1_raw.csv` | Treasury yield อายุ 1 ปี | Daily | 720 |
-| `DGS2_raw.csv` | Treasury yield อายุ 2 ปี | Daily | 552 |
-| `DGS5_raw.csv` | Treasury yield อายุ 5 ปี | Daily | 720 |
-| `DGS10_raw.csv` | Treasury yield อายุ 10 ปี | Daily | 720 |
-| `DGS20_raw.csv` | Treasury yield อายุ 20 ปี | Daily | 2,409 |
-| `DGS30_raw.csv` | Treasury yield อายุ 30 ปี | Daily | 545 |
-| `DFII10_raw.csv` | Real yield อายุ 10 ปีจาก TIPS | Daily | 254 |
+Notebook มี inventory/ตัวอย่างแถว/dtype, นับ missing และ parse failure, ตรวจ key/date/source, วัด min–Q1–median–mean–Q3–max/std/skewness, ตรวจช่วงและ cadence, ดู distribution/return outlier, COT balance และความสัมพันธ์ระหว่าง series ตารางนี้เลือกตัวแปรหลักเพื่อสรุปในหน่วยต้นฉบับ **ตลอดช่วง raw ของแต่ละ series** จึงไม่ควรเทียบขนาดตัวเลขข้ามหน่วยหรือใช้ median ทั้งประวัติแทนวันปัจจุบัน
 
-`DGS` คือ nominal Treasury yield ส่วน `DFII10` คือ real yield จาก Treasury Inflation-Protected Securities (TIPS)
+| ตัวแปร (หน่วย) | min | median | max |
+| :--- | ---: | ---: | ---: |
+| Gold close (USD/troy oz) | 641.450 | 1,386.044 | 5,418.545 |
+| Silver close (USD/troy oz) | 9.050 | 19.767 | 116.850 |
+| S&P 500 close (index points) | 4.400 | 103.940 | 7,798.990 |
+| VIX close (index points) | 9.140 | 17.580 | 82.690 |
+| DXY close (index points) | 71.330 | 96.000 | 164.720 |
+| DFII10 (ร้อยละ) | -1.190 | 1.060 | 3.150 |
+| DFF (ร้อยละ) | 0.040 | 4.260 | 22.360 |
+| CPIAUCSL (index) | 21.480 | 110.200 | 334.131 |
+| COT open interest (contracts) | 326,052 | 483,996.5 | 796,883 |
 
-### ความสัมพันธ์ที่พบในกลุ่ม Treasury
+พบ source null ที่ `value` ของ FRED รวม **255 cells**: DFII10 254 (ประมาณ 4.10% ของแถว) และ CPI 1 ที่ observation month `2025-10-01`; DFF ไม่มี null รอบนี้ Notebook ไม่พบ invalid date, duplicate date, numeric parse failure หรือ source/symbol mismatch ใน 9 ชุดนี้ แต่การผ่าน validation เชิงรูปแบบไม่รับรองว่าราคาต้นทางถูกต้องทางเศรษฐศาสตร์
 
-- `DGS10`, `DGS1` และ `DGS5` มี missing dates ชุดเดียวกันทั้งหมด 720 วัน
-- `DGS3MO` และ `DGS6MO` มี missing dates ชุดเดียวกันทั้งหมด 492 วัน
-- Treasury-related series 10 files มี missing dates ร่วมกัน 246 วัน
-- ตัวอย่างวันที่ที่หลาย series หายพร้อมกัน ได้แก่ `2023-12-25`, `2024-01-01`, `2024-03-29`, `2024-12-25`, `2025-01-01` และ `2025-04-18`
-- วันที่เหล่านี้ส่วนใหญ่สอดคล้องกับวันหยุดตลาดสหรัฐฯ หรือวันที่ไม่มีการประกาศ Treasury observation
+Scorecard จาก notebook §8.1 ครบหกมิติของ data quality: **Q1 completeness** ผ่านระดับ inventory 9/9 ไฟล์ แต่ไม่ใช่ cell completeness 100% เพราะ FRED ยังมี 255 source-null; **Q2 uniqueness** duplicate/invalid date 0; **Q3 consistency** symbol/source ผิด 0; **Q4 validity** numeric parse failure 0; **Q5 validity** market close ที่ว่างหรือไม่เป็นบวก 0; **Q6 accuracy proxy** COT net และ open-interest balance mismatch 0; **Q7 consistency proxy** OHLC ordering ผิด 0; **Q8 timeliness** observation date หลังวัน ingest 0. Q6–Q8 ไม่พิสูจน์ราคาจริงเทียบแหล่งภายนอกหรือเวลาที่ข้อมูลเผยแพร่จริง จึงไม่ใช้เป็นคำรับรอง PIT
 
-### ประเด็นสำคัญของ `DGS20`
+การตรวจ cadence และแถวข้างเคียงจาก raw ก่อนตั้งกฎเติม: null ของ DFII10 ทั้ง 254 แถวเป็นวันจันทร์–ศุกร์ และห่างจาก **ค่าจริงก่อนหน้า 1 วัน (106 แถว) หรือ 3 วัน (148 แถว)**; ไม่มีช่วง null ติดต่อกันเกินหนึ่ง source row ใน snapshot นี้ ภายใน 10 ปีที่ใช้มี null 110 แถว จังหวะนี้สนับสนุนการใช้ค่า Treasury ล่าสุดแบบจำกัดอายุใน feature วันที่ไม่มี observation แต่ **ไม่ได้พิสูจน์จาก CSV เพียงอย่างเดียว** ว่าทุกวันเป็นวันหยุดทางการ ส่วน CPI เป็นรายเดือน: ก.ย. 2025 = `324.245`, ต.ค. ไม่มีค่า, พ.ย. = `325.063` ถ้าดูย้อนหลังแล้ว interpolation ได้ `324.654` แต่ต้องใช้ค่าพฤศจิกายนซึ่งเป็นอนาคตของเดือนตุลาคม จึงไม่ใช้ใน pipeline; wide ใช้ **324.245 จาก ก.ย.** เป็น last-known level ตาม observation date พร้อม `cpi_obs_date=2025-09-01` และ flag ข้ามเดือน null ขณะที่ macro long คงแถว CPI ของ ต.ค. ด้วย `value=NaN` ไม่สร้างค่า official ที่ไม่เคยรายงาน ไฟล์ CPI มีเพียง `date`/`value` เป็นเนื้อหาวัดจริง; `symbol`, `source`, `ingested_at` เป็น metadata ไม่ใช่ตัวแปรช่วยพยากรณ์ และความสัมพันธ์ CPI YoY กับ gold YoY ตลอดช่วง observation month ที่ทับซ้อนกันใน notebook มีเพียง `r=0.037` (218 คู่) จึงไม่รองรับการเติม CPI จากราคาทอง
 
-`DGS20_raw.csv` มี missing สูงสุด 2,409 cells และไม่ได้เป็น missing แบบสุ่มทั้งหมด โดยพบช่วง missing ต่อเนื่อง 1,761 rows ตั้งแต่ `1987-01-01` ถึง `1993-09-30`
+Notebook วัดความถี่และ exact-date overlap ตลอด raw history ใน §5, FRED missing ใน §7, COT รายสัปดาห์ใน §8, ความสัมพันธ์ CPI รายเดือนใน §10 และตรวจซ้ำทุกคอลัมน์เฉพาะ 10 ปีใน §11. DFII10 มี 110 source-null rows ภายในช่วงนี้: อายุจากค่าจริงก่อนหน้า 1 วัน 45 แถว และ 3 วัน 65 แถว; ตารางแสดงวันและค่าจริงข้างเคียง ไม่ใช้ค่าถัดไปเป็นตัวเติม. Raw มี DFF ครบทุกวันปฏิทิน, DFII10 ครบทุกวันจันทร์–ศุกร์ (วันหยุดบางวันเป็น row ที่ value null), CPI ครบทุก observation month และ COT ห่างระหว่างรายงาน 6–8 วัน Pipeline ตรวจ native cadence แล้วหยุดหากแถวตามความถี่หายไปทั้งแถว; weekly COT ไม่ถูกแปลงเป็น daily feature
 
-ดังนั้นห้ามสรุปว่า missing ของ DGS20 ทั้งหมดเป็น holiday gap ระยะสั้น และห้าม forward-fill ข้ามช่วงหลายปีโดยอัตโนมัติ
+OHLC ของ XAUUSD และ XAGUSD ไม่พบแถวที่ไม่สอดคล้องกับ open/close ใน snapshot นี้ และ market series อื่นก็ไม่พบเช่นกัน. Volume เท่ากับศูนย์มี gold 0, silver 0, S&P 500 5,497, VIX 9,253 และ DXY 14,149 แถว; gold volume ที่ feed รายงานมีช่วง **4–2,759,675** และ null 0 จึงไม่ใช่ศูนย์ทั้งชุดใน raw ล่าสุด ศูนย์ในดัชนีไม่เท่ากับไม่มีการซื้อขาย จึงไม่ควรแปลงเป็น missing หรือเติม volume เดียวกันทุก ticker. Gold/Silver feed ใหม่จะถูกปฏิเสธก่อนบันทึกหาก volume ว่าง/ผิดรูปแบบ/ติดลบ/ศูนย์ทั้งชุด แต่ยังต้องตรวจความหมายหน่วย volume จากผู้ให้ข้อมูลก่อนใช้วิเคราะห์เชิงปริมาณ
 
-## 3. Credit spread
+Notebook คำนวณผลตอบแทนบน native market sessions แล้วใช้ Q1 ± 1.5×IQR เป็น **candidate ให้ review**: XAUUSD มี 260 จาก 4,999 ผลตอบแทนตลอด raw (ขอบประมาณ -2.161% และ +2.284%; ค่าสุดโต่งจริง -9.128% ถึง +10.857%). ภายใน 10 ปีมี 121 candidates จาก 2,581 returns. ผลตอบแทนสุดโต่งอาจเป็นเหตุการณ์ตลาดจริง ไม่ใช่ข้อมูลผิดโดยอัตโนมัติ; ดูวันที่, OHLC และ volume คู่กัน. `outlier_review_status` ใน wide จะติด `unresolved` ตาม IQR ของช่วงวิจัยแทนรายชื่อวันที่ hard-code เพื่อให้มนุษย์ตรวจ ไม่ลบ/เติมอัตโนมัติ
 
-กลุ่มนี้เป็นส่วนชดเชยความเสี่ยงเครดิตของตราสารหนี้เมื่อเทียบกับ Treasury
+กราฟ temporal volatility ใน §6.3 ช่วยตีความ outlier: annualized std ของ gold native-session return ปี 2008 ประมาณ **31.09%**, ปี 2017 **9.99%**, ปี 2026 ถึง 25 ก.ย. **29.67%** แต่ปี 2026 ยังไม่ครบปี ความผันผวนเปลี่ยนตามช่วงตลาด จึงไม่ควรตัดค่าที่เกิน IQR ทิ้งอัตโนมัติหรือใช้ median ของทั้งประวัติแทนราคาวันใดวันหนึ่ง
 
-| File | Meaning | Frequency | Missing cells |
-| :--- | :--- | :---: | ---: |
-| `BAMLC0A0CM_raw.csv` | US Corporate Bond Spread | Daily | 9 |
-| `BAMLC0A4CBBB_raw.csv` | US BBB Corporate Bond Spread | Daily | 8 |
-| `BAMLH0A0HYM2_raw.csv` | US High-Yield Bond Spread | Daily | 8 |
+ใน notebook การดูความสัมพันธ์แบบวันสังเกตเดียวกันพบ gold/silver return ประมาณ +0.786, gold/DXY return ประมาณ -0.410, gold/การเปลี่ยน real yield ประมาณ -0.261, และ S&P 500/VIX return ประมาณ -0.723 เป็น EDA เพื่อเลือกสมมติฐาน ไม่ใช่เหตุ–ผลหรือหลักฐานเชิงพยากรณ์; pair มีวันครบต่างกัน และ release-time ยังไม่พิสูจน์
 
-ทั้งสาม files มี missing ในช่วงวันเดียวกันเกือบทั้งหมด เนื่องจากเกี่ยวข้องกับตลาดตราสารหนี้และปฏิทินการซื้อขายเดียวกัน โดย `BAMLC0A0CM` มี missing เพิ่มอีกหนึ่งวัน คือ `2024-12-24`
+เมื่อแยก native grain ใน §10, ความเปลี่ยนแปลง COT net positions กับผลตอบแทนทองระหว่าง report-date labels มี Pearson `r=0.550` จาก 611 คู่; CPI YoY กับ gold YoY บน observation-month labels มี `r=0.037` จาก 218 คู่ ค่าของ COT ยังไม่ใช่ข้อมูลที่ผู้ลงทุนรู้ ณ report date และความสัมพันธ์เหล่านี้ **ไม่ใช่สูตรเติม source-null**: CPI เดือน ต.ค. 2025 จึงใช้ค่าจริงก่อนหน้าแบบระบุที่มา ไม่อนุมานจากทองหรือ COT
 
-## 4. Monthly macroeconomic data
+### 2.1 Dtype ที่เหมาะกับข้อมูลแต่ละคอลัมน์และหน่วยความจำ
 
-| File | Meaning | Frequency | Missing cells |
-| :--- | :--- | :---: | ---: |
-| `CPIAUCSL_raw.csv` | Consumer Price Index หรือดัชนีเงินเฟ้อ | Monthly | 1 |
-| `UNRATE_raw.csv` | อัตราการว่างงาน | Monthly | 1 |
+ใน notebook ใช้ `pd.read_csv(..., keep_default_na=False, low_memory=False)` โดย **ไม่บังคับ dtype** ให้ pandas อนุมานจากค่าทุกคอลัมน์ใน raw CSV; `keep_default_na=False` ยังทำให้เห็น `.`/ช่องว่างเพื่อแยก source missing และ parse failure คอลัมน์ตัวเลขที่มี `.` จึงอาจถูกอนุมานเป็น `object` แม้ค่าที่เหลือเป็นตัวเลข ตัว CSV ไม่มี dtype ติดไฟล์; dtype เป็นคุณสมบัติของ DataFrame หลังอ่าน ปัจจุบัน pipeline แปลงราคา/FRED เป็น `float64`, จำนวนสัญญาและ volume เป็น pandas nullable `Int64`, แต่เก็บคีย์วันที่/สถานะหลายตัวเป็นข้อความ แล้ว `to_csv` ก็ไม่ได้บันทึก dtype ไว้ให้รอบที่อ่านใหม่
 
-ทั้งสอง files missing ตรงกันที่ `2025-10-01` ซึ่งไม่ใช่ weekend หรือ market holiday และเดือนก่อนหน้า/เดือนถัดไปมีค่าอยู่
+ข้อเสนอต่อไปนี้เป็น **schema ของ DataFrame สำหรับ EDA ที่ประหยัด memory หลัง validation** ไม่ใช่การเปลี่ยน raw CSV หรือ pipeline ในรอบนี้ ชนิดจำนวนเต็มอ้างอิงช่วงค่าที่วัดจาก snapshot นี้; ทุกครั้งที่ ingest ใหม่ต้องตรวจ min/max/null ก่อน downcast
 
-รูปแบบนี้ควรถูกจัดเป็น shared source/release gap หรือ ingestion anomaly จนกว่าจะตรวจสอบ response จาก FRED เพิ่ม ไม่ควรเติมค่าทันทีแล้วลบหลักฐานว่า raw เคย missing
-
-## 5. Date range, cadence และ temporal gaps
-
-ใน `raw_data_quality_profile.ipynb` เพิ่มการดูช่วงวันที่และความถี่แยกจาก missingness แล้ว เพราะการมีวันที่อยู่ในไฟล์ไม่ได้แปลว่าค่า numeric ในวันนั้นมีอยู่เสมอ
-
-- Raw files มีช่วงประวัติและความถี่ไม่เท่ากัน จึงไม่ควรบังคับให้ทุก series มีวันเริ่มต้น/วันสิ้นสุดเดียวกันก่อนตรวจสอบ source และ expected frequency
-- `GC_F_raw.csv` ซึ่งเป็น market series หลักมีข้อมูลประมาณ `2000-08-30` ถึง `2026-09-18` รวม 6,538 observations ขณะที่ macro series บางชุดเป็น monthly และบาง series มีประวัติย้อนหลังยาวกว่ามาก
-- Calendar gap ที่ใหญ่ที่สุดจากวันที่มี observation อยู่ประมาณ 31 วัน และเกิดกับ monthly series จึงเป็น cadence ที่คาดหมายได้ ไม่ควรถูกลบหรือเติมเหมือน daily gap
-- ต้องแยก calendar gap ออกจาก value-missing run: calendar gap คือไม่มีแถวในช่วงนั้น ส่วน value-missing run คือมีแถวและมีวันที่ แต่ค่า numeric หาย
-- Value-missing run ที่ยาวที่สุดคือ `DGS20_raw.csv` จำนวน 1,761 rows ตั้งแต่ `1987-01-01` ถึง `1993-09-30` โดยมีแถวและวันที่อยู่ครบ แต่ `value` หายต่อเนื่อง จึงไม่ใช่ holiday gap ปกติ
-
-ผลนี้ทำให้กฎ cleaning ต้องพิจารณา `expected_frequency`, จุดเริ่มต้นของ series และความยาวของ missing run แยกกัน ไม่ใช่ใช้ `ffill()` กับทุกไฟล์ด้วยกฎเดียว
-
-## 6. Numeric ranges, zero values และ domain signals
-
-Numeric profiling แสดง `count`, `unique`, `min`, `p25`, `median`, `p75`, `max`, `range`, จำนวน/สัดส่วนศูนย์, จำนวนค่าติดลบ, ค่า infinite และจำนวน IQR flags ของทุก numeric column เพื่อให้เห็น scale และค่าที่ต้อง review ก่อนแปลง feature
-
-### Zero volume ต้องตีความตามประเภทของ instrument
-
-พบ zero volume ในหลาย market files ไม่ได้มีความหมายเดียวกัน:
-
-- `GC_F_raw.csv`: 418 rows หรือ 6.39% และมี zero กระจุกตัวในช่วงปี 2000–2007 จำนวน 378 rows; raw source มีค่า `0` อยู่แล้ว ไม่ได้เกิดจากการเติมค่าใน feature table
-- `GSPC_raw.csv`: 5,497 rows หรือ 22.17% และ `VIX_raw.csv`: 9,248 rows หรือ 100%; index series เหล่านี้อาจไม่มี volume ที่มีความหมายแบบ futures/หุ้น
-- `DX-Y_NYB_raw.csv` มี zero เกือบทั้งหมด และ silver/industrial/energy futures มี zero ในสัดส่วนต่างกัน จึงต้องกำหนด policy ตาม instrument ก่อนใช้ volume เป็น feature
-
-ข้อเสนอคือเก็บค่า raw เดิมไว้ และสร้าง flag เช่น `volume_is_zero` หรือ `volume_is_available` ใน clean/feature layer แทนการเปลี่ยนศูนย์เป็น missing ทันที ส่วน series ที่ volume ไม่ใช่ข้อมูลที่ meaningful ควร exclude volume-based features โดยตรง
-
-### Negative values และ range ที่อาจเป็นเหตุการณ์จริง
-
-- `CL_F_raw.csv` มีราคาติดลบในช่วงเหตุการณ์น้ำมันเดือนเมษายน 2020; ไม่ควรลบทิ้งเพียงเพราะราคาติดลบ แต่ต้องระวัง transformation ที่ใช้ `log(price)` ซึ่งใช้กับค่าติดลบไม่ได้
-- `DFII10` และ `STLFSI4` มีค่าติดลบได้ตามความหมายของ real yield และ financial stress index
-- `GOLD_COT` มี `net_speculative_position` ติดลบได้ เพราะเป็นผลต่างระหว่าง long และ short position ไม่ใช่ invalid record
-- IQR flags และช่วง `min`/`max` เป็น review signals เท่านั้น ไม่ใช่หลักฐานว่าต้อง winsorize หรือลบข้อมูล เพราะ financial series มี genuine extreme events และ regime changes
-
-### OHLC consistency ต้องตรวจแยกจาก numeric outlier
-
-Domain validation พบแถวที่ `high` ต่ำกว่าค่าใดค่าหนึ่งใน `open/close/low` หรือ `low` สูงกว่าค่าใดค่าหนึ่งใน `open/close/high` หลายไฟล์ ได้แก่:
-
-- `GC_F_raw.csv`: high 236 rows, low 228 rows
-- `SI_F_raw.csv`: high 129 rows, low 115 rows
-- `HG_F_raw.csv`: high 170 rows, low 134 rows
-- `BZ_F_raw.csv`: high 34 rows, low 42 rows
-- `NG_F_raw.csv`: high 19 rows, low 13 rows
-- `ES_F_raw.csv`: high 8 rows, low 2 rows
-- `CL_F_raw.csv`: high 4 rows, low 4 rows
-
-ยังไม่ควรแก้ค่าเหล่านี้ใน raw layer ต้องตรวจว่าเกิดจาก source adjustment, rounding, column semantics หรือคุณภาพของ historical data ก่อน จากนั้นจึงเลือกว่าจะ flag, exclude เฉพาะ feature ที่ได้รับผลกระทบ หรือใช้ price field อื่น
-
-### สิ่งที่ผ่านจากการตรวจระดับโครงสร้าง
-
-จาก raw snapshot ปัจจุบันไม่พบ duplicate full rows, duplicate date keys หรือค่า `+/-inf` ในการตรวจชุดนี้ แต่ยังต้องคง automated validation ไว้ เพราะผลนี้ขึ้นกับไฟล์ raw ณ วันที่รัน
-
-## 7. ทำไมหลาย files จึง missing วันเดียวกัน
-
-การที่หลาย series หายพร้อมกันไม่ได้แปลว่าไฟล์เสียทีละไฟล์เสมอไป สาเหตุที่เป็นไปได้ตาม pattern ของ raw data คือ:
-
-1. **Common market calendar** — Treasury yield และ credit spread ไม่มี observation ในวันหยุดตลาดเดียวกัน
-2. **Common publication schedule** — ข้อมูลบางชุดประกาศเฉพาะวันทำการหรือวันที่มีการสังเกตจริง
-3. **Different series history** — แต่ละ maturity เริ่มมีข้อมูลและมีช่วงประวัติไม่เท่ากัน
-4. **Shared source/release gap** — เช่น CPI และ UNRATE หายตรงกันในเดือนเดียวกัน
-5. **Series-specific long gap** — เช่น DGS20 มีช่วงหายต่อเนื่องหลายปี ซึ่งไม่ควรถูกจัดเป็น holiday gap ปกติ
-
-## 8. การตีความ missing ก่อน cleaning
-
-ควรแยก missing ออกเป็นประเภทก่อนเลือกวิธีจัดการ:
-
-| Missing type | ตัวอย่าง | แนวทางเบื้องต้น |
+| คอลัมน์ใน raw market ทั้ง 5 ไฟล์ | dtype สำหรับ EDA | เหตุผล/เงื่อนไข |
 | :--- | :--- | :--- |
-| Market holiday / non-observation | Treasury yield หายหนึ่งวันในวันหยุด | เก็บไว้ใน raw; เติมได้เฉพาะตอนสร้าง daily feature และต้องติด flag |
-| ก่อน series เริ่มมีข้อมูล | Series ที่มีประวัติเริ่มช้ากว่า base calendar | ห้าม backward-fill; ใช้เป็น structural missing |
-| Short source gap | หายหนึ่งหรือสองวันระหว่างค่าที่มี | ตรวจ gap length และพิจารณา bounded forward-fill |
-| Long historical gap | DGS20 ช่วง 1987–1993 | ไม่ควรเติมอัตโนมัติ; อาจกำหนด series start date หรือคงเป็น NaN |
-| Monthly release gap | CPI/UNRATE วันที่ `2025-10-01` | ตรวจ source/API ก่อน; อย่าเติมใน raw หรือ cleaned source โดยไม่มี provenance |
+| `timestamp` | `datetime64[ns, UTC]` | parse offset ด้วย `utc=True`; instant ตรงกับ `timestamp_utc` ทุกแถวรอบนี้ เก็บเพียงหนึ่งตัวใน clean ได้หลังตรวจซ้ำ |
+| `open` | `float32` | ราคา; ใช้ `float64` หากต้องรักษาค่าต้นทาง/คำนวณที่ต้องการความละเอียดสูง |
+| `high` | `float32` | เช่นเดียวกับ `open` |
+| `low` | `float32` | เช่นเดียวกับ `open` |
+| `close` | `float32` | เช่นเดียวกับ `open`; คำนวณ return/ทดสอบความคลาดเคลื่อนก่อนใช้จริง |
+| `adj_close` | `float32` | รอบนี้เท่ากับ `close` ทุกแถว แต่ยังคงชื่อ/ความหมายแยกไว้และตรวจใหม่เมื่อ ingest |
+| `volume` | `int64` สำหรับ GSPC; `int32`/nullable integer สำหรับ XAUUSD, XAGUSD, VIX, DX-Y_NYB ตามค่าที่ตรวจ | GSPC สูงสุด **11,456,230,000** เกิน `int32`; หากรวม 5 market เป็นคอลัมน์เดียวต้องใช้ `int64` |
+| `dividends` | `float32` | รอบนี้เป็น 0 ทุกแถว; pipeline ไม่ใช้ ควรตัดจาก clean ได้หลังตรวจว่าไม่มีเหตุการณ์จริง |
+| `stock_splits` | `float32` | เช่นเดียวกับ `dividends`; อย่าบังคับเป็นศูนย์สำหรับ snapshot ใหม่ |
+| `timestamp_utc` | `datetime64[ns, UTC]` | เก็บ instant มาตรฐานสำหรับแปลงโซนเวลา; ไม่ใช่เวลา bar ปิด |
+| `date` | `datetime64[ns]` | วันอ้างอิง/session label ไม่ใช่ instant UTC |
+| `symbol` | `category` | ค่าซ้ำมาก; 1 ค่า/ไฟล์และ 5 ค่าเมื่อรวม market |
+| `source` | `category` | 1 ค่า/ไฟล์; validate แล้วอาจเก็บเป็น metadata แทนคอลัมน์รายแถว |
+| `ingested_at` | `datetime64[ns, UTC]` | รอบนี้ 1 ค่า/ไฟล์; หลังตรวจความสม่ำเสมอเก็บใน manifest/snapshot metadata ครั้งเดียวได้ |
 
-## 9. สิ่งที่ต้องระวังก่อนเข้าสู่ EDA และ modeling
-
-- Raw layer ควรเก็บ missing ไว้เหมือนเดิมเพื่อให้ตรวจสอบย้อนหลังได้
-- ไม่ควรใช้ `ffill()` กับ FRED ทุก frequency ด้วยกฎเดียวกัน
-- Daily series ควรกำหนด maximum gap length ที่อนุญาตให้เติม เช่น จำนวน trading days ที่สั้นและมีเหตุผล
-- Monthly และ weekly series ควร align แบบ as-of โดยแยก observation date ออกจาก release date หากต้องการป้องกัน look-ahead bias
-- ทุกการเติมค่าควรมี metadata เช่น `is_imputed`, `imputation_method` และ `gap_length`
-- ไม่ควรเติม CFTC position เป็นศูนย์โดยอัตโนมัติ เพราะ missing ไม่ได้หมายความว่า position เป็นศูนย์
-- Master feature table ควรแยก structural missing ออกจาก missing ที่เกิดจากวันหยุด และควรตรวจ null หลัง feature-building อีกครั้ง
-
-## 10. สิ่งที่ EDA เพิ่มเติมบอกเกี่ยวกับการรวมข้อมูล
-
-Notebook ส่วนที่ 8–13 แสดงผลจาก raw snapshot ปัจจุบันทีละประเด็น: daily join บนปฏิทิน gold, ความพร้อมใช้ร่วมกันของ series, weekly/monthly timing, ผลของ `ffill()`, ผลของกฎ market cleaning และ coverage ของ feature table ที่บันทึกไว้
-
-### Daily: ต้องแยกช่วงก่อน series เริ่มออกจาก missing ในช่วงที่มีข้อมูล
-
-Gold base calendar มี 6,538 trading dates ตั้งแต่ `2000-08-30` ถึง `2026-09-18` สำหรับ series ที่ใช้ใน master:
-
-| Source | Gold dates ก่อนเริ่ม source | Missing date ภายในช่วง source | ผลต่อ feature |
-| :--- | ---: | ---: | :--- |
-| Credit spreads ทั้ง 3 ชุด | 5,782 ต่อชุด | 0 | ไม่มีข้อมูลก่อน `2023-09-19`; ห้ามเติมย้อนหลัง |
-| Gold COT | 4,346 (จาก saved master) | รายงานรายสัปดาห์ | เริ่ม `2018-01-02`; ต้อง align ตามวันที่เผยแพร่ |
-| Brent futures | 1,722 | 53 | เริ่มช้ากว่า gold และมีบางวันที่ gold เทรดแต่ Brent ไม่มีแถว |
-| Real yield (`DFII10`) | 581 | 0 ในช่วง overlap | ต้องแยกช่วงก่อนเริ่มจาก 44 แถวที่มีวันที่แต่ value หายบน gold calendar |
-| S&P 500 index | 0 | 6 | `ffill()` อาจสร้าง close ค้างและผลตอบแทน 0 ในวัน gold เทรดแต่ S&P 500 ไม่มีแถว |
-
-Raw DGS2 กับ DGS10 มีวันที่ร่วมกัน 13,123 แถว และมีค่าพร้อมกัน 12,571 แถว; missing ร่วมกัน 552 แถว ไม่มีกรณีที่ค่าหายเพียงข้างเดียวในช่วงวันที่ทับกัน จึงควรคำนวณ yield curve จากค่าที่พร้อมในวันเดียวกัน และติด flag ถ้าวันนั้นใช้ค่าที่ carry มาแทน observation ใหม่
-
-Credit spreads มีประวัติสั้นกว่ากลุ่ม Treasury มาก จึงเป็นตัวกำหนดช่วง modeling หากบังคับใช้ทุก feature พร้อมกัน ส่วนความสัมพันธ์ของ missing ระหว่าง series ช่วยตั้งกฎตามกลุ่ม แต่ไม่พิสูจน์ว่าเติมค่าด้วยวิธีเดียวกันได้ทุกกรณี
-
-### Weekly: COT และ financial stress มีจังหวะต่างจาก daily
-
-`GOLD_COT_raw.csv` มี 455 รายงานตั้งแต่ `2018-01-02` ถึง `2026-09-15` ส่วนใหญ่ลงวันที่อังคาร (450 แถว; อีก 5 แถวเป็นวันจันทร์) ขณะที่ `STLFSI4_raw.csv` มี 1,707 แถว ลงวันที่ศุกร์ทั้งหมดและห่างกัน 7 วันทุกคู่
-
-ไฟล์ COT มี `date` ซึ่งเป็น observation date และ `ingested_at` ของการดึงข้อมูลครั้งนี้ แต่ไม่มี historical publication timestamp ปัจจุบัน `merge_asof(..., direction="backward")` จึงให้ค่า COT ของสัปดาห์นั้นตั้งแต่วันอังคาร หากลองเลื่อน available date ออกไป 3 วันปฏิทินเป็น **scenario เท่านั้น** ค่า COT ที่จับคู่กับ gold trading date จะต่างจากปัจจุบัน 1,343 วัน ผลนี้แสดงว่าการใช้วันอ้างอิงแทนวันเผยแพร่มีผลมาก; ยังไม่ใช่หลักฐานว่าวันเผยแพร่จริงคือ 3 วันถัดมา
-
-`STLFSI4` ถูกจัดใน `macro_daily_mapping` ทั้งที่ catalog ระบุ Weekly และ raw ลงวันที่ศุกร์ ค่าเดียวจะถูก carry ไปหลาย gold trading dates ควรระบุ `observation_date`, `available_at`, age และ cadence เป็น weekly อย่างชัดเจนก่อนใช้เป็น feature
-
-### Monthly: observation date ไม่ใช่วันที่ตลาดรู้ค่า
-
-`CPIAUCSL`, `PCEPI`, `UNRATE`, `M2SL` ทุกแถวลงวันที่ 1 ของเดือน และ raw ไม่มี historical release date ในการ join ปัจจุบันค่าของเดือนเดียวกันถูกกำหนดให้ gold trading dates 6,502–6,504 วันจากทั้งหมด 6,538 วัน (ประมาณ 99.4–99.5%) ตัวเลขนี้เป็น **การจับคู่ตาม observation date** ไม่ได้ยืนยันว่าข้อมูลถูกเผยแพร่แล้วในวันเหล่านั้น
-
-ก่อน modeling ต้องหาวันเผยแพร่จริงหรือ vintage ที่ใช้ย้อนหลังได้ แล้ว align ด้วย `available_at <= เวลาที่ตัดสินใจเทรด` หากหาวันเผยแพร่ไม่ได้ ให้ระบุ assumption ของ lag อย่างโปร่งใส หรือไม่ใช้ monthly feature ใน backtest ที่ต้อง point-in-time ถูกต้อง Missing ของ CPI/UNRATE วันที่ `2025-10-01` ต้องยังเป็นเหตุการณ์ที่ตรวจสอบได้
-
-### ผลของ cleaning pipeline ปัจจุบันที่วัดจากข้อมูลจริง
-
-- `clean_macro_indicators()` ใช้ `ffill()` กับ FRED 21 ชุด รวมถึง daily และ monthly: raw missing ทั้ง 7,204 cells ถูกเติมทั้งหมดใน snapshot นี้; ไม่มี leading missing ที่ถูก drop
-- `DGS20` มีค่าเก่าถูก carry ไปถึง 2,465 calendar days นับจาก observation ที่มีค่าครั้งสุดท้าย ข้าม missing run 1,761 แถวในช่วง 1987–1993
-- `CPIAUCSL` และ `UNRATE` วันที่ `2025-10-01` ถูกเติมด้วยค่าจากเดือนก่อน (อายุ 30 วัน) ทำให้ cleaned macro ดูเหมือนไม่มี missing
-- `clean_market_prices()` จะเปลี่ยน high ของ gold 236 แถวและ low 228 แถวเพื่อบังคับ OHLC consistency; ตัวเลขนี้ยังไม่อธิบายสาเหตุของความต่างต้นทาง
-- WTI (`CL_F_raw.csv`) วันที่ `2020-04-20` มี close ประมาณ `-37.63`: clean market table ไม่มีแถวนี้เพราะกฎ `close > 0` แต่ saved `quant_daily_features.csv` ยังมี `crude_oil_close` ประมาณ `-37.63` ในวันเดียวกัน เพราะ master กลับไปอ่าน raw โดยตรง
-- Raw gold volume เท่ากับศูนย์ 418 แถวอยู่แล้ว และมี 378 แถวในปี 2000–2007; VIX volume เป็นศูนย์ทุกแถวใน snapshot นี้ จึงไม่ควรใช้กฎ volume เดียวกันกับ futures และ index
-- Saved master มี missing 28,345 cells; credit spread แต่ละตัวหาย 5,782 gold dates, COT แต่ละตัวหาย 4,346 dates และ Brent หาย 1,722 dates มีเพียง 756 แถวที่ทุก feature ปัจจุบันมีค่า เริ่ม `2023-09-19` ถึง `2026-09-18`
-
-ผลของ saved CSV เป็น snapshot ณ วันที่สร้างไฟล์; หลัง ingestion ใหม่ต้องรัน pipeline และตรวจ coverage ซ้ำก่อนใช้ตัวเลขเป็นเกณฑ์ตัดสินใจ
-
-## 11. เทียบกฎปัจจุบันกับแนวทางที่จะปรับเมื่อได้รับอนุมัติ
-
-| เรื่อง | Cleaning pipeline ปัจจุบัน | แนวทางแก้ที่เสนอ | สิ่งที่ต้องยืนยันก่อนลงมือ |
-| :--- | :--- | :--- | :--- |
-| FRED missing | `clean_macro_indicators()` เติมทุก series โดยไม่จำกัดความเก่า แล้วลบ leading NaN | เก็บ original value และ missing/imputed flag; daily ใช้ calendar และ maximum staleness เฉพาะกรณี; monthly/weekly ใช้กฎของตัวเอง; DGS20 ช่วงยาวคง missing | ขอบเขต carry ที่ยอมรับได้ต่อ series และการจัดการวันหยุด |
-| Monthly macro | `merge_asof` จาก observation date วันที่ 1 ของเดือน | เพิ่ม `available_at`/vintage และ join ตามวันข้อมูลพร้อมใช้; อาจใช้ lag ชั่วคราวที่ระบุ assumption ชัด | Historical release calendar หรือแหล่งข้อมูล point-in-time |
-| Weekly COT | `merge_asof` จาก report date และเติมตัวเลข null เป็น 0 | จับคู่ตาม publication/available date, จำกัดอายุค่า และรักษา missing เป็น missing | วัน/เวลาประกาศจริง, holiday delays และเวลาตัดสินใจเทรด |
-| Weekly stress | รวมใน daily mapping แล้ว `ffill()` master ทั้งตาราง | แยกเป็น weekly feature มี observation/available date และ age | วันเผยแพร่และ maximum age ที่ใช้ได้ |
-| Cross-source calendar | Gold เป็น base, left join วันเดียวกัน แล้ว `master.ffill()` ทุกคอลัมน์ | ใช้ปฏิทินรายตลาดและราย instrument; ติด flag source absent / source missing / carried; จำกัดการ carry ราย feature; คำนวณ return ตามนิยามวันที่มีราคาเทรดจริง | ความหมายของ daily return, เวลาตัดสินใจ และตลาดที่ถือว่าเปิดในแต่ละวัน |
-| Market price | ลบ close <= 0 และเขียน high/low ทับด้วย extrema | รักษาราคาดิบกับ quality flag; review OHLC ราย instrument; กำหนด negative-price policy เฉพาะสินทรัพย์ | จะใช้ close, adjusted close หรือ continuous futures อย่างไร |
-| Volume | บางจุด `.fillna(0)` และใช้ volume ใน master จาก raw | แยก zero, missing, unavailable และ not applicable; ตัด volume feature ของ index ที่ไม่มีความหมาย | volume definition ของแต่ละ ticker/แหล่ง |
-| Master lineage | Clean 3 ตารางก่อน แต่ master อ่าน raw ใหม่ | ให้ master ใช้ standardized/validated layer เดียวกัน หรือแชร์ transformation เดียว; เพิ่ม reconciliation test | เลือก policy ของ negative WTI และ OHLC ที่จะใช้ทั้งสอง output |
-| Modeling window | Master มี pre-history null จำนวนมาก แม้คำอธิบายระบุ zero NaNs | เลือกช่วงที่ feature พร้อมตามโจทย์ หรือเลือก feature subset ให้ได้ประวัติยาวขึ้น; รายงาน completeness หลังเลือก | target, forecast horizon และ feature ที่จำเป็นจริง |
-
-ลำดับการแก้ที่แนะนำ: (1) กำหนด target/เวลาตัดสินใจและข้อมูลที่มี ณ เวลานั้น, (2) แก้ release alignment ของ monthly/weekly, (3) กำหนดกฎ missing และ staleness รายกลุ่ม, (4) ทำ market cleaning กับ master ให้ใช้ policy เดียวกัน, (5) เลือก feature window และเพิ่ม validation/report ก่อน EDA/modeling
-
-เอกสารนี้เป็นข้อเสนอเพื่อ review; ยังไม่ได้เปลี่ยน cleaning pipeline ปัจจุบัน
-
-## 12. Snapshot, ปีที่วิเคราะห์ได้ และการเลือกชุด feature
-
-Notebook section 14–15 เพิ่ม audit เรื่องวันที่ดึงข้อมูลและ coverage รายปีจาก raw จริง: ไฟล์ที่ตรวจมี `ingested_at` เหมือนกันทุก observation ภายในไฟล์ โดยชุดนี้ดึงราว `2026-09-20 17:11–17:12 UTC`; gold raw จบ `2026-09-18`, COT จบ `2026-09-15` และ CPI จบ observation month `2026-08-01` การดึงย้อนหลังในวันเดียวกัน **ไม่ใช่** เวลาที่ observation แต่ละแถวเผยแพร่ และไม่ใช่หลักฐานว่า series ต่าง frequency ต้องจบวันเดียวกัน รายงาน freshness ควรใช้ snapshot time + ความถี่ + publication calendar แยกกัน ไม่ใช้เพียง `max(date)` เทียบกับวันนี้
-
-ภาพ heatmap ใน notebook แสดงสัดส่วนวันที่ series daily มี **ค่าจริงใน raw** บน gold calendar แยกรายปี ขอบเขตสี 0–100% จึงเผยทั้งช่วงก่อน source เริ่มและวันไม่มีค่า แต่ไม่ได้พิสูจน์ว่า observation นั้นพร้อมใช้ก่อนเวลาตัดสินใจซื้อขาย Weekly/monthly audit นับ report/observation จริงแทนการนับค่าที่ carry บน gold dates: ปี 2025 CPI และ UNRATE มีค่า 11 เดือน (จากช่องว่างเดือนตุลาคมที่พบก่อนหน้า), PCE และ M2 มี 12 เดือน; ปี 2026 ยังเป็นปีไม่ครบ โดย weekly COT/STLFSI4 มี 37 observations และ monthly แต่ละชุดมี 7–8 observations ตาม series ตารางชุด feature ต่อไปนี้วัดเพียง non-null ใน **saved master ปัจจุบัน** ไม่ใช่ point-in-time-safe modeling window:
-
-| Feature bundle ใน notebook | Non-null gold dates | วันแรก | Calendar years ที่ปรากฏ |
-| :--- | ---: | :--- | ---: |
-| Gold + S&P 500 + Treasury 2Y/10Y | 6,538 | 2000-08-30 | 27 |
-| ข้างต้น + real yield | 5,957 | 2003-01-02 | 24 |
-| ข้างต้น + Brent | 4,816 | 2007-07-30 | 20 |
-| ข้างต้น + COT net | 2,192 | 2018-01-02 | 9 |
-| ทุก 31 features ใน saved master | 756 | 2023-09-19 | 4 |
-
-All-feature window มี 73 วันในปี 2023, 252 วันในปี 2024, 252 วันในปี 2025 และ 179 วันในปี 2026 ถึง 18 กันยายน จึงไม่ควรตีความว่าเป็นข้อมูลเต็มสี่ปีหรือพอสำหรับ model ทุกประเภท แม้ bundle หลักมีประวัติ 27 calendar years ก็ยังอาจรั่วข้อมูล macro ผ่าน observation-date join และ daily close ผ่าน cutoff ที่ไม่ชัด ควรเลือก feature subset หลังตั้ง target/horizon และวัดประวัติใหม่ภายใต้กฎ availability ที่ถูกต้อง; แยก train/validation/test ตามเวลาและพิจารณาช่วง regime เปลี่ยนโดยไม่แอบเลือกช่วงจากผล test
-
-## 13. ตลาดเปิด/ปิด, early close และเวลาใช้ข้อมูล
-
-Notebook section 16 พบ **6 gold raw dates ที่ไม่มี S&P 500 raw row**: `2001-09-14`, `2006-09-04`, `2007-01-02`, `2023-11-23`, `2025-01-09`, `2025-07-04` ขณะที่ saved master ให้ `sp500_return_1d = 0` ทั้ง 6 วันหลัง `ffill()` นี่คือ **artificial flat return จากการ carry ราคา** ไม่ใช่หลักฐานว่า S&P 500 ซื้อขายแล้วราคาไม่เปลี่ยน ตัวอย่าง 2025-01-09 เป็นวันปิดตลาดหุ้นสหรัฐฯ แบบพิเศษ; บางวันที่ gold มี bar แต่ S&P ไม่มีอาจเป็นวันหยุดปกติ, special closure หรือ vendor/source gap ต้องตรวจเหตุผลรายวันก่อนติดสถานะ ข้อมูล ES, WTI และ VIX ก็มี/ไม่มี row ไม่พร้อมกัน จึงห้ามใช้ปฏิทิน NYSE หรือ Gold เดียวทับทุก instrument
-
-ทั้ง 10 yfinance raw files มี local `timestamp` เป็น `00:00:00` ครบทุกแถวและมี UTC offset 2 แบบตาม DST; `date`/`timestamp` ในชุดนี้จึงเป็น **bar/session label** ไม่ใช่เวลาปิด bar, เวลาที่ vendor ส่ง หรือเวลาที่เทรดได้ ควรตรวจ metadata ของ ticker/source รวมถึง contract roll และ adjusted/unadjusted price ก่อนใช้ราคาข้ามปี
-
-กฎที่เสนอให้ตัดสินใจก่อนแก้ pipeline:
-
-| กรณี | แนวทางข้อมูลสำหรับ gold-date feature | เหตุผล/สถานะที่ควรบันทึก |
+| คอลัมน์ใน raw FRED ทั้ง 3 ไฟล์ | dtype สำหรับ EDA | เหตุผล/เงื่อนไข |
 | :--- | :--- | :--- |
-| ตลาดต้นทางเปิดและมี bar ที่ปิดแล้วก่อน decision cutoff | ใช้ observation ล่าสุดที่ `available_at_utc <= decision_at_utc`; สร้าง return บน **วันซื้อขายจริงของสินทรัพย์นั้น** แล้วค่อย align เข้าปฏิทิน gold | `observed`, source session date, bar end, value age |
-| Gold เปิด แต่ NYSE/VIX หรือสินทรัพย์อื่นปิด | คง close ล่าสุดได้เฉพาะ feature แบบ *last known level* ถ้ากำหนด maximum age ไว้; ให้ return ของสินทรัพย์ที่ปิดเป็น `NaN` / not applicable ไม่ใช่ 0; ห้ามนับเป็น observation ใหม่ | `market_closed`, `carried`, age; ไม่เติม volume เป็น 0 โดยปริยาย |
-| วันตลาดเปิดแต่ raw ไม่มี row หรือมี row ค่าเสีย | แยก `vendor_gap` กับ `invalid_value`; ตรวจ vendor/ปฏิทินก่อนใช้ fallback, จำกัด age และ flag | ห้ามสรุปว่าเป็น holiday จาก weekday หรือจากการไม่มี row อย่างเดียว |
-| Early close / session ย่อ | ใช้เวลา **ปิดจริงของวันและผลิตภัณฑ์นั้น**; ถ้า cutoff ก่อน bar ปิด ต้องใช้ bar ก่อนหน้า | `early_close`, session end, vendor available time; ระวัง DST |
-| Gold ปิด แต่ตลาดอื่นเปิด | ไม่มีแถวใน gold-base master ตามนิยามปัจจุบัน; เก็บ event/observation ใน source table เพื่อให้มีผลใน gold session ถัดไปหลัง availability | อย่าทิ้งข้อมูลต้นทางหรือกำหนดว่าเป็น missing ของ gold โดยอัตโนมัติ |
-| Monthly/weekly macro และ COT | Align ตาม historical publication/availability time และ vintage; เลือก latest known ภายใน cutoff, จำกัด staleness ตามความถี่ | observation period/report date ไม่ใช่ release time |
+| `date` | `datetime64[ns]` | วัน observation; CPI มี grain รายเดือนแม้ใช้ dtype วัน |
+| `value` | `float32` พร้อม `NaN` | แปลง `.`/ช่องว่างเป็น null **ก่อน** cast; ห้ามทำ missing ให้เป็น 0; ถ้าต้องรักษาค่าทศนิยมต้นทางมากกว่า memory ใช้ `float64` |
+| `symbol` | `category` | ระบุ series 3 ค่าเมื่อรวมไฟล์ |
+| `source` | `category` | ค่า `fred` ซ้ำทุกแถว; ยังต้อง validate ก่อนลดรูป |
+| `ingested_at` | `datetime64[ns, UTC]` | metadata ระดับ snapshot หลังตรวจว่าไฟล์มีค่าเดียว |
 
-NYSE ระบุ normal core session 09:30–16:00 Eastern และ early-close/holiday แยกต่างหาก ขณะที่ CME ระบุ schedule ตามผลิตภัณฑ์และเปลี่ยนแปลงได้ ดังนั้นต้องใช้ venue/product calendar ที่ระบุ version และ exception ไม่ใช่เพียง `weekday < 5` หรือกฎ `+3 days` ตายตัว แหล่งตรวจ: [NYSE hours and holidays](https://www.nyse.com/trade/hours-calendars), [CME holiday/trading hours](https://www.cmegroup.com/trading-hours.html) และ [NYSE special closure 2025-01-09](https://www.nyse.com/publicdocs/nyse/markets/american-options/rule-interpretations/2025/National_Day_of_Mourning_20250102.pdf)
-
-CFTC ระบุโดยทั่วไป COT อ้างอิงวันอังคารและออกวันศุกร์ 15:30 Eastern แต่ holiday เปลี่ยนกำหนดได้; ขณะเดียวกัน CFTC ระบุว่าหน้าเว็บมี release dates ย้อนหลังเพียงช่วงจำกัด จึง **ยังไม่ควรอ้างว่าเรามี historical release calendar ครบ** ([CFTC COT FAQ](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm)) FRED รองรับแนวคิด real-time period/vintage เพื่อทบทวนค่าที่ทราบ ณ เวลานั้น แต่ raw CSV ปัจจุบันไม่มี vintage/release field และต้องตรวจความครอบคลุมของข้อมูลที่ดึงได้จริงก่อนอ้างว่า backtest ป้องกัน revisions แล้ว ([FRED real-time periods](https://fred.stlouisfed.org/docs/api/fred/realtime_period.html), [FRED observations API](https://fred.stlouisfed.org/docs/api/fred/series_observations.html))
-
-## 14. Database ปัจจุบัน: ใช้ทำ DE ได้ แต่ยังไม่เก็บ point-in-time lineage
-
-ตรวจจาก DDL และ loader ใน `src/quant/data/pipeline/db_loader.py` (ยัง **ไม่ได้ยืนยัน live PostgreSQL schema**):
-
-| ตาราง | คีย์/ข้อมูลปัจจุบัน | สิ่งที่ขาดสำหรับข้อเสนอ cleaning/EDA/modeling |
+| คอลัมน์ใน raw COT | dtype สำหรับ EDA | เหตุผล/เงื่อนไข |
 | :--- | :--- | :--- |
-| `market_prices` | `(symbol, trade_date)` และ OHLCV | session/bar-end UTC, venue/product calendar, adjustment/roll method, closure/quality flags, source snapshot |
-| `macro_indicators` | `(series_id, obs_date)` และ value เดียว | release/available time, vintage/realtime range, original vs imputed value, age, missing reason; PK ปัจจุบันทับ revision |
-| `cot_positioning` | `(commodity, report_date)` และ position | published/available time, holiday delay, report revision, missing policy |
-| `quant_daily_features` | `trade_date` เป็น PK และ `updated_at` | decision cutoff, feature-set/policy version, run/snapshot ID, source-observation lineage, quality flags/age; upsert ทับค่าของ version เดิม |
+| `date` | `datetime64[ns]` | report/observation date รายสัปดาห์ ไม่ใช่ verified release time |
+| `market_name` | `category` | รอบนี้มีชื่อเดียว |
+| `open_interest` | `int32` | จำนวน contracts; ช่วงที่พบ 326,052–796,883 |
+| `noncomm_long` | `int32` | จำนวนเต็ม ไม่มี null ใน snapshot |
+| `noncomm_short` | `int32` | เช่นเดียวกัน |
+| `noncomm_spread` | `int32` | เช่นเดียวกัน |
+| `comm_long` | `int32` | เช่นเดียวกัน |
+| `comm_short` | `int32` | เช่นเดียวกัน |
+| `reportable_long` | `int32` | เช่นเดียวกัน |
+| `reportable_short` | `int32` | เช่นเดียวกัน |
+| `nonreportable_long` | `int32` | เช่นเดียวกัน |
+| `nonreportable_short` | `int32` | เช่นเดียวกัน |
+| `net_speculative_position` | `int32` แบบมีเครื่องหมาย | อาจติดลบ (ต่ำสุด -38,175); ห้ามใช้ unsigned integer; ตรวจเทียบ long−short |
+| `symbol` | `category` | ค่า `GOLD_COT` ซ้ำ |
+| `source` | `category` | ค่า `cftc` ซ้ำ |
+| `ingested_at` | `datetime64[ns, UTC]` | metadata ระดับ snapshot หลัง validation |
 
-`load_table()` ใช้ staging + upsert เท่านั้น; หากกฎใหม่ตัดแถวเดิมออก แถวค้างใน DB **ไม่ถูกลบเอง** และ `CREATE TABLE IF NOT EXISTS` ไม่เปลี่ยน schema ของตารางที่มีอยู่ ต้องวาง migration/backfill/reconciliation แบบ transaction พร้อมตรวจ row count และ source-to-feature mapping ก่อน release ใหม่ ไม่ควรแก้ DB ด้วยการล้างข้อมูลเดิมทันที
+Notebook §12 ทดลอง cast สำเนาของทุกคอลัมน์ใน raw 9 ไฟล์โดยยังไม่ตัดคอลัมน์ แล้ววัด `DataFrame.memory_usage(deep=True)` เทียบกับ pandas dtype inference ของ §2: **34.38 MiB → 4.50 MiB** (ลดประมาณ **86.9%**). เป็น RAM ใน pandas ไม่ใช่ขนาด CSV; baseline ที่บังคับอ่านเป็น string เป็นคนละกรณี. ค่า float32 มี absolute rounding error สูงสุด `0.000234375` ใน snapshot นี้ จึงยังใช้ `float64` ในชั้นคำนวณหลักจนกว่าจะกำหนด precision tolerance
 
-ข้อเสนอเป็นสองชั้นเพื่อไม่ทำ warehouse ปัจจุบันพัง: (1) คง 4 ตารางเดิมสำหรับ exploration/compatibility, เพิ่ม raw snapshot/run metadata และตาราง observation-version ที่เก็บ `obs_date`, `available_at_utc`, `ingested_at_utc`, vintage/source, original value, status; (2) สร้าง feature run/lineage ที่อ้าง `trade_date`, `decision_at_utc`, policy version, source observation/version, age และ imputation flags แล้วเผยแพร่ current-view ให้ consumer เดิม ตารางกว้างตัวเดียวที่มีแต่ `trade_date` ใช้เป็น exploratory snapshot ได้ แต่ไม่ควรถูกเรียกว่า point-in-time-safe backtest จนกว่าจะทำข้างต้น
+ก่อน cast ให้ตรวจ invalid token ด้วย `errors="raise"`, แยก source null ตามกฎเดิม, ยืนยันช่วงค่า/จำนวนเต็ม/ไม่ล้น dtype และตรวจ key/date อีกครั้ง หากจำนวนเต็มมี null ใน snapshot ใหม่ให้ใช้ pandas nullable `Int32`/`Int64` ตามช่วงค่า ไม่ปล่อยให้กลายเป็น `float64` หรือเติมศูนย์เพื่อบังคับ dtype คอลัมน์ที่ไม่ใช้จริง เช่น `dividends`, `stock_splits`, `timestamp` ที่ซ้ำ instant หรือ `ingested_at` ที่คงที่ต่อไฟล์ จะลด memory ได้อีกใน clean layer **หลัง** ตรวจเงื่อนไข แต่ raw ต้องคงไว้สำหรับ audit หากต้องการรักษา schema ข้ามการบันทึก/อ่าน ควรใช้ Parquet หรือกำหนด `dtype`/`parse_dates` ตอนอ่าน CSV อีกครั้ง
 
-## 15. แผนแก้ตามลำดับและ decision gate
+## 3. กฎการคลีนที่ทำอยู่จริงใน pipeline
 
-1. ระบุโจทย์ prediction: target ของ gold คืออะไร, forecast horizon, เวลาตัดสินใจซื้อขาย (พร้อม timezone), ราคาไหนเป็น completed bar/label และจะใช้ gold session เป็น base หรือไม่
-2. เก็บ/ตรวจ version ของปฏิทิน NYSE, CME product และ exception/early close; เทียบกับ raw presence โดยแยก venue closure, unexpected source gap และ pre-history; อย่าลบ raw
-3. หา historical `available_at` และ vintage ของ COT/FRED เท่าที่พิสูจน์ได้; หากหาไม่ได้ ให้แยก exploratory feature จาก backtest-safe feature หรือทำ lag scenario พร้อม disclaimer ไม่อ้างว่า leakage-free
-4. กำหนด cleaning policy ราย instrument/frequency และ maximum staleness, preserve original, เพิ่ม flags; สร้าง return ก่อน calendar alignment และทำ clean market/master ให้ใช้ validated source เดียวกัน
-5. เลือก feature bundle ที่ได้ช่วงข้อมูลเหมาะกับโจทย์; ทำ data quality tests (closure vs gap, freshness, max age, duplicate key, negative/zero/OHLC, no future available_at, reconciliation, stale DB rows) และทดสอบ split ตามเวลา
-6. ออกแบบ DB migration/versioning + backfill ที่ตรวจนับได้ แล้วค่อยปรับ pipeline และ warehouse **หลังได้รับความเห็นชอบ**; ตรวจผล notebook และ EDA อีกครั้งก่อน modeling
+| ชั้น / สิ่งที่ตรวจ | กฎปัจจุบัน | ทำไม / ข้อจำกัด |
+| :--- | :--- | :--- |
+| Raw validation | รายชื่อ `*_raw.csv` ต้องตรง catalog ทั้ง 9 ไฟล์พอดี ไม่มีไฟล์เก่าค้าง, required columns, ไม่ว่าง, วัน parse ได้และไม่ซ้ำใน series, `symbol`/`source` ตรง; ตัวเลขที่ไม่ใช่ null token ต้อง parse ได้และ finite; จำนวนสัญญาเป็นจำนวนเต็ม; ตรวจ native cadence ของ DFF/DFII10/CPI/COT | หยุด pipeline เมื่อ inventory/schema/key/source หรือแถวตามความถี่ต้นทางผิด ไม่แอบแทนตัวเลขผิดด้วย median |
+| Market long table | รักษา OHLCV ต้นทาง; ราคาปิดไม่เป็นบวกถูก flag `invalid_close`; ตรวจ `ohlc_valid`, แยก `volume_status` เป็น zero/missing/negative/not-applicable; แปลง UTC session-label เป็นเวลาไทย | ไม่ปรับ high/low เพื่อบังคับ consistency และไม่ใช้ volume ศูนย์เป็นข้อมูลเดียวกันทุกสินทรัพย์; market long table ยังเก็บแถวที่ OHLC flag ไม่ผ่าน |
+| FRED long table | parse `.`/ช่องว่างเป็น source null; คงทุก observation row โดย `value=NaN`, `value_status=source_missing` เมื่อค่าต้นทางว่าง มิฉะนั้น `observed`; `source_obs_date=obs_date`; ไม่ส่ง `age_days` ที่เป็น 0 ทุกแถว; บันทึก audit เพิ่ม | แถว CPI ต.ค. 2025 ยังอยู่แต่ไม่มีตัวเลข ไม่แอบใช้ Sep เป็นค่า official ของ Oct; audit เก็บวันที่ก่อน/หลังและอายุ gap แยกต่างหาก |
+| COT long table | ตรวจ schema/วันที่/จำนวนเต็ม แล้วคำนวณ `net_speculative_position=noncomm_long−noncomm_short`; ปฏิเสธแถวที่สมการ net/open-interest ไม่สมดุล | Notebook ไม่พบ mismatch ใน snapshot นี้; ให้ accounting check เป็น validation gate ก่อนเข้า DB |
+| Gold-session wide EDA | คำนวณ gold return จาก native gold sessions; ราคาตลาดอื่นใช้ค่าตรงวันถ้ามี มิฉะนั้นใช้ราคาปิด **ล่าสุดที่มีจริง** เฉพาะแถวที่ไม่มี source session, มี observation ถัดไปยืนยันว่าไม่ใช่ขอบ snapshot และอายุ ≤3 วัน; เก็บ `<feature>_obs_date`, `_age_days`, `_is_carried` | ราคาของวันปิดไม่ถูกแต่งขึ้น: คอลัมน์ราคาตลาดอื่นใน wide หมายถึง latest-known close; `sp500_return_1d` บนวันปิดหมายถึง return ของ S&P session ล่าสุด ไม่ใช่ผลตอบแทน 0 ของวันนั้น; flag/บันทึก 202 market as-of uses |
+| Outlier review ใน wide | คำนวณ Tukey 1.5×IQR จาก gold native-session returns ภายใน 10 ปี; ติด `unresolved` ให้วันที่เป็น candidate และเก็บจำนวนใน manifest | ไม่ลบหรือปรับราคาสุดโต่งอัตโนมัติ; threshold เป็น descriptive EDA ไม่ใช่ feature ที่ปลอด leakage สำหรับ backtest |
+| DFF/DFII10 ใน wide EDA | exact observation ถ้ามี; ถ้าเป็น source-null แถวเดี่ยวภายใน snapshot ใช้ค่าจริงก่อนหน้าอายุ ≤3 วันสำหรับทั้งสอง series ตามช่วง 1–3 วันที่ EDA พบ; ไม่มีค่าทันขอบท้ายให้กันวันออกพร้อมเหตุผล | DFII10 110 source-null **ไม่ถูกเติมใน macro** แต่ 85 วันทองใน wide ใช้ latest-known yield; cap เป็นกฎ feature ไม่ใช่หลักฐานว่าค่าที่ carry เป็น yield จริงของวันนั้น |
+| CPI ใน wide EDA | ใช้ observation **ที่มีค่าจริงล่าสุด** ตามวันที่อ้างอิง ไม่เกิน 2 observation months; คำนวณ month lag ภายในเพื่อบังคับ cap แต่ไม่ส่งคอลัมน์ `cpi_observation_month_lag`; คง `cpi_obs_date`, `cpi_age_days` และ flag `skipped_null_period` | เดือน ต.ค. 2025 ไม่มีค่า official; `cpi_is_carried=23` หมายถึง 23 gold dates ที่ข้ามเดือน null ใน wide ไม่ใช่ CPI ที่วัดใหม่ ไม่ใช้ Nov ย้อนเติม Oct |
+| Output/audit | เลือกปลายช่วงจาก gold date ล่าสุดที่ผ่านกฎ daily-source edge, นับถอย 10 ปีแล้วครอป 4 ตาราง; เมื่อไม่มีค่าที่ใช้ได้จึง exclude พร้อมเหตุผล; ยอม null เฉพาะ `macro.value` ที่มี status `source_missing`; wide/market/COT ยัง 0 null | `macro_source_missing.csv` แสดง 111 source-null, `market_asof_uses.csv` แสดง 202 ครั้งที่ใช้ close ก่อนหน้า, exclusions ภายในช่วงว่าง; raw ไม่ถูกแก้ และ wide ยังไม่รับประกัน point-in-time |
 
-สิ่งที่ต้องตัดสินจากผู้ใช้ก่อนแก้จริง: **target/horizon และ decision cutoff**, ต้องการ feature bundle ยาวหรือทุก 31 features, และยอมรับ feature ที่ไม่มี historical release/vintage ในงาน EDA เท่านั้นหรือจะหา source เพิ่มสำหรับ backtest
+ผลรันที่ตรวจหลังเผยแพร่: `cleaned_market_prices.csv` **12,703 แถว/0 null**, `cleaned_macro_indicators.csv` **6,381/111 null เฉพาะ value**, `cleaned_cot_positioning.csv` **522/0**, `quant_daily_features.csv` **2,581/0**. Gold sessions ในหน้าต่างครบ 2,581 วัน; 70 วันที่เคยถูกตัดกลับมาอยู่ใน wide โดยไม่มีราคาวันตลาดปิดที่แต่งขึ้น และไม่มี exclusion ภายในหน้าต่าง `2026-09-25` อยู่นอกปลายหน้าต่างเพราะ DFF/DFII10 ยังไม่มาถึง ดู [macro source-missing audit](../../cleaned/quality/macro_source_missing.csv), [market as-of audit](../../cleaned/quality/market_asof_uses.csv), [gold-date exclusions](../../cleaned/quality/quant_daily_features_exclusions.csv) และ SHA-256 ใน manifest ล่าสุด
 
-## 16. ข้อสรุป
+## 4. จะจัดการ missing ตาม daily / weekly / monthly อย่างไร
 
-Missing ใน raw data ส่วนใหญ่มีรูปแบบที่สัมพันธ์กับปฏิทินตลาดและประวัติของแต่ละ series แต่ EDA ยังพบความเสี่ยงที่กระทบ modeling มากกว่า missing count เพียงอย่างเดียว: วันสังเกตข้อมูลถูกใช้แทนวันเผยแพร่, การ carry ค่าเก่าข้ามช่วงยาว, master อ่าน raw ต่างจาก clean market และ feature history ของแต่ละกลุ่มเริ่มไม่พร้อมกัน
+หลักคือ **แยก “ไม่มีแถวเพราะปฏิทิน”, “มีแถวแต่ source null”, “ยังไม่เริ่มเก็บ”, และ “snapshot ยังมาไม่ถึง”** ก่อนเลือกกฎ เป้าหมาย 0 null ใช้กับ gold-session wide ไม่ใช่ source-clean macro: (1) คง source-null row ใน macro ด้วย `value=NaN` และ audit, (2) ใช้ค่าจริงล่าสุดใน gold-session feature พร้อม source date/age/flag และจำกัดอายุ, (3) กันเฉพาะวันที่ไม่มี feature ที่ใช้ได้ออกจาก wide โดยไม่ลบแถว raw/long, (4) ไม่เติม 0, median, ค่าถัดไป หรือ `ffill()` ไร้ขอบเขต Raw ยังเก็บช่องว่างดั้งเดิม
 
-ลำดับที่เหมาะสมคือ:
+- **Daily market:** เลือก gold trading sessions เท่านั้น; หากตลาดอื่นไม่มี row ตรงวันและมีค่าก่อนหน้าอายุ ≤3 วันพร้อม observation ภายหลังยืนยันว่าไม่ใช่ขอบ snapshot ให้ wide ใช้ close ของ session ก่อนหน้าเป็น last-known feature พร้อมวันที่/อายุ/flag และ audit แยก หากมี row แต่ close ผิด ไม่ carry ทับโดยไม่ตรวจ; ไม่มีการสร้าง 0 return ของวันตลาดปิด วันซึ่งทองปิดไม่ต้องสร้างแถว all-null
+- **Daily FRED:** long macro คง source-null 110 DFII10 ในสิบปีเป็นแถว `value=NaN` และบันทึก audit. Wide ใช้ latest-known yield สำหรับช่องว่าง source row เดี่ยวอายุ ≤3 วัน; รอบนี้ใช้ 85 วันทอง (รวมวันที่เคยถูกตัด) DFF raw มีค่าในทุกวันในหน้าต่าง; ถ้า snapshot ใหม่มี source-null แถวเดี่ยวใช้ prior อายุ ≤3 วันพร้อม flag; gap ยาว/ไม่มี prior/ขอบ snapshot ให้กันวันออก ไม่แอบใช้ค่าถัดไป
+- **Monthly CPI:** long macro คงแถว ต.ค. 2025 แต่ `value=NaN`, `value_status=source_missing`; raw/audit ยังบอกเดือนที่ขาด Wide ใช้ค่า Sep 2025 เป็น **latest observed CPI ตาม observation date** เฉพาะเมื่อ month lag ≤2 พร้อม flag ข้ามเดือน null; ไม่เรียกว่า CPI ต.ค. และไม่เอา Nov ย้อนเติม ก่อนใช้พยากรณ์ต้องจัดแนวตามวันเผยแพร่จริง—เช่น Sep 2025 เพิ่งเผยแพร่ 24 ต.ค. 2025 ไม่ใช่ 1 ก.ย. [BLS](https://www.bls.gov/cpi/additional-resources/2025-federal-government-shutdown-impact-cpi-faq.htm)
+- **Weekly COT:** ตอนนี้อยู่ใน long table แยก **ยังไม่รวมใน `quant_daily_features.csv`** แม้มีค่าครบใน native weekly rows การจะใส่รายวันต้องรู้ publication/available date จริง แล้ว as-of join เฉพาะหลังเผยแพร่และกำหนด max age ตามรอบรายงาน; ห้ามถือ `report_date` (วันอ้างอิง) เป็นวันตลาดรู้ค่า ปัจจุบันยัง **ไม่มีกฎ carry COT ลง daily wide**
+- **Outlier/OHLC:** ไม่ใช่ missing โดยนิยาม แยกคิว review/quality flag จาก imputation; หาก OHLC ใช้ทำ target หรือ feature ต้องตัดสินใจเป็นรายกรณีหรือใช้ close-only พร้อมข้อจำกัด ไม่แก้ high/low แบบไม่มีหลักฐาน
 
-```text
-Raw profiling and cadence review
-    -> define observation and availability time
-    -> choose feature set and research window
-    -> group-specific cleaning with provenance flags
-    -> reconcile clean tables with master features
-    -> validate completeness and staleness
-    -> EDA on prepared features
-    -> time-aware modeling
-```
+ผลที่ได้คือ macro long คง 111 source-null rows อย่างซื่อสัตย์ ส่วน wide/market/COT ยัง 0 null โดย **ไม่ต้องลบ 70 gold sessions ภายในหน้าต่าง** และไม่สร้าง official observation ที่ไม่มีจริง ตัวเลขบางตัวใน wide คือ latest-known feature ไม่ใช่ค่าวัดใหม่ในวันนั้น; คำว่า null-free ของ wide จึงเป็นผลของ schema/policy ไม่ใช่หลักฐานว่า point-in-time ถูกต้อง วันหยุดที่ไม่มี raw row ไม่ใช่ null ที่ต้องสร้างแถวใหม่
 
-ควรตัดสินใจเรื่อง release alignment และ feature window ก่อนปรับ pipeline แล้วจึงกำหนดกฎเฉพาะสำหรับ `DGS20`, `CPIAUCSL`/`UNRATE`, COT, market OHLC และ volume ตามผลข้างต้น
+Post-clean audit จากการรันล่าสุดด้วย policy `observation_date_eda_v6_compact_macro_and_wide_10y`: macro มี 7 คอลัมน์และ 111 null เฉพาะ `value`; wide มี 45 คอลัมน์/0 null, 2,581 วันเท่ากับ gold sessions ในหน้าต่างและ exclusion 0. Raw 10-year gold return IQR พบ 121 candidates และ wide ติด `outlier_review_status=unresolved` **121** วัน. Market as-of audit มี 202 ครั้งใน 70 unique dates (`^GSPC` 68, `^VIX` 66, `DX-Y.NYB` 68); นี่คือการ reuse ค่า session ล่าสุดอย่างเปิดเผย ไม่ใช่การวัดราคาของวันตลาดปิด
+
+## 5. เลือกช่วง 9–10 ปีที่ครบได้หรือไม่
+
+**ได้ และ pipeline ทำแล้ว** หากนิยาม wide ว่าทองมีราคาจริงทุกวัน และตลาดอื่น/FRED มีค่าตรงวันหรือ latest-known ที่ผ่าน cap โดยไม่บังคับ COT Pipeline นับถอยจาก **วันล่าสุดที่ผ่านกฎ 2026-09-24** ไม่ใช่จาก raw gold ล่าสุด 2026-09-25 หรือวันที่รันเครื่อง เพื่อไม่ให้ snapshot edge ถูกเติมเงียบ ๆ
+
+| ทางเลือก | cutoff ปฏิทินถึง 2026-09-24 | วันซื้อขายทองแรกที่อยู่ในช่วง | candidate gold sessions | retained ครบค่า | วันที่ถูกตัดในช่วง |
+| :--- | :--- | :--- | ---: | ---: | :--- |
+| ย้อน 10 ปี (pipeline ปัจจุบัน) | 2016-09-24 | 2016-09-26 | 2,581 | **2,581**, null 0 | 0 วัน; 70 วันเดิมใช้ market as-of |
+| ย้อน 9 ปี (subset ของ output) | 2017-09-24 | 2017-09-25 | 2,324 | **2,324**, null 0 | 0 วันใน snapshot นี้ |
+
+Notebook §11 ตรวจ raw ทุกคอลัมน์ซ้ำในช่วง 10 ปี: XAUUSD/XAGUSD มี 2,581 แถวต่อไฟล์, GSPC 2,513, VIX 2,515, DXY 2,513, DFII10 2,609, DFF 3,653, CPI 119 เดือน, COT 522 สัปดาห์. ทุกชุดมี duplicate date/full row, invalid date, wrong symbol/source และ numeric parse failure = **0**; source-null cells เหลือ DFII10 **110**, CPI **1**. Gold-session wide รุ่นใหม่ครอบคลุม **2,581/2,581 = 100%** ของ candidate sessions ในหน้าต่าง; การครบนี้หมายถึงใช้ last-known feature ตามกฎ ไม่ใช่ราคาจริงตรงวันของทุกตลาด. §11 ยังวัด min/p01/Q1/median/mean/Q3/p99/max/std ทุก numeric field ในช่วงนี้และ pair-count ของความสัมพันธ์บนวันเดียวกัน
+
+### 5.1 ค่ากลางและช่วงค่าเฉพาะสิบปี (raw ก่อนเติมค่า)
+
+| ตัวแปรและหน่วยต้นทาง | valid rows | min | median | max |
+| :--- | ---: | ---: | ---: | ---: |
+| Gold close (USD/troy oz) | 2,581 | 1,128.164 | 1,809.900 | 5,418.545 |
+| Silver close (USD/troy oz) | 2,581 | 11.986 | 22.804 | 116.850 |
+| S&P 500 close (index points) | 2,513 | 2,085.180 | 3,969.610 | 7,798.990 |
+| VIX close (index points) | 2,515 | 9.140 | 16.930 | 82.690 |
+| DXY close (index points) | 2,513 | 88.590 | 98.370 | 114.110 |
+| DFII10 (percent) | 2,499 | -1.190 | 0.740 | 2.850 |
+| DFF (percent) | 3,653 | 0.040 | 2.180 | 5.330 |
+| CPIAUCSL (index) | 118 | 241.741 | 273.293 | 334.131 |
+| COT open interest (contracts) | 522 | 326,052 | 489,302 | 796,883 |
+| COT net speculative position (contracts) | 522 | -38,175 | 193,684 | 353,649 |
+
+Notebook ยังรายงาน p01/Q1/mean/Q3/p99/std ของ **ทุก** numeric field ไม่ใช่เฉพาะตัวแปรในตารางนี้ ตัวเลขใช้หน่วยต่างกันจึงเทียบระดับกันตรง ๆ ไม่ได้ และเป็นค่า raw ที่ยังไม่ได้เติม source null. ตัวอย่าง S&P median ตลอดประวัติ 1927–2026 เท่ากับ 103.940 แต่ median ในสิบปีเท่ากับ 3,969.610; จึงไม่สมเหตุผลที่จะใช้ median ทั้งประวัติเติมราคาตลาดรายวันหรืออธิบายตลาดช่วงวิจัย
+
+### 5.2 ความครอบคลุมและความสัมพันธ์หลังเลือกช่วง
+
+เทียบกับ gold 2,581 sessions, จำนวนวันที่ **ไม่มีค่าจริงตรงวัน** แยกตาม raw daily source คือ S&P 500 68, VIX 66, DXY 68, DFII10 85, DFF 0. จำนวนเหล่านี้ซ้อนวันกันได้และไม่ใช่ 70 วันที่เคยถูกตัดแบบบวกตรง ๆ; DFII10 มีทั้ง source-null row และวันที่ gold เปิดแต่ Treasury ไม่มี observation. CPI/COT เป็น monthly/weekly จึง **ไม่คาดหวัง** ให้มีค่าตรงทุกวันทอง. แถว 10 ปีทุกไฟล์ไม่มี duplicate/full-row duplicate/invalid date/source mismatch และ FRED ยังมี native rows ครบตาม daily weekday/monthly cadence แม้บาง `value` ว่าง
+
+Correlation บน exact observation dates ในสิบปี: gold–silver daily return `r=0.782` (2,581 คู่), gold–DXY `r=-0.447` (2,513 คู่), gold–การเปลี่ยน DFII10 `r=-0.352` (2,496 คู่), S&P–VIX daily return `r=-0.711` (2,513 คู่), gold–การเปลี่ยน DFF `r=-0.011` (2,581 คู่). Pair count ต่างกันเพราะปฏิทินและ source null; association ที่แรงขึ้น/อ่อนลงเมื่อเทียบ full history แสดงความไวต่อช่วงเวลาที่เลือก ไม่ใช่เหตุผลให้เดาค่าของ series ที่ขาดจากอีก series หนึ่ง
+
+ใช้ **10-year lookback 2016-09-24 ถึง 2026-09-24** (แถว gold แรกจริง 2016-09-26) เพื่อมีตัวอย่างมากกว่า 9 ปีและครอบคลุมหลายสภาวะตลาด ในขั้น map ใช้ observation ก่อน cutoff เป็น seed ได้เมื่อจำเป็น เช่น CPI `2016-09-01` สำหรับ gold วันที่ `2016-09-26`, แล้วครอป CSV ทั้ง 4 ที่เผยแพร่ให้อยู่ในหน้าต่าง; provenance ยังคงบอก source date จริง เมื่อ ingest ใหม่ pipeline จะคำนวณปลายช่วงและ cutoff ใหม่และตรวจ null/count อีกครั้ง
+
+**COT มี raw history ครอบคลุมช่วง 10 ปีแล้ว:** archive ปัจจุบันเริ่ม `2015-01-06` และ cleaned COT ที่ crop ตาม window เริ่ม `2016-09-27` ถึง `2026-09-22`. อย่างไรก็ตาม COT ยังควรแยกเป็น weekly analysis/source-clean table จนกว่าจะมี verified release/available time; ไม่ควรสร้าง daily rows หรือเติมย้อนหลังนอกช่วงที่ archive มีจริง
+
+## 6. สิ่งที่ยังต้องตัดสินใจก่อนใช้เป็น model/backtest
+
+1. กำหนด target, forecast horizon และเวลาตัดสินใจ (ก่อน/หลัง market close) ให้ชัด; session label ใน raw ยังไม่ใช่ bar-end timestamp
+2. หา historical release/available timestamps และ vintage สำหรับ FRED/COT; `availability_mode=exploratory_observation_date_aligned_not_pit` ปัจจุบันจึงใช้วิเคราะห์/สอนเรื่อง data quality ได้ แต่ **ยังไม่ใช่ point-in-time-safe model dataset** โดยเฉพาะ CPI ที่ monthly observation date เป็นวันที่ 1 ของเดือน
+3. ตรวจความหมาย adjusted close, OHLC ที่ flag ผิด และวัน outlier สำคัญก่อนใช้เป็น feature/target; Spot Gold ที่ใช้อยู่ไม่ใช่ futures ที่ต้อง rollover
+4. ถ้าจะรวม COT หรือเปลี่ยนชุด feature ให้คำนวณ overlap, staleness, retained-row count และ null audit ใหม่; อย่าใช้ตัวเลข 2,581 แถวอ้างว่า “ครบทุก 9 raw sources ในวันเดียวกัน” เพราะ market as-of ใช้ค่าก่อนหน้าและ COT ยังไม่ได้อยู่ใน daily wide
+5. แยก train/validation/test ตามเวลา และเลือกช่วงโดยความพร้อมใช้ข้อมูลกับโจทย์วิจัย ไม่เลือกย้อนหลังจากผลทดสอบที่ดีที่สุด
+
+เอกสารนี้สรุปสิ่งที่ **pipeline ทำแล้ว** กับ **ข้อเสนอสำหรับขั้น model** แยกกัน และสอดคล้องกับ notebook ที่รันบน raw snapshot เดียวกัน การใช้ alignment ตาม observation date ใน EDA เป็นข้อจำกัดที่ต้องรายงาน ไม่ใช่ข้อสรุปว่าข้อมูลนั้นทราบได้จริง ณ วันซื้อขาย
+
+## 7. เชื่อมกับข้อกำหนด Project DS-DN Description 2569
+
+Data Requirements: มีข้อมูลจริง 4 provider/9 series, บอกวิธีดึง, grain, หน่วย, ช่วงเวลาและข้อจำกัด; **license/สิทธิ์เผยแพร่ซ้ำยังต้องตรวจจากผู้ให้บริการ** เพราะ raw CSV ไม่บันทึกเงื่อนไขนี้. Data Quality: notebook §3–8 และ §11 ตรวจ completeness, validity, uniqueness, consistency, timeliness และ accounting/OHLC เป็น accuracy proxy พร้อมกฎ Q1–Q8; ไม่อ้างว่าพิสูจน์ค่าตลาดจริงจากภายนอกแล้ว. EDA: distribution, missing, temporal pattern, outlier, relationships และช่วง 10 ปีครบใน notebook. Data Engineering: ingestion script, clean 4 ตาราง, manifest/audits และ PostgreSQL loader ครอบคลุม ingestion/cleaning/transformation/integration/storage; ต้องสาธิตรันซ้ำและยืนยัน DB จริง. ส่วนคำถามวิจัย, baseline model, time-split evaluation, error analysis และ interpretation เชิงพยากรณ์ยังเป็นงานขั้น Data Science ไม่ใช่ผลของ raw EDA นี้
+
+ตำแหน่งผลวิเคราะห์จาก notebook ทุกส่วนในเอกสารนี้:
+
+| Notebook section | สิ่งที่นำมาใช้ตัดสินใจ | เอกสารนี้ |
+| :--- | :--- | :--- |
+| §1–2 setup, catalog, inventory/info/examples/provenance | ยืนยัน 9 ไฟล์, shape, hash, grain, วิธีดึงและข้อจำกัด | §1 และ §2.1 |
+| §3–4 missing/statistics/keys | source null 255, min/median/max, duplicate/parse failure | §2 |
+| §5 coverage/cadence | แยก native row, วันตลาดปิดและ same-date overlap | §1, §4–5 |
+| §6 distribution/outlier/temporal | return IQR เป็นคิว review; volume zero ตาม symbol และความผันผวนเปลี่ยนตามปี | §2–3 |
+| §7–8 FRED/COT/accounting/quality rules | source-null audit, bounded last-known feature, COT balance, Q1–Q8 และความเสี่ยงจาก report date | §2–4 |
+| §9–10 daily/monthly/weekly relationships | ดู correlation พร้อม grain/pair count แต่ไม่ใช้เป็นสูตรเติมค่า | §2 และ §5.2 |
+| §11 raw 10-year recheck | ทุกฟิลด์/คีย์/สถิติ/วันขาด/outlier/retention ในช่วงที่จะใช้จริง | §5 |
+| §12 dtypes/memory | ทดลอง downcast สำเนาและวัด precision/RAM | §2.1 |
+| §13–14 decisions/project brief | กฎคลีนที่ทำจริง, สิ่งที่ยังไม่เป็น PIT และข้อกำหนดโปรเจคที่ยังรอ | §3–4 และ §6–7 |

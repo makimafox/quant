@@ -108,6 +108,15 @@ class TradingViewSource(BaseDataSource):
         ]
         df = df[cols].sort_values("date").reset_index(drop=True)
 
+        if symbol in ("XAUUSD", "XAGUSD"):
+            volume = pd.to_numeric(df["volume"], errors="coerce")
+            if (df.empty or volume.isna().any() or not np.isfinite(volume).all()
+                    or volume.lt(0).any() or not volume.gt(0).any()):
+                raise ValueError(
+                    f"{exchange}:{symbol} returned missing, invalid, or all-zero spot volume; "
+                    "raw CSV was not saved"
+                )
+
         total_rows = len(df)
         min_date = str(df["date"].min()) if not df.empty else None
         max_date = str(df["date"].max()) if not df.empty else None

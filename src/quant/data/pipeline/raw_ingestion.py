@@ -76,7 +76,7 @@ class RawIngestionPipeline:
 
     @staticmethod
     def _sanitize_symbol(symbol: str) -> str:
-        """Convert ticker symbols with special chars like 'GC=F' or '^GSPC' into safe file names."""
+        """Convert ticker symbols with special characters into safe file names."""
         return symbol.replace("=", "_").replace("^", "").replace("/", "_").replace(".", "_")
 
     @staticmethod
@@ -92,6 +92,7 @@ class RawIngestionPipeline:
         source: Optional[BaseDataSource] = None,
         period: str = "max",
         interval: str = "1d",
+        start_year: Optional[int] = None,
         save_csv: bool = True,
     ) -> RawDataResult:
         """Ingest raw data for a single symbol and save to disk atomically."""
@@ -99,7 +100,12 @@ class RawIngestionPipeline:
             source = self.sources.get("yfinance", YFinanceSource())
 
         print(f"[{source.source_name}] Ingesting raw data for symbol: {symbol} (period={period}, interval={interval})...")
-        result = source.fetch_raw(symbol=symbol, period=period, interval=interval)
+        fetch_kwargs = {"symbol": symbol, "period": period, "interval": interval}
+        if start_year is not None:
+            if source.source_name != "cftc":
+                raise ValueError("start_year is only supported by the CFTC source")
+            fetch_kwargs["start_year"] = start_year
+        result = source.fetch_raw(**fetch_kwargs)
 
         safe_name = self._sanitize_symbol(symbol)
         csv_path = self.output_dir / f"{safe_name}_raw.csv"
@@ -114,6 +120,7 @@ class RawIngestionPipeline:
         self,
         source_filter: Optional[str] = None,
         skip_existing: bool = False,
+        cftc_start_year: int = 2015,
         max_retries: int = 2,
         retry_delay_seconds: float = 2.0,
     ) -> List[Dict]:
@@ -180,7 +187,10 @@ class RawIngestionPipeline:
             for attempt in range(1, max_retries + 1):
                 start_t = time.time()
                 try:
-                    raw_res = source_instance.fetch_raw(symbol=symbol)
+                    fetch_kwargs = {"symbol": symbol}
+                    if src_name == "cftc":
+                        fetch_kwargs["start_year"] = cftc_start_year
+                    raw_res = source_instance.fetch_raw(**fetch_kwargs)
                     self._atomic_save_csv(raw_res.data, csv_path)
                     elapsed = time.time() - start_t
                     file_size_kb = csv_path.stat().st_size / 1024
@@ -253,13 +263,15 @@ class RawIngestionPipeline:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Raw Data Ingestion Pipeline for Quant Research")
-    parser.add_argument("--all", action="store_true", help="Ingest all 27+ series from catalog")
+    parser.add_argument("--all", action="store_true", help="Ingest all 9 core series from catalog")
     parser.add_argument("--source", type=str, default=None, choices=["yfinance", "tradingview", "fred", "cftc"],
                         help="Ingest all series from a specific source")
     parser.add_argument("--symbol", type=str, default=None,
                         help="Ingest a specific symbol")
     parser.add_argument("--skip-existing", action="store_true",
                         help="Skip series whose CSV file already exists")
+    parser.add_argument("--cot-start-year", type=int, default=2015,
+                        help="Earliest CFTC archive year for GOLD_COT (default: 2015)")
     parser.add_argument("--max-retries", type=int, default=2,
                         help="Max retry attempts for failed downloads (default: 2)")
     parser.add_argument("--strict", action="store_true",
@@ -270,11 +282,13 @@ def main() -> None:
 
     if args.symbol:
         src = pipeline.sources.get(args.source or "yfinance")
-        pipeline.ingest_symbol(symbol=args.symbol, source=src, save_csv=True)
+        start_year = args.cot_start_year if (args.source or "yfinance").lower() == "cftc" else None
+        pipeline.ingest_symbol(symbol=args.symbol, source=src, start_year=start_year, save_csv=True)
     elif args.all or args.source:
         results = pipeline.ingest_catalog(
             source_filter=args.source,
             skip_existing=args.skip_existing,
+            cftc_start_year=args.cot_start_year,
             max_retries=args.max_retries,
         )
         failures = sum(1 for r in results if r["status"] not in ["SUCCESS", "SKIPPED"])
@@ -284,6 +298,7 @@ def main() -> None:
     else:
         results = pipeline.ingest_catalog(
             skip_existing=args.skip_existing,
+            cftc_start_year=args.cot_start_year,
             max_retries=args.max_retries,
         )
         failures = sum(1 for r in results if r["status"] not in ["SUCCESS", "SKIPPED"])

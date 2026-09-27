@@ -1,7 +1,19 @@
 # DE cleaning policy, validation, and implementation spec
 
-**Implementation status (local raw snapshot, 2026-09-27): CLEAN and the four-table warehouse
-migration have been run and checked.** The first part retains measurements of the *previous*
+> **Archive — not the current cleaning contract.** This document records the older 32-source
+> design and historical validation. The current `re-ingestion` pipeline uses 9 raw sources,
+> preserved macro source-null rows, bounded last-known features on gold sessions, a dynamic ten-year
+> window, and 0 nulls in the gold-session wide/market/COT CSVs (macro `value` may be null). Use
+> [current pre-clean analysis](../raw/raw_data_profiling/pre_clean_raw_data_analysis.md),
+> [cleaning pipeline summary](cleaning_pipeline_summary.md), the code in
+> `src/quant/data/pipeline/clean_pipeline.py`, and `cleaned/quality/clean_run_manifest.json`
+> for the active rules and counts. Claims below about the 32-source dataset, complete-case
+> market filtering or older 32-source counts do not describe the current implementation.
+
+**Historical implementation status (earlier local snapshot): CLEAN and a four-table warehouse
+migration were run and checked then; the current 2026-09-27 CSVs were re-cleaned. The local
+PostgreSQL warehouse initially contained the older 32-source schema; it was backed up and its
+four active tables were migrated to the current 9-source contract.** The first part retains measurements of the *previous*
 pipeline as a historical baseline; §14–16 describe the implemented rules and verification.
 Baseline counts must not be confused with current output counts or PIT-safe model results.
 
@@ -69,7 +81,7 @@ available at the intended decision time. `src/quant/models/` is an empty stub. S
 | `LOW_FREQUENCY` | `clean_pipeline.py:41-45` | 5 series joined by `_align_observation` |
 | `_align_observation()` | `clean_pipeline.py:160-177` | as-of backward join; line 176 nulls on age > cap |
 | COT join | `clean_pipeline.py:206-211` | aligned on `report_date` |
-| `CFTCSource.start_year` | `src/quant/data/sources/cftc_fetch.py:46` | `2018` |
+| `CFTCSource.start_year` | `src/quant/data/sources/cftc_fetch.py:46` | `2015` |
 | FRED endpoint | `src/quant/data/sources/fred_fetch.py:60` | `?id=<ID>` only, no date parameters |
 
 **A structural fact that drives much of §14:** the 7 series in `DAILY_FRED` are joined by a plain
@@ -605,14 +617,14 @@ The same correction applies to the COT group within the wide table:
 These two optional blocks look similar in the wide table — both are mostly null — but the causes are
 opposite and the policy differs accordingly.
 
-### 12.1 COT: the code is the reason, and the fix is known
+### 12.1 COT: archive coverage and current implementation
 
-`GOLD_COT_raw.csv` currently holds 455 rows, 2018-01-02 to 2026-09-15. The reason is a default in
-the source class:
+`GOLD_COT_raw.csv` currently holds 612 rows, `2015-01-06` to `2026-09-22`. The active source
+default is now 2015 and the ingestion catalog passes the configurable `--cot-start-year` value:
 
 ```python
 # src/quant/data/sources/cftc_fetch.py:46
-start_year: int = 2018
+start_year: int = 2015
 ```
 
 The CFTC publishes annual archives much further back and they are reachable:
@@ -621,17 +633,12 @@ The CFTC publishes annual archives much further back and they are reachable:
 https://www.cftc.gov/files/dea/history/deacot{year}.zip
 ```
 
-Years 2005, 2010, 2012, 2015, 2017 and 2018 all return HTTP 200. The 2010-2017 archives contain
-52-53 gold rows each, and the 2015 archive's 129-column header parses against the existing field
-list at `cftc_fetch.py:92-105`. **COT is not limited to 8.7 years because the data is unavailable —
-it is limited because a default parameter says so.** Within the ten-year window this accounts for
-334 of 2,526 window rows being null (13.2%) — every one of them before the 2018-01-02 start.
-
-Lowering `start_year` to 2010 would give a buffer before the 2016-08-31 window start. This is a
-useful **separate INGEST enhancement**, not a prerequisite for this CLEAN rebuild: it requires
-source defaults, archive parsing across every affected year, validation, and re-ingestion. Even
-with historical coverage, report dates are not publication timestamps. COT stays out of the
-zero-null EDA wide table for now.
+The 2015 archive and subsequent annual archives are reachable and parse into the existing Gold
+contract fields. The current ten-year clean window contains 522 COT reports (`2016-09-27` to
+`2026-09-22`), with no null cells. Historical coverage is therefore sufficient for the selected
+window, but report dates are not publication timestamps. COT stays in its weekly source-clean
+table and out of the zero-null daily EDA wide table until a verified release/available-time rule
+is available.
 
 ### 12.2 Credit spreads: the source will not go back, so the data must be optional
 

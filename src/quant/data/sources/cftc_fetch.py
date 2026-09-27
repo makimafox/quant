@@ -3,7 +3,7 @@
 Fetches weekly COT reports for Gold Futures from CFTC public archive.
 
 Usage as CLI:
-    python -m quant.data.sources.cftc_fetch --start-year 2018
+    python -m quant.data.sources.cftc_fetch --start-year 2015
 
 Usage as module:
     from quant.data.sources.cftc_fetch import CFTCSource
@@ -43,7 +43,7 @@ class CFTCSource(BaseDataSource):
         end_date: Optional[str] = None,
         period: str = "max",
         interval: str = "1wk",
-        start_year: int = 2018,
+        start_year: int = 2015,
     ) -> RawDataResult:
         """Fetch raw COT report data for Gold from CFTC.
 
@@ -53,7 +53,7 @@ class CFTCSource(BaseDataSource):
             end_date: Optional end date 'YYYY-MM-DD'.
             period: Ignored for CFTC.
             interval: Native weekly frequency.
-            start_year: Earliest year to pull annual archives from (default 2018).
+            start_year: Earliest year to pull annual archives from (default 2015).
 
         Returns:
             RawDataResult containing DataFrame and metadata.
@@ -178,8 +178,8 @@ def _print_summary(result: RawDataResult, csv_path: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Fetch CFTC Gold Commitments of Traders (COT) report data")
-    parser.add_argument("--start-year", type=int, default=2018,
-                        help="Starting year for historical archives (default: 2018)")
+    parser.add_argument("--start-year", type=int, default=2015,
+                        help="Starting year for historical archives (default: 2015)")
     args = parser.parse_args()
 
     from quant.data.pipeline.raw_ingestion import RawIngestionPipeline
@@ -188,6 +188,7 @@ def main() -> None:
     result = pipeline.ingest_symbol(
         symbol="GOLD_COT",
         source=CFTCSource(),
+        start_year=args.start_year,
         save_csv=True,
     )
 

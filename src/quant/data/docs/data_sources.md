@@ -36,7 +36,7 @@ PostgreSQL Warehouse: 4 Actively Loaded Tables
 | **ราคา Spot & ตลาด (TradingView + yfinance)** | 5 (`XAUUSD`, `XAGUSD`, `^GSPC`, `^VIX`, `DX-Y.NYB`) | `cleaned_market_prices.csv` | `market_prices` | Long Table: `(symbol, trade_date)` |
 | **เศรษฐกิจมหภาค (FRED)** | 3 (`DFII10`, `DFF`, `CPIAUCSL`) | `cleaned_macro_indicators.csv` | `macro_indicators` | Long Table: `(series_id, obs_date)` |
 | **COT ทองคำ (CFTC)** | 1 (`GOLD_COT`) | `cleaned_cot_positioning.csv` | `cot_positioning` | Weekly Table: `(commodity, report_date)` |
-| **Master Daily Features** | รวม 9 รายการเป็นฟีเจอร์รายวัน | `quant_daily_features.csv` | `quant_daily_features` | Wide Table: `trade_date` (Complete-case 2,527 แถว) |
+| **Daily EDA Features** | ราคาตลาด 5 ชุด + FRED 3 ชุด; COT แยกตาราง | `quant_daily_features.csv` | `quant_daily_features` | Wide Table: `trade_date` (2,581 gold sessions, bounded as-of features) |
 
 
 ---
@@ -47,7 +47,7 @@ PostgreSQL Warehouse: 4 Actively Loaded Tables
 
 | # | Ticker | ชื่อข้อมูล | ความถี่ | บทบาท / กลไกทางเศรษฐศาสตร์ (Mechanics) | Raw File |
 | :-: | :--- | :--- | :-: | :--- | :--- |
-| 1 | **`XAUUSD`** | Spot Gold (OANDA Feed) | Daily | **Target & Own Momentum:** ราคาทองคำแท่งทันที (Spot Gold) ปิดแท่ง 17:00 น. NY เวลามาตรฐานสากล ไม่มีวันหมดอายุ ไม่มีปัญหา Rollover | `XAUUSD_raw.csv` |
+| 1 | **`XAUUSD`** | Spot Gold (OANDA Feed) | Daily | **Candidate target & own momentum:** ราคาทองคำ spot ไม่มี futures rollover; raw มี session date/timestamp แต่ยังไม่ยืนยันเวลา bar close หรือเวลาที่ราคาใช้ได้จริง | `XAUUSD_raw.csv` |
 | 2 | **`XAGUSD`** | Spot Silver (OANDA Feed) | Daily | **Precious Metals Peer:** โลหะมีค่าคู่แฝดในตลาด Spot (Gold/Silver Ratio, อุปสงค์อุตสาหกรรม) ไม่มีปัญหา Rollover | `XAGUSD_raw.csv` |
 
 ### 1.2 yfinance (3 Series: Market Indices & Currency)
@@ -78,42 +78,31 @@ PostgreSQL Warehouse: 4 Actively Loaded Tables
 
 ### Stage 1: Ingestion (`raw_ingestion.py`)
 - อ่านรายชื่อ 9 series จาก `CATALOG`
-- เรียก Source Fetcher (`yfinance_fetch`, `fred_fetch`, `cftc_fetch`)
+- เรียก Source Fetcher (`tradingview_fetch`, `yfinance_fetch`, `fred_fetch`, `cftc_fetch`)
 - บันทึกไฟล์ CSV ลง `src/quant/data/raw/` แบบ Atomic write พร้อม Retry mechanism
 
 ### Stage 2: Cleaning & Validation (`clean_pipeline.py`)
 - **`market_prices`**: แปลงเป็นรูปแบบ `(symbol, trade_date)` พร้อมตรวจความถูกต้องของ OHLC และบันทึก `price_status`, `ohlc_valid`, `volume_status`
-- **`macro_indicators`**: แปลงเป็น long table `(series_id, obs_date)` โดยคงค่า Missing ดั้งเดิมของ FRED ไว้ครบถ้วน (`value_status = 'source_missing'`)
+- **`macro_indicators`**: แปลงเป็น long table `(series_id, obs_date)` และคง native observation rows ทั้งหมด; source-null 110 DFII10 + 1 CPI ในสิบปีมี `value=NaN`, `value_status=source_missing` ใน macro clean และอยู่ใน `quality/macro_source_missing.csv` ด้วย ไม่สร้างค่าจริงปลอมสำหรับวัน/เดือนที่ขาด
 - **`cot_positioning`**: คำนวณ `net_speculative_position = noncomm_long - noncomm_short` และจัดเก็บสถานะสถานะสัญญา
 - **`quant_daily_features`**: รวมฟีเจอร์รายวันโดยยึดปฏิทินของ Spot Gold (`XAUUSD`) เป็นแกนหลัก:
-  - Daily market closes & 1-day returns: `gold_close`, `silver_close`, `sp500_close`, `vix_close`, `dxy_close`, `gold_return_1d`, `sp500_return_1d`
-  - Daily Macro: `fed_funds_rate` (exact date match), `real_yield_10y` (bounded carry สูงสุด 5 วัน ในวันหยุดตลาดบอนด์ SIFMA)
-  - Monthly Macro: `cpi` (ดึง observation ล่าสุด lag ≤ 2 เดือน พร้อมบันทึก `_obs_date`, `_age_days`, `_skipped_null_period`, `_observation_month_lag`)
-  - คัดกรองวันหยุด/ข้อมูลไม่สมบูรณ์ 4 วันออกไปยัง `cleaned/quality/quant_daily_features_exclusions.csv` เพื่อให้ได้ complete-case EDA table ที่ไม่มี Null แม้แต่ช่องเดียว (2,527 วัน ครอบคลุม 10 ปีเต็ม)
+  - Gold close/return ต้องมาจาก gold session จริง; `silver_close`, `sp500_close`, `vix_close`, `dxy_close` และ `sp500_return_1d` เป็นค่าจาก session ล่าสุดอายุ ≤3 วันเมื่อไม่มี row ตรงวัน พร้อม `<feature>_obs_date`, `_age_days`, `_is_carried`, `_availability_status`; ตรวจรายการใน `quality/market_asof_uses.csv`
+  - Daily Macro: `fed_funds_rate` และ `real_yield_10y` ใช้ค่า observed ตรงวัน หรือ prior ที่มีจริงเฉพาะ source-null แถวเดี่ยวอายุ ≤3 วันตามหลักฐาน EDA; ไม่เติม macro long table
+  - Monthly Macro: `cpi` ใช้ observation ล่าสุดที่มีจริง lag ≤2 เดือน พร้อม `_obs_date`, `_age_days`, `_skipped_null_period`; pipeline คำนวณและตรวจ month lag ภายในแต่ไม่ส่ง `_observation_month_lag` ใน CSV; ไม่มี CPI official เดือน ต.ค. 2025
+  - คำนวณปลายช่วงจาก gold date ล่าสุดที่ผ่านกฎข้อมูล, ครอป cleaned ทั้ง 4 ตารางย้อนหลัง 10 ปี; ใน snapshot นี้ gold sessions 2,581 วันถูกเก็บครบใน wide ที่มี 0 null และ exclusions ภายในช่วง 0 วัน; macro clean มี 111 source-null `value`
 
 ### Stage 3: Warehouse Load (`db_loader.py`)
 - โหลดข้อมูลจาก 4 Cleaned CSVs ขึ้น PostgreSQL Warehouse (`quant_warehouse`) อย่างปลอดภัยผ่าน Transaction Staging & Atomic Swap
 
 ---
 
-## 3. การแบ่งข้อมูลเวลาสำหรับการเทรน (Time-Series Splitting Validation)
+## 3. ช่วงเวลาและข้อจำกัดก่อนทำโมเดล
 
-ชุดข้อมูล `quant_daily_features` มีจำนวน **2,522 วันทำการ (Trading Sessions)** เริ่มตั้งแต่วันที่ **2016-08-31 ถึง 2026-09-18** (ครอบคลุม 10 ปีเต็ม) โดยแต่ละปีมีประมาณ 250–253 วันทำการอย่างสม่ำเสมอ
+`quant_daily_features` ใช้หน้าต่างย้อนหลัง 10 ปีแบบ dynamic โดยอิงวัน Spot Gold ล่าสุดที่ผ่าน bounded-as-of gate; ทั้ง 4 cleaned CSV ถูก crop ให้อยู่ในช่วงเดียวกัน แต่ macro clean คง source-null เฉพาะ `value` ส่วนอีก 3 CSV ต้องไม่มี null. Raw COT เริ่ม `2015-01-06` จึงครอบคลุมหน้าต่าง 10 ปีปัจจุบัน แต่ยังไม่ได้ถูกเติมหรือ map เข้า daily wide เพราะเป็น weekly report และ report date ไม่ใช่ verified release time. ช่วงวันที่และจำนวนแถวจริงให้อ้างอิง `clean_run_manifest.json`
 
-### แนวทางการแบ่งชุดข้อมูล (Recommended Splits)
+ยังไม่ควรกำหนด train/validation/test dates คงที่หรืออ้างว่า backtest ปลอด leakage จนกว่าจะระบุ target, forecast horizon, เวลาปิด bar และ historical publication/vintage ของ FRED/COT ค่า as-of ใน wide มี provenance แต่ observation date ยังไม่ใช่วันเผยแพร่จริง
 
-1. **Chronological Train / Validation / Test Split (มาตรฐาน Time-series ห้ามสับแถว):**
-   - **Training Set (70%):** 2016-08-31 ถึง 2023-08-31 (~1,765 วันทำการ / ~7 ปี)
-     - ครอบคลุมหลายภาวะตลาด: ตลาดดอกเบี้ยต่ำ, วิกฤต COVID-19 (2020), ยุคเงินเฟ้อพุ่งและขึ้นดอกเบี้ยแรง (2022-2023)
-   - **Validation Set (15%):** 2023-09-01 ถึง 2025-03-31 (~378 วันทำการ / ~1.5 ปี)
-     - ใช้ปรับ Hyperparameters และทดสอบ Early Stopping ในช่วงที่ดอกเบี้ยทรงตัวสูง
-   - **Out-of-Sample Test Set (15%):** 2025-04-01 ถึง 2026-09-25 (~379 วันทำการ / ~1.5 ปี)
-     - ประเมินผลในสภาวะตลาดปัจจุบัน (Modern Regime / Gold Bull Run)
-
-2. **Walk-Forward Cross Validation (Sliding / Expanding Window):**
-   - **Window Size:** Window Lookback 30–60 วันทำการ (1.5 ถึง 3 เดือน) สำหรับ Sequence input (LSTM / Transformer / TCN)
-   - **Prediction Horizon:** $t+1$ (1 วัน), $t+2$ (2 วัน), $t+30$ (1 เดือน)
-   - **Embargo / Purging:** เว้นระยะ 2–5 วันทำการระหว่าง Train กับ Val/Test เพื่อป้องกัน Data Leakage จาก Lagged Returns
+ข้อกำหนด PDF โปรเจคให้ระบุ data license/ข้อจำกัดการใช้ด้วย แต่ raw CSV และ catalog ไม่บันทึกเงื่อนไข license ของ TradingView/OANDA, Yahoo Finance, FRED และ CFTC ดังนั้นก่อนส่ง raw data หรือเผยแพร่ซ้ำต้องตรวจ terms ของแต่ละ provider และบันทึกวันที่ตรวจ; อย่าอนุมานสิทธิ์จากการดึง API ได้
 
 ---
 
@@ -124,8 +113,8 @@ PostgreSQL Warehouse: 4 Actively Loaded Tables
 python src/quant/data/pipeline/run_pipeline.py
 
 # รันเฉพาะ Clean ข้อมูลดิบที่มีอยู่แล้ว
-$env:PYTHONPATH="src"; python -m quant.data.pipeline.clean_pipeline
+PYTHONPATH=src .venv/bin/python -m quant.data.pipeline.clean_pipeline
 
 # รันทดสอบ Unit Tests ของ Pipeline
-$env:PYTHONPATH="src"; python -m unittest tests/test_clean_pipeline.py
+PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -q
 ```

@@ -42,31 +42,59 @@ class CleanPipelineContractTests(unittest.TestCase):
             self.assertFalse(frame[key].isna().any().any(), name)
         self.assertEqual(len(list(Path(self.temp.name).glob("*.csv"))), 4)
 
-    def test_fred_missing_is_preserved(self):
+    def test_fred_source_nulls_are_preserved_and_traced(self):
         macro = self.data["macro_indicators"]
         raw_missing = sum(pd.read_csv(RAW / f"{s}_raw.csv")["value"].isna().sum() for s in FRED)
-        self.assertEqual(int(macro["value"].isna().sum()), int(raw_missing))
-        missing = macro.loc[macro["value"].isna()]
-        self.assertTrue(missing["value_status"].eq("source_missing").all())
+        self.assertEqual(int(raw_missing), 255)
+        self.assertEqual(int(macro["value"].isna().sum()), 111)
+        self.assertFalse(macro.drop(columns="value").isna().any().any())
+        self.assertTrue(macro["value"].isna().eq(
+            macro["value_status"].eq("source_missing")).all())
+        self.assertTrue(macro["source_obs_date"].eq(macro["obs_date"]).all())
+        self.assertEqual(len(macro.columns), 7)
+        self.assertNotIn("age_days", macro.columns)
+        self.assertEqual(len(macro), 6381)
         cpi = macro.loc[macro["series_id"].eq("CPIAUCSL") &
                         macro["obs_date"].eq("2025-10-01")]
         self.assertEqual(len(cpi), 1)
-        self.assertTrue(cpi["value"].isna().all())
+        self.assertTrue(pd.isna(cpi.iloc[0]["value"]))
+        self.assertEqual(cpi.iloc[0]["value_status"], "source_missing")
+        audit = pd.read_csv(Path(self.temp.name) / "quality/macro_source_missing.csv")
+        self.assertEqual(audit["series_id"].value_counts().to_dict(),
+                         {"DFII10": 110, "CPIAUCSL": 1})
+        cpi_missing = audit.loc[audit["series_id"].eq("CPIAUCSL")].iloc[0]
+        self.assertEqual(cpi_missing["obs_date"], "2025-10-01")
+        self.assertEqual(cpi_missing["previous_obs_date"], "2025-09-01")
+        self.assertEqual(cpi_missing["next_obs_date"], "2025-11-01")
+        self.assertTrue(audit["source_state"].eq("source_null").all())
+        self.assertTrue(audit["gap_run"].eq(1).all())
+        missing_keys = set(map(tuple, macro.loc[macro["value"].isna(),
+                                          ["series_id", "obs_date"]].to_numpy()))
+        audit_keys = set(map(tuple, audit[["series_id", "obs_date"]].to_numpy()))
+        self.assertEqual(missing_keys, audit_keys)
 
     def test_market_values_and_flags(self):
         market = self.data["market_prices"]
         raw_gold = pd.read_csv(RAW / "XAUUSD_raw.csv")
         gold = market.loc[market["symbol"].eq("XAUUSD")].set_index("trade_date")
-        self.assertEqual(int(gold["volume"].eq(0).sum()), int(raw_gold["volume"].eq(0).sum()))
+        raw_gold_window = raw_gold.loc[raw_gold["date"].between(
+            gold.index.min(), gold.index.max())]
+        self.assertEqual(int(gold["volume"].eq(0).sum()),
+                         int(raw_gold_window["volume"].eq(0).sum()))
         self.assertTrue(gold["ohlc_valid"].all())
         expected_th = pd.to_datetime(raw_gold["timestamp_utc"], utc=True).dt.tz_convert(
             "Asia/Bangkok").dt.strftime("%Y-%m-%dT%H:%M:%S%z")
-        self.assertEqual(gold.loc[raw_gold.iloc[0]["date"], "source_timestamp_th"], expected_th.iloc[0])
+        first_clean_date = gold.index.min()
+        first_raw_row = raw_gold.index[raw_gold["date"].eq(first_clean_date)][0]
+        self.assertEqual(gold.loc[first_clean_date, "source_timestamp_th"],
+                         expected_th.iloc[first_raw_row])
         self.assertTrue(gold["source_timestamp_th"].str.endswith("+0700").all())
 
     def test_cot_exact_raw_values_and_accounting(self):
-        raw = pd.read_csv(RAW / "GOLD_COT_raw.csv").set_index("date")
         clean = self.data["cot_positioning"].set_index("report_date")
+        raw = pd.read_csv(RAW / "GOLD_COT_raw.csv")
+        raw = raw.loc[raw["date"].between(clean.index.min(), clean.index.max())]
+        raw = raw.set_index("date")
         self.assertEqual(len(raw), len(clean))
         numbers = ["open_interest", "noncomm_long", "noncomm_short", "noncomm_spread",
                    "comm_long", "comm_short", "reportable_long", "reportable_short",
@@ -80,20 +108,40 @@ class CleanPipelineContractTests(unittest.TestCase):
         self.assertTrue((clean["open_interest"] ==
                          clean["reportable_short"] + clean["nonreportable_short"]).all())
 
-    def test_wide_is_complete_eda_projection(self):
+    def test_wide_retains_gold_sessions_with_bounded_asof_features(self):
         features = self.data["quant_features"].set_index("trade_date")
         self.assertEqual(len(CORE_MEASUREMENTS), 8)
         self.assertEqual(tuple(self.data["quant_features"].columns), WIDE_COLUMNS)
         self.assertFalse(features.isna().any().any())
-        self.assertGreaterEqual(len(features), 2522)
+        self.assertEqual(len(features), 2581)
+        self.assertEqual(features.index.min(), "2016-09-26")
+        self.assertEqual(features.index.max(), "2026-09-24")
         self.assertTrue(features["feature_status"].eq(
             "exploratory_observation_date_aligned_not_pit").all())
         for column in ("gold_cot_net_spec", "corp_bond_spread", "gold_volume", "yield_curve_10y_2y"):
             self.assertNotIn(column, features)
         excluded = set(self.pipeline.exclusions["trade_date"])
-        self.assertTrue({"2023-11-23", "2025-01-09", "2025-07-04"}.issubset(excluded))
+        self.assertFalse(excluded)
+        self.assertTrue({"2023-11-23", "2025-01-09", "2025-07-04"}.issubset(features.index))
         self.assertTrue(set(features.index).isdisjoint(excluded))
         self.assertTrue(self.pipeline.exclusions["rule_id"].notna().all())
+        raw_gold = pd.read_csv(RAW / "XAUUSD_raw.csv")
+        expected = set(raw_gold.loc[raw_gold["date"].between(
+            "2016-09-24", "2026-09-24"), "date"])
+        self.assertEqual(set(features.index), expected)
+        market_audit = pd.read_csv(Path(self.temp.name) / "quality/market_asof_uses.csv")
+        self.assertEqual(len(market_audit), 202)
+        self.assertEqual(market_audit["trade_date"].nunique(), 70)
+        self.assertTrue(market_audit["age_days"].between(1, 3).all())
+        self.assertTrue((market_audit["source_obs_date"] < market_audit["trade_date"]).all())
+        for record in market_audit.itertuples(index=False):
+            row = features.loc[record.trade_date]
+            self.assertEqual(row[f"{record.feature}_obs_date"], record.source_obs_date)
+            self.assertEqual(row[f"{record.feature}_age_days"], record.age_days)
+            self.assertTrue(row[f"{record.feature}_is_carried"])
+            source = self.data["market_prices"].set_index(["symbol", "trade_date"])
+            self.assertEqual(row[record.feature],
+                             source.loc[(record.symbol, record.source_obs_date), "close"])
 
     def test_monthly_null_period_is_skipped_with_provenance(self):
         features = self.data["quant_features"].set_index("trade_date")
@@ -102,8 +150,15 @@ class CleanPipelineContractTests(unittest.TestCase):
         self.assertEqual(features.loc["2025-10-15", f"{column}_obs_date"], "2025-09-01")
         self.assertEqual(features.loc["2025-10-15", f"{column}_age_days"], 44)
         self.assertTrue(features.loc["2025-10-15", f"{column}_skipped_null_period"])
-        self.assertEqual(features.loc["2025-10-15", f"{column}_observation_month_lag"], 1)
-        self.assertTrue((features["cpi_observation_month_lag"] <= 2).all())
+        self.assertTrue(features.loc["2025-10-15", f"{column}_is_carried"])
+        self.assertNotIn("cpi_observation_month_lag", features.columns)
+        self.assertEqual(len(WIDE_COLUMNS), 45)
+        trade_month = pd.to_datetime(features.index).year * 12 + pd.to_datetime(features.index).month
+        observed = pd.to_datetime(features["cpi_obs_date"])
+        observation_month = observed.dt.year.to_numpy() * 12 + observed.dt.month.to_numpy()
+        month_lag = trade_month - observation_month
+        self.assertEqual(int(month_lag[features.index.get_loc("2025-10-15")]), 1)
+        self.assertTrue(((month_lag >= 0) & (month_lag <= 2)).all())
         fred_status = [f"{col}_availability_status" for col in
                        ("fed_funds_rate", "real_yield_10y", "cpi")]
         self.assertTrue(features[fred_status].eq("unverified_release_time").all().all())
@@ -113,7 +168,7 @@ class CleanPipelineContractTests(unittest.TestCase):
         column = "real_yield_10y"
         carried = features.loc[features[f"{column}_is_carried"]]
         self.assertFalse(carried.empty)
-        self.assertTrue((carried[f"{column}_age_days"] <= 5).all())
+        self.assertTrue(carried[f"{column}_age_days"].between(1, 3).all())
         source = self.data["macro_indicators"].set_index(["series_id", "obs_date"])
         series_id = "DFII10"
         for _, row in carried.iterrows():
@@ -123,6 +178,99 @@ class CleanPipelineContractTests(unittest.TestCase):
         bad = pd.DataFrame({"date": ["2024-01-01", "2024-01-01"], "value": [1, 2]})
         with self.assertRaisesRegex(ValueError, "duplicate"):
             self.pipeline._validate_source(bad, "fixture.csv", ("date", "value"), "date")
+
+    def test_stale_raw_file_rejected(self):
+        with tempfile.TemporaryDirectory() as raw_dir:
+            Path(raw_dir, "OLD_FUTURES_raw.csv").touch()
+            with self.assertRaisesRegex(ValueError, "unexpected.*OLD_FUTURES_raw.csv"):
+                CleanDataPipeline(raw_dir=raw_dir)._require(())
+
+    def test_outlier_review_matches_native_gold_returns(self):
+        wide = self.data["quant_features"].set_index("trade_date")
+        raw_gold = pd.read_csv(RAW / "XAUUSD_raw.csv").sort_values("date")
+        raw_gold["return_1d"] = raw_gold["close"].pct_change(fill_method=None)
+        window = raw_gold.loc[raw_gold["date"].between(
+            wide.index.min(), wide.index.max())]
+        q1, q3 = window["return_1d"].quantile([0.25, 0.75])
+        outlier_dates = set(window.loc[
+            window["return_1d"].lt(q1 - 1.5 * (q3 - q1)) |
+            window["return_1d"].gt(q3 + 1.5 * (q3 - q1)), "date"])
+        self.assertEqual(set(wide.index[wide["outlier_review_status"].eq("unresolved")]),
+                         outlier_dates.intersection(wide.index))
+        self.assertGreater(len(outlier_dates.intersection(wide.index)), 0)
+        self.assertTrue(wide["outlier_review_status"].isin(
+            ("not_flagged", "unresolved")).all())
+
+    def test_native_fred_cadence_rejects_absent_rows(self):
+        for series, dates in (
+            ("DFF", ["2025-01-01", "2025-01-03"]),
+            ("DFII10", ["2025-01-06", "2025-01-08"]),
+            ("CPIAUCSL", ["2025-01-01", "2025-03-01"]),
+        ):
+            with self.subTest(series=series):
+                with self.assertRaisesRegex(ValueError, "native-cadence"):
+                    self.pipeline._validate_fred_cadence(
+                        pd.DataFrame({"obs_date": dates}), series)
+
+    def test_missing_cot_report_week_is_rejected(self):
+        raw_row = pd.read_csv(RAW / "GOLD_COT_raw.csv", nrows=1).iloc[0].to_dict()
+        with tempfile.TemporaryDirectory() as raw_dir:
+            first = dict(raw_row, date="2025-01-07")
+            second = dict(raw_row, date="2025-01-21")
+            pd.DataFrame([first, second]).to_csv(
+                Path(raw_dir) / "GOLD_COT_raw.csv", index=False)
+            with self.assertRaisesRegex(ValueError, "weekly report gap"):
+                CleanDataPipeline(raw_dir=raw_dir).clean_cot_positioning()
+
+    def test_macro_gaps_are_audited_without_inventing_observations(self):
+        for treasury_rows in (
+            [("2025-01-01", "1.0"), ("2025-01-02", "."),
+             ("2025-01-03", "."), ("2025-01-06", "1.1")],
+            [("2025-01-01", "1.0"), ("2025-01-02", ".")],
+        ):
+            with self.subTest(treasury_rows=treasury_rows):
+                with tempfile.TemporaryDirectory() as raw_dir:
+                    fixtures = {
+                        "DFII10": treasury_rows,
+                        "DFF": [("2025-01-01", "4.0")],
+                        "CPIAUCSL": [("2025-01-01", "300.0")],
+                    }
+                    for series, observations in fixtures.items():
+                        pd.DataFrame({
+                            "date": [date for date, _ in observations],
+                            "value": [value for _, value in observations],
+                            "symbol": series, "source": "fred", "ingested_at": "test",
+                        }).to_csv(Path(raw_dir) / f"{series}_raw.csv", index=False)
+                    pipeline = CleanDataPipeline(raw_dir=raw_dir)
+                    clean = pipeline.clean_macro_indicators()
+                    self.assertTrue(clean["value"].isna().eq(
+                        clean["value_status"].eq("source_missing")).all())
+                    missing = pipeline.macro_source_missing.loc[
+                        pipeline.macro_source_missing["series_id"].eq("DFII10")]
+                    self.assertEqual(len(missing), len(treasury_rows) -
+                                     sum(value != "." for _, value in treasury_rows))
+                    self.assertEqual(set(missing["obs_date"]), set(clean.loc[
+                        clean["series_id"].eq("DFII10") & clean["value"].isna(),
+                        "obs_date"]))
+
+    def test_published_tables_are_inside_window_with_only_macro_value_nulls(self):
+        dates = {
+            "market_prices": "trade_date",
+            "macro_indicators": "obs_date",
+            "cot_positioning": "report_date",
+            "quant_features": "trade_date",
+        }
+        for name, column in dates.items():
+            frame = self.data[name]
+            if name == "macro_indicators":
+                self.assertFalse(frame.drop(columns="value").isna().any().any())
+                self.assertTrue(frame["value"].isna().eq(
+                    frame["value_status"].eq("source_missing")).all())
+            else:
+                self.assertFalse(frame.isna().any().any(), name)
+            self.assertGreaterEqual(frame[column].min(), "2016-09-24", name)
+            self.assertLessEqual(frame[column].max(), "2026-09-24", name)
+        self.assertEqual(self.data["cot_positioning"]["report_date"].min(), "2016-09-27")
 
     def test_published_csv_and_manifest_contract(self):
         loader = WarehouseLoader(cleaned_dir=self.temp.name)
@@ -136,10 +284,39 @@ class CleanPipelineContractTests(unittest.TestCase):
             }[filename]]))
         manifest = json.loads((Path(self.temp.name) / "quality/clean_run_manifest.json").read_text())
         self.assertEqual(len(manifest["raw_file_sha256"]), 9)
+        self.assertEqual(manifest["window_start"], "2016-09-24")
+        self.assertEqual(manifest["window_end"], "2026-09-24")
+        self.assertEqual(manifest["outside_window_gold_dates"], ["2026-09-25"])
+        self.assertEqual(manifest["pre_window_seed_obs_dates"]["cpi"], ["2016-09-01"])
+        self.assertEqual(manifest["macro_source_missing_counts"],
+                         {"CPIAUCSL": 1, "DFII10": 110})
+        self.assertEqual(manifest["market_asof_counts"],
+                         {"DX-Y.NYB": 68, "^GSPC": 68, "^VIX": 66})
         self.assertEqual(manifest["candidate_gold_sessions"], len(self.data["quant_features"]) + self.pipeline.exclusions["trade_date"].nunique())
         self.assertEqual(manifest["excluded_gold_dates"], sorted(
             self.pipeline.exclusions["trade_date"].unique()))
         self.assertEqual(manifest["outputs"]["quant_features"]["null_cells"], 0)
+        self.assertEqual(manifest["outputs"]["macro_indicators"]["null_cells"], 111)
+        self.assertTrue(all(item["null_cells"] == 0 for name, item in
+                            manifest["outputs"].items() if name != "macro_indicators"))
+
+    def test_warehouse_rejects_invalid_macro_null_status(self):
+        columns = next(columns for _, table, columns, _ in TABLES
+                       if table == "macro_indicators")
+        key = ("series_id", "obs_date")
+        with tempfile.TemporaryDirectory() as output_dir:
+            path = Path(output_dir) / "cleaned_macro_indicators.csv"
+            for value, status, source in ((None, "observed", "fred"),
+                                          (123.0, "source_missing", "fred"),
+                                          (123.0, "observed", None)):
+                row = self.data["macro_indicators"].loc[
+                    self.data["macro_indicators"]["value"].notna()].head(1).copy()
+                row.loc[:, "value"] = float("nan") if value is None else value
+                row.loc[:, "value_status"] = status
+                row.loc[:, "source"] = source
+                row.to_csv(path, index=False)
+                with self.assertRaisesRegex(ValueError, "source-null contract"):
+                    WarehouseLoader._read_contract(path, columns, key)
 
 
 if __name__ == "__main__":

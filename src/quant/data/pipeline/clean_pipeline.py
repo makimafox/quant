@@ -1,7 +1,8 @@
-"""Validate 9 raw sources and publish four exploratory CLEAN datasets.
+"""Validate nine raw sources and publish four ten-year exploratory datasets.
 
-The daily table uses FRED observation dates. Historical release times and
-vintages are unavailable in these files, so this is not a PIT model view.
+Source-clean macro rows retain source-null observations. The gold-session table
+uses bounded last-known features with provenance, not fabricated observations.
+Historical release times and vintages are unavailable: this is not PIT-safe.
 """
 
 from bisect import bisect_right
@@ -33,17 +34,15 @@ LOW_FREQUENCY = {
     "CPIAUCSL": "cpi",
 }
 TREASURY = ("DFII10",)
-MONTHLY = ("CPIAUCSL",)
-WEEKLY_MAX_AGE_DAYS = 14
-TREASURY_MAX_AGE_DAYS = 5
-EDA_START_DATE = "2016-08-31"
+TREASURY_MAX_AGE_DAYS = 3
+MARKET_MAX_AGE_DAYS = 3
+DFF_MAX_AGE_DAYS = 3
 FEATURE_STATUS = "exploratory_observation_date_aligned_not_pit"
-CLEAN_POLICY_VERSION = "observation_date_eda_v1"
+CLEAN_POLICY_VERSION = "observation_date_eda_v6_compact_macro_and_wide_10y"
 AUDIT_COLUMNS = (
     "trade_date", "failed_columns", "mechanism", "source_series", "source_state",
     "used_obs_date", "age_or_period_lag", "rule_id", "detail",
 )
-OUTLIER_REVIEW_DATES = {"2026-01-26", "2026-01-30"}
 
 
 def _wide_columns():
@@ -51,13 +50,15 @@ def _wide_columns():
                *LOW_FREQUENCY.values(), "gold_return_1d",
                "sp500_return_1d", "gold_volume_status", "gold_ohlc_valid",
                "market_availability_status", "outlier_review_status", "feature_status"]
+    for symbol, feature in MARKET_FEATURES.items():
+        if symbol != "XAUUSD":
+            columns.extend((f"{feature}_obs_date", f"{feature}_age_days",
+                            f"{feature}_is_carried", f"{feature}_availability_status"))
     for feature in (*DAILY_FRED.values(), *LOW_FREQUENCY.values()):
         columns.extend((f"{feature}_obs_date", f"{feature}_age_days",
                         f"{feature}_is_carried", f"{feature}_availability_status"))
     for feature in LOW_FREQUENCY.values():
         columns.append(f"{feature}_skipped_null_period")
-    for series in MONTHLY:
-        columns.append(f"{LOW_FREQUENCY[series]}_observation_month_lag")
     return tuple(columns)
 
 
@@ -72,13 +73,17 @@ class CleanDataPipeline:
         self.raw_dir = Path(raw_dir) if raw_dir else base / "raw"
         self.cleaned_dir = Path(cleaned_dir) if cleaned_dir else base / "cleaned"
         self.market = self.macro = self.cot = self.exclusions = None
+        self.macro_source_missing = self.market_asof_uses = None
+        self.macro_last_dates = {}
 
     def _require(self, files):
         expected = set(files)
         actual = {path.name for path in self.raw_dir.glob("*_raw.csv")}
         missing = expected - actual
-        if missing:
-            raise ValueError(f"Raw inventory missing required files: {sorted(missing)}")
+        unexpected = actual - expected
+        if missing or unexpected:
+            raise ValueError(f"Raw inventory mismatch: missing {sorted(missing)}; "
+                             f"unexpected {sorted(unexpected)}")
 
     @staticmethod
     def _validate_source(df, filename, required, date_col, symbol=None, source=None):
@@ -113,6 +118,23 @@ class CleanDataPipeline:
             return values.astype("Int64")
         return values.astype(float)
 
+    @staticmethod
+    def _validate_fred_cadence(df, series):
+        dates = pd.to_datetime(df["obs_date"])
+        if series == "DFF":
+            expected = pd.date_range(dates.min(), dates.max(), freq="D")
+            actual = pd.DatetimeIndex(dates)
+        elif series == "DFII10":
+            expected = pd.bdate_range(dates.min(), dates.max())
+            actual = pd.DatetimeIndex(dates)
+        else:
+            expected = pd.period_range(dates.min(), dates.max(), freq="M")
+            actual = pd.PeriodIndex(dates, freq="M")
+            if not dates.dt.is_month_start.all():
+                raise ValueError(f"{series}: monthly observation dates must start the month")
+        if not actual.equals(expected):
+            raise ValueError(f"{series}: missing or unexpected native-cadence dates")
+
     def clean_market_prices(self):
         frames = []
         for name, symbol in MARKET.items():
@@ -131,11 +153,9 @@ class CleanDataPipeline:
             for col in ("open", "high", "low", "close", "adj_close"):
                 df[col] = self._numeric(df[col], filename, col)
             df["volume"] = self._numeric(df["volume"], filename, "volume", integer=True)
-            valid_close = np.isfinite(df["close"]) & df["close"].ne(0)
-            if symbol != "CL=F":
-                valid_close &= df["close"] > 0
+            valid_close = np.isfinite(df["close"]) & df["close"].gt(0)
             df["price_status"] = np.where(valid_close, "observed", "invalid_close")
-            # Flag inconsistent OHLC; never fabricate a new high/low. WTI may be negative.
+            # Flag inconsistent OHLC; never fabricate a new high/low.
             df["ohlc_valid"] = (
                 np.isfinite(df[["open", "high", "low", "close"]]).all(axis=1)
                 & df["high"].ge(df[["open", "low", "close"]].max(axis=1))
@@ -157,20 +177,46 @@ class CleanDataPipeline:
         return result
 
     def clean_macro_indicators(self):
-        frames = []
+        frames, source_missing = [], []
         for series in FRED:
             filename = f"{series}_raw.csv"
             df = pd.read_csv(self.raw_dir / filename, dtype=str, keep_default_na=False)
             self._validate_source(df, filename, ("date", "value", "symbol", "source", "ingested_at"),
                                   "date", series, "fred")
             df["obs_date"] = pd.to_datetime(df["date"], errors="coerce").dt.strftime("%Y-%m-%d")
+            df = df.sort_values("obs_date").reset_index(drop=True)
+            self._validate_fred_cadence(df, series)
             df["value"] = self._numeric(df["value"], filename, "value")
+            missing = df["value"].isna()
+            self.macro_last_dates[series] = df["obs_date"].max()
+            previous_date = df["obs_date"].where(~missing).ffill().shift(1)
+            next_date = df["obs_date"].where(~missing).bfill().shift(-1)
+            missing_run = missing.groupby((~missing).cumsum()).cumsum()
+            for index in df.index[missing]:
+                prior = previous_date.loc[index]
+                source_missing.append({
+                    "obs_date": df.at[index, "obs_date"], "series_id": series,
+                    "source_state": "source_null", "previous_obs_date": prior,
+                    "next_obs_date": next_date.loc[index],
+                    "age_days": ((pd.Timestamp(df.at[index, "obs_date"]) -
+                                  pd.Timestamp(prior)).days if pd.notna(prior) else None),
+                    "gap_run": int(missing_run.loc[index]),
+                })
             df["series_id"] = series
-            df["value_status"] = np.where(df["value"].isna(), "source_missing", "observed")
-            frames.append(df[["obs_date", "series_id", "value", "value_status", "source", "ingested_at"]])
+            df["value_status"] = np.where(missing, "source_missing", "observed")
+            df["source_obs_date"] = df["obs_date"]
+            frames.append(df[["obs_date", "series_id", "value", "value_status",
+                              "source", "ingested_at", "source_obs_date"]])
         result = pd.concat(frames, ignore_index=True).sort_values(
             ["series_id", "obs_date"]).reset_index(drop=True)
+        if (result.drop(columns="value").isna().any().any() or
+                not result["value"].isna().eq(result["value_status"].eq("source_missing")).all()):
+            raise ValueError("Macro source-null values and status are inconsistent")
         self.macro = result
+        self.macro_source_missing = pd.DataFrame(
+            source_missing, columns=("obs_date", "series_id", "source_state",
+                                     "previous_obs_date", "next_obs_date", "age_days",
+                                     "gap_run"))
         return result
 
     def clean_cot_positioning(self):
@@ -179,14 +225,29 @@ class CleanDataPipeline:
                               ("date", "open_interest", "noncomm_long", "noncomm_short",
                                "noncomm_spread", "comm_long", "comm_short", "reportable_long",
                                "reportable_short", "nonreportable_long", "nonreportable_short",
-                               "symbol", "source", "ingested_at"), "date", "GOLD_COT", "cftc")
+                               "net_speculative_position", "market_name", "symbol", "source",
+                               "ingested_at"), "date", "GOLD_COT", "cftc")
         df["report_date"] = pd.to_datetime(df["date"], errors="coerce").dt.strftime("%Y-%m-%d")
+        weekly_gaps = pd.to_datetime(df["report_date"]).sort_values().diff().dt.days.dropna()
+        if not weekly_gaps.between(6, 8).all():
+            raise ValueError("GOLD_COT_raw.csv: missing or unexpected weekly report gap")
         df["commodity"] = "GOLD"
         numbers = ["open_interest", "noncomm_long", "noncomm_short", "noncomm_spread",
                    "comm_long", "comm_short", "reportable_long", "reportable_short",
                    "nonreportable_long", "nonreportable_short"]
-        for col in numbers:
+        for col in (*numbers, "net_speculative_position"):
             df[col] = self._numeric(df[col], "GOLD_COT_raw.csv", col, integer=True)
+        if df[[*numbers, "net_speculative_position"]].isna().any().any():
+            raise ValueError("GOLD_COT_raw.csv: missing contract counts")
+        if (df[numbers] < 0).any().any():
+            raise ValueError("GOLD_COT_raw.csv: negative unsigned contract count")
+        accounting_ok = (
+            df["net_speculative_position"].eq(df["noncomm_long"] - df["noncomm_short"])
+            & df["open_interest"].eq(df["reportable_long"] + df["nonreportable_long"])
+            & df["open_interest"].eq(df["reportable_short"] + df["nonreportable_short"])
+        )
+        if not accounting_ok.all():
+            raise ValueError("GOLD_COT_raw.csv: COT accounting balance mismatch")
         df["net_speculative_position"] = df["noncomm_long"] - df["noncomm_short"]
         df["market_name"] = df["market_name"].astype("string")
         cols = ["report_date", "commodity", "market_name", "open_interest", "net_speculative_position"] + numbers[1:] + ["source", "ingested_at"]
@@ -196,20 +257,19 @@ class CleanDataPipeline:
 
     @staticmethod
     def _source_index(macro, series):
-        frame = macro.loc[macro["series_id"].eq(series), ["obs_date", "value"]]
-        valid = frame.loc[frame["value"].notna()]
+        frame = macro.loc[macro["series_id"].eq(series) & macro["value_status"].eq("observed"),
+                          ["obs_date", "value", "value_status", "source_obs_date"]]
         return {
-            "by_date": dict(zip(frame["obs_date"], frame["value"])),
-            "dates": valid["obs_date"].tolist(), "values": valid["value"].tolist(),
-            "null_dates": frame.loc[frame["value"].isna(), "obs_date"].tolist(),
-            "last_date": frame["obs_date"].iloc[-1],
+            "by_date": frame.set_index("obs_date")[["value", "value_status",
+                                                    "source_obs_date"]].to_dict("index"),
+            "dates": frame["obs_date"].tolist(),
         }
 
     @staticmethod
     def _prior(index, trade_date):
         position = bisect_right(index["dates"], trade_date) - 1
-        return ((index["dates"][position], index["values"][position])
-                if position >= 0 else (None, None))
+        date = index["dates"][position] if position >= 0 else None
+        return (date, index["by_date"][date] if date else None)
 
     @staticmethod
     def _audit_failure(audit, date, column, mechanism, series, state, rule, detail,
@@ -220,7 +280,7 @@ class CleanDataPipeline:
                       "age_or_period_lag": lag, "rule_id": rule, "detail": detail})
 
     def build_quant_daily_features(self):
-        """Complete-case gold-session EDA join with source-date provenance."""
+        """Null-free gold-session EDA join with bounded last-known features."""
         market = self.market if self.market is not None else self.clean_market_prices()
         macro = self.macro if self.macro is not None else self.clean_macro_indicators()
         market_index = {}
@@ -230,35 +290,64 @@ class CleanDataPipeline:
             valid["return_1d"] = valid["close"].pct_change(fill_method=None)
             market_index[symbol] = {
                 "by_date": valid.set_index("trade_date").to_dict("index"),
+                "dates": valid["trade_date"].tolist(),
                 "all_dates": set(frame["trade_date"]),
             }
-        gold_dates = [date for date in market_index["XAUUSD"]["by_date"]
-                      if date >= EDA_START_DATE]
+        gold_dates = list(market_index["XAUUSD"]["by_date"])
         if not gold_dates:
             raise ValueError("No valid gold sessions in the configured EDA window")
-        macro_index = {series: self._source_index(macro, series)
-                       for series in (*DAILY_FRED, *LOW_FREQUENCY)}
-        treasury_gap_run = dict.fromkeys(TREASURY, 0)
-        rows, audit = [], []
+        macro_index = {}
+        for series in (*DAILY_FRED, *LOW_FREQUENCY):
+            source = self._source_index(macro, series)
+            missing = self.macro_source_missing.loc[
+                self.macro_source_missing["series_id"].eq(series)]
+            source["null_dates"] = missing["obs_date"].tolist()
+            source["missing_by_date"] = missing.set_index("obs_date").to_dict("index")
+            source["last_date"] = self.macro_last_dates[series]
+            macro_index[series] = source
+        rows, audit, market_uses = [], [], []
 
         for date in gold_dates:
             row = {"trade_date": date, "feature_status": FEATURE_STATUS,
                    "market_availability_status": "session_label_only_not_bar_end",
-                   "outlier_review_status": ("unresolved" if date in OUTLIER_REVIEW_DATES
-                                             else "not_flagged")}
+                   "outlier_review_status": "not_flagged"}
             gold = market_index["XAUUSD"]["by_date"][date]
             row["gold_volume_status"] = gold["volume_status"]
             row["gold_ohlc_valid"] = bool(gold["ohlc_valid"])
+            row["gold_close"] = gold["close"]
+            selected_market = {"XAUUSD": gold}
             for symbol, feature in MARKET_FEATURES.items():
-                observed = market_index[symbol]["by_date"].get(date)
-                row[feature] = observed["close"] if observed else np.nan
-                if observed is None:
-                    state = ("invalid_market_value" if date in market_index[symbol]["all_dates"]
-                             else "missing_market_session")
+                if symbol == "XAUUSD":
+                    continue
+                source = market_index[symbol]
+                observed = source["by_date"].get(date)
+                used_date, used = (date, observed) if observed is not None else self._prior(source, date)
+                age = ((pd.Timestamp(date) - pd.Timestamp(used_date)).days
+                       if used_date else None)
+                interior = bisect_right(source["dates"], date) < len(source["dates"])
+                carried = (observed is None and date not in source["all_dates"] and
+                           interior and age is not None and 0 < age <= MARKET_MAX_AGE_DAYS)
+                allowed = observed is not None or carried
+                if not allowed:
+                    state = ("invalid_market_value" if date in source["all_dates"] else
+                             "snapshot_edge" if not interior else "no_same_date_source_row")
                     self._audit_failure(audit, date, feature, state, symbol, state,
-                                        "MARKET_EXACT", "Required market close unavailable")
+                                        "MARKET_ASOF_BOUNDED", "No eligible observed or bounded prior close",
+                                        used_date, age)
+                row[feature] = used["close"] if allowed else None
+                row[f"{feature}_obs_date"] = used_date if allowed else None
+                row[f"{feature}_age_days"] = age if allowed else None
+                row[f"{feature}_is_carried"] = carried
+                row[f"{feature}_availability_status"] = "unverified_bar_end"
+                selected_market[symbol] = used if allowed else None
+                if carried:
+                    market_uses.append({"trade_date": date, "symbol": symbol,
+                                        "feature": feature, "source_obs_date": used_date,
+                                        "age_days": age,
+                                        "source_state": "no_same_date_source_row",
+                                        "rule_id": "MARKET_ASOF_BOUNDED"})
             row["gold_return_1d"] = gold["return_1d"]
-            sp = market_index["^GSPC"]["by_date"].get(date)
+            sp = selected_market["^GSPC"]
             row["sp500_return_1d"] = sp["return_1d"] if sp else np.nan
             for feature, symbol in (("gold_return_1d", "XAUUSD"),
                                     ("sp500_return_1d", "^GSPC")):
@@ -267,32 +356,30 @@ class CleanDataPipeline:
                                         symbol, "no_prior_valid_session", "RETURN_NATIVE_CALENDAR",
                                         "Return unavailable on the source's own session calendar")
 
-            co_missing = sum(pd.isna(macro_index[series]["by_date"].get(date))
-                             for series in TREASURY)
             for series, feature in DAILY_FRED.items():
                 source = macro_index[series]
-                raw_value = source["by_date"].get(date)
-                state = ("observed" if pd.notna(raw_value) else
-                         "source_null" if date in source["by_date"] else
+                entry = source["by_date"].get(date)
+                state = ("observed" if entry else
                          "snapshot_edge" if date > source["last_date"] else "no_source_row")
-                used_date, used_value = (date, raw_value) if state == "observed" else (None, None)
+                if date in source["missing_by_date"]:
+                    state = "source_null"
+                used_date, used_value = (
+                    (date, entry["value"]) if state == "observed" else (None, None))
                 carried = False
-                if series in TREASURY:
-                    treasury_gap_run[series] = 0 if state == "observed" else treasury_gap_run[series] + 1
-                    if state != "observed":
-                        prior_date, prior_value = self._prior(source, date)
-                        age = ((pd.Timestamp(date) - pd.Timestamp(prior_date)).days
-                               if prior_date else None)
-                        if (state != "snapshot_edge" and prior_date and
-                                treasury_gap_run[series] == 1 and age <= TREASURY_MAX_AGE_DAYS
-                                and co_missing >= 1):
-                            used_date, used_value, carried = prior_date, prior_value, True
+                if state == "source_null":
+                    prior_date, prior = self._prior(source, date)
+                    age = ((pd.Timestamp(date) - pd.Timestamp(prior_date)).days
+                           if prior_date else None)
+                    limit = TREASURY_MAX_AGE_DAYS if series in TREASURY else DFF_MAX_AGE_DAYS
+                    if (prior is not None and source["missing_by_date"][date]["gap_run"] == 1
+                            and age is not None and age <= limit and
+                            date < source["last_date"]):
+                        used_date, used_value, carried = prior_date, prior["value"], True
                 if used_date is None:
                     mechanism = ("snapshot_edge" if state == "snapshot_edge" else
-                                 "missing_daily_macro" if series == "DFF" else
-                                 "unqualified_treasury_gap")
+                                 "unqualified_daily_macro_gap")
                     self._audit_failure(audit, date, feature, mechanism, series, state,
-                                        "DAILY_EXACT" if series == "DFF" else "TREASURY_BOUNDED",
+                                        "DAILY_BOUNDED" if series == "DFF" else "TREASURY_BOUNDED",
                                         "No eligible same-date or bounded prior value")
                 row[feature] = used_value
                 row[f"{feature}_obs_date"] = used_date
@@ -303,7 +390,9 @@ class CleanDataPipeline:
 
             for series, feature in LOW_FREQUENCY.items():
                 source = macro_index[series]
-                used_date, used_value = self._prior(source, date)
+                _, prior = self._prior(source, date)
+                used_date = prior["source_obs_date"] if prior else None
+                used_value = prior["value"] if prior else None
                 age = ((pd.Timestamp(date) - pd.Timestamp(used_date)).days
                        if used_date else None)
                 skipped = bool(used_date and any(used_date < null_date <= date
@@ -312,7 +401,6 @@ class CleanDataPipeline:
                        int(date[5:7]) - int(used_date[5:7])) if used_date else None
                 allowed = lag is not None and 0 <= lag <= 2
                 mechanism, rule = "expired_monthly", "MONTHLY_2_PERIODS"
-                row[f"{feature}_observation_month_lag"] = lag
                 if not allowed:
                     state = "outside_coverage" if used_date is None else "expired_observation"
                     self._audit_failure(audit, date, feature,
@@ -353,6 +441,9 @@ class CleanDataPipeline:
         result = candidate.loc[~invalid, WIDE_COLUMNS].reset_index(drop=True)
         self.exclusions = pd.DataFrame(audit, columns=AUDIT_COLUMNS).sort_values(
             ["trade_date", "rule_id", "failed_columns"], kind="stable").reset_index(drop=True)
+        self.market_asof_uses = pd.DataFrame(
+            market_uses, columns=("trade_date", "symbol", "feature", "source_obs_date",
+                                  "age_days", "source_state", "rule_id"))
         if (result.empty or result.isna().any().any() or
                 result["trade_date"].duplicated().any() or
                 pd.Timestamp(result["trade_date"].max()) <
@@ -367,12 +458,62 @@ class CleanDataPipeline:
                      "cleaned_cot_positioning.csv", "quant_daily_features.csv")
         self._require([*(f"{name}_raw.csv" for name in MARKET),
                        *(f"{series}_raw.csv" for series in FRED), "GOLD_COT_raw.csv"])
-        result = {"market_prices": self.clean_market_prices(),
-                  "macro_indicators": self.clean_macro_indicators(),
-                  "cot_positioning": self.clean_cot_positioning()}
-        result["quant_features"] = self.build_quant_daily_features()
+        full = {"market_prices": self.clean_market_prices(),
+                "macro_indicators": self.clean_macro_indicators(),
+                "cot_positioning": self.clean_cot_positioning()}
+        full["quant_features"] = self.build_quant_daily_features()
+        window_end = full["quant_features"]["trade_date"].max()
+        window_start = (pd.Timestamp(window_end) - pd.DateOffset(years=10)).strftime("%Y-%m-%d")
+        if full["quant_features"]["trade_date"].min() > window_start:
+            raise ValueError("No complete ten-year EDA lookback in this raw snapshot")
+        date_columns = {
+            "market_prices": "trade_date", "macro_indicators": "obs_date",
+            "cot_positioning": "report_date", "quant_features": "trade_date",
+        }
+        result = {
+            name: frame.loc[frame[date_columns[name]].between(
+                window_start, window_end)].reset_index(drop=True)
+            for name, frame in full.items()
+        }
+        # Descriptive review queue on native gold sessions, never an auto-replacement rule.
+        gold = full["market_prices"].loc[
+            full["market_prices"]["symbol"].eq("XAUUSD") &
+            full["market_prices"]["price_status"].eq("observed"),
+            ["trade_date", "close"]].sort_values("trade_date").copy()
+        gold["return_1d"] = gold["close"].pct_change(fill_method=None)
+        window_returns = gold.loc[
+            gold["trade_date"].between(window_start, window_end), "return_1d"].dropna()
+        q1, q3 = window_returns.quantile([0.25, 0.75])
+        iqr = q3 - q1
+        flagged = gold.loc[
+            gold["trade_date"].between(window_start, window_end) &
+            (gold["return_1d"].lt(q1 - 1.5 * iqr) |
+             gold["return_1d"].gt(q3 + 1.5 * iqr)), "trade_date"]
+        result["quant_features"].loc[
+            result["quant_features"]["trade_date"].isin(flagged),
+            "outlier_review_status"] = "unresolved"
+        outside_window_gold_dates = sorted(
+            self.exclusions.loc[self.exclusions["trade_date"].gt(window_end),
+                                "trade_date"].unique().tolist())
+        self.exclusions = self.exclusions.loc[
+            self.exclusions["trade_date"].between(window_start, window_end)
+        ].reset_index(drop=True)
+        self.macro_source_missing = self.macro_source_missing.loc[
+            self.macro_source_missing["obs_date"].between(window_start, window_end)
+        ].reset_index(drop=True)
+        self.market_asof_uses = self.market_asof_uses.loc[
+            self.market_asof_uses["trade_date"].isin(result["quant_features"]["trade_date"])
+        ].reset_index(drop=True)
         if self.exclusions["trade_date"].isin(result["quant_features"]["trade_date"]).any():
             raise ValueError("Retained and excluded gold dates overlap")
+        if any(frame.empty for frame in result.values()):
+            raise ValueError("Ten-year CLEAN outputs must be nonempty")
+        macro = result["macro_indicators"]
+        if (macro.drop(columns="value").isna().any().any() or
+                not macro["value"].isna().eq(macro["value_status"].eq("source_missing")).all() or
+                any(frame.isna().any().any() for name, frame in result.items()
+                    if name != "macro_indicators")):
+            raise ValueError("CLEAN outputs violate the source-null contract")
 
         required_raw_files = [*(f"{name}_raw.csv" for name in MARKET),
                               *(f"{series}_raw.csv" for series in FRED), "GOLD_COT_raw.csv"]
@@ -384,14 +525,26 @@ class CleanDataPipeline:
         snapshot_hash = hashlib.sha256(json.dumps(
             raw_hashes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
         wide = result["quant_features"]
+        pre_window_seed_obs_dates = {
+            feature: sorted(wide.loc[
+                wide[f"{feature}_obs_date"].lt(window_start),
+                f"{feature}_obs_date"].unique().tolist())
+            for feature in (*DAILY_FRED.values(), *LOW_FREQUENCY.values())
+        }
         manifest = {
             "policy_version": CLEAN_POLICY_VERSION,
+            "window_start": window_start,
+            "window_end": window_end,
             "raw_snapshot_sha256": snapshot_hash,
             "raw_file_sha256": raw_hashes,
             "outputs": {name: {"rows": len(frame), "null_cells": int(frame.isna().sum().sum())}
                         for name, frame in result.items()},
             "candidate_gold_sessions": len(wide) + self.exclusions["trade_date"].nunique(),
             "excluded_gold_dates": sorted(self.exclusions["trade_date"].unique().tolist()),
+            "outside_window_gold_dates": outside_window_gold_dates,
+            "pre_window_seed_obs_dates": pre_window_seed_obs_dates,
+            "macro_source_missing_counts": self.macro_source_missing["series_id"].value_counts().to_dict(),
+            "market_asof_counts": self.market_asof_uses["symbol"].value_counts().to_dict(),
             "carry_counts": {column: int(wide[column].sum()) for column in wide
                              if column.endswith("_is_carried")},
             "skipped_null_period_counts": {column: int(wide[column].sum()) for column in wide
@@ -403,6 +556,8 @@ class CleanDataPipeline:
         self.cleaned_dir.mkdir(parents=True, exist_ok=True)
         outputs = dict(zip(filenames, result.values()))
         outputs["quality/quant_daily_features_exclusions.csv"] = self.exclusions
+        outputs["quality/macro_source_missing.csv"] = self.macro_source_missing
+        outputs["quality/market_asof_uses.csv"] = self.market_asof_uses
         manifest_name = "quality/clean_run_manifest.json"
         artifact_names = (*outputs, manifest_name)
         with tempfile.TemporaryDirectory(prefix=".clean-build-", dir=self.cleaned_dir) as temp:
@@ -414,8 +569,13 @@ class CleanDataPipeline:
                 check = pd.read_csv(path)
                 if len(check) != len(frame) or list(check.columns) != list(frame.columns):
                     raise ValueError(f"Staged CSV validation failed: {name}")
-                if name == "quant_daily_features.csv" and check.isna().any().any():
-                    raise ValueError("Staged EDA CSV contains nulls")
+                if name == "cleaned_macro_indicators.csv":
+                    if (check.drop(columns="value").isna().any().any() or
+                            not check["value"].isna().eq(
+                                check["value_status"].eq("source_missing")).all()):
+                        raise ValueError("Staged macro CSV violates source-null contract")
+                elif name in filenames and check.isna().any().any():
+                    raise ValueError(f"Staged CLEAN CSV contains unexpected nulls: {name}")
             (stage / manifest_name).write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n",
                                                encoding="utf-8")
             if json.loads((stage / manifest_name).read_text(encoding="utf-8")) != manifest:
@@ -442,12 +602,14 @@ class CleanDataPipeline:
                     else:
                         (self.cleaned_dir / name).unlink(missing_ok=True)
                 raise
-        stale = self.cleaned_dir / "gold_model_ready.csv"
-        if stale.exists():
-            stale.unlink()
+        for name in ("gold_model_ready.csv", "quality/macro_imputations.csv"):
+            stale = self.cleaned_dir / name
+            if stale.exists():
+                stale.unlink()
         for name, frame in result.items():
             print(f"{name}: {len(frame):,} rows, {int(frame.isna().sum().sum()):,} null cells")
         print(f"excluded gold dates: {self.exclusions['trade_date'].nunique():,}")
+        print(f"ten-year window: {window_start} to {window_end}")
         print(f"Cleaned 9 sources into 4 datasets in {time.time() - start:.1f}s: {self.cleaned_dir}")
         return result
 
