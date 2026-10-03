@@ -3,12 +3,15 @@ x-airflow-common: &airflow-common
     context: .
     dockerfile: docker/airflow/Dockerfile
   image: quant-airflow:local
+  user: "${AIRFLOW_UID:-50000}:0"
 
 x-spark-common: &spark-common
   build:
     context: .
     dockerfile: docker/spark/Dockerfile
   image: quant-spark:local
+  volumes:
+    - ./src/quant/data/cleaned:/opt/quant/src/quant/data/cleaned:ro
 
 services:
   postgres:
@@ -59,12 +62,21 @@ services:
       AIRFLOW_ADMIN_USERNAME: ${AIRFLOW_ADMIN_USERNAME}
       AIRFLOW_ADMIN_PASSWORD: ${AIRFLOW_ADMIN_PASSWORD}
       SPARK_AUTH_SECRET: ${SPARK_AUTH_SECRET}
+      PYTHONPATH: /opt/quant/src
+      WAREHOUSE_HOST: postgres-warehouse
+      WAREHOUSE_PORT: "5432"
+      WAREHOUSE_USER: ${WAREHOUSE_USER}
+      WAREHOUSE_PASSWORD: ${WAREHOUSE_PASSWORD}
+      WAREHOUSE_DB: ${WAREHOUSE_DB}
       AIRFLOW__API__AUTH_BACKENDS: airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session
     volumes:
       - ./dags:/opt/airflow/dags
       - ./logs:/opt/airflow/logs
       - ./plugins:/opt/airflow/plugins
       - airflow-config:/opt/airflow/config
+      - ./src:/opt/quant/src
+      - ./src/quant/data/raw:/opt/quant/src/quant/data/raw
+      - ./src/quant/data/cleaned:/opt/quant/src/quant/data/cleaned
     command: >-
       bash -c "airflow db migrate && python -c
       \"import json, os; json.dump({os.environ['AIRFLOW_ADMIN_USERNAME']:
@@ -84,6 +96,9 @@ services:
       - ./logs:/opt/airflow/logs
       - ./plugins:/opt/airflow/plugins
       - airflow-config:/opt/airflow/config
+      - ./src:/opt/quant/src
+      - ./src/quant/data/raw:/opt/quant/src/quant/data/raw
+      - ./src/quant/data/cleaned:/opt/quant/src/quant/data/cleaned
     command: api-server
 
   airflow-scheduler:
@@ -93,12 +108,17 @@ services:
         condition: service_completed_successfully
       spark-master:
         condition: service_healthy
+      postgres-warehouse:
+        condition: service_healthy
     environment: *airflow-environment
     volumes:
       - ./dags:/opt/airflow/dags
       - ./logs:/opt/airflow/logs
       - ./plugins:/opt/airflow/plugins
       - airflow-config:/opt/airflow/config
+      - ./src:/opt/quant/src
+      - ./src/quant/data/raw:/opt/quant/src/quant/data/raw
+      - ./src/quant/data/cleaned:/opt/quant/src/quant/data/cleaned
     command: scheduler
 
   airflow-dag-processor:
@@ -112,6 +132,9 @@ services:
       - ./logs:/opt/airflow/logs
       - ./plugins:/opt/airflow/plugins
       - airflow-config:/opt/airflow/config
+      - ./src:/opt/quant/src
+      - ./src/quant/data/raw:/opt/quant/src/quant/data/raw
+      - ./src/quant/data/cleaned:/opt/quant/src/quant/data/cleaned
     command: dag-processor
 
   airflow-triggerer:
@@ -125,6 +148,9 @@ services:
       - ./logs:/opt/airflow/logs
       - ./plugins:/opt/airflow/plugins
       - airflow-config:/opt/airflow/config
+      - ./src:/opt/quant/src
+      - ./src/quant/data/raw:/opt/quant/src/quant/data/raw
+      - ./src/quant/data/cleaned:/opt/quant/src/quant/data/cleaned
     command: triggerer
 
   spark-master:

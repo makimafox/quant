@@ -1,6 +1,7 @@
 # Airflow + Spark Runbook
 
-Verified on 2026-10-02 from branch `re-ingestion`.
+Infrastructure was verified on 2026-10-02 from branch `re-ingestion`.
+The pipeline wiring described below replaces that original demo.
 
 ## Verified stack
 
@@ -16,6 +17,13 @@ Verified on 2026-10-02 from branch `re-ingestion`.
 | Spark worker | `spark-worker` | `http://127.0.0.1:8082` | 1 worker alive |
 
 ## Start
+
+Create the host mount directories and set `AIRFLOW_UID` in `.env` to the output
+of `id -u` on macOS/Linux (keep 50000 on Docker Desktop for Windows):
+
+```sh
+mkdir -p logs plugins src/quant/data/raw src/quant/data/cleaned
+```
 
 Build local images when they are not present:
 
@@ -42,31 +50,68 @@ docker compose ps
 docker compose exec -T airflow-api-server airflow dags list
 ```
 
-## Spark DAG smoke test
+## Quant data pipeline
 
-The verified DAG is `example_spark_job`. It submits `dags/spark_job.py` with:
+`quant_data_pipeline` replaces the Spark demo. The DAG is created paused and runs
+at 06:00 Asia/Bangkok after it is unpaused, with catchup disabled and one active
+run at a time. Tasks retry twice, five minutes apart.
 
-```text
-spark-submit --master spark://spark-master:7077
+1. `ingest_raw`: fetch all nine sources with strict failure reporting.
+2. `clean_data`: run the existing source validation and pandas cleaning policy.
+3. `validate_with_spark`: submit the real four-CSV validation job to
+   `spark://spark-master:7077`; executors check required columns, nonempty data,
+   null contracts (including authentic macro source-null values), and unique keys.
+4. `load_warehouse`: publish all four tables atomically using the existing loader.
+
+A failure prevents downstream tasks from publishing data. Spark reads the same
+cleaned directory mounted into Airflow. The driver runs in `airflow-scheduler`
+(client mode); executors can reach it through the Compose network. The warehouse
+uses its internal port 5432, independent of the host-facing port in `.env`.
+
+Run from the existing raw snapshot without downloading:
+
+```sh
+docker compose exec -T airflow-api-server airflow dags trigger quant_data_pipeline --conf '{"skip_ingest": true}'
+docker compose exec -T airflow-api-server airflow dags list-runs quant_data_pipeline -o json
 ```
 
-Run it manually:
+Trigger full ingestion, or enable the daily schedule:
 
-```powershell
-docker compose exec -T airflow-api-server airflow dags unpause example_spark_job
-docker compose exec -T airflow-api-server airflow dags trigger example_spark_job
-docker compose exec -T airflow-api-server airflow dags list-runs example_spark_job -o json
+```sh
+docker compose exec -T airflow-api-server airflow dags trigger quant_data_pipeline
+docker compose exec -T airflow-api-server airflow dags unpause quant_data_pipeline
 ```
 
-Verified smoke-test result on 2026-10-02:
+Cleaned CSVs and quality manifests are written to `src/quant/data/cleaned/`.
+Avoid running the local CLI concurrently with the DAG: both use the same snapshot
+paths. External source failures can leave a partially refreshed raw snapshot;
+strict mode stops the DAG before cleaning or warehouse publication. Retry ingestion
+to obtain a complete snapshot before continuing.
 
-- Run ID: `manual__2026-10-02T07:34:41.979111+00:00_VmeT4WvV`
-- DAG state: `success`
-- Task: `submit_spark_job`
-- Task exit code: `0`
-- Task duration: about 25 seconds
-- DAG parse errors: `0`
-- Spark master workers: `1 alive`
+### Integration verification
+
+Verified on 2026-10-03 in an isolated Compose stack with synthetic nine-source
+fixtures, `skip_ingest=true`, and the clock schedule disabled in the test copy.
+All four task states and the DAG run state were `success`. Spark used the
+standalone master/worker cluster; PostgreSQL contained 13,045 market rows,
+6,382 macro rows, 522 COT rows and 2,609 feature rows. These are fixture counts,
+not live source results. The image passed `python -m pip check`.
+
+The initial local suite passed 10 tests; the existing real-snapshot cleaning suite was
+skipped because raw CSVs are not present in this checkout. The nullable-volume
+regression test also passed with the container's pandas/NumPy versions. Live API
+ingestion was not exercised by this isolated smoke test.
+
+Subsequent live verification on 2026-10-03 used the project's running stack.
+Run `live-wiring-check` succeeded in all four tasks, fetching all nine sources
+(92,376 raw rows, zero ingestion failures). Spark validated and PostgreSQL
+published 12,705 market rows, 6,381 macro rows, 522 COT rows and 2,068 feature
+rows. The existing `TREASURY_BOUNDED` policy excluded 514 gold dates; those
+exclusions remain audited in the quality CSV. All 26 tests passed with no skips
+against this downloaded snapshot. Tests for window boundaries and session
+accounting now follow the rolling ten-year contract instead of freezing the
+September snapshot's dates and counts. The demo DAG's metadata was deleted,
+and `quant_data_pipeline` was unpaused for daily execution.
 
 ## Stop
 

@@ -164,8 +164,9 @@ class CleanDataPipeline:
             zero_status = ("not_applicable" if symbol in ("^VIX", "DX-Y.NYB") else
                            "index_volume_unreported" if symbol == "^GSPC" else "zero_reported")
             df["volume_status"] = np.select(
-                [df["volume"].isna(), df["volume"].lt(0).fillna(False),
-                 df["volume"].eq(0).fillna(False)],
+                [df["volume"].isna().to_numpy(dtype=bool),
+                 df["volume"].lt(0).fillna(False).to_numpy(dtype=bool),
+                 df["volume"].eq(0).fillna(False).to_numpy(dtype=bool)],
                 ["missing", "invalid_negative", zero_status], default="observed")
             cols = ["trade_date", "symbol", "open", "high", "low", "close",
                     "adj_close", "volume", "price_status", "ohlc_valid", "volume_status",

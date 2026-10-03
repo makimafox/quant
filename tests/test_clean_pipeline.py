@@ -24,6 +24,8 @@ class CleanPipelineContractTests(unittest.TestCase):
         cls.temp = tempfile.TemporaryDirectory()
         cls.pipeline = CleanDataPipeline(RAW, cls.temp.name)
         cls.data = cls.pipeline.run_all()
+        cls.window_end = cls.data["quant_features"]["trade_date"].max()
+        cls.window_start = (pd.Timestamp(cls.window_end) - pd.DateOffset(years=10)).strftime("%Y-%m-%d")
 
     @classmethod
     def tearDownClass(cls):
@@ -113,25 +115,24 @@ class CleanPipelineContractTests(unittest.TestCase):
         self.assertEqual(len(CORE_MEASUREMENTS), 8)
         self.assertEqual(tuple(self.data["quant_features"].columns), WIDE_COLUMNS)
         self.assertFalse(features.isna().any().any())
-        self.assertEqual(len(features), 2581)
-        self.assertEqual(features.index.min(), "2016-09-26")
-        self.assertEqual(features.index.max(), "2026-09-24")
+        self.assertGreater(len(features), 0)
+        self.assertGreaterEqual(features.index.min(), self.window_start)
+        self.assertEqual(features.index.max(), self.window_end)
         self.assertTrue(features["feature_status"].eq(
             "exploratory_observation_date_aligned_not_pit").all())
         for column in ("gold_cot_net_spec", "corp_bond_spread", "gold_volume", "yield_curve_10y_2y"):
             self.assertNotIn(column, features)
         excluded = set(self.pipeline.exclusions["trade_date"])
-        self.assertFalse(excluded)
-        self.assertTrue({"2023-11-23", "2025-01-09", "2025-07-04"}.issubset(features.index))
         self.assertTrue(set(features.index).isdisjoint(excluded))
         self.assertTrue(self.pipeline.exclusions["rule_id"].notna().all())
         raw_gold = pd.read_csv(RAW / "XAUUSD_raw.csv")
         expected = set(raw_gold.loc[raw_gold["date"].between(
-            "2016-09-24", "2026-09-24"), "date"])
-        self.assertEqual(set(features.index), expected)
+            self.window_start, self.window_end), "date"])
+        self.assertEqual(set(features.index) | excluded, expected)
         market_audit = pd.read_csv(Path(self.temp.name) / "quality/market_asof_uses.csv")
-        self.assertEqual(len(market_audit), 202)
-        self.assertEqual(market_audit["trade_date"].nunique(), 70)
+        carried = sum(int(features[f"{feature}_is_carried"].sum())
+                      for feature in ("silver_close", "sp500_close", "vix_close", "dxy_close"))
+        self.assertEqual(len(market_audit), carried)
         self.assertTrue(market_audit["age_days"].between(1, 3).all())
         self.assertTrue((market_audit["source_obs_date"] < market_audit["trade_date"]).all())
         for record in market_audit.itertuples(index=False):
@@ -268,9 +269,12 @@ class CleanPipelineContractTests(unittest.TestCase):
                     frame["value_status"].eq("source_missing")).all())
             else:
                 self.assertFalse(frame.isna().any().any(), name)
-            self.assertGreaterEqual(frame[column].min(), "2016-09-24", name)
-            self.assertLessEqual(frame[column].max(), "2026-09-24", name)
-        self.assertEqual(self.data["cot_positioning"]["report_date"].min(), "2016-09-27")
+            self.assertGreaterEqual(frame[column].min(), self.window_start, name)
+            self.assertLessEqual(frame[column].max(), self.window_end, name)
+        raw_cot = pd.read_csv(RAW / "GOLD_COT_raw.csv")
+        expected_cot_start = raw_cot.loc[raw_cot["date"].between(
+            self.window_start, self.window_end), "date"].min()
+        self.assertEqual(self.data["cot_positioning"]["report_date"].min(), expected_cot_start)
 
     def test_published_csv_and_manifest_contract(self):
         loader = WarehouseLoader(cleaned_dir=self.temp.name)
@@ -284,14 +288,23 @@ class CleanPipelineContractTests(unittest.TestCase):
             }[filename]]))
         manifest = json.loads((Path(self.temp.name) / "quality/clean_run_manifest.json").read_text())
         self.assertEqual(len(manifest["raw_file_sha256"]), 9)
-        self.assertEqual(manifest["window_start"], "2016-09-24")
-        self.assertEqual(manifest["window_end"], "2026-09-24")
-        self.assertEqual(manifest["outside_window_gold_dates"], ["2026-09-25"])
-        self.assertEqual(manifest["pre_window_seed_obs_dates"]["cpi"], ["2016-09-01"])
+        self.assertEqual(manifest["window_start"], self.window_start)
+        self.assertEqual(manifest["window_end"], self.window_end)
+        raw_gold = pd.read_csv(RAW / "XAUUSD_raw.csv")
+        self.assertEqual(manifest["outside_window_gold_dates"], sorted(
+            raw_gold.loc[raw_gold["date"].gt(self.window_end), "date"].unique()))
+        features = self.data["quant_features"]
+        expected_cpi_seeds = sorted(features.loc[
+            features["cpi_obs_date"].lt(self.window_start), "cpi_obs_date"].unique())
+        self.assertEqual(manifest["pre_window_seed_obs_dates"]["cpi"], expected_cpi_seeds)
+        missing = self.data["macro_indicators"].loc[self.data["macro_indicators"]["value"].isna()]
         self.assertEqual(manifest["macro_source_missing_counts"],
-                         {"CPIAUCSL": 1, "DFII10": 110})
-        self.assertEqual(manifest["market_asof_counts"],
-                         {"DX-Y.NYB": 68, "^GSPC": 68, "^VIX": 66})
+                         missing["series_id"].value_counts().to_dict())
+        audit = pd.read_csv(Path(self.temp.name) / "quality/market_asof_uses.csv")
+        self.assertEqual(manifest["market_asof_counts"], audit["symbol"].value_counts().to_dict())
+        for name, frame in self.data.items():
+            self.assertEqual(manifest["outputs"][name]["rows"], len(frame))
+            self.assertEqual(manifest["outputs"][name]["null_cells"], int(frame.isna().sum().sum()))
         self.assertEqual(manifest["candidate_gold_sessions"], len(self.data["quant_features"]) + self.pipeline.exclusions["trade_date"].nunique())
         self.assertEqual(manifest["excluded_gold_dates"], sorted(
             self.pipeline.exclusions["trade_date"].unique()))

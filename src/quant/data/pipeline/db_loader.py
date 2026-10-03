@@ -189,9 +189,8 @@ class WarehouseLoader:
         csv_range = (frame[date_column].min(), frame[date_column].max())
         if tuple(db_range) != csv_range:
             raise ValueError(f"{table}: date range differs from CSV")
-        db_keys = pd.read_sql(text(
-            f'SELECT {", ".join(f"\"{column}\"" for column in key)} FROM "{table}"'
-        ), conn)
+        quoted_key = ", ".join('"' + column + '"' for column in key)
+        db_keys = pd.read_sql(text(f'SELECT {quoted_key} FROM "{table}"'), conn)
         csv_keys = set(map(tuple, frame[list(key)].astype(str).to_numpy()))
         db_key_set = set(map(tuple, db_keys.astype(str).to_numpy()))
         if db_key_set != csv_keys:
@@ -221,9 +220,10 @@ class WarehouseLoader:
                 frame.to_sql(stage, conn, index=False, if_exists="fail",
                              dtype={column: _column_type(column) for column in columns},
                              chunksize=2000)
+                quoted_key = ", ".join('"' + column + '"' for column in key)
                 conn.execute(text(
                     f'ALTER TABLE "{stage}" ADD PRIMARY KEY '
-                    f'({", ".join(f"\"{column}\"" for column in key)})'))
+                    f'({quoted_key})'))
                 for column in columns:
                     if target == "macro_indicators" and column == "value":
                         continue

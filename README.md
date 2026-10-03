@@ -19,8 +19,15 @@ uv run quant
 Docker Compose provides Airflow, PostgreSQL, and a Spark master/worker pair.
 
 ```sh
-mkdir -p dags logs plugins
+mkdir -p dags logs plugins src/quant/data/raw src/quant/data/cleaned
 cp .env.example .env
+```
+
+Set `AIRFLOW_UID` in `.env` to the output of `id -u` so tasks can write the
+mounted data directories. Then build and start:
+
+```sh
+docker compose build
 docker compose up airflow-init
 docker compose up -d
 ```
@@ -30,9 +37,19 @@ Open Airflow at <http://localhost:8000> or <http://localhost:8080>. Use the
 `.env` file to sign in. Do not commit `.env`.
 Spark master is available at <http://localhost:18081>.
 
-Run the example DAG from the Airflow UI with the `example_spark_job` DAG. Stop
-the services with `docker compose down`; add `-v` when you also want to remove
-the Airflow PostgreSQL data.
+The `quant_data_pipeline` DAG runs ingestion → policy cleaning → Spark validation
+→ transactional PostgreSQL loading. It is created paused; unpause it to run daily
+at 06:00 Asia/Bangkok. Trigger it manually with `skip_ingest=true` to use the
+existing nine raw CSVs without calling external APIs. Failed ingestion or Spark
+validation blocks warehouse publication. Only one DAG run executes at a time
+because runs share the raw and cleaned snapshot directories.
+
+Spark distributes validation of all four cleaned CSVs; cleaning preserves the
+existing pandas rules, and loading preserves the four-table database transaction.
+The containers mount the repository data directories, so CSV outputs are visible
+locally. Warehouse connections use the internal `postgres-warehouse:5432` endpoint.
+See the [Airflow runbook](src/quant/data/docs/airflow_spark_runbook.md) for commands.
+Stop services with `docker compose down` to retain database volumes.
 
 ## Data engineering: 9 core raw sources → 4 cleaned datasets
 
