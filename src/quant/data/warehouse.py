@@ -75,6 +75,26 @@ def test_connection() -> bool:
         return False
 
 
+def query_postgres(
+    query: str,
+    params: Optional[dict] = None,
+    engine: Optional[Engine] = None,
+) -> pd.DataFrame:
+    """Run a parameterized SQL query and return its rows as a DataFrame.
+
+    Args:
+        query: SQL statement, using SQLAlchemy-style named binds (for example,
+            ``SELECT * FROM market_prices WHERE symbol = :symbol``).
+        params: Optional values for the named bind parameters.
+        engine: Optional SQLAlchemy engine. Defaults to the configured
+            PostgreSQL warehouse engine.
+
+    Returns:
+        The query result as a pandas DataFrame.
+    """
+    return pd.read_sql(text(query), engine or get_engine(), params=params)
+
+
 def load_daily_features(
     start_date: Optional[str] = None,
     end_date: Optional[str] = None,

@@ -3,6 +3,7 @@
 from quant.data.warehouse import (
     get_engine,
     test_connection,
+    query_postgres,
     load_daily_features,
     load_market_prices,
     load_macro_indicators,
@@ -12,6 +13,7 @@ from quant.data.warehouse import (
 __all__ = [
     "get_engine",
     "test_connection",
+    "query_postgres",
     "load_daily_features",
     "load_market_prices",
     "load_macro_indicators",
