@@ -1,0 +1,683 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Time Series | UNVERIFIED provenance</title><style>body{font-family:Arial;max-width:1250px;margin:30px auto;padding:15px}table{border-collapse:collapse;display:block;overflow:auto}td,th{padding:5px;border:1px solid #ccc}pre{font-family:inherit}</style></head><body><h1>Gold time-series analysis — Time Series</h1><p><strong>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</strong></p><pre style="white-space:pre-wrap"># Time Series gold time-series findings
+
+**UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close**
+
+## Scope and mapping
+
+2,581 native bars, source labels 2016-11-02 to 2026-11-02; 2,580 consecutive-observation returns. No join to the wide table. No deletion, imputation or resampling. Data Quality artifacts and protected data/code are unchanged.
+
+User-approved analytical convention: **Derived analytical convention: source label date + 1 calendar day at 17:00 America/New_York; not verified historical close/availability**. Construct the next local calendar date at 17:00 first, then localize to America/New_York and convert to UTC/Bangkok. Never add a fixed 24 hours in UTC to derive the close. Original source labels remain unchanged. Derived close range: 2016-11-03 17:00:00-04:00 to 2026-11-03 17:00:00-05:00.
+
+The Thanksgiving exception (source label 2024-11-28, 18:00 New York) is retained and mapped to the following 17:00 New York by the same convention; label-to-derived-close duration is 23 hours. It is not repaired. Actual holiday early closes and publication availability are not authenticated. Mapping expresses an accepted analytical session convention, not verified source close timestamps.
+
+## Return construction and elapsed time
+
+Simple return = (current close / previous native close) - 1. Log return = ln(current close / previous native close). Absolute price change = current minus previous native close. The initial row has no return (no presample seed is imported). Neither returns nor gaps are split across missing calendar days. The derived table records prior labels, prior closes, label-date gaps, actual UTC elapsed hours between derived closes, and elapsed hours between stored opening labels.
+
+                                      interval_group    n  percent  min_elapsed_hours  max_elapsed_hours  mean_log_return_pct  median_abs_log_return_pct  mean_abs_log_return_pct  std_log_return_pct  rms_log_return_pct  p95_abs_log_return_pct
+extended interval with weekend; holiday/unclassified   21 0.813953                 96                 96             0.596766                   0.626585                 0.813762            0.922624              1.0802                 2.31683
+                           one-calendar-day interval 2051  79.4961                 24                 24            0.0480102                   0.523772                 0.717592              1.0141             1.01499                  1.9496
+                 three-day interval spanning weekend  501  19.4186                 71                 73           -0.0112257                   0.467123                 0.697651             1.01248             1.01153                 2.10424
+                   weekday gap; holiday/unclassified    7 0.271318                 48                 48             0.722894                   0.776621                 0.722894            0.434742            0.827391                 1.25844
+
+Elapsed-time group comparisons are descriptive associations. Weekend-spanning periods include closed-market time, not equivalent hours of trading exposure. Weekday/extended gaps are holiday-or-unclassified candidates, not confirmed lost data. DST can produce 23/25-hour one-day intervals or 71/73-hour weekend intervals. Small extended-gap groups and regime composition limit inference. No duration normalization, automatic gap filling or causal holiday claim is made.
+
+**Observed comparison:** one-day intervals (n=2051) have mean absolute log return 0.7176%, versus 0.6977% for weekend-spanning three-day intervals (n=501). Weekend-spanning returns are not larger by this mean-magnitude measure. The 21 four-day and 7 weekday-gap intervals are too sparse and composition-dependent to establish holiday effects. All one-day intervals in this actual sample are 24 hours; DST changes occur in weekend intervals (71/72/73 hours).
+
+## Distribution and rolling behavior
+
+Mean native log return 0.04281%; sample SD 1.01369%; skewness -0.5783; excess kurtosis 6.0328. See return histogram, normal Q-Q and largest-return table. Extreme observations are retained. Normal Q-Q is descriptive, not a formal normality test.
+
+Negative skew and excess kurtosis of approximately 6.03 indicate asymmetric, heavy-tailed sample returns relative to a normal reference. This matters for uncertainty estimates: mean/SD alone underdescribe extreme outcomes. It does not authenticate extreme source prices or establish a fixed population distribution.
+
+Trailing windows contain 20/60/252 **observations**, not calendar days. Full windows are required; no backfill. Both price mean/SD and return mean/SD are saved. Volatility is sample SD (ddof=1), expressed per native observation and not annualized; unequal elapsed times remain explicit.
+
+ window_native_returns    n  minimum_pct  median_pct  maximum_pct  latest_pct maximum_source_label     maximum_derived_close
+                    20 2561     0.272478    0.798751      3.60971     1.37979           2026-02-22 2026-02-23 17:00:00-05:00
+                    60 2521     0.469345    0.843123      2.55707     1.48268           2026-04-01 2026-04-02 17:00:00-04:00
+                   252 2329     0.571835    0.901356      1.81109     1.75359           2026-09-28 2026-09-29 17:00:00-04:00
+
+## Stationarity evidence
+
+ADF null: a unit root under the specified constant/trend. KPSS null: level stationarity (c), or stationarity around a deterministic linear trend (ct). Constants are primary for all three series; linear-trend versions of price/log price are specification sensitivities. ADF selects lag by AIC from the documented maximum; KPSS uses automatic bandwidth. Threshold is 5%; tests are complementary, not proof of invariance or forecastability.
+
+    series test deterministic  statistic     p_value            p_value_relation  selected_lag  effective_n  critical_1pct  critical_5pct  critical_10pct                   decision_5pct
+     close  ADF             c  -0.212706     0.93699                 approximate            27         2553       -3.43291       -2.86267        -2.56737    do not reject unit-root null
+     close KPSS             c    6.16707        0.01    less than reported bound            30         2581          0.739          0.463           0.347        reject stationarity null
+     close  ADF            ct   -1.69676     0.75229                 approximate            27         2553       -3.96232       -3.41221        -3.12806    do not reject unit-root null
+     close KPSS            ct    1.37535        0.01    less than reported bound            30         2581          0.216          0.146           0.119        reject stationarity null
+ log_price  ADF             c   0.232786    0.974042                 approximate            20         2560       -3.43291       -2.86267        -2.56737    do not reject unit-root null
+ log_price KPSS             c    7.13728        0.01    less than reported bound            30         2581          0.739          0.463           0.347        reject stationarity null
+ log_price  ADF            ct    -1.5339    0.817245                 approximate            20         2560       -3.96231       -3.41221        -3.12806    do not reject unit-root null
+ log_price KPSS            ct    1.18476        0.01    less than reported bound            30         2581          0.216          0.146           0.119        reject stationarity null
+log_return  ADF             c   -12.5039 2.76776e-23                 approximate            19         2560       -3.43291       -2.86267        -2.56737           reject unit-root null
+log_return KPSS             c   0.189388         0.1 greater than reported bound             3         2580          0.739          0.463           0.347 do not reject stationarity null
+
+Primary price ADF: do not reject unit-root null (p=0.93699). Primary log-return ADF: reject unit-root null (p=2.76776e-23); KPSS: do not reject stationarity null (reported p=0.1; greater than reported bound). Read the log-price and trend sensitivities above before concluding. KPSS boundary p-values are bounds, not exact probabilities. Failure to reject a null does not prove it. Finite-sample results may be affected by changing variance, outliers, deterministic specification and breaks. No target is automatically differenced or finalized.
+
+**Joint reading:** price and log-price ADF do not reject unit roots, while both level- and linear-trend KPSS reject their stationarity nulls. The evidence argues against treating either level series as stationary under these specifications. Log returns reject the ADF unit-root null and do not reject KPSS level stationarity (p &gt; 0.10), supporting mean-stationary analysis rather than proving strict stationarity. Price ADF selects the maximum candidate lag (27), so its lag specification is a limitation, not evidence that all possible lag choices agree. Unadjusted ADF/KPSS p-values are diagnostic specification checks, not a searched collection of predictive signals.
+
+## Serial dependence and conditional variance
+
+ACF/PACF use native observation order through lag 40, not equal elapsed hours. PACF method is Yule–Walker MLE. Nominal pointwise 95% return-panel bands are not multiple-testing- or heteroskedasticity-robust. Independent audit correction: level-panel confidence bands are omitted because stationarity assumptions are unsupported; function-generated limits retained in CSV are not inferential for levels. Levels can show persistence due to nonstationarity; log-return dependence and squared-return dependence have different interpretations. Numeric CSV inputs use round-trip parsing.
+
+Ljung–Box null: all autocorrelations through the stated lag are zero. Tests use raw log returns and squared raw log returns, lags 5/10/20, model_df=0. Holm adjustment covers the six reported Ljung–Box tests. Classical p-values may be affected by heteroskedasticity; rejection is not evidence of tradable mean predictability.
+
+            series  lag  statistic      p_value  p_value_holm_6_tests                      decision_5pct_holm
+        log_return    5    5.14276     0.398708              0.398708 do not reject zero-autocorrelation null
+        log_return   10    20.9508     0.021439             0.0428779        reject zero-autocorrelation null
+        log_return   20    53.5412  6.76356e-05           0.000202907        reject zero-autocorrelation null
+squared_log_return    5    578.269 1.00174e-122          4.00696e-122        reject zero-autocorrelation null
+squared_log_return   10    742.025 5.93445e-153          2.96723e-152        reject zero-autocorrelation null
+squared_log_return   20    881.017 8.59746e-174          5.15847e-173        reject zero-autocorrelation null
+
+**Observed result:** return Ljung–Box rejects at lags 10, 20, but does not reject at lag 5, after the six-test Holm correction. Squared returns reject at all three reported lags. Return autocorrelations are much smaller than squared-return autocorrelations in the coefficient table/plot. Dependence in return magnitude is more pronounced than linear mean dependence; classical tests do not establish profitable predictability.
+
+ARCH-LM null: no ARCH effects through the stated lag. Returns are multiplied by 100 and demeaned using an intercept-only mean; ddof=1 accounts for that estimated mean. No AR or forecasting model is fitted. This is a diagnostic of variance dependence; unmodeled mean dependence or variance shifts can also affect it. Holm adjustment covers three LM p-values; F results are also retained in CSV.
+
+ lag  lm_statistic     p_value  p_value_holm_3_tests  decision_5pct_holm
+   5       326.783 1.73886e-68           5.21659e-68 reject no-ARCH null
+  10       341.415 2.64023e-67           5.28046e-67 reject no-ARCH null
+  20       354.705 4.77495e-63           4.77495e-63 reject no-ARCH null
+
+Squared-return dependence, ARCH-LM and changing rolling volatility should be read together. Where significant, they support conditional heteroskedasticity/volatility clustering rather than constant unconditional behavior. They do not establish a unique volatility model or verify strict stationarity.
+
+**Observed result:** all three ARCH-LM tests reject no-ARCH after Holm adjustment. Together with persistent squared-return ACF and the rolling SD chart, this supports volatility clustering. Twenty-observation volatility ranges from 0.272% to 3.610% per native return; its maximum occurs at derived close 2026-02-23 17:00:00-05:00. Variance stability should not be assumed merely because log-return stationarity diagnostics support analysis of the mean. No formal structural-break date is inferred from a rolling peak.
+
+## Limits and next step
+
+Formal structural-break tests, block-bootstrap intervals and calendar-effect tests were not run. Rolling changes are descriptive, not estimated break dates or seasonal effects. Stationarity tests index native observations and do not make calendar-time intervals regular. No forward target, train/test split, external relationship screen or forecasting model was constructed. Original instrument provenance, quote basis, unit and historical true bar-close availability remain unverified. Review Time Series before Relationships (relationships and forecasting readiness).
+
+## Method references
+
+- ADF: https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.adfuller.html
+- KPSS: https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.kpss.html
+- Ljung–Box: https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.acorr_ljungbox.html
+- ARCH-LM: https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.het_arch.html
+</pre><h2>Return descriptive statistics</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>series</th>
+      <th>n</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>std</th>
+      <th>minimum</th>
+      <th>q01</th>
+      <th>q05</th>
+      <th>q25</th>
+      <th>q75</th>
+      <th>q95</th>
+      <th>q99</th>
+      <th>maximum</th>
+      <th>skewness</th>
+      <th>excess_kurtosis</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>close</td>
+      <td>2581</td>
+      <td>2104.137</td>
+      <td>1814.965</td>
+      <td>974.2115</td>
+      <td>1128.164</td>
+      <td>1176.82</td>
+      <td>1221.049</td>
+      <td>1339.678</td>
+      <td>2327.24</td>
+      <td>4378.2</td>
+      <td>4998.337</td>
+      <td>5418.545</td>
+      <td>1.503762</td>
+      <td>1.32379</td>
+    </tr>
+    <tr>
+      <td>log_price</td>
+      <td>2581</td>
+      <td>7.566468</td>
+      <td>7.503821</td>
+      <td>0.3922448</td>
+      <td>7.028346</td>
+      <td>7.070571</td>
+      <td>7.107466</td>
+      <td>7.200185</td>
+      <td>7.752438</td>
+      <td>8.384393</td>
+      <td>8.51686</td>
+      <td>8.597583</td>
+      <td>0.8704155</td>
+      <td>-0.1098869</td>
+    </tr>
+    <tr>
+      <td>price_change</td>
+      <td>2580</td>
+      <td>1.018504</td>
+      <td>1.229</td>
+      <td>31.66204</td>
+      <td>-474.79</td>
+      <td>-93.82405</td>
+      <td>-36.86525</td>
+      <td>-7.97625</td>
+      <td>10.27475</td>
+      <td>39.881</td>
+      <td>94.5295</td>
+      <td>285.75</td>
+      <td>-1.579542</td>
+      <td>33.09267</td>
+    </tr>
+    <tr>
+      <td>simple_return</td>
+      <td>2580</td>
+      <td>0.0004794275</td>
+      <td>0.0007400817</td>
+      <td>0.01011411</td>
+      <td>-0.08841148</td>
+      <td>-0.02926888</td>
+      <td>-0.01586882</td>
+      <td>-0.004478507</td>
+      <td>0.005678678</td>
+      <td>0.01626756</td>
+      <td>0.02685373</td>
+      <td>0.06130586</td>
+      <td>-0.4636981</td>
+      <td>5.574005</td>
+    </tr>
+    <tr>
+      <td>log_return</td>
+      <td>2580</td>
+      <td>0.0004280514</td>
+      <td>0.0007398079</td>
+      <td>0.01013694</td>
+      <td>-0.09256658</td>
+      <td>-0.0297059</td>
+      <td>-0.01599608</td>
+      <td>-0.004488566</td>
+      <td>0.005662615</td>
+      <td>0.01613666</td>
+      <td>0.0264995</td>
+      <td>0.0595001</td>
+      <td>-0.5783358</td>
+      <td>6.032781</td>
+    </tr>
+  </tbody>
+</table><h2>Stationarity tests (full specifications and warnings)</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>series</th>
+      <th>test</th>
+      <th>deterministic</th>
+      <th>role</th>
+      <th>input_n</th>
+      <th>effective_n</th>
+      <th>statistic</th>
+      <th>p_value</th>
+      <th>p_value_relation</th>
+      <th>selected_lag</th>
+      <th>max_candidate_lag</th>
+      <th>lag_selection</th>
+      <th>critical_1pct</th>
+      <th>critical_5pct</th>
+      <th>critical_10pct</th>
+      <th>null_hypothesis</th>
+      <th>decision_5pct</th>
+      <th>warnings</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>close</td>
+      <td>ADF</td>
+      <td>c</td>
+      <td>primary</td>
+      <td>2581</td>
+      <td>2553</td>
+      <td>-0.2127058</td>
+      <td>0.9369901</td>
+      <td>approximate</td>
+      <td>27</td>
+      <td>27</td>
+      <td>AIC</td>
+      <td>-3.432914</td>
+      <td>-2.862673</td>
+      <td>-2.567373</td>
+      <td>unit root under specified deterministic terms</td>
+      <td>do not reject unit-root null</td>
+      <td>adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>close</td>
+      <td>KPSS</td>
+      <td>c</td>
+      <td>primary</td>
+      <td>2581</td>
+      <td>2581</td>
+      <td>6.167066</td>
+      <td>0.01</td>
+      <td>less than reported bound</td>
+      <td>30</td>
+      <td>NaN</td>
+      <td>auto (Hobijn bandwidth)</td>
+      <td>0.739</td>
+      <td>0.463</td>
+      <td>0.347</td>
+      <td>level stationarity</td>
+      <td>reject stationarity null</td>
+      <td>The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned. | kpss currently returns a plain tuple whose length and layout depends on the store argument (and which silently drops `lags` when store=True). In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning a KPSSResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>close</td>
+      <td>ADF</td>
+      <td>ct</td>
+      <td>linear-trend sensitivity</td>
+      <td>2581</td>
+      <td>2553</td>
+      <td>-1.696763</td>
+      <td>0.7522901</td>
+      <td>approximate</td>
+      <td>27</td>
+      <td>27</td>
+      <td>AIC</td>
+      <td>-3.96232</td>
+      <td>-3.412211</td>
+      <td>-3.128063</td>
+      <td>unit root under specified deterministic terms</td>
+      <td>do not reject unit-root null</td>
+      <td>adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>close</td>
+      <td>KPSS</td>
+      <td>ct</td>
+      <td>linear-trend sensitivity</td>
+      <td>2581</td>
+      <td>2581</td>
+      <td>1.375346</td>
+      <td>0.01</td>
+      <td>less than reported bound</td>
+      <td>30</td>
+      <td>NaN</td>
+      <td>auto (Hobijn bandwidth)</td>
+      <td>0.216</td>
+      <td>0.146</td>
+      <td>0.119</td>
+      <td>stationarity around deterministic linear trend</td>
+      <td>reject stationarity null</td>
+      <td>The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned. | kpss currently returns a plain tuple whose length and layout depends on the store argument (and which silently drops `lags` when store=True). In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning a KPSSResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>log_price</td>
+      <td>ADF</td>
+      <td>c</td>
+      <td>primary</td>
+      <td>2581</td>
+      <td>2560</td>
+      <td>0.2327856</td>
+      <td>0.9740416</td>
+      <td>approximate</td>
+      <td>20</td>
+      <td>27</td>
+      <td>AIC</td>
+      <td>-3.432907</td>
+      <td>-2.86267</td>
+      <td>-2.567371</td>
+      <td>unit root under specified deterministic terms</td>
+      <td>do not reject unit-root null</td>
+      <td>adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>log_price</td>
+      <td>KPSS</td>
+      <td>c</td>
+      <td>primary</td>
+      <td>2581</td>
+      <td>2581</td>
+      <td>7.137282</td>
+      <td>0.01</td>
+      <td>less than reported bound</td>
+      <td>30</td>
+      <td>NaN</td>
+      <td>auto (Hobijn bandwidth)</td>
+      <td>0.739</td>
+      <td>0.463</td>
+      <td>0.347</td>
+      <td>level stationarity</td>
+      <td>reject stationarity null</td>
+      <td>The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned. | kpss currently returns a plain tuple whose length and layout depends on the store argument (and which silently drops `lags` when store=True). In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning a KPSSResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>log_price</td>
+      <td>ADF</td>
+      <td>ct</td>
+      <td>linear-trend sensitivity</td>
+      <td>2581</td>
+      <td>2560</td>
+      <td>-1.533898</td>
+      <td>0.817245</td>
+      <td>approximate</td>
+      <td>20</td>
+      <td>27</td>
+      <td>AIC</td>
+      <td>-3.962311</td>
+      <td>-3.412206</td>
+      <td>-3.128061</td>
+      <td>unit root under specified deterministic terms</td>
+      <td>do not reject unit-root null</td>
+      <td>adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>log_price</td>
+      <td>KPSS</td>
+      <td>ct</td>
+      <td>linear-trend sensitivity</td>
+      <td>2581</td>
+      <td>2581</td>
+      <td>1.184761</td>
+      <td>0.01</td>
+      <td>less than reported bound</td>
+      <td>30</td>
+      <td>NaN</td>
+      <td>auto (Hobijn bandwidth)</td>
+      <td>0.216</td>
+      <td>0.146</td>
+      <td>0.119</td>
+      <td>stationarity around deterministic linear trend</td>
+      <td>reject stationarity null</td>
+      <td>The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned. | kpss currently returns a plain tuple whose length and layout depends on the store argument (and which silently drops `lags` when store=True). In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning a KPSSResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>log_return</td>
+      <td>ADF</td>
+      <td>c</td>
+      <td>primary</td>
+      <td>2580</td>
+      <td>2560</td>
+      <td>-12.5039</td>
+      <td>2.767763e-23</td>
+      <td>approximate</td>
+      <td>19</td>
+      <td>27</td>
+      <td>AIC</td>
+      <td>-3.432907</td>
+      <td>-2.86267</td>
+      <td>-2.567371</td>
+      <td>unit root under specified deterministic terms</td>
+      <td>reject unit-root null</td>
+      <td>adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>log_return</td>
+      <td>KPSS</td>
+      <td>c</td>
+      <td>primary</td>
+      <td>2580</td>
+      <td>2580</td>
+      <td>0.1893882</td>
+      <td>0.1</td>
+      <td>greater than reported bound</td>
+      <td>3</td>
+      <td>NaN</td>
+      <td>auto (Hobijn bandwidth)</td>
+      <td>0.739</td>
+      <td>0.463</td>
+      <td>0.347</td>
+      <td>level stationarity</td>
+      <td>do not reject stationarity null</td>
+      <td>The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned. | kpss currently returns a plain tuple whose length and layout depends on the store argument (and which silently drops `lags` when store=True). In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning a KPSSResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+  </tbody>
+</table><h2>Ljung–Box</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>series</th>
+      <th>lag</th>
+      <th>n</th>
+      <th>statistic</th>
+      <th>p_value</th>
+      <th>null_hypothesis</th>
+      <th>model_df</th>
+      <th>p_value_holm_6_tests</th>
+      <th>decision_5pct_holm</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>log_return</td>
+      <td>5</td>
+      <td>2580</td>
+      <td>5.142757</td>
+      <td>0.3987077</td>
+      <td>zero autocorrelation jointly through stated lag</td>
+      <td>0</td>
+      <td>0.3987077</td>
+      <td>do not reject zero-autocorrelation null</td>
+    </tr>
+    <tr>
+      <td>log_return</td>
+      <td>10</td>
+      <td>2580</td>
+      <td>20.95084</td>
+      <td>0.02143896</td>
+      <td>zero autocorrelation jointly through stated lag</td>
+      <td>0</td>
+      <td>0.04287792</td>
+      <td>reject zero-autocorrelation null</td>
+    </tr>
+    <tr>
+      <td>log_return</td>
+      <td>20</td>
+      <td>2580</td>
+      <td>53.54125</td>
+      <td>6.763556e-05</td>
+      <td>zero autocorrelation jointly through stated lag</td>
+      <td>0</td>
+      <td>0.0002029067</td>
+      <td>reject zero-autocorrelation null</td>
+    </tr>
+    <tr>
+      <td>squared_log_return</td>
+      <td>5</td>
+      <td>2580</td>
+      <td>578.269</td>
+      <td>1.001741e-122</td>
+      <td>zero autocorrelation jointly through stated lag</td>
+      <td>0</td>
+      <td>4.006965e-122</td>
+      <td>reject zero-autocorrelation null</td>
+    </tr>
+    <tr>
+      <td>squared_log_return</td>
+      <td>10</td>
+      <td>2580</td>
+      <td>742.0249</td>
+      <td>5.934454e-153</td>
+      <td>zero autocorrelation jointly through stated lag</td>
+      <td>0</td>
+      <td>2.967227e-152</td>
+      <td>reject zero-autocorrelation null</td>
+    </tr>
+    <tr>
+      <td>squared_log_return</td>
+      <td>20</td>
+      <td>2580</td>
+      <td>881.0169</td>
+      <td>8.597458e-174</td>
+      <td>zero autocorrelation jointly through stated lag</td>
+      <td>0</td>
+      <td>5.158475e-173</td>
+      <td>reject zero-autocorrelation null</td>
+    </tr>
+  </tbody>
+</table><h2>ARCH-LM</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>series</th>
+      <th>n</th>
+      <th>lag</th>
+      <th>ddof</th>
+      <th>lm_statistic</th>
+      <th>p_value</th>
+      <th>f_statistic</th>
+      <th>f_p_value</th>
+      <th>null_hypothesis</th>
+      <th>p_value_holm_3_tests</th>
+      <th>decision_5pct_holm</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>demeaned log returns in percent</td>
+      <td>2580</td>
+      <td>5</td>
+      <td>1</td>
+      <td>326.7825</td>
+      <td>1.738865e-68</td>
+      <td>74.715</td>
+      <td>2.887477e-73</td>
+      <td>no ARCH effects through stated lag</td>
+      <td>5.216595e-68</td>
+      <td>reject no-ARCH null</td>
+    </tr>
+    <tr>
+      <td>demeaned log returns in percent</td>
+      <td>2580</td>
+      <td>10</td>
+      <td>1</td>
+      <td>341.4153</td>
+      <td>2.64023e-67</td>
+      <td>39.22104</td>
+      <td>2.065515e-72</td>
+      <td>no ARCH effects through stated lag</td>
+      <td>5.280461e-67</td>
+      <td>reject no-ARCH null</td>
+    </tr>
+    <tr>
+      <td>demeaned log returns in percent</td>
+      <td>2580</td>
+      <td>20</td>
+      <td>1</td>
+      <td>354.7054</td>
+      <td>4.774953e-63</td>
+      <td>20.42823</td>
+      <td>2.627254e-68</td>
+      <td>no ARCH effects through stated lag</td>
+      <td>4.774953e-63</td>
+      <td>reject no-ARCH null</td>
+    </tr>
+  </tbody>
+</table><h2>Elapsed-time comparisons</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>interval_group</th>
+      <th>n</th>
+      <th>percent</th>
+      <th>min_elapsed_hours</th>
+      <th>max_elapsed_hours</th>
+      <th>mean_log_return_pct</th>
+      <th>median_abs_log_return_pct</th>
+      <th>mean_abs_log_return_pct</th>
+      <th>std_log_return_pct</th>
+      <th>rms_log_return_pct</th>
+      <th>p95_abs_log_return_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>extended interval with weekend; holiday/unclassified</td>
+      <td>21</td>
+      <td>0.8139535</td>
+      <td>96</td>
+      <td>96</td>
+      <td>0.596766</td>
+      <td>0.6265845</td>
+      <td>0.813762</td>
+      <td>0.9226241</td>
+      <td>1.080199</td>
+      <td>2.316833</td>
+    </tr>
+    <tr>
+      <td>one-calendar-day interval</td>
+      <td>2051</td>
+      <td>79.49612</td>
+      <td>24</td>
+      <td>24</td>
+      <td>0.04801022</td>
+      <td>0.5237723</td>
+      <td>0.7175918</td>
+      <td>1.014097</td>
+      <td>1.014986</td>
+      <td>1.949599</td>
+    </tr>
+    <tr>
+      <td>three-day interval spanning weekend</td>
+      <td>501</td>
+      <td>19.4186</td>
+      <td>71</td>
+      <td>73</td>
+      <td>-0.01122566</td>
+      <td>0.4671232</td>
+      <td>0.6976512</td>
+      <td>1.012477</td>
+      <td>1.011528</td>
+      <td>2.104241</td>
+    </tr>
+    <tr>
+      <td>weekday gap; holiday/unclassified</td>
+      <td>7</td>
+      <td>0.2713178</td>
+      <td>48</td>
+      <td>48</td>
+      <td>0.7228937</td>
+      <td>0.7766206</td>
+      <td>0.7228937</td>
+      <td>0.4347421</td>
+      <td>0.827391</td>
+      <td>1.258443</td>
+    </tr>
+  </tbody>
+</table><h2>Rolling volatility summary</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>window_native_returns</th>
+      <th>n</th>
+      <th>minimum_pct</th>
+      <th>median_pct</th>
+      <th>maximum_pct</th>
+      <th>latest_pct</th>
+      <th>maximum_source_label</th>
+      <th>maximum_derived_close</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>20</td>
+      <td>2561</td>
+      <td>0.2724781</td>
+      <td>0.7987507</td>
+      <td>3.609714</td>
+      <td>1.379789</td>
+      <td>2026-02-22</td>
+      <td>2026-02-23 17:00:00-05:00</td>
+    </tr>
+    <tr>
+      <td>60</td>
+      <td>2521</td>
+      <td>0.4693451</td>
+      <td>0.8431234</td>
+      <td>2.557075</td>
+      <td>1.482677</td>
+      <td>2026-04-01</td>
+      <td>2026-04-02 17:00:00-04:00</td>
+    </tr>
+    <tr>
+      <td>252</td>
+      <td>2329</td>
+      <td>0.5718345</td>
+      <td>0.901356</td>
+      <td>1.811088</td>
+      <td>1.753588</td>
+      <td>2026-09-28</td>
+      <td>2026-09-29 17:00:00-04:00</td>
+    </tr>
+  </tbody>
+</table><h2>01_price_logprice.png</h2><img style="max-width:100%" src="figures/01_price_logprice.png"><h2>02_changes_returns.png</h2><img style="max-width:100%" src="figures/02_changes_returns.png"><h2>03_return_distribution.png</h2><img style="max-width:100%" src="figures/03_return_distribution.png"><h2>04_rolling_price.png</h2><img style="max-width:100%" src="figures/04_rolling_price.png"><h2>05_rolling_return_volatility.png</h2><img style="max-width:100%" src="figures/05_rolling_return_volatility.png"><h2>06_acf_pacf.png</h2><img style="max-width:100%" src="figures/06_acf_pacf.png"><h2>07_elapsed_time_returns.png</h2><img style="max-width:100%" src="figures/07_elapsed_time_returns.png"><h2>08_session_intervals.png</h2><img style="max-width:100%" src="figures/08_session_intervals.png"></body></html>

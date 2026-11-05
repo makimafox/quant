@@ -1,0 +1,1862 @@
+{
+  "title": "TradingView XAUUSD Daily Close: Audited Exploratory Analysis and Forecasting Handover",
+  "provenance_status": "UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close",
+  "clearance": "NOT CLEARED",
+  "blocks": [
+    {
+      "kind": "heading",
+      "text": "TradingView XAUUSD Daily Close: Audited Exploratory Analysis and Forecasting Handover",
+      "level": 0
+    },
+    {
+      "kind": "paragraph",
+      "text": "Academic synthesis dated 4 November 2026 (Asia/Bangkok). Analytical snapshot: source labels 2 November 2016 to 2 November 2026, with derived gold closes 3 November 2016 to 3 November 2026. No forecasting model is trained and no forecast horizon or final prediction target is selected."
+    },
+    {
+      "kind": "warning",
+      "text": "UNVERIFIED provenance. Audit outcome: NOT CLEARED. Historical availability checks are NOT TESTABLE; the CPI/COT same-reference-period predictive-availability criterion is FAIL. One critical availability issue remains unresolved. These deliverables finalize the documentation, not forecasting readiness or leakage-free certification."
+    },
+    {
+      "kind": "heading",
+      "text": "Abstract",
+      "level": 2
+    },
+    {
+      "kind": "paragraph",
+      "text": "This report synthesizes corrected descriptive and time-series evidence for the project's TradingView XAUUSD daily close, configured for OANDA. The primary sample contains 2,581 native gold bars and 2,580 consecutive-observation returns. The independent audit reproduced the numerical results and executed all three saved notebooks in fresh kernels. Price and log price are inconsistent with the tested stationarity specifications, whereas log-return tests support analysis of a stationary mean without establishing strict stationarity. Heavy tails and variance dependence qualify conventional inference. External associations vary with session and release-clock assumptions; DXY provides a particularly strong example. Historical feed, unit, vendor availability and macro/COT release evidence remain insufficient for point-in-time forecasting clearance. Results are descriptive and hypothesis-generating."
+    },
+    {
+      "kind": "table",
+      "number": 1,
+      "title": "Audit disposition and scope",
+      "columns": [
+        "Item",
+        "Verified disposition"
+      ],
+      "rows": [
+        [
+          "Numerical and implementation checks",
+          "PASS after corrections"
+        ],
+        [
+          "Fresh-kernel execution",
+          "PASS: A, B and C"
+        ],
+        [
+          "Audit check counts",
+          "164 PASS; 6 NOT TESTABLE; 1 FAIL"
+        ],
+        [
+          "Critical unresolved issue",
+          "Historical external availability NOT TESTABLE"
+        ],
+        [
+          "CPI/COT reference-endpoint predictive use",
+          "FAIL; retrospective EDA retained"
+        ],
+        [
+          "Forecasting clearance",
+          "NOT CLEARED"
+        ],
+        [
+          "Forecast target/horizon/model",
+          "Not finalized / not trained"
+        ]
+      ],
+      "file": "tables/Table_01.csv",
+      "widths": null
+    },
+    {
+      "kind": "heading",
+      "text": "Chapter 1. Introduction",
+      "level": 1
+    },
+    {
+      "kind": "heading",
+      "text": "1.1 Background and motivation",
+      "level": 2
+    },
+    {
+      "kind": "paragraph",
+      "text": "The academic project seeks to support gold-price forecasting after a separate data-engineering pipeline has collected market, macroeconomic and positioning observations. The present contribution examines what the available data describe, how their preparation influences interpretation, and what evidence is still needed before predictive modeling. The instrument is defined by the project's source lineage rather than inferred from price magnitudes."
+    },
+    {
+      "kind": "paragraph",
+      "text": "The research motivation is methodological as well as empirical. Different calendars, source labels, publication delays and revisions can place economically different observations on the same apparent date. A defensible EDA must therefore distinguish observed price behavior from relationships introduced or altered by preparation choices."
+    },
+    {
+      "kind": "heading",
+      "text": "1.2 Objectives and research questions",
+      "level": 2
+    },
+    {
+      "kind": "paragraph",
+      "text": "The objectives are to document the actual datasets; assess quality and session integrity; characterize price levels, returns and volatility; evaluate statistical dependence; examine descriptive associations using changes rather than levels; and provide an auditable handover. The research questions are: (1) what gold series is represented and which aspects are authenticated; (2) how do labels, gaps and exclusions change the usable sample; (3) how do levels and returns differ statistically; (4) which associations survive alternative alignment choices; and (5) what prevents reliable point-in-time evaluation?"
+    },
+    {
+      "kind": "heading",
+      "text": "1.3 Scope and evidential standard",
+      "level": 2
+    },
+    {
+      "kind": "paragraph",
+      "text": "Only the audited, corrected A-C outputs and native project snapshots are used. Archived pre-correction figures are excluded. Verified measurements, accepted analytical conventions, unresolved facts and proposed future procedures are distinguished throughout. Native-grain tables are primary; the wide table is an alignment comparator. No imputation, deletion, source-date shift, model training or finalized forward target is introduced in this synthesis. Optional block-bootstrap, structural-break and calendar-effect tests were not executed."
+    },
+    {
+      "kind": "heading",
+      "text": "Chapter 2. Data Understanding",
+      "level": 1
+    },
+    {
+      "kind": "heading",
+      "text": "2.1 Instrument, price field and measurement",
+      "level": 2
+    },
+    {
+      "kind": "paragraph",
+      "text": "The intended instrument is TradingView XAUUSD daily close, requested by code with the default OANDA feed. Raw source and symbol fields agree with this request. However, the qualified historical feed identifier, bid/ask/mid basis and unit specification are not retained. USD per troy ounce is the expected convention, not an authenticated per-record unit. The project target is market_prices.close for symbol XAUUSD; gold_close is its wide-table alias. This series must not be conflated with archived GC=F futures, LBMA fixing, a Thai domestic quotation or an ETF. COT quantities are contracts, not gold prices."
+    },
+    {
+      "kind": "table",
+      "number": 2,
+      "title": "Primary datasets, keys and access",
+      "columns": [
+        "Warehouse object",
+        "Rows",
+        "Key / relation",
+        "Role"
+      ],
+      "rows": [
+        [
+          "market_prices",
+          "12,704",
+          "symbol + trade_date",
+          "Native OHLCV/quality; gold 2,581 rows"
+        ],
+        [
+          "macro_indicators",
+          "6,380",
+          "series_id + obs_date",
+          "Native FRED values; 111 source nulls"
+        ],
+        [
+          "cot_positioning",
+          "521",
+          "commodity + report_date",
+          "Weekly gold positioning"
+        ],
+        [
+          "quant_daily_features",
+          "2,067",
+          "trade_date",
+          "Exploratory wide alignment only"
+        ],
+        [
+          "view_gold_eda_daily",
+          "2,067",
+          "Derived view",
+          "Selected wide fields / gold-silver ratio"
+        ]
+      ],
+      "file": "tables/Table_02.csv",
+      "widths": null
+    },
+    {
+      "kind": "paragraph",
+      "text": "The architecture uses CSV snapshots, pandas cleaning, Airflow orchestration, Spark validation and a PostgreSQL warehouse. SQLAlchemy/psycopg2 and pandas provide SQL/Python access; CSVs provide direct file access. Read-only warehouse reconciliation matched the four table schemas, counts and values within the declared numerical tolerance. Source long tables have distinct grains; date/reference relationships do not establish simultaneous information availability. The published source window is ten years, but monthly and weekly effective samples are much smaller."
+    },
+    {
+      "kind": "table",
+      "number": 3,
+      "title": "Native-series coverage",
+      "columns": [
+        "Series",
+        "Rows",
+        "First source date",
+        "Last source date",
+        "Null values"
+      ],
+      "rows": [
+        [
+          "DX-Y.NYB",
+          "2514",
+          "2016-11-02",
+          "2026-11-02",
+          "0"
+        ],
+        [
+          "XAGUSD",
+          "2581",
+          "2016-11-02",
+          "2026-11-02",
+          "0"
+        ],
+        [
+          "XAUUSD",
+          "2581",
+          "2016-11-02",
+          "2026-11-02",
+          "0"
+        ],
+        [
+          "^GSPC",
+          "2513",
+          "2016-11-02",
+          "2026-11-02",
+          "0"
+        ],
+        [
+          "^VIX",
+          "2515",
+          "2016-11-02",
+          "2026-11-02",
+          "0"
+        ],
+        [
+          "CPIAUCSL",
+          "118",
+          "2016-12-01",
+          "2026-09-01",
+          "1"
+        ],
+        [
+          "DFF",
+          "3653",
+          "2016-11-02",
+          "2026-11-02",
+          "0"
+        ],
+        [
+          "DFII10",
+          "2609",
+          "2016-11-02",
+          "2026-11-02",
+          "110"
+        ],
+        [
+          "GOLD",
+          "521",
+          "2016-11-08",
+          "2026-10-27",
+          "0"
+        ]
+      ],
+      "file": "tables/Table_03.csv",
+      "widths": null
+    },
+    {
+      "kind": "paragraph",
+      "text": "Gold and silver have 2,581 bars each in the native window; daily market observations follow their source calendars. DFF is calendar-daily, DFII10 has a weekday reference grid, CPI is monthly and COT is weekly. The 5,000-row raw gold history begins 15 July 2007 and ends at label 3 November 2026, but the last raw gold/silver bars are conditionally unfinished at their fetch time under the accepted convention. Archived gold/silver futures remain outside the analyzed target."
+    },
+    {
+      "kind": "figure",
+      "number": 1,
+      "file": "figures/A_01_native_coverage.png",
+      "source": "EDA/Data_Quality/figures/01_native_coverage.png",
+      "sha256": "7c417788b41ee7a09877e2f2325e24923d5dee7307b56370825b49f632a69238",
+      "caption": "Native-source historical coverage",
+      "explanation": "The coverage diagram identifies overlapping histories, not synchronized trading or publication calendars. The CPI and COT endpoints differ from the market endpoints. Coverage length alone does not determine the number of independent observations."
+    },
+    {
+      "kind": "table",
+      "number": 4,
+      "title": "Selected data dictionary and units",
+      "columns": [
+        "Dataset",
+        "Field",
+        "Type",
+        "Definition / unit"
+      ],
+      "rows": [
+        [
+          "market_prices",
+          "trade_date",
+          "DATE",
+          "Unchanged source session label"
+        ],
+        [
+          "market_prices",
+          "close / OHLC",
+          "DOUBLE PRECISION",
+          "Expected USD/troy oz for XAUUSD/XAGUSD; unverified"
+        ],
+        [
+          "market_prices",
+          "volume",
+          "BIGINT",
+          "Source quantity; interpretation instrument-dependent"
+        ],
+        [
+          "market_prices",
+          "source_timestamp_th",
+          "Text timestamp",
+          "Stored UTC label represented in Bangkok; not bar-close proof"
+        ],
+        [
+          "macro_indicators",
+          "value",
+          "DOUBLE PRECISION, nullable",
+          "DFF/DFII10 rate percent; CPI index level"
+        ],
+        [
+          "cot_positioning",
+          "position quantities",
+          "BIGINT",
+          "Contracts; net speculative position may be signed"
+        ],
+        [
+          "Time Series derived",
+          "derived_session_close_utc",
+          "Timestamp",
+          "Following calendar day 17:00 New York, converted to UTC"
+        ],
+        [
+          "Time Series derived",
+          "simple_return / log_return",
+          "Floating point",
+          "Fractions per consecutive native observation"
+        ],
+        [
+          "Time Series derived",
+          "elapsed_derived_close_hours",
+          "Floating point",
+          "UTC elapsed hours between derived closes"
+        ],
+        [
+          "Relationships derived",
+          "gold_log_return_pct",
+          "Floating point",
+          "100 times native/period gold log return"
+        ],
+        [
+          "Relationships derived",
+          "event_clock_proxy_utc",
+          "Timestamp",
+          "Declared assumption, not actual historical availability"
+        ],
+        [
+          "Relationships derived",
+          "actual release/availability",
+          "Missing",
+          "Evidence unavailable; not silently imputed"
+        ]
+      ],
+      "file": "tables/Table_04.csv",
+      "widths": null
+    },
+    {
+      "kind": "paragraph",
+      "text": "The full Data_Dictionary.csv accompanies this report and includes native and derived fields. Timestamps stored as text must be parsed with explicit timezone handling. Prices, index points, percentages, percentage-point changes, contract quantities and correlation coefficients are not interchangeable units."
+    },
+    {
+      "kind": "heading",
+      "text": "Chapter 3. Data Quality Assessment",
+      "level": 1
+    },
+    {
+      "kind": "heading",
+      "text": "3.1 Missingness, duplication and invalid values",
+      "level": 2
+    },
+    {
+      "kind": "table",
+      "number": 5,
+      "title": "Important quality findings and proposed treatment",
+      "columns": [
+        "Affected item",
+        "Count / denominator",
+        "Interpretation",
+        "Recommended treatment"
+      ],
+      "rows": [
+        [
+          "DFII10 value",
+          "110 / 2,609 (4.216%)",
+          "Preserved source nulls",
+          "Keep null; verify calendar/releases"
+        ],
+        [
+          "CPI value",
+          "1 / 118 (0.847%)",
+          "Preserved source null",
+          "Keep null and undefined next monthly change"
+        ],
+        [
+          "DFF value",
+          "0 / 3,653",
+          "No value nulls",
+          "Do not infer publication timing"
+        ],
+        [
+          "Market prices",
+          "0 null cells; no nonpositive prices",
+          "Internal quality checks pass",
+          "Retain source/status fields"
+        ],
+        [
+          "Native table keys",
+          "0 duplicates in four cleaned CSVs",
+          "Unique declared keys",
+          "Do not deduplicate without evidence"
+        ],
+        [
+          "Wide Sunday exclusion",
+          "514 / 2,581 (19.915%)",
+          "No same-label DFII10 source row",
+          "Prefer native gold sequence"
+        ],
+        [
+          "Gold global level IQR flags",
+          "284 / 2,581 (11.003%)",
+          "Descriptive flags in trending levels",
+          "Review; do not delete"
+        ],
+        [
+          "VIX/DXY volume",
+          "2,515 / 2,514 zeros",
+          "Source unreported/not-applicable semantics",
+          "No invented traded volume"
+        ],
+        [
+          "Gold nominal label grid",
+          "28 absent dates",
+          "Holiday or missing-session class unresolved",
+          "Historical-calendar verification"
+        ],
+        [
+          "Raw gold/silver last bar",
+          "1 / 5,000 each (0.020%)",
+          "Conditionally unfinished at fetch",
+          "Do not treat as completed close"
+        ]
+      ],
+      "file": "tables/Table_05.csv",
+      "widths": null
+    },
+    {
+      "kind": "paragraph",
+      "text": "Missing-value percentages use the relevant series denominator. The combined macro table contains 111 null values among 6,380 rows (1.740%). Zero nulls in the wide table result partly from source selection and exclusion; they do not certify completeness or a point-in-time feature matrix. Quality-report issue categories overlap and must not be summed as counts of unique bad records. No automatic deletion or filling was applied."
+    },
+    {
+      "kind": "paragraph",
+      "text": "All cleaned market OHLC flags are internally consistent, and negative volumes were not found. Internal checks do not authenticate a provider. Global level-IQR flags are not return outlier tests: sustained changes in level can create many flags. Audited corrections set skewness and kurtosis to undefined for constant zero-volume series, rather than zero."
+    },
+    {
+      "kind": "figure",
+      "number": 2,
+      "file": "figures/A_02_missingness_exclusions.png",
+      "source": "EDA/Data_Quality/figures/02_missingness_exclusions.png",
+      "sha256": "5e03358ce234f2962c20192721eac7d8d77a889568f3bef86d9938e2db835b44",
+      "caption": "Native macro nulls and wide-table Sunday exclusions",
+      "explanation": "The left panel reports native-series missingness; the right panel shows that every Sunday label in the published gold window is excluded by the wide table. Under the accepted session mapping these labels correspond to Monday-closing bars, so the exclusion is systematic rather than random."
+    },
+    {
+      "kind": "heading",
+      "text": "3.2 Session and timestamp integrity",
+      "level": 2
+    },
+    {
+      "kind": "paragraph",
+      "text": "The supported opening-label hypothesis is accepted as an analytical convention: each unchanged source label is assigned a separate derived close at 17:00 America/New_York on the following calendar date. Calendar arithmetic occurs before timezone localization, and the resulting instant is converted to UTC/Bangkok. A fixed 24-hour UTC addition would mishandle daylight-saving boundaries. Actual historical early-close and dissemination times remain unverified."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Among 5,000 raw gold timestamps, 4,999 (99.98%) map to 17:00 New York. Labels occur Sunday through Thursday, with no Friday/Saturday labels. The exception on 28 November 2024 maps to 18:00 New York and appears in silver as well. A holiday-specific feed convention is plausible, but its cause is not authenticated. The source label 3 November 2026 maps to a 4 November 22:00 UTC close, later than the approximately 14:17 UTC fetch; that raw bar is conditionally unfinished. The primary native analysis ends one label earlier."
+    },
+    {
+      "kind": "figure",
+      "number": 3,
+      "file": "figures/A_03_timestamp_hypothesis.png",
+      "source": "EDA/Data_Quality/figures/03_timestamp_hypothesis.png",
+      "sha256": "7fc9a4c4c21c0b9b57923b540eee8cdf02ad0a5673143fcfef5beb8e8d268aee",
+      "caption": "Gold timestamp audit against 17:00 New York",
+      "explanation": "The UTC-hour shifts are consistent with daylight-saving-aware New York labels, with one exception. The chart supports the opening-label convention, not a complete historical availability calendar. Conversion to Bangkok changes displayed dates without redefining a source session."
+    },
+    {
+      "kind": "heading",
+      "text": "3.3 Treatment recommendations",
+      "level": 2
+    },
+    {
+      "kind": "paragraph",
+      "text": "Recommended future procedures are to preserve native observations, nulls and provenance; authenticate calendars and original units; distinguish missing source rows from source-null rows; require completed bars at each origin; and rebuild availability-aware joins as a separately named modeling artifact. These are recommendations, not executed repairs. Blanket forward filling, mean imputation, outlier removal and relabeling Sundays as errors are not justified by this EDA."
+    },
+    {
+      "kind": "heading",
+      "text": "Chapter 4. Exploratory Data Analysis",
+      "level": 1
+    },
+    {
+      "kind": "heading",
+      "text": "4.1 Levels and distributions",
+      "level": 2
+    },
+    {
+      "kind": "table",
+      "number": 6,
+      "title": "Gold level and return descriptive statistics",
+      "columns": [
+        "Variable",
+        "n",
+        "Mean",
+        "Median",
+        "Sample SD",
+        "Min",
+        "Max",
+        "Skew",
+        "Excess kurtosis"
+      ],
+      "rows": [
+        [
+          "Gold close (expected USD/troy oz; unverified)",
+          "2581",
+          "2104.14",
+          "1814.96",
+          "974.212",
+          "1128.16",
+          "5418.55",
+          "1.50376",
+          "1.32379"
+        ],
+        [
+          "Native simple return (%)",
+          "2580",
+          "0.0479427",
+          "0.0740082",
+          "1.01141",
+          "-8.84115",
+          "6.13059",
+          "-0.463698",
+          "5.574"
+        ],
+        [
+          "Native log return (%)",
+          "2580",
+          "0.0428051",
+          "0.0739808",
+          "1.01369",
+          "-9.25666",
+          "5.95001",
+          "-0.578336",
+          "6.03278"
+        ]
+      ],
+      "file": "tables/Table_06.csv",
+      "widths": null
+    },
+    {
+      "kind": "paragraph",
+      "text": "Gold close has mean 2,104.137, median 1,814.965 and sample standard deviation 974.212 in expected source price units. Its first/third quartiles are 1,339.678 and 2,327.240; the 1st/99th percentiles are 1,176.820 and 4,998.337. Pooled level moments mix different historical price ranges and should not be interpreted as a stable probability law. Native log returns have mean 0.042805%, sample SD 1.013694%, skewness -0.5783 and excess kurtosis 6.0328. These units differ from the fractional returns stored in the derived data."
+    },
+    {
+      "kind": "figure",
+      "number": 4,
+      "file": "figures/A_04_gold_close_distribution.png",
+      "source": "EDA/Data_Quality/figures/04_gold_close_distribution.png",
+      "sha256": "c86b29bd72797e0d3aff29cc5157be6dce965d501c61a74453886c3ee7149db7",
+      "caption": "Gold close histogram, density estimate and boxplot",
+      "explanation": "The right-skewed level distribution and numerous upper boxplot flags reflect pooled observations across changing price ranges. A density estimate is descriptive smoothing. The graph does not justify deleting high-price observations or infer the instrument from price magnitudes."
+    },
+    {
+      "kind": "figure",
+      "number": 5,
+      "file": "figures/A_05_external_market_distributions.png",
+      "source": "EDA/Data_Quality/figures/05_external_market_distributions.png",
+      "sha256": "f2c311943aab77b8233cfbbb5150852af873876d43c90d92f3dd79964a968a2e",
+      "caption": "External native market close distributions",
+      "explanation": "Each market is shown in its own units: silver in expected USD/troy ounce and the other series in index points. These level distributions describe the available covariates but are not the variables used in the correlation analysis. Sample calendars differ."
+    },
+    {
+      "kind": "figure",
+      "number": 6,
+      "file": "figures/A_06_macro_distributions.png",
+      "source": "EDA/Data_Quality/figures/06_macro_distributions.png",
+      "sha256": "3aadcd7f5d816798c016f7fae4b0b17319262e19bc333b238c615628786b9293",
+      "caption": "Macro distributions at native observation frequency",
+      "explanation": "DFF and DFII10 use rate-percent units, whereas CPI is an index level with unrecorded reference-base metadata. CPI contributes one observation per reference month, not a repeated daily observation. Different distribution shapes do not imply causal effects on gold."
+    },
+    {
+      "kind": "figure",
+      "number": 7,
+      "file": "figures/A_07_cot_distributions.png",
+      "source": "EDA/Data_Quality/figures/07_cot_distributions.png",
+      "sha256": "d87472160addadc6e7a9bdf4c3fe0cc481ad031534c0c849d3f567ed4fdc7607",
+      "caption": "Weekly COT open interest and net speculative positioning",
+      "explanation": "Quantities are weekly contract counts. Net speculative position is noncommercial long minus short and can be signed. These distributions are not futures price distributions and cannot be merged with gold prices as if both were daily closes."
+    },
+    {
+      "kind": "figure",
+      "number": 8,
+      "file": "figures/A_08_gold_yearly_boxplots.png",
+      "source": "EDA/Data_Quality/figures/08_gold_yearly_boxplots.png",
+      "sha256": "acf35034760ff0a73d31ac350b35a315457d928990e5725294b67a00ecc46a33",
+      "caption": "Gold level distributions by source-label year",
+      "explanation": "Annual boxes demonstrate changing observed price ranges. The first and final calendar years are partial. Differences across boxes support treating pooled levels cautiously; they are not formal tests of structural breaks or calendar effects."
+    },
+    {
+      "kind": "heading",
+      "text": "4.2 Trends, changes and returns",
+      "level": 2
+    },
+    {
+      "kind": "paragraph",
+      "text": "Simple return is (P_t - P_previous)/P_previous; log return is ln(P_t/P_previous). Both use consecutive valid native gold observations. The initial row has no return because no presample seed is imported. A return spans the actual interval between observations; it is not necessarily a 24-hour return. Neither gaps nor returns were divided into synthetic daily records."
+    },
+    {
+      "kind": "figure",
+      "number": 9,
+      "file": "figures/B_01_price_logprice.png",
+      "source": "EDA/Time_Series/figures/01_price_logprice.png",
+      "sha256": "cc51dff02cf336b3d4d1c28c3b546ad79863825aa55573e1da294e65bbf9b1a6",
+      "caption": "Historical native gold price and log price",
+      "explanation": "The level and log-level panels retain the same observed sessions and derived close chronology. Log scaling changes the numerical representation of proportional movements; it does not remove a unit root by itself or resolve unit provenance."
+    },
+    {
+      "kind": "figure",
+      "number": 10,
+      "file": "figures/B_02_changes_returns.png",
+      "source": "EDA/Time_Series/figures/02_changes_returns.png",
+      "sha256": "a6f2b8702527faae95475830f907f49f04f4897e5a7a699f0ac5b90d28fd66d1",
+      "caption": "Absolute price changes, simple returns and log returns",
+      "explanation": "Absolute changes are in source price units, whereas the return panels are percentages. Scaling by prior price distinguishes a large dollar movement from a large proportional movement. The plotted returns preserve all extremes and unequal elapsed intervals."
+    },
+    {
+      "kind": "figure",
+      "number": 11,
+      "file": "figures/B_03_return_distribution.png",
+      "source": "EDA/Time_Series/figures/03_return_distribution.png",
+      "sha256": "2588479d1971df54402e98fc1095ee3695b040eab7e2908a4823b9e7eec56048",
+      "caption": "Gold log-return histogram, normal Q-Q plot and boxplot",
+      "explanation": "Negative skewness and excess kurtosis near 6 indicate asymmetric heavy-tailed sample behavior relative to a normal reference. The Q-Q plot is descriptive, not a formal normality test. Extremes require source review rather than automatic removal; their presence limits summaries based only on mean and variance."
+    },
+    {
+      "kind": "heading",
+      "text": "4.3 Rolling behavior and volatility",
+      "level": 2
+    },
+    {
+      "kind": "paragraph",
+      "text": "Trailing means and sample standard deviations use full windows of 20, 60 and 252 native observations. Standard deviation uses ddof=1. Windows count observations rather than calendar days, retain undefined prefixes and are not annualized. These diagnostics are not fitted forecasting models."
+    },
+    {
+      "kind": "table",
+      "number": 7,
+      "title": "Trailing log-return volatility summaries (percent per native return)",
+      "columns": [
+        "Window",
+        "Min %",
+        "Median %",
+        "Max %",
+        "Latest %",
+        "Peak source label"
+      ],
+      "rows": [
+        [
+          "20",
+          "0.272478",
+          "0.798751",
+          "3.60971",
+          "1.37979",
+          "2026-02-22"
+        ],
+        [
+          "60",
+          "0.469345",
+          "0.843123",
+          "2.55707",
+          "1.48268",
+          "2026-04-01"
+        ],
+        [
+          "252",
+          "0.571835",
+          "0.901356",
+          "1.81109",
+          "1.75359",
+          "2026-09-28"
+        ]
+      ],
+      "file": "tables/Table_07.csv",
+      "widths": null
+    },
+    {
+      "kind": "figure",
+      "number": 12,
+      "file": "figures/B_04_rolling_price.png",
+      "source": "EDA/Time_Series/figures/04_rolling_price.png",
+      "sha256": "c9dab6a92bbf0758e7443b0db3fb36124db6412387a0de5c4b0ea96d2604c98c",
+      "caption": "Trailing price means and price standard deviations",
+      "explanation": "The averages summarize local level evolution, while price SD is measured in source price units. A larger price SD can partly reflect the price scale; it should not be equated with return volatility. Only complete trailing windows are shown."
+    },
+    {
+      "kind": "figure",
+      "number": 13,
+      "file": "figures/B_05_rolling_return_volatility.png",
+      "source": "EDA/Time_Series/figures/05_rolling_return_volatility.png",
+      "sha256": "45e76d42de746956427cfe5520f92560178bd1bc091dd5283d68a12d48ce5757",
+      "caption": "Trailing log-return mean and volatility",
+      "explanation": "Return SD varies across the observed history. Twenty-return volatility ranges from 0.2725% to 3.6097%, with its maximum at derived close 23 February 2026. The changing risk scale motivates regime-aware evaluation, but a rolling peak is not a formal break-date estimate."
+    },
+    {
+      "kind": "heading",
+      "text": "4.4 Stationarity and serial dependence",
+      "level": 2
+    },
+    {
+      "kind": "table",
+      "number": 8,
+      "title": "ADF and KPSS results, including deterministic sensitivity",
+      "columns": [
+        "Series",
+        "Test",
+        "Terms",
+        "Statistic",
+        "p / bound",
+        "Lag",
+        "Test n"
+      ],
+      "rows": [
+        [
+          "close",
+          "ADF",
+          "c",
+          "-0.212706",
+          "0.93699",
+          "27",
+          "2553"
+        ],
+        [
+          "close",
+          "KPSS",
+          "c",
+          "6.16707",
+          "<0.01",
+          "30",
+          "2581"
+        ],
+        [
+          "close",
+          "ADF",
+          "ct",
+          "-1.69676",
+          "0.75229",
+          "27",
+          "2553"
+        ],
+        [
+          "close",
+          "KPSS",
+          "ct",
+          "1.37535",
+          "<0.01",
+          "30",
+          "2581"
+        ],
+        [
+          "log_price",
+          "ADF",
+          "c",
+          "0.232786",
+          "0.974042",
+          "20",
+          "2560"
+        ],
+        [
+          "log_price",
+          "KPSS",
+          "c",
+          "7.13728",
+          "<0.01",
+          "30",
+          "2581"
+        ],
+        [
+          "log_price",
+          "ADF",
+          "ct",
+          "-1.5339",
+          "0.817245",
+          "20",
+          "2560"
+        ],
+        [
+          "log_price",
+          "KPSS",
+          "ct",
+          "1.18476",
+          "<0.01",
+          "30",
+          "2581"
+        ],
+        [
+          "log_return",
+          "ADF",
+          "c",
+          "-12.5039",
+          "2.76776e-23",
+          "19",
+          "2560"
+        ],
+        [
+          "log_return",
+          "KPSS",
+          "c",
+          "0.189388",
+          ">0.10",
+          "3",
+          "2580"
+        ]
+      ],
+      "file": "tables/Table_08.csv",
+      "widths": null
+    },
+    {
+      "kind": "table",
+      "number": 9,
+      "title": "Stationarity-test critical values",
+      "columns": [
+        "Series",
+        "Test",
+        "Terms",
+        "1%",
+        "5%",
+        "10%"
+      ],
+      "rows": [
+        [
+          "close",
+          "ADF",
+          "c",
+          "-3.43291",
+          "-2.86267",
+          "-2.56737"
+        ],
+        [
+          "close",
+          "KPSS",
+          "c",
+          "0.739",
+          "0.463",
+          "0.347"
+        ],
+        [
+          "close",
+          "ADF",
+          "ct",
+          "-3.96232",
+          "-3.41221",
+          "-3.12806"
+        ],
+        [
+          "close",
+          "KPSS",
+          "ct",
+          "0.216",
+          "0.146",
+          "0.119"
+        ],
+        [
+          "log_price",
+          "ADF",
+          "c",
+          "-3.43291",
+          "-2.86267",
+          "-2.56737"
+        ],
+        [
+          "log_price",
+          "KPSS",
+          "c",
+          "0.739",
+          "0.463",
+          "0.347"
+        ],
+        [
+          "log_price",
+          "ADF",
+          "ct",
+          "-3.96231",
+          "-3.41221",
+          "-3.12806"
+        ],
+        [
+          "log_price",
+          "KPSS",
+          "ct",
+          "0.216",
+          "0.146",
+          "0.119"
+        ],
+        [
+          "log_return",
+          "ADF",
+          "c",
+          "-3.43291",
+          "-2.86267",
+          "-2.56737"
+        ],
+        [
+          "log_return",
+          "KPSS",
+          "c",
+          "0.739",
+          "0.463",
+          "0.347"
+        ]
+      ],
+      "file": "tables/Table_09.csv",
+      "widths": null
+    },
+    {
+      "kind": "paragraph",
+      "text": "ADF tests the unit-root null under the selected deterministic terms; AIC selects a lag from the documented candidate range. KPSS tests level stationarity with a constant (c), or stationarity around a deterministic linear trend (ct), using automatic bandwidth. KPSS p-values outside the lookup range are bounds, not exact probabilities. The decision threshold is 5%. Price/log-price ADF does not reject a unit root, and KPSS rejects both level and linear-trend stationarity. For log returns, ADF statistic -12.5039 (p=2.77e-23) rejects a unit root; KPSS statistic 0.1894 (p>0.10) does not reject level stationarity. These results support analysis of the mean, not proof of strict stationarity or constant variance. Price ADF reaches its maximum candidate lag of 27, leaving specification sensitivity unresolved. No forecasting target is automatically differenced."
+    },
+    {
+      "kind": "figure",
+      "number": 14,
+      "file": "figures/B_06_acf_pacf.png",
+      "source": "EDA/Time_Series/figures/06_acf_pacf.png",
+      "sha256": "c9ae513709945ff4f6bbc10f4aaee6b50b499b5e9297e15fe1f7b168d8bb658e",
+      "caption": "ACF/PACF of levels, log levels, log returns and squared returns",
+      "explanation": "Level persistence is expected to be difficult to interpret when stationarity is unsupported; level confidence shading has therefore been removed after audit. Return-panel bands are nominal pointwise intervals, not heteroskedasticity- or multiplicity-robust. Squared-return dependence concerns risk dynamics rather than linear mean predictability."
+    },
+    {
+      "kind": "table",
+      "number": 10,
+      "title": "Ljung-Box diagnostics and six-test Holm adjustment",
+      "columns": [
+        "Series",
+        "Lag",
+        "Q statistic",
+        "Raw p",
+        "Holm p"
+      ],
+      "rows": [
+        [
+          "log_return",
+          "5",
+          "5.14276",
+          "0.398708",
+          "0.398708"
+        ],
+        [
+          "log_return",
+          "10",
+          "20.9508",
+          "0.021439",
+          "0.0428779"
+        ],
+        [
+          "log_return",
+          "20",
+          "53.5412",
+          "6.76356e-05",
+          "0.000202907"
+        ],
+        [
+          "squared_log_return",
+          "5",
+          "578.269",
+          "1.00174e-122",
+          "4.00696e-122"
+        ],
+        [
+          "squared_log_return",
+          "10",
+          "742.025",
+          "5.93445e-153",
+          "2.96723e-152"
+        ],
+        [
+          "squared_log_return",
+          "20",
+          "881.017",
+          "8.59746e-174",
+          "5.15847e-173"
+        ]
+      ],
+      "file": "tables/Table_10.csv",
+      "widths": null
+    },
+    {
+      "kind": "table",
+      "number": 11,
+      "title": "ARCH-LM diagnostics and three-test Holm adjustment",
+      "columns": [
+        "Lag",
+        "LM statistic",
+        "Raw p",
+        "Holm p"
+      ],
+      "rows": [
+        [
+          "5",
+          "326.783",
+          "1.73886e-68",
+          "5.21659e-68"
+        ],
+        [
+          "10",
+          "341.415",
+          "2.64023e-67",
+          "5.28046e-67"
+        ],
+        [
+          "20",
+          "354.705",
+          "4.77495e-63",
+          "4.77495e-63"
+        ]
+      ],
+      "file": "tables/Table_11.csv",
+      "widths": null
+    },
+    {
+      "kind": "paragraph",
+      "text": "Ljung-Box tests joint zero autocorrelation through lag 5, 10 or 20. After Holm correction, log returns reject at lags 10 and 20 but not 5; squared returns reject at all three. ARCH-LM tests no ARCH effects in demeaned percent log returns, accounting for one estimated mean (ddof=1), and rejects at all tested lags. Together with the rolling SD and squared-return ACF, these results support conditional variance dependence. Classical p-values are still sensitive to changing variance, outliers and omitted mean dynamics. They neither prove profitable predictability nor select a volatility model."
+    },
+    {
+      "kind": "heading",
+      "text": "4.5 Elapsed time and calendar gaps",
+      "level": 2
+    },
+    {
+      "kind": "table",
+      "number": 12,
+      "title": "Return magnitude by interval category",
+      "columns": [
+        "Interval",
+        "n",
+        "Min hours",
+        "Max hours",
+        "Mean abs log %",
+        "Log SD %"
+      ],
+      "rows": [
+        [
+          "extended interval with weekend; holiday/unclassified",
+          "21",
+          "96",
+          "96",
+          "0.813762",
+          "0.922624"
+        ],
+        [
+          "one-calendar-day interval",
+          "2051",
+          "24",
+          "24",
+          "0.717592",
+          "1.0141"
+        ],
+        [
+          "three-day interval spanning weekend",
+          "501",
+          "71",
+          "73",
+          "0.697651",
+          "1.01248"
+        ],
+        [
+          "weekday gap; holiday/unclassified",
+          "7",
+          "48",
+          "48",
+          "0.722894",
+          "0.434742"
+        ]
+      ],
+      "file": "tables/Table_12.csv",
+      "widths": null
+    },
+    {
+      "kind": "figure",
+      "number": 15,
+      "file": "figures/B_07_elapsed_time_returns.png",
+      "source": "EDA/Time_Series/figures/07_elapsed_time_returns.png",
+      "sha256": "5b478db575133cff999f3fca4934315d83c01903a5acd1be3b8f30d84f221cd6",
+      "caption": "Return magnitude versus calendar-day and elapsed-hour gaps",
+      "explanation": "Mean absolute log return is 0.7176% over 2,051 one-day intervals and 0.6977% over 501 weekend-spanning three-day intervals. Weekend-spanning returns are not larger by this measure. The 21 four-day and seven weekday-gap observations do not establish a causal holiday effect; period composition and market closure matter."
+    },
+    {
+      "kind": "figure",
+      "number": 16,
+      "file": "figures/B_08_session_intervals.png",
+      "source": "EDA/Time_Series/figures/08_session_intervals.png",
+      "sha256": "dfdfc61788057f95c0f8a960175fbacaca2a5e7aa5b37e560c457cf86f6ddd21",
+      "caption": "Elapsed UTC time between derived gold closes",
+      "explanation": "The observed intervals are 24, 48, 71, 72, 73 and 96 hours. Daylight-saving effects occur in weekend spans in this sample. Closed-market hours are not equal to trading exposure, so simple duration normalization would impose an unsupported model."
+    },
+    {
+      "kind": "heading",
+      "text": "4.6 External relationships and timing",
+      "level": 2
+    },
+    {
+      "kind": "table",
+      "number": 13,
+      "title": "Timing ledger: stated conventions are not historical availability records",
+      "columns": [
+        "Variable",
+        "Own timing / evidence",
+        "Relation to gold cutoff"
+      ],
+      "rows": [
+        [
+          "silver",
+          "Derived next-date 17:00 NY, same convention as gold",
+          "equal to gold close under convention"
+        ],
+        [
+          "sp500",
+          "Normal US cash close 16:00 NY; historical exceptions/vendor finalization absent",
+          "normally 1 hour before same-date gold close; conditional"
+        ],
+        [
+          "vix",
+          "Normal VIX RTH end convention 16:15 NY; historical vendor close unverified",
+          "normally 45 minutes before same-date gold close; conditional"
+        ],
+        [
+          "dxy",
+          "Exact Yahoo index close/availability unknown; not futures settlement",
+          "UNKNOWN; before/after cannot be established"
+        ],
+        [
+          "real_yield",
+          "H.15 normally posted 16:15 NY; stored FRED publication/vintage times absent",
+          "scheduled same-day release would precede 17:00 by 45 minutes; conditional"
+        ],
+        [
+          "fed_funds",
+          "NY Fed prior-business-day EFFR normally ~09:00 NY; calendar-day FRED dates and holidays complicate mapping",
+          "normally after reference-day gold close, before next eligible gold close; conditional"
+        ],
+        [
+          "cpi_mom",
+          "Reference month, not release date; BLS releases generally 08:30 NY later",
+          "not available throughout reference month; exact relation to later gold closes UNKNOWN"
+        ],
+        [
+          "cot_net_change",
+          "Tuesday positions; generally Friday 15:30 ET publication; exceptions absent",
+          "Tuesday reference information generally published AFTER Tuesday gold close"
+        ],
+        [
+          "cot_oi_change",
+          "Same COT report as net position",
+          "generally AFTER Tuesday gold close"
+        ]
+      ],
+      "file": "tables/Table_13.csv",
+      "widths": null
+    },
+    {
+      "kind": "paragraph",
+      "text": "Daily native changes are computed on each source calendar before alignment. Silver, S&P and DXY use log returns; VIX uses index-point changes; rates use percentage-point changes. Rate changes are rounded to ten decimal percentage-point places to remove binary noise far below reported precision. Each fresh additive change is assigned to the first gold cutoff at or after its declared event-clock proxy, restricted to (previous gold close, current gold close]. Multiple changes are summed only when all constituents are defined. No new event means missing, not zero or carry. External return start times may still differ from gold starts; exact intraday common windows require unavailable intraday evidence."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Silver uses the same derived session convention as gold and is contemporaneous at the cutoff, not known beforehand. S&P uses a normal 16:00 New York close proxy and VIX 16:15. DFII10 uses the scheduled H.15 16:15 proxy; DFF uses a next-weekday 09:00 proxy without historical holiday authentication. DXY uses an explicit reference-day 23:59 assumption with 17:00 as an alternative. The exact historical Yahoo/FRED availability and revisions are not stored. These are analytical conventions or stress scenarios, not verified information sets."
+    },
+    {
+      "kind": "table",
+      "number": 14,
+      "title": "Gold relationships using returns/changes only",
+      "columns": [
+        "Variable",
+        "Frequency",
+        "Pairs",
+        "Pearson",
+        "Spearman",
+        "Carried pairs"
+      ],
+      "rows": [
+        [
+          "silver",
+          "native gold intervals",
+          "2580",
+          "0.78308",
+          "0.772929",
+          "0"
+        ],
+        [
+          "sp500",
+          "native gold intervals",
+          "2511",
+          "0.100394",
+          "0.0671647",
+          "0"
+        ],
+        [
+          "vix",
+          "native gold intervals",
+          "2513",
+          "-0.0629421",
+          "-0.0467149",
+          "0"
+        ],
+        [
+          "dxy",
+          "native gold intervals",
+          "2513",
+          "0.0312425",
+          "0.0565877",
+          "0"
+        ],
+        [
+          "real_yield",
+          "native gold intervals",
+          "2384",
+          "-0.355368",
+          "-0.383323",
+          "0"
+        ],
+        [
+          "fed_funds",
+          "native gold intervals",
+          "2580",
+          "-0.0189595",
+          "-0.0242539",
+          "0"
+        ],
+        [
+          "cpi_mom",
+          "monthly",
+          "115",
+          "-0.105871",
+          "-0.105374",
+          "0"
+        ],
+        [
+          "cot_net_change",
+          "weekly",
+          "520",
+          "0.515903",
+          "0.620504",
+          "0"
+        ],
+        [
+          "cot_oi_change",
+          "weekly",
+          "520",
+          "0.328369",
+          "0.376041",
+          "0"
+        ]
+      ],
+      "file": "tables/Table_14.csv",
+      "widths": null
+    },
+    {
+      "kind": "figure",
+      "number": 17,
+      "file": "figures/C_01_gold_association_heatmap.png",
+      "source": "EDA/Relationships/figures/01_gold_association_heatmap.png",
+      "sha256": "444e418500a5a53b76a6905922237d0ac68e6e79e062c4ed1fd76434ed2ab997",
+      "caption": "Pearson/Spearman gold associations with explicit native frequencies",
+      "explanation": "Silver exhibits substantial same-session co-movement (Pearson 0.7831; Spearman 0.7729; n=2,580). The negative real-yield association (Pearson -0.3554; n=2,384) is conditional on the scheduled-release proxy. The displayed monthly/weekly coefficients use different samples and cannot be ranked as directly comparable forecast skills."
+    },
+    {
+      "kind": "figure",
+      "number": 18,
+      "file": "figures/C_02_daily_scatter.png",
+      "source": "EDA/Relationships/figures/02_daily_scatter.png",
+      "sha256": "8f4693787d9b2aa644fbdd5db263ed314f19ce97158e29fab9a80982d06651bf",
+      "caption": "Daily gold returns versus fresh external native changes",
+      "explanation": "Scatter distributions show effect shape and extremes without asserting causality. S&P, VIX, DFF and baseline DXY coefficients are smaller in magnitude than the silver association in this sample. No iid p-values or confidence claims are supplied for these dependent observations."
+    },
+    {
+      "kind": "figure",
+      "number": 19,
+      "file": "figures/C_03_native_frequency_scatter.png",
+      "source": "EDA/Relationships/figures/03_native_frequency_scatter.png",
+      "sha256": "9a8bbb0a99216a3ba7f971928519666bf9dea6f5be95e012b98f70fd4c7e20ac",
+      "caption": "Monthly CPI and weekly COT reference-period relationships",
+      "explanation": "CPI contributes 115 monthly pairs, Pearson -0.1059, and COT net-position change contributes 520 weekly pairs, Pearson 0.5159. COT open-interest change has Pearson 0.3284 over the same weekly count. These are retrospective reference-period associations. Later publication and possible reactions of positions to prices preclude a predictive or causal conclusion."
+    },
+    {
+      "kind": "paragraph",
+      "text": "CPI monthly log changes use consecutive reference-month values and preserve the source-null month and next undefined change. Gold monthly endpoints are the last observed derived New York closes; the incomplete final month is excluded. COT pairs use gold at exact 17:00 New York report-reference endpoints and changes between native reports, with six-to-eight-day intervals required. Neither series is expanded into daily independent observations. Historical release dates are unavailable, and later publication means these contemporaneous reference-endpoint values fail a predictive-availability gate."
+    },
+    {
+      "kind": "table",
+      "number": 15,
+      "title": "Native versus existing-wide alignment, full samples",
+      "columns": [
+        "Variable",
+        "Selection",
+        "Pairs",
+        "Pearson",
+        "Spearman",
+        "Carried pairs"
+      ],
+      "rows": [
+        [
+          "silver",
+          "clock-proxy native; fresh additive changes only",
+          "2580",
+          "0.78308",
+          "0.772929",
+          "0"
+        ],
+        [
+          "silver",
+          "existing wide source-date selection; carried native changes reused",
+          "2066",
+          "0.793326",
+          "0.778416",
+          "0"
+        ],
+        [
+          "sp500",
+          "clock-proxy native; fresh additive changes only",
+          "2511",
+          "0.100394",
+          "0.0671647",
+          "0"
+        ],
+        [
+          "sp500",
+          "existing wide source-date selection; carried native changes reused",
+          "2066",
+          "0.0275565",
+          "0.0124196",
+          "79"
+        ],
+        [
+          "vix",
+          "clock-proxy native; fresh additive changes only",
+          "2513",
+          "-0.0629421",
+          "-0.0467149",
+          "0"
+        ],
+        [
+          "vix",
+          "existing wide source-date selection; carried native changes reused",
+          "2066",
+          "-0.0512819",
+          "0.00205091",
+          "77"
+        ],
+        [
+          "dxy",
+          "clock-proxy native; fresh additive changes only",
+          "2513",
+          "0.0312425",
+          "0.0565877",
+          "0"
+        ],
+        [
+          "dxy",
+          "existing wide source-date selection; carried native changes reused",
+          "2066",
+          "0.0513278",
+          "0.0714556",
+          "77"
+        ],
+        [
+          "real_yield",
+          "clock-proxy native; fresh additive changes only",
+          "2384",
+          "-0.355368",
+          "-0.383323",
+          "0"
+        ],
+        [
+          "real_yield",
+          "existing wide source-date selection; carried native changes reused",
+          "1972",
+          "-0.00887067",
+          "0.0344069",
+          "94"
+        ],
+        [
+          "fed_funds",
+          "clock-proxy native; fresh additive changes only",
+          "2580",
+          "-0.0189595",
+          "-0.0242539",
+          "0"
+        ],
+        [
+          "fed_funds",
+          "existing wide source-date selection; carried native changes reused",
+          "2066",
+          "-0.0281567",
+          "-0.0444111",
+          "0"
+        ]
+      ],
+      "file": "tables/Table_15.csv",
+      "widths": null
+    },
+    {
+      "kind": "figure",
+      "number": 20,
+      "file": "figures/C_04_alignment_sensitivity.png",
+      "source": "EDA/Relationships/figures/04_alignment_sensitivity.png",
+      "sha256": "bc810e025487f62361dcde7c2247dbc7213a41b69f80e853d375beacd6778afe",
+      "caption": "Alignment sensitivity: native clocks and existing-wide selection",
+      "explanation": "The comparator retains the wide table's source-date selection, Sunday exclusion and carries. It reuses native source changes rather than manufacturing zero returns from flat wide prices. Shared-row comparisons control sample membership, but not different event clocks or native interval aggregation. Silver provides an alignment control under its shared session convention. The complete shared-row coefficients and sample counts accompany the report."
+    },
+    {
+      "kind": "figure",
+      "number": 21,
+      "file": "figures/C_05_rolling_daily_correlations.png",
+      "source": "EDA/Relationships/figures/05_rolling_daily_correlations.png",
+      "sha256": "6fd95b1f6baa9e8c8dd3385437b3b69f999de0bfff1936f6059bca4afc478973",
+      "caption": "Rolling daily associations on the uncompressed gold grid",
+      "explanation": "The 252-slot rolling correlations require at least 126 paired observations; missing slots remain on the gold grid. Time variation qualifies full-sample coefficients and cautions against stable-effect assumptions. No formal break date or selected predictive regime is inferred."
+    },
+    {
+      "kind": "figure",
+      "number": 22,
+      "file": "figures/C_06_rolling_native_frequency.png",
+      "source": "EDA/Relationships/figures/06_rolling_native_frequency.png",
+      "sha256": "e79a6a4a49679580a127d27713955d81f7cc412da49e977f8900a1b130e6bc57",
+      "caption": "Rolling CPI and COT associations at native frequency",
+      "explanation": "Monthly windows use 36 months/minimum 24 pairs; COT windows use 52 reports/minimum 40 pairs. These curves describe conditional historical co-movement, not daily feature availability. The corrected plots preserve missing values and use spaced date labels."
+    },
+    {
+      "kind": "table",
+      "number": 16,
+      "title": "Prespecified lag comparison: contemporaneous and one prior observation",
+      "columns": [
+        "Variable",
+        "Lag",
+        "Lag unit",
+        "Pairs",
+        "Pearson",
+        "Spearman"
+      ],
+      "rows": [
+        [
+          "silver",
+          "0",
+          "native gold observations",
+          "2580",
+          "0.78308",
+          "0.772929"
+        ],
+        [
+          "silver",
+          "1",
+          "native gold observations",
+          "2579",
+          "0.0152606",
+          "-0.0250361"
+        ],
+        [
+          "sp500",
+          "0",
+          "native gold observations",
+          "2511",
+          "0.100394",
+          "0.0671647"
+        ],
+        [
+          "sp500",
+          "1",
+          "native gold observations",
+          "2511",
+          "0.028565",
+          "0.0177644"
+        ],
+        [
+          "vix",
+          "0",
+          "native gold observations",
+          "2513",
+          "-0.0629421",
+          "-0.0467149"
+        ],
+        [
+          "vix",
+          "1",
+          "native gold observations",
+          "2513",
+          "-0.060556",
+          "-0.00934913"
+        ],
+        [
+          "dxy",
+          "0",
+          "native gold observations",
+          "2513",
+          "0.0312425",
+          "0.0565877"
+        ],
+        [
+          "dxy",
+          "1",
+          "native gold observations",
+          "2512",
+          "0.00542439",
+          "0.00335789"
+        ],
+        [
+          "real_yield",
+          "0",
+          "native gold observations",
+          "2384",
+          "-0.355368",
+          "-0.383323"
+        ],
+        [
+          "real_yield",
+          "1",
+          "native gold observations",
+          "2384",
+          "-0.0363059",
+          "0.0165504"
+        ],
+        [
+          "fed_funds",
+          "0",
+          "native gold observations",
+          "2580",
+          "-0.0189595",
+          "-0.0242539"
+        ],
+        [
+          "fed_funds",
+          "1",
+          "native gold observations",
+          "2579",
+          "-0.0046332",
+          "0.000936846"
+        ],
+        [
+          "cpi_mom",
+          "0",
+          "reference months",
+          "115",
+          "-0.105871",
+          "-0.105374"
+        ],
+        [
+          "cpi_mom",
+          "1",
+          "reference months",
+          "115",
+          "-0.158658",
+          "-0.166606"
+        ],
+        [
+          "cot_net_change",
+          "0",
+          "native weekly reports",
+          "520",
+          "0.515903",
+          "0.620504"
+        ],
+        [
+          "cot_net_change",
+          "1",
+          "native weekly reports",
+          "519",
+          "-0.0127929",
+          "0.00648186"
+        ],
+        [
+          "cot_oi_change",
+          "0",
+          "native weekly reports",
+          "520",
+          "0.328369",
+          "0.376041"
+        ],
+        [
+          "cot_oi_change",
+          "1",
+          "native weekly reports",
+          "519",
+          "0.0302196",
+          "0.0592599"
+        ]
+      ],
+      "file": "tables/Table_16.csv",
+      "widths": null
+    },
+    {
+      "kind": "figure",
+      "number": 23,
+      "file": "figures/C_07_prespecified_lags.png",
+      "source": "EDA/Relationships/figures/07_prespecified_lags.png",
+      "sha256": "77c9934af344e92da9dae666056a8c61d9beb066b3a98b01ae4850aa681c6c54",
+      "caption": "Prespecified lags zero to five, with a common correlation scale",
+      "explanation": "Positive lag k compares gold return at t with external change at t-k, retaining missing slots before shifting. Units are gold sessions, reference months or report observations as labeled. Silver Pearson falls from 0.7831 at lag 0 to 0.0153 at lag 1; real-yield change falls from -0.3554 to -0.0363; COT net change falls from 0.5159 to -0.0128 at one report lag. These contrasts do not establish absence of nonlinear forecastability and do not authenticate release timing. No lag is selected as a modeling feature."
+    },
+    {
+      "kind": "table",
+      "number": 17,
+      "title": "Independent DXY clock recomputation, full and shared samples",
+      "columns": [
+        "Clock assumption",
+        "Sample",
+        "Pairs",
+        "Pearson",
+        "Spearman"
+      ],
+      "rows": [
+        [
+          "reference day 23:59 NY",
+          "full scenario sample",
+          "2513",
+          "0.0312425",
+          "0.0565877"
+        ],
+        [
+          "reference day 23:59 NY",
+          "shared valid gold rows",
+          "2445",
+          "0.0349705",
+          "0.0614655"
+        ],
+        [
+          "reference day 17:00 NY",
+          "full scenario sample",
+          "2512",
+          "-0.440883",
+          "-0.467977"
+        ],
+        [
+          "reference day 17:00 NY",
+          "shared valid gold rows",
+          "2445",
+          "-0.443048",
+          "-0.471729"
+        ]
+      ],
+      "file": "tables/Table_17.csv",
+      "widths": null
+    },
+    {
+      "kind": "figure",
+      "number": 24,
+      "file": "figures/C_08_clock_proxy_sensitivity.png",
+      "source": "EDA/Relationships/figures/08_clock_proxy_sensitivity.png",
+      "sha256": "862698f9d0791a419a089dfb49c3ad82dd78ace7f82cfb495d5e2511d7094644",
+      "caption": "Unknown-clock sensitivity: DXY and rate scenarios",
+      "explanation": "DXY Pearson is +0.0312425 for a reference-date 23:59 New York proxy (n=2,513), versus -0.4408829 for 17:00 on that date (n=2,512). On 2,445 shared valid gold rows the respective values are +0.0349705 and -0.4430478. At 23:59 the change enters the next eligible gold cutoff; at 17:00 it can enter the same-date cutoff. Neither is a verified Yahoo close. The sign difference is therefore a key timing-sensitivity finding, not evidence to choose whichever coefficient looks more useful. Rate alternatives are likewise assumptions, not historical availability bounds."
+    },
+    {
+      "kind": "heading",
+      "text": "Chapter 5. Key Findings",
+      "level": 1
+    },
+    {
+      "kind": "table",
+      "number": 18,
+      "title": "Evidence-to-implication synthesis",
+      "columns": [
+        "Finding",
+        "Verified evidence",
+        "Visualization / table",
+        "Forecasting implication"
+      ],
+      "rows": [
+        [
+          "Target definition remains qualified",
+          "TradingView XAUUSD; OANDA configured; 99.98% labels at 17:00 NY",
+          "Figures 1, 3",
+          "Authenticate unit, quote basis and historical feed"
+        ],
+        [
+          "Wide selection is systematic",
+          "514 Sunday labels excluded; 19.915% of native gold bars",
+          "Figures 2, 20",
+          "Use native sessions; do not define horizons by wide rows"
+        ],
+        [
+          "Level stationarity is unsupported",
+          "ADF non-rejection; KPSS rejection in c and ct specifications",
+          "Figures 9, 14; stationarity tables",
+          "No automatic level correlation or differencing decision"
+        ],
+        [
+          "Returns are heavy-tailed and risk varies",
+          "Log-return excess kurtosis 6.0328; ARCH/squared-return rejection",
+          "Figures 11, 13, 14",
+          "Dependence/regime-aware future evaluation"
+        ],
+        [
+          "Strong co-movement is not advance prediction",
+          "Silver contemporaneous Pearson 0.7831; lag 1 0.0153",
+          "Figures 17, 18, 23",
+          "Separate descriptive and predictive questions"
+        ],
+        [
+          "DXY interpretation depends on timing",
+          "+0.031 at 23:59 versus -0.441 at 17:00 NY",
+          "Figures 20, 24",
+          "Verify clock before any feature claim"
+        ],
+        [
+          "CPI/COT are retrospective at reference endpoints",
+          "115 monthly / 520 weekly pairs; later publication",
+          "Figures 19, 22, 23",
+          "Predictive-availability criterion FAIL"
+        ],
+        [
+          "Availability clearance remains open",
+          "Six NOT TESTABLE checks; one unresolved critical gate",
+          "Audit disposition and timing ledger",
+          "Do not claim leakage-free or forecasting-ready"
+        ]
+      ],
+      "file": "tables/Table_18.csv",
+      "widths": null
+    },
+    {
+      "kind": "paragraph",
+      "text": "The findings are restricted to the observed snapshot and declared conventions. Associations are not causal, and no forecast performance was measured. The independent audit corrected constant-series moments, numeric parsing, nonstationary confidence shading, notebook path portability, chart readability and completion claims. All important unresolved issues are retained rather than hidden by a final-report label."
+    },
+    {
+      "kind": "heading",
+      "text": "Chapter 6. Forecasting Readiness",
+      "level": 1
+    },
+    {
+      "kind": "heading",
+      "text": "6.1 Current status and potential variables",
+      "level": 2
+    },
+    {
+      "kind": "paragraph",
+      "text": "Documentation and descriptive computations are available; forecasting clearance is NOT CLEARED. Native gold has sufficient history for descriptive daily study, but usable modeling samples depend on target, lookback, availability and missingness choices. Potential candidate information exists in gold history, silver, equity/volatility/dollar indices, rates, CPI and COT. None is certified for point-in-time predictive reuse by this report. Leakage_Eligibility.csv explicitly blocks certified predictive use until historical availability is established."
+    },
+    {
+      "kind": "table",
+      "number": 19,
+      "title": "Readiness gates",
+      "columns": [
+        "Gate",
+        "Status",
+        "Required interpretation / action"
+      ],
+      "rows": [
+        [
+          "Native access and numerical reproducibility",
+          "PASS",
+          "Audited CSV/warehouse reconciliation and fresh kernels"
+        ],
+        [
+          "Historical feed/unit/quote metadata",
+          "NOT TESTABLE",
+          "Obtain authenticated specifications"
+        ],
+        [
+          "Actual availability <= forecast-origin cutoff",
+          "NOT TESTABLE - Critical",
+          "Obtain release/vendor timestamps and vintages"
+        ],
+        [
+          "CPI/COT same-reference-endpoint predictors",
+          "FAIL",
+          "Reference data publish later; retain descriptive use only"
+        ],
+        [
+          "Chronological validation design",
+          "PASS as documented design",
+          "Walk-forward, training-only preprocessing, purging"
+        ],
+        [
+          "Executed forecast validation/performance",
+          "NOT TESTABLE",
+          "No target/horizon/model/split executed"
+        ],
+        [
+          "Forecasting clearance",
+          "NOT CLEARED",
+          "No unqualified completeness claim"
+        ]
+      ],
+      "file": "tables/Table_19.csv",
+      "widths": null
+    },
+    {
+      "kind": "heading",
+      "text": "6.2 Suggested preprocessing and feature engineering",
+      "level": 2
+    },
+    {
+      "kind": "paragraph",
+      "text": "Suggestions, not actions taken: preserve raw/native layers; verify units and completed bars; parse source dates separately from availability timestamps; build a separately named point-in-time feature set; keep source-null versus absent-row distinctions; and review extrema against source evidence. If imputation is later justified, fit and apply it causally within training folds, with source-date, age and carry flags. Do not replace missing volume/positions with zero or delete level-IQR flags automatically."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Candidate transformations for team review include native gold lagged changes/returns, trailing 20/60/252-observation summaries, native silver/index returns, VIX changes and rate percentage-point changes. Monthly CPI and weekly COT should retain their effective release/vintage information and native-frequency sample interpretation. Any additional inflation transform, positioning normalization or interaction would be a new modeling proposal, not an existing verified predictive feature. Contemporaneous rolling diagnostics must not be mistaken for lagged predictors available before the same bar closes."
+    },
+    {
+      "kind": "heading",
+      "text": "6.3 Horizon alternatives and chronological validation",
+      "level": 2
+    },
+    {
+      "kind": "table",
+      "number": 20,
+      "title": "Unselected horizon alternatives",
+      "columns": [
+        "Horizon alternative",
+        "Upper bound before filters",
+        "Implications"
+      ],
+      "rows": [
+        [
+          "1 native gold session",
+          "2,580 maximum origins",
+          "Precise source closing/release clock; daily noise and costs"
+        ],
+        [
+          "5 native gold sessions",
+          "2,576 maximum origins",
+          "Overlapping outcomes; weekly release timing; purge boundaries"
+        ],
+        [
+          "20 native gold sessions",
+          "2,561 maximum origins",
+          "Strong overlap, smaller independent sample; monthly releases still delayed"
+        ]
+      ],
+      "file": "tables/Table_20.csv",
+      "widths": null
+    },
+    {
+      "kind": "paragraph",
+      "text": "These counts are upper bounds from 2,581 bars, not independent samples and not constructed target rows. The team must choose the economic objective, target form, forecast origin and horizon. Use chronological expanding/rolling validation rather than random splitting. Fit preprocessing and feature/lag selection within training folds; purge training outcomes that cross validation boundaries according to the chosen horizon. Keep a genuinely unseen confirmatory period: the full historical EDA sample has already been inspected. Overlapping evaluation outcomes require dependence-aware uncertainty. No such evaluation was executed here."
+    },
+    {
+      "kind": "heading",
+      "text": "Chapter 7. Conclusion and Recommendations",
+      "level": 1
+    },
+    {
+      "kind": "paragraph",
+      "text": "The audited descriptive evidence distinguishes persistent changing price levels from smaller, heavy-tailed native returns with variance dependence. It demonstrates systematic wide-table selection and material sensitivity of cross-variable associations to timing conventions. The clearest alignment example is the DXY sign change across explicitly stated clocks. These findings establish a useful research foundation while also identifying why forecasting clearance cannot be granted."
+    },
+    {
+      "kind": "paragraph",
+      "text": "The modeling team should begin with native-grain tables and the separate accepted gold session mapping, then acquire historical instrument specifications, vendor finalization times, release dates, revisions/vintages and holiday calendars. It should rebuild and validate information sets at each proposed forecast origin before feature selection or model comparison. CPI/COT reference-period coefficients must not be reused as if observed at their reference endpoints. The next project decision is a documented modeling specification and availability policy, not a model inferred from this EDA."
+    },
+    {
+      "kind": "paragraph",
+      "text": "The final package preserves all audited limitations. One critical availability issue remains NOT TESTABLE; the CPI/COT contemporaneous predictive gate remains FAIL. Therefore, this report finalizes the academic synthesis and handover only. It does not certify that EDA is unconditionally complete, that the instrument provenance is verified, or that the dataset is leakage-free or forecasting-ready."
+    },
+    {
+      "kind": "heading",
+      "text": "References and reproducibility evidence",
+      "level": 2
+    },
+    {
+      "kind": "paragraph",
+      "text": "Primary evidence: corrected EDA/Data_Quality, EDA/Time_Series and EDA/Relationships outputs; EDA/Audit/Independent_EDA_Audit_Report.md, Audit_Checks.csv, DXY_Independent_Recomputation.csv, Notebook_Reproducibility.json and the consolidated dictionaries/quality report. The final notebook reads these artifacts, validates the source-to-return and coefficient identities, generates this report and preserves upstream hashes. Complete test settings, critical values, warnings, sample counts and 0-5 lag results accompany the numbered table exports and evidence tables."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Method references retained from the audit: statsmodels ADF documentation (https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.adfuller.html) and KPSS documentation (https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.kpss.html). Timing context: New York Fed EFFR (https://www.newyorkfed.org/markets/reference-rates/effr) and CFTC release schedule (https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm). Current documentation provides general conventions, not the missing historical per-record metadata. No new empirical evidence is inferred from those links."
+    }
+  ]
+}

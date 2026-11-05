@@ -1,0 +1,128 @@
+check,category,status,severity,evidence,provenance_status
+Gold opening-label arithmetic,target,PASS,High,4999/5000 at 17:00 NY; one exception 2024-11-28 18:00,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Configured symbol/source,target,PASS,High,Source-first CSV metadata agrees; connector defaults OANDA; exchange identity not retained,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+"Historical qualified feed, quote basis and USD/troy-ounce specification",target,NOT TESTABLE,High,"No per-record exchange/feed, quote basis or unit metadata in source snapshot",UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+True historical bar close including early closes,target,NOT TESTABLE,High,"Next-calendar-day 17:00 NY is accepted analytical mapping, not authenticated source close",UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+market_prices native schema/date/key integrity,quality,PASS,High,"n=12704; key=['symbol', 'trade_date']; range=2016-11-02..2026-11-02",UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+macro_indicators native schema/date/key integrity,quality,PASS,High,"n=6380; key=['series_id', 'obs_date']; range=2016-11-02..2026-11-02",UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+cot_positioning native schema/date/key integrity,quality,PASS,High,"n=521; key=['commodity', 'report_date']; range=2016-11-08..2026-10-27",UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+quant_daily_features native schema/date/key integrity,quality,PASS,High,n=2067; key=['trade_date']; range=2016-11-02..2026-11-02,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Quality count recomputation,quality,PASS,High,101 count rows independently recalculated; remaining mechanism/metadata rows inspected separately,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Quality percentages and denominators,quality,PASS,High,143 reported percentages checked; issue rows overlap and must not be summed,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Sunday exclusions,quality,PASS,High,514 / 2581 = 19.91476172%; no source-date correction justified,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Holidays versus truly missing bars,quality,NOT TESTABLE,Medium,28 nominal Sunday–Thursday grid absences; historical instrument calendar absent; classification remains unverified,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Data Quality descriptive statistics,statistics,FAIL,High,44 source series/columns; NumPy quantiles/SD and SciPy unbiased skew/kurtosis,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+"Gold session mapping, all records",session,PASS,High,Python datetime + zoneinfo independently creates next local date 17:00; source labels unchanged,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Simple/log returns and elapsed times,statistics,PASS,High,"2580 returns; hours=[np.float64(24.0), np.float64(48.0), np.float64(71.0), np.float64(72.0), np.float64(73.0), np.float64(96.0)]; 23-hour Thanksgiving bar retained",UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Rolling price_mean 20,statistics,PASS,High,Independent explicit trailing-window loop; full window and ddof=1,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Rolling price_std 20,statistics,PASS,High,Independent explicit trailing-window loop; full window and ddof=1,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Rolling log_return_mean 20,statistics,PASS,High,Independent explicit trailing-window loop; full window and ddof=1,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Rolling log_return_volatility 20,statistics,PASS,High,Independent explicit trailing-window loop; full window and ddof=1,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Rolling price_mean 60,statistics,PASS,High,Independent explicit trailing-window loop; full window and ddof=1,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Rolling price_std 60,statistics,PASS,High,Independent explicit trailing-window loop; full window and ddof=1,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Rolling log_return_mean 60,statistics,PASS,High,Independent explicit trailing-window loop; full window and ddof=1,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Rolling log_return_volatility 60,statistics,PASS,High,Independent explicit trailing-window loop; full window and ddof=1,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Rolling price_mean 252,statistics,PASS,High,Independent explicit trailing-window loop; full window and ddof=1,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Rolling price_std 252,statistics,PASS,High,Independent explicit trailing-window loop; full window and ddof=1,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Rolling log_return_mean 252,statistics,PASS,High,Independent explicit trailing-window loop; full window and ddof=1,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Rolling log_return_volatility 252,statistics,PASS,High,Independent explicit trailing-window loop; full window and ddof=1,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+ADF close c,statistics,PASS,High,stat=-0.212705800269; p=0.9369900762; lags=27; KPSS boundary p-values are bounds,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+KPSS close c,statistics,PASS,High,stat=6.16706585922; p=0.01; lags=30; KPSS boundary p-values are bounds,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+ADF close ct,statistics,PASS,High,stat=-1.69676307905; p=0.752290141981; lags=27; KPSS boundary p-values are bounds,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+KPSS close ct,statistics,PASS,High,stat=1.37534591239; p=0.01; lags=30; KPSS boundary p-values are bounds,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+ADF log_price c,statistics,PASS,High,stat=0.232785589383; p=0.974041638627; lags=20; KPSS boundary p-values are bounds,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+KPSS log_price c,statistics,PASS,High,stat=7.1372820177; p=0.01; lags=30; KPSS boundary p-values are bounds,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+ADF log_price ct,statistics,PASS,High,stat=-1.53389750457; p=0.817245036359; lags=20; KPSS boundary p-values are bounds,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+KPSS log_price ct,statistics,PASS,High,stat=1.18476091862; p=0.01; lags=30; KPSS boundary p-values are bounds,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+ADF log_return c,statistics,PASS,High,stat=-12.503896379; p=2.7677632486e-23; lags=19; KPSS boundary p-values are bounds,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+KPSS log_return c,statistics,PASS,High,stat=0.189388243156; p=0.1; lags=3; KPSS boundary p-values are bounds,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Manual ACF/PACF close,statistics,PASS,High,ACF from dot-product covariance; PACF from independent Toeplitz Yule–Walker solves,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Manual ACF/PACF log_price,statistics,PASS,High,ACF from dot-product covariance; PACF from independent Toeplitz Yule–Walker solves,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Manual ACF/PACF log_return,statistics,PASS,High,ACF from dot-product covariance; PACF from independent Toeplitz Yule–Walker solves,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Manual ACF/PACF squared_log_return,statistics,PASS,High,ACF from dot-product covariance; PACF from independent Toeplitz Yule–Walker solves,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Ljung Box log_return 5,statistics,PASS,High,independent Q=n(n+2) sum rho²/(n-k): 5.142757082; p=0.39871,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Ljung Box log_return 10,statistics,PASS,High,independent Q=n(n+2) sum rho²/(n-k): 20.9508432; p=0.021439,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Ljung Box log_return 20,statistics,PASS,High,independent Q=n(n+2) sum rho²/(n-k): 53.54124597; p=6.7636e-05,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Ljung Box squared_log_return 5,statistics,PASS,High,independent Q=n(n+2) sum rho²/(n-k): 578.2689602; p=1.0017e-122,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Ljung Box squared_log_return 10,statistics,PASS,High,independent Q=n(n+2) sum rho²/(n-k): 742.0248862; p=5.9345e-153,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Ljung Box squared_log_return 20,statistics,PASS,High,independent Q=n(n+2) sum rho²/(n-k): 881.0169475; p=8.5975e-174,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Manual ARCH-LM 5,statistics,PASS,High,Independent least-squares auxiliary squared-residual regression; intercept-only demeaning ddof=1,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Manual ARCH-LM 10,statistics,PASS,High,Independent least-squares auxiliary squared-residual regression; intercept-only demeaning ddof=1,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Manual ARCH-LM 20,statistics,PASS,High,Independent least-squares auxiliary squared-residual regression; intercept-only demeaning ddof=1,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Source-first daily correlation silver,relationships,PASS,High,n=2580; Pearson=0.783080261466; Spearman=0.772929383702; no Relationships calculation function imported,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Source-first daily correlation sp500,relationships,PASS,High,n=2511; Pearson=0.100394065046; Spearman=0.0671646723609; no Relationships calculation function imported,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Source-first daily correlation vix,relationships,FAIL,High,n=2513; Pearson=-0.0629421428984; Spearman=-0.0467149099467; no Relationships calculation function imported,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Source-first daily correlation dxy,relationships,PASS,High,n=2513; Pearson=0.0312425454249; Spearman=0.0565876877094; no Relationships calculation function imported,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+DXY clock reference day 23:59 NY,DXY,PASS,High,n=2513; Pearson=0.03124254542492; Spearman=0.05658768770939,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+DXY clock reference day 17:00 NY,DXY,PASS,High,n=2512; Pearson=-0.44088291705485; Spearman=-0.46797697396166,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Source-first daily correlation real_yield,relationships,PASS,High,n=2384; Pearson=-0.355367529923; Spearman=-0.383323449232; no Relationships calculation function imported,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Source-first daily correlation fed_funds,relationships,PASS,High,n=2580; Pearson=-0.0189594713376; Spearman=-0.0242539428156; no Relationships calculation function imported,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Independent monthly CPI pairs,relationships,PASS,High,n=115; source-null changes retained; gold month keyed by derived NY close,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Independent weekly cot_net_change,relationships,PASS,High,n=520; exact gold report-reference endpoint only; not publication date,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Independent weekly cot_oi_change,relationships,PASS,High,n=520; exact gold report-reference endpoint only; not publication date,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag silver 0,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag silver 1,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag silver 2,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag silver 3,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag silver 4,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag silver 5,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag sp500 0,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag sp500 1,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag sp500 2,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag sp500 3,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag sp500 4,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag sp500 5,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag vix 0,relationships,FAIL,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag vix 1,relationships,FAIL,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag vix 2,relationships,FAIL,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag vix 3,relationships,FAIL,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag vix 4,relationships,FAIL,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag vix 5,relationships,FAIL,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag dxy 0,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag dxy 1,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag dxy 2,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag dxy 3,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag dxy 4,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag dxy 5,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag real_yield 0,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag real_yield 1,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag real_yield 2,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag real_yield 3,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag real_yield 4,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag real_yield 5,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag fed_funds 0,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag fed_funds 1,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag fed_funds 2,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag fed_funds 3,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag fed_funds 4,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag fed_funds 5,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cpi_mom 0,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cpi_mom 1,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cpi_mom 2,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cpi_mom 3,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cpi_mom 4,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cpi_mom 5,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cot_net_change 0,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cot_net_change 1,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cot_net_change 2,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cot_net_change 3,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cot_net_change 4,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cot_net_change 5,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cot_oi_change 0,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cot_oi_change 1,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cot_oi_change 2,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cot_oi_change 3,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cot_oi_change 4,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Lag cot_oi_change 5,relationships,PASS,High,Independent array shift BEFORE pair deletion; explicit gold/month/report lag units,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Report figure links A,visualization,PASS,Low,8 local images; date/unit/axis presentation requires visual review,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Report provenance flag A,target,PASS,Low,Unverified flag retained in HTML,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Report figure links B,visualization,PASS,Low,8 local images; date/unit/axis presentation requires visual review,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Report provenance flag B,target,PASS,Low,Unverified flag retained in HTML,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Report figure links C,visualization,PASS,Low,8 local images; date/unit/axis presentation requires visual review,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Report provenance flag C,target,PASS,Low,Unverified flag retained in HTML,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Actual external availability <= gold cutoff,leakage,NOT TESTABLE,Critical,16376 event rows have no authenticated availability timestamp; proxy<=cutoff does NOT prove publication<=cutoff,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+CPI/COT contemporaneous reference associations are valid predictive features,leakage,FAIL,High,CPI reference month and COT Tuesday positions are generally published later; actual releases absent. They are descriptive only.,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+CPI/COT timing-unverified disclosure,leakage,PASS,Low,Reference-period analysis is disclosed; no PIT-safe model matrix or forecast trained,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Chronological validation design documented,leakage,PASS,Low,Walk-forward and label-overlap purging documented; actual split/model not executed,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Executed chronological forecasting validation,leakage,NOT TESTABLE,Medium,No forecasting model or finalized target exists; design can be reviewed but empirical validation cannot,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Optional formal structural-break/calendar/bootstrap results,statistics,NOT TESTABLE,Low,"Not executed, as authorized; rolling peaks are not formal break estimates",UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close

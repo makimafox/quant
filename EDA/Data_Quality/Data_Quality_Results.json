@@ -1,0 +1,76 @@
+{
+  "provenance_status": "UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close",
+  "stage": "A only; B/C not executed",
+  "warehouse_reconciliation": {
+    "status": "accessible read-only",
+    "all_tables_match": true
+  },
+  "window_start": "2016-11-02",
+  "window_end": "2026-11-02",
+  "gold_native_rows": 2581,
+  "wide_rows": 2067,
+  "excluded_sundays": 514,
+  "excluded_percent": 19.914761720263463,
+  "raw_gold_rows": 5000,
+  "ny17_matches": 4999,
+  "ny17_percent": 99.98,
+  "timestamp_exceptions": [
+    {
+      "source_date": "2024-11-28",
+      "timestamp_utc": "2024-11-28 23:00:00+00:00",
+      "timestamp_new_york": "2024-11-28 18:00:00-05:00",
+      "timestamp_bangkok": "2024-11-29 06:00:00+07:00",
+      "utc_hour": 23,
+      "new_york_hour": 18,
+      "new_york_minute": 0,
+      "source_weekday": "Thursday",
+      "matches_17_new_york": false,
+      "hypothetical_next_calendar_date": "2024-11-29"
+    }
+  ],
+  "gold_level_statistics": {
+    "dataset": "XAUUSD",
+    "column": "close",
+    "unit": "expected USD/troy oz; unverified",
+    "n": 2581,
+    "missing": 0,
+    "mean": 2104.137368268113,
+    "median": 1814.965,
+    "std_sample": 974.211536463904,
+    "minimum": 1128.1635,
+    "p01": 1176.8204,
+    "p05": 1221.049,
+    "q25": 1339.678,
+    "q75": 2327.24,
+    "p95": 4378.2,
+    "p99": 4998.336999999999,
+    "maximum": 5418.545,
+    "skewness": 1.5037620022882332,
+    "excess_kurtosis": 1.3237896766713355
+  },
+  "nominal_grid_absences": 28,
+  "source_hashes_match_manifest": true,
+  "source_files_unchanged": true,
+  "figures": [
+    "01_native_coverage.png",
+    "02_missingness_exclusions.png",
+    "03_timestamp_hypothesis.png",
+    "04_gold_close_distribution.png",
+    "05_external_market_distributions.png",
+    "06_macro_distributions.png",
+    "07_cot_distributions.png",
+    "08_gold_yearly_boxplots.png"
+  ],
+  "environment": {
+    "python": "3.13.2",
+    "pandas": "2.3.3",
+    "numpy": "2.3.5",
+    "matplotlib": "3.11.2"
+  },
+  "limitations": [
+    "Unit, quote basis and historical feed provenance unverified",
+    "17:00 timestamp agreement supports opening-label hypothesis; does not verify actual bar close/availability",
+    "Current OANDA trading schedule is not evidence of this historical TradingView daily aggregation",
+    "No returns, stationarity tests, rolling statistics, correlations or models executed in Data Quality"
+  ]
+}

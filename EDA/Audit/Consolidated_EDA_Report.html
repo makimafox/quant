@@ -1,0 +1,3562 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Audited EDA | UNVERIFIED | NOT CLEARED</title><style>body{font-family:Arial;max-width:1450px;margin:25px auto;padding:15px}table{display:block;overflow:auto;border-collapse:collapse}td,th{border:1px solid #ccc;padding:5px}pre{font-family:inherit}img{max-width:100%}</style></head><body><h1>Independent audit: NOT CLEARED for forecasting</h1><p><strong>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</strong></p><p>Critical availability gate NOT TESTABLE; descriptive computations and fresh-kernel reproducibility verified.</p><h2>Audit report</h2><pre style="white-space:pre-wrap"># Independent EDA audit — Data Quality, Time Series and Relationships
+
+**UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close**
+
+**Overall clearance: NOT CLEARED.** Numerical/reproducibility checks pass after corrections, but one critical information-availability requirement remains **NOT TESTABLE**. The EDA is not certified fully complete or leakage-free for forecasting. No model has been trained and no final target/horizon selected.
+
+## Audit approach
+
+The auditor rebuilt sessions/returns from native cleaned source snapshots rather than importing any stage&#x27;s calculation functions. Gold closes were reconstructed with Python `datetime`/`zoneinfo`; event allocation used `bisect_left`, independently of Relationships&#x27;s merge-asof implementation. Descriptive moments used NumPy/SciPy, rolling values used explicit windows, ACF used direct covariance dot products, PACF used independent Toeplitz solves, Ljung–Box used its Q formula and ARCH-LM used an explicit auxiliary least-squares regression. ADF/KPSS were independently called with the reported settings using the same vetted statistical library; this checks implementation/results, not a second independent library implementation of those tests. Pearson used NumPy covariance and Spearman ranked arrays. All daily, monthly and weekly correlations, wide/shared-row comparisons, lags 0–5, and rolling correlations were recomputed from source arrays.
+
+Original EDA deliverables are preserved in Original_Deliverables.zip. All three saved notebooks (not merely replacement scripts) were cleared and executed in separate fresh kernels from their own stage directories. Before/after source hashes protect 49 original data, pipeline, configuration and legacy-notebook files. Data Quality also performed read-only live warehouse reconciliation; there were no warehouse writes. No credentials were copied into the archive or audit outputs.
+
+## Status summary
+
+status           FAIL  NOT TESTABLE  PASS
+category                                 
+DXY                 0             0     2
+integrity           0             0     1
+leakage             1             2     2
+quality             0             1     8
+relationships       0             0    96
+reproducibility     0             0     7
+session             0             0     1
+statistics          0             1    39
+target              0             2     5
+visualization       0             0     3
+
+PASS means the specified test or disclosure passed; it does not grant global PIT certification. FAIL means the stated criterion is false (notably treating retrospective CPI/COT as available predictors). NOT TESTABLE means required evidence or an executed model/test is absent. Low-priority optional tests were not run by prior authorization. Individual priorities indicate consequence if failed; PASS rows are not defects.
+
+## Target/data verification
+
+The intended target is TradingView XAUUSD daily `close`, with code configured for OANDA. Historical qualified feed identity, bid/ask/mid basis and expected USD/troy-ounce specification remain unverified. It is not interchangeable with archived GC=F futures or COT contracts. Source gold has 5,000 raw bars, 2007-07-15–2026-11-03. The native published gold window has 2,581 bars (2016-11-02–2026-11-02), with derived close dates 2016-11-03–2026-11-03 and 2,580 native returns. Frequency is native daily-session observations, not equal elapsed calendar time. Source labels are unchanged.
+
+The accepted close mapping is **label calendar date +1 day at 17:00 America/New_York**, localized before UTC conversion. It is used in daily gold cutoffs, CPI month-end grouping and exact COT reference endpoints. Existing-wide joins intentionally retain the old label/source-selection method solely as a sensitivity comparator, not as the corrected native join. Original timestamps agree with 17:00 NY on 4,999/5,000 rows. The 2024-11-28 18:00 NY exception is kept, not repaired. Historical early-close authentication remains NOT TESTABLE.
+
+## DXY — independently reproduced
+
+      clock_assumption                 sample    n   pearson  spearman
+reference day 23:59 NY   full scenario sample 2513  0.031243  0.056588
+reference day 23:59 NY shared valid gold rows 2445  0.034971  0.061465
+reference day 17:00 NY   full scenario sample 2512 -0.440883 -0.467977
+reference day 17:00 NY shared valid gold rows 2445 -0.443048 -0.471729
+
+At **23:59 reference-date New York**, the event occurs after that calendar day&#x27;s gold 17:00 cutoff and is allocated to the next eligible gold close. At **17:00 on the reference date**, it can enter the same-date cutoff (equality allowed). The source label is never changed; the event proxy changes. The opposite signs remain on 2,445 shared valid gold rows, so sample membership alone does not explain the effect. Neither scenario establishes the true Yahoo index close or availability; no futures settlement time was substituted. Independent_Event_Assignments.csv exposes the full allocations.
+
+## Data-quality and statistical findings
+
+- Missingness, duplicate keys, invalid/domain values, source-null counts, Sunday exclusions, IQR counts and reported percentages were checked against native records. Metadata and historical-calendar assertions were reviewed separately where a numeric count cannot resolve their meaning. Quality categories overlap and must not be summed as unique affected records.
+- Macro nulls remain 111 (110 DFII10, one CPI); no blanket imputation or deletion. All 514 Sunday labels are excluded by the existing wide real-yield rule, 19.9148% of native gold observations. This is systematic alignment selection, not proof that the bars are erroneous.
+- The 28 nominal-grid absences are not certified genuine missing bars; holidays/early closes remain unresolved. Zero index volume is not automatically bad data or traded volume.
+- The final raw gold/silver label (2026-11-03) maps to a close after its fetch under the accepted convention, so it is conditionally unfinished at ingestion. It is outside the native analysis window. A new Data Quality diagnostic and quality flags record this; no source observations were changed or dropped.
+- Constant zero-volume series now have undefined skewness/kurtosis. Tiny VIX Spearman differences caused by numeric CSV parsing are corrected using round-trip source parsing; no price correction or invented observations were made.
+- Simple/log returns and elapsed time, all 20/60/252 rolling means/SD, ADF/KPSS statistics/p-values/critical values/lags, ACF/PACF, Ljung–Box, ARCH-LM and Holm corrections agree with independent recomputation. Price/log-price nonstationarity interpretation is supported under the stated specifications; log-return tests do not prove strict stationarity or constant variance. ADF price lag selection reaches the candidate cap; finite-sample and specification uncertainty remain.
+- Squared-return persistence, ARCH diagnostics and rolling volatility support variance dependence; no formal break date or calendar effect was established. Heavy tails and heteroskedasticity limit classical p-values. No level correlations are used as predictive evidence. COT same-week co-movement may reflect prices affecting positions or shared drivers; causality is unidentified.
+- Nonstationary-level ACF/PACF shading was removed. Return bands remain explicitly nominal and non-robust. Scatter/heatmap counts, missing-slot rolling grids and native monthly/weekly units agree with source-first computations. The visualization log and contact sheets record the review scope; true economic units and historical availability are not established by chart labels.
+
+## Leakage and validation verdict
+
+**The requested confirmation that every external value was already available at gold close cannot be made.** Proxy times within a cutoff are not publication evidence. DXY close time is unknown; FRED releases/vintages are missing; next-weekday DFF assumptions do not encode historical release holidays. Silver equality at close is contemporaneous, not knowledge before the close. Historical Yahoo finalization/revisions are not retained.
+
+CPI reference-month and COT Tuesday-reference correlations are explicitly retrospective/timing-unverified. Published schedules indicate these quantities generally become public later; they **FAIL** a same-reference-endpoint predictive-availability gate. This does not invalidate retrospective EDA, and no such model is trained. Earlier-reference lags alone cannot authenticate the actual release or vintage available at a forecast origin. All nine feature types are blocked from certified predictive reuse in Relationships/Leakage_Eligibility.csv.
+
+Chronological walk-forward splitting, training-only preprocessing and label-overlap purging are documented: **PASS as a design**. Actual chronological predictive validation is **NOT TESTABLE**, because no model/split/target has been executed. Random splitting was not used in these stage notebooks. The already-viewed historical sample is not an untouched confirmatory test. The 1/5/20-native-session discussions are design alternatives, not targets that were constructed.
+
+## Corrections and remaining issues
+
+ id severity       status                                                                                      issue                                                                                                                                                         correction_made                                                                                                                remaining_limitations
+I01 Critical NOT TESTABLE                        Historical availability cannot be certified for the external values                           Added Relationships/Leakage_Eligibility.csv; all predictive use BLOCKED; removed unqualified completion wording; retained descriptive results                           Requires external historical releases, vintages and verified vendor clocks; cannot repair within EDA alone
+I02     High         FAIL CPI/COT same-reference-period coefficients are not available-at-reference-close predictors                                                       Explicitly blocked predictive reuse; preserved timing-unverified/reference-period analysis and no daily expansion         Retrospective correlations remain valid descriptions; gate still fails if repurposed as contemporaneous forecasting features
+I03   Medium         PASS                                         Constant-series skewness/kurtosis reported as zero                                Data Quality now exports NaN/blank skewness and excess kurtosis for constant series; explanatory note added; notebook/report regenerated                                                  Zero-volume economic meaning remains source-specific; no volume deletion/imputation
+I04   Medium         PASS                                       CSV parsing changed tiny VIX ties and Spearman ranks                                                 Round-trip numeric CSV parsing in all three analysis modules; all coefficients independently recomputed and regenerated                                     Results are numerical snapshot descriptions, not statistical significance or predictive evidence
+I05   Medium         PASS                Nominal ACF/PACF bands on nonstationary levels can invite invalid inference        Removed level-panel shading; retained function-generated CSV limits with explicit non-inferential label; return bands remain nominal/heteroskedasticity-unrobust                                                           No robust/bootstrap inference performed; level ACF/PACF remain descriptive
+I06   Medium         PASS                       B/C notebook cwd assumptions made direct directory execution fragile               B/C generator and saved notebook source now discover repository ancestors; all three saved notebooks executed from their own directories in fresh kernels                                              Execution still requires the repository data and current project dependency environment
+I07     High NOT TESTABLE        Qualified feed, unit, quote basis and actual historical close specification missing                                                             UNVERIFIED flag retained; audit distinguishes accepted mapping from actual bar-close/dissemination evidence                                                     No row-by-row historical vendor authentication or unit/quote-basis specification
+I08   Medium NOT TESTABLE                                   Historical holiday/early-close classification incomplete                                                                    Kept holiday/unclassified descriptions and original observations; no fabricated fills or date shifts                                              Cannot certify 17:00 as true close on every holiday or call every grid gap missing data
+I09   Medium NOT TESTABLE                                  Actual chronological out-of-sample performance not tested                                                         Retained chronological walk-forward/purge requirements and warning that viewed history is not an untouched test                                        Predictive performance cannot be certified; no random split or target construction introduced
+I10     High         PASS                         DXY sign sensitivity could be misread as evidence for a true clock                           Published independent event assignments and full/shared-sample scenarios; neither clock certified; no coefficient chosen as predictive result                                                     Unknown actual Yahoo DXY index close; no substitution of futures settlement time
+I11      Low         PASS                 Low-frequency rolling date labels crowded; lag panels had unequal y ranges                             Relationships low-frequency rolling plots use two-year ticks; all lag panels fixed to [-1,1]; corrected notebook/figures/report regenerated                                                 These are descriptive point estimates without dependence-robust confidence intervals
+I12   Medium         PASS                          Latest raw gold/silver bars conditionally unfinished at ingestion Added Data Quality raw-bar completion diagnostic and quality rows; no raw deletion or shift; independently verified all native gold bars precede fetch under convention Condition relies on accepted mapping; true vendor close unverified; future raw-history reuse must enforce completed-bar availability
+
+All edits and regenerated artifacts are confined to EDA/. Correction_File_Manifest.csv lists every changed pre-audit deliverable with old/new hashes; the original versions remain in the archive and earlier stage files were not deleted. The directory-portability correction was tested from each notebook&#x27;s own folder. Numerical corrections update the notebooks, CSVs and reports consistently. Existing stage-local verification JSON files are historical execution records; this audit&#x27;s fresh-kernel and independent numerical records are authoritative for the audited revision.
+
+## Consolidated deliverables
+
+- Consolidated_EDA_Report.html: audit verdict plus corrected A/B/C HTML bodies and all 24 linked figures.
+- Consolidated_Data_Dictionary.csv and Consolidated_Data_Quality_Report.csv: native and derived fields/quality issues; issue rows overlap.
+- Audit_Checks.csv: every check marked PASS, FAIL or NOT TESTABLE.
+- Audit_Issues_And_Corrections.csv and Correction_File_Manifest.csv: issues, severity, evidence, fixes, limitations and exact changed files.
+- DXY_Independent_Recomputation.csv, Independent_Event_Assignments.csv and Independent_Stationarity_Results.csv: independent numerical evidence.
+- Notebook_Reproducibility.json, Pre_Audit_Source_Hashes.json, Deliverable_Inventory.csv and Original_Deliverables.zip: reproducibility and preservation evidence.
+
+## Required closure before forecasting clearance
+
+Obtain authenticated historical instrument/unit/quote metadata, actual vendor bar-close/finalization times, original release timestamps and vintages for FRED/CPI/COT, and historical gold/release calendars. Rebuild a separately named PIT feature set with availability &lt;= each forecast origin. Agree the origin/target/horizon and execute chronological evaluation. Until that evidence exists, the critical availability issue remains unresolved; **no unqualified completion or leakage-free claim is approved**.
+
+## Primary method/timing references
+
+- [ADF documentation](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.adfuller.html): unit-root null under selected deterministic specification.
+- [KPSS documentation](https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.kpss.html): stationarity null and bounded table p-values.
+- [NY Fed EFFR](https://www.newyorkfed.org/markets/reference-rates/effr): prior-business-day publication convention, not this snapshot&#x27;s historical availability record.
+- [CFTC release schedule](https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm): usual Tuesday references and later Friday publication, with holiday delays.
+
+Current documentation is supporting context, not replacement historical per-record metadata.
+</pre><hr><section id="Data_Quality"><h1>Corrected Data Quality</h1><h1>TradingView XAUUSD — Data Quality EDA</h1><p><strong>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</strong></p><h2>Executive findings and limitations</h2><pre style="white-space:pre-wrap"># Data Quality executive summary
+
+**UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close**
+
+Data Quality only. No forecasting model or final prediction target. Native-grain cleaned CSVs are primary; raw snapshots support timestamp validation. Source data, pipeline, warehouse and existing notebooks were not changed.
+
+## Verified findings
+
+- Gold native sample: 2,581 bars, 2016-11-02 through 2026-11-02.
+- Existing wide table excludes 514 bars (19.91%): exactly all Sunday labels. Each audit reason is DFII10/no_source_row. This is systematic join selection, not proof of bad gold bars.
+- 4,999/5,000 raw timestamps (99.98%) convert to exactly 17:00 America/New_York using daylight-saving-aware conversion. Friday and Saturday labels are absent. All source labels become the next date when displayed in Bangkok.
+- The single exception is 2024-11-28 23:00 UTC = 18:00 New York. The adjacent gold and silver timestamps are provided in Timestamp_Exception_Neighbors.csv.
+- Gold close: mean 2104.137, median 1814.965, sample SD 974.212, range 1128.164–5418.545; expected USD/troy oz, unit unverified. Quartiles 1339.678/2327.240; skewness 1.504; excess kurtosis 1.324. These are price-level summaries and do not establish return behavior or forecastability.
+- Macro source-null values are preserved. Published-native and wide counts, denominators and percentages are in the quality report. No data were removed or imputed by this analysis.
+- 28 dates are absent from a nominal Sunday–Thursday label grid. They are candidates for holiday/session review, not confirmed genuine missing bars.
+- All nine raw input hashes match the cleaning manifest; protected input hashes were unchanged during execution.
+- Independent audit correction: constant-series skewness and kurtosis are undefined (blank/NaN), not zero. CSV numeric inputs use round-trip parsing to avoid changing tied ranks through floating-point parsing.
+- Under the accepted next-date 17:00 NY convention, the last raw gold and silver labels (2026-11-03) would close after their 2026-11-04 ingestion timestamps. They are conditionally unfinished at fetch; see Raw_Bars_Not_Closed_At_Ingestion.csv. The native gold analysis ends at source label 2026-11-02 and excludes these labels. No raw bars were deleted or changed.
+- Live warehouse reconciliation: {&#x27;status&#x27;: &#x27;accessible read-only&#x27;, &#x27;all_tables_match&#x27;: True}. Comparison uses native key sorting and numeric tolerance 1e-12; no warehouse mutation.
+
+## Hypotheses and unresolved evidence
+
+The opening-label hypothesis is strongly supported by the 17:00 New York agreement, DST behavior and Sunday–Thursday labels. Under this hypothesis, the Sunday label belongs to a session ending Monday; actual close time and historical availability remain unverified. No dates were shifted. A hypothetical next-calendar-date diagnostic is explicitly marked and never used to join or change data.
+
+The 2024-11-28 exception coincides with US Thanksgiving. A holiday-specific feed boundary is plausible, but exact historical TradingView/OANDA session evidence is missing. Current OANDA metal trading hours differ from the 17:00 label convention, reinforcing that a daily aggregation label must not be equated with actual tradable opening time.
+
+Global-level IQR flags are descriptive and can be driven by trends; do not delete them. Return-based extremes and volatility await Time Series. Distribution shifts across years make pooled level histograms a mixture of periods, not a stationary price distribution.
+
+## Recommended review decision
+
+Keep all native gold records. Resolve feed session definitions before cross-source predictive alignment. Approve Time Series separately; Time Series will analyze native returns, rolling behavior, ADF/KPSS, ACF/PACF, Ljung–Box and ARCH-LM. Relationships remains unexecuted.
+
+## Evidence references
+
+- Repository: src/quant/data/sources/tradingview_fetch.py and pipeline/clean_pipeline.py; clean_run_manifest.json and exclusion audit.
+- TradingView time and overnight session semantics: https://www.tradingview.com/pine-script-docs/concepts/time/ and https://www.tradingview.com/pine-script-docs/concepts/sessions/ (general semantics, not authentication of this snapshot).
+- Current OANDA Canada metals hours: https://www.oanda.com/ca-en/trading/hours-of-operation/ (current product hours; not historical daily-bar specification).
+- OANDA TMS holiday notice: https://www.tmsbrokers.com/news/holidays-in-the-following-week-27 (2024-11-28 holiday context; different product/entity, not exact feed confirmation).
+</pre><h2>Native dataset structure</h2><h3>market_prices</h3><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>column</th>
+      <th>dtype</th>
+      <th>null_count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>trade_date</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>symbol</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>open</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>high</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>low</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>close</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>adj_close</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>volume</td>
+      <td>int64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>price_status</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>ohlc_valid</td>
+      <td>bool</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>volume_status</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>source</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>source_timestamp_th</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>ingested_at</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table><h3>macro_indicators</h3><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>column</th>
+      <th>dtype</th>
+      <th>null_count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>obs_date</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>series_id</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>value</td>
+      <td>float64</td>
+      <td>111</td>
+    </tr>
+    <tr>
+      <td>value_status</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>source</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>ingested_at</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>source_obs_date</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table><h3>cot_positioning</h3><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>column</th>
+      <th>dtype</th>
+      <th>null_count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>report_date</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>commodity</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>market_name</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>open_interest</td>
+      <td>int64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>net_speculative_position</td>
+      <td>int64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>noncomm_long</td>
+      <td>int64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>noncomm_short</td>
+      <td>int64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>noncomm_spread</td>
+      <td>int64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>comm_long</td>
+      <td>int64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>comm_short</td>
+      <td>int64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>reportable_long</td>
+      <td>int64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>reportable_short</td>
+      <td>int64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>nonreportable_long</td>
+      <td>int64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>nonreportable_short</td>
+      <td>int64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>source</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>ingested_at</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table><h3>quant_daily_features</h3><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>column</th>
+      <th>dtype</th>
+      <th>null_count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>trade_date</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>gold_close</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>silver_close</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>sp500_close</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>vix_close</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>dxy_close</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>fed_funds_rate</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>real_yield_10y</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>cpi</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>gold_return_1d</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>sp500_return_1d</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>gold_volume_status</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>gold_ohlc_valid</td>
+      <td>bool</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>market_availability_status</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>outlier_review_status</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>feature_status</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>silver_close_obs_date</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>silver_close_age_days</td>
+      <td>int64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>silver_close_is_carried</td>
+      <td>bool</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>silver_close_availability_status</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>sp500_close_obs_date</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>sp500_close_age_days</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>sp500_close_is_carried</td>
+      <td>bool</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>sp500_close_availability_status</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>vix_close_obs_date</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>vix_close_age_days</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>vix_close_is_carried</td>
+      <td>bool</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>vix_close_availability_status</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>dxy_close_obs_date</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>dxy_close_age_days</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>dxy_close_is_carried</td>
+      <td>bool</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>dxy_close_availability_status</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>fed_funds_rate_obs_date</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>fed_funds_rate_age_days</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>fed_funds_rate_is_carried</td>
+      <td>bool</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>fed_funds_rate_availability_status</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>real_yield_10y_obs_date</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>real_yield_10y_age_days</td>
+      <td>float64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>real_yield_10y_is_carried</td>
+      <td>bool</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>real_yield_10y_availability_status</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>cpi_obs_date</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>cpi_age_days</td>
+      <td>int64</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>cpi_is_carried</td>
+      <td>bool</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>cpi_availability_status</td>
+      <td>object</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>cpi_skipped_null_period</td>
+      <td>bool</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table><h2>Descriptive statistics (native observations)</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>dataset</th>
+      <th>column</th>
+      <th>unit</th>
+      <th>n</th>
+      <th>missing</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>std_sample</th>
+      <th>minimum</th>
+      <th>p01</th>
+      <th>p05</th>
+      <th>q25</th>
+      <th>q75</th>
+      <th>p95</th>
+      <th>p99</th>
+      <th>maximum</th>
+      <th>skewness</th>
+      <th>excess_kurtosis</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DX-Y.NYB</td>
+      <td>open</td>
+      <td>index points</td>
+      <td>2514</td>
+      <td>0</td>
+      <td>98.8024</td>
+      <td>98.455</td>
+      <td>4.97214</td>
+      <td>88.57</td>
+      <td>89.6513</td>
+      <td>90.5365</td>
+      <td>95.1725</td>
+      <td>102.457</td>
+      <td>106.907</td>
+      <td>111.211</td>
+      <td>114.19</td>
+      <td>0.226243</td>
+      <td>-0.403163</td>
+    </tr>
+    <tr>
+      <td>DX-Y.NYB</td>
+      <td>high</td>
+      <td>index points</td>
+      <td>2514</td>
+      <td>0</td>
+      <td>99.1032</td>
+      <td>98.73</td>
+      <td>5.01968</td>
+      <td>89</td>
+      <td>89.9513</td>
+      <td>90.8265</td>
+      <td>95.53</td>
+      <td>102.758</td>
+      <td>107.24</td>
+      <td>111.806</td>
+      <td>114.78</td>
+      <td>0.251759</td>
+      <td>-0.363572</td>
+    </tr>
+    <tr>
+      <td>DX-Y.NYB</td>
+      <td>low</td>
+      <td>index points</td>
+      <td>2514</td>
+      <td>0</td>
+      <td>98.5125</td>
+      <td>98.19</td>
+      <td>4.91585</td>
+      <td>88.25</td>
+      <td>89.4213</td>
+      <td>90.34</td>
+      <td>94.9925</td>
+      <td>102.07</td>
+      <td>106.463</td>
+      <td>110.456</td>
+      <td>113.33</td>
+      <td>0.20485</td>
+      <td>-0.437565</td>
+    </tr>
+    <tr>
+      <td>DX-Y.NYB</td>
+      <td>close</td>
+      <td>index points</td>
+      <td>2514</td>
+      <td>0</td>
+      <td>98.8126</td>
+      <td>98.445</td>
+      <td>4.97358</td>
+      <td>88.59</td>
+      <td>89.64</td>
+      <td>90.553</td>
+      <td>95.1725</td>
+      <td>102.455</td>
+      <td>106.887</td>
+      <td>111.054</td>
+      <td>114.11</td>
+      <td>0.225893</td>
+      <td>-0.405807</td>
+    </tr>
+    <tr>
+      <td>DX-Y.NYB</td>
+      <td>adj_close</td>
+      <td>index points</td>
+      <td>2514</td>
+      <td>0</td>
+      <td>98.8126</td>
+      <td>98.445</td>
+      <td>4.97358</td>
+      <td>88.59</td>
+      <td>89.64</td>
+      <td>90.553</td>
+      <td>95.1725</td>
+      <td>102.455</td>
+      <td>106.887</td>
+      <td>111.054</td>
+      <td>114.11</td>
+      <td>0.225893</td>
+      <td>-0.405807</td>
+    </tr>
+    <tr>
+      <td>DX-Y.NYB</td>
+      <td>volume</td>
+      <td>source quantity</td>
+      <td>2514</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>XAGUSD</td>
+      <td>open</td>
+      <td>expected USD/troy oz; unverified</td>
+      <td>2581</td>
+      <td>0</td>
+      <td>27.0845</td>
+      <td>22.965</td>
+      <td>15.9454</td>
+      <td>11.9856</td>
+      <td>14.2428</td>
+      <td>14.7822</td>
+      <td>17.063</td>
+      <td>28.1035</td>
+      <td>67.33</td>
+      <td>85.4926</td>
+      <td>117.115</td>
+      <td>2.31062</td>
+      <td>5.24988</td>
+    </tr>
+    <tr>
+      <td>XAGUSD</td>
+      <td>high</td>
+      <td>expected USD/troy oz; unverified</td>
+      <td>2581</td>
+      <td>0</td>
+      <td>27.5246</td>
+      <td>23.2242</td>
+      <td>16.4851</td>
+      <td>12.3144</td>
+      <td>14.3849</td>
+      <td>14.9225</td>
+      <td>17.2203</td>
+      <td>28.5205</td>
+      <td>68.9424</td>
+      <td>88.9548</td>
+      <td>121.672</td>
+      <td>2.35551</td>
+      <td>5.55012</td>
+    </tr>
+    <tr>
+      <td>XAGUSD</td>
+      <td>low</td>
+      <td>expected USD/troy oz; unverified</td>
+      <td>2581</td>
+      <td>0</td>
+      <td>26.6179</td>
+      <td>22.656</td>
+      <td>15.3478</td>
+      <td>11.6412</td>
+      <td>14.1025</td>
+      <td>14.6871</td>
+      <td>16.9051</td>
+      <td>27.5885</td>
+      <td>65.5175</td>
+      <td>82.079</td>
+      <td>110.53</td>
+      <td>2.25265</td>
+      <td>4.8655</td>
+    </tr>
+    <tr>
+      <td>XAGUSD</td>
+      <td>close</td>
+      <td>expected USD/troy oz; unverified</td>
+      <td>2581</td>
+      <td>0</td>
+      <td>27.0905</td>
+      <td>22.9705</td>
+      <td>15.9294</td>
+      <td>11.9856</td>
+      <td>14.2428</td>
+      <td>14.7822</td>
+      <td>17.063</td>
+      <td>28.1221</td>
+      <td>67.2885</td>
+      <td>85.4127</td>
+      <td>116.85</td>
+      <td>2.30213</td>
+      <td>5.19477</td>
+    </tr>
+    <tr>
+      <td>XAGUSD</td>
+      <td>adj_close</td>
+      <td>expected USD/troy oz; unverified</td>
+      <td>2581</td>
+      <td>0</td>
+      <td>27.0905</td>
+      <td>22.9705</td>
+      <td>15.9294</td>
+      <td>11.9856</td>
+      <td>14.2428</td>
+      <td>14.7822</td>
+      <td>17.063</td>
+      <td>28.1221</td>
+      <td>67.2885</td>
+      <td>85.4127</td>
+      <td>116.85</td>
+      <td>2.30213</td>
+      <td>5.19477</td>
+    </tr>
+    <tr>
+      <td>XAGUSD</td>
+      <td>volume</td>
+      <td>source quantity</td>
+      <td>2581</td>
+      <td>0</td>
+      <td>71051.7</td>
+      <td>22932</td>
+      <td>119514</td>
+      <td>3</td>
+      <td>1885.8</td>
+      <td>2661</td>
+      <td>6602</td>
+      <td>75898</td>
+      <td>351148</td>
+      <td>548562</td>
+      <td>907179</td>
+      <td>2.90825</td>
+      <td>9.50616</td>
+    </tr>
+    <tr>
+      <td>XAUUSD</td>
+      <td>open</td>
+      <td>expected USD/troy oz; unverified</td>
+      <td>2581</td>
+      <td>0</td>
+      <td>2103.46</td>
+      <td>1814.76</td>
+      <td>974.489</td>
+      <td>1128.16</td>
+      <td>1176.82</td>
+      <td>1221.05</td>
+      <td>1339.67</td>
+      <td>2327.11</td>
+      <td>4379.94</td>
+      <td>5003.79</td>
+      <td>5446.99</td>
+      <td>1.50849</td>
+      <td>1.34349</td>
+    </tr>
+    <tr>
+      <td>XAUUSD</td>
+      <td>high</td>
+      <td>expected USD/troy oz; unverified</td>
+      <td>2581</td>
+      <td>0</td>
+      <td>2120.42</td>
+      <td>1827.1</td>
+      <td>987.97</td>
+      <td>1134.2</td>
+      <td>1186.05</td>
+      <td>1226.4</td>
+      <td>1346.78</td>
+      <td>2337.39</td>
+      <td>4436.23</td>
+      <td>5052.93</td>
+      <td>5602.23</td>
+      <td>1.51646</td>
+      <td>1.37501</td>
+    </tr>
+    <tr>
+      <td>XAUUSD</td>
+      <td>low</td>
+      <td>expected USD/troy oz; unverified</td>
+      <td>2581</td>
+      <td>0</td>
+      <td>2086.4</td>
+      <td>1805.88</td>
+      <td>959.003</td>
+      <td>1122.75</td>
+      <td>1170.76</td>
+      <td>1214.39</td>
+      <td>1331.56</td>
+      <td>2310.75</td>
+      <td>4324.68</td>
+      <td>4961.49</td>
+      <td>5260.28</td>
+      <td>1.49268</td>
+      <td>1.27917</td>
+    </tr>
+    <tr>
+      <td>XAUUSD</td>
+      <td>close</td>
+      <td>expected USD/troy oz; unverified</td>
+      <td>2581</td>
+      <td>0</td>
+      <td>2104.14</td>
+      <td>1814.96</td>
+      <td>974.212</td>
+      <td>1128.16</td>
+      <td>1176.82</td>
+      <td>1221.05</td>
+      <td>1339.68</td>
+      <td>2327.24</td>
+      <td>4378.2</td>
+      <td>4998.34</td>
+      <td>5418.55</td>
+      <td>1.50376</td>
+      <td>1.32379</td>
+    </tr>
+    <tr>
+      <td>XAUUSD</td>
+      <td>adj_close</td>
+      <td>expected USD/troy oz; unverified</td>
+      <td>2581</td>
+      <td>0</td>
+      <td>2104.14</td>
+      <td>1814.96</td>
+      <td>974.212</td>
+      <td>1128.16</td>
+      <td>1176.82</td>
+      <td>1221.05</td>
+      <td>1339.68</td>
+      <td>2327.24</td>
+      <td>4378.2</td>
+      <td>4998.34</td>
+      <td>5418.55</td>
+      <td>1.50376</td>
+      <td>1.32379</td>
+    </tr>
+    <tr>
+      <td>XAUUSD</td>
+      <td>volume</td>
+      <td>source quantity</td>
+      <td>2581</td>
+      <td>0</td>
+      <td>208284</td>
+      <td>70979</td>
+      <td>296877</td>
+      <td>4</td>
+      <td>9746.6</td>
+      <td>17345</td>
+      <td>37967</td>
+      <td>243087</td>
+      <td>837956</td>
+      <td>1.31131e+06</td>
+      <td>2.75968e+06</td>
+      <td>2.67251</td>
+      <td>10.2374</td>
+    </tr>
+    <tr>
+      <td>^GSPC</td>
+      <td>open</td>
+      <td>index points</td>
+      <td>2513</td>
+      <td>0</td>
+      <td>4206.76</td>
+      <td>3999.28</td>
+      <td>1512.61</td>
+      <td>2083.79</td>
+      <td>2242.13</td>
+      <td>2388.18</td>
+      <td>2860.99</td>
+      <td>5204.29</td>
+      <td>7233.99</td>
+      <td>7717.68</td>
+      <td>7813.04</td>
+      <td>0.690417</td>
+      <td>-0.524436</td>
+    </tr>
+    <tr>
+      <td>^GSPC</td>
+      <td>high</td>
+      <td>index points</td>
+      <td>2513</td>
+      <td>0</td>
+      <td>4228.87</td>
+      <td>4028.84</td>
+      <td>1518.81</td>
+      <td>2099.07</td>
+      <td>2251.92</td>
+      <td>2393.38</td>
+      <td>2875.97</td>
+      <td>5232.94</td>
+      <td>7272.82</td>
+      <td>7754.61</td>
+      <td>7844.52</td>
+      <td>0.685264</td>
+      <td>-0.531016</td>
+    </tr>
+    <tr>
+      <td>^GSPC</td>
+      <td>low</td>
+      <td>index points</td>
+      <td>2513</td>
+      <td>0</td>
+      <td>4183.11</td>
+      <td>3966.98</td>
+      <td>1506.01</td>
+      <td>2083.79</td>
+      <td>2211.89</td>
+      <td>2377.46</td>
+      <td>2851.11</td>
+      <td>5165.86</td>
+      <td>7231.04</td>
+      <td>7692.85</td>
+      <td>7805.96</td>
+      <td>0.695439</td>
+      <td>-0.517063</td>
+    </tr>
+    <tr>
+      <td>^GSPC</td>
+      <td>close</td>
+      <td>index points</td>
+      <td>2513</td>
+      <td>0</td>
+      <td>4207.48</td>
+      <td>3997.34</td>
+      <td>1512.79</td>
+      <td>2085.18</td>
+      <td>2239.13</td>
+      <td>2387.86</td>
+      <td>2863.39</td>
+      <td>5203.58</td>
+      <td>7241.76</td>
+      <td>7722.33</td>
+      <td>7818.93</td>
+      <td>0.689788</td>
+      <td>-0.525883</td>
+    </tr>
+    <tr>
+      <td>^GSPC</td>
+      <td>adj_close</td>
+      <td>index points</td>
+      <td>2513</td>
+      <td>0</td>
+      <td>4207.48</td>
+      <td>3997.34</td>
+      <td>1512.79</td>
+      <td>2085.18</td>
+      <td>2239.13</td>
+      <td>2387.86</td>
+      <td>2863.39</td>
+      <td>5203.58</td>
+      <td>7241.76</td>
+      <td>7722.33</td>
+      <td>7818.93</td>
+      <td>0.689788</td>
+      <td>-0.525883</td>
+    </tr>
+    <tr>
+      <td>^GSPC</td>
+      <td>volume</td>
+      <td>source quantity</td>
+      <td>2513</td>
+      <td>0</td>
+      <td>4.27908e+09</td>
+      <td>4.02903e+09</td>
+      <td>1.08853e+09</td>
+      <td>0</td>
+      <td>2.42981e+09</td>
+      <td>3.00556e+09</td>
+      <td>3.5438e+09</td>
+      <td>4.84365e+09</td>
+      <td>6.22756e+09</td>
+      <td>8.2718e+09</td>
+      <td>1.00258e+10</td>
+      <td>1.31093</td>
+      <td>3.21882</td>
+    </tr>
+    <tr>
+      <td>^VIX</td>
+      <td>open</td>
+      <td>index points</td>
+      <td>2515</td>
+      <td>0</td>
+      <td>18.8333</td>
+      <td>17.18</td>
+      <td>7.35197</td>
+      <td>9.01</td>
+      <td>9.69</td>
+      <td>10.761</td>
+      <td>14.05</td>
+      <td>21.745</td>
+      <td>31.363</td>
+      <td>44.5552</td>
+      <td>82.69</td>
+      <td>2.58621</td>
+      <td>12.7085</td>
+    </tr>
+    <tr>
+      <td>^VIX</td>
+      <td>high</td>
+      <td>index points</td>
+      <td>2515</td>
+      <td>0</td>
+      <td>19.9499</td>
+      <td>18.05</td>
+      <td>8.16941</td>
+      <td>9.31</td>
+      <td>10.04</td>
+      <td>11.24</td>
+      <td>14.58</td>
+      <td>23.005</td>
+      <td>33.673</td>
+      <td>52.0114</td>
+      <td>85.47</td>
+      <td>2.68771</td>
+      <td>13.1804</td>
+    </tr>
+    <tr>
+      <td>^VIX</td>
+      <td>low</td>
+      <td>index points</td>
+      <td>2515</td>
+      <td>0</td>
+      <td>17.7857</td>
+      <td>16.3</td>
+      <td>6.55244</td>
+      <td>8.56</td>
+      <td>9.3614</td>
+      <td>10.277</td>
+      <td>13.41</td>
+      <td>20.45</td>
+      <td>29.275</td>
+      <td>41.1238</td>
+      <td>70.37</td>
+      <td>2.34847</td>
+      <td>10.7004</td>
+    </tr>
+    <tr>
+      <td>^VIX</td>
+      <td>close</td>
+      <td>index points</td>
+      <td>2515</td>
+      <td>0</td>
+      <td>18.6559</td>
+      <td>16.97</td>
+      <td>7.26869</td>
+      <td>9.14</td>
+      <td>9.6528</td>
+      <td>10.714</td>
+      <td>13.87</td>
+      <td>21.495</td>
+      <td>30.978</td>
+      <td>45.0426</td>
+      <td>82.69</td>
+      <td>2.59186</td>
+      <td>12.9049</td>
+    </tr>
+    <tr>
+      <td>^VIX</td>
+      <td>adj_close</td>
+      <td>index points</td>
+      <td>2515</td>
+      <td>0</td>
+      <td>18.6559</td>
+      <td>16.97</td>
+      <td>7.26869</td>
+      <td>9.14</td>
+      <td>9.6528</td>
+      <td>10.714</td>
+      <td>13.87</td>
+      <td>21.495</td>
+      <td>30.978</td>
+      <td>45.0426</td>
+      <td>82.69</td>
+      <td>2.59186</td>
+      <td>12.9049</td>
+    </tr>
+    <tr>
+      <td>^VIX</td>
+      <td>volume</td>
+      <td>source quantity</td>
+      <td>2515</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>CPIAUCSL</td>
+      <td>value</td>
+      <td>CPI index; reference base not stored</td>
+      <td>117</td>
+      <td>1</td>
+      <td>282.765</td>
+      <td>276.55</td>
+      <td>30.2476</td>
+      <td>242.637</td>
+      <td>243.662</td>
+      <td>244.187</td>
+      <td>255.233</td>
+      <td>312.345</td>
+      <td>330.716</td>
+      <td>334.107</td>
+      <td>336.298</td>
+      <td>0.229989</td>
+      <td>-1.50868</td>
+    </tr>
+    <tr>
+      <td>DFF</td>
+      <td>value</td>
+      <td>percent</td>
+      <td>3653</td>
+      <td>0</td>
+      <td>2.4669</td>
+      <td>2.2</td>
+      <td>1.86543</td>
+      <td>0.04</td>
+      <td>0.05</td>
+      <td>0.07</td>
+      <td>0.66</td>
+      <td>4.33</td>
+      <td>5.33</td>
+      <td>5.33</td>
+      <td>5.33</td>
+      <td>0.163796</td>
+      <td>-1.41283</td>
+    </tr>
+    <tr>
+      <td>DFII10</td>
+      <td>value</td>
+      <td>percent</td>
+      <td>2499</td>
+      <td>110</td>
+      <td>0.808587</td>
+      <td>0.76</td>
+      <td>1.08021</td>
+      <td>-1.19</td>
+      <td>-1.08</td>
+      <td>-0.99</td>
+      <td>0.13</td>
+      <td>1.85</td>
+      <td>2.26</td>
+      <td>2.6404</td>
+      <td>2.95</td>
+      <td>-0.219328</td>
+      <td>-1.09966</td>
+    </tr>
+    <tr>
+      <td>GOLD_COT</td>
+      <td>open_interest</td>
+      <td>contracts</td>
+      <td>521</td>
+      <td>0</td>
+      <td>496208</td>
+      <td>487515</td>
+      <td>71712</td>
+      <td>326052</td>
+      <td>356183</td>
+      <td>399919</td>
+      <td>449515</td>
+      <td>529835</td>
+      <td>617605</td>
+      <td>730176</td>
+      <td>796883</td>
+      <td>1.07806</td>
+      <td>2.46925</td>
+    </tr>
+    <tr>
+      <td>GOLD_COT</td>
+      <td>net_speculative_position</td>
+      <td>contracts</td>
+      <td>521</td>
+      <td>0</td>
+      <td>186575</td>
+      <td>193349</td>
+      <td>70884.7</td>
+      <td>-38175</td>
+      <td>-9139.6</td>
+      <td>60499</td>
+      <td>145660</td>
+      <td>240671</td>
+      <td>290705</td>
+      <td>319633</td>
+      <td>353649</td>
+      <td>-0.532766</td>
+      <td>0.206087</td>
+    </tr>
+    <tr>
+      <td>GOLD_COT</td>
+      <td>noncomm_long</td>
+      <td>contracts</td>
+      <td>521</td>
+      <td>0</td>
+      <td>268832</td>
+      <td>269459</td>
+      <td>49655.3</td>
+      <td>156779</td>
+      <td>170284</td>
+      <td>197797</td>
+      <td>227317</td>
+      <td>306118</td>
+      <td>351492</td>
+      <td>376727</td>
+      <td>408349</td>
+      <td>0.21191</td>
+      <td>-0.701549</td>
+    </tr>
+    <tr>
+      <td>GOLD_COT</td>
+      <td>noncomm_short</td>
+      <td>contracts</td>
+      <td>521</td>
+      <td>0</td>
+      <td>82256.5</td>
+      <td>77242</td>
+      <td>33349.1</td>
+      <td>24653</td>
+      <td>29113.4</td>
+      <td>36505</td>
+      <td>59370</td>
+      <td>97540</td>
+      <td>148835</td>
+      <td>210557</td>
+      <td>222210</td>
+      <td>1.36797</td>
+      <td>3.21556</td>
+    </tr>
+    <tr>
+      <td>GOLD_COT</td>
+      <td>noncomm_spread</td>
+      <td>contracts</td>
+      <td>521</td>
+      <td>0</td>
+      <td>57978.4</td>
+      <td>55327</td>
+      <td>18199.3</td>
+      <td>22449</td>
+      <td>27841</td>
+      <td>32321</td>
+      <td>46653</td>
+      <td>66034</td>
+      <td>91460</td>
+      <td>121577</td>
+      <td>141474</td>
+      <td>1.31943</td>
+      <td>3.27501</td>
+    </tr>
+    <tr>
+      <td>GOLD_COT</td>
+      <td>comm_long</td>
+      <td>contracts</td>
+      <td>521</td>
+      <td>0</td>
+      <td>118490</td>
+      <td>116965</td>
+      <td>34684.5</td>
+      <td>53851</td>
+      <td>56292.2</td>
+      <td>63251</td>
+      <td>96115</td>
+      <td>135067</td>
+      <td>179059</td>
+      <td>203340</td>
+      <td>221358</td>
+      <td>0.372939</td>
+      <td>-0.150152</td>
+    </tr>
+    <tr>
+      <td>GOLD_COT</td>
+      <td>comm_short</td>
+      <td>contracts</td>
+      <td>521</td>
+      <td>0</td>
+      <td>331178</td>
+      <td>328975</td>
+      <td>75737</td>
+      <td>148443</td>
+      <td>169264</td>
+      <td>212999</td>
+      <td>280825</td>
+      <td>372606</td>
+      <td>466738</td>
+      <td>552939</td>
+      <td>571177</td>
+      <td>0.493834</td>
+      <td>0.625894</td>
+    </tr>
+    <tr>
+      <td>GOLD_COT</td>
+      <td>reportable_long</td>
+      <td>contracts</td>
+      <td>521</td>
+      <td>0</td>
+      <td>445301</td>
+      <td>437747</td>
+      <td>67872.7</td>
+      <td>282396</td>
+      <td>310723</td>
+      <td>351369</td>
+      <td>402573</td>
+      <td>478748</td>
+      <td>563275</td>
+      <td>660209</td>
+      <td>735286</td>
+      <td>1.04452</td>
+      <td>2.63428</td>
+    </tr>
+    <tr>
+      <td>GOLD_COT</td>
+      <td>reportable_short</td>
+      <td>contracts</td>
+      <td>521</td>
+      <td>0</td>
+      <td>471413</td>
+      <td>462997</td>
+      <td>70147.1</td>
+      <td>312721</td>
+      <td>344076</td>
+      <td>376347</td>
+      <td>423932</td>
+      <td>504184</td>
+      <td>597660</td>
+      <td>695840</td>
+      <td>765870</td>
+      <td>1.13432</td>
+      <td>2.50051</td>
+    </tr>
+    <tr>
+      <td>GOLD_COT</td>
+      <td>nonreportable_long</td>
+      <td>contracts</td>
+      <td>521</td>
+      <td>0</td>
+      <td>50907.7</td>
+      <td>49727</td>
+      <td>7159.23</td>
+      <td>33946</td>
+      <td>37541.8</td>
+      <td>40344</td>
+      <td>46092</td>
+      <td>54449</td>
+      <td>65390</td>
+      <td>69188.2</td>
+      <td>76231</td>
+      <td>0.672137</td>
+      <td>0.297928</td>
+    </tr>
+    <tr>
+      <td>GOLD_COT</td>
+      <td>nonreportable_short</td>
+      <td>contracts</td>
+      <td>521</td>
+      <td>0</td>
+      <td>24795.1</td>
+      <td>24769</td>
+      <td>5384.17</td>
+      <td>11315</td>
+      <td>13380.8</td>
+      <td>16077</td>
+      <td>21178</td>
+      <td>27925</td>
+      <td>33935</td>
+      <td>37624.2</td>
+      <td>47355</td>
+      <td>0.30063</td>
+      <td>0.481766</td>
+    </tr>
+  </tbody>
+</table><h2>Nonzero quality findings</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>dataset</th>
+      <th>column</th>
+      <th>issue</th>
+      <th>affected_records</th>
+      <th>denominator</th>
+      <th>affected_percent</th>
+      <th>potential_cause</th>
+      <th>severity</th>
+      <th>recommended_treatment</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>macro_indicators</td>
+      <td>value</td>
+      <td>missing_value</td>
+      <td>111</td>
+      <td>6380</td>
+      <td>1.739812</td>
+      <td>Preserved source null</td>
+      <td>medium</td>
+      <td>Preserve and audit; no imputation in Data Quality</td>
+    </tr>
+    <tr>
+      <td>DX-Y.NYB</td>
+      <td>volume</td>
+      <td>zero_volume</td>
+      <td>2514</td>
+      <td>2514</td>
+      <td>100.000000</td>
+      <td>Zero may be not applicable/unreported; market-dependent</td>
+      <td>medium</td>
+      <td>Preserve zeros and volume_status; do not treat as traded volume without metadata</td>
+    </tr>
+    <tr>
+      <td>^GSPC</td>
+      <td>volume</td>
+      <td>zero_volume</td>
+      <td>1</td>
+      <td>2513</td>
+      <td>0.039793</td>
+      <td>Zero may be not applicable/unreported; market-dependent</td>
+      <td>medium</td>
+      <td>Preserve zeros and volume_status; do not treat as traded volume without metadata</td>
+    </tr>
+    <tr>
+      <td>^VIX</td>
+      <td>volume</td>
+      <td>zero_volume</td>
+      <td>2515</td>
+      <td>2515</td>
+      <td>100.000000</td>
+      <td>Zero may be not applicable/unreported; market-dependent</td>
+      <td>medium</td>
+      <td>Preserve zeros and volume_status; do not treat as traded volume without metadata</td>
+    </tr>
+    <tr>
+      <td>CPIAUCSL</td>
+      <td>value</td>
+      <td>source_null</td>
+      <td>1</td>
+      <td>118</td>
+      <td>0.847458</td>
+      <td>Source-null observation; may include holidays</td>
+      <td>medium</td>
+      <td>Keep null; verify native calendar/release metadata</td>
+    </tr>
+    <tr>
+      <td>DFII10</td>
+      <td>value</td>
+      <td>source_null</td>
+      <td>110</td>
+      <td>2609</td>
+      <td>4.216175</td>
+      <td>Source-null observation; may include holidays</td>
+      <td>medium</td>
+      <td>Keep null; verify native calendar/release metadata</td>
+    </tr>
+    <tr>
+      <td>XAUUSD_raw</td>
+      <td>close / ingested_at</td>
+      <td>conditional_raw_bar_not_closed_at_ingestion</td>
+      <td>1</td>
+      <td>5000</td>
+      <td>0.020000</td>
+      <td>Under accepted next-date 17:00 NY convention the final raw bar had not closed at fetch; actual feed close remains unverified</td>
+      <td>medium</td>
+      <td>Retain source; do not use unfinished raw bars as completed closes; current native analysis excludes these labels</td>
+    </tr>
+    <tr>
+      <td>XAGUSD_raw</td>
+      <td>close / ingested_at</td>
+      <td>conditional_raw_bar_not_closed_at_ingestion</td>
+      <td>1</td>
+      <td>5000</td>
+      <td>0.020000</td>
+      <td>Under accepted next-date 17:00 NY convention the final raw bar had not closed at fetch; actual feed close remains unverified</td>
+      <td>medium</td>
+      <td>Retain source; do not use unfinished raw bars as completed closes; current native analysis excludes these labels</td>
+    </tr>
+    <tr>
+      <td>quant_daily_features</td>
+      <td>trade_date / real_yield_10y</td>
+      <td>systematic_Sunday_exclusion</td>
+      <td>514</td>
+      <td>2581</td>
+      <td>19.914762</td>
+      <td>Sunday opening-style labels have no same-date DFII10 source row; carry rule only covers source-null rows</td>
+      <td>high</td>
+      <td>Use native gold bars; resolve session calendar before designing joins</td>
+    </tr>
+    <tr>
+      <td>XAUUSD_raw</td>
+      <td>timestamp_utc</td>
+      <td>not_17_New_York</td>
+      <td>1</td>
+      <td>5000</td>
+      <td>0.020000</td>
+      <td>2024-11-28 timestamp is 18:00 New York, coinciding with Thanksgiving; exact feed cause unverified</td>
+      <td>medium</td>
+      <td>Keep unchanged; obtain historical feed session/holiday specification</td>
+    </tr>
+    <tr>
+      <td>XAUUSD_raw</td>
+      <td>timestamp_utc / date</td>
+      <td>session_date_ambiguity</td>
+      <td>5000</td>
+      <td>5000</td>
+      <td>100.000000</td>
+      <td>Stored UTC label differs from Bangkok calendar date for every bar; timezone conversion is not session verification</td>
+      <td>high</td>
+      <td>Preserve all original dates and distinguish label/open/close/availability</td>
+    </tr>
+    <tr>
+      <td>market_prices</td>
+      <td>instrument/feed/unit metadata</td>
+      <td>metadata_gap</td>
+      <td>12704</td>
+      <td>12704</td>
+      <td>100.000000</td>
+      <td>Qualified feed, quote basis, unit and volume semantics not stored</td>
+      <td>high</td>
+      <td>Obtain source metadata; keep UNVERIFIED flag</td>
+    </tr>
+    <tr>
+      <td>DX-Y.NYB</td>
+      <td>close</td>
+      <td>level_IQR_flag</td>
+      <td>2</td>
+      <td>2514</td>
+      <td>0.079554</td>
+      <td>Global level IQR flag; trending series can create false outlier labels</td>
+      <td>low</td>
+      <td>Descriptive flag only; do not delete; return-based review in Time Series</td>
+    </tr>
+    <tr>
+      <td>XAGUSD</td>
+      <td>close</td>
+      <td>level_IQR_flag</td>
+      <td>286</td>
+      <td>2581</td>
+      <td>11.080976</td>
+      <td>Global level IQR flag; trending series can create false outlier labels</td>
+      <td>low</td>
+      <td>Descriptive flag only; do not delete; return-based review in Time Series</td>
+    </tr>
+    <tr>
+      <td>XAUUSD</td>
+      <td>close</td>
+      <td>level_IQR_flag</td>
+      <td>284</td>
+      <td>2581</td>
+      <td>11.003487</td>
+      <td>Global level IQR flag; trending series can create false outlier labels</td>
+      <td>low</td>
+      <td>Descriptive flag only; do not delete; return-based review in Time Series</td>
+    </tr>
+    <tr>
+      <td>^VIX</td>
+      <td>close</td>
+      <td>level_IQR_flag</td>
+      <td>89</td>
+      <td>2515</td>
+      <td>3.538767</td>
+      <td>Global level IQR flag; trending series can create false outlier labels</td>
+      <td>low</td>
+      <td>Descriptive flag only; do not delete; return-based review in Time Series</td>
+    </tr>
+    <tr>
+      <td>XAUUSD</td>
+      <td>trade_date</td>
+      <td>nominal_label_grid_gap</td>
+      <td>28</td>
+      <td>2609</td>
+      <td>1.073208</td>
+      <td>Absent on nominal Sunday–Thursday grid; holiday calendar unverified</td>
+      <td>medium</td>
+      <td>Classify using historical instrument calendar; do not fill or count as confirmed missing bars</td>
+    </tr>
+  </tbody>
+</table><h2>Weekday labels</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>weekday</th>
+      <th>raw_gold_count</th>
+      <th>native_window_count</th>
+      <th>excluded_count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Monday</td>
+      <td>1005</td>
+      <td>521</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Tuesday</td>
+      <td>1002</td>
+      <td>517</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Wednesday</td>
+      <td>1002</td>
+      <td>520</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Thursday</td>
+      <td>992</td>
+      <td>509</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Friday</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Saturday</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Sunday</td>
+      <td>999</td>
+      <td>514</td>
+      <td>514</td>
+    </tr>
+  </tbody>
+</table><h2>Exception neighboring records</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>date</th>
+      <th>timestamp_utc</th>
+      <th>open</th>
+      <th>high</th>
+      <th>low</th>
+      <th>close</th>
+      <th>volume</th>
+      <th>silver_timestamp_utc</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2024-11-24</td>
+      <td>2024-11-24 22:00:00+00:00</td>
+      <td>2711.165</td>
+      <td>2721.420</td>
+      <td>2615.670</td>
+      <td>2625.620</td>
+      <td>557833.0</td>
+      <td>2024-11-24 22:00:00+00:00</td>
+    </tr>
+    <tr>
+      <td>2024-11-25</td>
+      <td>2024-11-25 22:00:00+00:00</td>
+      <td>2627.485</td>
+      <td>2642.020</td>
+      <td>2605.310</td>
+      <td>2632.955</td>
+      <td>448212.0</td>
+      <td>2024-11-25 22:00:00+00:00</td>
+    </tr>
+    <tr>
+      <td>2024-11-26</td>
+      <td>2024-11-26 22:00:00+00:00</td>
+      <td>2631.210</td>
+      <td>2658.275</td>
+      <td>2627.125</td>
+      <td>2636.090</td>
+      <td>346215.0</td>
+      <td>2024-11-26 22:00:00+00:00</td>
+    </tr>
+    <tr>
+      <td>2024-11-27</td>
+      <td>2024-11-27 22:00:00+00:00</td>
+      <td>2637.980</td>
+      <td>2649.735</td>
+      <td>2620.990</td>
+      <td>2637.600</td>
+      <td>245097.0</td>
+      <td>2024-11-27 22:00:00+00:00</td>
+    </tr>
+    <tr>
+      <td>2024-11-28</td>
+      <td>2024-11-28 23:00:00+00:00</td>
+      <td>2639.285</td>
+      <td>2666.350</td>
+      <td>2634.090</td>
+      <td>2650.350</td>
+      <td>374632.0</td>
+      <td>2024-11-28 23:00:00+00:00</td>
+    </tr>
+    <tr>
+      <td>2024-12-01</td>
+      <td>2024-12-01 22:00:00+00:00</td>
+      <td>2648.940</td>
+      <td>2651.905</td>
+      <td>2621.980</td>
+      <td>2638.955</td>
+      <td>480068.0</td>
+      <td>2024-12-01 22:00:00+00:00</td>
+    </tr>
+    <tr>
+      <td>2024-12-02</td>
+      <td>2024-12-02 22:00:00+00:00</td>
+      <td>2638.960</td>
+      <td>2655.665</td>
+      <td>2634.165</td>
+      <td>2643.885</td>
+      <td>387389.0</td>
+      <td>2024-12-02 22:00:00+00:00</td>
+    </tr>
+  </tbody>
+</table><h2>01_native_coverage</h2><img style="max-width:100%" src="../Data_Quality/figures/01_native_coverage.png"><h2>02_missingness_exclusions</h2><img style="max-width:100%" src="../Data_Quality/figures/02_missingness_exclusions.png"><h2>03_timestamp_hypothesis</h2><img style="max-width:100%" src="../Data_Quality/figures/03_timestamp_hypothesis.png"><h2>04_gold_close_distribution</h2><img style="max-width:100%" src="../Data_Quality/figures/04_gold_close_distribution.png"><h2>05_external_market_distributions</h2><img style="max-width:100%" src="../Data_Quality/figures/05_external_market_distributions.png"><h2>06_macro_distributions</h2><img style="max-width:100%" src="../Data_Quality/figures/06_macro_distributions.png"><h2>07_cot_distributions</h2><img style="max-width:100%" src="../Data_Quality/figures/07_cot_distributions.png"><h2>08_gold_yearly_boxplots</h2><img style="max-width:100%" src="../Data_Quality/figures/08_gold_yearly_boxplots.png"></section><hr><section id="Time_Series"><h1>Corrected Time Series</h1><h1>Gold time-series analysis — Time Series</h1><p><strong>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</strong></p><pre style="white-space:pre-wrap"># Time Series gold time-series findings
+
+**UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close**
+
+## Scope and mapping
+
+2,581 native bars, source labels 2016-11-02 to 2026-11-02; 2,580 consecutive-observation returns. No join to the wide table. No deletion, imputation or resampling. Data Quality artifacts and protected data/code are unchanged.
+
+User-approved analytical convention: **Derived analytical convention: source label date + 1 calendar day at 17:00 America/New_York; not verified historical close/availability**. Construct the next local calendar date at 17:00 first, then localize to America/New_York and convert to UTC/Bangkok. Never add a fixed 24 hours in UTC to derive the close. Original source labels remain unchanged. Derived close range: 2016-11-03 17:00:00-04:00 to 2026-11-03 17:00:00-05:00.
+
+The Thanksgiving exception (source label 2024-11-28, 18:00 New York) is retained and mapped to the following 17:00 New York by the same convention; label-to-derived-close duration is 23 hours. It is not repaired. Actual holiday early closes and publication availability are not authenticated. Mapping expresses an accepted analytical session convention, not verified source close timestamps.
+
+## Return construction and elapsed time
+
+Simple return = (current close / previous native close) - 1. Log return = ln(current close / previous native close). Absolute price change = current minus previous native close. The initial row has no return (no presample seed is imported). Neither returns nor gaps are split across missing calendar days. The derived table records prior labels, prior closes, label-date gaps, actual UTC elapsed hours between derived closes, and elapsed hours between stored opening labels.
+
+                                      interval_group    n  percent  min_elapsed_hours  max_elapsed_hours  mean_log_return_pct  median_abs_log_return_pct  mean_abs_log_return_pct  std_log_return_pct  rms_log_return_pct  p95_abs_log_return_pct
+extended interval with weekend; holiday/unclassified   21 0.813953                 96                 96             0.596766                   0.626585                 0.813762            0.922624              1.0802                 2.31683
+                           one-calendar-day interval 2051  79.4961                 24                 24            0.0480102                   0.523772                 0.717592              1.0141             1.01499                  1.9496
+                 three-day interval spanning weekend  501  19.4186                 71                 73           -0.0112257                   0.467123                 0.697651             1.01248             1.01153                 2.10424
+                   weekday gap; holiday/unclassified    7 0.271318                 48                 48             0.722894                   0.776621                 0.722894            0.434742            0.827391                 1.25844
+
+Elapsed-time group comparisons are descriptive associations. Weekend-spanning periods include closed-market time, not equivalent hours of trading exposure. Weekday/extended gaps are holiday-or-unclassified candidates, not confirmed lost data. DST can produce 23/25-hour one-day intervals or 71/73-hour weekend intervals. Small extended-gap groups and regime composition limit inference. No duration normalization, automatic gap filling or causal holiday claim is made.
+
+**Observed comparison:** one-day intervals (n=2051) have mean absolute log return 0.7176%, versus 0.6977% for weekend-spanning three-day intervals (n=501). Weekend-spanning returns are not larger by this mean-magnitude measure. The 21 four-day and 7 weekday-gap intervals are too sparse and composition-dependent to establish holiday effects. All one-day intervals in this actual sample are 24 hours; DST changes occur in weekend intervals (71/72/73 hours).
+
+## Distribution and rolling behavior
+
+Mean native log return 0.04281%; sample SD 1.01369%; skewness -0.5783; excess kurtosis 6.0328. See return histogram, normal Q-Q and largest-return table. Extreme observations are retained. Normal Q-Q is descriptive, not a formal normality test.
+
+Negative skew and excess kurtosis of approximately 6.03 indicate asymmetric, heavy-tailed sample returns relative to a normal reference. This matters for uncertainty estimates: mean/SD alone underdescribe extreme outcomes. It does not authenticate extreme source prices or establish a fixed population distribution.
+
+Trailing windows contain 20/60/252 **observations**, not calendar days. Full windows are required; no backfill. Both price mean/SD and return mean/SD are saved. Volatility is sample SD (ddof=1), expressed per native observation and not annualized; unequal elapsed times remain explicit.
+
+ window_native_returns    n  minimum_pct  median_pct  maximum_pct  latest_pct maximum_source_label     maximum_derived_close
+                    20 2561     0.272478    0.798751      3.60971     1.37979           2026-02-22 2026-02-23 17:00:00-05:00
+                    60 2521     0.469345    0.843123      2.55707     1.48268           2026-04-01 2026-04-02 17:00:00-04:00
+                   252 2329     0.571835    0.901356      1.81109     1.75359           2026-09-28 2026-09-29 17:00:00-04:00
+
+## Stationarity evidence
+
+ADF null: a unit root under the specified constant/trend. KPSS null: level stationarity (c), or stationarity around a deterministic linear trend (ct). Constants are primary for all three series; linear-trend versions of price/log price are specification sensitivities. ADF selects lag by AIC from the documented maximum; KPSS uses automatic bandwidth. Threshold is 5%; tests are complementary, not proof of invariance or forecastability.
+
+    series test deterministic  statistic     p_value            p_value_relation  selected_lag  effective_n  critical_1pct  critical_5pct  critical_10pct                   decision_5pct
+     close  ADF             c  -0.212706     0.93699                 approximate            27         2553       -3.43291       -2.86267        -2.56737    do not reject unit-root null
+     close KPSS             c    6.16707        0.01    less than reported bound            30         2581          0.739          0.463           0.347        reject stationarity null
+     close  ADF            ct   -1.69676     0.75229                 approximate            27         2553       -3.96232       -3.41221        -3.12806    do not reject unit-root null
+     close KPSS            ct    1.37535        0.01    less than reported bound            30         2581          0.216          0.146           0.119        reject stationarity null
+ log_price  ADF             c   0.232786    0.974042                 approximate            20         2560       -3.43291       -2.86267        -2.56737    do not reject unit-root null
+ log_price KPSS             c    7.13728        0.01    less than reported bound            30         2581          0.739          0.463           0.347        reject stationarity null
+ log_price  ADF            ct    -1.5339    0.817245                 approximate            20         2560       -3.96231       -3.41221        -3.12806    do not reject unit-root null
+ log_price KPSS            ct    1.18476        0.01    less than reported bound            30         2581          0.216          0.146           0.119        reject stationarity null
+log_return  ADF             c   -12.5039 2.76776e-23                 approximate            19         2560       -3.43291       -2.86267        -2.56737           reject unit-root null
+log_return KPSS             c   0.189388         0.1 greater than reported bound             3         2580          0.739          0.463           0.347 do not reject stationarity null
+
+Primary price ADF: do not reject unit-root null (p=0.93699). Primary log-return ADF: reject unit-root null (p=2.76776e-23); KPSS: do not reject stationarity null (reported p=0.1; greater than reported bound). Read the log-price and trend sensitivities above before concluding. KPSS boundary p-values are bounds, not exact probabilities. Failure to reject a null does not prove it. Finite-sample results may be affected by changing variance, outliers, deterministic specification and breaks. No target is automatically differenced or finalized.
+
+**Joint reading:** price and log-price ADF do not reject unit roots, while both level- and linear-trend KPSS reject their stationarity nulls. The evidence argues against treating either level series as stationary under these specifications. Log returns reject the ADF unit-root null and do not reject KPSS level stationarity (p &gt; 0.10), supporting mean-stationary analysis rather than proving strict stationarity. Price ADF selects the maximum candidate lag (27), so its lag specification is a limitation, not evidence that all possible lag choices agree. Unadjusted ADF/KPSS p-values are diagnostic specification checks, not a searched collection of predictive signals.
+
+## Serial dependence and conditional variance
+
+ACF/PACF use native observation order through lag 40, not equal elapsed hours. PACF method is Yule–Walker MLE. Nominal pointwise 95% return-panel bands are not multiple-testing- or heteroskedasticity-robust. Independent audit correction: level-panel confidence bands are omitted because stationarity assumptions are unsupported; function-generated limits retained in CSV are not inferential for levels. Levels can show persistence due to nonstationarity; log-return dependence and squared-return dependence have different interpretations. Numeric CSV inputs use round-trip parsing.
+
+Ljung–Box null: all autocorrelations through the stated lag are zero. Tests use raw log returns and squared raw log returns, lags 5/10/20, model_df=0. Holm adjustment covers the six reported Ljung–Box tests. Classical p-values may be affected by heteroskedasticity; rejection is not evidence of tradable mean predictability.
+
+            series  lag  statistic      p_value  p_value_holm_6_tests                      decision_5pct_holm
+        log_return    5    5.14276     0.398708              0.398708 do not reject zero-autocorrelation null
+        log_return   10    20.9508     0.021439             0.0428779        reject zero-autocorrelation null
+        log_return   20    53.5412  6.76356e-05           0.000202907        reject zero-autocorrelation null
+squared_log_return    5    578.269 1.00174e-122          4.00696e-122        reject zero-autocorrelation null
+squared_log_return   10    742.025 5.93445e-153          2.96723e-152        reject zero-autocorrelation null
+squared_log_return   20    881.017 8.59746e-174          5.15847e-173        reject zero-autocorrelation null
+
+**Observed result:** return Ljung–Box rejects at lags 10, 20, but does not reject at lag 5, after the six-test Holm correction. Squared returns reject at all three reported lags. Return autocorrelations are much smaller than squared-return autocorrelations in the coefficient table/plot. Dependence in return magnitude is more pronounced than linear mean dependence; classical tests do not establish profitable predictability.
+
+ARCH-LM null: no ARCH effects through the stated lag. Returns are multiplied by 100 and demeaned using an intercept-only mean; ddof=1 accounts for that estimated mean. No AR or forecasting model is fitted. This is a diagnostic of variance dependence; unmodeled mean dependence or variance shifts can also affect it. Holm adjustment covers three LM p-values; F results are also retained in CSV.
+
+ lag  lm_statistic     p_value  p_value_holm_3_tests  decision_5pct_holm
+   5       326.783 1.73886e-68           5.21659e-68 reject no-ARCH null
+  10       341.415 2.64023e-67           5.28046e-67 reject no-ARCH null
+  20       354.705 4.77495e-63           4.77495e-63 reject no-ARCH null
+
+Squared-return dependence, ARCH-LM and changing rolling volatility should be read together. Where significant, they support conditional heteroskedasticity/volatility clustering rather than constant unconditional behavior. They do not establish a unique volatility model or verify strict stationarity.
+
+**Observed result:** all three ARCH-LM tests reject no-ARCH after Holm adjustment. Together with persistent squared-return ACF and the rolling SD chart, this supports volatility clustering. Twenty-observation volatility ranges from 0.272% to 3.610% per native return; its maximum occurs at derived close 2026-02-23 17:00:00-05:00. Variance stability should not be assumed merely because log-return stationarity diagnostics support analysis of the mean. No formal structural-break date is inferred from a rolling peak.
+
+## Limits and next step
+
+Formal structural-break tests, block-bootstrap intervals and calendar-effect tests were not run. Rolling changes are descriptive, not estimated break dates or seasonal effects. Stationarity tests index native observations and do not make calendar-time intervals regular. No forward target, train/test split, external relationship screen or forecasting model was constructed. Original instrument provenance, quote basis, unit and historical true bar-close availability remain unverified. Review Time Series before Relationships (relationships and forecasting readiness).
+
+## Method references
+
+- ADF: https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.adfuller.html
+- KPSS: https://www.statsmodels.org/stable/generated/statsmodels.tsa.stattools.kpss.html
+- Ljung–Box: https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.acorr_ljungbox.html
+- ARCH-LM: https://www.statsmodels.org/stable/generated/statsmodels.stats.diagnostic.het_arch.html
+</pre><h2>Return descriptive statistics</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>series</th>
+      <th>n</th>
+      <th>mean</th>
+      <th>median</th>
+      <th>std</th>
+      <th>minimum</th>
+      <th>q01</th>
+      <th>q05</th>
+      <th>q25</th>
+      <th>q75</th>
+      <th>q95</th>
+      <th>q99</th>
+      <th>maximum</th>
+      <th>skewness</th>
+      <th>excess_kurtosis</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>close</td>
+      <td>2581</td>
+      <td>2104.137</td>
+      <td>1814.965</td>
+      <td>974.2115</td>
+      <td>1128.164</td>
+      <td>1176.82</td>
+      <td>1221.049</td>
+      <td>1339.678</td>
+      <td>2327.24</td>
+      <td>4378.2</td>
+      <td>4998.337</td>
+      <td>5418.545</td>
+      <td>1.503762</td>
+      <td>1.32379</td>
+    </tr>
+    <tr>
+      <td>log_price</td>
+      <td>2581</td>
+      <td>7.566468</td>
+      <td>7.503821</td>
+      <td>0.3922448</td>
+      <td>7.028346</td>
+      <td>7.070571</td>
+      <td>7.107466</td>
+      <td>7.200185</td>
+      <td>7.752438</td>
+      <td>8.384393</td>
+      <td>8.51686</td>
+      <td>8.597583</td>
+      <td>0.8704155</td>
+      <td>-0.1098869</td>
+    </tr>
+    <tr>
+      <td>price_change</td>
+      <td>2580</td>
+      <td>1.018504</td>
+      <td>1.229</td>
+      <td>31.66204</td>
+      <td>-474.79</td>
+      <td>-93.82405</td>
+      <td>-36.86525</td>
+      <td>-7.97625</td>
+      <td>10.27475</td>
+      <td>39.881</td>
+      <td>94.5295</td>
+      <td>285.75</td>
+      <td>-1.579542</td>
+      <td>33.09267</td>
+    </tr>
+    <tr>
+      <td>simple_return</td>
+      <td>2580</td>
+      <td>0.0004794275</td>
+      <td>0.0007400817</td>
+      <td>0.01011411</td>
+      <td>-0.08841148</td>
+      <td>-0.02926888</td>
+      <td>-0.01586882</td>
+      <td>-0.004478507</td>
+      <td>0.005678678</td>
+      <td>0.01626756</td>
+      <td>0.02685373</td>
+      <td>0.06130586</td>
+      <td>-0.4636981</td>
+      <td>5.574005</td>
+    </tr>
+    <tr>
+      <td>log_return</td>
+      <td>2580</td>
+      <td>0.0004280514</td>
+      <td>0.0007398079</td>
+      <td>0.01013694</td>
+      <td>-0.09256658</td>
+      <td>-0.0297059</td>
+      <td>-0.01599608</td>
+      <td>-0.004488566</td>
+      <td>0.005662615</td>
+      <td>0.01613666</td>
+      <td>0.0264995</td>
+      <td>0.0595001</td>
+      <td>-0.5783358</td>
+      <td>6.032781</td>
+    </tr>
+  </tbody>
+</table><h2>Stationarity tests (full specifications and warnings)</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>series</th>
+      <th>test</th>
+      <th>deterministic</th>
+      <th>role</th>
+      <th>input_n</th>
+      <th>effective_n</th>
+      <th>statistic</th>
+      <th>p_value</th>
+      <th>p_value_relation</th>
+      <th>selected_lag</th>
+      <th>max_candidate_lag</th>
+      <th>lag_selection</th>
+      <th>critical_1pct</th>
+      <th>critical_5pct</th>
+      <th>critical_10pct</th>
+      <th>null_hypothesis</th>
+      <th>decision_5pct</th>
+      <th>warnings</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>close</td>
+      <td>ADF</td>
+      <td>c</td>
+      <td>primary</td>
+      <td>2581</td>
+      <td>2553</td>
+      <td>-0.2127058</td>
+      <td>0.9369901</td>
+      <td>approximate</td>
+      <td>27</td>
+      <td>27</td>
+      <td>AIC</td>
+      <td>-3.432914</td>
+      <td>-2.862673</td>
+      <td>-2.567373</td>
+      <td>unit root under specified deterministic terms</td>
+      <td>do not reject unit-root null</td>
+      <td>adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>close</td>
+      <td>KPSS</td>
+      <td>c</td>
+      <td>primary</td>
+      <td>2581</td>
+      <td>2581</td>
+      <td>6.167066</td>
+      <td>0.01</td>
+      <td>less than reported bound</td>
+      <td>30</td>
+      <td>NaN</td>
+      <td>auto (Hobijn bandwidth)</td>
+      <td>0.739</td>
+      <td>0.463</td>
+      <td>0.347</td>
+      <td>level stationarity</td>
+      <td>reject stationarity null</td>
+      <td>The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned. | kpss currently returns a plain tuple whose length and layout depends on the store argument (and which silently drops `lags` when store=True). In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning a KPSSResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>close</td>
+      <td>ADF</td>
+      <td>ct</td>
+      <td>linear-trend sensitivity</td>
+      <td>2581</td>
+      <td>2553</td>
+      <td>-1.696763</td>
+      <td>0.7522901</td>
+      <td>approximate</td>
+      <td>27</td>
+      <td>27</td>
+      <td>AIC</td>
+      <td>-3.96232</td>
+      <td>-3.412211</td>
+      <td>-3.128063</td>
+      <td>unit root under specified deterministic terms</td>
+      <td>do not reject unit-root null</td>
+      <td>adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>close</td>
+      <td>KPSS</td>
+      <td>ct</td>
+      <td>linear-trend sensitivity</td>
+      <td>2581</td>
+      <td>2581</td>
+      <td>1.375346</td>
+      <td>0.01</td>
+      <td>less than reported bound</td>
+      <td>30</td>
+      <td>NaN</td>
+      <td>auto (Hobijn bandwidth)</td>
+      <td>0.216</td>
+      <td>0.146</td>
+      <td>0.119</td>
+      <td>stationarity around deterministic linear trend</td>
+      <td>reject stationarity null</td>
+      <td>The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned. | kpss currently returns a plain tuple whose length and layout depends on the store argument (and which silently drops `lags` when store=True). In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning a KPSSResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>log_price</td>
+      <td>ADF</td>
+      <td>c</td>
+      <td>primary</td>
+      <td>2581</td>
+      <td>2560</td>
+      <td>0.2327856</td>
+      <td>0.9740416</td>
+      <td>approximate</td>
+      <td>20</td>
+      <td>27</td>
+      <td>AIC</td>
+      <td>-3.432907</td>
+      <td>-2.86267</td>
+      <td>-2.567371</td>
+      <td>unit root under specified deterministic terms</td>
+      <td>do not reject unit-root null</td>
+      <td>adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>log_price</td>
+      <td>KPSS</td>
+      <td>c</td>
+      <td>primary</td>
+      <td>2581</td>
+      <td>2581</td>
+      <td>7.137282</td>
+      <td>0.01</td>
+      <td>less than reported bound</td>
+      <td>30</td>
+      <td>NaN</td>
+      <td>auto (Hobijn bandwidth)</td>
+      <td>0.739</td>
+      <td>0.463</td>
+      <td>0.347</td>
+      <td>level stationarity</td>
+      <td>reject stationarity null</td>
+      <td>The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned. | kpss currently returns a plain tuple whose length and layout depends on the store argument (and which silently drops `lags` when store=True). In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning a KPSSResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>log_price</td>
+      <td>ADF</td>
+      <td>ct</td>
+      <td>linear-trend sensitivity</td>
+      <td>2581</td>
+      <td>2560</td>
+      <td>-1.533898</td>
+      <td>0.817245</td>
+      <td>approximate</td>
+      <td>20</td>
+      <td>27</td>
+      <td>AIC</td>
+      <td>-3.962311</td>
+      <td>-3.412206</td>
+      <td>-3.128061</td>
+      <td>unit root under specified deterministic terms</td>
+      <td>do not reject unit-root null</td>
+      <td>adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>log_price</td>
+      <td>KPSS</td>
+      <td>ct</td>
+      <td>linear-trend sensitivity</td>
+      <td>2581</td>
+      <td>2581</td>
+      <td>1.184761</td>
+      <td>0.01</td>
+      <td>less than reported bound</td>
+      <td>30</td>
+      <td>NaN</td>
+      <td>auto (Hobijn bandwidth)</td>
+      <td>0.216</td>
+      <td>0.146</td>
+      <td>0.119</td>
+      <td>stationarity around deterministic linear trend</td>
+      <td>reject stationarity null</td>
+      <td>The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned. | kpss currently returns a plain tuple whose length and layout depends on the store argument (and which silently drops `lags` when store=True). In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning a KPSSResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>log_return</td>
+      <td>ADF</td>
+      <td>c</td>
+      <td>primary</td>
+      <td>2580</td>
+      <td>2560</td>
+      <td>-12.5039</td>
+      <td>2.767763e-23</td>
+      <td>approximate</td>
+      <td>19</td>
+      <td>27</td>
+      <td>AIC</td>
+      <td>-3.432907</td>
+      <td>-2.86267</td>
+      <td>-2.567371</td>
+      <td>unit root under specified deterministic terms</td>
+      <td>reject unit-root null</td>
+      <td>adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+    <tr>
+      <td>log_return</td>
+      <td>KPSS</td>
+      <td>c</td>
+      <td>primary</td>
+      <td>2580</td>
+      <td>2580</td>
+      <td>0.1893882</td>
+      <td>0.1</td>
+      <td>greater than reported bound</td>
+      <td>3</td>
+      <td>NaN</td>
+      <td>auto (Hobijn bandwidth)</td>
+      <td>0.739</td>
+      <td>0.463</td>
+      <td>0.347</td>
+      <td>level stationarity</td>
+      <td>do not reject stationarity null</td>
+      <td>The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned. | kpss currently returns a plain tuple whose length and layout depends on the store argument (and which silently drops `lags` when store=True). In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning a KPSSResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.</td>
+    </tr>
+  </tbody>
+</table><h2>Ljung–Box</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>series</th>
+      <th>lag</th>
+      <th>n</th>
+      <th>statistic</th>
+      <th>p_value</th>
+      <th>null_hypothesis</th>
+      <th>model_df</th>
+      <th>p_value_holm_6_tests</th>
+      <th>decision_5pct_holm</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>log_return</td>
+      <td>5</td>
+      <td>2580</td>
+      <td>5.142757</td>
+      <td>0.3987077</td>
+      <td>zero autocorrelation jointly through stated lag</td>
+      <td>0</td>
+      <td>0.3987077</td>
+      <td>do not reject zero-autocorrelation null</td>
+    </tr>
+    <tr>
+      <td>log_return</td>
+      <td>10</td>
+      <td>2580</td>
+      <td>20.95084</td>
+      <td>0.02143896</td>
+      <td>zero autocorrelation jointly through stated lag</td>
+      <td>0</td>
+      <td>0.04287792</td>
+      <td>reject zero-autocorrelation null</td>
+    </tr>
+    <tr>
+      <td>log_return</td>
+      <td>20</td>
+      <td>2580</td>
+      <td>53.54125</td>
+      <td>6.763556e-05</td>
+      <td>zero autocorrelation jointly through stated lag</td>
+      <td>0</td>
+      <td>0.0002029067</td>
+      <td>reject zero-autocorrelation null</td>
+    </tr>
+    <tr>
+      <td>squared_log_return</td>
+      <td>5</td>
+      <td>2580</td>
+      <td>578.269</td>
+      <td>1.001741e-122</td>
+      <td>zero autocorrelation jointly through stated lag</td>
+      <td>0</td>
+      <td>4.006965e-122</td>
+      <td>reject zero-autocorrelation null</td>
+    </tr>
+    <tr>
+      <td>squared_log_return</td>
+      <td>10</td>
+      <td>2580</td>
+      <td>742.0249</td>
+      <td>5.934454e-153</td>
+      <td>zero autocorrelation jointly through stated lag</td>
+      <td>0</td>
+      <td>2.967227e-152</td>
+      <td>reject zero-autocorrelation null</td>
+    </tr>
+    <tr>
+      <td>squared_log_return</td>
+      <td>20</td>
+      <td>2580</td>
+      <td>881.0169</td>
+      <td>8.597458e-174</td>
+      <td>zero autocorrelation jointly through stated lag</td>
+      <td>0</td>
+      <td>5.158475e-173</td>
+      <td>reject zero-autocorrelation null</td>
+    </tr>
+  </tbody>
+</table><h2>ARCH-LM</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>series</th>
+      <th>n</th>
+      <th>lag</th>
+      <th>ddof</th>
+      <th>lm_statistic</th>
+      <th>p_value</th>
+      <th>f_statistic</th>
+      <th>f_p_value</th>
+      <th>null_hypothesis</th>
+      <th>p_value_holm_3_tests</th>
+      <th>decision_5pct_holm</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>demeaned log returns in percent</td>
+      <td>2580</td>
+      <td>5</td>
+      <td>1</td>
+      <td>326.7825</td>
+      <td>1.738865e-68</td>
+      <td>74.715</td>
+      <td>2.887477e-73</td>
+      <td>no ARCH effects through stated lag</td>
+      <td>5.216595e-68</td>
+      <td>reject no-ARCH null</td>
+    </tr>
+    <tr>
+      <td>demeaned log returns in percent</td>
+      <td>2580</td>
+      <td>10</td>
+      <td>1</td>
+      <td>341.4153</td>
+      <td>2.64023e-67</td>
+      <td>39.22104</td>
+      <td>2.065515e-72</td>
+      <td>no ARCH effects through stated lag</td>
+      <td>5.280461e-67</td>
+      <td>reject no-ARCH null</td>
+    </tr>
+    <tr>
+      <td>demeaned log returns in percent</td>
+      <td>2580</td>
+      <td>20</td>
+      <td>1</td>
+      <td>354.7054</td>
+      <td>4.774953e-63</td>
+      <td>20.42823</td>
+      <td>2.627254e-68</td>
+      <td>no ARCH effects through stated lag</td>
+      <td>4.774953e-63</td>
+      <td>reject no-ARCH null</td>
+    </tr>
+  </tbody>
+</table><h2>Elapsed-time comparisons</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>interval_group</th>
+      <th>n</th>
+      <th>percent</th>
+      <th>min_elapsed_hours</th>
+      <th>max_elapsed_hours</th>
+      <th>mean_log_return_pct</th>
+      <th>median_abs_log_return_pct</th>
+      <th>mean_abs_log_return_pct</th>
+      <th>std_log_return_pct</th>
+      <th>rms_log_return_pct</th>
+      <th>p95_abs_log_return_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>extended interval with weekend; holiday/unclassified</td>
+      <td>21</td>
+      <td>0.8139535</td>
+      <td>96</td>
+      <td>96</td>
+      <td>0.596766</td>
+      <td>0.6265845</td>
+      <td>0.813762</td>
+      <td>0.9226241</td>
+      <td>1.080199</td>
+      <td>2.316833</td>
+    </tr>
+    <tr>
+      <td>one-calendar-day interval</td>
+      <td>2051</td>
+      <td>79.49612</td>
+      <td>24</td>
+      <td>24</td>
+      <td>0.04801022</td>
+      <td>0.5237723</td>
+      <td>0.7175918</td>
+      <td>1.014097</td>
+      <td>1.014986</td>
+      <td>1.949599</td>
+    </tr>
+    <tr>
+      <td>three-day interval spanning weekend</td>
+      <td>501</td>
+      <td>19.4186</td>
+      <td>71</td>
+      <td>73</td>
+      <td>-0.01122566</td>
+      <td>0.4671232</td>
+      <td>0.6976512</td>
+      <td>1.012477</td>
+      <td>1.011528</td>
+      <td>2.104241</td>
+    </tr>
+    <tr>
+      <td>weekday gap; holiday/unclassified</td>
+      <td>7</td>
+      <td>0.2713178</td>
+      <td>48</td>
+      <td>48</td>
+      <td>0.7228937</td>
+      <td>0.7766206</td>
+      <td>0.7228937</td>
+      <td>0.4347421</td>
+      <td>0.827391</td>
+      <td>1.258443</td>
+    </tr>
+  </tbody>
+</table><h2>Rolling volatility summary</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>window_native_returns</th>
+      <th>n</th>
+      <th>minimum_pct</th>
+      <th>median_pct</th>
+      <th>maximum_pct</th>
+      <th>latest_pct</th>
+      <th>maximum_source_label</th>
+      <th>maximum_derived_close</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>20</td>
+      <td>2561</td>
+      <td>0.2724781</td>
+      <td>0.7987507</td>
+      <td>3.609714</td>
+      <td>1.379789</td>
+      <td>2026-02-22</td>
+      <td>2026-02-23 17:00:00-05:00</td>
+    </tr>
+    <tr>
+      <td>60</td>
+      <td>2521</td>
+      <td>0.4693451</td>
+      <td>0.8431234</td>
+      <td>2.557075</td>
+      <td>1.482677</td>
+      <td>2026-04-01</td>
+      <td>2026-04-02 17:00:00-04:00</td>
+    </tr>
+    <tr>
+      <td>252</td>
+      <td>2329</td>
+      <td>0.5718345</td>
+      <td>0.901356</td>
+      <td>1.811088</td>
+      <td>1.753588</td>
+      <td>2026-09-28</td>
+      <td>2026-09-29 17:00:00-04:00</td>
+    </tr>
+  </tbody>
+</table><h2>01_price_logprice.png</h2><img style="max-width:100%" src="../Time_Series/figures/01_price_logprice.png"><h2>02_changes_returns.png</h2><img style="max-width:100%" src="../Time_Series/figures/02_changes_returns.png"><h2>03_return_distribution.png</h2><img style="max-width:100%" src="../Time_Series/figures/03_return_distribution.png"><h2>04_rolling_price.png</h2><img style="max-width:100%" src="../Time_Series/figures/04_rolling_price.png"><h2>05_rolling_return_volatility.png</h2><img style="max-width:100%" src="../Time_Series/figures/05_rolling_return_volatility.png"><h2>06_acf_pacf.png</h2><img style="max-width:100%" src="../Time_Series/figures/06_acf_pacf.png"><h2>07_elapsed_time_returns.png</h2><img style="max-width:100%" src="../Time_Series/figures/07_elapsed_time_returns.png"><h2>08_session_intervals.png</h2><img style="max-width:100%" src="../Time_Series/figures/08_session_intervals.png"></section><hr><section id="Relationships"><h1>Corrected Relationships</h1><h1>TradingView XAUUSD — Relationships relationship analysis and synthesis</h1><p><strong>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</strong></p><h2>Executive summary</h2><pre style="white-space:pre-wrap"># Relationships executive summary
+
+**UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close**
+
+Relationships uses the accepted Time Series derived gold close and retains all 2581 native bars. Relationships are descriptive and timing-unverified. Historical availability is not authenticated for any complete pair; assumed event clocks are explicitly documented, not presented as actual release timestamps. **Independent audit: the critical availability gate remains NOT TESTABLE. No leakage-free forecasting clearance or unqualified EDA completion is claimed.** See Leakage_Eligibility.csv and ../Audit/Independent_EDA_Audit_Report.md.
+
+## Main measured associations
+
+       feature             frequency    n   pearson  spearman  carried_pair_count
+        silver native gold intervals 2580   0.78308   0.77293                   0
+         sp500 native gold intervals 2511   0.10039  0.067165                   0
+           vix native gold intervals 2513 -0.062942 -0.046715                   0
+           dxy native gold intervals 2513  0.031243  0.056588                   0
+    real_yield native gold intervals 2384  -0.35537  -0.38332                   0
+     fed_funds native gold intervals 2580 -0.018959 -0.024254                   0
+       cpi_mom               monthly  115  -0.10587  -0.10537                   0
+cot_net_change                weekly  520    0.5159    0.6205                   0
+ cot_oi_change                weekly  520   0.32837   0.37604                   0
+
+These are returns/changes correlations. Daily native samples sum only fresh native changes inside declared gold cutoff intervals. CPI stays monthly and COT stays weekly. All native correlations exclude carried-forward values. The existing wide sensitivity deliberately includes its carried source selections where present; counts and shared-row results are separate.
+
+Silver has a substantial contemporaneous association (Pearson 0.783, Spearman 0.773, n=2580) under the shared session convention. This is co-movement at the same cutoff, not advance knowledge. Real-yield changes have a negative association under the scheduled-release proxy (Pearson -0.355, n=2384), but clock sensitivity limits a predictive interpretation. S&amp;P, VIX, DFF and baseline-proxy DXY coefficients are smaller in magnitude in this sample; no hypothesis test establishes their predictive value.
+
+COT net-position changes are positively associated with same-reference-week gold returns (Pearson 0.516, Spearman 0.621, n=520). Positions may respond to prices, prices may respond to flows, or both may share other drivers; the analysis does not identify causality. Later publication means this contemporaneous association is not an available Tuesday predictor. CPI&#x27;s monthly coefficient (Pearson -0.106, n=115) is a reference-period retrospective result, not a release-day surprise relationship.
+
+## Alignment sensitivity
+
+   feature                                                          alignment    n    pearson  spearman  carried_pair_count
+    silver                    clock-proxy native; fresh additive changes only 2580    0.78308   0.77293                   0
+    silver existing wide source-date selection; carried native changes reused 2066    0.79333   0.77842                   0
+    silver                                        native on shared valid rows 2066    0.79333   0.77842                   0
+    silver                                          wide on shared valid rows 2066    0.79333   0.77842                   0
+     sp500                    clock-proxy native; fresh additive changes only 2511    0.10039  0.067165                   0
+     sp500 existing wide source-date selection; carried native changes reused 2066   0.027556   0.01242                  79
+     sp500                                        native on shared valid rows 2041    0.12739  0.096112                   0
+     sp500                                          wide on shared valid rows 2041   0.027932   0.01271                  79
+       vix                    clock-proxy native; fresh additive changes only 2513  -0.062942 -0.046715                   0
+       vix existing wide source-date selection; carried native changes reused 2066  -0.051282 0.0020509                  77
+       vix                                        native on shared valid rows 2041   -0.08251 -0.068094                   0
+       vix                                          wide on shared valid rows 2041  -0.051701 0.0020516                  77
+       dxy                    clock-proxy native; fresh additive changes only 2513   0.031243  0.056588                   0
+       dxy existing wide source-date selection; carried native changes reused 2066   0.051328  0.071456                  77
+       dxy                                        native on shared valid rows 2004   0.057024  0.079315                   0
+       dxy                                          wide on shared valid rows 2004   0.057024  0.079315                  15
+real_yield                    clock-proxy native; fresh additive changes only 2384   -0.35537  -0.38332                   0
+real_yield existing wide source-date selection; carried native changes reused 1972 -0.0088707  0.034407                  94
+real_yield                                        native on shared valid rows 1849   -0.35388  -0.39114                   0
+real_yield                                          wide on shared valid rows 1849 -0.0092158  0.037375                   0
+ fed_funds                    clock-proxy native; fresh additive changes only 2580  -0.018959 -0.024254                   0
+ fed_funds existing wide source-date selection; carried native changes reused 2066  -0.028157 -0.044411                   0
+ fed_funds                                        native on shared valid rows 2066  -0.029551  -0.04784                   0
+ fed_funds                                          wide on shared valid rows 2066  -0.028157 -0.044411                   0
+
+Shared-row comparisons control sample membership but do not remove different endpoint windows or fresh-event aggregation. A material coefficient difference is evidence of sensitivity to preparation, not proof that one unknown historical clock is correct. Silver is a useful alignment control because it shares gold&#x27;s accepted session convention; other instruments can be affected by one-day label-versus-close differences.
+
+Monthly CPI comparison (not a daily expansion):
+
+                                                alignment   n   pearson  spearman  carried_pair_count
+                                  native reference months 115  -0.10587  -0.10537                   0
+wide monthly endpoints; carried CPI references may repeat 119 -0.090409 -0.092647                   2
+
+The wide monthly CPI series repeats its selected reference month 2 times. The source-null month and delayed or skipped observations require release metadata; a zero change in repeated monthly wide values is not a new observed CPI release. COT is absent from the wide table, so there is no legitimate wide COT comparison.
+
+## Timing-clock sensitivity
+
+   feature           clock_scenario    n   pearson   spearman
+       dxy  declared baseline proxy 2513  0.031243   0.056588
+       dxy 17:00 same-reference-day 2512  -0.44088   -0.46798
+real_yield  declared baseline proxy 2384  -0.35537   -0.38332
+real_yield  next-calendar-day 23:59 1862 -0.028904  -0.010183
+ fed_funds  declared baseline proxy 2580 -0.018959  -0.024254
+ fed_funds  next-calendar-day 23:59 2579 0.0002967 -0.0086215
+
+These are alternative assumptions, not verified availability bounds. In particular, the exact historical Yahoo DXY close is unknown. The data cannot resolve before/after gold close solely from its midnight timestamp. Rate release schedules do not supply historical FRED vintages.
+
+## Combined A/B/C findings
+
+- A: target remains TradingView XAUUSD (OANDA-configured), with historical provenance, unit and quote basis unverified. 99.98% of raw labels support 17:00 New York opening labels; the Thanksgiving exception is retained.
+- A: 514 Sunday-labeled bars (19.91%) are excluded by the wide table&#x27;s real-yield rule. Native alignment retains the conventionally Monday-closing bars.
+- B: price/log-price evidence argues against level/trend stationarity under tested specifications; log returns reject an ADF unit root and do not reject KPSS level stationarity. This is not strict-stationarity proof.
+- B: heavy-tailed returns and variance clustering matter for inference and evaluation. Rolling-volatility peaks are not formal break-date estimates.
+- C: effect sizes, rank agreement, rolling correlation and lag panels describe conditional associations. No claim of significance, causation, alpha or successful prediction is made.
+- C: prespecified positive-lag results do not reproduce the strongest same-period associations. Silver Pearson falls from 0.783 at lag 0 to 0.015 at lag 1; real-yield change goes from about -0.355 to -0.036 under the baseline clock; COT net change goes from 0.516 to -0.013 at one report lag. These measured contrasts do not establish absence of nonlinear predictability or validate release timing. The complete 0–5 Pearson/Spearman table includes sample counts; no lag was selected as a forecasting feature.
+- C: CPI reference-month and COT report-week values were not generally available at their reference endpoints. These coefficients cannot be used as leakage-safe predictive evidence.
+
+## What remains unresolved
+
+Historical qualified feed and quote basis; vendor completed-bar timing; exact DXY index close; actual FRED releases/vintages; CPI/COT release dates; historical holiday/early-close calendars; forecast origin, target definition and horizon. Forecasting is not point-in-time ready. See Forecasting_Readiness_Report.md for 1/5/20-session implications and chronological evaluation requirements. No horizon was chosen and no forecasting model was trained.
+
+## Verification and next review
+
+Native, monthly and weekly pair files retain alignment metadata and missing values. Per-pair n and carry status, rolling counts, lag sample counts and clock sensitivities are exported. Relationships notebook/report outputs are checked together, and earlier-stage/source hashes are preserved. Relationships descriptive computations have executed; critical leakage clearance remains unresolved. Optional block-bootstrap, structural-break and calendar-effect tests were not run. Independent audit corrections: numeric CSV inputs use round-trip precision; a per-feature leakage gate explicitly blocks predictive reuse of timing-unverified pairs. Contemporaneous CPI/COT cannot satisfy the same-reference-endpoint predictive availability requirement.
+
+## Evidence sources for normal timing conventions
+
+- NYSE normal cash session: https://www.nyse.com/trade/trading-information
+- Cboe VIX calculation context: https://www.cboe.com/insights/posts/what-the-vix-and-vix-1-d-indices-attempt-to-measure-and-how-they-differ/
+- ICE dollar-index identity (not Yahoo close certification): https://www.ice.com/fixed-income-data-services/index-solutions/currency-indices
+- H.15 scheduled publication: https://www.federalreserve.gov/releases/h15/
+- NY Fed EFFR publication convention: https://www.newyorkfed.org/markets/reference-rates/effr
+- BLS reference-month/release distinction: https://www.bls.gov/news.release/cpi.htm
+- CFTC usual Tuesday-reference/Friday-release schedule: https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm
+
+These current general sources do not supply per-record historical availability, vendor delays, holiday exceptions or vintages in this repository.
+</pre><h2>Alignment methodology and limitations</h2><pre style="white-space:pre-wrap"># Relationships alignment rules
+
+**UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close**
+
+Gold uses Time Series&#x27;s unchanged source labels plus a separate derived close on the following calendar day at 17:00 New York. All daily matching below uses UTC instants derived from declared clocks, not equality of label dates.
+
+       feature source_symbol      frequency                                                                           own_observation_close_or_release                                                                 relative_to_gold_17NY                                                                       timing_limitation                                                                   alignment_rule                                                                                                 evidence_url
+        silver        XAGUSD          daily                                                        Derived next-date 17:00 NY, same convention as gold                                                  equal to gold close under convention                                              actual historical close/release unverified                                                     source label +1 day 17:00 NY                                                  https://www.tradingview.com/pine-script-docs/concepts/time/
+         sp500         ^GSPC          daily                            Normal US cash close 16:00 NY; historical exceptions/vendor finalization absent                              normally 1 hour before same-date gold close; conditional                                               Yahoo historical dissemination unverified                                                          reference date 16:00 NY                                                               https://www.nyse.com/trade/trading-information
+           vix          ^VIX          daily                                 Normal VIX RTH end convention 16:15 NY; historical vendor close unverified                          normally 45 minutes before same-date gold close; conditional                                                Yahoo historical finalization unverified                                                          reference date 16:15 NY https://www.cboe.com/insights/posts/what-the-vix-and-vix-1-d-indices-attempt-to-measure-and-how-they-differ/
+           dxy      DX-Y.NYB          daily                                       Exact Yahoo index close/availability unknown; not futures settlement                                           UNKNOWN; before/after cannot be established                arbitrary reference-day-end clock sensitivity, not an availability bound                                    reference date 23:59 NY; alternative 17:00 NY                              https://www.ice.com/fixed-income-data-services/index-solutions/currency-indices
+    real_yield        DFII10        weekday                                H.15 normally posted 16:15 NY; stored FRED publication/vintage times absent             scheduled same-day release would precede 17:00 by 45 minutes; conditional                                        historical FRED publication/revisions unverified                        reference date 16:15 NY; late alternative next date 23:59                                                                 https://www.federalreserve.gov/releases/h15/
+     fed_funds           DFF calendar daily NY Fed prior-business-day EFFR normally ~09:00 NY; calendar-day FRED dates and holidays complicate mapping normally after reference-day gold close, before next eligible gold close; conditional             next-weekday proxy ignores release holidays and weekend-reference semantics                          next weekday 09:00 NY; late alternative next date 23:59                                                      https://www.newyorkfed.org/markets/reference-rates/effr
+       cpi_mom      CPIAUCSL        monthly                                   Reference month, not release date; BLS releases generally 08:30 NY later not available throughout reference month; exact relation to later gold closes UNKNOWN        historical release dates/vintages unavailable; reference-period association only gold closes grouped by derived NY calendar month; CPI matched to reference month                                                                     https://www.bls.gov/news.release/cpi.htm
+cot_net_change      GOLD_COT         weekly                                Tuesday positions; generally Friday 15:30 ET publication; exceptions absent            Tuesday reference information generally published AFTER Tuesday gold close historical release dates unavailable; timing-unverified reference-week association only           report reference date 17:00 NY diagnostic endpoint, not actual release                            https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm
+ cot_oi_change      GOLD_COT         weekly                                                                            Same COT report as net position                                                    generally AFTER Tuesday gold close historical release dates unavailable; timing-unverified reference-week association only                                   same weekly gold endpoints; no daily expansion                            https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm
+
+## Native daily rule
+
+Compute each market log return (silver/S&amp;P/DXY, percent), VIX point change, and rate percentage-point change on its own native consecutive rows **before** alignment. Do not skip a macro null and silently difference across it. Assign each additive native change to the first gold cutoff at or after its declared event-clock proxy. Require the proxy in `(previous gold close, current gold close]`. Sum multiple fresh changes in the same gold interval; if any constituent change is missing, the interval feature is missing. If there is no fresh source event, the feature is missing, not zero or carried. Equal-cutoff silver values are contemporaneous descriptive, not known before that cutoff.
+
+Rate changes and aggregated rate changes are rounded to 10 decimal percentage-point places, far below the source reporting precision, to eliminate binary floating-point noise in economically tied changes before Spearman ranking. Other transformations retain native numeric precision. Verification reads CSV floats with round-trip precision so serialization does not alter ranks.
+
+Current normal close/release conventions support the proxy clocks, not historical Yahoo/FRED finalization. Every actual historical availability field is blank. DXY 23:59 is an explicit day-end stress assumption, **not** its asserted close or a proven conservative bound. The DFF next-weekday 09:00 proxy omits historical holiday calendars and does not authenticate FRED weekend-reference publication semantics. DFII10 H.15 16:15 is a scheduled publication proxy, not historical FRED release time. Alternative clocks are assumption sensitivities, not uncertainty bounds or certified information sets.
+
+The external change&#x27;s start is its prior native event clock; it may differ from the previous gold close (e.g. S&amp;P 16:00 versus gold 17:00). Fresh-event aggregation improves clock placement but cannot create perfectly matched intraday return windows. Intraday data would be required for exact common start/end prices. Audit files retain event counts, constituent dates, external start clocks, last-event clock, and time to gold cutoff. Event-clock agreement alone does not prove publication availability.
+
+## Existing wide comparison
+
+Retain the existing source selection and exclusion pattern. Convert stored gold native return via the Time Series reference, not by differencing a Sunday-filtered price series. For each external source observation selected by the wide table, look up its **native** log return/change; on carried rows the selected native change is reused. Do not create a synthetic zero by differencing an unchanged wide level. Comparison therefore tests source-date selection, excluded rows, carries **and** fresh-event aggregation, not clock placement alone. Full-sample comparisons show all differences; shared-valid-gold-row comparisons control row membership, but interval coverage and source timing can still differ. Sample counts and carry counts accompany coefficients.
+
+## CPI
+
+One row per reference month. CPI monthly log changes use consecutive monthly values, preserving the source-null month and the next month&#x27;s undefined change. Gold monthly returns use the last observed **derived NY close** in consecutive calendar months. Exclude the incomplete final gold month; the first available month has no return. CPI release dates are unavailable, so same-reference-month results are retrospective descriptive, not information available in that month. Monthly lags 0–5 are reference-month lags, never daily lags.
+
+The wide CPI sensitivity is also **monthly**: choose each derived-close month&#x27;s last retained wide row and compute monthly gold/CPI changes. Repeated CPI reference months, skipped-null flags and monthly sample size are saved. Its monthly carry flag is true if the original skipped-null flag is true, the CPI reference month repeats, or the selected reference month is older than the gold endpoint month. The original flag alone only means skipped-null-period and would undercount stale monthly selections. It is not a daily CPI correlation. COT has no existing-wide counterpart; report N/A rather than fabricate one.
+
+## COT
+
+One row per native report. Map the report **reference** endpoint to 17:00 New York and require an exact derived gold close at that endpoint; no backward/as-of price carry. Compare weekly net-position/open-interest changes with gold returns between these reference endpoints. Keep only report intervals of 6–8 calendar days; any absent gold endpoint makes the pair missing. The reference endpoint is a diagnostic convention, not the exact futures position-capture time. Tuesday positions are generally published later (Friday 15:30 ET); historical dates are missing. All results remain timing-unverified even when an earlier report-observation lag is used. Lags 0–5 count reports, not gold sessions or publication weeks.
+
+## Correlation and lag conventions
+
+All coefficients use returns/changes, never price levels. Pearson measures linear association; Spearman measures ranked monotonic association. No iid p-values, confidence bands or causal claim. No searched negative lags. The prespecified set is 0–5: correlate gold return at slot t with external change at t-k. Positive k does not guarantee availability for CPI/COT or unknown clocks. Keep missing slots on the gold/month/report grid **before** shifting; never compress valid pairs then lag them. No prediction target is constructed by this diagnostic.
+
+Rolling Pearson: 252 gold slots/minimum 126 valid pairs for daily variables; 36 months/minimum 24 pairs for CPI; 52 reports/minimum 40 pairs for COT. Count valid pairs within each window; keep undefined constant-series correlations missing. No carrying or interpolation in rolling results. Optional bootstrap, structural-break and calendar-effect tests are not run.
+</pre><h2>Forecasting readiness</h2><pre style="white-space:pre-wrap"># Forecasting readiness — Relationships
+
+**UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close**
+
+## Assessment
+
+| Area | Evidence | Status / required action |
+|---|---|---|
+| Working instrument | TradingView XAUUSD daily close, OANDA-configured; source unit expected USD/troy oz | Full historical feed, unit and quote basis remain UNVERIFIED |
+| Price/return access | 2,581 native bars and 2,580 consecutive gold returns; CSV/SQL reconciled in A | Adequate for descriptive daily research |
+| Session mapping | Label date +1 calendar day at 17:00 New York; derived UTC and Bangkok columns | Accepted analytical convention; actual holiday closes and historical dissemination unverified |
+| Missing observations | 28 nominal gold-label grid gaps; 111 preserved macro nulls; wide excludes 514 Sunday labels | Verify calendars; preserve missingness, no blanket filling |
+| External timings | Timing ledger distinguishes normal scheduled clocks from unknown vendor/release times | None of this snapshot is certified PIT; current schedule is not historical release evidence |
+| Frequency mismatch | CPI stays monthly, COT stays weekly; daily changes aggregated only within declared clock windows | Do not count repeated monthly/weekly values as daily independent data |
+| Correlations | Returns/changes only, n/carry metadata, native versus wide/shared-row sensitivity, lags 0–5 | Exploratory association; no causal or predictive validation |
+| Macro/COT vintages | Per-record releases and revisions missing | Acquire historical vintages and releases before using predictors in a backtest |
+| Variance/dependence | B: variance clustering and fat tails; C rolling relationships | Use dependence-aware uncertainty and multiple regimes |
+| Clean evaluation | Full historical sample has already been inspected during EDA | Do not describe this whole history as an untouched blind test; reserve a genuinely unseen future sample if needed |
+
+## Horizon discussion — no target selected
+
+| Horizon | Maximum possible origins from 2,581 bars, before lookbacks/timing filters | Implications |
+|---|---:|---|
+| 1 native trading session | 2,580 | Sensitive to intraday closing differences, spread and exact forecast cutoff; only features released before origin qualify |
+| 5 native sessions | 2,576 | Adjacent outcomes overlap; weekly COT timing matters; outcomes crossing validation boundaries must be purged |
+| 20 native sessions | 2,561 | Strong overlap, fewer independent outcomes; approximately monthly scale does not make reference-month CPI contemporaneously available |
+
+These counts are upper bounds, not independent sample sizes. A non-overlapping schedule would yield far fewer origins (roughly the usable history divided by the horizon). Do not finalize close, return, direction, loss function or horizon from the largest in-sample correlation. Agree the research objective and forecast-origin clock first. Native gold session count defines a horizon; five retained wide rows are not five native sessions.
+
+## Required evaluation design
+
+1. Use chronological expanding/rolling walk-forward training and validation, followed by a locked evaluation period. Never randomly split time-series rows.
+2. At each origin require **actual historical availability timestamp &lt;= origin cutoff**, including vendor delays and vintage status. The Relationships clock proxies are not substitutes for this gate.
+3. Refit imputation/scaling, transformation selection, feature selection, lag selection and any tuning within training folds only. Fit no preprocessing on the full sample for evaluation.
+4. Purge training outcomes whose measurement windows cross into validation. Set separation from label-window overlap, not an arbitrary fixed wide-row count. State the treatment of overlapping test outcomes and use dependence-aware error intervals.
+5. Compare a prespecified simple baseline in future modeling; report results by regime and horizon, including forecast error magnitude and uncertainty. No such model or forward target was built here.
+6. Treat choosing features after viewing all EDA charts as exploratory. The inspected sample cannot simultaneously serve as a pristine confirmatory test.
+
+## Decision
+
+Descriptive computations across A/B/C have been executed. **Independent audit clearance is qualified: the critical historical-availability check is NOT TESTABLE and forecasting use is BLOCKED. The EDA is not certified fully complete or leakage-free.** Required missing evidence: qualified historical feed/price specification; true close and dissemination times; DXY vendor close convention; historical rate releases/vintages; CPI and COT release dates; holiday/early-close calendars; agreed forecast origin, horizon and objective. No target or horizon is finalized and no forecasting model is trained.
+</pre><h2>Timing ledger</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>feature</th>
+      <th>source_symbol</th>
+      <th>frequency</th>
+      <th>own_observation_close_or_release</th>
+      <th>relative_to_gold_17NY</th>
+      <th>timing_limitation</th>
+      <th>alignment_rule</th>
+      <th>evidence_url</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>silver</td>
+      <td>XAGUSD</td>
+      <td>daily</td>
+      <td>Derived next-date 17:00 NY, same convention as gold</td>
+      <td>equal to gold close under convention</td>
+      <td>actual historical close/release unverified</td>
+      <td>source label +1 day 17:00 NY</td>
+      <td>https://www.tradingview.com/pine-script-docs/concepts/time/</td>
+    </tr>
+    <tr>
+      <td>sp500</td>
+      <td>^GSPC</td>
+      <td>daily</td>
+      <td>Normal US cash close 16:00 NY; historical exceptions/vendor finalization absent</td>
+      <td>normally 1 hour before same-date gold close; conditional</td>
+      <td>Yahoo historical dissemination unverified</td>
+      <td>reference date 16:00 NY</td>
+      <td>https://www.nyse.com/trade/trading-information</td>
+    </tr>
+    <tr>
+      <td>vix</td>
+      <td>^VIX</td>
+      <td>daily</td>
+      <td>Normal VIX RTH end convention 16:15 NY; historical vendor close unverified</td>
+      <td>normally 45 minutes before same-date gold close; conditional</td>
+      <td>Yahoo historical finalization unverified</td>
+      <td>reference date 16:15 NY</td>
+      <td>https://www.cboe.com/insights/posts/what-the-vix-and-vix-1-d-indices-attempt-to-measure-and-how-they-differ/</td>
+    </tr>
+    <tr>
+      <td>dxy</td>
+      <td>DX-Y.NYB</td>
+      <td>daily</td>
+      <td>Exact Yahoo index close/availability unknown; not futures settlement</td>
+      <td>UNKNOWN; before/after cannot be established</td>
+      <td>arbitrary reference-day-end clock sensitivity, not an availability bound</td>
+      <td>reference date 23:59 NY; alternative 17:00 NY</td>
+      <td>https://www.ice.com/fixed-income-data-services/index-solutions/currency-indices</td>
+    </tr>
+    <tr>
+      <td>real_yield</td>
+      <td>DFII10</td>
+      <td>weekday</td>
+      <td>H.15 normally posted 16:15 NY; stored FRED publication/vintage times absent</td>
+      <td>scheduled same-day release would precede 17:00 by 45 minutes; conditional</td>
+      <td>historical FRED publication/revisions unverified</td>
+      <td>reference date 16:15 NY; late alternative next date 23:59</td>
+      <td>https://www.federalreserve.gov/releases/h15/</td>
+    </tr>
+    <tr>
+      <td>fed_funds</td>
+      <td>DFF</td>
+      <td>calendar daily</td>
+      <td>NY Fed prior-business-day EFFR normally ~09:00 NY; calendar-day FRED dates and holidays complicate mapping</td>
+      <td>normally after reference-day gold close, before next eligible gold close; conditional</td>
+      <td>next-weekday proxy ignores release holidays and weekend-reference semantics</td>
+      <td>next weekday 09:00 NY; late alternative next date 23:59</td>
+      <td>https://www.newyorkfed.org/markets/reference-rates/effr</td>
+    </tr>
+    <tr>
+      <td>cpi_mom</td>
+      <td>CPIAUCSL</td>
+      <td>monthly</td>
+      <td>Reference month, not release date; BLS releases generally 08:30 NY later</td>
+      <td>not available throughout reference month; exact relation to later gold closes UNKNOWN</td>
+      <td>historical release dates/vintages unavailable; reference-period association only</td>
+      <td>gold closes grouped by derived NY calendar month; CPI matched to reference month</td>
+      <td>https://www.bls.gov/news.release/cpi.htm</td>
+    </tr>
+    <tr>
+      <td>cot_net_change</td>
+      <td>GOLD_COT</td>
+      <td>weekly</td>
+      <td>Tuesday positions; generally Friday 15:30 ET publication; exceptions absent</td>
+      <td>Tuesday reference information generally published AFTER Tuesday gold close</td>
+      <td>historical release dates unavailable; timing-unverified reference-week association only</td>
+      <td>report reference date 17:00 NY diagnostic endpoint, not actual release</td>
+      <td>https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm</td>
+    </tr>
+    <tr>
+      <td>cot_oi_change</td>
+      <td>GOLD_COT</td>
+      <td>weekly</td>
+      <td>Same COT report as net position</td>
+      <td>generally AFTER Tuesday gold close</td>
+      <td>historical release dates unavailable; timing-unverified reference-week association only</td>
+      <td>same weekly gold endpoints; no daily expansion</td>
+      <td>https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm</td>
+    </tr>
+  </tbody>
+</table><h2>Measured associations</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>feature</th>
+      <th>frequency</th>
+      <th>n</th>
+      <th>pearson</th>
+      <th>spearman</th>
+      <th>carried_pair_count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>silver</td>
+      <td>native gold intervals</td>
+      <td>2580</td>
+      <td>0.78308</td>
+      <td>0.772929</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>sp500</td>
+      <td>native gold intervals</td>
+      <td>2511</td>
+      <td>0.100394</td>
+      <td>0.0671647</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>vix</td>
+      <td>native gold intervals</td>
+      <td>2513</td>
+      <td>-0.0629421</td>
+      <td>-0.0467149</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>dxy</td>
+      <td>native gold intervals</td>
+      <td>2513</td>
+      <td>0.0312425</td>
+      <td>0.0565877</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>real_yield</td>
+      <td>native gold intervals</td>
+      <td>2384</td>
+      <td>-0.355368</td>
+      <td>-0.383323</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>fed_funds</td>
+      <td>native gold intervals</td>
+      <td>2580</td>
+      <td>-0.0189595</td>
+      <td>-0.0242539</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>cpi_mom</td>
+      <td>monthly</td>
+      <td>115</td>
+      <td>-0.105871</td>
+      <td>-0.105374</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>cot_net_change</td>
+      <td>weekly</td>
+      <td>520</td>
+      <td>0.515903</td>
+      <td>0.620504</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>cot_oi_change</td>
+      <td>weekly</td>
+      <td>520</td>
+      <td>0.328369</td>
+      <td>0.376041</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table><h2>Alignment sensitivity</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>feature</th>
+      <th>frequency</th>
+      <th>alignment</th>
+      <th>n</th>
+      <th>pearson</th>
+      <th>spearman</th>
+      <th>carried_pair_count</th>
+      <th>carried_values_included</th>
+      <th>interpretation</th>
+      <th>inference</th>
+      <th>native_event_aggregation_pairs</th>
+      <th>missing_or_no_fresh_event_pairs</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>silver</td>
+      <td>native gold intervals</td>
+      <td>clock-proxy native; fresh additive changes only</td>
+      <td>2580</td>
+      <td>0.78308</td>
+      <td>0.772929</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>silver</td>
+      <td>native gold intervals</td>
+      <td>existing wide source-date selection; carried native changes reused</td>
+      <td>2066</td>
+      <td>0.793326</td>
+      <td>0.778416</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>silver</td>
+      <td>native gold intervals</td>
+      <td>native on shared valid rows</td>
+      <td>2066</td>
+      <td>0.793326</td>
+      <td>0.778416</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>silver</td>
+      <td>native gold intervals</td>
+      <td>wide on shared valid rows</td>
+      <td>2066</td>
+      <td>0.793326</td>
+      <td>0.778416</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>sp500</td>
+      <td>native gold intervals</td>
+      <td>clock-proxy native; fresh additive changes only</td>
+      <td>2511</td>
+      <td>0.100394</td>
+      <td>0.0671647</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>0</td>
+      <td>69</td>
+    </tr>
+    <tr>
+      <td>sp500</td>
+      <td>native gold intervals</td>
+      <td>existing wide source-date selection; carried native changes reused</td>
+      <td>2066</td>
+      <td>0.0275565</td>
+      <td>0.0124196</td>
+      <td>79</td>
+      <td>True</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>sp500</td>
+      <td>native gold intervals</td>
+      <td>native on shared valid rows</td>
+      <td>2041</td>
+      <td>0.127386</td>
+      <td>0.096112</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>sp500</td>
+      <td>native gold intervals</td>
+      <td>wide on shared valid rows</td>
+      <td>2041</td>
+      <td>0.0279325</td>
+      <td>0.0127096</td>
+      <td>79</td>
+      <td>True</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>vix</td>
+      <td>native gold intervals</td>
+      <td>clock-proxy native; fresh additive changes only</td>
+      <td>2513</td>
+      <td>-0.0629421</td>
+      <td>-0.0467149</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>0</td>
+      <td>67</td>
+    </tr>
+    <tr>
+      <td>vix</td>
+      <td>native gold intervals</td>
+      <td>existing wide source-date selection; carried native changes reused</td>
+      <td>2066</td>
+      <td>-0.0512819</td>
+      <td>0.00205091</td>
+      <td>77</td>
+      <td>True</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>vix</td>
+      <td>native gold intervals</td>
+      <td>native on shared valid rows</td>
+      <td>2041</td>
+      <td>-0.0825103</td>
+      <td>-0.0680943</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>vix</td>
+      <td>native gold intervals</td>
+      <td>wide on shared valid rows</td>
+      <td>2041</td>
+      <td>-0.0517009</td>
+      <td>0.00205164</td>
+      <td>77</td>
+      <td>True</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>dxy</td>
+      <td>native gold intervals</td>
+      <td>clock-proxy native; fresh additive changes only</td>
+      <td>2513</td>
+      <td>0.0312425</td>
+      <td>0.0565877</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>0</td>
+      <td>67</td>
+    </tr>
+    <tr>
+      <td>dxy</td>
+      <td>native gold intervals</td>
+      <td>existing wide source-date selection; carried native changes reused</td>
+      <td>2066</td>
+      <td>0.0513278</td>
+      <td>0.0714556</td>
+      <td>77</td>
+      <td>True</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>dxy</td>
+      <td>native gold intervals</td>
+      <td>native on shared valid rows</td>
+      <td>2004</td>
+      <td>0.0570243</td>
+      <td>0.0793148</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>dxy</td>
+      <td>native gold intervals</td>
+      <td>wide on shared valid rows</td>
+      <td>2004</td>
+      <td>0.0570243</td>
+      <td>0.0793148</td>
+      <td>15</td>
+      <td>True</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>real_yield</td>
+      <td>native gold intervals</td>
+      <td>clock-proxy native; fresh additive changes only</td>
+      <td>2384</td>
+      <td>-0.355368</td>
+      <td>-0.383323</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>3</td>
+      <td>196</td>
+    </tr>
+    <tr>
+      <td>real_yield</td>
+      <td>native gold intervals</td>
+      <td>existing wide source-date selection; carried native changes reused</td>
+      <td>1972</td>
+      <td>-0.00887067</td>
+      <td>0.0344069</td>
+      <td>94</td>
+      <td>True</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>real_yield</td>
+      <td>native gold intervals</td>
+      <td>native on shared valid rows</td>
+      <td>1849</td>
+      <td>-0.353882</td>
+      <td>-0.391139</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>real_yield</td>
+      <td>native gold intervals</td>
+      <td>wide on shared valid rows</td>
+      <td>1849</td>
+      <td>-0.00921576</td>
+      <td>0.0373749</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>fed_funds</td>
+      <td>native gold intervals</td>
+      <td>clock-proxy native; fresh additive changes only</td>
+      <td>2580</td>
+      <td>-0.0189595</td>
+      <td>-0.0242539</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>529</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>fed_funds</td>
+      <td>native gold intervals</td>
+      <td>existing wide source-date selection; carried native changes reused</td>
+      <td>2066</td>
+      <td>-0.0281567</td>
+      <td>-0.0444111</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>fed_funds</td>
+      <td>native gold intervals</td>
+      <td>native on shared valid rows</td>
+      <td>2066</td>
+      <td>-0.0295507</td>
+      <td>-0.0478404</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>fed_funds</td>
+      <td>native gold intervals</td>
+      <td>wide on shared valid rows</td>
+      <td>2066</td>
+      <td>-0.0281567</td>
+      <td>-0.0444111</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table><h2>CPI monthly sensitivity</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>feature</th>
+      <th>frequency</th>
+      <th>alignment</th>
+      <th>n</th>
+      <th>pearson</th>
+      <th>spearman</th>
+      <th>carried_pair_count</th>
+      <th>carried_values_included</th>
+      <th>interpretation</th>
+      <th>inference</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>cpi_mom</td>
+      <td>monthly</td>
+      <td>native reference months</td>
+      <td>115</td>
+      <td>-0.105871</td>
+      <td>-0.105374</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+    </tr>
+    <tr>
+      <td>cpi_mom</td>
+      <td>monthly</td>
+      <td>wide monthly endpoints; carried CPI references may repeat</td>
+      <td>119</td>
+      <td>-0.090409</td>
+      <td>-0.0926472</td>
+      <td>2</td>
+      <td>True</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+    </tr>
+  </tbody>
+</table><h2>Clock scenarios</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>feature</th>
+      <th>frequency</th>
+      <th>alignment</th>
+      <th>n</th>
+      <th>pearson</th>
+      <th>spearman</th>
+      <th>carried_pair_count</th>
+      <th>carried_values_included</th>
+      <th>interpretation</th>
+      <th>inference</th>
+      <th>native_event_aggregation_pairs</th>
+      <th>missing_or_no_fresh_event_pairs</th>
+      <th>clock_scenario</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>dxy</td>
+      <td>native gold intervals</td>
+      <td>clock-proxy native; fresh additive changes only</td>
+      <td>2513</td>
+      <td>0.0312425</td>
+      <td>0.0565877</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>0</td>
+      <td>67</td>
+      <td>declared baseline proxy</td>
+    </tr>
+    <tr>
+      <td>dxy</td>
+      <td>native gold intervals</td>
+      <td>alternative proxy; not historical availability</td>
+      <td>2512</td>
+      <td>-0.440883</td>
+      <td>-0.467977</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>17:00 same-reference-day</td>
+    </tr>
+    <tr>
+      <td>real_yield</td>
+      <td>native gold intervals</td>
+      <td>clock-proxy native; fresh additive changes only</td>
+      <td>2384</td>
+      <td>-0.355368</td>
+      <td>-0.383323</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>3</td>
+      <td>196</td>
+      <td>declared baseline proxy</td>
+    </tr>
+    <tr>
+      <td>real_yield</td>
+      <td>native gold intervals</td>
+      <td>alternative proxy; not historical availability</td>
+      <td>1862</td>
+      <td>-0.0289035</td>
+      <td>-0.0101832</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>next-calendar-day 23:59</td>
+    </tr>
+    <tr>
+      <td>fed_funds</td>
+      <td>native gold intervals</td>
+      <td>clock-proxy native; fresh additive changes only</td>
+      <td>2580</td>
+      <td>-0.0189595</td>
+      <td>-0.0242539</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>529</td>
+      <td>0</td>
+      <td>declared baseline proxy</td>
+    </tr>
+    <tr>
+      <td>fed_funds</td>
+      <td>native gold intervals</td>
+      <td>alternative proxy; not historical availability</td>
+      <td>2579</td>
+      <td>0.000296696</td>
+      <td>-0.00862154</td>
+      <td>0</td>
+      <td>False</td>
+      <td>descriptive; timing-unverified; no predictive/causal claim</td>
+      <td>no iid p-values or confidence intervals; dependence not ignored by claiming significance</td>
+      <td>NaN</td>
+      <td>NaN</td>
+      <td>next-calendar-day 23:59</td>
+    </tr>
+  </tbody>
+</table><h2>Findings and recommendations</h2><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>finding</th>
+      <th>evidence</th>
+      <th>chart</th>
+      <th>why_it_matters</th>
+      <th>forecasting_implication</th>
+      <th>next_step</th>
+      <th>status</th>
+      <th>provenance_status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>silver: descriptive change association</td>
+      <td>n=2580, Pearson=0.78308, Spearman=0.77293</td>
+      <td>01_gold_association_heatmap.png; 02_daily_scatter.png or 03_native_frequency_scatter.png</td>
+      <td>Direction/magnitude depends on clock assumptions, transformation and sample; not a price-level correlation</td>
+      <td>No predictive claim; validate publication timing and stability before any feature decision</td>
+      <td>Verify historical availability, then use training-only chronological feature assessment</td>
+      <td>measured coefficient under declared assumptions; provenance/timing UNVERIFIED</td>
+      <td>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</td>
+    </tr>
+    <tr>
+      <td>sp500: descriptive change association</td>
+      <td>n=2511, Pearson=0.10039, Spearman=0.06716</td>
+      <td>01_gold_association_heatmap.png; 02_daily_scatter.png or 03_native_frequency_scatter.png</td>
+      <td>Direction/magnitude depends on clock assumptions, transformation and sample; not a price-level correlation</td>
+      <td>No predictive claim; validate publication timing and stability before any feature decision</td>
+      <td>Verify historical availability, then use training-only chronological feature assessment</td>
+      <td>measured coefficient under declared assumptions; provenance/timing UNVERIFIED</td>
+      <td>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</td>
+    </tr>
+    <tr>
+      <td>vix: descriptive change association</td>
+      <td>n=2513, Pearson=-0.06294, Spearman=-0.04671</td>
+      <td>01_gold_association_heatmap.png; 02_daily_scatter.png or 03_native_frequency_scatter.png</td>
+      <td>Direction/magnitude depends on clock assumptions, transformation and sample; not a price-level correlation</td>
+      <td>No predictive claim; validate publication timing and stability before any feature decision</td>
+      <td>Verify historical availability, then use training-only chronological feature assessment</td>
+      <td>measured coefficient under declared assumptions; provenance/timing UNVERIFIED</td>
+      <td>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</td>
+    </tr>
+    <tr>
+      <td>dxy: descriptive change association</td>
+      <td>n=2513, Pearson=0.03124, Spearman=0.05659</td>
+      <td>01_gold_association_heatmap.png; 02_daily_scatter.png or 03_native_frequency_scatter.png</td>
+      <td>Direction/magnitude depends on clock assumptions, transformation and sample; not a price-level correlation</td>
+      <td>No predictive claim; validate publication timing and stability before any feature decision</td>
+      <td>Verify historical availability, then use training-only chronological feature assessment</td>
+      <td>measured coefficient under declared assumptions; provenance/timing UNVERIFIED</td>
+      <td>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</td>
+    </tr>
+    <tr>
+      <td>real_yield: descriptive change association</td>
+      <td>n=2384, Pearson=-0.35537, Spearman=-0.38332</td>
+      <td>01_gold_association_heatmap.png; 02_daily_scatter.png or 03_native_frequency_scatter.png</td>
+      <td>Direction/magnitude depends on clock assumptions, transformation and sample; not a price-level correlation</td>
+      <td>No predictive claim; validate publication timing and stability before any feature decision</td>
+      <td>Verify historical availability, then use training-only chronological feature assessment</td>
+      <td>measured coefficient under declared assumptions; provenance/timing UNVERIFIED</td>
+      <td>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</td>
+    </tr>
+    <tr>
+      <td>fed_funds: descriptive change association</td>
+      <td>n=2580, Pearson=-0.01896, Spearman=-0.02425</td>
+      <td>01_gold_association_heatmap.png; 02_daily_scatter.png or 03_native_frequency_scatter.png</td>
+      <td>Direction/magnitude depends on clock assumptions, transformation and sample; not a price-level correlation</td>
+      <td>No predictive claim; validate publication timing and stability before any feature decision</td>
+      <td>Verify historical availability, then use training-only chronological feature assessment</td>
+      <td>measured coefficient under declared assumptions; provenance/timing UNVERIFIED</td>
+      <td>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</td>
+    </tr>
+    <tr>
+      <td>cpi_mom: descriptive change association</td>
+      <td>n=115, Pearson=-0.10587, Spearman=-0.10537</td>
+      <td>01_gold_association_heatmap.png; 02_daily_scatter.png or 03_native_frequency_scatter.png</td>
+      <td>Direction/magnitude depends on clock assumptions, transformation and sample; not a price-level correlation</td>
+      <td>No predictive claim; validate publication timing and stability before any feature decision</td>
+      <td>Verify historical availability, then use training-only chronological feature assessment</td>
+      <td>measured coefficient under declared assumptions; provenance/timing UNVERIFIED</td>
+      <td>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</td>
+    </tr>
+    <tr>
+      <td>cot_net_change: descriptive change association</td>
+      <td>n=520, Pearson=0.51590, Spearman=0.62050</td>
+      <td>01_gold_association_heatmap.png; 02_daily_scatter.png or 03_native_frequency_scatter.png</td>
+      <td>Direction/magnitude depends on clock assumptions, transformation and sample; not a price-level correlation</td>
+      <td>No predictive claim; validate publication timing and stability before any feature decision</td>
+      <td>Verify historical availability, then use training-only chronological feature assessment</td>
+      <td>measured coefficient under declared assumptions; provenance/timing UNVERIFIED</td>
+      <td>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</td>
+    </tr>
+    <tr>
+      <td>cot_oi_change: descriptive change association</td>
+      <td>n=520, Pearson=0.32837, Spearman=0.37604</td>
+      <td>01_gold_association_heatmap.png; 02_daily_scatter.png or 03_native_frequency_scatter.png</td>
+      <td>Direction/magnitude depends on clock assumptions, transformation and sample; not a price-level correlation</td>
+      <td>No predictive claim; validate publication timing and stability before any feature decision</td>
+      <td>Verify historical availability, then use training-only chronological feature assessment</td>
+      <td>measured coefficient under declared assumptions; provenance/timing UNVERIFIED</td>
+      <td>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</td>
+    </tr>
+    <tr>
+      <td>Sunday-wide selection</td>
+      <td>Data Quality: 514 of 2581 native bars excluded (19.91%)</td>
+      <td>04_alignment_sensitivity.png</td>
+      <td>Wide table removes the bars conventionally closing Monday</td>
+      <td>Wide-row shifts do not represent native gold horizons</td>
+      <td>Use native gold session sequence; reconstruct PIT features separately</td>
+      <td>verified exclusion arithmetic; accepted close convention</td>
+      <td>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</td>
+    </tr>
+    <tr>
+      <td>Opening label versus closing session</td>
+      <td>Data Quality: 4999/5000 at 17:00 NY; Time Series explicit next-date close mapping</td>
+      <td>../Time_Series/figures/08_session_intervals.png</td>
+      <td>External same-label date can precede gold closing date</td>
+      <td>Date-only merging can change contemporaneous/lag relationships</td>
+      <td>Retain original labels and separate derived close/event availability columns</td>
+      <td>supported opening-label hypothesis; actual historical availability unverified</td>
+      <td>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</td>
+    </tr>
+    <tr>
+      <td>Variance dependence and heavy tails</td>
+      <td>Time Series: return excess kurtosis 6.033; squared-return Ljung–Box and ARCH-LM reject at 5/10/20</td>
+      <td>../Time_Series/figures/05_rolling_return_volatility.png</td>
+      <td>Mean-stationarity diagnostics do not imply constant risk</td>
+      <td>Classical iid uncertainty and one-regime evaluation are unreliable</td>
+      <td>Use dependence-aware uncertainty in future work; evaluate regimes chronologically</td>
+      <td>verified Time Series diagnostics; no forecasting model fitted</td>
+      <td>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</td>
+    </tr>
+    <tr>
+      <td>CPI/COT historical availability missing</td>
+      <td>Monthly reference and weekly position dates are stored; per-record release timestamps/vintages absent</td>
+      <td>03_native_frequency_scatter.png</td>
+      <td>Reference-period association can use information published later</td>
+      <td>Lagging by one observation does not certify availability</td>
+      <td>Obtain actual release dates/vintages; do not publish these as leakage-safe predictors</td>
+      <td>verified metadata limitation</td>
+      <td>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</td>
+    </tr>
+    <tr>
+      <td>Unknown-clock sensitivity</td>
+      <td>Clock_Proxy_Sensitivity.csv compares declared baseline and alternative clocks for DXY/DFII10/DFF</td>
+      <td>08_clock_proxy_sensitivity.png</td>
+      <td>Different plausible assumptions change which gold interval receives an observation</td>
+      <td>No clock proxy establishes a historical availability bound</td>
+      <td>Authenticate vendor and FRED timestamps before selecting a lag</td>
+      <td>assumption sensitivity; not validation of historical clocks</td>
+      <td>UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close</td>
+    </tr>
+  </tbody>
+</table><h2>01_gold_association_heatmap.png</h2><img style="max-width:100%" src="../Relationships/figures/01_gold_association_heatmap.png"><h2>02_daily_scatter.png</h2><img style="max-width:100%" src="../Relationships/figures/02_daily_scatter.png"><h2>03_native_frequency_scatter.png</h2><img style="max-width:100%" src="../Relationships/figures/03_native_frequency_scatter.png"><h2>04_alignment_sensitivity.png</h2><img style="max-width:100%" src="../Relationships/figures/04_alignment_sensitivity.png"><h2>05_rolling_daily_correlations.png</h2><img style="max-width:100%" src="../Relationships/figures/05_rolling_daily_correlations.png"><h2>06_rolling_native_frequency.png</h2><img style="max-width:100%" src="../Relationships/figures/06_rolling_native_frequency.png"><h2>07_prespecified_lags.png</h2><img style="max-width:100%" src="../Relationships/figures/07_prespecified_lags.png"><h2>08_clock_proxy_sensitivity.png</h2><img style="max-width:100%" src="../Relationships/figures/08_clock_proxy_sensitivity.png"></section></body></html>

@@ -1,0 +1,13 @@
+Dataset,Field,Type,Definition / unit,provenance_status
+market_prices,trade_date,DATE,Unchanged source session label,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+market_prices,close / OHLC,DOUBLE PRECISION,Expected USD/troy oz for XAUUSD/XAGUSD; unverified,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+market_prices,volume,BIGINT,Source quantity; interpretation instrument-dependent,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+market_prices,source_timestamp_th,Text timestamp,Stored UTC label represented in Bangkok; not bar-close proof,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+macro_indicators,value,"DOUBLE PRECISION, nullable",DFF/DFII10 rate percent; CPI index level,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+cot_positioning,position quantities,BIGINT,Contracts; net speculative position may be signed,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Time Series derived,derived_session_close_utc,Timestamp,"Following calendar day 17:00 New York, converted to UTC",UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Time Series derived,simple_return / log_return,Floating point,Fractions per consecutive native observation,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Time Series derived,elapsed_derived_close_hours,Floating point,UTC elapsed hours between derived closes,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Relationships derived,gold_log_return_pct,Floating point,100 times native/period gold log return,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Relationships derived,event_clock_proxy_utc,Timestamp,"Declared assumption, not actual historical availability",UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close
+Relationships derived,actual release/availability,Missing,Evidence unavailable; not silently imputed,UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close

@@ -1,0 +1,1146 @@
+{
+  "provenance_status": "UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close",
+  "checks": [
+    {
+      "check": "Gold opening-label arithmetic",
+      "category": "target",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "4999/5000 at 17:00 NY; one exception 2024-11-28 18:00"
+    },
+    {
+      "check": "Configured symbol/source",
+      "category": "target",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Source-first CSV metadata agrees; connector defaults OANDA; exchange identity not retained"
+    },
+    {
+      "check": "Historical qualified feed, quote basis and USD/troy-ounce specification",
+      "category": "target",
+      "status": "NOT TESTABLE",
+      "severity": "High",
+      "evidence": "No per-record exchange/feed, quote basis or unit metadata in source snapshot"
+    },
+    {
+      "check": "True historical bar close including early closes",
+      "category": "target",
+      "status": "NOT TESTABLE",
+      "severity": "High",
+      "evidence": "Next-calendar-day 17:00 NY is accepted analytical mapping, not authenticated source close"
+    },
+    {
+      "check": "market_prices native schema/date/key integrity",
+      "category": "quality",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=12704; key=['symbol', 'trade_date']; range=2016-11-02..2026-11-02"
+    },
+    {
+      "check": "macro_indicators native schema/date/key integrity",
+      "category": "quality",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=6380; key=['series_id', 'obs_date']; range=2016-11-02..2026-11-02"
+    },
+    {
+      "check": "cot_positioning native schema/date/key integrity",
+      "category": "quality",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=521; key=['commodity', 'report_date']; range=2016-11-08..2026-10-27"
+    },
+    {
+      "check": "quant_daily_features native schema/date/key integrity",
+      "category": "quality",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2067; key=['trade_date']; range=2016-11-02..2026-11-02"
+    },
+    {
+      "check": "Quality count recomputation",
+      "category": "quality",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "145 count rows independently recalculated; remaining mechanism/metadata rows inspected separately"
+    },
+    {
+      "check": "Quality percentages and denominators",
+      "category": "quality",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "145 reported percentages checked; issue rows overlap and must not be summed"
+    },
+    {
+      "check": "Sunday exclusions",
+      "category": "quality",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "514 / 2581 = 19.91476172%; no source-date correction justified"
+    },
+    {
+      "check": "Native gold bars completed before fetch under accepted mapping",
+      "category": "quality",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "The native analysis excludes source label 2026-11-03, conditionally unfinished at fetch under the accepted 17:00 NY convention; actual close remains unverified"
+    },
+    {
+      "check": "Holidays versus truly missing bars",
+      "category": "quality",
+      "status": "NOT TESTABLE",
+      "severity": "Medium",
+      "evidence": "28 nominal Sunday\u2013Thursday grid absences; historical instrument calendar absent; classification remains unverified"
+    },
+    {
+      "check": "Data Quality descriptive statistics",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "44 source series/columns; NumPy quantiles/SD and SciPy unbiased skew/kurtosis"
+    },
+    {
+      "check": "Gold session mapping, all records",
+      "category": "session",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Python datetime + zoneinfo independently creates next local date 17:00; source labels unchanged"
+    },
+    {
+      "check": "Simple/log returns and elapsed times",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "2580 returns; hours=[np.float64(24.0), np.float64(48.0), np.float64(71.0), np.float64(72.0), np.float64(73.0), np.float64(96.0)]; 23-hour Thanksgiving bar retained"
+    },
+    {
+      "check": "Rolling price_mean 20",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent explicit trailing-window loop; full window and ddof=1"
+    },
+    {
+      "check": "Rolling price_std 20",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent explicit trailing-window loop; full window and ddof=1"
+    },
+    {
+      "check": "Rolling log_return_mean 20",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent explicit trailing-window loop; full window and ddof=1"
+    },
+    {
+      "check": "Rolling log_return_volatility 20",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent explicit trailing-window loop; full window and ddof=1"
+    },
+    {
+      "check": "Rolling price_mean 60",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent explicit trailing-window loop; full window and ddof=1"
+    },
+    {
+      "check": "Rolling price_std 60",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent explicit trailing-window loop; full window and ddof=1"
+    },
+    {
+      "check": "Rolling log_return_mean 60",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent explicit trailing-window loop; full window and ddof=1"
+    },
+    {
+      "check": "Rolling log_return_volatility 60",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent explicit trailing-window loop; full window and ddof=1"
+    },
+    {
+      "check": "Rolling price_mean 252",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent explicit trailing-window loop; full window and ddof=1"
+    },
+    {
+      "check": "Rolling price_std 252",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent explicit trailing-window loop; full window and ddof=1"
+    },
+    {
+      "check": "Rolling log_return_mean 252",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent explicit trailing-window loop; full window and ddof=1"
+    },
+    {
+      "check": "Rolling log_return_volatility 252",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent explicit trailing-window loop; full window and ddof=1"
+    },
+    {
+      "check": "ADF close c",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "stat=-0.212705800269; p=0.9369900762; lags=27; KPSS boundary p-values are bounds"
+    },
+    {
+      "check": "KPSS close c",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "stat=6.16706585922; p=0.01; lags=30; KPSS boundary p-values are bounds"
+    },
+    {
+      "check": "ADF close ct",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "stat=-1.69676307905; p=0.752290141981; lags=27; KPSS boundary p-values are bounds"
+    },
+    {
+      "check": "KPSS close ct",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "stat=1.37534591239; p=0.01; lags=30; KPSS boundary p-values are bounds"
+    },
+    {
+      "check": "ADF log_price c",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "stat=0.232785589383; p=0.974041638627; lags=20; KPSS boundary p-values are bounds"
+    },
+    {
+      "check": "KPSS log_price c",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "stat=7.1372820177; p=0.01; lags=30; KPSS boundary p-values are bounds"
+    },
+    {
+      "check": "ADF log_price ct",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "stat=-1.53389750457; p=0.817245036359; lags=20; KPSS boundary p-values are bounds"
+    },
+    {
+      "check": "KPSS log_price ct",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "stat=1.18476091862; p=0.01; lags=30; KPSS boundary p-values are bounds"
+    },
+    {
+      "check": "ADF log_return c",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "stat=-12.503896379; p=2.7677632486e-23; lags=19; KPSS boundary p-values are bounds"
+    },
+    {
+      "check": "KPSS log_return c",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "stat=0.189388243156; p=0.1; lags=3; KPSS boundary p-values are bounds"
+    },
+    {
+      "check": "Manual ACF/PACF close",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "ACF from dot-product covariance; PACF from independent Toeplitz Yule\u2013Walker solves"
+    },
+    {
+      "check": "Manual ACF/PACF log_price",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "ACF from dot-product covariance; PACF from independent Toeplitz Yule\u2013Walker solves"
+    },
+    {
+      "check": "Manual ACF/PACF log_return",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "ACF from dot-product covariance; PACF from independent Toeplitz Yule\u2013Walker solves"
+    },
+    {
+      "check": "Manual ACF/PACF squared_log_return",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "ACF from dot-product covariance; PACF from independent Toeplitz Yule\u2013Walker solves"
+    },
+    {
+      "check": "Ljung Box log_return 5",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "independent Q=n(n+2) sum rho\u00b2/(n-k): 5.142757082; p=0.39871"
+    },
+    {
+      "check": "Ljung Box log_return 10",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "independent Q=n(n+2) sum rho\u00b2/(n-k): 20.9508432; p=0.021439"
+    },
+    {
+      "check": "Ljung Box log_return 20",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "independent Q=n(n+2) sum rho\u00b2/(n-k): 53.54124597; p=6.7636e-05"
+    },
+    {
+      "check": "Ljung Box squared_log_return 5",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "independent Q=n(n+2) sum rho\u00b2/(n-k): 578.2689602; p=1.0017e-122"
+    },
+    {
+      "check": "Ljung Box squared_log_return 10",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "independent Q=n(n+2) sum rho\u00b2/(n-k): 742.0248862; p=5.9345e-153"
+    },
+    {
+      "check": "Ljung Box squared_log_return 20",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "independent Q=n(n+2) sum rho\u00b2/(n-k): 881.0169475; p=8.5975e-174"
+    },
+    {
+      "check": "Manual ARCH-LM 5",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent least-squares auxiliary squared-residual regression; intercept-only demeaning ddof=1"
+    },
+    {
+      "check": "Manual ARCH-LM 10",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent least-squares auxiliary squared-residual regression; intercept-only demeaning ddof=1"
+    },
+    {
+      "check": "Manual ARCH-LM 20",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent least-squares auxiliary squared-residual regression; intercept-only demeaning ddof=1"
+    },
+    {
+      "check": "Ljung Box Holm correction",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent sorted step-down cumulative maximum"
+    },
+    {
+      "check": "ARCH LM Holm correction",
+      "category": "statistics",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent sorted step-down cumulative maximum"
+    },
+    {
+      "check": "Source-first daily correlation silver",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2580; Pearson=0.783080261466; Spearman=0.772929383702; no Relationships calculation function imported"
+    },
+    {
+      "check": "Source-first daily correlation sp500",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2511; Pearson=0.100394065046; Spearman=0.0671646723609; no Relationships calculation function imported"
+    },
+    {
+      "check": "Source-first daily correlation vix",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2513; Pearson=-0.0629421428984; Spearman=-0.0467149099467; no Relationships calculation function imported"
+    },
+    {
+      "check": "Source-first daily correlation dxy",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2513; Pearson=0.0312425454249; Spearman=0.0565876877094; no Relationships calculation function imported"
+    },
+    {
+      "check": "DXY clock reference day 23:59 NY",
+      "category": "DXY",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2513; Pearson=0.03124254542492; Spearman=0.05658768770939"
+    },
+    {
+      "check": "DXY clock reference day 17:00 NY",
+      "category": "DXY",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2512; Pearson=-0.44088291705485; Spearman=-0.46797697396166"
+    },
+    {
+      "check": "Source-first daily correlation real_yield",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2384; Pearson=-0.355367529923; Spearman=-0.383323449232; no Relationships calculation function imported"
+    },
+    {
+      "check": "Source-first daily correlation fed_funds",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2580; Pearson=-0.0189594713376; Spearman=-0.0242539428156; no Relationships calculation function imported"
+    },
+    {
+      "check": "Wide/native sensitivity silver clock-proxy native; fresh additive changes only",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2580; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity silver existing wide source-date selection; carried native changes reused",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2066; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity silver native on shared valid rows",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2066; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity silver wide on shared valid rows",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2066; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity sp500 clock-proxy native; fresh additive changes only",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2511; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity sp500 existing wide source-date selection; carried native changes reused",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2066; carried pairs=79; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity sp500 native on shared valid rows",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2041; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity sp500 wide on shared valid rows",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2041; carried pairs=79; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity vix clock-proxy native; fresh additive changes only",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2513; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity vix existing wide source-date selection; carried native changes reused",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2066; carried pairs=77; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity vix native on shared valid rows",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2041; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity vix wide on shared valid rows",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2041; carried pairs=77; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity dxy clock-proxy native; fresh additive changes only",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2513; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity dxy existing wide source-date selection; carried native changes reused",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2066; carried pairs=77; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity dxy native on shared valid rows",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2004; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity dxy wide on shared valid rows",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2004; carried pairs=15; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity real_yield clock-proxy native; fresh additive changes only",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2384; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity real_yield existing wide source-date selection; carried native changes reused",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=1972; carried pairs=94; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity real_yield native on shared valid rows",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=1849; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity real_yield wide on shared valid rows",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=1849; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity fed_funds clock-proxy native; fresh additive changes only",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2580; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity fed_funds existing wide source-date selection; carried native changes reused",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2066; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity fed_funds native on shared valid rows",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2066; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Wide/native sensitivity fed_funds wide on shared valid rows",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=2066; carried pairs=0; common mask controls row membership only"
+    },
+    {
+      "check": "Independent monthly CPI pairs",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=115; source-null changes retained; gold month keyed by derived NY close"
+    },
+    {
+      "check": "Independent weekly cot_net_change",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=520; exact gold report-reference endpoint only; not publication date"
+    },
+    {
+      "check": "Independent weekly cot_oi_change",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "n=520; exact gold report-reference endpoint only; not publication date"
+    },
+    {
+      "check": "Lag silver 0",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag silver 1",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag silver 2",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag silver 3",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag silver 4",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag silver 5",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag sp500 0",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag sp500 1",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag sp500 2",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag sp500 3",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag sp500 4",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag sp500 5",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag vix 0",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag vix 1",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag vix 2",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag vix 3",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag vix 4",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag vix 5",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag dxy 0",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag dxy 1",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag dxy 2",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag dxy 3",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag dxy 4",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag dxy 5",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag real_yield 0",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag real_yield 1",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag real_yield 2",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag real_yield 3",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag real_yield 4",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag real_yield 5",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag fed_funds 0",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag fed_funds 1",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag fed_funds 2",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag fed_funds 3",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag fed_funds 4",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag fed_funds 5",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cpi_mom 0",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cpi_mom 1",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cpi_mom 2",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cpi_mom 3",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cpi_mom 4",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cpi_mom 5",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cot_net_change 0",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cot_net_change 1",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cot_net_change 2",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cot_net_change 3",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cot_net_change 4",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cot_net_change 5",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cot_oi_change 0",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cot_oi_change 1",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cot_oi_change 2",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cot_oi_change 3",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cot_oi_change 4",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Lag cot_oi_change 5",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Independent array shift BEFORE pair deletion; explicit gold/month/report lag units"
+    },
+    {
+      "check": "Rolling Pearson silver",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Explicit pairwise-window loop, preserving missing slots and constant-window undefined correlations"
+    },
+    {
+      "check": "Rolling Pearson sp500",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Explicit pairwise-window loop, preserving missing slots and constant-window undefined correlations"
+    },
+    {
+      "check": "Rolling Pearson vix",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Explicit pairwise-window loop, preserving missing slots and constant-window undefined correlations"
+    },
+    {
+      "check": "Rolling Pearson dxy",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Explicit pairwise-window loop, preserving missing slots and constant-window undefined correlations"
+    },
+    {
+      "check": "Rolling Pearson real_yield",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Explicit pairwise-window loop, preserving missing slots and constant-window undefined correlations"
+    },
+    {
+      "check": "Rolling Pearson fed_funds",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Explicit pairwise-window loop, preserving missing slots and constant-window undefined correlations"
+    },
+    {
+      "check": "Rolling Pearson cpi_mom",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Explicit pairwise-window loop, preserving missing slots and constant-window undefined correlations"
+    },
+    {
+      "check": "Rolling Pearson cot_net_change",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Explicit pairwise-window loop, preserving missing slots and constant-window undefined correlations"
+    },
+    {
+      "check": "Rolling Pearson cot_oi_change",
+      "category": "relationships",
+      "status": "PASS",
+      "severity": "High",
+      "evidence": "Explicit pairwise-window loop, preserving missing slots and constant-window undefined correlations"
+    },
+    {
+      "check": "Report figure links A",
+      "category": "visualization",
+      "status": "PASS",
+      "severity": "Low",
+      "evidence": "8 local images; date/unit/axis presentation requires visual review"
+    },
+    {
+      "check": "Report provenance flag A",
+      "category": "target",
+      "status": "PASS",
+      "severity": "Low",
+      "evidence": "Unverified flag retained in HTML"
+    },
+    {
+      "check": "Report figure links B",
+      "category": "visualization",
+      "status": "PASS",
+      "severity": "Low",
+      "evidence": "8 local images; date/unit/axis presentation requires visual review"
+    },
+    {
+      "check": "Report provenance flag B",
+      "category": "target",
+      "status": "PASS",
+      "severity": "Low",
+      "evidence": "Unverified flag retained in HTML"
+    },
+    {
+      "check": "Report figure links C",
+      "category": "visualization",
+      "status": "PASS",
+      "severity": "Low",
+      "evidence": "8 local images; date/unit/axis presentation requires visual review"
+    },
+    {
+      "check": "Report provenance flag C",
+      "category": "target",
+      "status": "PASS",
+      "severity": "Low",
+      "evidence": "Unverified flag retained in HTML"
+    },
+    {
+      "check": "Actual external availability <= gold cutoff",
+      "category": "leakage",
+      "status": "NOT TESTABLE",
+      "severity": "Critical",
+      "evidence": "16376 event rows have no authenticated availability timestamp; proxy<=cutoff does NOT prove publication<=cutoff"
+    },
+    {
+      "check": "CPI/COT contemporaneous reference associations are valid predictive features",
+      "category": "leakage",
+      "status": "FAIL",
+      "severity": "High",
+      "evidence": "CPI reference month and COT Tuesday positions are generally published later; actual releases absent. They are descriptive only."
+    },
+    {
+      "check": "CPI/COT timing-unverified disclosure",
+      "category": "leakage",
+      "status": "PASS",
+      "severity": "Low",
+      "evidence": "Reference-period analysis is disclosed; no PIT-safe model matrix or forecast trained"
+    },
+    {
+      "check": "Chronological validation design documented",
+      "category": "leakage",
+      "status": "PASS",
+      "severity": "Low",
+      "evidence": "Walk-forward and label-overlap purging documented; actual split/model not executed"
+    },
+    {
+      "check": "Executed chronological forecasting validation",
+      "category": "leakage",
+      "status": "NOT TESTABLE",
+      "severity": "Medium",
+      "evidence": "No forecasting model or finalized target exists; design can be reviewed but empirical validation cannot"
+    },
+    {
+      "check": "Optional formal structural-break/calendar/bootstrap results",
+      "category": "statistics",
+      "status": "NOT TESTABLE",
+      "severity": "Low",
+      "evidence": "Not executed, as authorized; rolling peaks are not formal break estimates"
+    }
+  ]
+}

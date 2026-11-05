@@ -83,6 +83,15 @@ docker compose exec -T airflow-api-server airflow dags unpause quant_data_pipeli
 ```
 
 Cleaned CSVs and quality manifests are written to `src/quant/data/cleaned/`.
+
+If `clean_data` fails with `Raw inventory mismatch` and unexpected
+`GC_F_raw.csv` / `SI_F_raw.csv`, these are legacy futures files replaced by
+the TradingView spot sources. Move them out of the raw directory's top level
+into `src/quant/data/raw/archive/legacy_futures/` (keep them for reference).
+The cleaner requires exactly the nine current catalog files; do not disable
+that check or substitute futures for spot prices. Clear `clean_data` and its
+downstream tasks for the affected run in Airflow to retry from cleaning.
+
 Avoid running the local CLI concurrently with the DAG: both use the same snapshot
 paths. External source failures can leave a partially refreshed raw snapshot;
 strict mode stops the DAG before cleaning or warehouse publication. Retry ingestion
