@@ -1,0 +1,89 @@
+{
+  "artifacts": {
+    "X.csv": {
+      "bytes": 730917,
+      "sha256": "a8cf414119de21b18e1d8c914d93b83f93828b99dc731614926dcb1511a06c3e"
+    },
+    "contract.json": {
+      "bytes": 68160,
+      "sha256": "68deed25074becc4a68491d7c669c120eb0ad51ddf7ae5024fa9860c6427c66c"
+    },
+    "development_split.json": {
+      "bytes": 97579,
+      "sha256": "889b0d03859645c18728dae10b121c58001275a664a8519a7cde8aef9360260d"
+    },
+    "metadata.csv": {
+      "bytes": 916468,
+      "sha256": "da3d89155eb6dc41df2c540a6ebfd337fc71a766bb9dae9bd00350c223bb5520"
+    },
+    "readiness.json": {
+      "bytes": 487,
+      "sha256": "b774a4d4fb833f20892876a49cd7ad57294c08c08bf2e9f66fcc43bab13e0ff6"
+    },
+    "y.csv": {
+      "bytes": 55921,
+      "sha256": "8203c90c5bc721669c60c05827ce9d901836a93cb8164077877e9e949fed4d44"
+    }
+  },
+  "contract_version": "1.6.0",
+  "feature_registry_catalog_sha256": "40fda40f207a2b335fdeb4f2a1256bcba44e6b9d55a5743979c83bdebf98eab3",
+  "feature_registry_version": "1.4.0",
+  "mode": "exploratory_unverified",
+  "provenance": {
+    "evidence": {
+      "evidence": {
+        "classification": "EXPLORATORY_UNVERIFIED_SOURCE_CLOCKS",
+        "instrument_label": "XAUUSD",
+        "source_file_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+        "source_label": "tradingview"
+      },
+      "processing_config": {
+        "candidate_features": [
+          "log_return_1",
+          "log_return_5",
+          "momentum_20",
+          "sma_gap_20",
+          "realized_volatility_20",
+          "downside_semivolatility_20",
+          "drawdown_20",
+          "return_skew_60",
+          "return_excess_kurtosis_60",
+          "absolute_return_q95_60",
+          "return_autocorrelation_1_60",
+          "variance_ratio_5_60",
+          "return_zscore_20",
+          "volatility_regime_ratio_20_60"
+        ],
+        "config_version": "xauusd_exploratory_v1",
+        "excluded_clock_fields": [
+          "decision_time",
+          "feature_available_at",
+          "bar_completed_at",
+          "available_at"
+        ],
+        "exported_rows": 2516,
+        "feature_known_at_assumption": "features use current/prior observation closes, assumed available only after the origin close label; not authenticated",
+        "feature_registry_version": "1.4.0",
+        "input_rows_for_asset": 2581,
+        "observation_label_column": "trade_date; not asserted to be event close or decision time",
+        "run_id": "2026-11-06_10-29-00_xauusd_exploratory",
+        "source_pit_status": "BLOCKED",
+        "target_formula": "log(close[t+1] / close[t])",
+        "target_horizon_observations": 1,
+        "target_observation_interval": {
+          "cost_assumptions": "none; no trading or execution metrics computed",
+          "end": "future input close observation label at t+h (not asserted to be bar close availability)",
+          "entry_price_convention": "close[t]; source price basis and executability unverified",
+          "exit_price_convention": "close[t+1]; source price basis and executability unverified",
+          "start": "origin input close observation label (not asserted to be event or decision time)"
+        },
+        "target_unavailable_rows_excluded": 1,
+        "warmup_rows_excluded": 64
+      }
+    },
+    "limitation": "Provenance fields are descriptive metadata and do not authenticate a source or grant PIT eligibility.",
+    "schema_version": "1.0.0",
+    "status": "SUPPLIED_UNVERIFIED"
+  },
+  "research_classification": "UNVERIFIED_EXPLORATORY_REAL"
+}

@@ -1,0 +1,254 @@
+{
+  "canonical_fingerprint_code": "fingerprint_verify.py",
+  "canonical_preflight_sql": "preflight_queries.sql",
+  "constraints": [
+    {
+      "column_name": "symbol",
+      "constraint_type": "PRIMARY KEY",
+      "ordinal_position": 1
+    },
+    {
+      "column_name": "trade_date",
+      "constraint_type": "PRIMARY KEY",
+      "ordinal_position": 2
+    }
+  ],
+  "gate_assumptions": [
+    "All rows with symbol DX-Y.NYB are treated as one internally consistent date-labeled instrument series for this bounded exploratory design.",
+    "Date order is assumed to represent native observation order; no claim of authentic market session, venue, interval, close or PIT.",
+    "Use close, not adj_close; current snapshot showed exact equality for all 2,514 rows.",
+    "Any schema, symbol label, duplicate/key order, positive finite close or canonical fingerprint mismatch at Phase33 stops before deriving features or targets."
+  ],
+  "ingested_at_semantics": "varchar has one repeated value, 2026-11-07T23:12:04.431432+00:00; ingestion metadata, not historical availability",
+  "observed_exchange": "not_supplied",
+  "observed_interval": "not_supplied",
+  "observed_labels": {
+    "provider_symbol": "not_supplied",
+    "source": "yfinance",
+    "source_exchange": "not_supplied",
+    "source_interval": "not_supplied",
+    "symbol": "DX-Y.NYB"
+  },
+  "observed_provider_label": "yfinance",
+  "observed_provider_symbol": "not_supplied",
+  "observed_provider_timestamp_raw": "not_supplied",
+  "observed_source_timestamp_th": "varchar, 2,514/2,514 parseable ISO-8601 strings ending +0700; 2,514/2,514 date prefixes match trade_date; not authenticated bar-close/completion/availability timestamps",
+  "ordered_schema": [
+    {
+      "column_name": "trade_date",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "ordinal_position": 1,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "date"
+    },
+    {
+      "column_name": "symbol",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 2,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "varchar"
+    },
+    {
+      "column_name": "open",
+      "data_type": "double precision",
+      "is_nullable": "NO",
+      "ordinal_position": 3,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "float8"
+    },
+    {
+      "column_name": "high",
+      "data_type": "double precision",
+      "is_nullable": "NO",
+      "ordinal_position": 4,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "float8"
+    },
+    {
+      "column_name": "low",
+      "data_type": "double precision",
+      "is_nullable": "NO",
+      "ordinal_position": 5,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "float8"
+    },
+    {
+      "column_name": "close",
+      "data_type": "double precision",
+      "is_nullable": "NO",
+      "ordinal_position": 6,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "float8"
+    },
+    {
+      "column_name": "adj_close",
+      "data_type": "double precision",
+      "is_nullable": "NO",
+      "ordinal_position": 7,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "float8"
+    },
+    {
+      "column_name": "volume",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "ordinal_position": 8,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "int8"
+    },
+    {
+      "column_name": "price_status",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 9,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "varchar"
+    },
+    {
+      "column_name": "ohlc_valid",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "ordinal_position": 10,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "bool"
+    },
+    {
+      "column_name": "volume_status",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 11,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "varchar"
+    },
+    {
+      "column_name": "source",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 12,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "varchar"
+    },
+    {
+      "column_name": "source_timestamp_th",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 13,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "varchar"
+    },
+    {
+      "column_name": "ingested_at",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 14,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "varchar"
+    },
+    {
+      "column_name": "provider_timestamp_raw",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 15,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "varchar"
+    },
+    {
+      "column_name": "provider_symbol",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 16,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "varchar"
+    },
+    {
+      "column_name": "source_exchange",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 17,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "varchar"
+    },
+    {
+      "column_name": "source_interval",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 18,
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "udt_name": "varchar"
+    }
+  ],
+  "primary_key": [
+    "symbol",
+    "trade_date"
+  ],
+  "prohibited_claims": [
+    "authenticated DXY/Yahoo or ICE product identity",
+    "provider interval or session",
+    "UTC/ET/Thai close interpretation",
+    "historical PIT",
+    "prospective availability",
+    "untouched independent holdout"
+  ],
+  "schema_sha256": "98dc9a2245965bd0b2a8de0f746f959e0e156912a249a99cdaaf37ab35ffdff2",
+  "schema_version": "phase32_dxy_source_contract_v1",
+  "source": "PostgreSQL public.market_prices",
+  "source_code_identity": {
+    "QLIKE_symbol": "qlike",
+    "baseline_symbol": "variance_baseline_forecasts",
+    "feature_builder_symbol": "_engineer_real_features",
+    "sha256_by_path": {
+      "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/gate_c_dataset_fold_rebuild.py": "7ede90febc7b3d353eab94f73ae705b13ebd2636263d99d39795ea9151c03758",
+      "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/model_execution.py": "237cabe35efaefe36066325672e33988bebc87de968079d8d7c2278df74a1302",
+      "src/quant/data/warehouse.py": "43e8130a9f44d74d53879c768b9c2c1533f637d55285b5d7abd008349581d719",
+      "src/quant/eda/features/registry.py": "2ed215495fff0e5adf173adb1a1721aab6d43fe25aac2df2e7dd0154857bb880",
+      "src/quant/eda/phase15_1_real_baseline.py": "d068a1e29e91fc8e52e11e1b85e414ecad973e488429ec0632c466f8e2f403bd",
+      "src/quant/eda/target_research.py": "f6e2cac40e6e12fdb5a84af3b7861fe40f923189f2d22cd528c23109b25ad7a0",
+      "src/quant/eda/validation/chronological.py": "b09a7714f5f374208ad5e9d8fc2cc93486872f2fb4f3c24114fdee11b03c56cb",
+      "src/quant/models/offline_volatility_training.py": "91073fd32194d48ebf884fc0d74e9c2ddd6759ce0f9e77926321cd24ec440797",
+      "src/quant/models/volatility_baseline.py": "c3dd5075c1b04812c8d2606558a08c256fec6ad8f3effba6ff3e2bb96ae71522"
+    },
+    "split_precedent": "Phase28.2 exact floor/expanding/purge algorithm copied into a fixed DXY contract; no Phase32 split selection search.",
+    "target_builder_symbol": "build_targets"
+  },
+  "source_fingerprint": {
+    "canonical_serialization": {
+      "close_bytes": "UTF-8 ISO_DATE + TAB + Python float(close) format .17g + LF",
+      "date": "PostgreSQL DATE normalized to ISO YYYY-MM-DD",
+      "digest": "SHA-256",
+      "encoding": "UTF-8",
+      "key_bytes": "UTF-8 date + LF for each key",
+      "null_policy": "Any null/non-numeric/nonfinite/nonpositive close or missing/duplicate key is a hard error; no null token in close digest",
+      "query_order": "trade_date ASC, symbol ASC; one exact symbol only",
+      "row_order_policy": "Do not sort after query; require strict ascending date order so shuffled rows fail closed"
+    },
+    "date_key_sha256": "23a35c2312b96c1e94e9e26b1cd548fb12cb53df7401c0140ba5cd971c93a152",
+    "first_date": "2016-11-07",
+    "last_date": "2026-11-05",
+    "ordered_close_sha256": "32cda574bf34af05026e2318e423acf863452672c39281c74d9013d13a20f482",
+    "row_count": 2514
+  },
+  "status": "PASS_FOR_BOUNDED_EXPLORATORY_DATE_LABEL_USE; EXTERNAL_IDENTITY_AND_CLOCKS_UNVERIFIED",
+  "symbol": "DX-Y.NYB",
+  "symbol_mapping": "Exact internal market_prices.symbol value; no assertion that this is a particular ICE/DXY product beyond the stored alias.",
+  "trade_date_type": "PostgreSQL DATE; dates establish row order only"
+}

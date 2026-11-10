@@ -1,0 +1,29 @@
+{
+  "derivation": "Status is computed from structured metadata; PIT use also requires retained local artifact bytes whose SHA-256 matches the claim.",
+  "integrity_limit": "A matching checksum proves byte integrity only. The trusted reviewer keyset must be independently provisioned; source evidence still needs a substantive human review for issuer identity, source-product identity, historical availability, and licensing rights.",
+  "required_fields": [
+    "origin",
+    "reference",
+    "sha256",
+    "evidence_type",
+    "issuer",
+    "retrieved_at",
+    "validity_start",
+    "validity_end",
+    "coverage_start",
+    "coverage_end",
+    "confidence",
+    "reviewed_by",
+    "reviewer_key_id",
+    "review_signature"
+  ],
+  "review_attestation": "Reviewer attestation is HMAC-SHA256 over the structured claim and must verify against the externally managed QUANT_TRUSTED_REVIEWERS_FILE key map. No trust root is bundled or accepted from a CLI status flag.",
+  "schema_version": "1.0.0",
+  "status_values": [
+    "VERIFIED",
+    "UNVERIFIED",
+    "MISSING",
+    "CONFLICTED"
+  ],
+  "uri_only_or_public_label": "UNVERIFIED until the referenced evidence is retained and reviewed."
+}

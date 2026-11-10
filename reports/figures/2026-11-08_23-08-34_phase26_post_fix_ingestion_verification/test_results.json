@@ -1,0 +1,79 @@
+{
+  "adversarial_coverage": {
+    "duplicates_nonmonotonic_and_conflicting_ohlc_rejected": "tests/test_market_loader_history_guard.py",
+    "ledger_readonly_byte_invariance": "tests/eda/test_multi_asset_ledger.py",
+    "limitations": "Tests are contract/synthetic or mocked where indicated; none proves live post-fix ingestion or authenticates source clocks.",
+    "per_symbol_cleaner_cutoff_and_three_yfinance_rows": "tests/test_clean_pipeline.py; Phase25 temporary replay; raw-to-clean reconciliation shows Nov6 absent before publication",
+    "readonly_snapshot_and_identity": "tests/eda/test_multi_asset_warehouse.py; tests/eda/test_multi_asset_identity.py",
+    "unknown_completion_clock_blocks_forecast_commit_without_target_query": "tests/eda/test_multi_asset_forward_workflow.py; tests/test_phase25_ingestion_reliability.py",
+    "weekend_holiday_and_both_us_dst_transitions": "tests/eda/test_multi_asset_forward_workflow.py::test_sunday_and_us_holiday_never_infer_expected_missing_bars now includes 2026-03-08 spring and 2026-11-01 autumn transitions; all leave expected_missing_bars null and avoid STALE.",
+    "weekend_us_holiday_unknown_clocks_and_quarantine": "tests/eda/test_multi_asset_forward_workflow.py; tests/test_phase25_ingestion.py"
+  },
+  "compilation": {
+    "command": "PYTHONPATH=src ./.venv/bin/python -m compileall -q src/quant",
+    "result": "PASS"
+  },
+  "diff_check": {
+    "command": "git diff --check",
+    "result": "PASS"
+  },
+  "empirical_feature_searches_by_this_audit": 0,
+  "empirical_training_or_tuning_by_this_audit": 0,
+  "focused_suites": [
+    {
+      "command": "PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests -p 'test_phase25_ingestion*.py' -q",
+      "failed": 0,
+      "passed": 12,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests -p 'test_market_loader_history_guard.py' -q",
+      "failed": 0,
+      "passed": 9,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests/eda -p 'test_multi_asset*.py' -q",
+      "failed": 0,
+      "passed": 40,
+      "skipped": 0
+    }
+  ],
+  "focused_total_passed": 61,
+  "forecast_commits_by_this_audit": 0,
+  "full_suite": {
+    "command": "PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests -q",
+    "failed": 0,
+    "passed": 521,
+    "skip_reason": "tests/test_clean_pipeline.py::CleanPipelineContractTests intentionally skips raw provider integration while source-use rights are unevidenced; synthetic cleaner contracts remain tested.",
+    "skipped": 1
+  },
+  "live_forecast_commits_by_this_audit": 0,
+  "live_postgresql_write_tested": false,
+  "live_target_reads_or_scores_by_this_audit": 0,
+  "post_edit_targeted_workflow_suite": {
+    "command": "PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests/eda -p 'test_multi_asset_forward_workflow.py' -q",
+    "failed": 0,
+    "passed": 13,
+    "skipped": 0
+  },
+  "provider_fetches_by_this_audit": 0,
+  "scheduler_readonly_status": {
+    "command": "docker compose exec -T airflow-scheduler airflow dags list-runs quant_data_pipeline --no-backfill -o json",
+    "result": "PASS; last 3 scheduled runs success; no future run triggered"
+  },
+  "supported_cli_help": {
+    "command": "PYTHONPATH=src ./.venv/bin/python -m quant.eda.multi_asset_forward_cli --help",
+    "operations": [
+      "preflight",
+      "status",
+      "check",
+      "freshness",
+      "forecast",
+      "mature"
+    ],
+    "result": "PASS"
+  },
+  "synthetic_or_mock_workflow_tests_executed": true,
+  "target_label_reads_by_this_audit": 0
+}

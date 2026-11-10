@@ -1,0 +1,14 @@
+{
+  "archive_race": "verified staged copy, atomic directory promotion, source mutation before rename and archive tamper rejection tested; same-UID final verification window remains untested",
+  "classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+  "concurrency": {
+    "archive": "exactly one ARCHIVED transition/event",
+    "execute": "one COMPLETED attempt; losing process does not fit; aggregate fit_calls=1",
+    "model": "POSIX fork with barrier",
+    "result": "PASS_WITH_LIMITATIONS"
+  },
+  "crash_recovery_cuts": 6,
+  "partial_artifact_promotion": false,
+  "recovery_transition": "RUNNING to QUARANTINED under persisted new-plan-required policy",
+  "retry_semantics": "interrupted attempt is quarantined; new plan digest required"
+}

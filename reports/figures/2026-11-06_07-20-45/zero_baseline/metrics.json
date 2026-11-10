@@ -1,0 +1,101 @@
+{
+  "directional_accuracy": null,
+  "directional_accuracy_moving_block_bootstrap_95pct": null,
+  "directional_prevalence_baseline": 0.5327102803738317,
+  "evaluation_start_row": 428,
+  "mae": 0.007937956914038733,
+  "mae_moving_block_bootstrap_95pct": [
+    0.006839313588752153,
+    0.009348932690628657
+  ],
+  "model": "zero",
+  "rmse": 0.0100380068322359,
+  "rmse_moving_block_bootstrap_95pct": [
+    0.008798691571645532,
+    0.011573950070305894
+  ],
+  "rows_evaluation": 107,
+  "rows_purged_for_label_overlap": 1,
+  "rows_train": 427,
+  "spearman_ic": null,
+  "spearman_ic_block_bootstrap_95pct": null,
+  "training_end_row_exclusive": 427,
+  "training_start_row": 0,
+  "uncertainty_block_length_sensitivity": {
+    "candidate_rule": "unique of overlap minimum, max(overlap minimum, round(n^(1/3))), max(base, ceil(sqrt(n))), and max(base, 2*base); lengths >= n omitted",
+    "interpretation": "Intervals are shown across block lengths; this sensitivity does not validate coverage or select a preferred inference method.",
+    "minimum_block_length_from_target_overlap": 1,
+    "scenarios": [
+      {
+        "block_length_observations": 1,
+        "intervals_95pct": {
+          "directional_accuracy": null,
+          "mae": [
+            0.006841651997553409,
+            0.009158689338633631
+          ],
+          "rmse": [
+            0.008738221979103906,
+            0.011346776685336077
+          ],
+          "spearman_ic": null
+        }
+      },
+      {
+        "block_length_observations": 5,
+        "intervals_95pct": {
+          "directional_accuracy": null,
+          "mae": [
+            0.006839313588752153,
+            0.009348932690628657
+          ],
+          "rmse": [
+            0.008798691571645532,
+            0.011573950070305894
+          ],
+          "spearman_ic": null
+        }
+      },
+      {
+        "block_length_observations": 10,
+        "intervals_95pct": {
+          "directional_accuracy": null,
+          "mae": [
+            0.006876829519184607,
+            0.00918824510986126
+          ],
+          "rmse": [
+            0.008693103844045131,
+            0.011398937249465927
+          ],
+          "spearman_ic": null
+        }
+      },
+      {
+        "block_length_observations": 11,
+        "intervals_95pct": {
+          "directional_accuracy": null,
+          "mae": [
+            0.006742249966942904,
+            0.009323029238341458
+          ],
+          "rmse": [
+            0.008687694802442823,
+            0.011613462308210332
+          ],
+          "spearman_ic": null
+        }
+      }
+    ],
+    "status": "illustrative_sensitivity"
+  },
+  "uncertainty_method": {
+    "block_length_observations": 5,
+    "limitation": "Illustrative dependence-aware uncertainty only; small-sample percentile bounds are not validated OOS inference.",
+    "method": "non-circular moving-block percentile bootstrap",
+    "minimum_block_length_from_target_overlap": 1,
+    "requested_replicates": 500,
+    "scope": "evaluation segment only",
+    "seed": 2718
+  }
+}

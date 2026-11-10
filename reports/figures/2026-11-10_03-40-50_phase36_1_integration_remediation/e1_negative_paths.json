@@ -1,0 +1,77 @@
+{
+  "classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+  "limitations": [
+    "Identity labels are local and not cryptographically authenticated.",
+    "This matrix summarizes executed focused test cases; it does not establish empirical validity.",
+    "Same-UID mutation during the archive final-verification window remains outside the tested race model."
+  ],
+  "negative_scenarios": [
+    {
+      "expected": "reject before output; fit=0 score=0",
+      "result": "PASS",
+      "scenario": "unapproved protocol",
+      "test": "test_approved_causal_runner_denies_unapproved_direct_invocation"
+    },
+    {
+      "expected": "reject frozen identity mismatch; fit=0 score=0",
+      "result": "PASS",
+      "scenario": "altered approved plan payload",
+      "test": "test_approved_causal_runner_denies_plan_mutation_after_approval"
+    },
+    {
+      "expected": "durable STOPPED; fit=0 score=0",
+      "result": "PASS",
+      "scenario": "future feature / invalid information cutoff",
+      "test": "test_approved_causal_runner_rejects_future_feature_before_fit_or_score"
+    },
+    {
+      "expected": "reject before output or numerical calls",
+      "result": "PASS; durable STOPPED, fit=0 score=0, no run directory",
+      "scenario": "wrong source fingerprint",
+      "test": "test_approved_causal_runner_rejects_raw_source_fingerprint_mismatch"
+    },
+    {
+      "expected": "durable STOPPED; fit=0 score=0",
+      "result": "PASS",
+      "scenario": "changed fold, purge, key or digest",
+      "test": "test_approved_causal_runner_rejects_changed_fold_before_fit_or_score; test_approved_causal_runner_rejects_corrupt_purge_keys_and_unsupported_embargo"
+    },
+    {
+      "expected": "FAILED; no results.json or promotable result",
+      "result": "PASS",
+      "scenario": "injected QLIKE corruption",
+      "test": "test_approved_causal_runner_rejects_injected_score_mismatch_before_results_write"
+    },
+    {
+      "expected": "archive rejected; state remains COMPLETED",
+      "result": "PASS",
+      "scenario": "edited disk bytes after review",
+      "test": "test_run_review_binds_actual_directory_and_rechecks_before_archive"
+    },
+    {
+      "expected": "one archive commit; repeat rejected",
+      "result": "PASS",
+      "scenario": "repeated archive",
+      "test": "test_archive_digest_must_match_post_run_review"
+    },
+    {
+      "expected": "QUARANTINED; partial results not promoted; new plan required",
+      "result": "PASS_WITH_LIMITATIONS",
+      "scenario": "interrupted run / partial output",
+      "test": "approved causal runner crash/recovery cases in test_phase35_experiments.py"
+    },
+    {
+      "expected": "one committed run and one archive identity",
+      "result": "PASS for tested POSIX fork model",
+      "scenario": "concurrent execution and archive retry",
+      "test": "test_two_processes_execute_one_approved_attempt_once; test_two_processes_archive_one_verified_identity"
+    },
+    {
+      "expected": "repeat archive transition is rejected; exactly one archive state",
+      "result": "PASS",
+      "scenario": "archive duplicate from prior review",
+      "test": "test_archive_digest_must_match_post_run_review"
+    }
+  ],
+  "runner": "execute_approved_synthetic_ridge"
+}

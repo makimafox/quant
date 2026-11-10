@@ -1,0 +1,56 @@
+{
+  "protocol_id": "phase27_feature_readiness_v1",
+  "frozen_before_fresh_statistics": true,
+  "scope": "feature definition, implementation, target and temporal contract readiness only; no feature search or predictive performance evaluation",
+  "sources": {
+    "empirical_observations": "PostgreSQL warehouse only, repeatable-read/read-only if any aggregate verification becomes necessary",
+    "historical_evidence": "existing repository reports, manifests, protocols, tests and code",
+    "synthetic": "software tests only, never empirical conclusions"
+  },
+  "taxonomy": [
+    "own_asset_return_momentum",
+    "own_asset_volatility_risk_state",
+    "ohlc_body_range_wick_estimators",
+    "downside_asymmetry_gap_interactions",
+    "cross_asset_market_lags_and_interactions",
+    "macro_native_frequency_transforms",
+    "cot_native_frequency_transforms",
+    "causal_regime_representations",
+    "derived_wide_table_and_provenance",
+    "target_contracts"
+  ],
+  "readiness_definitions": {
+    "engineering_ready": "deterministic reproducible past-only definition with stable identity, source lineage, explicit lookback/missing/undefined behavior, and relevant tests; negative predictive history does not disqualify engineering readiness",
+    "experiment_ready": "single bounded offline study can be specified without selecting candidates by performance: target, asset, native index, fixed panel and baseline, chronological folds, train-only transforms, purge, matched sample, multiple-testing budget, prior-trial exclusions, and limitations are explicit",
+    "predictively_validated": "true only with independent untouched out-of-sample evidence; otherwise false"
+  },
+  "exclusion_rules": [
+    "No model fitting, hyperparameter search, feature ranking, QLIKE, target materialization, or protected future-label reads",
+    "No new predictive hypothesis or performance-driven feature selection",
+    "Deduplicate by formula, lineage and target semantics across Phases 9-23; do not revive negative families",
+    "No same-date cross-source predictive/PIT claim absent authenticated clocks",
+    "No global fitting of imputation, scaling, winsorization, PCA, HMM or selection; fold-local only in future protocol",
+    "Keep XAGUSD 2026-01-29 observation unchanged and quarantined",
+    "Do not alter Phase21/24 ledgers, Phase26 decision, frozen protocols or historical artifacts",
+    "Do not treat feature/target definitions or synthetic tests as predictive evidence"
+  ],
+  "numeric_and_identity_rules": {
+    "feature_id": "stable versioned semantic id; SHA-256 over canonical JSON formula/config/source contract",
+    "determinism": "exact identity, ordering and hashes; transform numeric parity tolerance rtol=1e-12, atol=1e-15 where exact arithmetic is not applicable",
+    "undefined_correlation": "constant/near-constant or insufficient jointly finite pairs => NOT_COMPARABLE, never encoded as correlation 1",
+    "numerics": "nonfinite outputs rejected or explicitly unavailable; nonpositive prices invalid for log transforms; no implicit winsorization or row dropping"
+  },
+  "temporal_rules": {
+    "native_index": "horizons mean h subsequent native observations, not calendar days",
+    "past_only_features": "feature at origin t may use observations at or before t only when explicit timing assumption permits; strict-prior joins required for lagged external sources",
+    "target_specification_only": "RV[t,h]=sum_{j=1..h}(log(C[t+j]/C[t+j-1]))^2 may be documented but not computed or queried",
+    "maturity": "a future target would mature only after all h native subsequent observations are known; no target rows inspected in Phase27"
+  },
+  "stop_conditions": [
+    "Maximum two targeted forensic follow-up loops per unresolved contract issue",
+    "Stop empirical access once defined aggregate/schema facts are answered; no row export",
+    "If no defensible single experiment survives semantic dedup, produce phase28_blockers.md and decision STOP_DUPLICATIVE_RESEARCH_NO_NEW_QUESTION or ENGINEERING_READY_EXPERIMENT_BLOCKED as supported"
+  ],
+  "decision_axes": ["feature_engineering_readiness", "offline_exploratory_experiment_readiness", "prospective_forecast_readiness"],
+  "expected_prospective_forecast_readiness": "BLOCKED_UNVERIFIED_CLOCKS"
+}

@@ -1,0 +1,256 @@
+{
+  "schema_version": "phase28-gate-a-manifest-v1",
+  "run_id": "2026-11-09_09-12-18_phase28_gspc_variance_offline",
+  "generated_at_utc": "2026-11-09T02:18:44.194244+00:00",
+  "decision": "BLOCKED_PROTOCOL_INCOMPLETE",
+  "phase28_protocol_frozen": false,
+  "phase28_model_study_executed": false,
+  "repository_baseline": {
+    "git_head": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+    "porcelain_entries_at_phase28_entry": 431,
+    "worktree_note": "Broad dirty/untracked worktree pre-existed Phase28; no reset/clean/revert performed and no Phase27/historical files were overwritten."
+  },
+  "runtime": {
+    "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1",
+      "psycopg2-binary": "2.9.13",
+      "sqlalchemy": "2.0.52"
+    }
+  },
+  "protocol_gate": {
+    "static_check_command": "./.venv/bin/python reports/figures/2026-11-09_09-12-18_phase28_gspc_variance_offline/gate_a_check.py",
+    "result": "BLOCKED_PROTOCOL_INCOMPLETE",
+    "candidate_feature_count": 4,
+    "required_feature_count": 6,
+    "matrix_experiment_ready_rows": 6,
+    "matrix_unique_feature_families": 2,
+    "independent_read_only_reviewer": "confirmed same panel-count blocker",
+    "issue_file": "reports/figures/2026-11-09_09-12-18_phase28_gspc_variance_offline/protocol_issue_list.json"
+  },
+  "research_actions": {
+    "models_fit": 0,
+    "feature_sets_evaluated": 0,
+    "horizons_scored": 0,
+    "folds_evaluated": 0,
+    "postgresql_queries_phase28": 0,
+    "phase28_source_snapshot_fingerprint": null,
+    "target_labels_materialized_or_read": 0,
+    "qlike_calculations": 0,
+    "provider_fetches": 0,
+    "airflow_triggers": 0,
+    "postgresql_writes": 0,
+    "forecast_commits": 0,
+    "protected_holdout_access": 0
+  },
+  "prior_source_context": {
+    "only_empirical_source_for_research": "PostgreSQL",
+    "Phase27_inventory_transaction": "REPEATABLE READ, READ ONLY",
+    "Phase27_inventory_read_only": true,
+    "Phase27_snapshot_watermark": "774:774:",
+    "Phase28_new_snapshot_taken": false,
+    "no_row_values_or_target_labels_read_in_Phase28": true
+  },
+  "phase28_run_artifacts": [
+    {
+      "path": "reports/figures/2026-11-09_09-12-18_phase28_gspc_variance_offline/gate_a_check.py",
+      "bytes": 2088,
+      "sha256": "636ba935374294bce644b319d0be0e45f8cebd06ac38a99686b9f30acef01efb"
+    },
+    {
+      "path": "reports/figures/2026-11-09_09-12-18_phase28_gspc_variance_offline/ledger_integrity.json",
+      "bytes": 1334,
+      "sha256": "6d17b2b120b2ff2d9b92a204e48c1994428262d307cac0d76237073820ccb59d"
+    },
+    {
+      "path": "reports/figures/2026-11-09_09-12-18_phase28_gspc_variance_offline/protocol_gate_audit.json",
+      "bytes": 756,
+      "sha256": "123353eb58d473e4c982f89a8e59e103240232605bdfa18b946e4fdb36ab7a77"
+    },
+    {
+      "path": "reports/figures/2026-11-09_09-12-18_phase28_gspc_variance_offline/protocol_issue_list.json",
+      "bytes": 3668,
+      "sha256": "04ee92c3e5c862a9df52a6e07322daf5f262533bef625e52ee9cdf292c0a1870"
+    }
+  ],
+  "reviewed_input_artifacts": [
+    {
+      "path": "docs/CODEX_QUANT_PHASE28_GSPC_VARIANCE_MODEL_STUDY.md",
+      "bytes": 15527,
+      "sha256": "644f89110c0902e5fb5961a9798b2cf9b51f6dcf5587ac8c33c6422086884e5e"
+    },
+    {
+      "path": "EDA/Final_Report/Phase27_Feature_Readiness.md",
+      "bytes": 8828,
+      "sha256": "d4fda8cb1521dcbf02f33a379ca096ac1c6f350706d5741ace0ee02b7e6e4755"
+    },
+    {
+      "path": "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/protocol.json",
+      "bytes": 4274,
+      "sha256": "a02b750286b75e6c4b3fde4da2460a01dcdf71db641225f84a5f165ed7074d9a"
+    },
+    {
+      "path": "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/phase28_preregistration_candidate.md",
+      "bytes": 6997,
+      "sha256": "b827606dbf95dab7f5b02b63e49725c95424ec0de3002c917d570e53f61f790f"
+    },
+    {
+      "path": "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/feature_readiness_matrix.csv",
+      "bytes": 118276,
+      "sha256": "c6eac5c4609db0f986d28d6d22d4cae8f342cac48cdcbce37e631518d4344d26"
+    },
+    {
+      "path": "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/feature_inventory.json",
+      "bytes": 140108,
+      "sha256": "72c800ca3f37340005781515ebd9de2e14b776bb6d62ee81cb85abf7349c9eb0"
+    },
+    {
+      "path": "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/feature_contracts.json",
+      "bytes": 164546,
+      "sha256": "86004400b6f2557ecfe997e341bcfb1ba2047e3f0a958527df005e79d0c89d80"
+    },
+    {
+      "path": "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/target_contracts.json",
+      "bytes": 8229,
+      "sha256": "4523361aa597e5e2e263f098bd632e032ec17f4a4c3d99070c331a9ebdbc56a0"
+    },
+    {
+      "path": "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/feature_lineage_graph.json",
+      "bytes": 80402,
+      "sha256": "45bba69fa77627754798de4a7bc9bc945882a1e5764750c1ae75d0eb0aa9773c"
+    },
+    {
+      "path": "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/historical_dedup_audit.json",
+      "bytes": 42021,
+      "sha256": "650b59d97a511e578525f0fc1d0a0996b818503497074a44bb8712613a361376"
+    },
+    {
+      "path": "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/timing_and_alignment_audit.json",
+      "bytes": 10396,
+      "sha256": "c4cf4f8845ab544d2b5c0dad11eb00c191211f393563e6e994cedc7d27162aa9"
+    },
+    {
+      "path": "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/manifest.json",
+      "bytes": 11303,
+      "sha256": "6414888c9a63e0b81828716296f22a785cc7b711bf1da1ba4ea4cdabf7478f9b"
+    },
+    {
+      "path": "src/quant/eda/phase15_3_fair_cutoff.py",
+      "bytes": 57423,
+      "sha256": "0ff99d594e82bc7e18fbad876aff4647a1b69f43b3792936b869e5c849617b91"
+    },
+    {
+      "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/protocol.json",
+      "bytes": 10849,
+      "sha256": "789edd4ac04b3e769928692e34507bea1061f6bad17fc575aa2e77c81efff7eb"
+    },
+    {
+      "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/run_summary.json",
+      "bytes": 7349,
+      "sha256": "44814a3ad9b4bb8aa3e434e6130041345a3d5c58ddecafb6352c39d634aa0d20"
+    },
+    {
+      "path": "EDA/Final_Report/Phase19_6_Failure_Attribution.md",
+      "bytes": 7790,
+      "sha256": "caf1a1f3067c539163e0ee0f415273d7a003a91d28ad7c6db4d4d38ce32f6757"
+    },
+    {
+      "path": "EDA/Final_Report/Phase20_Research_Reset.md",
+      "bytes": 10962,
+      "sha256": "098a6d6ae86cb3787ddb9ca6f81671533df23085fb38fa998e7767baf75ecfae"
+    },
+    {
+      "path": "EDA/Final_Report/Phase22_Multi_Asset_Research.md",
+      "bytes": 6664,
+      "sha256": "6146c64d62eaa9c8179a7e8f39ae093d409c02338c4fdf4c08c56366f1fdf3c2"
+    },
+    {
+      "path": "EDA/Final_Report/Phase23_Comprehensive_MultiAsset_EDA.md",
+      "bytes": 12825,
+      "sha256": "50c4820a4d3282a7c47cd087040b56c0d5f5f3469a567f4df993e2a044c71e21"
+    },
+    {
+      "path": "EDA/Final_Report/Phase24_Multi_Asset_Forward_Ledger.md",
+      "bytes": 7833,
+      "sha256": "e26bee4d6e5c8a5a48923acaa884a735049c43361590a3470faf3b6b89184713"
+    },
+    {
+      "path": "EDA/Final_Report/Phase26_Goal_Check.md",
+      "bytes": 6027,
+      "sha256": "ebd7b48d14dc6846a908dea11a00a943933819f380cd54e69a4b419de2e76338"
+    },
+    {
+      "path": "EDA_MISSION.md",
+      "bytes": 333187,
+      "sha256": "d64f2515a64e6822401452ab8e7468487aaa2339585330fe996e4ddb65f09cf4"
+    }
+  ],
+  "protocol_hashes": {
+    "phase28_objective": {
+      "path": "docs/CODEX_QUANT_PHASE28_GSPC_VARIANCE_MODEL_STUDY.md",
+      "bytes": 15527,
+      "sha256": "644f89110c0902e5fb5961a9798b2cf9b51f6dcf5587ac8c33c6422086884e5e"
+    },
+    "phase27_candidate": {
+      "path": "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/phase28_preregistration_candidate.md",
+      "bytes": 6997,
+      "sha256": "b827606dbf95dab7f5b02b63e49725c95424ec0de3002c917d570e53f61f790f"
+    },
+    "phase27_pass0_protocol": {
+      "path": "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/protocol.json",
+      "bytes": 4274,
+      "sha256": "a02b750286b75e6c4b3fde4da2460a01dcdf71db641225f84a5f165ed7074d9a"
+    },
+    "phase15_3": {
+      "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/protocol.json",
+      "bytes": 10849,
+      "sha256": "789edd4ac04b3e769928692e34507bea1061f6bad17fc575aa2e77c81efff7eb"
+    }
+  },
+  "ledger_integrity": {
+    "phase21": {
+      "path": "reports/figures/2026-11-08_18-42-00_xauusd_phase21_forward/forecast_ledger.sqlite",
+      "bytes": 98304,
+      "sha256": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72"
+    },
+    "phase21_expected_sha256": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72",
+    "phase21_sha_matches": true,
+    "saved_chain_head": "289edc7321db52a1bea2c53cfc97596ab27bc807f21d07ee82e70218547cfa63",
+    "saved_state": "6 records; 3 pending forecasts; 0 matured/scored",
+    "phase24_ledger": "absent; no Phase24 sqlite files found in its final artifact directory",
+    "ledger_mutation": false
+  },
+  "verification": {
+    "gate_a_static_audit": "executed; identified four-vs-six mismatch; independent reviewer concurred",
+    "unit_or_repository_tests": "not run for Phase28; gate blocked before implementation",
+    "model_or_metric_tests": "not run",
+    "git_diff_check": "PASS: git diff --check",
+    "manifest_sha_size_validation": "self-excluded; all file entries will be checked after manifest write",
+    "compileall": "PASS: PYTHONPATH=src ./.venv/bin/python -m compileall -q src/quant",
+    "cli_help": {
+      "multi_asset_forward_cli": "PASS: PYTHONPATH=src ./.venv/bin/python -m quant.eda.multi_asset_forward_cli --help",
+      "forward_cli": "PASS: PYTHONPATH=src ./.venv/bin/python -m quant.eda.forward_cli --help"
+    }
+  },
+  "uncertainties": [
+    "The six feature identifiers and precise transformations required by the controlling objective are unresolved.",
+    "The Phase27 matrix represents two family categories over three horizons and cannot identify a six-feature panel.",
+    "Phase28 input digest/query version, absolute fold dates and expected fold counts are not frozen.",
+    "Historical source/session/availability/revision/commit clocks remain unverified; offline assumed-order claims only.",
+    "The ^GSPC data history through 2026-11-05 was previously inspected and is not an independent holdout."
+  ],
+  "final_report": {
+    "path": "EDA/Final_Report/Phase28_GSPC_Variance_Offline_Study.md",
+    "bytes": 7228,
+    "sha256": "933674bf4c98f1f47cdc910f45defa7343fab46ea1fe09414457f69b0d50b938"
+  },
+  "shared_checkpoint": {
+    "path": "EDA_MISSION.md",
+    "bytes": 333187,
+    "sha256": "d64f2515a64e6822401452ab8e7468487aaa2339585330fe996e4ddb65f09cf4"
+  }
+}

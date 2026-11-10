@@ -1,0 +1,152 @@
+{
+  "checked_at_utc": "2026-11-08T17:58:36+00:00",
+  "current_bangkok": "2026-11-09T00:58:36+07:00",
+  "current_policy_version": "observation_date_eda_v8_source_windows_request_echoes",
+  "current_utc": "2026-11-08T17:58:36+00:00",
+  "dag_details_command": "docker compose exec -T airflow-scheduler airflow dags details quant_data_pipeline -o json",
+  "dag_id": "quant_data_pipeline",
+  "executor": "LocalExecutor",
+  "expected_post_fix_run_state": "NOT_CREATED_IN_AIRFLOW_METADATA",
+  "expected_run_found": false,
+  "expected_run_id": "scheduled__2026-11-08T23:00:00+00:00",
+  "expected_run_id_in_all_runs": false,
+  "fix_git_commit": "NONE; working-tree-only change",
+  "git_head": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+  "git_status_porcelain_entries_at_2026_11_09_01_01_bangkok": 429,
+  "host_and_scheduler_source_hash_match": true,
+  "host_cleaner_mtime_utc": "2026-11-08T15:38:32.819162+00:00",
+  "host_cleaner_path": "src/quant/data/pipeline/clean_pipeline.py",
+  "host_cleaner_sha256": "c361f8d36527d954e72fd7f8c4b762e0df8c64fe74659f30a412a290e0b42ce6",
+  "is_paused": "False",
+  "next_dagrun_run_after_utc": "2026-11-08 23:00:00+00:00",
+  "previous_run_task_logs": {
+    "clean_data": {
+      "evidence_lines": [
+        "market_prices: 12,706 rows, 0 null cells",
+        "ten-year window: 2016-11-05 to 2026-11-05"
+      ],
+      "path": "logs/dag_id=quant_data_pipeline/run_id=scheduled__2026-11-07T23:00:00+00:00/task_id=clean_data/attempt=1.log",
+      "return_code_zero": true,
+      "sha256": "c5b7b1cd9bc99f7917f98f93c616f01fc5571202ed3634197ffc2268f6c037c5"
+    },
+    "ingest_raw": {
+      "evidence_lines": [
+        "[1/9] Fetching XAUUSD (Spot Gold Price (Target)) via tradingview...",
+        "-> Success (attempt 1): 5,000 rows (2007-07-17 to 2026-11-05) [1026.3 KB in 0.71s]",
+        "[2/9] Fetching XAGUSD (Spot Silver Price (Peer)) via tradingview...",
+        "-> Success (attempt 1): 5,000 rows (2007-07-17 to 2026-11-05) [1015.6 KB in 0.61s]",
+        "[3/9] Fetching ^GSPC (S&P 500 Index) via yfinance...",
+        "-> Success (attempt 1): 24,831 rows (1927-12-30 to 2026-11-06) [5218.4 KB in 0.92s]",
+        "[4/9] Fetching ^VIX (CBOE Volatility Index (VIX)) via yfinance...",
+        "-> Success (attempt 1): 9,283 rows (1990-01-02 to 2026-11-06) [1909.5 KB in 0.31s]",
+        "[5/9] Fetching DX-Y.NYB (U.S. Dollar Index) via yfinance...",
+        "-> Success (attempt 1): 14,181 rows (1971-01-04 to 2026-11-06) [2941.9 KB in 0.41s]",
+        "[6/9] Fetching DFII10 (10-Year Real Yield (TIPS)) via fred...",
+        "-> Success (attempt 1): 6,221 rows (2003-01-02 to 2026-11-05) [370.0 KB in 0.52s]",
+        "[7/9] Fetching DFF (Federal Funds Effective Rate) via fred...",
+        "-> Success (attempt 1): 26,426 rows (1954-07-01 to 2026-11-05) [1493.1 KB in 0.58s]",
+        "[8/9] Fetching CPIAUCSL (Consumer Price Index (CPI)) via fred...",
+        "-> Success (attempt 1): 957 rows (1947-01-01 to 2026-09-01) [60.1 KB in 0.47s]",
+        "[9/9] Fetching GOLD_COT (Gold COT Positioning & Open Interest) via cftc...",
+        "-> Success (attempt 1): 618 rows (2015-01-06 to 2026-11-03) [97.9 KB in 7.50s]"
+      ],
+      "path": "logs/dag_id=quant_data_pipeline/run_id=scheduled__2026-11-07T23:00:00+00:00/task_id=ingest_raw/attempt=1.log",
+      "return_code_zero": true,
+      "sha256": "f53ef0bff7b3f516ba0994211150815f26be81e3572cd90af973dcbc86d7bbda"
+    },
+    "load_warehouse": {
+      "evidence_lines": [
+        "[Warehouse] market_prices: 12,706 rows, 0 null cells",
+        "[Warehouse] Four active tables published in one transaction."
+      ],
+      "path": "logs/dag_id=quant_data_pipeline/run_id=scheduled__2026-11-07T23:00:00+00:00/task_id=load_warehouse/attempt=1.log",
+      "return_code_zero": true,
+      "sha256": "53248c5c011261956ef4824c0aac2cc1d7125e409629611bc3faa16ead38b512"
+    },
+    "validate_with_spark": {
+      "evidence_lines": [
+        "[Spark] market_prices: 12,706 rows validated"
+      ],
+      "path": "logs/dag_id=quant_data_pipeline/run_id=scheduled__2026-11-07T23:00:00+00:00/task_id=validate_with_spark/attempt=1.log",
+      "return_code_zero": true,
+      "sha256": "b11ebccc7bd6d22c7eb4d6c766ae67b89164708fbe1053ee4bb8788f73fe53b9"
+    }
+  },
+  "prior_run": {
+    "dag_id": "quant_data_pipeline",
+    "end_date": "2026-11-07T23:12:31.310666+00:00",
+    "logical_date": "2026-11-07T23:00:00+00:00",
+    "run_after": "2026-11-07T23:00:00+00:00",
+    "run_id": "scheduled__2026-11-07T23:00:00+00:00",
+    "start_date": "2026-11-07T23:11:59.252874+00:00",
+    "state": "success"
+  },
+  "prior_run_all_tasks_success": true,
+  "prior_run_is_pre_fix": true,
+  "prior_run_task_states": [
+    {
+      "dag_id": "quant_data_pipeline",
+      "end_date": "2026-11-07T23:12:15.559807+00:00",
+      "logical_date": "2026-11-07T23:00:00+00:00",
+      "start_date": "2026-11-07T23:11:59.634387+00:00",
+      "state": "success",
+      "task_id": "ingest_raw"
+    },
+    {
+      "dag_id": "quant_data_pipeline",
+      "end_date": "2026-11-07T23:12:18.616388+00:00",
+      "logical_date": "2026-11-07T23:00:00+00:00",
+      "start_date": "2026-11-07T23:12:16.495515+00:00",
+      "state": "success",
+      "task_id": "clean_data"
+    },
+    {
+      "dag_id": "quant_data_pipeline",
+      "end_date": "2026-11-07T23:12:28.074979+00:00",
+      "logical_date": "2026-11-07T23:00:00+00:00",
+      "start_date": "2026-11-07T23:12:19.606768+00:00",
+      "state": "success",
+      "task_id": "validate_with_spark"
+    },
+    {
+      "dag_id": "quant_data_pipeline",
+      "end_date": "2026-11-07T23:12:30.783280+00:00",
+      "logical_date": "2026-11-07T23:00:00+00:00",
+      "start_date": "2026-11-07T23:12:28.379735+00:00",
+      "state": "success",
+      "task_id": "load_warehouse"
+    }
+  ],
+  "run_list_command": "docker compose exec -T airflow-scheduler airflow dags list-runs quant_data_pipeline --no-backfill -o json",
+  "run_list_refresh_at_utc": "2026-11-08T17:58:36+00:00",
+  "schedule_state": "NOT_DUE",
+  "scheduler_container_id": "c6a73624de3d",
+  "scheduler_container_inspect_redacted": "c6a73624de3d5fbec8b0b21267129f28664755c14cadbd87a872cbadcc118372|sha256:1ec5fb1d2002cb971574a6f14a0dc3de1e86538dea143fa16c72c347b5410c87|quant-airflow:local|/opt/airflow|running",
+  "scheduler_health_command": "docker compose exec -T airflow-scheduler airflow jobs check --job-type SchedulerJob --local",
+  "scheduler_heartbeat_result": "Found one alive job.",
+  "scheduler_image_tag": "quant-airflow:local",
+  "scheduler_import_path": "/opt/quant/src/quant/data/pipeline/clean_pipeline.py",
+  "scheduler_import_policy_version": "observation_date_eda_v8_source_windows_request_echoes",
+  "scheduler_import_sha256": "c361f8d36527d954e72fd7f8c4b762e0df8c64fe74659f30a412a290e0b42ce6",
+  "scheduler_last_parse_time_utc": "2026-11-08T17:58:19.806519+00:00",
+  "scheduler_mount_container_path": "/opt/quant/src",
+  "scheduler_mount_host_path": "/Users/taechin_kittikraisak/Documents/GitHub/quant/src",
+  "scheduler_mount_verified_again_at_utc": "2026-11-08T17:58:36+00:00",
+  "scheduler_service_state": "Up 3 days",
+  "services_running": [
+    "airflow-api-server",
+    "airflow-dag-processor",
+    "airflow-scheduler",
+    "airflow-triggerer",
+    "postgres",
+    "spark-master",
+    "spark-worker",
+    "postgres-warehouse"
+  ],
+  "source_mount": "docker-compose.yml binds ./src:/opt/quant/src",
+  "status_note": "Worktree was already dirty; audit preserved it and did not clean/reset unrelated changes.",
+  "task_command_from_dag": "python -m quant.data.pipeline.clean_pipeline",
+  "tasks_command": "docker compose exec -T airflow-scheduler airflow tasks states-for-dag-run quant_data_pipeline scheduled__2026-11-07T23:00:00+00:00 -o json",
+  "timetable": "0 6 * * *",
+  "worktree_dirty_at_final_audit": true
+}

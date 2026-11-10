@@ -1,0 +1,60 @@
+{
+  "issues": [
+    {
+      "evidence": "Phase27 feature_readiness_matrix.csv; Phase28 prior protocol_gate_audit.json",
+      "id": "I1",
+      "issue": "Four draft input definitions mistaken for six readiness rows",
+      "resolution": "Freeze four distinct IDs and two families \u00d7 three horizons; do not add features.",
+      "severity": "resolved"
+    },
+    {
+      "evidence": "Phase27 candidate inner split description",
+      "id": "I2",
+      "issue": "Inner split parent was ambiguous about outer h-row purge",
+      "resolution": "Define inner parent M=b_j-h, where b_j is outer validation start; exact date boundaries/counts now frozen.",
+      "severity": "resolved_by_amendment_A1"
+    },
+    {
+      "evidence": "PG provenance group and Phase27 timing audit",
+      "id": "I3",
+      "issue": "Historical PIT, source identity, bar completion/publication clocks unverified",
+      "resolution": "Keep after-close timing explicitly assumed; offline development only.",
+      "severity": "limitation"
+    },
+    {
+      "evidence": "Current PG read-only audit",
+      "id": "I4",
+      "issue": "Date-key hash does not detect price value revisions or vendor authenticity",
+      "resolution": "Freeze row identity now; require exact ordered-close digest before any later feature or target derivation.",
+      "severity": "limitation_with_execution_gate"
+    },
+    {
+      "evidence": "Independent Gate A review 1",
+      "id": "I5",
+      "issue": "No stable matrix row IDs; fabricated selectors could be misread as IDs",
+      "resolution": "Crosswalk now uses selectors and explicit empty readiness_row_ids.",
+      "severity": "resolved_after_review_round_1"
+    },
+    {
+      "evidence": "Independent Gate A review 1",
+      "id": "I6",
+      "issue": "Execution-time value digest bytes not defined",
+      "resolution": "Specify exact SHA-256 row serialization and fail-closed sequence.",
+      "severity": "resolved_after_review_round_1"
+    },
+    {
+      "evidence": "Independent Gate A review 1",
+      "id": "I7",
+      "issue": "Target interval overlap stop rule too broad",
+      "resolution": "Prohibit only train-v-validation overlap across split boundary; preserve within-validation overlap.",
+      "severity": "resolved_after_review_round_1"
+    },
+    {
+      "evidence": "Independent Gate A review 2 finding",
+      "id": "I8",
+      "issue": "Schema hash lacked reproducible canonical serialization",
+      "resolution": "Removed schema hash. Freeze and compare exact ordered tuples (ordinal_position,column_name,data_type,is_nullable) listed in source_fingerprint_contract.json.",
+      "severity": "resolved_after_review_round_2"
+    }
+  ]
+}

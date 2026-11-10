@@ -1,0 +1,49 @@
+{
+  "schema": "phase18-warehouse-lineage-summary.v1",
+  "warehouse_access": "PASS",
+  "access_layer": "quant.data.warehouse.get_engine",
+  "query_scope": "Aggregate lineage and coverage only; source/symbol/interval groups, counts and date bounds. No prices or row-level observations selected. No joins.",
+  "query": "SELECT symbol, source, source_interval, COUNT(*) AS row_count, MIN(trade_date) AS first_trade_date, MAX(trade_date) AS last_trade_date FROM market_prices GROUP BY symbol, source, source_interval ORDER BY symbol, source, source_interval",
+  "groups": [
+    {
+      "symbol": "DX-Y.NYB",
+      "source": "yfinance",
+      "source_interval": "not_supplied",
+      "row_count": 2514,
+      "first_trade_date": "2016-11-07",
+      "last_trade_date": "2026-11-05"
+    },
+    {
+      "symbol": "^GSPC",
+      "source": "yfinance",
+      "source_interval": "not_supplied",
+      "row_count": 2513,
+      "first_trade_date": "2016-11-07",
+      "last_trade_date": "2026-11-05"
+    },
+    {
+      "symbol": "^VIX",
+      "source": "yfinance",
+      "source_interval": "not_supplied",
+      "row_count": 2515,
+      "first_trade_date": "2016-11-07",
+      "last_trade_date": "2026-11-05"
+    },
+    {
+      "symbol": "XAGUSD",
+      "source": "tradingview",
+      "source_interval": "1d",
+      "row_count": 2582,
+      "first_trade_date": "2016-11-06",
+      "last_trade_date": "2026-11-05"
+    },
+    {
+      "symbol": "XAUUSD",
+      "source": "tradingview",
+      "source_interval": "1d",
+      "row_count": 2582,
+      "first_trade_date": "2016-11-06",
+      "last_trade_date": "2026-11-05"
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+{
+  "c1_tail_and_shock_diagnostics": {
+    "claim_limit": "Descriptive arithmetic only; no threshold selection, p-values, subgroup significance, model tuning or causal conclusion.",
+    "definition": "d_i = saved/recomputed Ridge QLIKE_i - EWMA QLIKE_i; d>0 is Ridge deterioration.",
+    "population": "Separate within each horizon; sort absolute contributions and positive deteriorations only within horizon. Deterministic ties: origin_date ascending then outer_fold ascending.",
+    "reported_statistics": [
+      "n, sum(d), mean, median, sample SD, positive/negative/zero counts",
+      "Top 1/5/10 by absolute |d|: signed contribution, absolute contribution, share of total absolute contribution, and positive part/share of total positive deterioration",
+      "Top 1/5/10 positive d rows: contribution and share of sum(d>0); CR5 and CR10 equal these cumulative positive shares",
+      "net_to_absolute_ratio = abs(sum(d))/sum(abs(d)); if <0.01, mark net percentage ratios UNSTABLE and report absolute numerator/denominator instead",
+      "mean after excluding largest |d| and separately largest positive d; report removed origin/fold",
+      "leave-one-fold-out pooled means, omitting each fold in turn",
+      "trimmed means after removing floor(0.01*n) and floor(0.05*n) observations from each tail; sensitivity only",
+      "top shock origins jointly inspected against saved target and both forecasts; do not attach external event names or causal labels"
+    ]
+  },
+  "c2_forecast_magnitude_and_loss_geometry": {
+    "claim_limit": "Calibration/magnitude visualization only; no optimized bins or calibration model.",
+    "near_floor_rule": "forecast <= 10 * frozen Phase28.2 lower floor; descriptive only.",
+    "plot": "For each horizon, scatter log10(max(forecast,frozen_floor)) against log10(max(actual_rv,frozen_floor)), separate Ridge and EWMA series, with y=x guide. Mark zero-target counts in panel labels. Plot transform only; no score substitution.",
+    "summaries_per_model_and_horizon": [
+      "target support and zero-target count",
+      "forecast and target quantiles at probabilities 0, .01, .05, .10, .25, .50, .75, .90, .95, .99, 1",
+      "forecast/target and log(forecast/target) only where target>0; target==0 rows summarized separately",
+      "under/over/equal forecast counts where forecast is compared directly with actual_rv",
+      "exact floor-hit count at the frozen floor and descriptive near-floor count at <=10 times that floor",
+      "per-row QLIKE and paired delta within forecast-vs-target under/over categories"
+    ]
+  },
+  "c3_fold_horizon_diagnostics": {
+    "limits": [
+      "Horizons overlap and repeated forecast rows are dependent.",
+      "Do not select or privilege a fold or horizon.",
+      "No inferential test of fold differences."
+    ],
+    "per_fold_fields": [
+      "matched n",
+      "Ridge QLIKE",
+      "EWMA QLIKE",
+      "mean and median d",
+      "sample SD of d",
+      "positive/negative/zero d counts and sign shares",
+      "leave-one-fold-out paired mean"
+    ],
+    "visual": "Per horizon, show three outer-fold paired mean d values and mean +/- 1 within-fold sample SD as descriptive spread, plus pooled mean; error bars are not confidence intervals."
+  },
+  "c4_numerical_and_implementation_audit": {
+    "checks": [
+      "finite values for saved targets, predictions, losses and deltas",
+      "nonnegative target support and exact target-zero treatment",
+      "strictly positive forecast support, exact floor hits and near-floor counts",
+      "target/prediction dynamic range and ratio extrema",
+      "duplicate/missing paired keys and origin/fold ordering",
+      "row-level QLIKE/delta identities and aggregate decompositions",
+      "artifact-level code/config hashes match the verified Phase28.2 bundle"
+    ],
+    "classifications": [
+      "CONFIRMED",
+      "SUSPECTED",
+      "NOT_OBSERVED",
+      "NOT_ESTIMABLE_FROM_PRESERVED_ARTIFACTS"
+    ],
+    "not_estimable_without_raw_feature_rows": [
+      "per-row model/config hash, if not present in OOF artifacts",
+      "independent re-derivation of the Phase28 target from close prices",
+      "new verification of every feature availability cutoff; use saved Phase28 Gate C audit only"
+    ]
+  },
+  "c5_cross_asset_context": {
+    "comparison": "Separate asset-specific panels; report only each asset\u2019s existing within-asset rankings, sample counts, uncertainty and tails. Never pool raw QLIKE values, deltas, horizons or effects across XAUUSD and ^GSPC.",
+    "limitations": [
+      "different assets and underlying volatility scales",
+      "adaptive development samples and prior selection history",
+      "historical availability/PIT and independent holdout unverified",
+      "Phase15.3 and Phase28.2 protocols/target summaries are distinct"
+    ],
+    "xau_source": "Use only manifest-backed Phase15.3 10-26 reproduction outputs and the corresponding protocol/run summary."
+  },
+  "evidence_classification": "All new subgroup, tail, forecast-magnitude, and fold diagnostics are post-hoc descriptive development-sample explanations. They cannot validate, promote, or choose a model or feature.",
+  "figures": [
+    {
+      "definition": "within-horizon cumulative share of positive deterioration versus contribution rank, plus absolute-contribution concentration; no cross-horizon pooling",
+      "file": "tail_concentration.png"
+    },
+    {
+      "definition": "the frozen log10 forecast versus log10 realized-variance scatter described in C2",
+      "file": "forecast_magnitude.png"
+    },
+    {
+      "definition": "within-horizon outer-fold paired mean differences and descriptive +/-1 SD spread described in C3",
+      "file": "fold_effects.png"
+    }
+  ],
+  "frozen_at_local": "2026-11-09T12:05:17+07:00",
+  "future_hypothesis_registry_policy": {
+    "do_not_authorize": [
+      "alternate Ridge alpha",
+      "new feature families",
+      "HMM/kernel/neural/HAR/GARCH fitting",
+      "EWMA-decay search",
+      "new cross-asset model comparison"
+    ],
+    "required_future_evidence": [
+      "authenticated source/instrument/session and bar-availability/revision history",
+      "a prospectively access-logged untouched sample",
+      "separate approved frozen preregistration"
+    ],
+    "rule": "A pattern discovered in these already-used development rows is not novel evidence. Record it as DESCRIPTIVE_ONLY or NO_NEW_EVIDENCE unless an independently timestamped/available sample and a distinct falsifiable mechanism are documented."
+  },
+  "gate_a": {
+    "input_inventory_path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/input_artifact_inventory.json",
+    "input_inventory_sha256": "802f4a7064d301519f77da0f05fff0225f9fb3dbbbef8d6793927840a98ad6d5",
+    "limitations": [
+      "A timestamped Phase15.3 10-22-06 folder has no manifest and is excluded from primary XAU comparisons.",
+      "Phase28.2 source identity, historical PIT, session and availability clocks remain unverified."
+    ],
+    "phase15_3_primary_bundle": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro",
+    "phase15_3_primary_manifest_all_entries_verified": true,
+    "phase15_3_primary_manifest_count": 36,
+    "phase28_1_internal_protocol_sha256": "a6bdecf41d55ce99dbeb06a177936fd8c785b846269469743a8179fc53b447ef",
+    "phase28_1_protocol_file_sha256": "f8b09ef895df3caace5effd2621352c3111e4d5fc1efe0b35648aa6847f99c39",
+    "phase28_2_fold_csv": {
+      "bytes": 1321,
+      "columns": [
+        "horizon",
+        "outer_fold",
+        "train_origins",
+        "validation_origins",
+        "chosen_alpha",
+        "ridge_qlike",
+        "ewma_qlike",
+        "mean_paired_delta_ridge_minus_ewma",
+        "ridge_forecast_min",
+        "ridge_forecast_max",
+        "ridge_clip_low_count",
+        "ridge_clip_high_count"
+      ],
+      "path": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/fold_metrics.csv",
+      "row_count": 9,
+      "sha256": "8cdf5747e1a020048e7187b965c572cf7b50dce9a4abfba41b6e7d8df24fb2fc"
+    },
+    "phase28_2_manifest_entry_count": 26,
+    "phase28_2_manifest_file_sha256": "30afa0bd87673172716640686ac588a79163d4a485112759486a80b2c5258587",
+    "phase28_2_manifest_self_sha256": "c18b3f1d10da63db9a260c308c4d348d47fcc35c7d6f4392ead231e32ee99ca2",
+    "phase28_2_paired_csv": {
+      "bytes": 574714,
+      "columns": [
+        "horizon",
+        "outer_fold",
+        "origin_date",
+        "target_end_date",
+        "actual_rv",
+        "ridge_forecast",
+        "ewma_forecast",
+        "ridge_qlike",
+        "ewma_qlike",
+        "delta_ridge_minus_ewma"
+      ],
+      "path": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/paired_forecasts.csv",
+      "row_count": 3727,
+      "sha256": "f0f1cba361517939d06fc14b58297e95bc037a2d7861c1808bb03c23d543ac07"
+    },
+    "status": "PASS_WITH_LIMITATIONS"
+  },
+  "gate_b_score_reconciliation": {
+    "bootstrap": "Replay only the exact stored 10,000-replicate within-fold circular-block procedure and seed 2701, using the frozen fold block rule and row-count pooling. No alternative bootstrap or block choice.",
+    "checks": [
+      "Verify unique pair_key per horizon/fold/origin/target_end; verify one candidate/reference/target/score pair on each row.",
+      "Recompute candidate/reference QLIKE from the saved target and prediction columns using only the frozen score convention; compare to saved row scores.",
+      "Recompute row delta as saved candidate QLIKE minus saved EWMA QLIKE and compare with saved delta.",
+      "Aggregate exact paired means by fold and horizon and compare with saved fold_metrics.csv and model_results.json; do not round before comparison.",
+      "Replay the exact frozen within-fold circular-block bootstrap and seed from hashed Phase28.2 code/config; reproduce the official upper bounds within 1e-9 before making uncertainty statements."
+    ],
+    "directional_lower_bound": "From the same deterministic bootstrap draws, report the matching one-sided lower quantile at alpha=0.05/3 for each horizon as a post-hoc diagnostic requested by this goal. This is not an original continuation gate, not an independently preregistered validation test, and cannot change the Phase28.2 decision. If exact upper-bound replay fails, do not report the lower bound.",
+    "stop_rule": "Material row/key/score/official-upper mismatch -> INTEGRITY_OR_REPRODUCIBILITY_FAILURE; do not reinterpret tails or proceed to mechanism claims.",
+    "tolerances": {
+      "bootstrap_bound_abs": 1e-09,
+      "fold_and_pooled_abs": 1e-09,
+      "row_delta_abs": 1e-12,
+      "row_score_abs": 1e-12
+    }
+  },
+  "goal_file": "docs/CODEX_QUANT_PHASE29_FAILURE_ATTRIBUTION_AND_BASELINE_ROBUSTNESS.md",
+  "locked_inputs_and_invariants": {
+    "allowed_models": [
+      "existing Ridge OOF forecasts",
+      "existing EWMA(0.94) OOF forecasts"
+    ],
+    "empirical_rows": "Only existing Phase28.2 OOF paired records; no PostgreSQL, providers, target reconstruction, or new observations.",
+    "fit_budget_remaining": 0,
+    "forecast_columns": {
+      "candidate": "ridge_forecast",
+      "reference": "ewma_forecast"
+    },
+    "frozen_inputs_immutable": true,
+    "pair_key": [
+      "horizon",
+      "outer_fold",
+      "origin_date",
+      "target_end_date"
+    ],
+    "phase28_2_decision": "BOUNDED_OFFLINE_NEGATIVE_RESULT; preserve unchanged.",
+    "phase28_2_horizons": [
+      1,
+      5,
+      20
+    ],
+    "phase28_2_matched_rows": {
+      "1": 1246,
+      "20": 1237,
+      "5": 1244
+    },
+    "phase28_2_target": "Exact existing next-h native-observation cumulative realized variance from the frozen Phase28.1/28.2 protocol; do not recompute target from source prices.",
+    "score_formula_authority": "Use the exact frozen Phase28.2 formula, floor, forecast transform and target semantics from the byte-matched Phase28.1 contract and hashed model_execution.py. Do not test alternative floors or forecast transforms.",
+    "stored_score_columns": {
+      "candidate": "ridge_qlike",
+      "delta": "delta_ridge_minus_ewma",
+      "reference": "ewma_qlike"
+    },
+    "target_column": "actual_rv"
+  },
+  "objective": "Explain the existing Phase28.2 ^GSPC Ridge minus EWMA(0.94) QLIKE gap using only the frozen paired OOF artifacts; give separate XAUUSD Phase15.3 context; decide whether evidence supports any new separately preregisterable question.",
+  "prohibitions": [
+    "no model fit/refit/tune/search or forecast generation",
+    "no new data/targets/labels or PostgreSQL query",
+    "no Phase21/24 ledger open/write/commit/maturity/score",
+    "no changes to Phase28 historical artifacts/protocols/results",
+    "no claim of verified PIT, independent validation or trading readiness",
+    "synthetic observations may appear only in software tests, never in empirical outputs"
+  ],
+  "protocol_id": "phase29_gspc_ridge_ewma_frozen_oof_attribution",
+  "protocol_sha256": "fb92768330e65b1298ff8f71bc082d066b2943a8173d5398f61d394bc30d704b",
+  "schema_version": "phase29_diagnostic_protocol_v1",
+  "status": "FROZEN_BEFORE_LOSS_VALUE_ACCESS",
+  "terminal_decision_logic": {
+    "BLOCKED_ARTIFACT_INSUFFICIENCY": "required metrics cannot be estimated from preserved artifacts.",
+    "FAILURE_ATTRIBUTED_NO_PROMOTION": "a specific existing implementation/forecast failure mechanism is directly reproducible; no model promotion.",
+    "INTEGRITY_OR_REPRODUCIBILITY_FAILURE": "material mismatch in frozen score/keys/protocol artifacts.",
+    "SEPARATE_PROTOCOL_REVIEW_REQUIRED": "a genuinely new, falsifiable question has unique evidence and needs a separate human preregistration; no execution here.",
+    "STOP_NO_NEW_EVIDENCE": "diagnostics reproduce but yield only post-hoc explanation on reused development data, with no distinct evidence-backed research question."
+  }
+}

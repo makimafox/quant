@@ -1,0 +1,45 @@
+{
+  "checked_at_utc": "2026-11-08T18:17:31+00:00",
+  "transaction": "REPEATABLE READ, READ ONLY",
+  "transaction_read_only": true,
+  "snapshot_watermark": "774:774:",
+  "relations": [
+    {"name":"market_prices","kind":"base_table"},
+    {"name":"macro_indicators","kind":"base_table"},
+    {"name":"cot_positioning","kind":"base_table"},
+    {"name":"quant_daily_features","kind":"derived_base_table"},
+    {"name":"view_gold_eda_daily","kind":"view_over_derived_table"}
+  ],
+  "market_prices": {
+    "frequency": "daily-labeled native source observations; source session semantics remain unverified",
+    "assets": [
+      {"symbol":"DX-Y.NYB","rows":2514,"first":"2016-11-07","last":"2026-11-05","null_open":0,"null_high":0,"null_low":0,"null_close":0,"null_adj_close":0,"null_volume":0,"null_source_timestamp_th":0,"null_ingested_at":0,"null_quality_or_source":0},
+      {"symbol":"^GSPC","rows":2513,"first":"2016-11-07","last":"2026-11-05","null_open":0,"null_high":0,"null_low":0,"null_close":0,"null_adj_close":0,"null_volume":0,"null_source_timestamp_th":0,"null_ingested_at":0,"null_quality_or_source":0},
+      {"symbol":"^VIX","rows":2515,"first":"2016-11-07","last":"2026-11-05","null_open":0,"null_high":0,"null_low":0,"null_close":0,"null_adj_close":0,"null_volume":0,"null_source_timestamp_th":0,"null_ingested_at":0,"null_quality_or_source":0},
+      {"symbol":"XAGUSD","rows":2582,"first":"2016-11-06","last":"2026-11-05","null_open":0,"null_high":0,"null_low":0,"null_close":0,"null_adj_close":0,"null_volume":0,"null_source_timestamp_th":0,"null_ingested_at":0,"null_quality_or_source":0},
+      {"symbol":"XAUUSD","rows":2582,"first":"2016-11-06","last":"2026-11-05","null_open":0,"null_high":0,"null_low":0,"null_close":0,"null_adj_close":0,"null_volume":0,"null_source_timestamp_th":0,"null_ingested_at":0,"null_quality_or_source":0}
+    ],
+    "total_rows":12706,
+    "source_labels_and_intervals": "Use existing Phase22 inventory: OANDA:XAU/XAG labels are 1d; yfinance interval/provider identity are unverified. This query verified counts/missingness, not authenticity."
+  },
+  "macro_indicators": {
+    "frequency": "native observation grids: monthly CPI, daily-calendar DFF, business-day-like DFII10",
+    "series": [
+      {"series_id":"CPIAUCSL","rows":118,"first":"2016-12-01","last":"2026-09-01","null_value":1,"null_metadata":0},
+      {"series_id":"DFF","rows":3653,"first":"2016-11-05","last":"2026-11-05","null_value":0,"null_metadata":0},
+      {"series_id":"DFII10","rows":2609,"first":"2016-11-07","last":"2026-11-05","null_value":110,"null_metadata":0}
+    ],
+    "total_rows":6380
+  },
+  "cot_positioning": {
+    "frequency":"weekly GOLD report-date rows; report date is not a verified publication clock",
+    "series":[{"commodity":"GOLD","rows":522,"first":"2016-11-08","last":"2026-11-03","incomplete_numeric_rows":0}]
+  },
+  "quant_daily_features": {
+    "rows":2068,"first":"2016-11-07","last":"2026-11-05","columns":45,"null_gold_close":0,
+    "per_column_null_counts":"All 45 columns were counted through jsonb_each(to_jsonb(row)); each column has 0 nulls.",
+    "independent_sample":false,"description":"Derived gold-session panel; bounded-as-of fields are not thereby PIT-safe."
+  },
+  "view_gold_eda_daily":{"independent_sample":false,"description":"View over derived daily features."},
+  "scope_note":"Schema and aggregate counts only; no observation values, target labels, feature statistics, or protected ledger outcomes were selected. No database writes."
+}

@@ -1,0 +1,263 @@
+{
+  "status": "AUDITED",
+  "path": "EDA/Time_Series/Stationarity_Tests.csv",
+  "sha256": "0327644f2e800cfbbeca2d2cda1883bd1339d47fa35306481adad027cc3160f9",
+  "rows": 10,
+  "missing_required_columns": [],
+  "family_definition": "same transformed series, test, and exact null hypothesis; deterministic-term configurations are variants only when the null is unchanged",
+  "predictive_eligibility": "NOT_APPLICABLE_DIAGNOSTIC_ONLY",
+  "clock_status": "source timing and provenance are unverified; these archived diagnostics are not predictor evidence",
+  "p_value_bound_policy": "less-than bounds use the reported upper bound; greater-than bounds use 1.0 conservatively; approximate values use the recorded value",
+  "families": [
+    {
+      "family_id": "close::ADF::unit root under specified deterministic terms",
+      "series": "close",
+      "test": "ADF",
+      "null_hypothesis": "unit root under specified deterministic terms",
+      "adjustment": "Holm-Bonferroni",
+      "hypothesis_count": 2,
+      "unavailable_or_conservative_p_values_counted_as_one": 0,
+      "hypotheses": [
+        {
+          "source_row": 0,
+          "series": "close",
+          "test": "ADF",
+          "deterministic": "c",
+          "role": "primary",
+          "null_hypothesis": "unit root under specified deterministic terms",
+          "provenance_status": "UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close",
+          "raw_reported_p_value": 0.9369900762000374,
+          "p_value_relation": "approximate",
+          "adjustment_input_p_value": 0.9369900762000374,
+          "holm_adjusted_p_value": 1.0
+        },
+        {
+          "source_row": 2,
+          "series": "close",
+          "test": "ADF",
+          "deterministic": "ct",
+          "role": "linear-trend sensitivity",
+          "null_hypothesis": "unit root under specified deterministic terms",
+          "provenance_status": "UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close",
+          "raw_reported_p_value": 0.752290141981058,
+          "p_value_relation": "approximate",
+          "adjustment_input_p_value": 0.752290141981058,
+          "holm_adjusted_p_value": 1.0
+        }
+      ],
+      "limitations": [
+        "correction covers only deterministic-term variants in this archived same-series/test family",
+        "does not cover prior adaptive exploration or unrelated notebook/manual tests"
+      ]
+    },
+    {
+      "family_id": "close::KPSS::level stationarity",
+      "series": "close",
+      "test": "KPSS",
+      "null_hypothesis": "level stationarity",
+      "adjustment": "Holm-Bonferroni",
+      "hypothesis_count": 1,
+      "unavailable_or_conservative_p_values_counted_as_one": 0,
+      "hypotheses": [
+        {
+          "source_row": 1,
+          "series": "close",
+          "test": "KPSS",
+          "deterministic": "c",
+          "role": "primary",
+          "null_hypothesis": "level stationarity",
+          "provenance_status": "UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close",
+          "raw_reported_p_value": 0.01,
+          "p_value_relation": "less than reported bound",
+          "adjustment_input_p_value": 0.01,
+          "holm_adjusted_p_value": 0.01
+        }
+      ],
+      "limitations": [
+        "correction covers only deterministic-term variants in this archived same-series/test family",
+        "does not cover prior adaptive exploration or unrelated notebook/manual tests"
+      ]
+    },
+    {
+      "family_id": "close::KPSS::stationarity around deterministic linear trend",
+      "series": "close",
+      "test": "KPSS",
+      "null_hypothesis": "stationarity around deterministic linear trend",
+      "adjustment": "Holm-Bonferroni",
+      "hypothesis_count": 1,
+      "unavailable_or_conservative_p_values_counted_as_one": 0,
+      "hypotheses": [
+        {
+          "source_row": 3,
+          "series": "close",
+          "test": "KPSS",
+          "deterministic": "ct",
+          "role": "linear-trend sensitivity",
+          "null_hypothesis": "stationarity around deterministic linear trend",
+          "provenance_status": "UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close",
+          "raw_reported_p_value": 0.01,
+          "p_value_relation": "less than reported bound",
+          "adjustment_input_p_value": 0.01,
+          "holm_adjusted_p_value": 0.01
+        }
+      ],
+      "limitations": [
+        "correction covers only deterministic-term variants in this archived same-series/test family",
+        "does not cover prior adaptive exploration or unrelated notebook/manual tests"
+      ]
+    },
+    {
+      "family_id": "log_price::ADF::unit root under specified deterministic terms",
+      "series": "log_price",
+      "test": "ADF",
+      "null_hypothesis": "unit root under specified deterministic terms",
+      "adjustment": "Holm-Bonferroni",
+      "hypothesis_count": 2,
+      "unavailable_or_conservative_p_values_counted_as_one": 0,
+      "hypotheses": [
+        {
+          "source_row": 4,
+          "series": "log_price",
+          "test": "ADF",
+          "deterministic": "c",
+          "role": "primary",
+          "null_hypothesis": "unit root under specified deterministic terms",
+          "provenance_status": "UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close",
+          "raw_reported_p_value": 0.9740416386265468,
+          "p_value_relation": "approximate",
+          "adjustment_input_p_value": 0.9740416386265468,
+          "holm_adjusted_p_value": 1.0
+        },
+        {
+          "source_row": 6,
+          "series": "log_price",
+          "test": "ADF",
+          "deterministic": "ct",
+          "role": "linear-trend sensitivity",
+          "null_hypothesis": "unit root under specified deterministic terms",
+          "provenance_status": "UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close",
+          "raw_reported_p_value": 0.8172450363586783,
+          "p_value_relation": "approximate",
+          "adjustment_input_p_value": 0.8172450363586783,
+          "holm_adjusted_p_value": 1.0
+        }
+      ],
+      "limitations": [
+        "correction covers only deterministic-term variants in this archived same-series/test family",
+        "does not cover prior adaptive exploration or unrelated notebook/manual tests"
+      ]
+    },
+    {
+      "family_id": "log_price::KPSS::level stationarity",
+      "series": "log_price",
+      "test": "KPSS",
+      "null_hypothesis": "level stationarity",
+      "adjustment": "Holm-Bonferroni",
+      "hypothesis_count": 1,
+      "unavailable_or_conservative_p_values_counted_as_one": 0,
+      "hypotheses": [
+        {
+          "source_row": 5,
+          "series": "log_price",
+          "test": "KPSS",
+          "deterministic": "c",
+          "role": "primary",
+          "null_hypothesis": "level stationarity",
+          "provenance_status": "UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close",
+          "raw_reported_p_value": 0.01,
+          "p_value_relation": "less than reported bound",
+          "adjustment_input_p_value": 0.01,
+          "holm_adjusted_p_value": 0.01
+        }
+      ],
+      "limitations": [
+        "correction covers only deterministic-term variants in this archived same-series/test family",
+        "does not cover prior adaptive exploration or unrelated notebook/manual tests"
+      ]
+    },
+    {
+      "family_id": "log_price::KPSS::stationarity around deterministic linear trend",
+      "series": "log_price",
+      "test": "KPSS",
+      "null_hypothesis": "stationarity around deterministic linear trend",
+      "adjustment": "Holm-Bonferroni",
+      "hypothesis_count": 1,
+      "unavailable_or_conservative_p_values_counted_as_one": 0,
+      "hypotheses": [
+        {
+          "source_row": 7,
+          "series": "log_price",
+          "test": "KPSS",
+          "deterministic": "ct",
+          "role": "linear-trend sensitivity",
+          "null_hypothesis": "stationarity around deterministic linear trend",
+          "provenance_status": "UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close",
+          "raw_reported_p_value": 0.01,
+          "p_value_relation": "less than reported bound",
+          "adjustment_input_p_value": 0.01,
+          "holm_adjusted_p_value": 0.01
+        }
+      ],
+      "limitations": [
+        "correction covers only deterministic-term variants in this archived same-series/test family",
+        "does not cover prior adaptive exploration or unrelated notebook/manual tests"
+      ]
+    },
+    {
+      "family_id": "log_return::ADF::unit root under specified deterministic terms",
+      "series": "log_return",
+      "test": "ADF",
+      "null_hypothesis": "unit root under specified deterministic terms",
+      "adjustment": "Holm-Bonferroni",
+      "hypothesis_count": 1,
+      "unavailable_or_conservative_p_values_counted_as_one": 0,
+      "hypotheses": [
+        {
+          "source_row": 8,
+          "series": "log_return",
+          "test": "ADF",
+          "deterministic": "c",
+          "role": "primary",
+          "null_hypothesis": "unit root under specified deterministic terms",
+          "provenance_status": "UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close",
+          "raw_reported_p_value": 2.767763248601521e-23,
+          "p_value_relation": "approximate",
+          "adjustment_input_p_value": 2.767763248601521e-23,
+          "holm_adjusted_p_value": 2.767763248601521e-23
+        }
+      ],
+      "limitations": [
+        "correction covers only deterministic-term variants in this archived same-series/test family",
+        "does not cover prior adaptive exploration or unrelated notebook/manual tests"
+      ]
+    },
+    {
+      "family_id": "log_return::KPSS::level stationarity",
+      "series": "log_return",
+      "test": "KPSS",
+      "null_hypothesis": "level stationarity",
+      "adjustment": "Holm-Bonferroni",
+      "hypothesis_count": 1,
+      "unavailable_or_conservative_p_values_counted_as_one": 1,
+      "hypotheses": [
+        {
+          "source_row": 9,
+          "series": "log_return",
+          "test": "KPSS",
+          "deterministic": "c",
+          "role": "primary",
+          "null_hypothesis": "level stationarity",
+          "provenance_status": "UNVERIFIED provenance | TradingView XAUUSD (OANDA-configured) daily close",
+          "raw_reported_p_value": 0.1,
+          "p_value_relation": "greater than reported bound",
+          "adjustment_input_p_value": 1.0,
+          "holm_adjusted_p_value": 1.0
+        }
+      ],
+      "limitations": [
+        "correction covers only deterministic-term variants in this archived same-series/test family",
+        "does not cover prior adaptive exploration or unrelated notebook/manual tests"
+      ]
+    }
+  ]
+}

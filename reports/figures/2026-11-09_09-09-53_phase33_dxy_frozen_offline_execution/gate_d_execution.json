@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "gate": "D",
+  "status": "GATE_D_PASS",
+  "started_utc": "2026-11-09T09:23:13.679534+00:00",
+  "finished_utc": "2026-11-09T09:23:14.573204+00:00",
+  "duration_seconds": 0.8936708330002148,
+  "source_read_only_snapshot": {
+    "database": "quant_warehouse",
+    "snapshot_id": "777:777:",
+    "transaction_started_at": "2026-11-09 09:23:13.772185+00:00",
+    "wall_clock_start": "2026-11-09 09:23:13.772831+00:00",
+    "wall_clock_end": "2026-11-09 09:23:13.810520+00:00",
+    "schema_sha256": "98dc9a2245965bd0b2a8de0f746f959e0e156912a249a99cdaaf37ab35ffdff2",
+    "primary_key": [
+      "symbol",
+      "trade_date"
+    ],
+    "fingerprint": {
+      "row_count": 2514,
+      "first_date": "2016-11-07",
+      "last_date": "2026-11-05",
+      "date_key_sha256": "23a35c2312b96c1e94e9e26b1cd548fb12cb53df7401c0140ba5cd971c93a152",
+      "ordered_close_sha256": "32cda574bf34af05026e2318e423acf863452672c39281c74d9013d13a20f482"
+    },
+    "labels": {
+      "provider_symbol": [
+        "not_supplied"
+      ],
+      "source": [
+        "yfinance"
+      ],
+      "source_exchange": [
+        "not_supplied"
+      ],
+      "source_interval": [
+        "not_supplied"
+      ],
+      "symbol": [
+        "DX-Y.NYB"
+      ]
+    },
+    "checks": {
+      "database": true,
+      "schema": true,
+      "primary_key": true,
+      "row_count": true,
+      "first_date": true,
+      "last_date": true,
+      "date_key_sha256": true,
+      "ordered_close_sha256": true,
+      "labels": true,
+      "repeatable_read": true,
+      "read_only": true,
+      "same_snapshot": true
+    }
+  },
+  "phase32_protocol_bundle_digest_sha256": "06dc10aebe616b05de107130da9c3ded46e11d79f76598d958cc1adf1c4f38d2",
+  "phase32_protocol_lock_sha256": "7771f22463c1f0d4758ae62365ba3254f4cb624c8e3e9c156ea9f21aeed06903",
+  "gate_c_audit_sha256": "50f577f12b7dca819c1a7ea8e2cc3897f5d365567b9538817402f0233237c53c",
+  "gate_c_independent_review_sha256": "2bb186f699e8749e64c8fcb30c4a89b25d787b9d0f7875bcb1f5d7ee7461f807",
+  "model_source_sha256": {
+    "src/quant/models/offline_volatility_training.py": "91073fd32194d48ebf884fc0d74e9c2ddd6759ce0f9e77926321cd24ec440797",
+    "src/quant/models/volatility_baseline.py": "c3dd5075c1b04812c8d2606558a08c256fec6ad8f3effba6ff3e2bb96ae71522",
+    "phase33_execute.py": "09708549dec4131cec56cd00816a849823f4a777c7a889bc63470f5233396146"
+  },
+  "runtime": {
+    "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.9.1"
+  },
+  "config": {
+    "candidate": "Ridge",
+    "alpha_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "baseline": "EWMA 0.94",
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "floor": 1e-12,
+    "ridge_log_forecast_clip": [
+      -27.631021115928547,
+      10.0
+    ],
+    "target_transform": "log(max(y,1e-12))",
+    "fold_transform": "SimpleImputer(median) then StandardScaler, each fit through select_and_fit_outer_fold on fold training rows only",
+    "bootstrap_rng_order": "one shared default_rng(2701), horizons 1/5/20 then folds 1/2/3",
+    "quantile_method": "linear"
+  },
+  "fit_counts": {
+    "ridge_total": 99,
+    "ridge_inner": 90,
+    "ridge_outer": 9,
+    "ewma_fit": 0
+  },
+  "forecast_rows": 3727,
+  "distinct_pair_keys": 3727,
+  "failed_attempts": [
+    "Gate C contract validator attempt 1 failed due a validator bug; preserved as gate_c_attempt_log.json; no model was fit; corrected validator produced identical feature/target hashes and exact frozen fold match."
+  ],
+  "postgresql_writes": 0,
+  "provider_fetches": 0,
+  "ledger_open_or_write": false,
+  "protected_holdout_labels_accessed": false,
+  "source_rows_persisted": false,
+  "training_or_validation_targets_in_paired_table": true,
+  "executed_code_artifact": "phase33_execute_attempt1_with_finalizer_bug.py",
+  "executed_code_sha256": "09708549dec4131cec56cd00816a849823f4a777c7a889bc63470f5233396146",
+  "postrun_finalizer_code": "finalize_gate_e.py",
+  "postrun_finalizer_sha256": "46be78e830e8a7c95453092cf2893dd6ba2cd72947a786f594b310220ec17ca9",
+  "postrun_finalization_failure": "KeyError: mean_paired_delta; preserved in phase33_execution_attempt_log.json; fixed by a no-refit arithmetic summary from saved outputs."
+}

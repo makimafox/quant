@@ -1,0 +1,13 @@
+{
+  "amendment": "A1",
+  "change": "map median quantile key in target descriptive figure; no query, target, summary, gating, or interpretation change.",
+  "created_before_rerun": "2026-11-08T16:51:45.163641+07:00",
+  "issue": "first audit completed aggregate extraction and wrote JSON, then plotting failed because plot requested p50 while summary uses median.",
+  "parent_contract": "descriptive_audit_contract.json",
+  "parent_contract_sha256": "db74fcf0e1e852112bd6cade94ae7742ee214f7a949c1d42d7bad80e67d468ba",
+  "phase": "20",
+  "rerun_policy": "preserve failed partial data_audit directory; execute corrected runner into a new data_audit_retry_01 directory; verify snapshot hash before interpreting outputs.",
+  "result_scope": "descriptive capability/target feasibility only; no model fitting or feature/model selection",
+  "runner_path": "src/quant/eda/phase20_research_reset.py",
+  "runner_sha256": "dabfe78708bb23326eaa4a16714c06ff468f9ad8501fa21b09bff55121055c10"
+}

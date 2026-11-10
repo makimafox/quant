@@ -1,0 +1,22 @@
+{
+  "cli_help": {
+    "command": "PYTHONPATH=src ./.venv/bin/python -m quant.eda.multi_asset_forward_cli --help",
+    "result": "PASS"
+  },
+  "compileall": {
+    "command": "PYTHONPATH=src ./.venv/bin/python -m compileall -q src/quant",
+    "result": "PASS"
+  },
+  "diff_check": {
+    "command": "git diff --check",
+    "result": "PASS"
+  },
+  "full_suite": {
+    "command": "PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests -q",
+    "result": "PASS",
+    "skipped": 1,
+    "tests_run": 521
+  },
+  "live_database_write_tested": false,
+  "provider_fetch_executed": false
+}

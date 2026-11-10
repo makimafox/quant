@@ -1,0 +1,3903 @@
+{
+  "schema_version": "phase27-feature-contracts-v1",
+  "identity_rule": "complete_contract_sha256 is SHA-256 of canonical sorted-key JSON for all fields excluding that hash; formula_config_sha256 is full-length and stable.",
+  "count": 60,
+  "global_rules": {
+    "predictively_validated": false,
+    "native_index": "Per asset ordered PostgreSQL trade_date rows; horizon counts rows, not calendar days.",
+    "same_date_cross_asset": "DESCRIPTIVE_ONLY unless independent known-at clocks pass.",
+    "fit_parameters": "Only within future training partitions; deterministic trailing formulas have no fitted global state.",
+    "comparability": "Same asset, target definition, horizon, origin/target-end keys, and sample; finite paired values. Constant or undefined comparisons => NOT_COMPARABLE."
+  },
+  "contracts": [
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "elapsed_calendar_days_since_prior_bar",
+      "source_feature_ids": [
+        "elapsed_calendar_days_since_prior_bar"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "(decision_time_t - decision_time_{t-1}) in calendar days",
+      "formula_config_sha256": "e80e5d9d59f344a6f9df4b52bc84be0752809121ce93015828a11eda6a52cf38",
+      "feature_type": "numeric_scalar",
+      "units": "calendar days",
+      "source_table": "market_prices",
+      "source_fields": [
+        "decision_time"
+      ],
+      "lineage": [
+        "decision_time"
+      ],
+      "historically_evaluated_assets": [],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 1,
+      "dependency_offsets": [
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          1
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [],
+          "target": "candidate target not frozen"
+        }
+      ],
+      "historical_status": "implementation_only_unverified_or_disabled",
+      "evidence_references": [
+        "src/quant/eda/features/readiness.py",
+        "src/quant/eda/features/registry.py"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "3f64b36b944bc208933124da2661e0a0044c77d77af0def0edea0b9c81845b13"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "weekday_cos",
+      "source_feature_ids": [
+        "weekday_cos"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "cos(2*pi*UTC-index-weekday/7)",
+      "formula_config_sha256": "ce433b370f503fb3977cfc3460495d3cbc096eeb774322f5db4e1cb3afa5b757",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless",
+      "source_table": "market_prices",
+      "source_fields": [
+        "decision_time"
+      ],
+      "lineage": [
+        "decision_time"
+      ],
+      "historically_evaluated_assets": [],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 0,
+      "dependency_offsets": [
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          0
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [],
+          "target": "candidate target not frozen"
+        }
+      ],
+      "historical_status": "implementation_only_unverified_or_disabled",
+      "evidence_references": [
+        "src/quant/eda/features/readiness.py",
+        "src/quant/eda/features/registry.py"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "1c0f3583904914bebe32befdc6aa787890f384767bcd5d7c9a2e99442583055d"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "weekday_sin",
+      "source_feature_ids": [
+        "weekday_sin"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "sin(2*pi*UTC-index-weekday/7)",
+      "formula_config_sha256": "16a404e6a556c69f0051022959db54b414c3afbdb1c9ba9265d70eadafb1dd33",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless",
+      "source_table": "market_prices",
+      "source_fields": [
+        "decision_time"
+      ],
+      "lineage": [
+        "decision_time"
+      ],
+      "historically_evaluated_assets": [],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 0,
+      "dependency_offsets": [
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          0
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [],
+          "target": "candidate target not frozen"
+        }
+      ],
+      "historical_status": "implementation_only_unverified_or_disabled",
+      "evidence_references": [
+        "src/quant/eda/features/readiness.py",
+        "src/quant/eda/features/registry.py"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "907683161949347531ef9dfd8ee262e0ed464b944ceaabfabe64a62aea9daacd"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "cot_vintage_change",
+      "source_feature_ids": [
+        "cot_vintage_change"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "latest available COT vintage change as of decision_time",
+      "formula_config_sha256": "d13e67bf0bd7a7910bed52f313916eb177e91436c7541354e7220bc170c6ec57",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless",
+      "source_table": "cot_positioning",
+      "source_fields": [
+        "report_period",
+        "available_at",
+        "vintage_id",
+        "position"
+      ],
+      "lineage": [
+        "report_period",
+        "available_at",
+        "vintage_id",
+        "position"
+      ],
+      "historically_evaluated_assets": [],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 1,
+      "dependency_offsets": [
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          1
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [],
+          "target": "candidate target not frozen"
+        }
+      ],
+      "historical_status": "implementation_only_unverified_or_disabled",
+      "evidence_references": [
+        "src/quant/eda/features/readiness.py",
+        "src/quant/eda/features/registry.py"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "6afec5e9e1d4b5a7c806e50e6f477af753502782da88caf1e350277089bd910f"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "cross_asset_return_spread",
+      "source_feature_ids": [
+        "cross_asset_return_spread"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "asset_A_return_t-1 - asset_B_return_t-1",
+      "formula_config_sha256": "6e08f14647f8833331c0fdba11d9715630d30d9e1dec8929c7513564f80794c8",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless",
+      "source_table": "market_prices",
+      "source_fields": [
+        "close_A",
+        "close_B",
+        "available_at_A",
+        "available_at_B"
+      ],
+      "lineage": [
+        "close_A",
+        "close_B",
+        "available_at_A",
+        "available_at_B"
+      ],
+      "historically_evaluated_assets": [],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 1,
+      "dependency_offsets": [
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          1
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [],
+          "target": "candidate target not frozen"
+        }
+      ],
+      "historical_status": "implementation_only_unverified_or_disabled",
+      "evidence_references": [
+        "src/quant/eda/features/readiness.py",
+        "src/quant/eda/features/registry.py"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "7d9450a73c5b9bb335a41a62cb88d1f266be04e117ea94317d0204ca7c22fdc1"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "evo_g1_interaction_product_3e5abbabeb46",
+      "source_feature_ids": [
+        "evo_g1_interaction_product_3e5abbabeb46"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "vix_log_return_lag_1 * realized_volatility_20",
+      "formula_config_sha256": "cf85b4c2e789e58cb86418b4796190d09f164e26ee590831f8bee6ddac369b4d",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "^VIX.close",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "^VIX.close",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD",
+        "^VIX"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "strict prior source-native VIX lag was intended; source session availability and alignment are assumed, not verified",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward XAU return / realized volatility"
+        }
+      ],
+      "historical_status": "not_selected_clock_uncertain",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase14.1",
+        "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/multisource_features.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "53543afeb485cba36d2c4e44ea180e8ad60bef3209415973e595747b7432f16a"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "evo_g1_interaction_product_44d9159d2695",
+      "source_feature_ids": [
+        "evo_g1_interaction_product_44d9159d2695"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "vix_log_return_lag_3 * realized_volatility_20",
+      "formula_config_sha256": "3fb75ef60240d89059bb2ccc25aca013c783a9473d3d171888cb9f0f5b7cd90c",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "^VIX.close",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "^VIX.close",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD",
+        "^VIX"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "strict prior source-native VIX lag was intended; source session availability and alignment are assumed, not verified",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward XAU return / realized volatility"
+        }
+      ],
+      "historical_status": "not_selected_clock_uncertain",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase14.1",
+        "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/multisource_features.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "857d3c9c67ba19ff60e522d39d6d6bfdc1a859ffda288f85635f52cf10140727"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "evo_g1_interaction_product_a479a4a475ae",
+      "source_feature_ids": [
+        "evo_g1_interaction_product_a479a4a475ae"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "vix_log_return_lag_2 * realized_volatility_20",
+      "formula_config_sha256": "11a71f1d0c3fb107917cabf78739c7dcbf173be971a5ac85000a6561a219afee",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "^VIX.close",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "^VIX.close",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD",
+        "^VIX"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "strict prior source-native VIX lag was intended; source session availability and alignment are assumed, not verified",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward XAU return / realized volatility"
+        }
+      ],
+      "historical_status": "not_selected_clock_uncertain",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase14.1",
+        "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/multisource_features.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "6390d1570099bc754c04afd7ef75db9364ea311222b1fe37a4f76eb9c4865b63"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "vix_log_return_lag_1",
+      "source_feature_ids": [
+        "vix_log_return_lag_1"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "source_log_return at strict-prior source-native lag 1",
+      "formula_config_sha256": "5ab87331375b4c744502608555f3492f5cb50faa4b686c55b39bd8571e042c0b",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "^VIX.close"
+      ],
+      "lineage": [
+        "^VIX.close",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "^VIX"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "strict prior source-native VIX lag was intended; source session availability and alignment are assumed, not verified",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward XAU return / realized volatility"
+        }
+      ],
+      "historical_status": "not_selected_clock_uncertain",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase14.1",
+        "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/multisource_features.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "3898518b40501c86c290c25ad75d8c6595947740c8a9cdaf879697dbcb3c341d"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "vix_log_return_lag_2",
+      "source_feature_ids": [
+        "vix_log_return_lag_2"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "source_log_return at strict-prior source-native lag 2",
+      "formula_config_sha256": "50e7b2902044cd8a853829a84acddf1bc1e214091ea182f1142096ebaba7771c",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "^VIX.close"
+      ],
+      "lineage": [
+        "^VIX.close",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "^VIX"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "strict prior source-native VIX lag was intended; source session availability and alignment are assumed, not verified",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward XAU return / realized volatility"
+        }
+      ],
+      "historical_status": "not_selected_clock_uncertain",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase14.1",
+        "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/multisource_features.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "15a31ea617fc8f30560a464bef6128446a9270c7651fa0be71ec864b0394e5c7"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "vix_log_return_lag_3",
+      "source_feature_ids": [
+        "vix_log_return_lag_3"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "source_log_return at strict-prior source-native lag 3",
+      "formula_config_sha256": "73d1294b59cdb3f501815b66d8fa5e54d5bbbd4c11f6cd825e06c2268e871204",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "^VIX.close"
+      ],
+      "lineage": [
+        "^VIX.close",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "^VIX"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "strict prior source-native VIX lag was intended; source session availability and alignment are assumed, not verified",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward XAU return / realized volatility"
+        }
+      ],
+      "historical_status": "not_selected_clock_uncertain",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase14.1",
+        "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/multisource_features.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "d2fe5b5e9d2a1b7c5ab3d0bf60fa75f3cf8e26b66599a371b80772dae9f30a3d"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "downside_share20",
+      "source_feature_ids": [
+        "downside_share20"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "sum(r_i^2 for r_i<0, i=t-19..t) / sum(r_i^2, i=t-19..t)",
+      "formula_config_sha256": "5f4df7fd0682f520294f162cc60053887bd16cd95b2bf1fc62f3552cbeb11120",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "returns through t; label begins at t+1; actual after-close availability assumed",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            5
+          ],
+          "target": "binary future high-risk state over next 5 observations"
+        }
+      ],
+      "historical_status": "inconclusive",
+      "evidence_references": [
+        "EDA/Final_Report/Phase16_Research_Synthesis.md",
+        "EDA_MISSION.md:Phase15 risk-state",
+        "src/quant/eda/phase15_risk_state.py"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase15_risk_state.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "34fb07be988923fecf0d69b1d313fdcbe9468776bdbe5900acbfc2e49bd50b0d"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "downside_body_range",
+      "source_feature_ids": [
+        "downside_body_range"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "max(-b_t,0)*q_t",
+      "formula_config_sha256": "65d4adb0523d4ad2a9c733fb01d2562a5e733738564f027fd36dc6594c8c4200",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 0,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "candidate source bar t assumed complete before origin; native daily date semantics unauthenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "tested_negative_no_continuation",
+      "evidence_references": [
+        "EDA/Final_Report/Phase19_5_Gate_Repair_Replay.md",
+        "EDA/Final_Report/Phase19_6_Failure_Attribution.md",
+        "reports/figures/2026-11-08_12-42-44_phase19_2_evolution/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase19_2_feature_evolution.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "3771dc45c8c5487b68be2ce6e8e3b90a3eac4e50f0941276e3eddf4c691f6e8d"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "downside_body_range_mean5",
+      "source_feature_ids": [
+        "downside_body_range_mean5"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "mean(downside_body_range[t-4:t])",
+      "formula_config_sha256": "d9cef9c75eb30a7c347b60f3a40e00ff406e15795026e399157f3f7a8c198791",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 4,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "candidate source bar t assumed complete before origin; native daily date semantics unauthenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "generated_not_empirically_scored",
+      "evidence_references": [
+        "EDA/Final_Report/Phase19_5_Gate_Repair_Replay.md",
+        "EDA/Final_Report/Phase19_6_Failure_Attribution.md",
+        "reports/figures/2026-11-08_12-42-44_phase19_2_evolution/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase19_2_feature_evolution.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "ce1119034bcd0616992d8bfae54e94f72335f5480635ddb5ead74f6c7a034586"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "downside_body_range_share5",
+      "source_feature_ids": [
+        "downside_body_range_share5"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "sum(downside_body_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "formula_config_sha256": "7d5079d35d9bb911199afbd6d80f0ecd77968dad578ad53f077fb6a520763608",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 4,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "candidate source bar t assumed complete before origin; native daily date semantics unauthenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "generated_not_empirically_scored",
+      "evidence_references": [
+        "EDA/Final_Report/Phase19_5_Gate_Repair_Replay.md",
+        "EDA/Final_Report/Phase19_6_Failure_Attribution.md",
+        "reports/figures/2026-11-08_12-42-44_phase19_2_evolution/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase19_2_feature_evolution.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "eccd0c3db665d787e99541f59835ae18c91fbf305a895661c7d7c9144ab3a21e"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "downside_gap_range",
+      "source_feature_ids": [
+        "downside_gap_range"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "max(-g_t,0)*q_t",
+      "formula_config_sha256": "1b727cd5dacd8d3da000f6c353f3970d131e4dc7a9c439880f0d4fcfa8dbae25",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 0,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "candidate source bar t assumed complete before origin; native daily date semantics unauthenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "tested_negative_no_continuation",
+      "evidence_references": [
+        "EDA/Final_Report/Phase19_5_Gate_Repair_Replay.md",
+        "EDA/Final_Report/Phase19_6_Failure_Attribution.md",
+        "reports/figures/2026-11-08_12-42-44_phase19_2_evolution/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase19_2_feature_evolution.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "4f42791f03009c1e197a41fd93994531da6587db363b5dcdb8fc779683157ef8"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "downside_gap_range_mean5",
+      "source_feature_ids": [
+        "downside_gap_range_mean5"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "mean(downside_gap_range[t-4:t])",
+      "formula_config_sha256": "6306085e56c00dc1f897d5b094e48a919a02b6304a5f3d7de09fa0e4d7b6f4e0",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 4,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "candidate source bar t assumed complete before origin; native daily date semantics unauthenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "generated_not_empirically_scored",
+      "evidence_references": [
+        "EDA/Final_Report/Phase19_5_Gate_Repair_Replay.md",
+        "EDA/Final_Report/Phase19_6_Failure_Attribution.md",
+        "reports/figures/2026-11-08_12-42-44_phase19_2_evolution/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase19_2_feature_evolution.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "151d8bc236301ad85a6c2d1ee3a629e34066747dff918d23264a5a59e68fbad2"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "downside_gap_range_share5",
+      "source_feature_ids": [
+        "downside_gap_range_share5"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "sum(downside_gap_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "formula_config_sha256": "2d9e176677e13ef4c545081c69a3093bfc3e3424ca0f078265caf4825e5b209b",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 4,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "candidate source bar t assumed complete before origin; native daily date semantics unauthenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "generated_not_empirically_scored",
+      "evidence_references": [
+        "EDA/Final_Report/Phase19_5_Gate_Repair_Replay.md",
+        "EDA/Final_Report/Phase19_6_Failure_Attribution.md",
+        "reports/figures/2026-11-08_12-42-44_phase19_2_evolution/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase19_2_feature_evolution.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "38cd6b691630374e27a226ada4581a6a22c04466efd149f45dc35fa2172591c4"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "downside_gap_sq",
+      "source_feature_ids": [
+        "downside_gap_sq"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "max(-g_t,0)^2",
+      "formula_config_sha256": "7cf9d543a4f2aaadcc1bc3bdf0e5e74a36f779296520683d937b635fa20e0e29",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 0,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "candidate source bar t assumed complete before origin; native daily date semantics unauthenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "tested_negative_no_continuation",
+      "evidence_references": [
+        "EDA/Final_Report/Phase19_5_Gate_Repair_Replay.md",
+        "EDA/Final_Report/Phase19_6_Failure_Attribution.md",
+        "reports/figures/2026-11-08_12-42-44_phase19_2_evolution/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase19_2_feature_evolution.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "c2bc7aa69b3e2e86e21d6f4dbce87b5fbb56da343b344df7ffa2712c37f4b1c1"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "downside_gap_sq_mean5",
+      "source_feature_ids": [
+        "downside_gap_sq_mean5"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "mean(downside_gap_sq[t-4:t])",
+      "formula_config_sha256": "19653dc4bb95e385a388e4acbd388e02aaa38d9ccb8d171e173d37e96c122c08",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 4,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "candidate source bar t assumed complete before origin; native daily date semantics unauthenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "generated_not_empirically_scored",
+      "evidence_references": [
+        "EDA/Final_Report/Phase19_5_Gate_Repair_Replay.md",
+        "EDA/Final_Report/Phase19_6_Failure_Attribution.md",
+        "reports/figures/2026-11-08_12-42-44_phase19_2_evolution/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase19_2_feature_evolution.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "8937e279303ebeaa2f16cb5f00392c780da350a61b648820828b582b2f3bf4fd"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "downside_gap_sq_share5",
+      "source_feature_ids": [
+        "downside_gap_sq_share5"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "sum(downside_gap_sq[t-4:t])/(sum(r^2[t-4:t])+epsilon)",
+      "formula_config_sha256": "b00b2e572fc5bf976b05b7b9f632fea29d9d9e4352b1205092d25a41111ed084",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 4,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "candidate source bar t assumed complete before origin; native daily date semantics unauthenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "generated_not_empirically_scored",
+      "evidence_references": [
+        "EDA/Final_Report/Phase19_5_Gate_Repair_Replay.md",
+        "EDA/Final_Report/Phase19_6_Failure_Attribution.md",
+        "reports/figures/2026-11-08_12-42-44_phase19_2_evolution/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase19_2_feature_evolution.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "45bfb19fa9c8de16591e13cb9d6c1813bb34cc6bd8e75c5c90e6ce074d4f7ebc"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "macro_release_value",
+      "source_feature_ids": [
+        "macro_release_value"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "latest first-release macro vintage available by decision_time",
+      "formula_config_sha256": "c3541abf1c8c94bd7c6a7ac9a6c127e08e8c88805912f24327c08151185ede25",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless",
+      "source_table": "macro_indicators",
+      "source_fields": [
+        "release_time",
+        "available_at",
+        "vintage_id",
+        "value"
+      ],
+      "lineage": [
+        "release_time",
+        "available_at",
+        "vintage_id",
+        "value"
+      ],
+      "historically_evaluated_assets": [],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 1,
+      "dependency_offsets": [
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          1
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [],
+          "target": "candidate target not frozen"
+        }
+      ],
+      "historical_status": "implementation_only_unverified_or_disabled",
+      "evidence_references": [
+        "src/quant/eda/features/readiness.py",
+        "src/quant/eda/features/registry.py"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "4b2f25043c6572afa82b0b733552b6d8fdcc88e7dc30e9019aa6d78f500b3b2b"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "evo_g1_normalized_momentum_76e143d640ba",
+      "source_feature_ids": [
+        "evo_g1_normalized_momentum_76e143d640ba"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "log(close_t / close_t-20) / sqrt(mean(r_i^2, i=t-59..t)); r_i=log(close_i/close_i-1)",
+      "formula_config_sha256": "594fb7c08073920c2760521cbe3c6b6b2e3ab9498049dff7148045172ce645a4",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": null,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin-t causal window; historical availability is assumed",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "redundant_or_pruned",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase11",
+        "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/protocol.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase11_run.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "5f8f3b9fdf670b3265e8efdfda917f1b2fce152695d72cb8a5130001842d803b"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "evo_g1_normalized_momentum_92eaa534691a",
+      "source_feature_ids": [
+        "evo_g1_normalized_momentum_92eaa534691a"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "log(close_t / close_t-10) / sqrt(mean(r_i^2, i=t-39..t)); r_i=log(close_i/close_i-1)",
+      "formula_config_sha256": "b96184f742daae61e1811da083374ad783af11c48d31cd8932dd13ffbcb2895e",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": null,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin-t causal window; historical availability is assumed",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase11",
+        "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/protocol.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase11_run.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "c3af3c9d5ba2296462abc974d704839f995ed808138e3c478a5bb05779df5cfb"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "evo_g1_normalized_momentum_bfcab62b2ef7",
+      "source_feature_ids": [
+        "evo_g1_normalized_momentum_bfcab62b2ef7"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "log(close_t / close_t-5) / sqrt(mean(r_i^2, i=t-19..t)); r_i=log(close_i/close_i-1)",
+      "formula_config_sha256": "04c3c8c9f2c74a283f9d84af135ed19b1dbd72f423a25b47283a9974c66809c4",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": null,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin-t causal window; historical availability is assumed",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "redundant_or_pruned",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase11",
+        "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/protocol.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase11_run.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "d954461a356a66b54e12ac85e3b8bff61463468cc2ba59d826be9caff78a001e"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "source_feature_ids": [
+        "evo_g1_lagged_ohlc_body_e893b4b4027e"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "log(close[t-1] / open[t-1])",
+      "formula_config_sha256": "668513b11487c58e8b5567e4dc94d70e6c77cf11e12e170df7bba8b360e967b2",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "uses lagged completed OHLC rows; bar clock unverified",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close return"
+        },
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward realized volatility"
+        }
+      ],
+      "historical_status": "inconclusive_or_redundant",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase12",
+        "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/frozen_protocol.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase12_run.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "7ffe9fbea7bf43b1abf7926a81ec9f79967cfa8d8edcf287bd76840811da10cd"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "source_feature_ids": [
+        "evo_g1_lagged_parkinson_volatility_129068e79df8"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "sqrt(mean(log(high[i]/low[i])**2, i=t-20..t-1)/(4*ln(2)))",
+      "formula_config_sha256": "8f86018354f1aadbec68f3117fece1571955eb624e7bc41e6e1983a745817edd",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "uses lagged completed OHLC rows; bar clock unverified",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close return"
+        },
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward realized volatility"
+        }
+      ],
+      "historical_status": "inconclusive_or_redundant",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase12",
+        "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/frozen_protocol.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase12_run.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "4556652184ef1a5b42fd5b9f71dc57c721805e5c25e61886976c18a6cbc6890b"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "garman_klass_variance",
+      "source_feature_ids": [
+        "garman_klass_variance"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "0.5*log(H[t]/L[t])^2-(2*log(2)-1)*log(C[t]/O[t])^2",
+      "formula_config_sha256": "aae4e34b7b830375f2e2a34a785674552bc18304f9dac385863294036ef43530",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin t; target starts t+1 under assumed after-close timing; source completion not authenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "tested_in_model_panel_no_individual_selection",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase15.3",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase15_3_fair_cutoff.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "121e87c9c70c6f4704d3356788ceb625a5b1a81ece78a359851f1a9f25411842"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "log_body",
+      "source_feature_ids": [
+        "log_body"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "log(C[t]/O[t])",
+      "formula_config_sha256": "ac7fb3f8e5f95f8adb2241f733382a611577678000793a10befbba602f764659",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin t; target starts t+1 under assumed after-close timing; source completion not authenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "tested_in_model_panel_no_individual_selection",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase15.3",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase15_3_fair_cutoff.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "a5403c3096a7ca24ed540a45866c08e555d5e16321b1b4a1994d9571f03c7f94"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "log_gap",
+      "source_feature_ids": [
+        "log_gap"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "log(O[t]/C[t-1])",
+      "formula_config_sha256": "e9e657462da349b667ceec9ac8d729f51054980507234615c4abf2d99b9df125",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin t; target starts t+1 under assumed after-close timing; source completion not authenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "tested_in_model_panel_no_individual_selection",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase15.3",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase15_3_fair_cutoff.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "78a4f4df23e62f6564cad045c628cf067bab22c1de2302fe5fe98279e6f3558a"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "log_range",
+      "source_feature_ids": [
+        "log_range"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "log(H[t]/L[t])",
+      "formula_config_sha256": "33d26b8c2527054f78749d89784f1ccb01b78a2ad76744f4c63725d151f77876",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin t; target starts t+1 under assumed after-close timing; source completion not authenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "tested_in_model_panel_no_individual_selection",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase15.3",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase15_3_fair_cutoff.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "905733ca2bb62a99122d8b21d14a6c107f9b07420b269c5e6f5a2305b61a6f95"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "parkinson_variance",
+      "source_feature_ids": [
+        "parkinson_variance"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "log(H[t]/L[t])^2/(4*log(2))",
+      "formula_config_sha256": "d8548fe140a2ddb244865733c7af94ed705049f9fc8caa5a3d1d3520d32bac63",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin t; target starts t+1 under assumed after-close timing; source completion not authenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "tested_in_model_panel_no_individual_selection",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase15.3",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase15_3_fair_cutoff.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "2fe58d0bddcebf68ee5d52f900d5d0566381107993afee6aea62d890a7bf565d"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "rogers_satchell_variance",
+      "source_feature_ids": [
+        "rogers_satchell_variance"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "log(H[t]/C[t])*log(H[t]/O[t])+log(L[t]/C[t])*log(L[t]/O[t])",
+      "formula_config_sha256": "9fac737149f924fc60051291ac3f33667e39c0a175a829b8ae82e8bddf15fc28",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.open",
+        "XAUUSD.high",
+        "XAUUSD.low",
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin t; target starts t+1 under assumed after-close timing; source completion not authenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "tested_in_model_panel_no_individual_selection",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase15.3",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase15_3_fair_cutoff.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "9312b7ae48cb0c54c58b399a1d46dcc389e21df72bfa71b85509f95551dd7f90"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "return_autocorr_20",
+      "source_feature_ids": [
+        "return_autocorr_20"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "Pearson correlation of adjacent returns within the 20 strictly prior log returns (19 adjacent pairs)",
+      "formula_config_sha256": "f4128793fdf0e449fe2fa7a719e910702eaa5ab7d049fe4c1c3ecf0c9dd592b7",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "warmup remains missing; zero-variance return pairs yield undefined correlation/missing, not r=1; nonfinite outputs rejected",
+      "availability_cutoff_rule": "uses only 20 strictly prior log returns; actual bar availability remains unverified",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "deterministic transform; any future fitted downstream transform must be training-fold-local",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "tested_inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase9 feature history, line 721",
+        "src/quant/eda/pipeline.py:963",
+        "tests/eda/test_pipeline.py:906"
+      ],
+      "code_paths": [
+        "src/quant/eda/pipeline.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "8676ac716c909b8735ffa3676d67e857b05e191f0b78fee9d3b488a7cd3fa63a"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "absolute_return_q95_60",
+      "source_feature_ids": [
+        "absolute_return_q95_60"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "quantile(abs(log_return_1), 0.95, trailing 60)",
+      "formula_config_sha256": "72e6c7110b029bdc3679f310ae3610cfe733313a6eaaec67ce42ae393526e1cc",
+      "feature_type": "numeric_scalar",
+      "units": "log return",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 60,
+      "dependency_offsets": [
+        -60,
+        -59,
+        -58,
+        -57,
+        -56,
+        -55,
+        -54,
+        -53,
+        -52,
+        -51,
+        -50,
+        -49,
+        -48,
+        -47,
+        -46,
+        -45,
+        -44,
+        -43,
+        -42,
+        -41,
+        -40,
+        -39,
+        -38,
+        -37,
+        -36,
+        -35,
+        -34,
+        -33,
+        -32,
+        -31,
+        -30,
+        -29,
+        -28,
+        -27,
+        -26,
+        -25,
+        -24,
+        -23,
+        -22,
+        -21,
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          60
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "tested_inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase9/Phase10",
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.json",
+        "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "ac3a21aabd07fdb5c4e1e409ee04aa05255b045a4d4a310a241336183e75dd5c"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "downside_semivolatility_20",
+      "source_feature_ids": [
+        "downside_semivolatility_20"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "sqrt(mean(min(log_return_1, 0)^2, trailing 20))",
+      "formula_config_sha256": "42795b20499c7bd9b234b50bad99dfaa563fc6c7d06f6c0015638923f6c4a5f4",
+      "feature_type": "numeric_scalar",
+      "units": "log return",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": [
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          20
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "tested_inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase9/Phase10",
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.json",
+        "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "0ebcb7f32ded4bcabc2872357faf162079da02737c883ab6556ae6a9d7dbc615"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "drawdown_20",
+      "source_feature_ids": [
+        "drawdown_20"
+      ],
+      "semantic_version": "1.0.1",
+      "formula": "close_t / max(close[t-19:t]) - 1",
+      "formula_config_sha256": "2131eb169a1aa7522dff397112dcc12f0383379f2bdabf0312a20076926ba2e6",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": [
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          20
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "tested_inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase9/Phase10",
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.json",
+        "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "62cbedca65dd36ddb33f93871748f4185aab0b6e7f1f6c370826679954fbdbe8"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "log_return_1",
+      "source_feature_ids": [
+        "log_return_1"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "log(close_t / close_{t-1})",
+      "formula_config_sha256": "54834088daf5554f0a2a117896c65aae2aa71e49b4387f978c84bdde270734e5",
+      "feature_type": "numeric_scalar",
+      "units": "log return",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 1,
+      "dependency_offsets": [
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lag_rows": [
+          1
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "tested_inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase9/Phase10",
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.json",
+        "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "60a30f3fb8165c4a720cdd1b4b8a30a795d3dfc4b65072aaf9d7396223cd1e8a"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "log_return_5",
+      "source_feature_ids": [
+        "log_return_5"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "log(close_t / close_{t-5})",
+      "formula_config_sha256": "9f76c4e8ab0ef8b4d4bae0db01d6d62c26d66e434d82c0edd777f4ddab1ec448",
+      "feature_type": "numeric_scalar",
+      "units": "log return",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 5,
+      "dependency_offsets": [
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lag_rows": [
+          5
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "tested_inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase9/Phase10",
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.json",
+        "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "80f08bd7474503e0bfabfe248ebbfb0214ba82db65008e4a766ef6a78117f0c1"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "momentum_20",
+      "source_feature_ids": [
+        "momentum_20"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "close_t / close_{t-20} - 1",
+      "formula_config_sha256": "5ba8191a56963e217d1f6392f4e89f83852ec35380f5674b73fce4e6e9c067da",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": [
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          20
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "tested_inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase9/Phase10",
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.json",
+        "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "2a823db9538e2dd0359dd9346c314fac7ef8100774e2ec1e87b88d5d18f75728"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "realized_volatility_20",
+      "source_feature_ids": [
+        "realized_volatility_20"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "sqrt(sum(log_return_1^2, trailing 20))",
+      "formula_config_sha256": "7085ab41d6ab4875338a5cd99fe5acf492dbff1428325c3051c3e4d83cfc2086",
+      "feature_type": "numeric_scalar",
+      "units": "log return",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": [
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          20
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward XAU return / realized volatility"
+        },
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "tested_inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase14.1",
+        "EDA_MISSION.md:Phase9/Phase10",
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.json",
+        "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json",
+        "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "6a28ae0f2393b1cef2b95641e6afc5c4601b94bcfb4820edc80c41a42583b1ae"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "return_autocorrelation_1_60",
+      "source_feature_ids": [
+        "return_autocorrelation_1_60"
+      ],
+      "semantic_version": "1.0.1",
+      "formula": "lag-1 autocorrelation of log_return_1 over trailing 60 returns [t-59:t]",
+      "formula_config_sha256": "b4dbdbdcd271873f0d994859eb5ad6f73f189e6099bcc5e47860e20afee7fd53",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 60,
+      "dependency_offsets": [
+        -60,
+        -59,
+        -58,
+        -57,
+        -56,
+        -55,
+        -54,
+        -53,
+        -52,
+        -51,
+        -50,
+        -49,
+        -48,
+        -47,
+        -46,
+        -45,
+        -44,
+        -43,
+        -42,
+        -41,
+        -40,
+        -39,
+        -38,
+        -37,
+        -36,
+        -35,
+        -34,
+        -33,
+        -32,
+        -31,
+        -30,
+        -29,
+        -28,
+        -27,
+        -26,
+        -25,
+        -24,
+        -23,
+        -22,
+        -21,
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "autocorrelation_lag_rows": [
+          1
+        ],
+        "window_rows": [
+          60
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "tested_inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase9/Phase10",
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.json",
+        "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "5d4cce391cb6fd93349dd64904a7c14596b39fe61a9a457ac36b81eafd7dbd27"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "return_excess_kurtosis_60",
+      "source_feature_ids": [
+        "return_excess_kurtosis_60"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "Fisher excess kurtosis(log_return_1, trailing 60)",
+      "formula_config_sha256": "0df4ef79ca488a3bcf9735677913ce1602b469dd664e15d6f2312dd4b81f77a3",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 60,
+      "dependency_offsets": [
+        -60,
+        -59,
+        -58,
+        -57,
+        -56,
+        -55,
+        -54,
+        -53,
+        -52,
+        -51,
+        -50,
+        -49,
+        -48,
+        -47,
+        -46,
+        -45,
+        -44,
+        -43,
+        -42,
+        -41,
+        -40,
+        -39,
+        -38,
+        -37,
+        -36,
+        -35,
+        -34,
+        -33,
+        -32,
+        -31,
+        -30,
+        -29,
+        -28,
+        -27,
+        -26,
+        -25,
+        -24,
+        -23,
+        -22,
+        -21,
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          60
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "tested_inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase9/Phase10",
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.json",
+        "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "82ae98e4a872bb50b02696169c29964745af06f558dd5a772fb1646a11593faa"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "return_skew_60",
+      "source_feature_ids": [
+        "return_skew_60"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "sample_skew(log_return_1, trailing 60)",
+      "formula_config_sha256": "5008b8dc78c391e97197a7968bf2324ed4046793c87c5d355d8eab7633963b63",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 60,
+      "dependency_offsets": [
+        -60,
+        -59,
+        -58,
+        -57,
+        -56,
+        -55,
+        -54,
+        -53,
+        -52,
+        -51,
+        -50,
+        -49,
+        -48,
+        -47,
+        -46,
+        -45,
+        -44,
+        -43,
+        -42,
+        -41,
+        -40,
+        -39,
+        -38,
+        -37,
+        -36,
+        -35,
+        -34,
+        -33,
+        -32,
+        -31,
+        -30,
+        -29,
+        -28,
+        -27,
+        -26,
+        -25,
+        -24,
+        -23,
+        -22,
+        -21,
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          60
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "tested_inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase9/Phase10",
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.json",
+        "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "966bce0713c1c9321ca433f7a9db290c9437f6005475db176025a187ff8ef5f2"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "return_zscore_20",
+      "source_feature_ids": [
+        "return_zscore_20"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "(log_return_1_t - trailing_mean_20) / trailing_std_20",
+      "formula_config_sha256": "9e9d92352c53680fa40a45f627372087ffda07dcf9efd218c6fa9c008abdabf8",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": [
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          20
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "tested_inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase9/Phase10",
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.json",
+        "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "978d7f39255dc4061433dbe18ec040a7cde67a8d648dd4290cfb46482f4963ac"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "sma_gap_20",
+      "source_feature_ids": [
+        "sma_gap_20"
+      ],
+      "semantic_version": "1.0.1",
+      "formula": "close_t / mean(close[t-19:t]) - 1",
+      "formula_config_sha256": "e367ba71b57edf5e25d032dec3cba3e54bee543dc4c528fb8776009c216370ec",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": [
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          20
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "tested_inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase9/Phase10",
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.json",
+        "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "c7e1f146d8886026a67b246f059d31e91040a98b53d0a19da4e6f61250a95190"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "variance_ratio_5_60",
+      "source_feature_ids": [
+        "variance_ratio_5_60"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "var(sum(log_return_1 over 5), trailing 60) / (5 * var(log_return_1, trailing 60))",
+      "formula_config_sha256": "012439c7a87088d0cbada49b4d542fd97fbc5c7b2ca2368a1fe0b2f72cd4bfa6",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 64,
+      "dependency_offsets": [
+        -64,
+        -63,
+        -62,
+        -61,
+        -60,
+        -59,
+        -58,
+        -57,
+        -56,
+        -55,
+        -54,
+        -53,
+        -52,
+        -51,
+        -50,
+        -49,
+        -48,
+        -47,
+        -46,
+        -45,
+        -44,
+        -43,
+        -42,
+        -41,
+        -40,
+        -39,
+        -38,
+        -37,
+        -36,
+        -35,
+        -34,
+        -33,
+        -32,
+        -31,
+        -30,
+        -29,
+        -28,
+        -27,
+        -26,
+        -25,
+        -24,
+        -23,
+        -22,
+        -21,
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "aggregation_rows": [
+          5
+        ],
+        "variance_window_rows": [
+          60
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "tested_inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase9/Phase10",
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.json",
+        "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "2930e73c9077cce87ebe68b982a7f235195923369e23c04272a901a18183cef5"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "volatility_regime_ratio_20_60",
+      "source_feature_ids": [
+        "volatility_regime_ratio_20_60"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "sqrt(mean(log_return_1^2, trailing 20)) / sqrt(mean(log_return_1^2, trailing 60))",
+      "formula_config_sha256": "7b22a1683e971f049230be5353423405d54e1feb54ac0989a349388c9d49cc87",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless volatility ratio",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 60,
+      "dependency_offsets": [
+        -60,
+        -59,
+        -58,
+        -57,
+        -56,
+        -55,
+        -54,
+        -53,
+        -52,
+        -51,
+        -50,
+        -49,
+        -48,
+        -47,
+        -46,
+        -45,
+        -44,
+        -43,
+        -42,
+        -41,
+        -40,
+        -39,
+        -38,
+        -37,
+        -36,
+        -35,
+        -34,
+        -33,
+        -32,
+        -31,
+        -30,
+        -29,
+        -28,
+        -27,
+        -26,
+        -25,
+        -24,
+        -23,
+        -22,
+        -21,
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "short_window_rows": [
+          20
+        ],
+        "long_window_rows": [
+          60
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "tested_inconclusive",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase9/Phase10",
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.json",
+        "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "745aad9c9072ecf913cd79b9460949dafa8613b7490b218711735fcc11b1be2d"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "ema_gap_20",
+      "source_feature_ids": [
+        "ema_gap_20"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "close_t / EMA_20(close)_t - 1",
+      "formula_config_sha256": "4415188b422afdab4f3abf4a2790c7e45477690c5e1d12be1a637bd78f7c9925",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless",
+      "source_table": "market_prices",
+      "source_fields": [
+        "close"
+      ],
+      "lineage": [
+        "close"
+      ],
+      "historically_evaluated_assets": [],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": null,
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          20
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [],
+          "target": "candidate target not frozen"
+        }
+      ],
+      "historical_status": "implementation_only_unverified_or_disabled",
+      "evidence_references": [
+        "src/quant/eda/features/readiness.py",
+        "src/quant/eda/features/registry.py"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "ace56c622d9c8f1d165ac083e075f00c7caf467d857f0601299f5462047307a9"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "ewma_volatility_20",
+      "source_feature_ids": [
+        "ewma_volatility_20"
+      ],
+      "semantic_version": "1.0.0",
+      "formula": "sqrt(EWMA(log_return_1^2, span=20, adjust=False))",
+      "formula_config_sha256": "bbbef05382bd96d2a1c14b319714c629d0c64c7bf19500db6295b638bc71406b",
+      "feature_type": "numeric_scalar",
+      "units": "log return",
+      "source_table": "market_prices",
+      "source_fields": [
+        "close"
+      ],
+      "lineage": [
+        "close"
+      ],
+      "historically_evaluated_assets": [],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": null,
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          20
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [],
+          "target": "candidate target not frozen"
+        }
+      ],
+      "historical_status": "implementation_only_unverified_or_disabled",
+      "evidence_references": [
+        "src/quant/eda/features/readiness.py",
+        "src/quant/eda/features/registry.py"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "40d1fc6352b17397963436706caca2d006840256cf527ec7bba0d019ec64b130"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "range_ratio",
+      "source_feature_ids": [
+        "range_ratio"
+      ],
+      "semantic_version": "1.0.1",
+      "formula": "(high_t - low_t) / close_t",
+      "formula_config_sha256": "316f558663adfb51cff9b968eb8da81c66f2b7faab397bf81338856fd6f59e37",
+      "feature_type": "numeric_scalar",
+      "units": "dimensionless",
+      "source_table": "market_prices",
+      "source_fields": [
+        "high",
+        "low",
+        "close"
+      ],
+      "lineage": [
+        "high",
+        "low",
+        "close"
+      ],
+      "historically_evaluated_assets": [],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 1,
+      "dependency_offsets": [
+        0
+      ],
+      "fill_policy": "preserve NaN warmup; no fill",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+      "known_at_status": "ASSUMED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": {
+        "lookback_rows": [
+          1
+        ]
+      },
+      "target_applicability": [
+        {
+          "horizons": [],
+          "target": "candidate target not frozen"
+        }
+      ],
+      "historical_status": "implementation_only_unverified_or_disabled",
+      "evidence_references": [
+        "src/quant/eda/features/readiness.py",
+        "src/quant/eda/features/registry.py"
+      ],
+      "code_paths": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "ba943cd3f8dbfd023434270a6d0f0aba059e1993924a7f7f0e5a382f3ab7557e"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "abs_return",
+      "source_feature_ids": [
+        "abs_return"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "abs(r[t])",
+      "formula_config_sha256": "312e3a7946d5ca6090f0e30013bf01678de1b55bb21a29381052026394c86400",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin t; target starts t+1 under assumed after-close timing; source completion not authenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "tested_in_model_panel_no_individual_selection",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase15.3",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase15_3_fair_cutoff.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "137ceecfe5701b8d5b33b37bf541ffde5596d59c028f7cdb6cd67a7616a9f045"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "squared_return",
+      "source_feature_ids": [
+        "daily_variance_1",
+        "squared_return"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "r[t]^2",
+      "formula_config_sha256": "095dd8e553600db9d685d4f4ca816a3b1fe73aac5a9cf263096a5de9239bcda6",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin t; target starts t+1 under assumed after-close timing; source completion not authenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "tested_in_model_panel_no_individual_selection",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase15.3",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase15_3_fair_cutoff.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "fcfbdc58f069cf2853f211d7a7399f70e6d64b62445213141665839a7bd19012"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "evo_g1_robust_shock_1b51f8d59431",
+      "source_feature_ids": [
+        "evo_g1_robust_shock_1b51f8d59431"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "(r_t - median(r[t-40:t])) / (1.4826 * MAD(r[t-40:t]))",
+      "formula_config_sha256": "f66b13afb76d7ff0ff8d4fe33062a80060e7d4e1e04f318521b9fd871cc6e5fc",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": null,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin-t causal window; historical availability is assumed",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "redundant_or_pruned",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase11",
+        "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/protocol.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase11_run.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "26c6b46d4ec148e4871501d0acebd6afe3471449420e100e1fd8601088cc7f46"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "evo_g1_robust_shock_3e6653e38458",
+      "source_feature_ids": [
+        "evo_g1_robust_shock_3e6653e38458"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "(r_t - median(r[t-60:t])) / (1.4826 * MAD(r[t-60:t]))",
+      "formula_config_sha256": "67fe55597ec35de855587ef09029af48405de72d2c5bb5a50101e9d374ea9abb",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": null,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin-t causal window; historical availability is assumed",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "redundant_or_pruned",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase11",
+        "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/protocol.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase11_run.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "fd2e191de8d232696c5895d0196f1f9483643f8d54b9e0ef08f300d2361a6f01"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "evo_g1_robust_shock_db8e7eec3491",
+      "source_feature_ids": [
+        "evo_g1_robust_shock_db8e7eec3491"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "(r_t - median(r[t-20:t])) / (1.4826 * MAD(r[t-20:t]))",
+      "formula_config_sha256": "1e3d662567a77ab5918823cdba01d9ef579d316ffae0f0179984531d996907e6",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": null,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin-t causal window; historical availability is assumed",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward close-to-close log return"
+        }
+      ],
+      "historical_status": "redundant_or_pruned",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase11",
+        "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/protocol.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase11_run.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "fafde98f09dbce9acedb6ab693fda47e344f89e7fb87ac1e0de8afd51bd3e209"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "ewma_variance_094",
+      "source_feature_ids": [
+        "ewma_variance_094"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "EWMA(r[i]^2, lambda=.94), initialized at first finite r^2 and updated through i=t",
+      "formula_config_sha256": "b8408cdb484d814b51d8ae78c1cbc8160428365c8b4c569300ea26c79fd19817",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin t; target starts t+1 under assumed after-close timing; source completion not authenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "tested_in_model_panel_no_individual_selection",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase15.3",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase15_3_fair_cutoff.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "a42e6c29f46440783d38fc9948231205054c93a8a80585d3fbb558840bb8ea3d"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "realized_variance_20",
+      "source_feature_ids": [
+        "daily_variance_mean_20",
+        "realized_variance_20"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "mean(r[t-19:t]^2)",
+      "formula_config_sha256": "aed05c0d5226a14c253e4cc53157f777af8f8cbaabebdcf9ea3e53f061e22897",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin t; target starts t+1 under assumed after-close timing; source completion not authenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "tested_in_model_panel_no_individual_selection",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase15.3",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase15_3_fair_cutoff.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "c53f9353cbc4eb7225406b0079b6a344dee010ba4b0bdb4d38e15426cf97410a"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "realized_variance_5",
+      "source_feature_ids": [
+        "daily_variance_mean_5",
+        "realized_variance_5"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "mean(r[t-4:t]^2)",
+      "formula_config_sha256": "70e33b95b93676bd1eb464ee37abc0bf3096fcabffce710d916b56105e15ac87",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin t; target starts t+1 under assumed after-close timing; source completion not authenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "tested_in_model_panel_no_individual_selection",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase15.3",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase15_3_fair_cutoff.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "d5e755267a05e183a8950391737a9396f16a273e044d729bfefe8fd946c5757a"
+    },
+    {
+      "contract_schema": "phase27-feature-contract-v1",
+      "feature_id": "volatility_of_variance_20",
+      "source_feature_ids": [
+        "volatility_of_variance_20"
+      ],
+      "semantic_version": "UNVERSIONED_HISTORICAL_DEFINITION",
+      "formula": "population_std(r[t-19:t]^2)",
+      "formula_config_sha256": "beddc4bd1f14e544681557525a569873cb6c143a8b327fcf8294f14f3a9973af",
+      "feature_type": "numeric_scalar",
+      "units": "UNSPECIFIED_IN_HISTORICAL_ARTIFACT",
+      "source_table": "market_prices",
+      "source_fields": [
+        "XAUUSD.close"
+      ],
+      "lineage": [
+        "XAUUSD.close"
+      ],
+      "historically_evaluated_assets": [
+        "XAUUSD"
+      ],
+      "structural_applicability": "own close transforms are mathematically reusable on any positive finite close series; historical evaluation does not transfer across assets",
+      "lookback_native_rows": 20,
+      "dependency_offsets": "See formula/source history; historical exact offset metadata missing where unversioned.",
+      "fill_policy": "preserve missing; no global imputation",
+      "undefined_and_missing_behavior": "preserve warmup as missing; zero denominators/constant-vector statistics are undefined and NOT_COMPARABLE rather than perfect correlation; validate finite values",
+      "availability_cutoff_rule": "origin t; target starts t+1 under assumed after-close timing; source completion not authenticated",
+      "known_at_status": "ASSUMED_OR_UNVERIFIED",
+      "transformation_fit_boundary": "none for deterministic trailing transform; any fitted transform must be fit only on each future training fold",
+      "parameter_grid": "See formula/config hash and evidence refs; no new parameters allowed.",
+      "target_applicability": [
+        {
+          "horizons": [
+            1,
+            5,
+            20
+          ],
+          "target": "forward cumulative realized variance"
+        }
+      ],
+      "historical_status": "tested_in_model_panel_no_individual_selection",
+      "evidence_references": [
+        "EDA_MISSION.md:Phase15.3",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json"
+      ],
+      "code_paths": [
+        "src/quant/eda/phase15_3_fair_cutoff.py"
+      ],
+      "owner": "Phase27 feature readiness audit; original individual owner is not identified in saved protocol/artifact.",
+      "contract_note": "No source/provider timing claim is implied; every feature remains predictively unvalidated.",
+      "complete_contract_sha256": "4c538f3e840dd08aebfdb781f0a0c49951d5a641908cd6abd160e7f2ba480f78"
+    }
+  ]
+}

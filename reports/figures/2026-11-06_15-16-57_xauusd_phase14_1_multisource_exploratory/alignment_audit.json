@@ -1,0 +1,47 @@
+{
+  "assumption": "strict source-date prior; max age four calendar days; source labels are not clocks",
+  "clock_status": "UNKNOWN",
+  "inputs": {
+    "gold": {
+      "date_max": "2024-11-19",
+      "date_min": "2007-07-17",
+      "path": "src/quant/data/raw/XAUUSD_raw.csv",
+      "rows": 4494
+    },
+    "vix": {
+      "date_max": "2024-11-19",
+      "date_min": "1990-01-02",
+      "path": "src/quant/data/raw/VIX_raw.csv",
+      "rows": 8789
+    }
+  },
+  "lags": {
+    "1": {
+      "actual_known_at": "UNKNOWN",
+      "matched_rows": 4493,
+      "max_asof_age_days": 4,
+      "status_counts": {
+        "ASSUMED_AVAILABILITY": 4493,
+        "MISSING_STALE": 1
+      }
+    },
+    "2": {
+      "actual_known_at": "UNKNOWN",
+      "matched_rows": 4227,
+      "max_asof_age_days": 4,
+      "status_counts": {
+        "ASSUMED_AVAILABILITY": 4227,
+        "MISSING_STALE": 267
+      }
+    },
+    "3": {
+      "actual_known_at": "UNKNOWN",
+      "matched_rows": 1623,
+      "max_asof_age_days": 4,
+      "status_counts": {
+        "ASSUMED_AVAILABILITY": 1623,
+        "MISSING_STALE": 2871
+      }
+    }
+  }
+}

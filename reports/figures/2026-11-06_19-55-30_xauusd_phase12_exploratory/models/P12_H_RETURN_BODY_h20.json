@@ -1,0 +1,381 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "decision": "INCONCLUSIVE",
+  "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+  "horizon": 20,
+  "input_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+  "limitations": [
+    "source clocks, completion, license and revision history unverified",
+    "all folds were previously inspected development",
+    "overlap reduces effective sample size"
+  ],
+  "model": "Ridge",
+  "protocol_sha256": "8e7aee65f61733dfebbbdd80cfa021af9557addbf53a4e3deebb57181ee8f5cd",
+  "result": {
+    "bootstrap_comparisons": {
+      "parent_ridge": {
+        "block_length": 20,
+        "lower_95": 4.121862131392495e-05,
+        "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+        "positive_values_favor_candidate": true,
+        "replicates": 1000,
+        "seed": 5218,
+        "status": "COMPLETED",
+        "two_sided_p": 0.000999000999000999,
+        "upper_95": 0.0001632016339577682
+      },
+      "zero_return": {
+        "block_length": 20,
+        "lower_95": -0.031354721873370905,
+        "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+        "positive_values_favor_candidate": true,
+        "replicates": 1000,
+        "seed": 5219,
+        "status": "COMPLETED",
+        "two_sided_p": 0.000999000999000999,
+        "upper_95": -0.012887185507689624
+      }
+    },
+    "fold_metrics": [
+      {
+        "candidate_alpha": 10.0,
+        "candidate_inner_rmse": [
+          0.07152921209187145,
+          0.06740561659335402,
+          0.053984697883512275
+        ],
+        "evaluation_rows": 528,
+        "feature_ic": {
+          "interpretation": "descriptive development-fold statistic; no inferential claim",
+          "n": 528,
+          "pearson_ic": -0.08682955493843561,
+          "rank_ic": -0.04596618484301737
+        },
+        "fold": 1,
+        "models": {
+          "candidate_ridge": {
+            "directional_accuracy": 0.3731060606060606,
+            "mae": 0.07127739080128799,
+            "n": 528,
+            "rmse": 0.09031054995168568
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.375,
+            "mae": 0.07141377013512076,
+            "n": 528,
+            "rmse": 0.09051827448430393
+          },
+          "persistence": {
+            "directional_accuracy": 0.4715909090909091,
+            "mae": 0.13317581034578002,
+            "n": 528,
+            "rmse": 0.19147831192861067
+          },
+          "training_mean": {
+            "directional_accuracy": 0.35795454545454547,
+            "mae": 0.030138856913721715,
+            "n": 528,
+            "rmse": 0.04063118497579992
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.029578106148564817,
+            "n": 528,
+            "rmse": 0.03980327960776654
+          }
+        },
+        "parent_alpha": 10.0,
+        "parent_inner_rmse": [
+          0.07136965988682212,
+          0.06723188824040181,
+          0.05378806895745598
+        ],
+        "training_rows": 390
+      },
+      {
+        "candidate_alpha": 10.0,
+        "candidate_inner_rmse": [
+          0.08611227954785904,
+          0.08217529571507999,
+          0.07518543081806561
+        ],
+        "evaluation_rows": 527,
+        "feature_ic": {
+          "interpretation": "descriptive development-fold statistic; no inferential claim",
+          "n": 527,
+          "pearson_ic": -0.07093970732939224,
+          "rank_ic": -0.0652304915811312
+        },
+        "fold": 2,
+        "models": {
+          "candidate_ridge": {
+            "directional_accuracy": 0.4573055028462998,
+            "mae": 0.03305976877128646,
+            "n": 527,
+            "rmse": 0.040467553113318795
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4573055028462998,
+            "mae": 0.0330638558275735,
+            "n": 527,
+            "rmse": 0.04047065652936857
+          },
+          "persistence": {
+            "directional_accuracy": 0.4990512333965844,
+            "mae": 0.13852209974205937,
+            "n": 527,
+            "rmse": 0.184965888985695
+          },
+          "training_mean": {
+            "directional_accuracy": 0.46110056925996207,
+            "mae": 0.031015097481807346,
+            "n": 527,
+            "rmse": 0.038668678344193054
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.029175132657437135,
+            "n": 527,
+            "rmse": 0.03601213220050214
+          }
+        },
+        "parent_alpha": 10.0,
+        "parent_inner_rmse": [
+          0.08602196215605873,
+          0.08217394935897805,
+          0.07515882814466307
+        ],
+        "training_rows": 918
+      },
+      {
+        "candidate_alpha": 10.0,
+        "candidate_inner_rmse": [
+          0.06328577920731533,
+          0.058073884451418444,
+          0.04792156374377273
+        ],
+        "evaluation_rows": 527,
+        "feature_ic": {
+          "interpretation": "descriptive development-fold statistic; no inferential claim",
+          "n": 527,
+          "pearson_ic": -0.05457759131949535,
+          "rank_ic": -0.06342544098133886
+        },
+        "fold": 3,
+        "models": {
+          "candidate_ridge": {
+            "directional_accuracy": 0.6166982922201139,
+            "mae": 0.03115410354059964,
+            "n": 527,
+            "rmse": 0.03770752955834617
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.6166982922201139,
+            "mae": 0.031153376983007054,
+            "n": 527,
+            "rmse": 0.037707152282010784
+          },
+          "persistence": {
+            "directional_accuracy": 0.4648956356736243,
+            "mae": 0.13853137191644577,
+            "n": 527,
+            "rmse": 0.18119718991632028
+          },
+          "training_mean": {
+            "directional_accuracy": 0.683111954459203,
+            "mae": 0.030627827274298094,
+            "n": 527,
+            "rmse": 0.03854814455158848
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.03198866871918913,
+            "n": 527,
+            "rmse": 0.04028548746226876
+          }
+        },
+        "parent_alpha": 10.0,
+        "parent_inner_rmse": [
+          0.0633767025356387,
+          0.058199682203779524,
+          0.047904131348590055
+        ],
+        "training_rows": 1445
+      }
+    ],
+    "gates": {
+      "holm_below_0_05": false,
+      "interval_positive_vs_parent_and_simple": false,
+      "one_percent_vs_best_simple_baseline": false,
+      "one_percent_vs_parent": false,
+      "positive_loss_in_two_folds": true
+    },
+    "hac": {
+      "hac_lag": 19,
+      "interpretation": "exploratory HAC approximation; adaptive development data and overlap limit inference",
+      "mean_squared_error_improvement": 1.2610887491597942e-05,
+      "raw_p_value": 0.011757304371993802,
+      "standard_error": 5.005619419788462e-06
+    },
+    "holm_adjusted_p": 0.05878652185996901,
+    "negative_control": [
+      {
+        "fold": 1,
+        "improved_over_training_mean": 0,
+        "interpretation": "training-label shuffle sanity check, not proof of no leakage",
+        "replicates": 10,
+        "rmse_improvements": [
+          -0.007447327511683269,
+          -0.005234107206541862,
+          -0.0030763634716010624,
+          -0.0013306339783562132,
+          -0.017712688639363205,
+          -0.0009906107259741379,
+          -0.0037570077983771905,
+          -0.003564916448805265,
+          -0.01117599597772817,
+          -0.0021552556773079268
+        ]
+      },
+      {
+        "fold": 2,
+        "improved_over_training_mean": 3,
+        "interpretation": "training-label shuffle sanity check, not proof of no leakage",
+        "replicates": 10,
+        "rmse_improvements": [
+          0.00040110759323480627,
+          -0.0005194006583732064,
+          -0.00046865912239654056,
+          -0.0012291002629263165,
+          0.0003233310350449353,
+          -0.0014809472724359174,
+          9.820781699414194e-05,
+          -5.5024082421965825e-05,
+          -0.0024929858404190014,
+          -0.001115293524446899
+        ]
+      },
+      {
+        "fold": 3,
+        "improved_over_training_mean": 3,
+        "interpretation": "training-label shuffle sanity check, not proof of no leakage",
+        "replicates": 10,
+        "rmse_improvements": [
+          6.774995930036026e-05,
+          -0.0017287099311801557,
+          0.000582104020745107,
+          -0.00042826586194299326,
+          -0.0001689943462834867,
+          -0.00018048381910967803,
+          -0.0004907355753568932,
+          -0.0006525915134847488,
+          -0.0005400759545229339,
+          0.0004480874146057662
+        ]
+      }
+    ],
+    "pooled_metrics": {
+      "candidate_ridge": {
+        "directional_accuracy": 0.4823008849557522,
+        "mae": 0.045180261094465254,
+        "n": 1582,
+        "rmse": 0.06116603941669349
+      },
+      "parent_ridge": {
+        "directional_accuracy": 0.4829329962073325,
+        "mae": 0.04522689780184559,
+        "n": 1582,
+        "rmse": 0.06126904002362122
+      },
+      "persistence": {
+        "directional_accuracy": 0.47850821744627053,
+        "mae": 0.13674083908129206,
+        "n": 1582,
+        "rmse": 0.18593253011986524
+      },
+      "training_mean": {
+        "directional_accuracy": 0.5006321112515802,
+        "mae": 0.030593639568212785,
+        "n": 1582,
+        "rmse": 0.03929513097716
+      },
+      "zero_return": {
+        "directional_accuracy": 0.0,
+        "mae": 0.030246879501848463,
+        "n": 1582,
+        "rmse": 0.03874812901956266
+      }
+    },
+    "raw_p_value": 0.011757304371993802,
+    "redundancy_by_fold": [
+      {
+        "correlations": {
+          "absolute_return_q95_60": -0.04872773051350172,
+          "downside_semivolatility_20": -0.17407980982106436,
+          "drawdown_20": 0.29041065215525413,
+          "log_return_1": -0.05138294027042293,
+          "log_return_5": 0.44366084642714193,
+          "momentum_20": 0.2132548573876337,
+          "realized_volatility_20": 0.004371835941400841,
+          "return_autocorrelation_1_60": 0.03326034743617071,
+          "return_excess_kurtosis_60": -0.04825080801560773,
+          "return_skew_60": 0.04961828218904021,
+          "return_zscore_20": -0.09768424241023038,
+          "sma_gap_20": 0.33888725013867677,
+          "variance_ratio_5_60": 0.09757292924116918,
+          "volatility_regime_ratio_20_60": 0.004985022777074562
+        },
+        "max_abs_correlation": 0.44366084642714193,
+        "max_abs_correlation_feature": "log_return_5",
+        "redundant": false
+      },
+      {
+        "correlations": {
+          "absolute_return_q95_60": 0.018256046438554736,
+          "downside_semivolatility_20": -0.10018520902508132,
+          "drawdown_20": 0.32123504634952066,
+          "log_return_1": 0.03096857390620027,
+          "log_return_5": 0.4788485535897771,
+          "momentum_20": 0.2154505171330045,
+          "realized_volatility_20": 0.020582569075049094,
+          "return_autocorrelation_1_60": 0.0448628194875518,
+          "return_excess_kurtosis_60": -0.05647971180897038,
+          "return_skew_60": 0.09650767846558984,
+          "return_zscore_20": -0.037423444314971646,
+          "sma_gap_20": 0.3721587743066549,
+          "variance_ratio_5_60": 0.04581167268003628,
+          "volatility_regime_ratio_20_60": 0.007520345033197285
+        },
+        "max_abs_correlation": 0.4788485535897771,
+        "max_abs_correlation_feature": "log_return_5",
+        "redundant": false
+      },
+      {
+        "correlations": {
+          "absolute_return_q95_60": -0.00961697923107128,
+          "downside_semivolatility_20": -0.11960615363536883,
+          "drawdown_20": 0.30400006587415224,
+          "log_return_1": 0.02813819041240133,
+          "log_return_5": 0.46809506202521145,
+          "momentum_20": 0.2126084970510741,
+          "realized_volatility_20": -0.014768586272953754,
+          "return_autocorrelation_1_60": 0.02324514137756818,
+          "return_excess_kurtosis_60": -0.051493587971139766,
+          "return_skew_60": 0.0919026039437986,
+          "return_zscore_20": -0.03142504725877938,
+          "sma_gap_20": 0.3705712683465633,
+          "variance_ratio_5_60": 0.03983839435960514,
+          "volatility_regime_ratio_20_60": 0.0003909569935975763
+        },
+        "max_abs_correlation": 0.46809506202521145,
+        "max_abs_correlation_feature": "log_return_5",
+        "redundant": false
+      }
+    ],
+    "sample_warning": "Adjacent h-row labels overlap; row counts exceed independent sample information.",
+    "status": "SCORED",
+    "strongest_simple_baseline": "zero_return"
+  },
+  "target": "forward_log_return",
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

@@ -1,0 +1,199 @@
+{
+  "run_id": "2026-11-05_14-33-39",
+  "started_at": "2026-11-05T14:33:40+00:00",
+  "timezone": "UTC",
+  "input": {
+    "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+    "sha256": "8c215d9307fbc6b07960008143d1dbe6a0c231337e2c2190bffe17dbe5990713",
+    "asset_column": "symbol",
+    "asset": "XAUUSD",
+    "date_column": "trade_date",
+    "value_column": "close",
+    "source_identifier": "XAUUSD"
+  },
+  "config": {
+    "input_path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+    "date_column": "trade_date",
+    "value_column": "close",
+    "asset_column": "symbol",
+    "asset": "XAUUSD",
+    "horizon": 1,
+    "rolling_window": 20,
+    "timezone": "UTC"
+  },
+  "quality": {
+    "rows": 2581,
+    "duplicate_timestamps": 0,
+    "out_of_order_transitions": 0,
+    "invalid_timestamps": 0,
+    "missing_values": 0,
+    "date_min": "2016-11-03T00:00:00+00:00",
+    "date_max": "2026-11-03T00:00:00+00:00",
+    "timezone_normalization": "timestamps parsed as UTC; date-only labels remain midnight UTC labels",
+    "source_fields": [
+      "trade_date",
+      "symbol",
+      "open",
+      "high",
+      "low",
+      "close",
+      "adj_close",
+      "volume",
+      "price_status",
+      "ohlc_valid",
+      "volume_status",
+      "source",
+      "source_timestamp_th",
+      "ingested_at"
+    ],
+    "market_field_checks": {
+      "ohlc_columns_available": true,
+      "invalid_ohlc_rows": 0,
+      "negative_volume_rows": 0,
+      "zero_volume_rows": 0
+    },
+    "median_observation_interval_hours": 24.0,
+    "long_intervals_over_three_times_median": 21,
+    "calendar_note": "Long intervals are flagged descriptively; exchange/venue calendars are not inferred."
+  },
+  "return_statistics": {
+    "n_returns": 2580,
+    "mean": 0.0004399148829620086,
+    "std": 0.010156603845206358,
+    "skew": -0.5662179421837741,
+    "excess_kurtosis": 6.004527568236611,
+    "normaltest_p_value": 4.539677915761348e-99,
+    "quantiles": {
+      "0.01": -0.02970590431482256,
+      "0.05": -0.0159960828582427,
+      "0.5": 0.0007398079257378192,
+      "0.95": 0.016155338806077422,
+      "0.99": 0.02687466184927815
+    },
+    "squared_return_lag1_autocorrelation": 0.2081021845726705,
+    "iqr_outlier_flags": 122,
+    "return_mean_by_weekday": {
+      "Monday": 0.0004160397557370489,
+      "Sunday": 3.4044973961387975e-05,
+      "Thursday": 0.0006968438815172245,
+      "Tuesday": 0.0006328985020025053,
+      "Wednesday": 0.00042174653726161543
+    }
+  },
+  "stationarity_tests": {
+    "ADF": {
+      "statistic": -12.57377235539487,
+      "p_value": 1.9778441385947124e-23,
+      "null": "unit root"
+    },
+    "KPSS": {
+      "statistic": 0.20937635366753826,
+      "p_value": 0.1,
+      "null": "level stationarity"
+    },
+    "Ljung_Box_squared_returns": {
+      "5": {
+        "statistic": 579.249639951465,
+        "p_value": 6.150403947422497e-123
+      },
+      "10": {
+        "statistic": 743.0211217340175,
+        "p_value": 3.6255626092713456e-153
+      },
+      "20": {
+        "statistic": 880.477316324848,
+        "p_value": 1.119850795449074e-173
+      }
+    },
+    "ARCH_LM": {
+      "statistic": 363.7865218831166,
+      "p_value": 6.386402574610762e-65,
+      "lags": 20
+    }
+  },
+  "cross_asset_analysis": {
+    "assets": [
+      "DX-Y.NYB",
+      "XAGUSD",
+      "XAUUSD",
+      "^GSPC",
+      "^VIX"
+    ],
+    "pairwise_same_label_correlations": [
+      {
+        "primary_asset": "XAUUSD",
+        "other_asset": "DX-Y.NYB",
+        "same_label_return_correlation": 0.05863561050810578,
+        "paired_observations": 1989,
+        "timing_status": "descriptive_same_date_label_only_availability_unverified"
+      },
+      {
+        "primary_asset": "XAUUSD",
+        "other_asset": "XAGUSD",
+        "same_label_return_correlation": 0.7835624678186679,
+        "paired_observations": 2580,
+        "timing_status": "descriptive_same_date_label_only_availability_unverified"
+      },
+      {
+        "primary_asset": "XAUUSD",
+        "other_asset": "^GSPC",
+        "same_label_return_correlation": 0.02844811510231733,
+        "paired_observations": 1987,
+        "timing_status": "descriptive_same_date_label_only_availability_unverified"
+      },
+      {
+        "primary_asset": "XAUUSD",
+        "other_asset": "^VIX",
+        "same_label_return_correlation": -0.02975864526111791,
+        "paired_observations": 1987,
+        "timing_status": "descriptive_same_date_label_only_availability_unverified"
+      }
+    ],
+    "interpretation": "Descriptive date-label alignment only; session clocks and historical availability are not authenticated."
+  },
+  "generated_figures": [
+    "2026-11-05_14-33-39/close_series.png",
+    "2026-11-05_14-33-39/returns_distribution.png",
+    "2026-11-05_14-33-39/rolling_volatility.png",
+    "2026-11-05_14-33-39/acf_returns.png",
+    "2026-11-05_14-33-39/drawdown.png",
+    "2026-11-05_14-33-39/asset_return_correlation_heatmap.png",
+    "2026-11-05_14-33-39/rolling_cross_asset_correlations.png"
+  ],
+  "skipped_analyses": [
+    {
+      "analysis": "macro_feature_screen",
+      "reason": "macro observations/releases are not part of this selected market input"
+    },
+    {
+      "analysis": "COT_feature_screen",
+      "reason": "weekly report availability is not included in this selected market input"
+    },
+    {
+      "analysis": "cointegration_tests",
+      "reason": "no prespecified pair and integration-order analysis was requested"
+    },
+    {
+      "analysis": "GARCH_model",
+      "reason": "no GARCH model dependency/configuration; ARCH diagnostics and rolling volatility are reported"
+    },
+    {
+      "analysis": "regime_classification",
+      "reason": "no regime definition was prespecified; rolling volatility is provided as a descriptive state series"
+    }
+  ],
+  "warnings": [
+    "Stationarity/volatility diagnostic warning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.",
+    "Stationarity/volatility diagnostic warning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.",
+    "Stationarity/volatility diagnostic warning: kpss currently returns a plain tuple whose length and layout depends on the store argument (and which silently drops `lags` when store=True). In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning a KPSSResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.",
+    "Stationarity/volatility diagnostic warning: acorr_lm currently returns a plain tuple whose length depends on the store argument. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an LMTestResult NamedTuple. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.",
+    "External feature availability and actual completed-bar times are unauthenticated; outputs are research-only.",
+    "Candidate feature ranking is exploratory and does not establish trading profitability."
+  ],
+  "artifacts": {
+    "candidate_features": "candidate_features.csv",
+    "feature_catalog": "feature_catalog.json",
+    "evaluation": "evaluation.json",
+    "asset_return_correlations": "asset_return_correlations.csv"
+  }
+}

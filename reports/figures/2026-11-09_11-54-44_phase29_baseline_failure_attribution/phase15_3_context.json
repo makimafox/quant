@@ -1,0 +1,542 @@
+{
+  "phase": "15.3",
+  "asset": "XAUUSD",
+  "role_in_phase29": "separate within-asset context only; never pool QLIKE, deltas, horizons, or effects with ^GSPC Phase28.2",
+  "evidence_integrity": {
+    "selected_bundle": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro",
+    "manifest_path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/manifest.json",
+    "manifest_sha256": "54db79729c7cff151e7fd24c5566d5114b3f023a6c8b4130e2059d5dc5d567e4",
+    "manifest_entry_count": 36,
+    "all_manifest_entries_verified": true,
+    "verified_relevant_artifacts": {
+      "protocol.json": {
+        "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/protocol.json",
+        "bytes": 10849,
+        "sha256": "789edd4ac04b3e769928692e34507bea1061f6bad17fc575aa2e77c81efff7eb"
+      },
+      "run_summary.json": {
+        "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/run_summary.json",
+        "bytes": 7349,
+        "sha256": "44814a3ad9b4bb8aa3e434e6130041345a3d5c58ddecafb6352c39d634aa0d20"
+      },
+      "model_metrics.json": {
+        "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_metrics.json",
+        "bytes": 48717,
+        "sha256": "80d4bd327d72b27fabd637680be5ea33e8e1bcd8391cac7da6038b20096b6542"
+      },
+      "paired_loss_intervals.json": {
+        "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/paired_loss_intervals.json",
+        "bytes": 27313,
+        "sha256": "8856cbeb962d8cb9a85d14512d9830b9cbad8c118a26267ee20f9a205089fa46"
+      },
+      "h1_shock_sensitivity.csv": {
+        "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/h1_shock_sensitivity.csv",
+        "bytes": 1223,
+        "sha256": "6613f132d4b327de960eda770483f782b82dd75b2de0513305ec7c2a16904424"
+      },
+      "independent_audit.json": {
+        "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/independent_audit.json",
+        "bytes": 4944,
+        "sha256": "fe42e03943ae017c71a3b4376cc132c3552582593363b08dc079491c867170a5"
+      },
+      "fold_metrics_common.csv": {
+        "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/fold_metrics_common.csv",
+        "bytes": 2881,
+        "sha256": "1d9af6ba8af0a77b43b712128dd43580b93870846f5415eb94be422f1ede17e1"
+      }
+    },
+    "independent_audit_status": "PASS",
+    "independent_audit_paired_comparisons": 18,
+    "phase16_synthesis_report": {
+      "path": "EDA/Final_Report/Phase16_Research_Synthesis.md",
+      "sha256_at_inspection": "967349d3cca8c286dc5df7a378ceedd520f0b9837ce08c6a52a6b161845ab113"
+    }
+  },
+  "source_and_target": {
+    "source_table": "market_prices",
+    "symbol": "XAUUSD",
+    "source_label": [
+      "tradingview"
+    ],
+    "provider_symbol_label": [
+      "OANDA:XAUUSD"
+    ],
+    "frequency": [
+      "1d"
+    ],
+    "rows": 2076,
+    "date_start": "2016-11-06",
+    "date_end": "2024-11-19",
+    "exclusive_cutoff": "trade_date < 2024-11-20T00:00:00Z (exclusive)",
+    "input_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+    "target_definition": "r[t]=ln(C[t]/C[t-1]); y[t,h]=sum_{j=1..h} r[t+j]^2; cumulative, unannualized squared log returns; endpoint observation t+h; exclude endpoint labels at/after 2024-11-20T00:00:00Z.",
+    "target_horizons": [
+      1,
+      5,
+      20
+    ],
+    "score": "QLIKE = log(f) + y/f, finite positive forecasts; lower is better within each horizon",
+    "validation": "three chronological expanding folds; purge h rows; 5,322 matched model-origin-horizon scores; h1=1,874, h5=1,802, h20=1,646"
+  },
+  "pooled_qlike": {
+    "h1": {
+      "matched_rows": 1874,
+      "qlike_by_model": {
+        "ewma_094_variance": -8.55399690566433,
+        "fixed_panel_ridge": 8.9177899033736,
+        "garch11_gaussian": -8.454891298645387,
+        "har_daily_ridge": 23.720715061742553,
+        "last_daily_variance_persistence": 2036.4210910021982,
+        "rolling20_variance": -8.501006033859476,
+        "training_mean_variance": -8.375194247539104
+      },
+      "best_pooled_model": "ewma_094_variance"
+    },
+    "h5": {
+      "matched_rows": 1802,
+      "qlike_by_model": {
+        "ewma_094_variance": -6.9105417244402,
+        "fixed_panel_ridge": -6.466505591874552,
+        "garch11_gaussian": -6.693867165770343,
+        "har_daily_ridge": -6.107050916256232,
+        "last_daily_variance_persistence": 7648.166376356795,
+        "rolling20_variance": -6.8587571378774514,
+        "training_mean_variance": -6.780180609155164
+      },
+      "best_pooled_model": "ewma_094_variance"
+    },
+    "h20": {
+      "matched_rows": 1646,
+      "qlike_by_model": {
+        "ewma_094_variance": -5.3943018345156935,
+        "fixed_panel_ridge": -5.051589025188146,
+        "garch11_gaussian": -5.285302731895166,
+        "har_daily_ridge": -5.127482146321807,
+        "last_daily_variance_persistence": 15264.25791155293,
+        "rolling20_variance": -5.324153916612352,
+        "training_mean_variance": -5.3213441633425145
+      },
+      "best_pooled_model": "ewma_094_variance"
+    }
+  },
+  "paired_candidate_minus_ewma": {
+    "delta_sign": "positive means candidate QLIKE is worse than EWMA(0.94)",
+    "family": "18 model-horizon comparisons; 10,000 within-fold circular-block bootstrap replicates, seed 15153; Bonferroni familywise 95% intervals",
+    "block_lengths": "longest prespecified block shown per horizon: h1=9, h5=10, h20=40",
+    "comparisons": {
+      "h1": {
+        "fixed_panel_ridge": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1874,
+          "mean_candidate_minus_ewma": 17.47178680903793,
+          "median_candidate_minus_ewma": -0.21358669419897414,
+          "fold_mean_deltas": [
+            1.4758546235584875,
+            48.110802849033,
+            2.805236473986225
+          ],
+          "longest_prespecified_block_length": 9,
+          "familywise_bonferroni_95_interval": [
+            2.3396260224178045,
+            71.03550539960086
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        },
+        "garch11_gaussian": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1874,
+          "mean_candidate_minus_ewma": 0.09910560701894264,
+          "median_candidate_minus_ewma": -0.03803855358601993,
+          "fold_mean_deltas": [
+            0.23260992199886932,
+            0.08139550314312168,
+            -0.01687417173116323
+          ],
+          "longest_prespecified_block_length": 9,
+          "familywise_bonferroni_95_interval": [
+            0.002423087267139904,
+            0.21238358351370412
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        },
+        "har_daily_ridge": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1874,
+          "mean_candidate_minus_ewma": 32.274711967406894,
+          "median_candidate_minus_ewma": -0.17096754652856916,
+          "fold_mean_deltas": [
+            1.4654903719900008,
+            92.4551170706721,
+            2.8564592552190704
+          ],
+          "longest_prespecified_block_length": 9,
+          "familywise_bonferroni_95_interval": [
+            2.8203457041925155,
+            126.551292064173
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        },
+        "last_daily_variance_persistence": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1874,
+          "mean_candidate_minus_ewma": 2044.9750879078626,
+          "median_candidate_minus_ewma": 0.2879050597954125,
+          "fold_mean_deltas": [
+            3771.9077859769313,
+            2038.4564814865005,
+            321.8039223953356
+          ],
+          "longest_prespecified_block_length": 9,
+          "familywise_bonferroni_95_interval": [
+            232.21138531981472,
+            6232.184676539623
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        },
+        "rolling20_variance": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1874,
+          "mean_candidate_minus_ewma": 0.05299087180485568,
+          "median_candidate_minus_ewma": -0.0005200358058052856,
+          "fold_mean_deltas": [
+            0.07251300983663714,
+            0.0492152644596597,
+            0.03721910629345197
+          ],
+          "longest_prespecified_block_length": 9,
+          "familywise_bonferroni_95_interval": [
+            0.014209254927838184,
+            0.10871590940875069
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        },
+        "training_mean_variance": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1874,
+          "mean_candidate_minus_ewma": 0.17880265812522578,
+          "median_candidate_minus_ewma": -0.009921017305884128,
+          "fold_mean_deltas": [
+            -0.0035612031147608434,
+            0.529640067869652,
+            0.010059119959721382
+          ],
+          "longest_prespecified_block_length": 9,
+          "familywise_bonferroni_95_interval": [
+            0.024238076217565338,
+            0.4183493213657632
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        }
+      },
+      "h5": {
+        "fixed_panel_ridge": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1802,
+          "mean_candidate_minus_ewma": 0.4440361325656486,
+          "median_candidate_minus_ewma": 0.003935009320037874,
+          "fold_mean_deltas": [
+            1.032836172983287,
+            0.17156585342939382,
+            0.12717915501546267
+          ],
+          "longest_prespecified_block_length": 10,
+          "familywise_bonferroni_95_interval": [
+            0.07410367885735812,
+            1.3482196711739316
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        },
+        "garch11_gaussian": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1802,
+          "mean_candidate_minus_ewma": 0.21667455866985658,
+          "median_candidate_minus_ewma": -0.011763439231592177,
+          "fold_mean_deltas": [
+            0.6838489945522915,
+            -0.009226446972913296,
+            -0.025000993953541415
+          ],
+          "longest_prespecified_block_length": 10,
+          "familywise_bonferroni_95_interval": [
+            -0.0028612744168526444,
+            0.6362911033322933
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        },
+        "har_daily_ridge": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1802,
+          "mean_candidate_minus_ewma": 0.8034908081839685,
+          "median_candidate_minus_ewma": 0.008480391958582079,
+          "fold_mean_deltas": [
+            1.9772309991008925,
+            0.2755154783722138,
+            0.15664967231029073
+          ],
+          "longest_prespecified_block_length": 10,
+          "familywise_bonferroni_95_interval": [
+            0.11289473147364493,
+            2.781089414769708
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        },
+        "last_daily_variance_persistence": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1802,
+          "mean_candidate_minus_ewma": 7655.076918081235,
+          "median_candidate_minus_ewma": 0.7542570298127518,
+          "fold_mean_deltas": [
+            13096.667546773333,
+            9419.791712617778,
+            436.7609858138767
+          ],
+          "longest_prespecified_block_length": 10,
+          "familywise_bonferroni_95_interval": [
+            429.42403254837683,
+            23316.34286043168
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        },
+        "rolling20_variance": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1802,
+          "mean_candidate_minus_ewma": 0.05178458656274851,
+          "median_candidate_minus_ewma": 0.005540405532027837,
+          "fold_mean_deltas": [
+            0.035147026390670896,
+            0.07134328056357067,
+            0.048858584177622726
+          ],
+          "longest_prespecified_block_length": 10,
+          "familywise_bonferroni_95_interval": [
+            0.014379747991009748,
+            0.10468844235373768
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        },
+        "training_mean_variance": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1802,
+          "mean_candidate_minus_ewma": 0.13036111528503533,
+          "median_candidate_minus_ewma": 0.005232885128416687,
+          "fold_mean_deltas": [
+            0.20579144023163642,
+            0.18229475661126204,
+            0.0027848757350861734
+          ],
+          "longest_prespecified_block_length": 10,
+          "familywise_bonferroni_95_interval": [
+            -0.007725228025655912,
+            0.3594953971467106
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        }
+      },
+      "h20": {
+        "fixed_panel_ridge": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1646,
+          "mean_candidate_minus_ewma": 0.342712809327548,
+          "median_candidate_minus_ewma": 0.010882697816375408,
+          "fold_mean_deltas": [
+            0.9410666979443956,
+            0.09751009547475835,
+            -0.011082801886809353
+          ],
+          "longest_prespecified_block_length": 40,
+          "familywise_bonferroni_95_interval": [
+            -0.01669783421747013,
+            1.321843776504421
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        },
+        "garch11_gaussian": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1646,
+          "mean_candidate_minus_ewma": 0.1089991026205277,
+          "median_candidate_minus_ewma": -0.008348093893137953,
+          "fold_mean_deltas": [
+            0.37919200546283915,
+            0.01028047543777419,
+            -0.06278808230118267
+          ],
+          "longest_prespecified_block_length": 40,
+          "familywise_bonferroni_95_interval": [
+            -0.05704911389520392,
+            0.44390143769928775
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        },
+        "har_daily_ridge": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1646,
+          "mean_candidate_minus_ewma": 0.26681968819388663,
+          "median_candidate_minus_ewma": 0.018032677761955274,
+          "fold_mean_deltas": [
+            0.6732458385106153,
+            0.1357102553937221,
+            -0.008999432091868272
+          ],
+          "longest_prespecified_block_length": 40,
+          "familywise_bonferroni_95_interval": [
+            -0.015473516427460704,
+            0.9104166954547743
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        },
+        "last_daily_variance_persistence": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1646,
+          "mean_candidate_minus_ewma": 15269.652213387448,
+          "median_candidate_minus_ewma": 0.8854870705722888,
+          "fold_mean_deltas": [
+            32263.876295362068,
+            13247.64477201998,
+            270.11400956750253
+          ],
+          "longest_prespecified_block_length": 40,
+          "familywise_bonferroni_95_interval": [
+            293.6185424695613,
+            51212.16195914789
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        },
+        "rolling20_variance": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1646,
+          "mean_candidate_minus_ewma": 0.07014791790334068,
+          "median_candidate_minus_ewma": 0.00684440056740776,
+          "fold_mean_deltas": [
+            0.08924326623527275,
+            0.06568107954471471,
+            0.05549271356876944
+          ],
+          "longest_prespecified_block_length": 40,
+          "familywise_bonferroni_95_interval": [
+            0.012814036624446704,
+            0.17659116601126978
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        },
+        "training_mean_variance": {
+          "reference": "ewma_094_variance",
+          "n_common_rows": 1646,
+          "mean_candidate_minus_ewma": 0.07295767117317825,
+          "median_candidate_minus_ewma": -0.0040870754126007824,
+          "fold_mean_deltas": [
+            0.24327696777836022,
+            0.03187057748970745,
+            -0.05651035693634626
+          ],
+          "longest_prespecified_block_length": 40,
+          "familywise_bonferroni_95_interval": [
+            -0.07715915554651576,
+            0.3561443234116187
+          ],
+          "bootstrap_replicates": 10000,
+          "bootstrap_seed": 15153
+        }
+      }
+    }
+  },
+  "h1_tail_sensitivity": {
+    "scope": "saved descriptive sensitivity only; not another selection rule; h5/h20 tail diagnostics are not present in this artifact",
+    "by_candidate": {
+      "training_mean_variance": {
+        "mean_delta": 0.17880265812522578,
+        "median_delta": -0.009921017305884128,
+        "largest_positive_gap": 42.79682386247177,
+        "largest_gap_origin": "2020-08-09",
+        "top1_share_of_positive_delta": 0.05346755704847625,
+        "top5_share_of_positive_delta": 0.19626004657117194,
+        "mean_delta_without_largest_positive": 0.15604877600864997
+      },
+      "last_daily_variance_persistence": {
+        "mean_delta": 2044.9750879078626,
+        "median_delta": 0.2879050597954125,
+        "largest_positive_gap": 1897449.3447809976,
+        "largest_gap_origin": "2019-05-19",
+        "top1_share_of_positive_delta": 0.4950251086518715,
+        "top5_share_of_positive_delta": 0.828246463378916,
+        "mean_delta_without_largest_positive": 1033.013331531413
+      },
+      "rolling20_variance": {
+        "mean_delta": 0.05299087180485568,
+        "median_delta": -0.0005200358058052856,
+        "largest_positive_gap": 20.980548220314617,
+        "largest_gap_origin": "2018-06-13",
+        "top1_share_of_positive_delta": 0.08554666293500851,
+        "top5_share_of_positive_delta": 0.16999802875643097,
+        "mean_delta_without_largest_positive": 0.041817589718091255
+      },
+      "garch11_gaussian": {
+        "mean_delta": 0.09910560701894264,
+        "median_delta": -0.03803855358601993,
+        "largest_positive_gap": 18.205683486639273,
+        "largest_gap_origin": "2020-08-09",
+        "top1_share_of_positive_delta": 0.03759702874940009,
+        "top5_share_of_positive_delta": 0.16665911323497667,
+        "mean_delta_without_largest_positive": 0.08943845385310156
+      },
+      "fixed_panel_ridge": {
+        "mean_delta": 17.47178680903793,
+        "median_delta": -0.21358669419897414,
+        "largest_positive_gap": 24746.5771994773,
+        "largest_gap_origin": "2020-08-10",
+        "top1_share_of_positive_delta": 0.7336875122925828,
+        "top5_share_of_positive_delta": 0.8037712044463585,
+        "mean_delta_without_largest_positive": 4.268847453635762
+      },
+      "har_daily_ridge": {
+        "mean_delta": 32.274711967406894,
+        "median_delta": -0.17096754652856916,
+        "largest_positive_gap": 41507.88693326515,
+        "largest_gap_origin": "2020-08-10",
+        "top1_share_of_positive_delta": 0.6750247414366967,
+        "top5_share_of_positive_delta": 0.8804830734373641,
+        "mean_delta_without_largest_positive": 10.13076523953837
+      }
+    }
+  },
+  "limitations": {
+    "classification": "UNVERIFIED_EXPLORATORY_REAL",
+    "development_data": "adaptive development history, reused for feature/model experimentation; no sealed access-logged real holdout documented",
+    "pit": "date labels are not authenticated close timestamps; after-close clock is assumed, historical bar completion, source availability/revision and provider authenticity are not verified",
+    "source_identity": "TradingView and OANDA:XAUUSD are stored labels, not independently authenticated vendor or quote definitions",
+    "overlap": "targets for h>1 overlap across origins",
+    "not_established": "independent validation, verified PIT, trading readiness, profitability, execution or transaction-cost evidence"
+  },
+  "version_note": {
+    "selected_version": "Manifest-backed 2026-11-07_10-26-13 reproduction is designated canonical by the Phase29 input inventory. Its common metric set contains seven models, including last_daily_variance_persistence, and paired_loss_intervals.json reports 18 model-horizon comparisons; this matches the seven-model/18-comparison summary in Phase16.",
+    "verified_version_discrepancy": "The separate manifest-backed 2026-11-07_10-22-46 bundle has a six-model common metric set (no last_daily_variance_persistence column in fold_metrics_common.csv) and 15 comparisons. Both bundles verify against their own manifests; this is a saved-output version difference, not a new computation. Use only the designated 10-26 reproduction for this context.",
+    "excluded_version": "The 2026-11-07_10-22-06 timestamped variant is unmanifested and excluded by the Phase29 input inventory.",
+    "report_precision": "Phase16 synthesis reports rounded values; this context uses full precision from the hash-verified 10-26 metrics and interval JSON."
+  },
+  "source_paths": {
+    "protocol": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/protocol.json",
+    "run_summary": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/run_summary.json",
+    "pooled_and_fold_metrics": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_metrics.json",
+    "paired_uncertainty": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/paired_loss_intervals.json",
+    "tail_sensitivity": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/h1_shock_sensitivity.csv",
+    "independent_audit": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/independent_audit.json",
+    "report": "EDA/Final_Report/Phase16_Research_Synthesis.md",
+    "artifact_inventory": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/input_artifact_inventory.json"
+  }
+}

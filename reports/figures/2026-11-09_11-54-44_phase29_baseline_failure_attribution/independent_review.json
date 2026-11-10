@@ -1,0 +1,71 @@
+{
+  "schema_version": "phase29_independent_terminal_review_v1",
+  "reviewer": "phase28_2_final_gate_f",
+  "status": "FAIL",
+  "decision": "INTEGRITY_OR_REPRODUCIBILITY_FAILURE",
+  "scope": "Read-only metadata/hash and control-flow review. No Phase28.2 OOF values were inspected, no diagnostics were rerun, and no database or SQLite file was opened.",
+  "verified_artifacts": {
+    "phase29_protocol": {
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/diagnostic_protocol.json",
+      "bytes": 13824,
+      "sha256": "0c6a1da01bd534e12d7f6cf436fb49e20a6faf0ce54581e87e14ab1976c53f4b",
+      "canonical_protocol_sha256": "fb92768330e65b1298ff8f71bc082d066b2943a8173d5398f61d394bc30d704b",
+      "sidecar_matches_raw_file": true,
+      "stop_rule": "Stop on material row/key/score/official-upper mismatch; do not interpret tails or proceed to mechanism claims."
+    },
+    "diagnostic_script": {
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/phase29_diagnostics.py",
+      "bytes": 33913,
+      "sha256": "3408e4b51ef6277483c67556276099b65048b378ce2717b23aadf999165082c7",
+      "control_flow": "run() calls _reconcile() before tail, magnitude, fold, numerical, and cross-asset diagnostics or their output writes. _reconcile() raises immediately when the Ridge row-score error exceeds 1e-12."
+    },
+    "stopped_gate_record": {
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/score_reconciliation.json",
+      "bytes": 2147,
+      "sha256": "09ee52e842fa20b6a2e53703d0fe9bfe2d2b68c484758ae57e894ee7adc636e3",
+      "recorded_status": "STOPPED_AT_FIRST_RECONCILIATION_GATE",
+      "recorded_empirical_passes_started": 1,
+      "recorded_empirical_passes_completed": 0,
+      "recorded_later_checks": "NOT_RUN"
+    },
+    "phase28_2_preservation": {
+      "manifest_path": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/run_manifest.json",
+      "manifest_canonical_sha256": "c18b3f1d10da63db9a260c308c4d348d47fcc35c7d6f4392ead231e32ee99ca2",
+      "manifest_entries": 26,
+      "entries_matching_recorded_size_and_sha256": 26,
+      "entry_mismatches": [],
+      "historical_decision": "BOUNDED_OFFLINE_NEGATIVE_RESULT"
+    },
+    "ledger_and_repository_anchors": {
+      "phase21_sha256": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72",
+      "phase21_opened": false,
+      "phase24_sqlite_paths_found": [],
+      "head": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+      "phase29_entry_status_count": 437,
+      "current_status_count_at_review": 439,
+      "tracked_diff_entry_snapshot_sha256": "5100db6af2db198dbf5e6017c9e433cd5bedba67a2d033428147608b7bf50f77"
+    }
+  },
+  "failure_findings": [
+    {
+      "finding": "Stopped status conflicts with materialized post-reconciliation outputs.",
+      "evidence": [
+        "The run directory contains nonempty tail_sensitivity.json, fold_horizon_diagnostics.csv, paired_loss_attribution_by_horizon.csv, numerical_audit.json, tail_concentration.png, forecast_magnitude.png, fold_effects.png, phase15_3_context.json, and cross_asset_evidence_matrix.json.",
+        "These artifacts have modification timestamps clustered at 2026-11-09 12:31:43 local time; they are not empty placeholders.",
+        "The frozen diagnostic script writes these outputs only after _reconcile() returns successfully, while _reconcile() raises on a Ridge row-score error above tolerance.",
+        "score_reconciliation.json says the Ridge row-score check failed, later checks were NOT_RUN, and no later empirical interpretation is supported."
+      ],
+      "assessment": "Artifact presence and the inspected fail-fast control flow are inconsistent with the recorded claim that execution stopped before C1-C5 and cross-asset interpretation. Without reading the output values, their materialization is enough to prevent certification that the stop rule was followed."
+    }
+  ],
+  "conclusion": {
+    "phase28_2_preserved": true,
+    "unauthorized_post_failure_diagnostic_access_avoided": false,
+    "reason": "Phase28.2 manifest entries and original decision remain intact, but Phase29's own post-reconciliation diagnostic outputs exist despite the recorded first-gate stop. Treat the Phase29 diagnostic outputs as unvalidated and do not rely on them; preserve them unchanged for audit."
+  },
+  "limitations": [
+    "The exact first-mismatch value and any contents of Phase29 empirical outputs were intentionally not inspected.",
+    "No claim is made about the precise process or operator that produced the post-reconciliation artifacts; their provenance is unresolved.",
+    "No database query, model fit, diagnostic rerun, or Phase28.2 historical-artifact modification occurred during this review."
+  ]
+}

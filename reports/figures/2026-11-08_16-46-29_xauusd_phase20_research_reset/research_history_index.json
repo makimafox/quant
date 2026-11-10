@@ -1,0 +1,491 @@
+{
+  "access_history": {
+    "novel_period_claim": "not established; current warehouse has only one later calendar date and no access log proving untouched status",
+    "prior_documented_exploration": "XAUUSD through 2026-11-04 in earlier phases (Phase17 source-period audit); all phase20 work on the frozen subwindow is adaptive reuse",
+    "protected_holdout": "No sealed/access-logged real-data holdout documented in Phase17; no separate protected labels queried by Phase20",
+    "warehouse_aggregate_current_end": "2026-11-05"
+  },
+  "canonical_window": {
+    "cutoff_exclusive": "2024-11-20",
+    "date_end": "2024-11-19",
+    "date_start": "2016-11-06",
+    "rows": 2076,
+    "snapshot_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+    "source": "PostgreSQL market_prices XAUUSD"
+  },
+  "classification": "ADAPTIVE_DEVELOPMENT_HISTORY",
+  "experiments": [
+    {
+      "families": [
+        "close-derived causal return/volatility features"
+      ],
+      "models": [
+        "Ridge",
+        "zero/mean/persistence baselines"
+      ],
+      "outcome": "no stable selected feature; all inspected history is adaptive",
+      "phase": "9-10",
+      "sources": [
+        "docs/CODEX_QUANT_PHASE9_GOAL.md",
+        "docs/CODEX_QUANT_PHASE10_GOAL.md",
+        "EDA/Final_Report/Phase16_Research_Synthesis.md (experiment history table)"
+      ],
+      "targets": [
+        "forward close-to-close log returns h=1/5/20"
+      ]
+    },
+    {
+      "families": [
+        "close-derived predictors",
+        "daily OHLC body/range estimators and asymmetry"
+      ],
+      "models": [
+        "Ridge and simple baselines"
+      ],
+      "outcome": "no selected feature; redundancy/pruning and small regime subsets constrain evidence",
+      "phase": "11-12",
+      "sources": [
+        "docs/CODEX_QUANT_PHASE11_EVOLUTIONARY_FEATURE_RESEARCH_GOAL.md",
+        "docs/CODEX_QUANT_PHASE12_LONG_HORIZON_EVOLUTION_GOAL.md",
+        "EDA/Final_Report/Phase16_Research_Synthesis.md (Phase 11/12 sections)"
+      ],
+      "targets": [
+        "forward returns",
+        "forward realized volatility"
+      ]
+    },
+    {
+      "families": [
+        "XAUUSD with VIX, macro and COT candidates"
+      ],
+      "outcome": "Phase13 zero eligible source pairs; Phase14.1 0/54 gates under assumed daily alignment; no verified common availability clock",
+      "phase": "13-14.1",
+      "sources": [
+        "docs/CODEX_QUANT_PHASE13_VERIFIED_DATA_FOUNDATION_GOAL.md",
+        "docs/CODEX_QUANT_PHASE14_1_MULTI_SOURCE_EVOLUTION_GOAL.md",
+        "EDA/Final_Report/Phase18_CoJump_Feature_Research.md (warehouse and timing audit)"
+      ],
+      "targets": [
+        "cross-source predictive alignment / volatility"
+      ]
+    },
+    {
+      "families": [
+        "fixed OHLC/return panel",
+        "daily HAR-style lagged variance"
+      ],
+      "models": [
+        "training mean",
+        "rolling20",
+        "EWMA(0.94)",
+        "GARCH(1,1)",
+        "Ridge panels"
+      ],
+      "outcome": "EWMA(0.94) lowest pooled QLIKE among seven matched configurations at each horizon; uncertainty/tail caveats; not independent validation",
+      "phase": "15.1-15.3",
+      "source_protocol": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/protocol.json",
+      "source_report": "EDA/Final_Report/Phase16_Research_Synthesis.md (Phase 15.3 fair-cutoff result)",
+      "targets": [
+        "cumulative forward realized variance h=1/5/20"
+      ]
+    },
+    {
+      "families": [
+        "daily tail/risk classification"
+      ],
+      "outcome": "inconclusive; related tail/regime target concepts have prior coverage",
+      "phase": "15 risk-state / downside-share",
+      "source": "EDA/Final_Report/Phase16_Research_Synthesis.md (Phase15 risk-state section)",
+      "targets": [
+        "downside share/risk state"
+      ]
+    },
+    {
+      "families": [
+        "downside gap squared",
+        "downside gap \u00d7 range",
+        "downside body \u00d7 range"
+      ],
+      "models": [
+        "Ridge",
+        "ElasticNet; fixed parent and EWMA references"
+      ],
+      "outcome": "Phase19.6: 24/54 non-comparable from constant vectors; none of 30 comparable identities met all gates; selected=0; G2/G3 and outer candidate scoring not run",
+      "phase": "19.2-19.6",
+      "source_protocol": "reports/figures/2026-11-08_16-01-49_xauusd_phase19_6_failure_attribution/protocol.json",
+      "source_report": "EDA/Final_Report/Phase19_6_Failure_Attribution.md",
+      "targets": [
+        "cumulative forward realized variance h=1/5/20"
+      ]
+    },
+    {
+      "families": [
+        "intraday co-jump"
+      ],
+      "outcome": "conceptually distinct but infeasible: warehouse market table is date grain, with no intraday/event table; no GVZ series",
+      "phase": "18",
+      "source": "EDA/Final_Report/Phase18_CoJump_Feature_Research.md (decision/data inventory)",
+      "targets": [
+        "intraday co-jump / synchronized event dynamics"
+      ]
+    }
+  ],
+  "feature_definition_index": {
+    "phase10": {
+      "definitions": [
+        {
+          "formula": "quantile(abs(log_return_1), 0.95, trailing 60)",
+          "id": "absolute_return_q95_60"
+        },
+        {
+          "formula": "sqrt(mean(min(log_return_1, 0)^2, trailing 20))",
+          "id": "downside_semivolatility_20"
+        },
+        {
+          "formula": "close_t / max(close[t-19:t]) - 1",
+          "id": "drawdown_20"
+        },
+        {
+          "formula": "log(close_t / close_{t-1})",
+          "id": "log_return_1"
+        },
+        {
+          "formula": "log(close_t / close_{t-5})",
+          "id": "log_return_5"
+        },
+        {
+          "formula": "close_t / close_{t-20} - 1",
+          "id": "momentum_20"
+        },
+        {
+          "formula": "sqrt(sum(log_return_1^2, trailing 20))",
+          "id": "realized_volatility_20"
+        },
+        {
+          "formula": "lag-1 autocorrelation of log_return_1 over trailing 60 returns [t-59:t]",
+          "id": "return_autocorrelation_1_60"
+        },
+        {
+          "formula": "Fisher excess kurtosis(log_return_1, trailing 60)",
+          "id": "return_excess_kurtosis_60"
+        },
+        {
+          "formula": "sample_skew(log_return_1, trailing 60)",
+          "id": "return_skew_60"
+        },
+        {
+          "formula": "(log_return_1_t - trailing_mean_20) / trailing_std_20",
+          "id": "return_zscore_20"
+        },
+        {
+          "formula": "close_t / mean(close[t-19:t]) - 1",
+          "id": "sma_gap_20"
+        },
+        {
+          "formula": "var(sum(log_return_1 over 5), trailing 60) / (5 * var(log_return_1, trailing 60))",
+          "id": "variance_ratio_5_60"
+        },
+        {
+          "formula": "sqrt(mean(log_return_1^2, trailing 20)) / sqrt(mean(log_return_1^2, trailing 60))",
+          "id": "volatility_regime_ratio_20_60"
+        }
+      ],
+      "note": "The same 14 causal close-derived definitions were evaluated at h=1/5/20; definitions/fold-level diagnostics are from frozen feature diagnostics and v1.4 registry.",
+      "source": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json; src/quant/eda/features/registry.py (formula catalog)"
+    },
+    "phase11": {
+      "definitions": [
+        {
+          "formula": "log(close_t / close_t-5) / sqrt(mean(r_i^2, i=t-19..t)); r_i=log(close_i/close_i-1)",
+          "id": "evo_g1_normalized_momentum_bfcab62b2ef7"
+        },
+        {
+          "formula": "log(close_t / close_t-10) / sqrt(mean(r_i^2, i=t-39..t)); r_i=log(close_i/close_i-1)",
+          "id": "evo_g1_normalized_momentum_92eaa534691a"
+        },
+        {
+          "formula": "log(close_t / close_t-20) / sqrt(mean(r_i^2, i=t-59..t)); r_i=log(close_i/close_i-1)",
+          "id": "evo_g1_normalized_momentum_76e143d640ba"
+        },
+        {
+          "formula": "(r_t - median(r[t-20:t])) / (1.4826 * MAD(r[t-20:t]))",
+          "id": "evo_g1_robust_shock_db8e7eec3491"
+        },
+        {
+          "formula": "(r_t - median(r[t-40:t])) / (1.4826 * MAD(r[t-40:t]))",
+          "id": "evo_g1_robust_shock_1b51f8d59431"
+        },
+        {
+          "formula": "(r_t - median(r[t-60:t])) / (1.4826 * MAD(r[t-60:t]))",
+          "id": "evo_g1_robust_shock_3e6653e38458"
+        }
+      ],
+      "note": "six normalized-momentum (5/10/20 horizons scaled by 20/40/60 RMS) and robust-shock (20/40/60 median/MAD) definitions; only 10/40 normalized momentum was scored after pruning.",
+      "source": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/protocol.json"
+    },
+    "phase12": {
+      "definitions": [
+        {
+          "formula": "log(close[t-1] / open[t-1])",
+          "id": "evo_g1_lagged_ohlc_body_e893b4b4027e"
+        },
+        {
+          "formula": "sqrt(mean(log(high[i]/low[i])**2, i=t-20..t-1)/(4*ln(2)))",
+          "id": "evo_g1_lagged_parkinson_volatility_129068e79df8"
+        }
+      ],
+      "note": "prior-bar OHLC body and lagged 20-observation Parkinson volatility.",
+      "source": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/frozen_protocol.json; feature_catalog.json"
+    },
+    "phase13": {
+      "definitions": [],
+      "note": "source/clock readiness audit; no predictor generated.",
+      "source": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/manifest.json"
+    },
+    "phase14_1": {
+      "definitions": [
+        {
+          "formula": "source_log_return at strict-prior source-native lag 1",
+          "id": "vix_log_return_lag_1"
+        },
+        {
+          "formula": "source_log_return at strict-prior source-native lag 2",
+          "id": "vix_log_return_lag_2"
+        },
+        {
+          "formula": "source_log_return at strict-prior source-native lag 3",
+          "id": "vix_log_return_lag_3"
+        },
+        {
+          "formula": "sqrt(sum(log_return_1^2, trailing 20))",
+          "id": "realized_volatility_20"
+        },
+        {
+          "formula": "vix_log_return_lag_1 * realized_volatility_20",
+          "id": "evo_g1_interaction_product_3e5abbabeb46"
+        },
+        {
+          "formula": "vix_log_return_lag_2 * realized_volatility_20",
+          "id": "evo_g1_interaction_product_a479a4a475ae"
+        },
+        {
+          "formula": "vix_log_return_lag_3 * realized_volatility_20",
+          "id": "evo_g1_interaction_product_44d9159d2695"
+        }
+      ],
+      "note": "three strict-prior VIX return lags, RV20 and three VIX-lag \u00d7 RV20 interactions.",
+      "source": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json"
+    },
+    "phase15_3": {
+      "definitions": {
+        "fixed_panel": {
+          "abs_return": "abs(r[t])",
+          "ewma_variance_094": "EWMA(r[i]^2, lambda=.94), initialized at first finite r^2 and updated through i=t",
+          "garman_klass_variance": "0.5*log(H[t]/L[t])^2-(2*log(2)-1)*log(C[t]/O[t])^2",
+          "log_body": "log(C[t]/O[t])",
+          "log_gap": "log(O[t]/C[t-1])",
+          "log_range": "log(H[t]/L[t])",
+          "parkinson_variance": "log(H[t]/L[t])^2/(4*log(2))",
+          "realized_variance_20": "mean(r[t-19:t]^2)",
+          "realized_variance_5": "mean(r[t-4:t]^2)",
+          "rogers_satchell_variance": "log(H[t]/C[t])*log(H[t]/O[t])+log(L[t]/C[t])*log(L[t]/O[t])",
+          "squared_return": "r[t]^2",
+          "volatility_of_variance_20": "population_std(r[t-19:t]^2)"
+        },
+        "har_panel": {
+          "daily_variance_1": "r[t]^2",
+          "daily_variance_mean_20": "mean(r[t-19:t]^2)",
+          "daily_variance_mean_5": "mean(r[t-4:t]^2)"
+        },
+        "preprocessing": "training-fold-only median imputation and standardization",
+        "shared_max_source_index": "origin_index t",
+        "source": "real XAUUSD warehouse OHLC/close rows",
+        "synthetic_empirical_rows": 0
+      },
+      "note": "fixed 12-feature panel and 3-feature daily HAR-style panel; no individual feature selection.",
+      "source": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json"
+    },
+    "phase19_2": {
+      "definitions": [
+        {
+          "formula": "max(-g_t,0)^2",
+          "generation": 1,
+          "id": "downside_gap_sq"
+        },
+        {
+          "formula": "max(-g_t,0)*q_t",
+          "generation": 1,
+          "id": "downside_gap_range"
+        },
+        {
+          "formula": "max(-b_t,0)*q_t",
+          "generation": 1,
+          "id": "downside_body_range"
+        },
+        {
+          "formula": "mean(downside_gap_sq[t-4:t])",
+          "generation": 2,
+          "id": "downside_gap_sq_mean5"
+        },
+        {
+          "formula": "mean(downside_gap_range[t-4:t])",
+          "generation": 2,
+          "id": "downside_gap_range_mean5"
+        },
+        {
+          "formula": "mean(downside_body_range[t-4:t])",
+          "generation": 2,
+          "id": "downside_body_range_mean5"
+        },
+        {
+          "formula": "sum(downside_gap_sq[t-4:t])/(sum(r^2[t-4:t])+epsilon)",
+          "generation": 3,
+          "id": "downside_gap_sq_share5"
+        },
+        {
+          "formula": "sum(downside_gap_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+          "generation": 3,
+          "id": "downside_gap_range_share5"
+        },
+        {
+          "formula": "sum(downside_body_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+          "generation": 3,
+          "id": "downside_body_range_share5"
+        }
+      ],
+      "note": "nine generated G1 candidates; later evaluation ledger froze three families.",
+      "source": "reports/figures/2026-11-08_12-59-14_phase19_2_evolution/feature_catalog.json"
+    },
+    "phase19_3_to_6": {
+      "definitions": [
+        {
+          "formula": "max(-g_t,0)^2",
+          "id": "downside_gap_sq"
+        },
+        {
+          "formula": "max(-g_t,0) * log(H_t/L_t)",
+          "id": "downside_gap_range"
+        },
+        {
+          "formula": "max(-b_t,0) * log(H_t/L_t)",
+          "id": "downside_body_range"
+        }
+      ],
+      "note": "same frozen three evaluated candidates; closed by Phase19.6.",
+      "source": "P19.2 feature_catalog.json; P19.5 protocol.json; Phase19.6 report"
+    },
+    "phase9": {
+      "definitions": [
+        {
+          "formula": "log(close_t / close_{t-1})",
+          "id": "log_return_1"
+        },
+        {
+          "formula": "log(close_t / close_{t-5})",
+          "id": "log_return_5"
+        },
+        {
+          "formula": "close_t / close_{t-20} - 1",
+          "id": "momentum_20"
+        },
+        {
+          "formula": "close_t / mean(close[t-19:t]) - 1",
+          "id": "sma_gap_20"
+        },
+        {
+          "formula": "sqrt(sum(log_return_1^2, trailing 20))",
+          "id": "realized_volatility_20"
+        },
+        {
+          "formula": "sqrt(mean(min(log_return_1, 0)^2, trailing 20))",
+          "id": "downside_semivolatility_20"
+        },
+        {
+          "formula": "close_t / max(close[t-19:t]) - 1",
+          "id": "drawdown_20"
+        },
+        {
+          "formula": "sample_skew(log_return_1, trailing 60)",
+          "id": "return_skew_60"
+        },
+        {
+          "formula": "Fisher excess kurtosis(log_return_1, trailing 60)",
+          "id": "return_excess_kurtosis_60"
+        },
+        {
+          "formula": "quantile(abs(log_return_1), 0.95, trailing 60)",
+          "id": "absolute_return_q95_60"
+        },
+        {
+          "formula": "lag-1 autocorrelation of log_return_1 over trailing 60 returns [t-59:t]",
+          "id": "return_autocorrelation_1_60"
+        },
+        {
+          "formula": "var(sum(log_return_1 over 5), trailing 60) / (5 * var(log_return_1, trailing 60))",
+          "id": "variance_ratio_5_60"
+        },
+        {
+          "formula": "(log_return_1_t - trailing_mean_20) / trailing_std_20",
+          "id": "return_zscore_20"
+        },
+        {
+          "formula": "sqrt(mean(log_return_1^2, trailing 20)) / sqrt(mean(log_return_1^2, trailing 60))",
+          "id": "volatility_regime_ratio_20_60"
+        }
+      ],
+      "note": "14 causal close-derived definitions actually included in X; formulas taken from frozen v1.4 registry. The registry contains 23 total entries including disabled/non-predictive readiness-only definitions.",
+      "source": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv (header only); dataset/contract.json; docs/CODEX_QUANT_PHASE9_GOAL.md; src/quant/eda/features/registry.py (formula catalog)"
+    }
+  },
+  "git_head_at_freeze": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+  "phase": "20",
+  "protocol_fingerprints": {
+    "phase15_3": {
+      "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/protocol.json",
+      "sha256": "789edd4ac04b3e769928692e34507bea1061f6bad17fc575aa2e77c81efff7eb"
+    },
+    "phase19_1": {
+      "path": "reports/figures/2026-11-07_22-04-55_phase19_1_training/protocol.json",
+      "sha256": "ad307d1d5350f4f9d47ddf8e78b63cbe23fbe1c7c920921620c27bcd6629d1fc"
+    },
+    "phase19_2": {
+      "path": "reports/figures/2026-11-08_12-59-14_phase19_2_evolution/protocol.json",
+      "sha256": "f8681eab3cb69bc13220799dd018b975bca5cc21084cb5fc95c78b5c4989eb3e"
+    },
+    "phase19_3": {
+      "path": "reports/figures/2026-11-08_13-32-04_xauusd_phase19_3_real/protocol.json",
+      "sha256": "dce450e15c3b7a637a06c2d21bb26da63d36b47848da915531325e43d46193bf"
+    },
+    "phase19_4": {
+      "path": "reports/figures/2026-11-08_14-10-51_xauusd_phase19_4_redundancy_audit/protocol.json",
+      "sha256": "5f26fe9849782fedbcef81e664183ff00d5a38acde56129dc39ad8e7d33ad765"
+    },
+    "phase19_5": {
+      "path": "reports/figures/2026-11-08_15-38-55_xauusd_phase19_5_gate_replay/protocol.json",
+      "sha256": "8dd42a41cbca1d4b92c74f15528ed4dd7a307bfe555f4c575a6473ab6cc723c1"
+    },
+    "phase19_6": {
+      "path": "reports/figures/2026-11-08_16-01-49_xauusd_phase19_6_failure_attribution/protocol.json",
+      "sha256": "84656c383e62d3bd3b498e21a874b10622796cf2ed67fb0653055aaeafb67709"
+    }
+  },
+  "sample_segments": [
+    {
+      "range": "2016-11-06..2024-11-19",
+      "rows": 2076,
+      "segment": "Phase15.3 / Phase19.3-19.6 canonical window",
+      "status": "reused adaptive development; frozen snapshot hash verified"
+    },
+    {
+      "range": "through 2026-11-04; exact full first date / access ledger unresolved",
+      "rows_reported": 2581,
+      "segment": "Earlier documented XAUUSD exploratory history",
+      "status": "Phase17 says later dates already within earlier explored history; do not treat as untouched"
+    },
+    {
+      "range": "through 2026-11-05",
+      "segment": "Current warehouse maximum date",
+      "status": "aggregate inventory only; no access history or untouched status; too small/unverified to establish independent sample"
+    }
+  ]
+}

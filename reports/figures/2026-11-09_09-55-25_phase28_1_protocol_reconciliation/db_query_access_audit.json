@@ -1,0 +1,83 @@
+{
+  "database": "quant_warehouse",
+  "transaction": "REPEATABLE READ, READ ONLY",
+  "snapshot": "777:777:",
+  "transaction_time_utc": "2026-11-09T02:55:10.097312Z",
+  "flags_before_after": "repeatable read / read only on",
+  "queries": [
+    "SELECT current_database(), current_setting(transaction_isolation), current_setting(transaction_read_only), pg_current_snapshot(), transaction_timestamp()",
+    "SELECT ordinal_position,column_name,data_type,is_nullable FROM information_schema.columns WHERE table_schema=public AND table_name=market_prices ORDER BY ordinal_position",
+    "SELECT trade_date::text FROM public.market_prices WHERE symbol=:symbol ORDER BY trade_date",
+    "grouped source/provider_symbol/source_interval/source_exchange counts for ^GSPC",
+    "duplicate trade_date group count for ^GSPC",
+    "row count and close NULL aggregate for ^GSPC"
+  ],
+  "returned_market_values": false,
+  "returned_target_or_label_values": false,
+  "target_reads": 0,
+  "target_labels_constructed": 0,
+  "model_fits": 0,
+  "tuning_runs": 0,
+  "QLIKE_computations": 0,
+  "forecast_commitments": 0,
+  "postgres_writes": 0,
+  "date_key_sha256": "db306fe4d60067d9d00f85968c5cdee9c90dbb904728ad79a90159cd5eb43bf1",
+  "transactions": [
+    {
+      "time_utc": "2026-11-09T02:32:00Z",
+      "time_precision": "reported to second",
+      "snapshot": "777:777:",
+      "isolation": "REPEATABLE READ",
+      "read_only": true,
+      "queries": [
+        "SELECT ordinal_position, column_name, data_type, is_nullable FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'market_prices' ORDER BY ordinal_position;",
+        "SELECT trade_date::text FROM public.market_prices WHERE symbol = :s ORDER BY trade_date;",
+        "SELECT count(*) FROM (SELECT trade_date FROM public.market_prices WHERE symbol = :s GROUP BY trade_date HAVING count(*) > 1) q;",
+        "SELECT source, provider_symbol, source_interval, source_exchange, count(*) AS rows FROM public.market_prices WHERE symbol = :s GROUP BY source, provider_symbol, source_interval, source_exchange ORDER BY source, provider_symbol, source_interval, source_exchange;"
+      ],
+      "result_scope": "schema metadata, date keys, duplicate groups, grouped provenance; no market values"
+    },
+    {
+      "time_utc": "2026-11-09T02:34:58.012247Z",
+      "snapshot": "777:777:",
+      "isolation": "REPEATABLE READ",
+      "read_only": true,
+      "queries": [
+        "SELECT ordinal_position, column_name, data_type, is_nullable FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'market_prices' ORDER BY ordinal_position;",
+        "SELECT trade_date::text FROM public.market_prices WHERE symbol = :s ORDER BY trade_date;",
+        "SELECT count(*) FROM (SELECT trade_date FROM public.market_prices WHERE symbol = :s GROUP BY trade_date HAVING count(*) > 1) q;",
+        "SELECT source, provider_symbol, source_interval, source_exchange, count(*) AS rows FROM public.market_prices WHERE symbol = :s GROUP BY source, provider_symbol, source_interval, source_exchange ORDER BY source, provider_symbol, source_interval, source_exchange;",
+        "SELECT count(*) AS rows, count(*) FILTER (WHERE close IS NULL) AS close_nulls FROM public.market_prices WHERE symbol = :s;"
+      ],
+      "result_scope": "schema metadata, date keys, duplicate groups, grouped provenance, aggregate close NULL count; no close values"
+    },
+    {
+      "time_utc": "2026-11-09T02:39:13.665324Z",
+      "snapshot": "777:777:",
+      "isolation": "REPEATABLE READ",
+      "read_only": true,
+      "queries": [
+        "SELECT trade_date::text FROM public.market_prices WHERE symbol = :s ORDER BY trade_date;"
+      ],
+      "result_scope": "date keys only, for exact corrected inner-fold date labels"
+    },
+    {
+      "time_utc": "2026-11-09T02:55:10.097312Z",
+      "snapshot": "777:777:",
+      "isolation": "REPEATABLE READ",
+      "read_only": true,
+      "queries": [
+        "SELECT current_database(), current_setting(transaction_isolation), current_setting(transaction_read_only), pg_current_snapshot(), transaction_timestamp()",
+        "SELECT ordinal_position,column_name,data_type,is_nullable FROM information_schema.columns WHERE table_schema=public AND table_name=market_prices ORDER BY ordinal_position",
+        "SELECT trade_date::text FROM public.market_prices WHERE symbol=:symbol ORDER BY trade_date",
+        "grouped source/provider_symbol/source_interval/source_exchange counts for ^GSPC",
+        "duplicate trade_date group count for ^GSPC",
+        "row count and close NULL aggregate for ^GSPC"
+      ],
+      "result_scope": "schema metadata, date keys, duplicate groups, grouped provenance, aggregate close NULL count; no close values"
+    }
+  ],
+  "transaction_count": 4,
+  "all_transactions_read_only": true,
+  "all_transactions_snapshot": "777:777:"
+}

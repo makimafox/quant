@@ -20,7 +20,12 @@ from quant.data.pipeline.clean_pipeline import (
 MARKET_COLUMNS = (
     "trade_date", "symbol", "open", "high", "low", "close", "adj_close",
     "volume", "price_status", "ohlc_valid", "volume_status", "source", "source_timestamp_th", "ingested_at",
+    "provider_timestamp_raw", "provider_symbol", "source_exchange", "source_interval",
 )
+_MARKET_IDENTITY_METADATA = frozenset({
+    "provider_timestamp_raw", "provider_symbol", "source_exchange", "source_interval",
+})
+_UNKNOWN_IDENTITY_LABELS = frozenset({"", "not_supplied", "not supplied", "unknown", "none", "null"})
 MACRO_COLUMNS = ("obs_date", "series_id", "value", "value_status",
                  "source", "ingested_at", "source_obs_date")
 COT_COLUMNS = (
@@ -45,6 +50,7 @@ INTEGER_COLUMNS = {"volume", "open_interest", "net_speculative_position",
 BOOLEAN_COLUMNS = {"ohlc_valid", "gold_ohlc_valid"}
 TEXT_COLUMNS = {"symbol", "series_id", "commodity", "source", "market_name", "ingested_at", "price_status", "volume_status",
                 "value_status", "source_timestamp_th", "gold_volume_status",
+                "provider_timestamp_raw", "provider_symbol", "source_exchange", "source_interval",
                 "market_availability_status", "outlier_review_status", "feature_status"}
 
 
@@ -196,6 +202,105 @@ class WarehouseLoader:
         if db_key_set != csv_keys:
             raise ValueError(f"{table}: primary-key set differs from CSV")
 
+    @staticmethod
+    def _market_value_for_compare(column, value):
+        if pd.isna(value):
+            return None
+        if column == "trade_date":
+            return pd.Timestamp(value).date().isoformat()
+        if isinstance(value, (bool, np.bool_)):
+            return bool(value)
+        if isinstance(value, (int, np.integer)):
+            return int(value)
+        if isinstance(value, (float, np.floating)):
+            return float(value)
+        return str(value)
+
+    @classmethod
+    def _reconcile_market_history(cls, existing, incoming):
+        """Append new source keys and retain prior rows without rewriting history.
+
+        Fetch-time ``ingested_at`` is intentionally excluded from collision
+        comparison; on an identical replay the original stored timestamp wins.
+        Every other source, identity, timestamp-label and OHLC field is immutable.
+        """
+        key_columns = ("symbol", "trade_date")
+        columns = tuple(incoming.columns)
+        if tuple(existing.columns) != columns:
+            raise ValueError("market_prices: existing schema differs from the CLEAN contract")
+        if existing.duplicated(list(key_columns)).any():
+            raise ValueError("market_prices: existing table has duplicate instrument/date keys")
+        if incoming.duplicated(list(key_columns)).any():
+            raise ValueError("market_prices: incoming CLEAN data has duplicate instrument/date keys")
+        incoming_dates = pd.to_datetime(incoming["trade_date"], errors="coerce")
+        if incoming_dates.isna().any():
+            raise ValueError("market_prices: incoming CLEAN data has invalid trade_date keys")
+        ordered = incoming.assign(_trade_date_order=incoming_dates)
+        for symbol, part in ordered.groupby("symbol", sort=False):
+            if not part["_trade_date_order"].is_monotonic_increasing:
+                raise ValueError(
+                    f"market_prices: incoming CLEAN data is nonmonotonic for {symbol}")
+
+        def key(row):
+            return (str(row["symbol"]), cls._market_value_for_compare("trade_date", row["trade_date"]))
+
+        existing_by_key = {key(row): row for row in existing.to_dict("records")}
+        incoming_by_key = {key(row): row for row in incoming.to_dict("records")}
+        substantive = tuple(column for column in columns if column != "ingested_at")
+        new_rows = []
+        for row_key, row in incoming_by_key.items():
+            old = existing_by_key.get(row_key)
+            if old is None:
+                new_rows.append(row)
+                continue
+            changed = []
+            for column in substantive:
+                old_value = cls._market_value_for_compare(column, old[column])
+                new_value = cls._market_value_for_compare(column, row[column])
+                # Added provenance fields can be absent on previously committed
+                # rows. Keep those historical values untouched while comparing
+                # all observed OHLC and source fields for a substantive conflict.
+                if (column in _MARKET_IDENTITY_METADATA and old_value is not None
+                        and str(old_value).strip().casefold() in _UNKNOWN_IDENTITY_LABELS):
+                    continue
+                if old_value != new_value:
+                    changed.append(column)
+            if changed:
+                raise ValueError(
+                    "market history conflict for key "
+                    f"{row_key[0]} {row_key[1]}; correction policy is not enabled; "
+                    f"changed fields: {changed}")
+
+        merged = {**existing_by_key, **{row_key: row for row_key, row in incoming_by_key.items()
+                                        if row_key not in existing_by_key}}
+        if new_rows:
+            cls._validate_new_market_rows(pd.DataFrame(new_rows, columns=columns))
+        merged_frame = pd.DataFrame(merged.values(), columns=columns)
+        merged_frame = merged_frame.sort_values(list(key_columns), kind="stable").reset_index(drop=True)
+        new_frame = pd.DataFrame(new_rows, columns=columns).sort_values(
+            list(key_columns), kind="stable").reset_index(drop=True)
+        return merged_frame, new_frame
+
+    @staticmethod
+    def _validate_new_market_rows(frame):
+        if frame.empty:
+            return
+        if not frame["ohlc_valid"].astype(bool).all():
+            raise ValueError("market_prices: new bars must pass the OHLC validity check")
+        if not frame["price_status"].astype(str).eq("observed").all():
+            raise ValueError("market_prices: new bars must have an observed positive close")
+        values = frame[["open", "high", "low", "close"]].apply(
+            pd.to_numeric, errors="coerce").to_numpy(dtype=float)
+        if not np.isfinite(values).all() or (values <= 0).any():
+            raise ValueError("market_prices: new OHLC values must be finite and positive")
+        opens, highs, lows, closes = values.T
+        if (lows > np.minimum(opens, closes)).any() or (highs < np.maximum(opens, closes)).any():
+            raise ValueError("market_prices: new OHLC values are incoherent")
+        for column in ("source", "provider_symbol", "source_interval"):
+            labels = frame[column].astype(str).str.strip()
+            if labels.str.casefold().isin(_UNKNOWN_IDENTITY_LABELS).any():
+                raise ValueError(f"market_prices: new bars require explicit {column} labels")
+
     def init_tables(self) -> None:
         """Check a current schema; load_all performs transactional migrations."""
         with self.get_engine().connect() as conn:
@@ -209,12 +314,29 @@ class WarehouseLoader:
         print("[Warehouse] Four active table schemas match the CLEAN contract.")
 
     def load_all(self) -> None:
-        """Stage, validate and replace all four tables in one PostgreSQL transaction."""
+        """Publish validated CLEAN data without rewriting market history."""
         datasets = [(name, table, columns, key,
                      self._read_contract(self.cleaned_dir / name, columns, key))
                     for name, table, columns, key in TABLES]
         run_id = uuid.uuid4().hex[:10]
         with self.get_engine().begin() as conn:
+            present = set(inspect(conn).get_table_names())
+            market_index = next(i for i, item in enumerate(datasets)
+                                if item[1] == "market_prices")
+            market_name, market_table, market_columns, market_key, market_incoming = datasets[market_index]
+            if market_table in present:
+                existing_columns = [item["name"] for item in inspect(conn).get_columns(market_table)]
+                if existing_columns != list(market_columns):
+                    raise ValueError("market_prices: existing schema differs from the CLEAN contract")
+                existing_market = pd.read_sql(
+                    text('SELECT * FROM "market_prices" FOR UPDATE'), conn)
+            else:
+                existing_market = pd.DataFrame(columns=market_columns)
+            merged_market, new_market_rows = self._reconcile_market_history(
+                existing_market, market_incoming)
+            datasets[market_index] = (
+                market_name, market_table, market_columns, market_key, merged_market)
+
             for _, target, columns, key, frame in datasets:
                 stage = f"stg_{target}_{run_id}"
                 frame.to_sql(stage, conn, index=False, if_exists="fail",
@@ -239,17 +361,31 @@ class WarehouseLoader:
             # The view depends on the old feature table OID. Drop it inside the
             # transaction before swapping tables; rollback restores it on failure.
             conn.execute(text('DROP VIEW IF EXISTS view_gold_eda_daily'))
-            present = set(inspect(conn).get_table_names())
             for _, target, _, _, _ in datasets:
+                if target == "market_prices" and target in present:
+                    continue
                 if target in present:
                     conn.execute(text(
                         f'ALTER TABLE "{target}" RENAME TO "old_{target}_{run_id}"'))
-                conn.execute(text(
-                    f'ALTER TABLE "stg_{target}_{run_id}" RENAME TO "{target}"'))
+                if target == "market_prices" and target in present:
+                    if not new_market_rows.empty:
+                        new_market_rows.to_sql(
+                            "market_prices", conn, index=False, if_exists="append",
+                            dtype={column: _column_type(column) for column in market_columns},
+                            chunksize=2000)
+                elif target == "market_prices":
+                    conn.execute(text(
+                        f'ALTER TABLE "stg_{target}_{run_id}" RENAME TO "{target}"'))
+                else:
+                    conn.execute(text(
+                        f'ALTER TABLE "stg_{target}_{run_id}" RENAME TO "{target}"'))
             for _, target, columns, key, frame in datasets:
                 self._validate_staged(conn, target, frame, columns, key)
                 if target in present:
-                    conn.execute(text(f'DROP TABLE "old_{target}_{run_id}"'))
+                    if target == "market_prices":
+                        conn.execute(text(f'DROP TABLE "stg_{target}_{run_id}"'))
+                    else:
+                        conn.execute(text(f'DROP TABLE "old_{target}_{run_id}"'))
 
             # Performance Optimization: B-Tree Indexes for fast EDA queries
             indexes = [

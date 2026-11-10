@@ -1,0 +1,15 @@
+{
+  "classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+  "environment": {"python":"3.13.9", "pytest":"9.2.0", "numpy":"2.3.5", "java":"OpenJDK 25.0.3"},
+  "commands": [
+    {"command":"PYTHONPATH=src .venv/bin/python -m pytest -q tests/eda/test_phase35_experiments.py", "exit_code":0, "result":"34 passed, 7 subtests passed in 2.61s"},
+    {"command":"PYTHONPATH=src .venv/bin/python -m pytest -q", "exit_code":1, "result":"602 passed, 18 skipped, 41 warnings, 4 errors, 74 subtests passed in 64.33s", "errors":["Four tests in tests/test_spark_pipeline.py failed in setUpClass: Spark Java gateway exited before sending its port number under OpenJDK 25.0.3."], "skips":"18 existing skips; provider/source-rights gated; unchanged from repository baseline."},
+    {"command":"PYTHONPATH=src .venv/bin/python -m pytest -q -k 'not SparkPipelineTests'", "exit_code":0, "result":"602 passed, 18 skipped, 4 deselected, 41 warnings, 74 subtests passed in 61.91s"},
+    {"command":".venv/bin/python -m compileall -q src/quant/eda/experiments", "exit_code":0, "result":"PASS"},
+    {"command":"PYTHONPATH=src .venv/bin/python -m quant.eda.cli --help", "exit_code":0, "result":"PASS; existing CLI help only"},
+    {"command":"PYTHONPATH=src .venv/bin/python -m quant.models.cli --help", "exit_code":0, "result":"PASS; existing CLI help only"},
+    {"command":"git diff --check", "exit_code":0, "result":"PASS"},
+    {"command":".venv/bin/python reports/figures/2026-11-10_02-49-42_phase36_1_integration_remediation/independent_replay.py", "exit_code":0, "result":"PASS; 6/6 keyed scores equal, perturbation detected"}
+  ],
+  "interpretation":"Test counts are regression evidence only and do not satisfy missing integration gates. The Spark setup errors are environment/toolchain failures; they are not attributed to Phase36.1 source changes."
+}

@@ -1,0 +1,250 @@
+{
+  "availability_by_horizon": {
+    "h1": 1874,
+    "h20": 1646,
+    "h5": 1802
+  },
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "fold_fit_details": {
+    "1": [
+      {
+        "fit_or_tuning": "fixed recipe; no fitted hyperparameter",
+        "fold_id": 1,
+        "purged_train_rows": 1,
+        "train_rows": 200,
+        "validation_rows": 625
+      },
+      {
+        "fit_or_tuning": "fixed recipe; no fitted hyperparameter",
+        "fold_id": 2,
+        "purged_train_rows": 1,
+        "train_rows": 825,
+        "validation_rows": 625
+      },
+      {
+        "fit_or_tuning": "fixed recipe; no fitted hyperparameter",
+        "fold_id": 3,
+        "purged_train_rows": 1,
+        "train_rows": 1450,
+        "validation_rows": 624
+      }
+    ],
+    "20": [
+      {
+        "fit_or_tuning": "fixed recipe; no fitted hyperparameter",
+        "fold_id": 1,
+        "purged_train_rows": 20,
+        "train_rows": 390,
+        "validation_rows": 549
+      },
+      {
+        "fit_or_tuning": "fixed recipe; no fitted hyperparameter",
+        "fold_id": 2,
+        "purged_train_rows": 20,
+        "train_rows": 939,
+        "validation_rows": 549
+      },
+      {
+        "fit_or_tuning": "fixed recipe; no fitted hyperparameter",
+        "fold_id": 3,
+        "purged_train_rows": 20,
+        "train_rows": 1488,
+        "validation_rows": 548
+      }
+    ],
+    "5": [
+      {
+        "fit_or_tuning": "fixed recipe; no fitted hyperparameter",
+        "fold_id": 1,
+        "purged_train_rows": 5,
+        "train_rows": 264,
+        "validation_rows": 601
+      },
+      {
+        "fit_or_tuning": "fixed recipe; no fitted hyperparameter",
+        "fold_id": 2,
+        "purged_train_rows": 5,
+        "train_rows": 865,
+        "validation_rows": 601
+      },
+      {
+        "fit_or_tuning": "fixed recipe; no fitted hyperparameter",
+        "fold_id": 3,
+        "purged_train_rows": 5,
+        "train_rows": 1466,
+        "validation_rows": 600
+      }
+    ]
+  },
+  "forecast_information_cutoff": "completed source observations through row t only",
+  "metrics_by_horizon": {
+    "h1": {
+      "mae": 0.00010734716636883006,
+      "qlike": 2036.4210910021982,
+      "rmse": 0.00023771391019460924,
+      "rows": 1874
+    },
+    "h20": {
+      "mae": 0.0018099394960242583,
+      "qlike": 15264.25791155293,
+      "rmse": 0.0036292342987858934,
+      "rows": 1646
+    },
+    "h5": {
+      "mae": 0.00045555916706551146,
+      "qlike": 7648.166376356795,
+      "rmse": 0.0009228860850514531,
+      "rows": 1802
+    }
+  },
+  "model_id": "last_daily_variance_persistence",
+  "paired_qlike_vs_ewma": {
+    "h1": {
+      "bootstrap": {
+        "fold_weights": [
+          625,
+          625,
+          624
+        ],
+        "intervals": [
+          {
+            "block_length": 5,
+            "bootstrap_mean": 2048.1333502668895,
+            "familywise_bonferroni_95_interval_18_comparisons": [
+              232.8673105179382,
+              6598.726797801052
+            ],
+            "ordinary_95_interval": [
+              459.14386072221475,
+              4565.79942883286
+            ]
+          },
+          {
+            "block_length": 9,
+            "bootstrap_mean": 2033.7002228601557,
+            "familywise_bonferroni_95_interval_18_comparisons": [
+              232.21138531981472,
+              6232.184676539623
+            ],
+            "ordinary_95_interval": [
+              432.79828737157885,
+              4506.407029034253
+            ]
+          }
+        ],
+        "replicates": 10000,
+        "seed": 15153
+      },
+      "candidate": "last_daily_variance_persistence",
+      "delta_definition": "candidate QLIKE - EWMA QLIKE; positive favors EWMA",
+      "fold_mean_deltas": [
+        3771.9077859769313,
+        2038.4564814865005,
+        321.8039223953356
+      ],
+      "fraction_candidate_loss_greater": 0.6088580576307364,
+      "horizon": 1,
+      "mean_delta": 2044.9750879078626,
+      "median_delta": 0.2879050597954125,
+      "n_common_rows": 1874,
+      "reference": "ewma_094_variance",
+      "sd_delta": 47768.35811743391,
+      "standardized_mean_over_sd": 0.04281024444843778
+    },
+    "h20": {
+      "bootstrap": {
+        "fold_weights": [
+          549,
+          549,
+          548
+        ],
+        "intervals": [
+          {
+            "block_length": 20,
+            "bootstrap_mean": 15171.707133260254,
+            "familywise_bonferroni_95_interval_18_comparisons": [
+              334.2926021785211,
+              51073.21066270551
+            ],
+            "ordinary_95_interval": [
+              1245.833915839154,
+              37179.68818475053
+            ]
+          },
+          {
+            "block_length": 40,
+            "bootstrap_mean": 15251.665810033232,
+            "familywise_bonferroni_95_interval_18_comparisons": [
+              293.6185424695613,
+              51212.16195914789
+            ],
+            "ordinary_95_interval": [
+              1203.1626595554878,
+              37016.77533408935
+            ]
+          }
+        ],
+        "replicates": 10000,
+        "seed": 15153
+      },
+      "candidate": "last_daily_variance_persistence",
+      "delta_definition": "candidate QLIKE - EWMA QLIKE; positive favors EWMA",
+      "fold_mean_deltas": [
+        32263.876295362068,
+        13247.64477201998,
+        270.11400956750253
+      ],
+      "fraction_candidate_loss_greater": 0.8207776427703524,
+      "horizon": 20,
+      "mean_delta": 15269.652213387448,
+      "median_delta": 0.8854870705722888,
+      "n_common_rows": 1646,
+      "reference": "ewma_094_variance",
+      "sd_delta": 394045.6691407355,
+      "standardized_mean_over_sd": 0.03875097078641869
+    },
+    "h5": {
+      "bootstrap": {
+        "fold_weights": [
+          601,
+          601,
+          600
+        ],
+        "intervals": [
+          {
+            "block_length": 10,
+            "bootstrap_mean": 7629.338463560104,
+            "familywise_bonferroni_95_interval_18_comparisons": [
+              429.42403254837683,
+              23316.34286043168
+            ],
+            "ordinary_95_interval": [
+              1009.116929735709,
+              17220.651206941075
+            ]
+          }
+        ],
+        "replicates": 10000,
+        "seed": 15153
+      },
+      "candidate": "last_daily_variance_persistence",
+      "delta_definition": "candidate QLIKE - EWMA QLIKE; positive favors EWMA",
+      "fold_mean_deltas": [
+        13096.667546773333,
+        9419.791712617778,
+        436.7609858138767
+      ],
+      "fraction_candidate_loss_greater": 0.7824639289678136,
+      "horizon": 5,
+      "mean_delta": 7655.076918081235,
+      "median_delta": 0.7542570298127518,
+      "n_common_rows": 1802,
+      "reference": "ewma_094_variance",
+      "sd_delta": 181213.41715992134,
+      "standardized_mean_over_sd": 0.04224343339503172
+    }
+  },
+  "specification": "h times the last observed daily squared return r[t]^2; causal persistence baseline through origin t",
+  "status": "exploratory adaptive-development diagnostic; not independent validation",
+  "target": "r[t]=ln(C[t]/C[t-1]); y[t,h]=sum_{j=1..h} r[t+j]^2; cumulative, unannualized squared log returns; endpoint observation t+h; exclude endpoint labels at/after 2024-11-20T00:00:00Z."
+}

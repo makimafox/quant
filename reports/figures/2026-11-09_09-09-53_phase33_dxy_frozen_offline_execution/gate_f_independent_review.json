@@ -1,0 +1,264 @@
+{
+  "bootstrap_replay": {
+    "block_length": "min(n, max(h, ceil(n**(1/3))))",
+    "exact_replication_limit": "Phase32 froze method, seed, replicate count, pooling, and quantile level, but not RNG allocation/order or quantile interpolation. The reproducible replicate sequence here is therefore a Phase33 implementation replay, not protocol-level exact reproducibility.",
+    "method": "circular moving-block resampling within each outer fold, concatenate/trim to fold n, fold-size weighted mean",
+    "quantile": 0.9833333333333333,
+    "quantile_method": "linear",
+    "replicates": 10000,
+    "rng": "np.random.default_rng(2701), one stream, horizons 1/5/20 then folds 1/2/3"
+  },
+  "counts": {
+    "csv_data_rows": 3727,
+    "duplicate_keys": 0,
+    "expected_from_model_results": 3727,
+    "horizons": {
+      "1": 1246,
+      "20": 1237,
+      "5": 1244
+    },
+    "row_score_values_recomputed": 7454,
+    "unique_pair_keys": 3727
+  },
+  "execution_audit": {
+    "gate_d_reported_keys": 3727,
+    "gate_d_reported_rows": 3727,
+    "ledger_open_or_write": false,
+    "postgresql_writes": 0,
+    "protected_holdout_labels_accessed": false,
+    "provider_fetches": 0,
+    "ridge_fits": {
+      "ewma_fit": 0,
+      "ridge_inner": 90,
+      "ridge_outer": 9,
+      "ridge_total": 99
+    }
+  },
+  "gate": "F",
+  "implementation": "Independent CSV replay; no project imports, DB access, provider access, or model fitting.",
+  "input_sha256": "246ef4f05a00a32895e723e3ed7f615d73414c7fc34b006d119b2f7c4b028f3c",
+  "integrity_checks": {
+    "authorized_actions_clear": true,
+    "fit_counts": true,
+    "folds_are_1_2_3_all_horizons": true,
+    "gate_c_hashes_match": {
+      "causal": true,
+      "review": true
+    },
+    "phase32_bundle_digest_match": true,
+    "phase32_protocol_lock_hash_match": true,
+    "producer_attempt_hash_match": true,
+    "protocol_hash_match": true,
+    "recorded_finalizer_hash_match": true,
+    "source_model_hashes_match": {
+      "src/quant/models/offline_volatility_training.py": true,
+      "src/quant/models/volatility_baseline.py": true
+    },
+    "source_snapshot_fingerprints_match_protocol": true
+  },
+  "key_audit": {
+    "duplicate_examples": [],
+    "key_fields": [
+      "symbol",
+      "horizon",
+      "outer_fold",
+      "origin_trade_date",
+      "target_end_trade_date"
+    ],
+    "sorted_order_by_horizon_fold_origin": true
+  },
+  "note": "This audit does not validate forecasts by refitting; it independently validates row scoring, keys, summaries, bootstrap, and recorded integrity metadata.",
+  "row_level_precision_report": "gate_f_row_precision.json",
+  "row_level_precision_summary": {
+    "arithmetic": "NumPy float64, CSV-parsed decimal values",
+    "audit_pass_under_chosen_rule": true,
+    "auditor_chosen_rule": "abs(error) <= 1e-12 + 1e-12*abs(saved); this is an auditor-selected practical tolerance, not a Phase32 acceptance threshold.",
+    "exact_float64_equal_count": 7454,
+    "formula": "np.log(np.maximum(f, np.float64(1e-12))) + y / np.maximum(f, np.float64(1e-12))",
+    "interpretation": "Exact equality is reported separately. Nonzero errors, if any, are bounded only by observed maxima here; whether they pass the practical numerical check is the auditor\u2019s judgment.",
+    "max_absolute_error": 0.0,
+    "max_absolute_error_detail": {
+      "csv_line": 2,
+      "model": "ridge",
+      "recomputed": -6.850615726050032,
+      "saved": -6.850615726050032
+    },
+    "max_relative_error": 0.0,
+    "max_relative_error_detail": {
+      "csv_line": 2,
+      "model": "ridge",
+      "recomputed": -6.850615726050032,
+      "saved": -6.850615726050032
+    },
+    "n_row_score_comparisons": 7454,
+    "non_exact_count": 0,
+    "phase32_tolerance": "None frozen for row-score equality.",
+    "scope": "row-level scores only; excludes pooled/fold summary comparisons"
+  },
+  "schema_version": 1,
+  "score_and_summary_comparison": {
+    "dtype": "Python float / IEEE-754 binary64",
+    "first_mismatch": null,
+    "formula": "ln(max(f,1e-12)) + y/max(f,1e-12)",
+    "max_absolute_error": 1.7763568394002505e-15,
+    "max_absolute_error_context": {
+      "field": "fold_metrics_ewma_qlike",
+      "fold": 3,
+      "horizon": 1
+    },
+    "max_relative_error": 1.5390813908046595e-15,
+    "max_relative_error_context": {
+      "field": "fold_metrics_mean_delta",
+      "fold": 2,
+      "horizon": 5
+    },
+    "mismatch_count": 0,
+    "rule": "abs(recomputed-saved) <= 1e-12 + 1e-12*abs(saved)",
+    "rule_status": "Auditor-selected check only; Phase32 freezes no numeric row-score comparison tolerance.",
+    "tolerance_basis": "1e-12 absolute plus 1e-12 relative is an auditor-chosen practical comparison rule, not a frozen Phase32 threshold. This aggregate-inclusive max includes row, fold, and pooled comparisons."
+  },
+  "status": "GATE_F_PASS",
+  "summaries": {
+    "1": {
+      "bootstrap": {
+        "block_lengths_by_fold": [
+          8,
+          8,
+          8
+        ],
+        "blocks_per_replicate_by_fold": [
+          53,
+          53,
+          50
+        ],
+        "bootstrap_mean": 2.0772588067597764,
+        "quantile": 0.9833333333333333,
+        "quantile_method": "linear",
+        "replicates": 10000,
+        "seed": 2701,
+        "upper_bound": 2.505058181742007
+      },
+      "delta": 2.076013256031379,
+      "ewma": -9.896274551053617,
+      "folds": [
+        {
+          "ewma_qlike": -9.510957534873212,
+          "fold": 1,
+          "mean_delta": 2.815806797807461,
+          "n": 423,
+          "ridge_qlike": -6.6951507370657515
+        },
+        {
+          "ewma_qlike": -10.012697409784838,
+          "fold": 2,
+          "mean_delta": 1.747083826762228,
+          "n": 424,
+          "ridge_qlike": -8.26561358302261
+        },
+        {
+          "ewma_qlike": -10.18105100654804,
+          "fold": 3,
+          "mean_delta": 1.6412598972314727,
+          "n": 399,
+          "ridge_qlike": -8.539791109316567
+        }
+      ],
+      "matched_rows": 1246,
+      "ridge": -7.820261295022239
+    },
+    "20": {
+      "bootstrap": {
+        "block_lengths_by_fold": [
+          20,
+          20,
+          20
+        ],
+        "blocks_per_replicate_by_fold": [
+          21,
+          22,
+          20
+        ],
+        "bootstrap_mean": 0.0752493508410495,
+        "quantile": 0.9833333333333333,
+        "quantile_method": "linear",
+        "replicates": 10000,
+        "seed": 2701,
+        "upper_bound": 0.15041506679369546
+      },
+      "delta": 0.07581546040876538,
+      "ewma": -6.872050001207852,
+      "folds": [
+        {
+          "ewma_qlike": -6.492126839317113,
+          "fold": 1,
+          "mean_delta": 0.28157213380975393,
+          "n": 420,
+          "ridge_qlike": -6.210554705507359
+        },
+        {
+          "ewma_qlike": -7.057630709524353,
+          "fold": 2,
+          "mean_delta": -0.02461396290741528,
+          "n": 421,
+          "ridge_qlike": -7.082244672431768
+        },
+        {
+          "ewma_qlike": -7.077702147149427,
+          "fold": 3,
+          "mean_delta": -0.03564164972331323,
+          "n": 396,
+          "ridge_qlike": -7.113343796872741
+        }
+      ],
+      "matched_rows": 1237,
+      "ridge": -6.796234540799088
+    },
+    "5": {
+      "bootstrap": {
+        "block_lengths_by_fold": [
+          8,
+          8,
+          8
+        ],
+        "blocks_per_replicate_by_fold": [
+          53,
+          53,
+          50
+        ],
+        "bootstrap_mean": 0.10861791282086199,
+        "quantile": 0.9833333333333333,
+        "quantile_method": "linear",
+        "replicates": 10000,
+        "seed": 2701,
+        "upper_bound": 0.17519450904068326
+      },
+      "delta": 0.10858602238821445,
+      "ewma": -8.279259629138554,
+      "folds": [
+        {
+          "ewma_qlike": -7.897144749779131,
+          "fold": 1,
+          "mean_delta": 0.3110449476484736,
+          "n": 422,
+          "ridge_qlike": -7.586099802130658
+        },
+        {
+          "ewma_qlike": -8.42668572867755,
+          "fold": 2,
+          "mean_delta": 0.0028177903493944935,
+          "n": 423,
+          "ridge_qlike": -8.423867938328154
+        },
+        {
+          "ewma_qlike": -8.527107345892142,
+          "fold": 3,
+          "mean_delta": 0.006586763472403624,
+          "n": 399,
+          "ridge_qlike": -8.520520582419739
+        }
+      ],
+      "matched_rows": 1244,
+      "ridge": -8.17067360675034
+    }
+  }
+}

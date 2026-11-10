@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "gate_status": "GATE_C_FAIL",
+  "classification": "UNVERIFIED_EXPLORATORY_REAL_DEVELOPMENT_SAMPLE",
+  "source_snapshot": {
+    "database": "quant_warehouse",
+    "snapshot_id": "777:777:",
+    "transaction_started_at": "2026-11-09 09:18:49.929486+00:00",
+    "wall_clock_start": "2026-11-09 09:18:49.931346+00:00",
+    "wall_clock_end": "2026-11-09 09:18:49.959203+00:00",
+    "schema_sha256": "98dc9a2245965bd0b2a8de0f746f959e0e156912a249a99cdaaf37ab35ffdff2",
+    "primary_key": [
+      "symbol",
+      "trade_date"
+    ],
+    "fingerprint": {
+      "row_count": 2514,
+      "first_date": "2016-11-07",
+      "last_date": "2026-11-05",
+      "date_key_sha256": "23a35c2312b96c1e94e9e26b1cd548fb12cb53df7401c0140ba5cd971c93a152",
+      "ordered_close_sha256": "32cda574bf34af05026e2318e423acf863452672c39281c74d9013d13a20f482"
+    },
+    "labels": {
+      "provider_symbol": [
+        "not_supplied"
+      ],
+      "source": [
+        "yfinance"
+      ],
+      "source_exchange": [
+        "not_supplied"
+      ],
+      "source_interval": [
+        "not_supplied"
+      ],
+      "symbol": [
+        "DX-Y.NYB"
+      ]
+    },
+    "checks": {
+      "database": true,
+      "schema": true,
+      "primary_key": true,
+      "row_count": true,
+      "first_date": true,
+      "last_date": true,
+      "date_key_sha256": true,
+      "ordered_close_sha256": true,
+      "labels": true,
+      "repeatable_read": true,
+      "read_only": true,
+      "same_snapshot": true
+    }
+  },
+  "phase32_source_fingerprint_match": true,
+  "feature_panel": {
+    "rows": 2493,
+    "columns": [
+      "squared_return_lag1",
+      "realized_variance_5_lag1",
+      "realized_variance_20_lag1",
+      "volatility_of_variance_20_lag1"
+    ],
+    "nonfinite_count": 0,
+    "minimum_by_feature": [
+      0.0,
+      3.68416002473871e-07,
+      2.9509179992224937e-06,
+      3.6531372225867528e-06
+    ],
+    "maximum_by_feature": [
+      0.0004577100729394003,
+      0.00018730979131437517,
+      0.00010560312764169356,
+      0.0001301702922691923
+    ],
+    "keyed_feature_panel_sha256": "16157cb3dd2821a2ee07ac355900427a6d3deb87983eecf127b31cf964b37d9d",
+    "values_persisted": false
+  },
+  "target_summaries": {
+    "1": {
+      "eligible_origins": 2492,
+      "first_origin": "2016-12-08",
+      "last_origin": "2026-11-04",
+      "first_target_end": "2016-12-09",
+      "last_target_end": "2026-11-05",
+      "minimum": 0.0,
+      "maximum": 0.0004577100729394003,
+      "zero_count": 27,
+      "negative_count": 0,
+      "nonfinite_count": 0,
+      "target_sha256": "834e8909eb4559deff95e073fe3df83ef97f3aeeebefd605c079c0baa70af307"
+    },
+    "5": {
+      "eligible_origins": 2488,
+      "first_origin": "2016-12-08",
+      "last_origin": "2026-10-29",
+      "first_target_end": "2016-12-15",
+      "last_target_end": "2026-11-05",
+      "minimum": 1.842080012369355e-06,
+      "maximum": 0.0009365489565718759,
+      "zero_count": 0,
+      "negative_count": 0,
+      "nonfinite_count": 0,
+      "target_sha256": "8caaa8aa6e5a86dc93d5a871c558715ad5e6f25de6721d55f23f56668f8360e6"
+    },
+    "20": {
+      "eligible_origins": 2473,
+      "first_origin": "2016-12-08",
+      "last_origin": "2026-10-08",
+      "first_target_end": "2017-01-09",
+      "last_target_end": "2026-11-05",
+      "minimum": 5.901835998444987e-05,
+      "maximum": 0.002112062552833871,
+      "zero_count": 0,
+      "negative_count": 0,
+      "nonfinite_count": 0,
+      "target_sha256": "e91a3cedbfd78038ef4eefe49bff812e1c173dc83611b9053f46d345668b8fcf"
+    }
+  },
+  "target_end_keys_match_source_indices": true,
+  "fold_contract_matches_phase32": false,
+  "fold_membership_artifact": "gate_c_fold_membership.json",
+  "fold_failures": [
+    "h1 outer1 inner minimum support",
+    "h1 outer2 inner minimum support",
+    "h1 outer3 inner minimum support",
+    "h20 outer1 inner minimum support",
+    "h20 outer2 inner minimum support",
+    "h20 outer3 inner minimum support",
+    "h5 outer1 inner minimum support",
+    "h5 outer2 inner minimum support",
+    "h5 outer3 inner minimum support"
+  ],
+  "transform_fitting_performed_in_gate_c": false,
+  "frozen_transform_policy": "fit imputer/scaler within the respective training fold only during Gate D; no global transform",
+  "no_model_fit_or_qlike_scored": true,
+  "protected_holdout_labels_accessed": false,
+  "sample_status": "previously_inspected development history; not untouched prospective or independent holdout",
+  "phase32_expected_feature_or_target_value_hashes": "none specified; Phase33 keyed digests are new integrity identifiers, not historical comparisons",
+  "feature_formulas": [
+    {
+      "available_at_origin": "Assume the t\u22121 bar is complete before the t origin; actual completion/availability unknown.",
+      "feature_id": "squared_return_lag1",
+      "formula": "r[t\u22121]^2 = (ln(C[t\u22121]/C[t\u22122]))^2",
+      "identity_sha256": "82162d18b72cb07da1abf01039e19724fd88e6add4d689d736d21f26e13115b6",
+      "lookback_returns": 1,
+      "prior_lag_rows": 1,
+      "role": "prior one-row squared return shock",
+      "source_columns": [
+        "close"
+      ],
+      "warmup_first_valid_source_row_index": 2
+    },
+    {
+      "available_at_origin": "Assume all five prior native rows were complete before the t origin; actual availability unknown.",
+      "feature_id": "realized_variance_5_lag1",
+      "formula": "mean(r[i]^2 for i=t\u22125..t\u22121)",
+      "identity_sha256": "169901d7c14b4d7d2fba3d18b6589490ea4e6425ff80f14e242ae07b59f3bc7a",
+      "lookback_returns": 5,
+      "prior_lag_rows": 1,
+      "role": "short prior realized variance state",
+      "source_columns": [
+        "close"
+      ],
+      "warmup_first_valid_source_row_index": 6
+    },
+    {
+      "available_at_origin": "Assume all twenty prior native rows were complete before the t origin; actual availability unknown.",
+      "feature_id": "realized_variance_20_lag1",
+      "formula": "mean(r[i]^2 for i=t\u221220..t\u22121)",
+      "identity_sha256": "a24f6968fdd677a415b06218fd3d0d5627e5533d731ea38534583a7442df3f63",
+      "lookback_returns": 20,
+      "prior_lag_rows": 1,
+      "role": "longer prior realized variance state",
+      "source_columns": [
+        "close"
+      ],
+      "warmup_first_valid_source_row_index": 21
+    },
+    {
+      "available_at_origin": "Assume all twenty prior native rows were complete before the t origin; actual availability unknown.",
+      "feature_id": "volatility_of_variance_20_lag1",
+      "formula": "population_std(r[i]^2 for i=t\u221220..t\u22121; ddof=0)",
+      "identity_sha256": "4ead17df5598fb91d8814d3718b4cefda5274cf2c0727e346a482386270bbcfb",
+      "lookback_returns": 20,
+      "prior_lag_rows": 1,
+      "role": "dispersion of recent squared-return variance contributions",
+      "source_columns": [
+        "close"
+      ],
+      "warmup_first_valid_source_row_index": 21
+    }
+  ],
+  "target_formulas": [
+    {
+      "eligible_origin_mapping": "source row indices 21 through N\u22121\u2212h inclusive; subject to schema/key/close and fixed panel checks",
+      "eligible_origins_arithmetic_count": 2492,
+      "first_return_increment": "r[t+1]",
+      "formula": "RV[t,h] = sum((ln(C[t+j]/C[t+j-1]))^2 for j=1..h)",
+      "horizon": 1,
+      "last_return_increment": "r[t+1]",
+      "origin_close": "C[t]",
+      "target_end_date": "trade_date[t+h]",
+      "target_end_source_row": "t+h",
+      "target_id": "dxy_forward_realized_variance_h1",
+      "target_values_constructed_in_phase32": false,
+      "units": "cumulative squared log returns (dimensionless variance), unannualized"
+    },
+    {
+      "eligible_origin_mapping": "source row indices 21 through N\u22121\u2212h inclusive; subject to schema/key/close and fixed panel checks",
+      "eligible_origins_arithmetic_count": 2488,
+      "first_return_increment": "r[t+1]",
+      "formula": "RV[t,h] = sum((ln(C[t+j]/C[t+j-1]))^2 for j=1..h)",
+      "horizon": 5,
+      "last_return_increment": "r[t+5]",
+      "origin_close": "C[t]",
+      "target_end_date": "trade_date[t+h]",
+      "target_end_source_row": "t+h",
+      "target_id": "dxy_forward_realized_variance_h5",
+      "target_values_constructed_in_phase32": false,
+      "units": "cumulative squared log returns (dimensionless variance), unannualized"
+    },
+    {
+      "eligible_origin_mapping": "source row indices 21 through N\u22121\u2212h inclusive; subject to schema/key/close and fixed panel checks",
+      "eligible_origins_arithmetic_count": 2473,
+      "first_return_increment": "r[t+1]",
+      "formula": "RV[t,h] = sum((ln(C[t+j]/C[t+j-1]))^2 for j=1..h)",
+      "horizon": 20,
+      "last_return_increment": "r[t+20]",
+      "origin_close": "C[t]",
+      "target_end_date": "trade_date[t+h]",
+      "target_end_source_row": "t+h",
+      "target_id": "dxy_forward_realized_variance_h20",
+      "target_values_constructed_in_phase32": false,
+      "units": "cumulative squared log returns (dimensionless variance), unannualized"
+    }
+  ],
+  "source_code_hashes": [
+    {
+      "path": "reports/figures/2026-11-09_15-36-00_phase32_dxy_offline_readiness/preflight_queries.sql",
+      "sha256": "126de964c27b556e7bfa0d03356a861b5e44c75161dd0b6e3c0e3919d6f97967",
+      "size_bytes": 1635
+    },
+    {
+      "path": "reports/figures/2026-11-09_15-36-00_phase32_dxy_offline_readiness/fingerprint_verify.py",
+      "sha256": "0186691b1f5d7344a9fafc60066011d5b9db7a327f638340ef7fb28163679390",
+      "size_bytes": 6981
+    },
+    {
+      "path": "reports/figures/2026-11-09_15-36-00_phase32_dxy_offline_readiness/protocol_contract_guards.py",
+      "sha256": "1ab7c0b858b97f733039dcaa49250e46f9546b35e0418b814ebd81eb1668a6d2",
+      "size_bytes": 2625
+    },
+    {
+      "path": "src/quant/eda/target_research.py",
+      "sha256": "f6e2cac40e6e12fdb5a84af3b7861fe40f923189f2d22cd528c23109b25ad7a0",
+      "size_bytes": 4395
+    },
+    {
+      "path": "src/quant/eda/phase15_1_real_baseline.py",
+      "sha256": "d068a1e29e91fc8e52e11e1b85e414ecad973e488429ec0632c466f8e2f403bd",
+      "size_bytes": 38069
+    },
+    {
+      "path": "src/quant/models/offline_volatility_training.py",
+      "sha256": "91073fd32194d48ebf884fc0d74e9c2ddd6759ce0f9e77926321cd24ec440797",
+      "size_bytes": 5707
+    },
+    {
+      "path": "src/quant/models/volatility_baseline.py",
+      "sha256": "c3dd5075c1b04812c8d2606558a08c256fec6ad8f3effba6ff3e2bb96ae71522",
+      "size_bytes": 5172
+    },
+    {
+      "path": "tests/eda/test_phase32_dxy_protocol_contracts.py",
+      "sha256": "3cb0c4cff886129e09daa8c7a8d650a8b78a2814e822598000aaf6dfd9d97f19",
+      "size_bytes": 10124
+    },
+    {
+      "path": "EDA/Final_Report/Phase32_DXY_Offline_Research_Readiness.md",
+      "sha256": "7c24c8784ee8dbcf918ff28bef75112c6e7a43a2a1f293c26ddca03635d49647",
+      "size_bytes": 20539
+    },
+    {
+      "path": "reports/figures/2026-11-09_15-36-00_phase32_dxy_offline_readiness/protocol_bundle_manifest.json",
+      "sha256": "6d65ba95fd3aea2cb5fbdb88ff80a0d0ba3a410e9be4b8095b5b5e0be5746f4c",
+      "size_bytes": 6615
+    },
+    {
+      "path": "reports/figures/2026-11-09_15-36-00_phase32_dxy_offline_readiness/deliverable_manifest.json",
+      "sha256": "7eec2adc649917238104f97dd6c65b7cdd584ef3e0c35e9f51290d936a89f098",
+      "size_bytes": 5691
+    }
+  ]
+}

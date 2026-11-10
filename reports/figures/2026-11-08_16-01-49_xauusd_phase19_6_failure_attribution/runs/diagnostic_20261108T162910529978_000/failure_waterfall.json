@@ -1,0 +1,1788 @@
+{
+  "all_54_identity_count": 54,
+  "comparable_count": 30,
+  "criteria_are_conjunctive": true,
+  "first_failure_counts": {
+    "NOT_COMPARABLE": 24,
+    "familywise_upper_parent_lt_0": 2,
+    "mean_delta_ewma_lt_0": 5,
+    "mean_delta_parent_lt_0": 23
+  },
+  "gate_order": [
+    "comparable",
+    "coverage_ge_0_95",
+    "max_correlation_lt_0_95",
+    "mean_delta_parent_lt_0",
+    "mean_delta_ewma_lt_0",
+    "familywise_upper_parent_lt_0",
+    "familywise_upper_ewma_lt_0",
+    "both_inner_folds_improve_vs_both"
+  ],
+  "identity_decisions": [
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 1,
+        "model_family": "ridge",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 1,
+        "model_family": "elasticnet",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 1,
+        "model_family": "ridge",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 1,
+        "model_family": "elasticnet",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 1,
+        "model_family": "ridge",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 1.0519239238075266,
+        "familywise_upper_parent": 0.005281412928710749,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": 0.1697018062227393,
+            "candidate_minus_parent": 0.0018079256687784095,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.7963649463601397,
+            "candidate_minus_parent": 0.002617872270465865,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.8802222660049831,
+        "mean_delta_ewma": 0.48077919233411076,
+        "mean_delta_parent": 0.00220998549263765,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 1,
+        "model_family": "elasticnet",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 1.016559764067783,
+        "familywise_upper_parent": 0.0,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": 0.16436181358608293,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.718194954748499,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.8802222660049831,
+        "mean_delta_ewma": 0.4392861786235413,
+        "mean_delta_parent": 0.0,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 1,
+        "model_family": "ridge",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 1,
+        "model_family": "elasticnet",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 1,
+        "model_family": "ridge",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 1,
+        "model_family": "elasticnet",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 1,
+        "model_family": "ridge",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 2.222954275898537,
+        "familywise_upper_parent": 0.0014419362027503406,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": 0.1795148973449104,
+            "candidate_minus_parent": 0.001813789695757687,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 2.327480683310443,
+            "candidate_minus_parent": 2.2212344589447946e-05,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.8802222660049831,
+        "mean_delta_ewma": 1.2534977903276767,
+        "mean_delta_parent": 0.0009180010201735675,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 1,
+        "model_family": "elasticnet",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 1.9376488823327216,
+        "familywise_upper_parent": 0.0,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": 0.17271048634863082,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 2.1196094172861915,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.8802222660049831,
+        "mean_delta_ewma": 1.146159951817411,
+        "mean_delta_parent": 0.0,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 1,
+        "model_family": "ridge",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 1372.641420642487,
+        "familywise_upper_parent": 160.79018372353434,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": 0.37243017526931144,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 624.1828674860552,
+            "candidate_minus_parent": 63.39678356139971,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.19372909040541392,
+        "mean_delta_ewma": 312.27764883066226,
+        "mean_delta_parent": 31.698391780699854,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 1,
+        "model_family": "elasticnet",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 5.555325408593028,
+        "familywise_upper_parent": 0.0,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": 0.3623143307099101,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 6.342923729901622,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.19372909040541392,
+        "mean_delta_ewma": 3.352619030305766,
+        "mean_delta_parent": 0.0,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 1,
+        "model_family": "ridge",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 1833.9342096345272,
+        "familywise_upper_parent": 403.99502820974715,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": 0.37243017526931144,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 709.957559727258,
+            "candidate_minus_parent": 149.17147580260232,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.17896367170462074,
+        "mean_delta_ewma": 355.1649949512636,
+        "mean_delta_parent": 74.58573790130116,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 1,
+        "model_family": "elasticnet",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 5.583404417957654,
+        "familywise_upper_parent": 0.0,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": 0.3623143307099101,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 6.342923729901622,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.17896367170462074,
+        "mean_delta_ewma": 3.352619030305766,
+        "mean_delta_parent": 0.0,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_ewma_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 1,
+        "model_family": "ridge",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 481.47482233571844,
+        "familywise_upper_parent": 105.81325948495866,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": 0.3742411308437449,
+            "candidate_minus_parent": 0.0018109555744334732,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 238.32455503932408,
+            "candidate_minus_parent": -322.46152888533135,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.8802222660049831,
+        "mean_delta_ewma": 119.34939808508392,
+        "mean_delta_parent": -161.22985896487845,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": true
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 1,
+        "model_family": "elasticnet",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 5.518836459408304,
+        "familywise_upper_parent": 0.0,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": 0.3623143307099101,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 6.342923729901622,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.8802222660049831,
+        "mean_delta_ewma": 3.352619030305766,
+        "mean_delta_parent": 0.0,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 5,
+        "model_family": "ridge",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 5,
+        "model_family": "elasticnet",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 5,
+        "model_family": "ridge",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 5,
+        "model_family": "elasticnet",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 5,
+        "model_family": "ridge",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.0005564781163165388,
+        "familywise_upper_parent": 0.0006922604855003906,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.07345867645804827,
+            "candidate_minus_parent": 0.0002645283215422999,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": -0.019021266747674914,
+            "candidate_minus_parent": 3.3979046574490664e-05,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.8666969088761851,
+        "mean_delta_ewma": -0.04639203140652185,
+        "mean_delta_parent": 0.0001498976764465735,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": true,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 5,
+        "model_family": "elasticnet",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.0040720858931897405,
+        "familywise_upper_parent": 1.2300737040784413e-10,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.07383802331457981,
+            "candidate_minus_parent": 1.929261688676181e-11,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": -0.019354680912232216,
+            "candidate_minus_parent": 2.0852922385105293e-11,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.8666969088761851,
+        "mean_delta_ewma": -0.04674854022067514,
+        "mean_delta_parent": 2.006841124068678e-11,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": true,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 5,
+        "model_family": "ridge",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 5,
+        "model_family": "elasticnet",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 5,
+        "model_family": "ridge",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 5,
+        "model_family": "elasticnet",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 5,
+        "model_family": "ridge",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 1.038547035012569,
+        "familywise_upper_parent": 0.10588965449108015,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.04712340660879305,
+            "candidate_minus_parent": -0.0030500753158874314,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.6116113170673781,
+            "candidate_minus_parent": 0.020371261077157796,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.8666969088761851,
+        "mean_delta_ewma": 0.2822439552292925,
+        "mean_delta_parent": 0.008660592880635181,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 5,
+        "model_family": "elasticnet",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.7118279814977853,
+        "familywise_upper_parent": 0.0,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.04284724015382461,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.41607975355240434,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.8666969088761851,
+        "mean_delta_ewma": 0.18661625669928988,
+        "mean_delta_parent": 0.0,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 5,
+        "model_family": "ridge",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.5493458161141995,
+        "familywise_upper_parent": 0.02247295954274217,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.005789845006139503,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.5094808599478748,
+            "candidate_minus_parent": 0.016931572773126624,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.19345171900233452,
+        "mean_delta_ewma": 0.25184550747086765,
+        "mean_delta_parent": 0.008465786386563312,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 5,
+        "model_family": "elasticnet",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.5158132417553065,
+        "familywise_upper_parent": 0.009216456506740613,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.005501111080885695,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.5066477578957794,
+            "candidate_minus_parent": 0.007873416072115454,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.19345171900233452,
+        "mean_delta_ewma": 0.25057332340744687,
+        "mean_delta_parent": 0.003936708036057727,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 5,
+        "model_family": "ridge",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.5273003532089474,
+        "familywise_upper_parent": 0.029361123288702568,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.005789845006139503,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.5132791969983368,
+            "candidate_minus_parent": 0.020729909823588646,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.17885297189828364,
+        "mean_delta_ewma": 0.2537446759960986,
+        "mean_delta_parent": 0.010364954911794323,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 5,
+        "model_family": "elasticnet",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.5070870032216573,
+        "familywise_upper_parent": 0.007069900778398221,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.005501111080885695,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.5048246120725752,
+            "candidate_minus_parent": 0.006050270248911241,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.17885297189828364,
+        "mean_delta_ewma": 0.24966175049584477,
+        "mean_delta_parent": 0.0030251351244556207,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 5,
+        "model_family": "ridge",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.5927718185544949,
+        "familywise_upper_parent": 0.06734732662465762,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.005854224541590676,
+            "candidate_minus_parent": -6.437953545118009e-05,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.522971399935081,
+            "candidate_minus_parent": 0.03042211276033274,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.8666969088761851,
+        "mean_delta_ewma": 0.25855858769674517,
+        "mean_delta_parent": 0.01517886661244078,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 5,
+        "model_family": "elasticnet",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.5127627550368296,
+        "familywise_upper_parent": 0.007621431086073651,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.005501111080885695,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.5032873780055123,
+            "candidate_minus_parent": 0.004513036181848274,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.8666969088761851,
+        "mean_delta_ewma": 0.2488931334623133,
+        "mean_delta_parent": 0.002256518090924137,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 20,
+        "model_family": "ridge",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 20,
+        "model_family": "elasticnet",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 20,
+        "model_family": "ridge",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 20,
+        "model_family": "elasticnet",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "familywise_upper_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 20,
+        "model_family": "ridge",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": -0.0012178168954432179,
+        "familywise_upper_parent": 0.0007379051263491111,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.020589033517052307,
+            "candidate_minus_parent": -0.0003553023752227844,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": -0.03194347953904596,
+            "candidate_minus_parent": -0.00029114542223076254,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.7927921470547137,
+        "mean_delta_ewma": -0.026266256528049134,
+        "mean_delta_parent": -0.0003232238987267735,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": true,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": true,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": true,
+        "mean_delta_parent_lt_0": true
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "familywise_upper_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 20,
+        "model_family": "elasticnet",
+        "outer_fold": 1
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": -0.001841803531475398,
+        "familywise_upper_parent": 0.00026149078201527374,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.020518762135721815,
+            "candidate_minus_parent": -0.0002501821849778807,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": -0.03146319233756697,
+            "candidate_minus_parent": 9.751437994741962e-05,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.7927921470547137,
+        "mean_delta_ewma": -0.02599097723664439,
+        "mean_delta_parent": -7.633390251523053e-05,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": true,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": true,
+        "mean_delta_parent_lt_0": true
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 20,
+        "model_family": "ridge",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 20,
+        "model_family": "elasticnet",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 20,
+        "model_family": "ridge",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "NOT_COMPARABLE",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 20,
+        "model_family": "elasticnet",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": null,
+        "familywise_upper_ewma": null,
+        "familywise_upper_parent": null,
+        "fold_mean_deltas": [],
+        "max_abs_train_correlation": null,
+        "mean_delta_ewma": null,
+        "mean_delta_parent": null,
+        "status": "NOT_EVALUATED_GATE_SKIPPED"
+      },
+      "predicates": {},
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "first_failure": "mean_delta_ewma_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 20,
+        "model_family": "ridge",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 1.3488557576261504,
+        "familywise_upper_parent": 0.010894097112810378,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.032050843790318743,
+            "candidate_minus_parent": -3.495750961709731e-05,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.6191616852908994,
+            "candidate_minus_parent": -0.009149612418550576,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.7927921470547137,
+        "mean_delta_ewma": 0.29314790352308057,
+        "mean_delta_parent": -0.0045865811750294356,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": true
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 20,
+        "model_family": "elasticnet",
+        "outer_fold": 2
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.9210633427029201,
+        "familywise_upper_parent": 0.0,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.0310835832347564,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.41823047896326854,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.7927921470547137,
+        "mean_delta_ewma": 0.19329227510943878,
+        "mean_delta_parent": 0.0,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 20,
+        "model_family": "ridge",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.25659808736169987,
+        "familywise_upper_parent": 0.0017401188016076602,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.009586055966284462,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.2176484910333963,
+            "candidate_minus_parent": 0.001325144352406971,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.19335131918275306,
+        "mean_delta_ewma": 0.10394686914936896,
+        "mean_delta_parent": 0.0006620802889160292,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_ewma_lt_0",
+      "identity": {
+        "candidate_id": "downside_gap_sq",
+        "horizon": 20,
+        "model_family": "elasticnet",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.24336968574323625,
+        "familywise_upper_parent": 2.5663158941541507e-14,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.010751807506495344,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.21590674508294236,
+            "candidate_minus_parent": -5.302016049250005e-15,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.19335131918275306,
+        "mean_delta_ewma": 0.10249333421042489,
+        "mean_delta_parent": -2.6490399414589854e-15,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": true
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_ewma_lt_0",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 20,
+        "model_family": "ridge",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.24839793428100224,
+        "familywise_upper_parent": -1.938167250644322e-05,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.009586055966284462,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.21605379722577134,
+            "candidate_minus_parent": -0.00026954945521803054,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.1787551300923851,
+        "mean_delta_ewma": 0.103150114188321,
+        "mean_delta_parent": -0.00013467467213194845,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": true,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": true
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_gap_range",
+        "horizon": 20,
+        "model_family": "elasticnet",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.24343841887193776,
+        "familywise_upper_parent": 0.0,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.010751807506495344,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.21590674508294766,
+            "candidate_minus_parent": 0.0,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.1787551300923851,
+        "mean_delta_ewma": 0.10249333421042756,
+        "mean_delta_parent": 0.0,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_ewma_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 20,
+        "model_family": "ridge",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.23130219716590092,
+        "familywise_upper_parent": 0.011843795795710444,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.007132937817147084,
+            "candidate_minus_parent": 0.002453118149137378,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.20903968065101985,
+            "candidate_minus_parent": -0.007283666029969437,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.7927921470547137,
+        "mean_delta_ewma": 0.10087312916806179,
+        "mean_delta_parent": -0.00241165969239112,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": true
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    },
+    {
+      "first_failure": "mean_delta_parent_lt_0",
+      "identity": {
+        "candidate_id": "downside_body_range",
+        "horizon": 20,
+        "model_family": "elasticnet",
+        "outer_fold": 3
+      },
+      "measurements": {
+        "coverage": 1.0,
+        "familywise_upper_ewma": 0.24462615391968323,
+        "familywise_upper_parent": 0.00015176282215355577,
+        "fold_mean_deltas": [
+          {
+            "candidate_minus_ewma": -0.010712489165981672,
+            "candidate_minus_parent": 3.931834051367251e-05,
+            "inner_fold": 1
+          },
+          {
+            "candidate_minus_ewma": 0.21590674508378394,
+            "candidate_minus_parent": 8.362820094667258e-13,
+            "inner_fold": 2
+          }
+        ],
+        "max_abs_train_correlation": 0.7927921470547137,
+        "mean_delta_ewma": 0.1025130079758834,
+        "mean_delta_parent": 1.967376545585231e-05,
+        "status": "FROZEN_INNER_SUMMARIES"
+      },
+      "predicates": {
+        "both_inner_folds_improve_vs_both": false,
+        "coverage_ge_0_95": true,
+        "familywise_upper_ewma_lt_0": false,
+        "familywise_upper_parent_lt_0": false,
+        "max_correlation_lt_0_95": true,
+        "mean_delta_ewma_lt_0": false,
+        "mean_delta_parent_lt_0": false
+      },
+      "status": "COMPARABLE_INNER_EVALUATED"
+    }
+  ],
+  "nonexclusive_marginal_counts": [
+    {
+      "cumulative_survivors": 30,
+      "gate": "comparable",
+      "marginal_fail": 0,
+      "marginal_pass": 30,
+      "population": 30
+    },
+    {
+      "cumulative_survivors": 30,
+      "gate": "coverage_ge_0_95",
+      "marginal_fail": 0,
+      "marginal_pass": 30,
+      "population": 30
+    },
+    {
+      "cumulative_survivors": 30,
+      "gate": "max_correlation_lt_0_95",
+      "marginal_fail": 0,
+      "marginal_pass": 30,
+      "population": 30
+    },
+    {
+      "cumulative_survivors": 7,
+      "gate": "mean_delta_parent_lt_0",
+      "marginal_fail": 23,
+      "marginal_pass": 7,
+      "population": 30
+    },
+    {
+      "cumulative_survivors": 2,
+      "gate": "mean_delta_ewma_lt_0",
+      "marginal_fail": 26,
+      "marginal_pass": 4,
+      "population": 30
+    },
+    {
+      "cumulative_survivors": 0,
+      "gate": "familywise_upper_parent_lt_0",
+      "marginal_fail": 29,
+      "marginal_pass": 1,
+      "population": 30
+    },
+    {
+      "cumulative_survivors": 0,
+      "gate": "familywise_upper_ewma_lt_0",
+      "marginal_fail": 28,
+      "marginal_pass": 2,
+      "population": 30
+    },
+    {
+      "cumulative_survivors": 0,
+      "gate": "both_inner_folds_improve_vs_both",
+      "marginal_fail": 29,
+      "marginal_pass": 1,
+      "population": 30
+    }
+  ],
+  "not_comparable_count": 24,
+  "redundant_count": 0,
+  "selected_count": 0
+}

@@ -1,0 +1,108 @@
+{
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "horizons_observations": [
+    1,
+    5,
+    20
+  ],
+  "interpretation": "Target diagnostics on generated data are engineering checks only.",
+  "target_families": 1,
+  "targets": {
+    "1": {
+      "endpoint": "observation row t+h",
+      "formula": "sum_{j=1..h} log(close[t+j]/close[t+j-1])^2",
+      "origin_assumption": "after synthetic close at t",
+      "overlap": "Adjacent h=1 labels share up to h-1 return increments; folds purge intersecting closed intervals.",
+      "realized_variance_distribution": {
+        "count": 1399,
+        "max": 0.0016070550576058865,
+        "mean": 9.706478805247338e-05,
+        "median": 3.9584217309517656e-05,
+        "min": 2.4025020803836946e-13,
+        "q05": 4.933406899127636e-07,
+        "q95": 0.0003664462887699159,
+        "std": 0.00015725501003207199,
+        "zero_count": 0
+      },
+      "realized_volatility_distribution_root_variance": {
+        "count": 1399,
+        "max": 0.040088091219287136,
+        "mean": 0.007772275548565246,
+        "median": 0.006291598946970289,
+        "min": 4.901532495438232e-07,
+        "q05": 0.0007023820870004193,
+        "q95": 0.019142786833370718,
+        "std": 0.00605446288696596,
+        "zero_count": 0
+      },
+      "target_id": "forward_realized_variance_h1",
+      "unavailable_trailing_origins": 1,
+      "units": "cumulative squared log returns; not annualized",
+      "valid_origins": 1399
+    },
+    "20": {
+      "endpoint": "observation row t+h",
+      "formula": "sum_{j=1..h} log(close[t+j]/close[t+j-1])^2",
+      "origin_assumption": "after synthetic close at t",
+      "overlap": "Adjacent h=20 labels share up to h-1 return increments; folds purge intersecting closed intervals.",
+      "realized_variance_distribution": {
+        "count": 1380,
+        "max": 0.007605957344158864,
+        "mean": 0.0019379614040554204,
+        "median": 0.0016974976164984498,
+        "min": 0.0004520419829851588,
+        "q05": 0.0006977690014273527,
+        "q95": 0.004272537171752782,
+        "std": 0.0011354112290141894,
+        "zero_count": 0
+      },
+      "realized_volatility_distribution_root_variance": {
+        "count": 1380,
+        "max": 0.0872121398898047,
+        "mean": 0.04245262475911227,
+        "median": 0.0412006990585955,
+        "min": 0.02126127895929967,
+        "q05": 0.026415315291835197,
+        "q95": 0.06536464536435303,
+        "std": 0.01165058175017148,
+        "zero_count": 0
+      },
+      "target_id": "forward_realized_variance_h20",
+      "unavailable_trailing_origins": 20,
+      "units": "cumulative squared log returns; not annualized",
+      "valid_origins": 1380
+    },
+    "5": {
+      "endpoint": "observation row t+h",
+      "formula": "sum_{j=1..h} log(close[t+j]/close[t+j-1])^2",
+      "origin_assumption": "after synthetic close at t",
+      "overlap": "Adjacent h=5 labels share up to h-1 return increments; folds purge intersecting closed intervals.",
+      "realized_variance_distribution": {
+        "count": 1395,
+        "max": 0.004274668680192603,
+        "mean": 0.0004850815524170805,
+        "median": 0.00036964041866739694,
+        "min": 1.246401415527323e-05,
+        "q05": 8.640641266154935e-05,
+        "q95": 0.0011812563651741965,
+        "std": 0.00043351725307901767,
+        "zero_count": 0
+      },
+      "realized_volatility_distribution_root_variance": {
+        "count": 1395,
+        "max": 0.06538095043812535,
+        "mean": 0.020418489389098567,
+        "median": 0.019226034917980278,
+        "min": 0.0035304410709248823,
+        "q05": 0.009295504531281855,
+        "q95": 0.0343693596554915,
+        "std": 0.008256321425692542,
+        "zero_count": 0
+      },
+      "target_id": "forward_realized_variance_h5",
+      "unavailable_trailing_origins": 5,
+      "units": "cumulative squared log returns; not annualized",
+      "valid_origins": 1395
+    }
+  }
+}

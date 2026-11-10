@@ -1,0 +1,123 @@
+{
+  "classification": "DESCRIPTIVE_ONLY",
+  "cot_series": [
+    {
+      "commodity": "GOLD",
+      "date_end": "2026-11-03",
+      "date_start": "2016-11-08",
+      "frequency_observed": "weekly report-date series",
+      "median_report_date_spacing_days": 7.0,
+      "missing_fields_for_asof": [
+        "published_at/available_at",
+        "historical vintage/revision identifier",
+        "release/session timezone"
+      ],
+      "n_distinct_report_dates": 522,
+      "n_rows": 522,
+      "null_count_by_field": {
+        "comm_long": 0,
+        "comm_short": 0,
+        "net_speculative_position": 0,
+        "noncomm_long": 0,
+        "noncomm_short": 0,
+        "noncomm_spread": 0,
+        "nonreportable_long": 0,
+        "nonreportable_short": 0,
+        "open_interest": 0,
+        "reportable_long": 0,
+        "reportable_short": 0
+      },
+      "predictive_compatibility": "DESCRIPTIVE_ONLY; report date is not publication time; not VERIFIED_FOR_FORECAST",
+      "source_labels": [
+        "cftc"
+      ]
+    }
+  ],
+  "data_snapshot_sha256": {
+    "cot_positioning_selected_fields": "d1bd6a526846b0d2979fba6257bb139c3c986e6eb45567a8822a4a7b790d481b",
+    "macro_indicators_selected_columns": "048504eacc480626d3b48c27e609827c04fde838b0a2c1aa6c94340b269effbb",
+    "market_prices_selected_symbol_date_close": "8e7f7ff31d38d1e5e7e58306ac68833cf4400a14a8e23b61719132cb27145041"
+  },
+  "macro_series": [
+    {
+      "date_end": "2026-09-01",
+      "date_start": "2016-12-01",
+      "frequency_observed": "monthly",
+      "median_obs_spacing_days": 31.0,
+      "missing_fields_for_asof": [
+        "published_at/available_at",
+        "historical vintage_id/revision history",
+        "explicit release timezone"
+      ],
+      "n_distinct_dates": 118,
+      "n_null_values": 1,
+      "n_rows": 118,
+      "predictive_compatibility": "DESCRIPTIVE_ONLY; ASSUMPTION_ONLY only under separately frozen publication lag; not VERIFIED_FOR_FORECAST",
+      "series_id": "CPIAUCSL",
+      "source_labels": [
+        "fred"
+      ],
+      "value_status_counts": {
+        "observed": 117,
+        "source_missing": 1
+      }
+    },
+    {
+      "date_end": "2026-11-05",
+      "date_start": "2016-11-05",
+      "frequency_observed": "daily-labeled observation dates",
+      "median_obs_spacing_days": 1.0,
+      "missing_fields_for_asof": [
+        "published_at/available_at",
+        "historical vintage_id/revision history",
+        "explicit release timezone"
+      ],
+      "n_distinct_dates": 3653,
+      "n_null_values": 0,
+      "n_rows": 3653,
+      "predictive_compatibility": "DESCRIPTIVE_ONLY; ASSUMPTION_ONLY only under separately frozen publication lag; not VERIFIED_FOR_FORECAST",
+      "series_id": "DFF",
+      "source_labels": [
+        "fred"
+      ],
+      "value_status_counts": {
+        "observed": 3653
+      }
+    },
+    {
+      "date_end": "2026-11-05",
+      "date_start": "2016-11-07",
+      "frequency_observed": "daily-labeled observation dates",
+      "median_obs_spacing_days": 1.0,
+      "missing_fields_for_asof": [
+        "published_at/available_at",
+        "historical vintage_id/revision history",
+        "explicit release timezone"
+      ],
+      "n_distinct_dates": 2609,
+      "n_null_values": 110,
+      "n_rows": 2609,
+      "predictive_compatibility": "DESCRIPTIVE_ONLY; ASSUMPTION_ONLY only under separately frozen publication lag; not VERIFIED_FOR_FORECAST",
+      "series_id": "DFII10",
+      "source_labels": [
+        "fred"
+      ],
+      "value_status_counts": {
+        "observed": 2499,
+        "source_missing": 110
+      }
+    }
+  ],
+  "policy": "No observation-date same-day joins, no forward fill, and no historical availability/vintage claim.",
+  "query_sha256": "b6d0d8353f8f1b6d42e2e85acef5b22ef61f4854d0c0df5849e741fc4b7545ba",
+  "row_data_persisted": false,
+  "schema_version": "1.0.0",
+  "snapshot_id": "774:774:",
+  "source": "PostgreSQL only; one RR/READ ONLY transaction",
+  "sql_sha256": {
+    "cot_positioning": "180bbb6b9d46d6ffec1869369048ea28ae41085dc2c21aeb2be53688f64e4471",
+    "macro_indicators": "08614eba59266af62821253851ea78d1292fe9ff23fad2041e3ca27af1745f96",
+    "market_prices": "0f9a22c7b5a654ed14e583c02891aaaddd426046cef888043914bf14a44941b6"
+  },
+  "transaction_snapshot_id": "774:774:"
+}

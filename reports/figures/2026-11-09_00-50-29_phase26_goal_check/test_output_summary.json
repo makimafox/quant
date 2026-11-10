@@ -1,0 +1,43 @@
+{
+  "CLI_help": {
+    "command": "PYTHONPATH=src ./.venv/bin/python -m quant.eda.multi_asset_forward_cli --help",
+    "result": "PASS"
+  },
+  "commands": [
+    {
+      "command": "PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests -p 'test_phase25_ingestion*.py' -q",
+      "failed": 0,
+      "passed": 12,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests -p 'test_market_loader_history_guard.py' -q",
+      "failed": 0,
+      "passed": 9,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests/eda -p 'test_multi_asset*.py' -q",
+      "failed": 0,
+      "passed": 40,
+      "skipped": 0
+    },
+    {
+      "command": "PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests/eda -p 'test_phase25_freshness_cli.py' -q",
+      "failed": 0,
+      "passed": 2,
+      "skipped": 0
+    }
+  ],
+  "compileall": {
+    "command": "PYTHONPATH=src ./.venv/bin/python -m compileall -q src/quant",
+    "result": "PASS"
+  },
+  "focused_passed_total": 63,
+  "full_suite_last_recorded": "521 passed, 1 skipped on 2026-11-08 after the DST coverage change; not rerun in this goal check.",
+  "full_suite_rerun": false,
+  "git_diff_check": {
+    "command": "git diff --check",
+    "result": "PASS"
+  }
+}

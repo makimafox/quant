@@ -1,0 +1,876 @@
+[
+  {
+    "feature": "return_lag_1",
+    "formula": "log(close[t-1]/close[t-2])",
+    "input_columns": [
+      "close"
+    ],
+    "window": "1 prior native return",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past return history; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "return_lag_1",
+      "status": "completed",
+      "train_rmse": 0.008595584375976968,
+      "validation_rmse": 0.008856709206978817,
+      "validation_improvement_vs_baseline": -3.719125506982529e-06,
+      "validation_improvement_vs_no_change": 1.683732049553334e-05,
+      "holdout_rmse": 0.015076967279033657,
+      "folds": [
+        {
+          "train_rows": 1459,
+          "validation_rows": 162,
+          "validation_rmse": 0.008731380501019194,
+          "baseline_rmse": 0.008733634165474617,
+          "improvement_vs_baseline": 2.2536644554236457e-06
+        },
+        {
+          "train_rows": 1622,
+          "validation_rows": 161,
+          "validation_rmse": 0.007489620419582412,
+          "baseline_rmse": 0.007476840357959249,
+          "improvement_vs_baseline": -1.2780061623162732e-05
+        },
+        {
+          "train_rows": 1784,
+          "validation_rows": 161,
+          "validation_rmse": 0.010149195323071444,
+          "baseline_rmse": 0.010146912356003002,
+          "improvement_vs_baseline": -2.282967068441971e-06
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -6.586459434463557e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.6108262222092818,
+      "validation_loss_p_value": 0.5413146316773336,
+      "validation_loss_p_value_holm": 1.0
+    },
+    "stability_concerns": [
+      "three expanding validation folds may disagree",
+      "nonstationarity and regime drift",
+      "many correlated candidate tests"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "return_lag_2",
+    "formula": "log(close[t-2]/close[t-3])",
+    "input_columns": [
+      "close"
+    ],
+    "window": "2 prior native returns",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past return history; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "return_lag_2",
+      "status": "completed",
+      "train_rmse": 0.008595031773721217,
+      "validation_rmse": 0.008853916874310858,
+      "validation_improvement_vs_baseline": -9.267928390236518e-07,
+      "validation_improvement_vs_no_change": 1.9629653163492217e-05,
+      "holdout_rmse": 0.015098064874629905,
+      "folds": [
+        {
+          "train_rows": 1459,
+          "validation_rows": 162,
+          "validation_rmse": 0.008745150238101206,
+          "baseline_rmse": 0.008733634165474617,
+          "improvement_vs_baseline": -1.151607262658838e-05
+        },
+        {
+          "train_rows": 1622,
+          "validation_rows": 161,
+          "validation_rmse": 0.007465919818619998,
+          "baseline_rmse": 0.007476840357959249,
+          "improvement_vs_baseline": 1.0920539339251412e-05
+        },
+        {
+          "train_rows": 1784,
+          "validation_rows": 161,
+          "validation_rmse": 0.010147404102219423,
+          "baseline_rmse": 0.010146912356003002,
+          "improvement_vs_baseline": -4.917462164202857e-07
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -1.6410634567877483e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.1115015014409468,
+      "validation_loss_p_value": 0.911218675047755,
+      "validation_loss_p_value_holm": 1.0
+    },
+    "stability_concerns": [
+      "three expanding validation folds may disagree",
+      "nonstationarity and regime drift",
+      "many correlated candidate tests"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "return_lag_5",
+    "formula": "log(close[t-5]/close[t-6])",
+    "input_columns": [
+      "close"
+    ],
+    "window": "5 prior native returns",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past return history; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "return_lag_5",
+      "status": "completed",
+      "train_rmse": 0.008596619340643891,
+      "validation_rmse": 0.00885960266726647,
+      "validation_improvement_vs_baseline": -6.612585794636347e-06,
+      "validation_improvement_vs_no_change": 1.3943860207879522e-05,
+      "holdout_rmse": 0.015091428939308373,
+      "folds": [
+        {
+          "train_rows": 1459,
+          "validation_rows": 162,
+          "validation_rmse": 0.00872943368501988,
+          "baseline_rmse": 0.008733634165474617,
+          "improvement_vs_baseline": 4.200480454737837e-06
+        },
+        {
+          "train_rows": 1622,
+          "validation_rows": 161,
+          "validation_rmse": 0.007476859234684893,
+          "baseline_rmse": 0.007476840357959249,
+          "improvement_vs_baseline": -1.8876725643539316e-08
+        },
+        {
+          "train_rows": 1784,
+          "validation_rows": 161,
+          "validation_rmse": 0.010167864209244173,
+          "baseline_rmse": 0.010146912356003002,
+          "improvement_vs_baseline": -2.0951853241170382e-05
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -1.1712603919649384e-07,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -1.2337429461434435,
+      "validation_loss_p_value": 0.21729870540983387,
+      "validation_loss_p_value_holm": 1.0
+    },
+    "stability_concerns": [
+      "three expanding validation folds may disagree",
+      "nonstationarity and regime drift",
+      "many correlated candidate tests"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "return_lag_20",
+    "formula": "log(close[t-20]/close[t-21])",
+    "input_columns": [
+      "close"
+    ],
+    "window": "20 prior native returns",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past return history; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "return_lag_20",
+      "status": "completed",
+      "train_rmse": 0.00859647472581542,
+      "validation_rmse": 0.008855025118681354,
+      "validation_improvement_vs_baseline": -2.0350372095193775e-06,
+      "validation_improvement_vs_no_change": 1.852140879299649e-05,
+      "holdout_rmse": 0.01508389399680884,
+      "folds": [
+        {
+          "train_rows": 1459,
+          "validation_rows": 162,
+          "validation_rmse": 0.008737477419844495,
+          "baseline_rmse": 0.008733634165474617,
+          "improvement_vs_baseline": -3.843254369877494e-06
+        },
+        {
+          "train_rows": 1622,
+          "validation_rows": 161,
+          "validation_rmse": 0.00747684554720115,
+          "baseline_rmse": 0.007476840357959249,
+          "improvement_vs_baseline": -5.189241900765973e-09
+        },
+        {
+          "train_rows": 1784,
+          "validation_rows": 161,
+          "validation_rmse": 0.010148917332368397,
+          "baseline_rmse": 0.010146912356003002,
+          "improvement_vs_baseline": -2.0049763653946784e-06
+        }
+      ],
+      "folds_with_positive_improvement": 0,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -3.60364698390304e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.49198476792837764,
+      "validation_loss_p_value": 0.6227301115930675,
+      "validation_loss_p_value_holm": 1.0
+    },
+    "stability_concerns": [
+      "three expanding validation folds may disagree",
+      "nonstationarity and regime drift",
+      "many correlated candidate tests"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "momentum_5",
+    "formula": "sum of five log returns ending at t-1",
+    "input_columns": [
+      "close"
+    ],
+    "window": "5 native observations",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past-only; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "momentum_5",
+      "status": "completed",
+      "train_rmse": 0.008594572962043086,
+      "validation_rmse": 0.008879146472987565,
+      "validation_improvement_vs_baseline": -2.6156391515730695e-05,
+      "validation_improvement_vs_no_change": -5.599945513214827e-06,
+      "holdout_rmse": 0.015076568773756889,
+      "folds": [
+        {
+          "train_rows": 1459,
+          "validation_rows": 162,
+          "validation_rmse": 0.008744644680080857,
+          "baseline_rmse": 0.008733634165474617,
+          "improvement_vs_baseline": -1.1010514606240099e-05
+        },
+        {
+          "train_rows": 1622,
+          "validation_rows": 161,
+          "validation_rmse": 0.007547076843825106,
+          "baseline_rmse": 0.007476840357959249,
+          "improvement_vs_baseline": -7.023648586585666e-05
+        },
+        {
+          "train_rows": 1784,
+          "validation_rows": 161,
+          "validation_rmse": 0.010154076520092937,
+          "baseline_rmse": 0.010146912356003002,
+          "improvement_vs_baseline": -7.164164089934824e-06
+        }
+      ],
+      "folds_with_positive_improvement": 0,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -4.6380870612883216e-07,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -1.5943118366027174,
+      "validation_loss_p_value": 0.110866207856956,
+      "validation_loss_p_value_holm": 1.0
+    },
+    "stability_concerns": [
+      "three expanding validation folds may disagree",
+      "nonstationarity and regime drift",
+      "many correlated candidate tests"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "momentum_20",
+    "formula": "sum of twenty log returns ending at t-1",
+    "input_columns": [
+      "close"
+    ],
+    "window": "20 native observations",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past-only; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "momentum_20",
+      "status": "completed",
+      "train_rmse": 0.008586514921899241,
+      "validation_rmse": 0.00884274257241646,
+      "validation_improvement_vs_baseline": 1.024750905537393e-05,
+      "validation_improvement_vs_no_change": 3.08039550578898e-05,
+      "holdout_rmse": 0.015085853719709342,
+      "folds": [
+        {
+          "train_rows": 1459,
+          "validation_rows": 162,
+          "validation_rmse": 0.00873363117702641,
+          "baseline_rmse": 0.008733634165474617,
+          "improvement_vs_baseline": 2.9884482076469876e-09
+        },
+        {
+          "train_rows": 1622,
+          "validation_rows": 161,
+          "validation_rmse": 0.007485904532623733,
+          "baseline_rmse": 0.007476840357959249,
+          "improvement_vs_baseline": -9.064174664483865e-06
+        },
+        {
+          "train_rows": 1784,
+          "validation_rows": 161,
+          "validation_rmse": 0.010113314001442403,
+          "baseline_rmse": 0.010146912356003002,
+          "improvement_vs_baseline": 3.35983545605989e-05
+        }
+      ],
+      "folds_with_positive_improvement": 2,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": 1.813371806121973e-07,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": 0.6296007341484419,
+      "validation_loss_p_value": 0.5289558431345232,
+      "validation_loss_p_value_holm": 1.0
+    },
+    "stability_concerns": [
+      "three expanding validation folds may disagree",
+      "nonstationarity and regime drift",
+      "many correlated candidate tests"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "momentum_60",
+    "formula": "sum of sixty log returns ending at t-1",
+    "input_columns": [
+      "close"
+    ],
+    "window": "60 native observations",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past-only; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "momentum_60",
+      "status": "completed",
+      "train_rmse": 0.008594124883200719,
+      "validation_rmse": 0.008846725977067618,
+      "validation_improvement_vs_baseline": 6.2641044042167915e-06,
+      "validation_improvement_vs_no_change": 2.682055040673266e-05,
+      "holdout_rmse": 0.015092304337662815,
+      "folds": [
+        {
+          "train_rows": 1459,
+          "validation_rows": 162,
+          "validation_rmse": 0.008727296585012714,
+          "baseline_rmse": 0.008733634165474617,
+          "improvement_vs_baseline": 6.337580461902859e-06
+        },
+        {
+          "train_rows": 1622,
+          "validation_rows": 161,
+          "validation_rmse": 0.00747231187493389,
+          "baseline_rmse": 0.007476840357959249,
+          "improvement_vs_baseline": 4.528483025359464e-06
+        },
+        {
+          "train_rows": 1784,
+          "validation_rows": 161,
+          "validation_rmse": 0.01013930803685949,
+          "baseline_rmse": 0.010146912356003002,
+          "improvement_vs_baseline": 7.604319143511562e-06
+        }
+      ],
+      "folds_with_positive_improvement": 3,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": 1.1087286931569821e-07,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": 0.7195011812921559,
+      "validation_loss_p_value": 0.4718321746399765,
+      "validation_loss_p_value_holm": 1.0
+    },
+    "stability_concerns": [
+      "three expanding validation folds may disagree",
+      "nonstationarity and regime drift",
+      "many correlated candidate tests"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "volatility_5",
+    "formula": "sample standard deviation of prior five log returns",
+    "input_columns": [
+      "close"
+    ],
+    "window": "5 native observations",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past-only; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "volatility_5",
+      "status": "completed",
+      "train_rmse": 0.008596626668156453,
+      "validation_rmse": 0.008855031934183685,
+      "validation_improvement_vs_baseline": -2.041852711850284e-06,
+      "validation_improvement_vs_no_change": 1.8514593290665585e-05,
+      "holdout_rmse": 0.015089830786963094,
+      "folds": [
+        {
+          "train_rows": 1459,
+          "validation_rows": 162,
+          "validation_rmse": 0.00873203151825159,
+          "baseline_rmse": 0.008733634165474617,
+          "improvement_vs_baseline": 1.6026472230267624e-06
+        },
+        {
+          "train_rows": 1622,
+          "validation_rows": 161,
+          "validation_rmse": 0.007477069171443509,
+          "baseline_rmse": 0.007476840357959249,
+          "improvement_vs_baseline": -2.2881348425967535e-07
+        },
+        {
+          "train_rows": 1784,
+          "validation_rows": 161,
+          "validation_rmse": 0.010153485606476003,
+          "baseline_rmse": 0.010146912356003002,
+          "improvement_vs_baseline": -6.573250473001016e-06
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -3.6157172774172245e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.6552060090744517,
+      "validation_loss_p_value": 0.51233512596973,
+      "validation_loss_p_value_holm": 1.0
+    },
+    "stability_concerns": [
+      "three expanding validation folds may disagree",
+      "nonstationarity and regime drift",
+      "many correlated candidate tests"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "volatility_20",
+    "formula": "sample standard deviation of prior twenty log returns",
+    "input_columns": [
+      "close"
+    ],
+    "window": "20 native observations",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past-only; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "volatility_20",
+      "status": "completed",
+      "train_rmse": 0.008595953879546325,
+      "validation_rmse": 0.008851529296335658,
+      "validation_improvement_vs_baseline": 1.4607851361765622e-06,
+      "validation_improvement_vs_no_change": 2.201723113869243e-05,
+      "holdout_rmse": 0.015087715211603894,
+      "folds": [
+        {
+          "train_rows": 1459,
+          "validation_rows": 162,
+          "validation_rmse": 0.008730790384457577,
+          "baseline_rmse": 0.008733634165474617,
+          "improvement_vs_baseline": 2.843781017039873e-06
+        },
+        {
+          "train_rows": 1622,
+          "validation_rows": 161,
+          "validation_rmse": 0.0074756606753620695,
+          "baseline_rmse": 0.007476840357959249,
+          "improvement_vs_baseline": 1.1796825971797584e-06
+        },
+        {
+          "train_rows": 1784,
+          "validation_rows": 161,
+          "validation_rmse": 0.010146412908512746,
+          "baseline_rmse": 0.010146912356003002,
+          "improvement_vs_baseline": 4.99447490255947e-07
+        }
+      ],
+      "folds_with_positive_improvement": 3,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": 2.5862498750253772e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": 0.3953282265528854,
+      "validation_loss_p_value": 0.6926006706415342,
+      "validation_loss_p_value_holm": 1.0
+    },
+    "stability_concerns": [
+      "three expanding validation folds may disagree",
+      "nonstationarity and regime drift",
+      "many correlated candidate tests"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "volatility_60",
+    "formula": "sample standard deviation of prior sixty log returns",
+    "input_columns": [
+      "close"
+    ],
+    "window": "60 native observations",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past-only; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "volatility_60",
+      "status": "completed",
+      "train_rmse": 0.008596635318129243,
+      "validation_rmse": 0.008853701165358944,
+      "validation_improvement_vs_baseline": -7.11083887109526e-07,
+      "validation_improvement_vs_no_change": 1.9845362115406343e-05,
+      "holdout_rmse": 0.015089415284591214,
+      "folds": [
+        {
+          "train_rows": 1459,
+          "validation_rows": 162,
+          "validation_rmse": 0.008733936146983408,
+          "baseline_rmse": 0.008733634165474617,
+          "improvement_vs_baseline": -3.0198150879033603e-07
+        },
+        {
+          "train_rows": 1622,
+          "validation_rows": 161,
+          "validation_rmse": 0.007475895279721055,
+          "baseline_rmse": 0.007476840357959249,
+          "improvement_vs_baseline": 9.450782381941608e-07
+        },
+        {
+          "train_rows": 1784,
+          "validation_rows": 161,
+          "validation_rmse": 0.01014921205080001,
+          "baseline_rmse": 0.010146912356003002,
+          "improvement_vs_baseline": -2.299694797007132e-06
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -1.2590942839654355e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.6483053651722246,
+      "validation_loss_p_value": 0.51678746460712,
+      "validation_loss_p_value_holm": 1.0
+    },
+    "stability_concerns": [
+      "three expanding validation folds may disagree",
+      "nonstationarity and regime drift",
+      "many correlated candidate tests"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "asset_return_DX_Y_NYB",
+    "formula": "latest DX-Y.NYB log return with source date strictly before origin",
+    "input_columns": [
+      "DX-Y.NYB.close"
+    ],
+    "window": "latest prior native return, maximum 3 calendar days old",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "source date strictly before gold date label; historical session finalization remains unverified",
+    "rationale": "Cross-market return hypothesis motivated by descriptive same-label relationships.",
+    "oos_evidence": {
+      "feature": "asset_return_DX_Y_NYB",
+      "status": "completed",
+      "train_rmse": 0.008596550283744977,
+      "validation_rmse": 0.008856858889093149,
+      "validation_improvement_vs_baseline": -3.868807621314196e-06,
+      "validation_improvement_vs_no_change": 1.6687638381201672e-05,
+      "holdout_rmse": 0.015088857792278308,
+      "folds": [
+        {
+          "train_rows": 1459,
+          "validation_rows": 162,
+          "validation_rmse": 0.008729668017215397,
+          "baseline_rmse": 0.008733634165474617,
+          "improvement_vs_baseline": 3.966148259220217e-06
+        },
+        {
+          "train_rows": 1622,
+          "validation_rows": 161,
+          "validation_rmse": 0.007487088948163006,
+          "baseline_rmse": 0.007476840357959249,
+          "improvement_vs_baseline": -1.0248590203756555e-05
+        },
+        {
+          "train_rows": 1784,
+          "validation_rows": 161,
+          "validation_rmse": 0.010152937357578882,
+          "baseline_rmse": 0.010146912356003002,
+          "improvement_vs_baseline": -6.025001575879832e-06
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -6.851599866965127e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.8919218080817006,
+      "validation_loss_p_value": 0.3724348446309679,
+      "validation_loss_p_value_holm": 1.0
+    },
+    "stability_concerns": [
+      "calendar/session mismatch",
+      "historical availability unverified",
+      "fold-to-fold variation",
+      "multiple comparisons"
+    ],
+    "caveat": "Date-label lag is not proof of point-in-time availability or profitability.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "asset_return_XAGUSD",
+    "formula": "latest XAGUSD log return with source date strictly before origin",
+    "input_columns": [
+      "XAGUSD.close"
+    ],
+    "window": "latest prior native return, maximum 3 calendar days old",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "source date strictly before gold date label; historical session finalization remains unverified",
+    "rationale": "Cross-market return hypothesis motivated by descriptive same-label relationships.",
+    "oos_evidence": {
+      "feature": "asset_return_XAGUSD",
+      "status": "completed",
+      "train_rmse": 0.008595181043642663,
+      "validation_rmse": 0.008865930315030596,
+      "validation_improvement_vs_baseline": -1.2940233558762088e-05,
+      "validation_improvement_vs_no_change": 7.616212443753781e-06,
+      "holdout_rmse": 0.015113715895923125,
+      "folds": [
+        {
+          "train_rows": 1459,
+          "validation_rows": 162,
+          "validation_rmse": 0.008783353206087176,
+          "baseline_rmse": 0.008733634165474617,
+          "improvement_vs_baseline": -4.971904061255861e-05
+        },
+        {
+          "train_rows": 1622,
+          "validation_rows": 161,
+          "validation_rmse": 0.00747060166263311,
+          "baseline_rmse": 0.007476840357959249,
+          "improvement_vs_baseline": 6.238695326139104e-06
+        },
+        {
+          "train_rows": 1784,
+          "validation_rows": 161,
+          "validation_rmse": 0.010142289221311926,
+          "baseline_rmse": 0.010146912356003002,
+          "improvement_vs_baseline": 4.623134691076475e-06
+        }
+      ],
+      "folds_with_positive_improvement": 2,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -2.2928696833985325e-07,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -1.6564150649254148,
+      "validation_loss_p_value": 0.09763779234687923,
+      "validation_loss_p_value_holm": 1.0
+    },
+    "stability_concerns": [
+      "calendar/session mismatch",
+      "historical availability unverified",
+      "fold-to-fold variation",
+      "multiple comparisons"
+    ],
+    "caveat": "Date-label lag is not proof of point-in-time availability or profitability.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "asset_return_GSPC",
+    "formula": "latest ^GSPC log return with source date strictly before origin",
+    "input_columns": [
+      "^GSPC.close"
+    ],
+    "window": "latest prior native return, maximum 3 calendar days old",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "source date strictly before gold date label; historical session finalization remains unverified",
+    "rationale": "Cross-market return hypothesis motivated by descriptive same-label relationships.",
+    "oos_evidence": {
+      "feature": "asset_return_GSPC",
+      "status": "completed",
+      "train_rmse": 0.00859663119074317,
+      "validation_rmse": 0.008853786012749032,
+      "validation_improvement_vs_baseline": -7.959312771973343e-07,
+      "validation_improvement_vs_no_change": 1.9760514725318534e-05,
+      "holdout_rmse": 0.015090176931764033,
+      "folds": [
+        {
+          "train_rows": 1459,
+          "validation_rows": 162,
+          "validation_rmse": 0.008732406973922097,
+          "baseline_rmse": 0.008733634165474617,
+          "improvement_vs_baseline": 1.2271915525198518e-06
+        },
+        {
+          "train_rows": 1622,
+          "validation_rows": 161,
+          "validation_rmse": 0.007475332919193481,
+          "baseline_rmse": 0.007476840357959249,
+          "improvement_vs_baseline": 1.50743876576806e-06
+        },
+        {
+          "train_rows": 1784,
+          "validation_rows": 161,
+          "validation_rmse": 0.010151172583645599,
+          "baseline_rmse": 0.010146912356003002,
+          "improvement_vs_baseline": -4.2602276425964675e-06
+        }
+      ],
+      "folds_with_positive_improvement": 2,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -1.4093376911721886e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.42203449743264876,
+      "validation_loss_p_value": 0.6729998375938502,
+      "validation_loss_p_value_holm": 1.0
+    },
+    "stability_concerns": [
+      "calendar/session mismatch",
+      "historical availability unverified",
+      "fold-to-fold variation",
+      "multiple comparisons"
+    ],
+    "caveat": "Date-label lag is not proof of point-in-time availability or profitability.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "asset_return_VIX",
+    "formula": "latest ^VIX log return with source date strictly before origin",
+    "input_columns": [
+      "^VIX.close"
+    ],
+    "window": "latest prior native return, maximum 3 calendar days old",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "source date strictly before gold date label; historical session finalization remains unverified",
+    "rationale": "Cross-market return hypothesis motivated by descriptive same-label relationships.",
+    "oos_evidence": {
+      "feature": "asset_return_VIX",
+      "status": "completed",
+      "train_rmse": 0.008596548771466279,
+      "validation_rmse": 0.008856710059537722,
+      "validation_improvement_vs_baseline": -3.7199780658879467e-06,
+      "validation_improvement_vs_no_change": 1.6836467936627922e-05,
+      "holdout_rmse": 0.015086558920105322,
+      "folds": [
+        {
+          "train_rows": 1459,
+          "validation_rows": 162,
+          "validation_rmse": 0.008737727661155681,
+          "baseline_rmse": 0.008733634165474617,
+          "improvement_vs_baseline": -4.093495681064055e-06
+        },
+        {
+          "train_rows": 1622,
+          "validation_rows": 161,
+          "validation_rmse": 0.007476280707039074,
+          "baseline_rmse": 0.007476840357959249,
+          "improvement_vs_baseline": 5.596509201752017e-07
+        },
+        {
+          "train_rows": 1784,
+          "validation_rows": 161,
+          "validation_rmse": 0.010153535542166511,
+          "baseline_rmse": 0.010146912356003002,
+          "improvement_vs_baseline": -6.6231861635089595e-06
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -6.587969607800943e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -1.5697285826292118,
+      "validation_loss_p_value": 0.1164782686412177,
+      "validation_loss_p_value_holm": 1.0
+    },
+    "stability_concerns": [
+      "calendar/session mismatch",
+      "historical availability unverified",
+      "fold-to-fold variation",
+      "multiple comparisons"
+    ],
+    "caveat": "Date-label lag is not proof of point-in-time availability or profitability.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "log_volume_lag_1",
+    "formula": "log(volume[t-1])",
+    "input_columns": [
+      "volume"
+    ],
+    "window": "one prior native bar",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "prior date label only; volume units and historical bar finalization remain unverified",
+    "rationale": "Candidate activity proxy where positive observed volume exists.",
+    "oos_evidence": {
+      "feature": "log_volume_lag_1",
+      "status": "completed",
+      "train_rmse": 0.008595216759022329,
+      "validation_rmse": 0.00888281863286356,
+      "validation_improvement_vs_baseline": -2.982855139172652e-05,
+      "validation_improvement_vs_no_change": -9.272105389210653e-06,
+      "holdout_rmse": 0.015105497415979807,
+      "folds": [
+        {
+          "train_rows": 1459,
+          "validation_rows": 162,
+          "validation_rmse": 0.00873822262292599,
+          "baseline_rmse": 0.008733634165474617,
+          "improvement_vs_baseline": -4.5884574513734705e-06
+        },
+        {
+          "train_rows": 1622,
+          "validation_rows": 161,
+          "validation_rmse": 0.007538934604729741,
+          "baseline_rmse": 0.007476840357959249,
+          "improvement_vs_baseline": -6.209424677049158e-05
+        },
+        {
+          "train_rows": 1784,
+          "validation_rows": 161,
+          "validation_rmse": 0.010175320961867821,
+          "baseline_rmse": 0.010146912356003002,
+          "improvement_vs_baseline": -2.8408605864818984e-05
+        }
+      ],
+      "folds_with_positive_improvement": 0,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -5.29033481709389e-07,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -1.6272832083820592,
+      "validation_loss_p_value": 0.10367696250921381,
+      "validation_loss_p_value_holm": 1.0
+    },
+    "stability_concerns": [
+      "provider volume semantics",
+      "fold-to-fold variation",
+      "multiple comparisons"
+    ],
+    "caveat": "Volume is not certified executable liquidity; prediction use remains blocked.",
+    "decision": "exploratory_candidate_not_selected"
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "dataset_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+  "decision": "INCONCLUSIVE",
+  "horizon": 1,
+  "limitations": [
+    "State threshold learned within each outer training fold; no threshold was fit on evaluation labels.",
+    "Only volatility state was evaluated; provider availability is assumed and labels overlap.",
+    "Development-only, non-confirmatory, not for trading."
+  ],
+  "metrics": {
+    "available_fold_metrics": [
+      {
+        "alpha_frozen_from_parent": 10.0,
+        "evaluation_state_rows": 150,
+        "fold": 2,
+        "parent_ridge": {
+          "directional_accuracy": 0.4266666666666667,
+          "mae": 0.008761637734393705,
+          "n": 150,
+          "rmse": 0.012713168908087632
+        },
+        "state_ridge": {
+          "directional_accuracy": 0.4666666666666667,
+          "mae": 0.009669286573839739,
+          "n": 150,
+          "rmse": 0.013836909979215805
+        },
+        "training_state_rows": 201,
+        "training_threshold_q75": 1.096188372018319
+      },
+      {
+        "alpha_frozen_from_parent": 10.0,
+        "evaluation_state_rows": 161,
+        "fold": 3,
+        "parent_ridge": {
+          "directional_accuracy": 0.5652173913043478,
+          "mae": 0.00785326446225495,
+          "n": 161,
+          "rmse": 0.009930768813704515
+        },
+        "state_ridge": {
+          "directional_accuracy": 0.5590062111801242,
+          "mae": 0.007785450768946019,
+          "n": 161,
+          "rmse": 0.009862167351785885
+        },
+        "training_state_rows": 352,
+        "training_threshold_q75": 1.0963263669815357
+      }
+    ],
+    "available_rows": 311,
+    "decision": "INCONCLUSIVE",
+    "holm_adjusted_p": 1.0,
+    "horizon": 1,
+    "hypothesis_id": "regime_refit:high_volatility:h1",
+    "raw_p_value": 1.0,
+    "reason": [
+      "minimum_regime_sample_not_met"
+    ],
+    "state": "high_volatility",
+    "status": "INCONCLUSIVE"
+  },
+  "model": "state-specific Ridge",
+  "protocol_sha256": "bb1a2a879bd42cf1c7f8093fe5528f53e93d9fed578a4eb4c3cfa67431fdcd80",
+  "schema_version": "1.0.0",
+  "state": "high_volatility",
+  "status": "ADAPTIVE_EXPLORATORY",
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

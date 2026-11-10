@@ -1,0 +1,10 @@
+{
+  "classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+  "method": "Deterministic subprocess termination via os._exit(77) in an isolated TemporaryDirectory; termination occurs after the runner writes plan.json and before fixture.json.",
+  "scenario": "C crash during synthetic run/result write (partial artifact)",
+  "test": "tests/eda/test_phase35_experiments.py::test_process_crash_leaves_running_partial_run_without_fresh_process_recovery",
+  "process_exit_code": 77,
+  "fresh_process_observation": {"registry_state":"RUNNING", "partial_plan_json":true, "manifest_present":false, "retry":"fails artifact replay verification", "state_after_retry":"RUNNING"},
+  "result": "FAIL_BLOCKING: no recovery transition or safe cleanup/retry; partial run is stranded and never promoted, but remains unresumable.",
+  "not_executed": ["after registration before approval", "after approval before validation", "after validation before fit", "after result persistence before state transition", "after archive staging before metadata commit", "concurrent execute/archive process barrier"]
+}

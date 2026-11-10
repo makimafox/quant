@@ -1,0 +1,63 @@
+{
+  "schema_version": "phase28-protocol-issues-v1",
+  "decision": "BLOCKED_PROTOCOL_INCOMPLETE",
+  "phase28_protocol_frozen": false,
+  "model_work_authorized_by_gate": false,
+  "issues": [
+    {
+      "id": "P28-BLOCKER-001",
+      "severity": "blocking",
+      "issue": "Frozen panel cardinality conflicts with the Phase 28 objective.",
+      "objective_requirement": "A six-row fixed feature panel with identifiers and exact transformations.",
+      "draft_evidence": {
+        "path": "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/phase28_preregistration_candidate.md",
+        "lines": "7, 16-23",
+        "feature_ids": [
+          "squared_return",
+          "realized_variance_5",
+          "realized_variance_20",
+          "volatility_of_variance_20"
+        ],
+        "count": 4
+      },
+      "resolution_required": "Reconcile the controlling requirement with the draft. If six features are required, freeze the two additional feature IDs, formulas, lags, minimum history, lineage and availability rule before any Phase 28 data/label work. If the intended panel is the four definitions already in the draft, the owner must explicitly revise the six-row requirement and obtain a new independent Gate A review. Do not invent or select two extra features from observed performance."
+    },
+    {
+      "id": "P28-BLOCKER-002",
+      "severity": "blocking",
+      "issue": "The six Phase 27 experiment-ready rows do not resolve the six-feature requirement.",
+      "matrix_evidence": {
+        "path": "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/feature_readiness_matrix.csv",
+        "experiment_ready_rows": 6,
+        "unique_feature_families": [
+          "return_magnitude_predictor",
+          "variance_state_or_har_summary"
+        ],
+        "horizons": [1, 5, 20],
+        "row_grain": "asset x feature-family x target x horizon",
+        "feature_identifier_column": "none"
+      },
+      "interpretation": "These are two family rows repeated over three target horizons, not six unique feature definitions."
+    },
+    {
+      "id": "P28-BLOCKER-003",
+      "severity": "must_freeze_before_any_fit",
+      "issue": "The Phase 27 draft does not contain a Phase 28 immutable source/query fingerprint or absolute fold date bounds and expected row counts.",
+      "draft_evidence": {
+        "path": "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/phase28_preregistration_candidate.md",
+        "lines": "9, 31-35",
+        "current_definition": "Prior inventory extent plus fractional chronological boundaries over eligible origins; no Phase 28 input digest or concrete per-fold date/count manifest."
+      },
+      "resolution_required": "After the feature panel is resolved, capture one PostgreSQL REPEATABLE READ, READ ONLY snapshot without constructing targets. Freeze query/version, source fingerprint, allowed dates, eligible-origin definition, absolute fold train/validation date bounds, and expected counts in the protocol before any label computation or supervised fit."
+    }
+  ],
+  "other_protocol_choices_reviewed_as_present": [
+    "cumulative realized variance target and native-observation horizons 1/5/20",
+    "variance/volatility units, QLIKE formula and numerical floor",
+    "assumed after-close information cutoff and explicit unverified source clocks",
+    "Ridge candidate, EWMA(0.94) baseline, horizon-specific alpha grid and tie rule",
+    "chronological outer/inner fold proportions and horizon label purge",
+    "paired loss sign, bootstrap draw count/block rule/seed and familywise upper-bound gate",
+    "one-pass stopping rule and no adaptive model/feature search"
+  ]
+}

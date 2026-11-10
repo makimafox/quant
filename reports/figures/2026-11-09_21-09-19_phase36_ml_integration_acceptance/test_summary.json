@@ -1,0 +1,33 @@
+{
+  "CLI_help": "NOT_RUN",
+  "cli_help": {
+    "eda": "PASS: quant.eda.phase23_cli --help",
+    "models": "PASS: quant.models.cli --help"
+  },
+  "compileall": "PASS: .venv/bin/python -m compileall -q src/quant/eda/experiments",
+  "diff_check": "PASS: git diff --check",
+  "focused_command": "PYTHONPATH=src .venv/bin/python -m pytest -q tests/eda/test_phase35_experiments.py",
+  "focused_result": {
+    "duration_seconds": 1.57,
+    "failed": 0,
+    "passed": 30,
+    "skipped": 0,
+    "subtests_passed": 7
+  },
+  "full_repository_suite": {
+    "command": "PYTHONPATH=src .venv/bin/python -m pytest -q",
+    "duration_seconds": 58.41,
+    "exit_status": 0,
+    "passed": 602,
+    "post_exit_logging_noise": "py4j destructor emitted a logging ValueError after pytest summary; test process exited zero",
+    "skipped": 18,
+    "subtests_passed": 76,
+    "warnings": 41
+  },
+  "phase35_baseline_before_changes": {
+    "duration_seconds": 1.57,
+    "failed": 0,
+    "passed": 29,
+    "subtests_passed": 7
+  }
+}

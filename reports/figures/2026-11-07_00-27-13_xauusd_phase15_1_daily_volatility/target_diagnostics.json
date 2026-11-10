@@ -1,0 +1,99 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "interpretation": "Targets describe adaptive development data; not PIT or holdout evidence.",
+  "targets": {
+    "1": {
+      "endpoint": "observation row t+h",
+      "formula": "sum_{j=1..h} log(close[t+j]/close[t+j-1])^2",
+      "origin_assumption": "after fully completed daily close at t; close time is unauthenticated",
+      "realized_variance_distribution": {
+        "count": 2075,
+        "max": 0.0034498352754069417,
+        "mean": 7.314720992257864e-05,
+        "median": 2.1414033077081657e-05,
+        "min": 2.450852057925113e-12,
+        "q05": 2.0107015119413575e-07,
+        "q95": 0.00030896020934325003,
+        "std": 0.00016748627994166135,
+        "zero_count": 0
+      },
+      "realized_volatility_distribution": {
+        "count": 2075,
+        "max": 0.05873529837675928,
+        "mean": 0.006246627562244764,
+        "median": 0.004627529910987249,
+        "min": 1.5655197405095578e-06,
+        "q05": 0.0004484084565035573,
+        "q95": 0.01757726092300871,
+        "std": 0.005841819410182301,
+        "zero_count": 0
+      },
+      "target": "forward_realized_variance_h1",
+      "unavailable_trailing_origins": 1,
+      "units": "cumulative squared log returns; not annualized",
+      "valid_origins": 2075
+    },
+    "20": {
+      "endpoint": "observation row t+h",
+      "formula": "sum_{j=1..h} log(close[t+j]/close[t+j-1])^2",
+      "origin_assumption": "after fully completed daily close at t; close time is unauthenticated",
+      "realized_variance_distribution": {
+        "count": 2056,
+        "max": 0.01032930921670383,
+        "mean": 0.0014505380136258295,
+        "median": 0.001131501032176845,
+        "min": 0.00014181877467791436,
+        "q05": 0.00045765437946522746,
+        "q95": 0.003459571820087496,
+        "std": 0.0012135692229759685,
+        "zero_count": 0
+      },
+      "realized_volatility_distribution": {
+        "count": 2056,
+        "max": 0.10163320922170976,
+        "mean": 0.0359570171266649,
+        "median": 0.03363779170709015,
+        "min": 0.011908768814529668,
+        "q05": 0.021392825287798168,
+        "q95": 0.058817861961383056,
+        "std": 0.012555115809045982,
+        "zero_count": 0
+      },
+      "target": "forward_realized_variance_h20",
+      "unavailable_trailing_origins": 20,
+      "units": "cumulative squared log returns; not annualized",
+      "valid_origins": 2056
+    },
+    "5": {
+      "endpoint": "observation row t+h",
+      "formula": "sum_{j=1..h} log(close[t+j]/close[t+j-1])^2",
+      "origin_assumption": "after fully completed daily close at t; close time is unauthenticated",
+      "realized_variance_distribution": {
+        "count": 2071,
+        "max": 0.004629150137180095,
+        "mean": 0.00036535950197689126,
+        "median": 0.00024462305990561114,
+        "min": 2.6817993415040523e-06,
+        "q05": 5.271903647344417e-05,
+        "q95": 0.0010066646972773327,
+        "std": 0.0004356445824365783,
+        "zero_count": 0
+      },
+      "realized_volatility_distribution": {
+        "count": 2071,
+        "max": 0.06803785811722834,
+        "mean": 0.01714767999367382,
+        "median": 0.015640430297968504,
+        "min": 0.0016376200235414967,
+        "q05": 0.007260786814487986,
+        "q95": 0.031727968249070676,
+        "std": 0.008444914020370481,
+        "zero_count": 0
+      },
+      "target": "forward_realized_variance_h5",
+      "unavailable_trailing_origins": 5,
+      "units": "cumulative squared log returns; not annualized",
+      "valid_origins": 2071
+    }
+  }
+}

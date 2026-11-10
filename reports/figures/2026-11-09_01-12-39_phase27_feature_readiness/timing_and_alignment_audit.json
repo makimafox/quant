@@ -1,0 +1,170 @@
+{
+  "schema_version": "phase27-timing-alignment-audit-v1",
+  "classification": "documented evidence and explicit assumptions; no clocks manufactured; no PostgreSQL access in this workstream",
+  "market_assets": [
+    {
+      "symbol": "XAUUSD",
+      "observed_source_label": "tradingview",
+      "observed_provider_symbol": "OANDA:XAUUSD",
+      "observed_interval_label": "1d",
+      "identity": "OBSERVED_UNVERIFIED",
+      "date_label_semantics": "trade_date label only",
+      "timezone": "UNKNOWN",
+      "session_calendar": "UNKNOWN; native source calendar assumed only for ordering",
+      "bar_completion_at": "UNKNOWN",
+      "provider_available_at": "UNKNOWN",
+      "source_timestamp_th": "field exists; timestamp semantics do not establish bar completion/availability",
+      "ingested_at": "pipeline/fetcher wall-clock proxy only; not provider availability or DB commit time",
+      "database_commit_at": "UNKNOWN / not recorded per source row",
+      "revision_history": "UNKNOWN",
+      "predictive_alignment_status": "own-series past-only transforms may use explicit after-close assumption for exploratory offline work; no Verified PIT claim",
+      "evidence": ["src/quant/eda/multi_asset_identity.py", "reports/figures/2026-11-08_19-31-48_phase22_multi_asset/warehouse_inventory.json", "reports/figures/2026-11-08_19-52-01_phase23_comprehensive_multiasset_eda/forecast_identity_contract.json"]
+    },
+    {
+      "symbol": "XAGUSD",
+      "observed_source_label": "tradingview",
+      "observed_provider_symbol": "OANDA:XAGUSD",
+      "observed_interval_label": "1d",
+      "identity": "OBSERVED_UNVERIFIED",
+      "date_label_semantics": "trade_date label only",
+      "timezone": "UNKNOWN",
+      "session_calendar": "UNKNOWN; native source calendar assumed only for ordering",
+      "bar_completion_at": "UNKNOWN",
+      "provider_available_at": "UNKNOWN",
+      "source_timestamp_th": "field exists; not bar-completion evidence",
+      "ingested_at": "pipeline/fetcher wall-clock proxy only",
+      "database_commit_at": "UNKNOWN / not recorded per source row",
+      "revision_history": "UNKNOWN",
+      "predictive_alignment_status": "QUARANTINED_ANOMALY; no deletion/correction; clock status same as XAUUSD",
+      "evidence": ["src/quant/eda/multi_asset_identity.py", "reports/figures/2026-11-08_19-52-01_phase23_comprehensive_multiasset_eda/xagusd_extreme_event.json", "reports/figures/2026-11-08_19-52-01_phase23_comprehensive_multiasset_eda/forecast_identity_contract.json"]
+    },
+    {
+      "symbol": "^GSPC",
+      "observed_source_label": "yfinance",
+      "observed_provider_symbol": "UNVERIFIED_PROVIDER_SYMBOL",
+      "observed_interval_label": "UNVERIFIED_INTERVAL",
+      "requested_interval_echo": "not provider-authenticated",
+      "identity": "OBSERVED_UNVERIFIED",
+      "date_label_semantics": "trade_date label only",
+      "timezone": "UNKNOWN",
+      "session_calendar": "UNKNOWN; U.S. equity-session interpretation is an assumption, not authenticated calendar evidence",
+      "bar_completion_at": "UNKNOWN",
+      "provider_available_at": "UNKNOWN",
+      "source_timestamp_th": "field presence does not authenticate close time",
+      "ingested_at": "pipeline/fetcher wall-clock proxy only",
+      "database_commit_at": "UNKNOWN / not recorded per source row",
+      "revision_history": "UNKNOWN",
+      "predictive_alignment_status": "same-date join to other feeds descriptive-only unless availability clocks are independently established",
+      "evidence": ["src/quant/eda/multi_asset_identity.py", "reports/figures/2026-11-08_19-31-48_phase22_multi_asset/warehouse_inventory.json"]
+    },
+    {
+      "symbol": "^VIX",
+      "observed_source_label": "yfinance",
+      "observed_provider_symbol": "UNVERIFIED_PROVIDER_SYMBOL",
+      "observed_interval_label": "UNVERIFIED_INTERVAL",
+      "requested_interval_echo": "not provider-authenticated",
+      "identity": "OBSERVED_UNVERIFIED",
+      "date_label_semantics": "trade_date label only; index level",
+      "timezone": "UNKNOWN",
+      "session_calendar": "UNKNOWN; U.S. equity-session interpretation is an assumption",
+      "bar_completion_at": "UNKNOWN",
+      "provider_available_at": "UNKNOWN",
+      "source_timestamp_th": "field presence does not authenticate close time",
+      "ingested_at": "pipeline/fetcher wall-clock proxy only",
+      "database_commit_at": "UNKNOWN / not recorded per source row",
+      "revision_history": "UNKNOWN",
+      "predictive_alignment_status": "descriptive index changes in Phase23; same-date alignment is not a causal/available-at join",
+      "evidence": ["src/quant/eda/multi_asset_identity.py", "reports/figures/2026-11-08_19-31-48_phase22_multi_asset/warehouse_inventory.json"]
+    },
+    {
+      "symbol": "DX-Y.NYB",
+      "observed_source_label": "yfinance",
+      "observed_provider_symbol": "UNVERIFIED_PROVIDER_SYMBOL",
+      "observed_interval_label": "UNVERIFIED_INTERVAL",
+      "requested_interval_echo": "not provider-authenticated",
+      "identity": "OBSERVED_UNVERIFIED",
+      "date_label_semantics": "trade_date label only; dollar-index level",
+      "timezone": "UNKNOWN",
+      "session_calendar": "UNKNOWN; index session convention is not authenticated",
+      "bar_completion_at": "UNKNOWN",
+      "provider_available_at": "UNKNOWN",
+      "source_timestamp_th": "field presence does not authenticate cutoff",
+      "ingested_at": "pipeline/fetcher wall-clock proxy only",
+      "database_commit_at": "UNKNOWN / not recorded per source row",
+      "revision_history": "UNKNOWN",
+      "predictive_alignment_status": "same-date joins and lag definitions require predeclared conservative alignment; cutoff sensitivity is documented historically but no predictive clock is proven",
+      "evidence": ["src/quant/eda/multi_asset_identity.py", "reports/figures/2026-11-08_19-31-48_phase22_multi_asset/warehouse_inventory.json", "EDA/Final_Report/Quant_Feature_Research_Catalog.md"]
+    }
+  ],
+  "macro_and_cot": [
+    {
+      "series": "CPIAUCSL",
+      "native_frequency": "monthly observation period",
+      "observation_date": "reference-period date; not release date",
+      "release_time_timezone_revision_vintage": "UNKNOWN",
+      "same_day_predictive_use": "UNVERIFIED_AVAILABILITY_NOT_PIT_ELIGIBLE; only later exploratory lag/age rules may be specified, and they do not establish PIT",
+      "missingness": "source NULL must remain missing; do not bridge gaps or carry forward without a separately frozen availability/age rule"
+    },
+    {
+      "series": "DFF",
+      "native_frequency": "daily-labeled policy-rate observation",
+      "observation_date": "not proof of public release/known-at time",
+      "release_time_timezone_revision_vintage": "UNKNOWN",
+      "same_day_predictive_use": "UNVERIFIED_AVAILABILITY_NOT_PIT_ELIGIBLE; only later exploratory lag/age rules may be specified, and they do not establish PIT",
+      "missingness": "preserve native source observations; any lag/carry rule must be explicit and bounded"
+    },
+    {
+      "series": "DFII10",
+      "native_frequency": "business-day-like yield observations",
+      "observation_date": "not proof of release/known-at time",
+      "release_time_timezone_revision_vintage": "UNKNOWN",
+      "same_day_predictive_use": "UNVERIFIED_AVAILABILITY_NOT_PIT_ELIGIBLE; only later exploratory lag/age rules may be specified, and they do not establish PIT",
+      "missingness": "110 source NULLs in last documented inventory; do not impute globally or treat row existence as observed value"
+    },
+    {
+      "series": "GOLD COT",
+      "native_frequency": "weekly report-date records",
+      "observation_date": "position reference/report date is not verified public-release time",
+      "release_time_timezone_revision_vintage": "UNKNOWN",
+      "same_day_predictive_use": "UNVERIFIED_AVAILABILITY_NOT_PIT_ELIGIBLE; only later exploratory lag/age rules may be specified, and they do not establish PIT",
+      "missingness": "retain weekly native grid; do not replicate to daily sample without publication-time and bounded-age contract"
+    }
+  ],
+  "derived_sources": [
+    {
+      "relation": "quant_daily_features",
+      "classification": "DERIVED_GOLD_SESSION_PANEL_NOT_INDEPENDENT_SAMPLE",
+      "lineage": "market/macro inputs transformed or bounded-as-of aligned by date; availability of component sources is not authenticated by derived date alignment",
+      "predictive_use": "must audit field-level source date/age/status and must not use as a blanket PIT-safe feature table"
+    },
+    {
+      "relation": "view_gold_eda_daily",
+      "classification": "VIEW_OVER_DERIVED_TABLE_NOT_INDEPENDENT_EVIDENCE",
+      "predictive_use": "inherits the underlying derived table's timing limitations"
+    }
+  ],
+  "cross_asset_alignment": {
+    "same_date_join": "DESCRIPTIVE_ONLY unless source-specific completed/available times and common information cutoff are authenticated",
+    "native_lag_join": "preserve each source native row sequence and label lag assumptions; one-row lag alone does not prove historical availability",
+    "calendar_gaps": "date-label spacing only; do not call missed sessions without authenticated calendars",
+    "timezone_dst": "unknown for market feeds; no timezone or DST adjustment may be inferred from trade_date or source_timestamp_th alone"
+  },
+  "source_clock_summary": {
+    "last_observed_bar_per_asset": "documented warehouse labels end 2026-11-05 in prior snapshot; this workstream did not refresh PostgreSQL",
+    "provider_available_at": "UNKNOWN for all five feeds",
+    "bar_completed_at": "UNKNOWN for all five feeds",
+    "db_committed_at": "UNKNOWN for per-observation source data",
+    "independent_forecast_eligibility": "BLOCKED_UNVERIFIED_CLOCKS"
+  },
+  "evidence": [
+    "EDA/Final_Report/Phase22_Multi_Asset_Research.md",
+    "EDA/Final_Report/Phase23_Comprehensive_MultiAsset_EDA.md",
+    "reports/figures/2026-11-08_19-31-48_phase22_multi_asset/warehouse_inventory.json",
+    "reports/figures/2026-11-08_19-52-01_phase23_comprehensive_multiasset_eda/forecast_identity_contract.json",
+    "reports/figures/2026-11-08_19-52-01_phase23_comprehensive_multiasset_eda/macro_cot_capability.json",
+    "src/quant/eda/multi_asset_identity.py",
+    "src/quant/eda/multi_asset_warehouse.py",
+    "EDA/Final_Report/Phase25_Ingestion_Freshness.md",
+    "EDA/Final_Report/Phase26_Goal_Check.md"
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "folds": [
+    {
+      "embargoed_rows": 0,
+      "fold": 1,
+      "purged_rows": 1,
+      "selected_alpha": 1.0,
+      "selected_l1_ratio": null,
+      "train_rows": 213,
+      "training_end": "2011-01-24T00:00:00+00:00",
+      "training_start": "2010-04-01T00:00:00+00:00",
+      "validation_end": "2011-05-05T00:00:00+00:00",
+      "validation_rows": 72,
+      "validation_start": "2011-01-26T00:00:00+00:00",
+      "volatility_regime_metrics": {
+        "interpretation": "Exploratory conditional diagnostics; the threshold is refit independently inside each training segment.",
+        "state_rule": "high_volatility when validation feature exceeds its training-segment 75th percentile",
+        "states": {
+          "high_volatility": {
+            "improvement_vs_training_mean_baseline": -0.00019157282854225487,
+            "model_rmse": 0.008261146601984135,
+            "training_mean_baseline_rmse": 0.00806957377344188,
+            "validation_rows": 20
+          },
+          "low_or_normal": {
+            "improvement_vs_training_mean_baseline": 0.000151802787134038,
+            "model_rmse": 0.008742523759496558,
+            "training_mean_baseline_rmse": 0.008894326546630596,
+            "validation_rows": 52
+          }
+        },
+        "status": "completed",
+        "threshold_feature": "volatility_regime_ratio_20_60",
+        "threshold_quantile": 0.75,
+        "threshold_value_from_training_only": 1.0820457435255624
+      }
+    },
+    {
+      "embargoed_rows": 0,
+      "fold": 2,
+      "purged_rows": 1,
+      "selected_alpha": 1.0,
+      "selected_l1_ratio": null,
+      "train_rows": 285,
+      "training_end": "2011-05-04T00:00:00+00:00",
+      "training_start": "2010-04-01T00:00:00+00:00",
+      "validation_end": "2011-08-12T00:00:00+00:00",
+      "validation_rows": 71,
+      "validation_start": "2011-05-06T00:00:00+00:00",
+      "volatility_regime_metrics": {
+        "interpretation": "Exploratory conditional diagnostics; the threshold is refit independently inside each training segment.",
+        "state_rule": "high_volatility when validation feature exceeds its training-segment 75th percentile",
+        "states": {
+          "high_volatility": {
+            "improvement_vs_training_mean_baseline": -0.00017778038211067795,
+            "model_rmse": 0.004435361157608501,
+            "training_mean_baseline_rmse": 0.0042575807754978235,
+            "validation_rows": 4
+          },
+          "low_or_normal": {
+            "improvement_vs_training_mean_baseline": -1.1519730874463147e-05,
+            "model_rmse": 0.00953580022320013,
+            "training_mean_baseline_rmse": 0.009524280492325668,
+            "validation_rows": 67
+          }
+        },
+        "status": "completed",
+        "threshold_feature": "volatility_regime_ratio_20_60",
+        "threshold_quantile": 0.75,
+        "threshold_value_from_training_only": 1.0842528294441542
+      }
+    },
+    {
+      "embargoed_rows": 0,
+      "fold": 3,
+      "purged_rows": 1,
+      "selected_alpha": 1.0,
+      "selected_l1_ratio": null,
+      "train_rows": 356,
+      "training_end": "2011-08-11T00:00:00+00:00",
+      "training_start": "2010-04-01T00:00:00+00:00",
+      "validation_end": "2011-11-21T00:00:00+00:00",
+      "validation_rows": 71,
+      "validation_start": "2011-08-15T00:00:00+00:00",
+      "volatility_regime_metrics": {
+        "interpretation": "Exploratory conditional diagnostics; the threshold is refit independently inside each training segment.",
+        "state_rule": "high_volatility when validation feature exceeds its training-segment 75th percentile",
+        "states": {
+          "high_volatility": {
+            "improvement_vs_training_mean_baseline": 0.0003183756427160246,
+            "model_rmse": 0.006318159247315551,
+            "training_mean_baseline_rmse": 0.006636534890031576,
+            "validation_rows": 15
+          },
+          "low_or_normal": {
+            "improvement_vs_training_mean_baseline": 8.126773228260553e-05,
+            "model_rmse": 0.010166341134256055,
+            "training_mean_baseline_rmse": 0.01024760886653866,
+            "validation_rows": 56
+          }
+        },
+        "status": "completed",
+        "threshold_feature": "volatility_regime_ratio_20_60",
+        "threshold_quantile": 0.75,
+        "threshold_value_from_training_only": 1.0732624583525228
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "directional_accuracy": null,
+      "fold": 1,
+      "mae": 0.006412796838537534,
+      "rmse": 0.00861150747484329,
+      "rows": 72,
+      "spearman_ic": null
+    },
+    {
+      "directional_accuracy": null,
+      "fold": 2,
+      "mae": 0.007259834693059925,
+      "rmse": 0.009322922884986831,
+      "rows": 71,
+      "spearman_ic": null
+    },
+    {
+      "directional_accuracy": null,
+      "fold": 3,
+      "mae": 0.007757469467512918,
+      "rmse": 0.009484337421724897,
+      "rows": 71,
+      "spearman_ic": null
+    }
+  ],
+  "parameter_selection": [
+    {
+      "method": "fixed_parameters",
+      "outer_fold": 1,
+      "selected": {
+        "alpha": 1.0,
+        "l1_ratio": 0.5
+      }
+    },
+    {
+      "method": "fixed_parameters",
+      "outer_fold": 2,
+      "selected": {
+        "alpha": 1.0,
+        "l1_ratio": 0.5
+      }
+    },
+    {
+      "method": "fixed_parameters",
+      "outer_fold": 3,
+      "selected": {
+        "alpha": 1.0,
+        "l1_ratio": 0.5
+      }
+    }
+  ],
+  "status": "COMPLETED"
+}

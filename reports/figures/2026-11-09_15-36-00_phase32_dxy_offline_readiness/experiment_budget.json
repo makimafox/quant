@@ -1,0 +1,32 @@
+{
+  "classification": "FROZEN_NO_EXECUTION_AUTHORIZED",
+  "minimum_fold_support_rule": "For every train/validation fold require n >= 10*h and n >= 100; this is only a mechanical feasibility floor and not effective sample size, power, or independence. No calendar embargo; purge h native origins.",
+  "phase32_fit_count": 0,
+  "phase32_target_or_qlike_count": 0,
+  "phase33_single_attempt_budget": {
+    "additional_model_families": 0,
+    "bootstrap_replicates_per_horizon": 10000,
+    "candidate_family": "Ridge",
+    "derivation": "3 horizons \u00d7 3 outer folds \u00d7 (5 alpha values \u00d7 2 inner folds + 1 final outer fit) = 99 fits",
+    "feature_ids": 4,
+    "feature_search_trials": 0,
+    "inner_folds_per_outer_fold": 2,
+    "max_alpha_values": 5,
+    "max_candidate_families": 1,
+    "max_ewma_baseline_variants_compared": 1,
+    "max_execution_runs": 1,
+    "max_paired_evaluation_origins": 3727,
+    "max_ridge_fit_calls": 99,
+    "max_row_qlike_values": 7454,
+    "multiplicity_hypotheses": 3,
+    "paired_evaluation_origins_by_horizon": {
+      "1": 1246,
+      "20": 1237,
+      "5": 1244
+    },
+    "retry_policy": "One execution attempt. Fail closed on any schema, source hash, feature/target key, split or numerical contract mismatch; do not rerun to seek a favorable result.",
+    "total_bootstrap_replicate_vectors": 30000
+  },
+  "resources": "No provider fetch, database write, scheduler, forecast ledger, training in Phase32, or production endpoint. Phase33 resource ceiling is the 99 fit / 30,000 bootstrap replicate vector budget above; no extra search.",
+  "schema_version": "phase32_experiment_budget_v1"
+}

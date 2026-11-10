@@ -1,0 +1,105 @@
+{
+  "classification": "EVIDENCE_INDEXED_DIAGNOSTIC",
+  "global_limits": [
+    "No model fit, tuning, feature search, forecast commit, holdout-label access, or score",
+    "PIT and provider identity remain unverified",
+    "Initial Pass 1 computations began before the complete protocol, so findings are exploratory"
+  ],
+  "questions": {
+    "Q1": {
+      "answer": "Four base tables and one derived view; five market symbols, three macro series, GOLD COT; exact inventory in warehouse_inventory.json.",
+      "evidence": [
+        "warehouse_inventory.json",
+        "source_lineage.json",
+        "sql_query_audit.json"
+      ],
+      "status": "ANSWERED_WITH_LIMITATIONS",
+      "unknowns": [
+        "authenticated provider identity, session, bar availability, revisions, source access history"
+      ]
+    },
+    "Q10": {
+      "answer": "Offline training/tuning and chronological validation primitives exist; inference, registry, collection and deployment remain scaffolded or absent.",
+      "evidence": [
+        "model_infrastructure_capability.json",
+        "src/quant/models/offline_volatility_training.py",
+        "src/quant/models/evaluation.py",
+        "src/quant/eda/forward_workflow.py"
+      ],
+      "status": "PARTIAL_CAPABILITIES_DOCUMENTED"
+    },
+    "Q2": {
+      "answer": "2,076 is the frozen intentional XAU cutoff through 2024-11-19; 2,581 is later exploration through 2026-11-04; live warehouse has 2,582 through 2026-11-05. No cleaning exclusions in the frozen window.",
+      "evidence": [
+        "EDA/Final_Report/Phase16_Research_Synthesis.md",
+        "EDA/Final_Report/Phase20_Research_Reset.md",
+        "warehouse_inventory.json"
+      ],
+      "status": "ANSWERED"
+    },
+    "Q3": {
+      "answer": "XAGUSD minimum finite return is 2026-01-29; OHLC checks pass, source cause remains unresolved; event has descriptive distribution and target contribution sensitivity.",
+      "evidence": [
+        "xagusd_extreme_event.json",
+        "xagusd_target_outlier_sensitivity.json",
+        "outlier_sensitivity.csv"
+      ],
+      "status": "ANSWERED_UNRESOLVED_CAUSE"
+    },
+    "Q4": {
+      "answer": "Five-asset distributions, ACF, rolling variability, drawdowns, stationarity diagnostics, fixed subperiods, weekday/month summaries and figures are provided.",
+      "evidence": [
+        "asset_eda_summary.json",
+        "calendar_subperiod_summary.csv",
+        "weekday_month_summary.csv",
+        "asset_return_distributions.png",
+        "rolling_volatility_drawdowns.png",
+        "weekday_seasonality.png"
+      ],
+      "status": "ANSWERED_DESCRIPTIVELY"
+    },
+    "Q5": {
+      "answer": "Pairwise date coverage and same-date associations are descriptive; prior-row lag scenarios explicitly assume availability.",
+      "evidence": [
+        "pairwise_alignment_matrix.csv",
+        "cross_asset_descriptive.csv",
+        "lag_sensitivity_assumption_only.csv",
+        "rolling_pairwise_correlation_summary.csv"
+      ],
+      "status": "ANSWERED_DESCRIPTIVELY"
+    },
+    "Q6": {
+      "answer": "Macro/COT finite level and native change summaries are descriptive; release/vintage availability absent.",
+      "evidence": [
+        "macro_cot_descriptive_summary.json",
+        "macro_cot_capability.json"
+      ],
+      "status": "ANSWERED_WITH_PIT_BLOCKER"
+    },
+    "Q7": {
+      "answer": "Target origin counts and overlap geometry exist for h=1/5/20; they do not estimate power or predictive value. VIX is descriptive-only.",
+      "evidence": [
+        "target_feasibility.json",
+        "target_feasibility_sql_audit.json"
+      ],
+      "status": "ANSWERED_AS_FEASIBILITY_ONLY"
+    },
+    "Q8": {
+      "answer": "Deduplicated prior Phases 9-20; no genuinely distinct protocol-ready predictive hypothesis emerged.",
+      "evidence": [
+        "hypothesis_dedup.json",
+        "EDA/Final_Report/Phase19_6_Failure_Attribution.md",
+        "EDA/Final_Report/Phase20_Research_Reset.md"
+      ],
+      "status": "ANSWERED_NO_NEW_HYPOTHESIS"
+    },
+    "Q9": {
+      "answer": "Phase21 ledger valid and unchanged; synthetic identity contract proof is not a deployed multi-asset workflow.",
+      "evidence": [
+        "phase21_ledger_integrity.json",
+        "forecast_identity_contract.json"
+      ],
+      "status": "LEDGER_PRESERVED_CONTRACT_PROOF_ONLY"
+    }
+  }
+}

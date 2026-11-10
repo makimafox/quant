@@ -1,0 +1,163 @@
+{
+  "execution_input_digest_contract": {
+    "algorithm": "SHA-256",
+    "computed_in_phase28_1": false,
+    "execution_order": "In one RR/READ ONLY transaction, compare exact ordered schema and frozen key digest; validate close is finite and >0; compute and freeze ordered-close digest before deriving any feature or target. Abort on mismatch.",
+    "query": "SELECT symbol, trade_date, close FROM public.market_prices WHERE symbol=:symbol ORDER BY trade_date",
+    "serialization": "For each row append UTF-8 bytes of symbol + TAB + ISO-8601 trade_date + TAB + Python float.hex(close) + LF; hash concatenated bytes. No rounding or transform."
+  },
+  "expected_schema_ordered_tuples": [
+    {
+      "column_name": "trade_date",
+      "data_type": "date",
+      "is_nullable": "NO",
+      "ordinal_position": 1
+    },
+    {
+      "column_name": "symbol",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 2
+    },
+    {
+      "column_name": "open",
+      "data_type": "double precision",
+      "is_nullable": "NO",
+      "ordinal_position": 3
+    },
+    {
+      "column_name": "high",
+      "data_type": "double precision",
+      "is_nullable": "NO",
+      "ordinal_position": 4
+    },
+    {
+      "column_name": "low",
+      "data_type": "double precision",
+      "is_nullable": "NO",
+      "ordinal_position": 5
+    },
+    {
+      "column_name": "close",
+      "data_type": "double precision",
+      "is_nullable": "NO",
+      "ordinal_position": 6
+    },
+    {
+      "column_name": "adj_close",
+      "data_type": "double precision",
+      "is_nullable": "NO",
+      "ordinal_position": 7
+    },
+    {
+      "column_name": "volume",
+      "data_type": "bigint",
+      "is_nullable": "NO",
+      "ordinal_position": 8
+    },
+    {
+      "column_name": "price_status",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 9
+    },
+    {
+      "column_name": "ohlc_valid",
+      "data_type": "boolean",
+      "is_nullable": "NO",
+      "ordinal_position": 10
+    },
+    {
+      "column_name": "volume_status",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 11
+    },
+    {
+      "column_name": "source",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 12
+    },
+    {
+      "column_name": "source_timestamp_th",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 13
+    },
+    {
+      "column_name": "ingested_at",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 14
+    },
+    {
+      "column_name": "provider_timestamp_raw",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 15
+    },
+    {
+      "column_name": "provider_symbol",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 16
+    },
+    {
+      "column_name": "source_exchange",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 17
+    },
+    {
+      "column_name": "source_interval",
+      "data_type": "character varying",
+      "is_nullable": "NO",
+      "ordinal_position": 18
+    }
+  ],
+  "limitations": [
+    "Provider identity/interval/exchange are not supplied for ^GSPC.",
+    "No PIT, bar completion, publication, timezone/session, or revision history is established.",
+    "Date-key digest alone cannot detect changed close values."
+  ],
+  "row_key_fingerprint": {
+    "algorithm": "SHA-256",
+    "input": "sorted trade_date::text keys for ^GSPC, joined with LF and a terminal LF",
+    "scope": "row identity only; not close values, source authenticity, or revision history",
+    "sha256": "db306fe4d60067d9d00f85968c5cdee9c90dbb904728ad79a90159cd5eb43bf1"
+  },
+  "schema_validation": "Compare actual query result field-by-field and in order to expected_schema_ordered_tuples; exact tuple fields are ordinal_position, column_name, data_type, is_nullable. No schema hash is claimed.",
+  "snapshot": {
+    "close_null_count": 0,
+    "duplicate_date_groups": 0,
+    "first_trade_date": "2016-11-07",
+    "last_trade_date": "2026-11-05",
+    "provenance_group": {
+      "provider_symbol": "not_supplied",
+      "rows": 2513,
+      "source": "yfinance",
+      "source_exchange": "not_supplied",
+      "source_interval": "not_supplied"
+    },
+    "row_count": 2513,
+    "snapshot_id": "777:777:",
+    "transaction": "REPEATABLE READ, READ ONLY",
+    "transaction_time_utc": "2026-11-09T02:55:10.097312Z"
+  },
+  "source": {
+    "database": "quant_warehouse",
+    "filter": {
+      "symbol": "^GSPC"
+    },
+    "order_by": [
+      "trade_date"
+    ],
+    "row_key": [
+      "symbol",
+      "trade_date"
+    ],
+    "schema_name": "public",
+    "table": "market_prices"
+  }
+}

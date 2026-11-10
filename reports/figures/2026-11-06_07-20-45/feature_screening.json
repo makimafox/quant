@@ -1,0 +1,3170 @@
+{
+  "alpha": 0.05,
+  "correction": "Holm step-down",
+  "cost_scenarios_bps_per_turnover_unit": [
+    0.0,
+    5.0,
+    10.0,
+    20.0
+  ],
+  "family_id": "engineering_demo_registry_v1_h1",
+  "feature_ids": [
+    "log_return_1",
+    "log_return_5",
+    "momentum_20",
+    "sma_gap_20",
+    "realized_volatility_20",
+    "downside_semivolatility_20",
+    "drawdown_20",
+    "return_skew_60",
+    "return_excess_kurtosis_60",
+    "absolute_return_q95_60",
+    "return_autocorrelation_1_60",
+    "variance_ratio_5_60",
+    "return_zscore_20",
+    "volatility_regime_ratio_20_60"
+  ],
+  "horizons": [
+    1
+  ],
+  "latency_lags_observations": [
+    0,
+    1,
+    5
+  ],
+  "mode": "engineering_demo",
+  "n_hypotheses_frozen": 14,
+  "readiness_linked": false,
+  "redundancy_threshold": 0.9,
+  "schema_version": "1.0.0",
+  "split_method": "expanding chronological with label-overlap purge and explicit embargo",
+  "training_fold_redundancy_pairs": [
+    {
+      "feature_a": "log_return_1",
+      "feature_b": "return_zscore_20",
+      "fold_horizon_occurrences": 3,
+      "records": [
+        {
+          "feature_a": "log_return_1",
+          "feature_b": "return_zscore_20",
+          "fold": 1,
+          "horizon": 1,
+          "threshold": 0.9,
+          "training_correlation": 0.9578759572168357,
+          "training_rows": 266
+        },
+        {
+          "feature_a": "log_return_1",
+          "feature_b": "return_zscore_20",
+          "fold": 2,
+          "horizon": 1,
+          "threshold": 0.9,
+          "training_correlation": 0.9596007758585383,
+          "training_rows": 356
+        },
+        {
+          "feature_a": "log_return_1",
+          "feature_b": "return_zscore_20",
+          "fold": 3,
+          "horizon": 1,
+          "threshold": 0.9,
+          "training_correlation": 0.9602545182275857,
+          "training_rows": 445
+        }
+      ]
+    },
+    {
+      "feature_a": "sma_gap_20",
+      "feature_b": "drawdown_20",
+      "fold_horizon_occurrences": 3,
+      "records": [
+        {
+          "feature_a": "sma_gap_20",
+          "feature_b": "drawdown_20",
+          "fold": 1,
+          "horizon": 1,
+          "threshold": 0.9,
+          "training_correlation": 0.9308867657196561,
+          "training_rows": 266
+        },
+        {
+          "feature_a": "sma_gap_20",
+          "feature_b": "drawdown_20",
+          "fold": 2,
+          "horizon": 1,
+          "threshold": 0.9,
+          "training_correlation": 0.9328650366587554,
+          "training_rows": 356
+        },
+        {
+          "feature_a": "sma_gap_20",
+          "feature_b": "drawdown_20",
+          "fold": 3,
+          "horizon": 1,
+          "threshold": 0.9,
+          "training_correlation": 0.9226030836273652,
+          "training_rows": 445
+        }
+      ]
+    }
+  ],
+  "training_fold_redundancy_records": [
+    {
+      "feature_a": "log_return_1",
+      "feature_b": "return_zscore_20",
+      "fold": 1,
+      "horizon": 1,
+      "threshold": 0.9,
+      "training_correlation": 0.9578759572168357,
+      "training_rows": 266
+    },
+    {
+      "feature_a": "sma_gap_20",
+      "feature_b": "drawdown_20",
+      "fold": 1,
+      "horizon": 1,
+      "threshold": 0.9,
+      "training_correlation": 0.9308867657196561,
+      "training_rows": 266
+    },
+    {
+      "feature_a": "log_return_1",
+      "feature_b": "return_zscore_20",
+      "fold": 2,
+      "horizon": 1,
+      "threshold": 0.9,
+      "training_correlation": 0.9596007758585383,
+      "training_rows": 356
+    },
+    {
+      "feature_a": "sma_gap_20",
+      "feature_b": "drawdown_20",
+      "fold": 2,
+      "horizon": 1,
+      "threshold": 0.9,
+      "training_correlation": 0.9328650366587554,
+      "training_rows": 356
+    },
+    {
+      "feature_a": "log_return_1",
+      "feature_b": "return_zscore_20",
+      "fold": 3,
+      "horizon": 1,
+      "threshold": 0.9,
+      "training_correlation": 0.9602545182275857,
+      "training_rows": 445
+    },
+    {
+      "feature_a": "sma_gap_20",
+      "feature_b": "drawdown_20",
+      "fold": 3,
+      "horizon": 1,
+      "threshold": 0.9,
+      "training_correlation": 0.9226030836273652,
+      "training_rows": 445
+    }
+  ],
+  "trials": [
+    {
+      "correction": "Holm across all features x declared horizons in family",
+      "coverage": 1.0,
+      "decision": "EXPLORATORY",
+      "decision_reason": "Synthetic or exploratory development result; no verified market-data claim.",
+      "family_id": "engineering_demo_registry_v1_h1",
+      "feature_id": "log_return_1",
+      "fold_count_evaluated": 3,
+      "fold_effect_max": 1.1792901731640383e-07,
+      "fold_effect_min": -8.952885708629388e-08,
+      "fold_effect_std": 1.0422051495472372e-07,
+      "fold_row_counts": [
+        {
+          "fold": 1,
+          "train_rows": 266,
+          "validation_rows": 90
+        },
+        {
+          "fold": 2,
+          "train_rows": 356,
+          "validation_rows": 89
+        },
+        {
+          "fold": 3,
+          "train_rows": 445,
+          "validation_rows": 89
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "future_shift_negative_control_mean_improvement": -1.1067870982736911e-07,
+      "hac_95pct_interval": [
+        -1.6148190187639066e-07,
+        1.7812027433096867e-07
+      ],
+      "hac_max_lag": 5,
+      "hac_standard_error": 8.663320821616309e-08,
+      "holm_adjusted_p_value": 1.0,
+      "horizon": 1,
+      "latency_robustness": [
+        {
+          "delay_observations": 0,
+          "hac_95pct_interval": [
+            -1.6148190187639066e-07,
+            1.7812027433096867e-07
+          ],
+          "hac_standard_error": 8.663320821616309e-08,
+          "mean_squared_error_improvement_vs_training_mean": 8.319186227289012e-09,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 1,
+          "hac_95pct_interval": [
+            -1.1128511761161594e-06,
+            2.2741740465739885e-07
+          ],
+          "hac_standard_error": 3.4190525019733633e-07,
+          "mean_squared_error_improvement_vs_training_mean": -4.4271688572938035e-07,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 5,
+          "hac_95pct_interval": [
+            -1.7330990528249518e-06,
+            2.46941113708332e-07
+          ],
+          "hac_standard_error": 5.051122873809398e-07,
+          "mean_squared_error_improvement_vs_training_mean": -7.430789695583099e-07,
+          "n_oos_observations": 268
+        }
+      ],
+      "latency_robustness_warning": "Delays are native-observation shifts, not measured vendor/network latency.",
+      "mean_squared_error_improvement_vs_training_mean": 8.319186227289012e-09,
+      "missing_fraction": 0.0,
+      "n_hypotheses_frozen": 14,
+      "n_oos_observations": 268,
+      "negative_control_is_noncausal_and_not_selected": true,
+      "negative_control_shift_observations": 5,
+      "p_value": 0.9234985865630985,
+      "paper_portfolio_scenarios": [
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00018372154905268445,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00017261043794157332,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00016149932683046222,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00013927710460824,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016178650034453057,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016291009585014855,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016403369135576653,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016628088236700248,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 3,
+          "gross_mean_return": 0.0014253737282497877,
+          "net_mean_return": 0.0014253737282497877,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 54.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 3,
+          "gross_mean_return": 0.0014253737282497877,
+          "net_mean_return": 0.0011220029417329338,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 54.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 3,
+          "gross_mean_return": 0.0014253737282497877,
+          "net_mean_return": 0.0008186321552160798,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 54.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 3,
+          "gross_mean_return": 0.0014253737282497877,
+          "net_mean_return": 0.00021189058218237192,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 54.0,
+          "validation_rows": 89
+        }
+      ],
+      "paper_portfolio_warning": "Illustrative single-unit sequential positions; active target overlaps are skipped, while execution timing, capacity, funding, spread, and slippage are not modeled."
+    },
+    {
+      "correction": "Holm across all features x declared horizons in family",
+      "coverage": 1.0,
+      "decision": "EXPLORATORY",
+      "decision_reason": "Synthetic or exploratory development result; no verified market-data claim.",
+      "family_id": "engineering_demo_registry_v1_h1",
+      "feature_id": "log_return_5",
+      "fold_count_evaluated": 3,
+      "fold_effect_max": 7.726344646203389e-07,
+      "fold_effect_min": -7.74693740900005e-07,
+      "fold_effect_std": 8.142600612806843e-07,
+      "fold_row_counts": [
+        {
+          "fold": 1,
+          "train_rows": 266,
+          "validation_rows": 90
+        },
+        {
+          "fold": 2,
+          "train_rows": 356,
+          "validation_rows": 89
+        },
+        {
+          "fold": 3,
+          "train_rows": 445,
+          "validation_rows": 89
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "future_shift_negative_control_mean_improvement": 1.957045313745881e-05,
+      "hac_95pct_interval": [
+        -1.228569858867483e-06,
+        9.311485845229466e-07
+      ],
+      "hac_max_lag": 5,
+      "hac_standard_error": 5.509485824975586e-07,
+      "holm_adjusted_p_value": 1.0,
+      "horizon": 1,
+      "latency_robustness": [
+        {
+          "delay_observations": 0,
+          "hac_95pct_interval": [
+            -1.228569858867483e-06,
+            9.311485845229466e-07
+          ],
+          "hac_standard_error": 5.509485824975586e-07,
+          "mean_squared_error_improvement_vs_training_mean": -1.4871063717226815e-07,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 1,
+          "hac_95pct_interval": [
+            -6.143552926896769e-07,
+            7.667623634154084e-07
+          ],
+          "hac_standard_error": 3.523259326798687e-07,
+          "mean_squared_error_improvement_vs_training_mean": 7.620353536286574e-08,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 5,
+          "hac_95pct_interval": [
+            -1.2330129538080624e-06,
+            6.722959608070082e-08
+          ],
+          "hac_standard_error": 3.3169452803284777e-07,
+          "mean_squared_error_improvement_vs_training_mean": -5.828916788636808e-07,
+          "n_oos_observations": 268
+        }
+      ],
+      "latency_robustness_warning": "Delays are native-observation shifts, not measured vendor/network latency.",
+      "mean_squared_error_improvement_vs_training_mean": -1.4871063717226815e-07,
+      "missing_fraction": 0.0,
+      "n_hypotheses_frozen": 14,
+      "n_oos_observations": 268,
+      "negative_control_is_noncausal_and_not_selected": true,
+      "negative_control_shift_observations": 5,
+      "p_value": 0.7872237611347389,
+      "paper_portfolio_scenarios": [
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 1,
+          "gross_mean_return": -0.000728792494930867,
+          "net_mean_return": -0.000728792494930867,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 26.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 1,
+          "gross_mean_return": -0.000728792494930867,
+          "net_mean_return": -0.0008732369393753114,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 26.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 1,
+          "gross_mean_return": -0.000728792494930867,
+          "net_mean_return": -0.0010176813838197558,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 26.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 1,
+          "gross_mean_return": -0.000728792494930867,
+          "net_mean_return": -0.0013065702727086447,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 26.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 2,
+          "gross_mean_return": -0.0012214576467751966,
+          "net_mean_return": -0.0012214576467751966,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 32.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 2,
+          "gross_mean_return": -0.0012214576467751966,
+          "net_mean_return": -0.0014012329276740728,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 32.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 2,
+          "gross_mean_return": -0.0012214576467751966,
+          "net_mean_return": -0.0015810082085729493,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 32.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 2,
+          "gross_mean_return": -0.0012214576467751966,
+          "net_mean_return": -0.0019405587703707021,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 32.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 3,
+          "gross_mean_return": -0.0005916606137103199,
+          "net_mean_return": -0.0005916606137103199,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 44.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 3,
+          "gross_mean_return": -0.0005916606137103199,
+          "net_mean_return": -0.0008388516249462748,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 44.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 3,
+          "gross_mean_return": -0.0005916606137103199,
+          "net_mean_return": -0.00108604263618223,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 44.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 3,
+          "gross_mean_return": -0.0005916606137103199,
+          "net_mean_return": -0.00158042465865414,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 44.0,
+          "validation_rows": 89
+        }
+      ],
+      "paper_portfolio_warning": "Illustrative single-unit sequential positions; active target overlaps are skipped, while execution timing, capacity, funding, spread, and slippage are not modeled."
+    },
+    {
+      "correction": "Holm across all features x declared horizons in family",
+      "coverage": 1.0,
+      "decision": "EXPLORATORY",
+      "decision_reason": "Synthetic or exploratory development result; no verified market-data claim.",
+      "family_id": "engineering_demo_registry_v1_h1",
+      "feature_id": "momentum_20",
+      "fold_count_evaluated": 3,
+      "fold_effect_max": 1.5643311876021195e-07,
+      "fold_effect_min": -1.2681034753996942e-07,
+      "fold_effect_std": 1.4708591835776458e-07,
+      "fold_row_counts": [
+        {
+          "fold": 1,
+          "train_rows": 266,
+          "validation_rows": 90
+        },
+        {
+          "fold": 2,
+          "train_rows": 356,
+          "validation_rows": 89
+        },
+        {
+          "fold": 3,
+          "train_rows": 445,
+          "validation_rows": 89
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "future_shift_negative_control_mean_improvement": 4.805984580177658e-06,
+      "hac_95pct_interval": [
+        -3.3026525410487856e-07,
+        3.136828959032673e-07
+      ],
+      "hac_max_lag": 5,
+      "hac_standard_error": 1.6427248724697598e-07,
+      "holm_adjusted_p_value": 1.0,
+      "horizon": 1,
+      "latency_robustness": [
+        {
+          "delay_observations": 0,
+          "hac_95pct_interval": [
+            -3.3026525410487856e-07,
+            3.136828959032673e-07
+          ],
+          "hac_standard_error": 1.6427248724697598e-07,
+          "mean_squared_error_improvement_vs_training_mean": -8.291179100805605e-09,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 1,
+          "hac_95pct_interval": [
+            -4.1941862042921563e-07,
+            3.1284401519589526e-07
+          ],
+          "hac_standard_error": 1.8680169276150787e-07,
+          "mean_squared_error_improvement_vs_training_mean": -5.3287302616660205e-08,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 5,
+          "hac_95pct_interval": [
+            -8.58148766898281e-07,
+            2.40675843968429e-07
+          ],
+          "hac_standard_error": 2.803124007313036e-07,
+          "mean_squared_error_improvement_vs_training_mean": -3.0873646146492603e-07,
+          "n_oos_observations": 268
+        }
+      ],
+      "latency_robustness_warning": "Delays are native-observation shifts, not measured vendor/network latency.",
+      "mean_squared_error_improvement_vs_training_mean": -8.291179100805605e-09,
+      "missing_fraction": 0.0,
+      "n_hypotheses_frozen": 14,
+      "n_oos_observations": 268,
+      "negative_control_is_noncausal_and_not_selected": true,
+      "negative_control_shift_observations": 5,
+      "p_value": 0.9597461738006579,
+      "paper_portfolio_scenarios": [
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00018372154905268445,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00017261043794157332,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00016149932683046222,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00013927710460824,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016178650034453057,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016291009585014855,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016403369135576653,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016628088236700248,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 3,
+          "gross_mean_return": 0.000211896743411356,
+          "net_mean_return": 0.000211896743411356,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 10.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 3,
+          "gross_mean_return": 0.000211896743411356,
+          "net_mean_return": 0.00015571696813045712,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 10.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 3,
+          "gross_mean_return": 0.000211896743411356,
+          "net_mean_return": 9.953719284955824e-05,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 10.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 3,
+          "gross_mean_return": 0.000211896743411356,
+          "net_mean_return": -1.2822357712239509e-05,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 10.0,
+          "validation_rows": 89
+        }
+      ],
+      "paper_portfolio_warning": "Illustrative single-unit sequential positions; active target overlaps are skipped, while execution timing, capacity, funding, spread, and slippage are not modeled."
+    },
+    {
+      "correction": "Holm across all features x declared horizons in family",
+      "coverage": 1.0,
+      "decision": "EXPLORATORY",
+      "decision_reason": "Synthetic or exploratory development result; no verified market-data claim.",
+      "family_id": "engineering_demo_registry_v1_h1",
+      "feature_id": "sma_gap_20",
+      "fold_count_evaluated": 3,
+      "fold_effect_max": 4.728039269815708e-07,
+      "fold_effect_min": -4.69520216678034e-07,
+      "fold_effect_std": 4.71456222119107e-07,
+      "fold_row_counts": [
+        {
+          "fold": 1,
+          "train_rows": 266,
+          "validation_rows": 90
+        },
+        {
+          "fold": 2,
+          "train_rows": 356,
+          "validation_rows": 89
+        },
+        {
+          "fold": 3,
+          "train_rows": 445,
+          "validation_rows": 89
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "future_shift_negative_control_mean_improvement": 8.240479641694366e-06,
+      "hac_95pct_interval": [
+        -6.290200560979577e-07,
+        6.129328168345593e-07
+      ],
+      "hac_max_lag": 5,
+      "hac_standard_error": 3.1682471248278495e-07,
+      "holm_adjusted_p_value": 1.0,
+      "horizon": 1,
+      "latency_robustness": [
+        {
+          "delay_observations": 0,
+          "hac_95pct_interval": [
+            -6.290200560979577e-07,
+            6.129328168345593e-07
+          ],
+          "hac_standard_error": 3.1682471248278495e-07,
+          "mean_squared_error_improvement_vs_training_mean": -8.043619631699229e-09,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 1,
+          "hac_95pct_interval": [
+            -6.00927453133383e-07,
+            6.736326865862401e-07
+          ],
+          "hac_standard_error": 3.2514289278561816e-07,
+          "mean_squared_error_improvement_vs_training_mean": 3.635261672642853e-08,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 5,
+          "hac_95pct_interval": [
+            -5.143301608863751e-07,
+            2.465949549349734e-07
+          ],
+          "hac_standard_error": 1.9411354995442565e-07,
+          "mean_squared_error_improvement_vs_training_mean": -1.3386760297570088e-07,
+          "n_oos_observations": 268
+        }
+      ],
+      "latency_robustness_warning": "Delays are native-observation shifts, not measured vendor/network latency.",
+      "mean_squared_error_improvement_vs_training_mean": -8.043619631699229e-09,
+      "missing_fraction": 0.0,
+      "n_hypotheses_frozen": 14,
+      "n_oos_observations": 268,
+      "negative_control_is_noncausal_and_not_selected": true,
+      "negative_control_shift_observations": 5,
+      "p_value": 0.9797452967621081,
+      "paper_portfolio_scenarios": [
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00018372154905268445,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00017261043794157332,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00016149932683046222,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00013927710460824,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 2,
+          "gross_mean_return": -0.002429255237714337,
+          "net_mean_return": -0.002429255237714337,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 18.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 2,
+          "gross_mean_return": -0.002429255237714337,
+          "net_mean_return": -0.0025303788332199546,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 18.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 2,
+          "gross_mean_return": -0.002429255237714337,
+          "net_mean_return": -0.0026315024287255724,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 18.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 2,
+          "gross_mean_return": -0.002429255237714337,
+          "net_mean_return": -0.0028337496197368083,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 18.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 3,
+          "gross_mean_return": -0.00028942269656982977,
+          "net_mean_return": -0.00028942269656982977,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 28.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 3,
+          "gross_mean_return": -0.00028942269656982977,
+          "net_mean_return": -0.0004467260673563466,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 28.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 3,
+          "gross_mean_return": -0.00028942269656982977,
+          "net_mean_return": -0.0006040294381428634,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 28.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 3,
+          "gross_mean_return": -0.00028942269656982977,
+          "net_mean_return": -0.0009186361797158971,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 28.0,
+          "validation_rows": 89
+        }
+      ],
+      "paper_portfolio_warning": "Illustrative single-unit sequential positions; active target overlaps are skipped, while execution timing, capacity, funding, spread, and slippage are not modeled."
+    },
+    {
+      "correction": "Holm across all features x declared horizons in family",
+      "coverage": 1.0,
+      "decision": "EXPLORATORY",
+      "decision_reason": "Synthetic or exploratory development result; no verified market-data claim.",
+      "family_id": "engineering_demo_registry_v1_h1",
+      "feature_id": "realized_volatility_20",
+      "fold_count_evaluated": 3,
+      "fold_effect_max": 1.0872875103421803e-06,
+      "fold_effect_min": 1.0551721679843239e-07,
+      "fold_effect_std": 5.166719263715401e-07,
+      "fold_row_counts": [
+        {
+          "fold": 1,
+          "train_rows": 266,
+          "validation_rows": 90
+        },
+        {
+          "fold": 2,
+          "train_rows": 356,
+          "validation_rows": 89
+        },
+        {
+          "fold": 3,
+          "train_rows": 445,
+          "validation_rows": 89
+        }
+      ],
+      "folds_with_positive_improvement": 3,
+      "future_shift_negative_control_mean_improvement": -3.9345605034810857e-07,
+      "hac_95pct_interval": [
+        -3.9474893886244225e-07,
+        1.4000405198157548e-06
+      ],
+      "hac_max_lag": 5,
+      "hac_standard_error": 4.5785445374443803e-07,
+      "holm_adjusted_p_value": 1.0,
+      "horizon": 1,
+      "latency_robustness": [
+        {
+          "delay_observations": 0,
+          "hac_95pct_interval": [
+            -3.9474893886244225e-07,
+            1.4000405198157548e-06
+          ],
+          "hac_standard_error": 4.5785445374443803e-07,
+          "mean_squared_error_improvement_vs_training_mean": 5.026457904766563e-07,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 1,
+          "hac_95pct_interval": [
+            -4.3891496636368177e-07,
+            1.885404584258461e-06
+          ],
+          "hac_standard_error": 5.929386608729956e-07,
+          "mean_squared_error_improvement_vs_training_mean": 7.232448089473896e-07,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 5,
+          "hac_95pct_interval": [
+            -5.492308516122825e-07,
+            2.112160339910497e-06
+          ],
+          "hac_standard_error": 6.78926324368056e-07,
+          "mean_squared_error_improvement_vs_training_mean": 7.814647441491072e-07,
+          "n_oos_observations": 268
+        }
+      ],
+      "latency_robustness_warning": "Delays are native-observation shifts, not measured vendor/network latency.",
+      "mean_squared_error_improvement_vs_training_mean": 5.026457904766563e-07,
+      "missing_fraction": 0.0,
+      "n_hypotheses_frozen": 14,
+      "n_oos_observations": 268,
+      "negative_control_is_noncausal_and_not_selected": true,
+      "negative_control_shift_observations": 5,
+      "p_value": 0.27227926737678054,
+      "paper_portfolio_scenarios": [
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00018372154905268445,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00017261043794157332,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00016149932683046222,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00013927710460824,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 2,
+          "gross_mean_return": -0.0011237097222409295,
+          "net_mean_return": -0.0011237097222409295,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 6.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 2,
+          "gross_mean_return": -0.0011237097222409295,
+          "net_mean_return": -0.001157417587409469,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 6.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 2,
+          "gross_mean_return": -0.0011237097222409295,
+          "net_mean_return": -0.0011911254525780082,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 6.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 2,
+          "gross_mean_return": -0.0011237097222409295,
+          "net_mean_return": -0.001258541182915087,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 6.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 3,
+          "gross_mean_return": 0.0014605431551846437,
+          "net_mean_return": 0.0014605431551846437,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 4.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 3,
+          "gross_mean_return": 0.0014605431551846437,
+          "net_mean_return": 0.001438071245072284,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 4.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 3,
+          "gross_mean_return": 0.0014605431551846437,
+          "net_mean_return": 0.0014155993349599246,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 4.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 3,
+          "gross_mean_return": 0.0014605431551846437,
+          "net_mean_return": 0.0013706555147352053,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 4.0,
+          "validation_rows": 89
+        }
+      ],
+      "paper_portfolio_warning": "Illustrative single-unit sequential positions; active target overlaps are skipped, while execution timing, capacity, funding, spread, and slippage are not modeled."
+    },
+    {
+      "correction": "Holm across all features x declared horizons in family",
+      "coverage": 1.0,
+      "decision": "EXPLORATORY",
+      "decision_reason": "Synthetic or exploratory development result; no verified market-data claim.",
+      "family_id": "engineering_demo_registry_v1_h1",
+      "feature_id": "downside_semivolatility_20",
+      "fold_count_evaluated": 3,
+      "fold_effect_max": 1.957652453598387e-07,
+      "fold_effect_min": -1.3891894084404514e-07,
+      "fold_effect_std": 1.7070275694446284e-07,
+      "fold_row_counts": [
+        {
+          "fold": 1,
+          "train_rows": 266,
+          "validation_rows": 90
+        },
+        {
+          "fold": 2,
+          "train_rows": 356,
+          "validation_rows": 89
+        },
+        {
+          "fold": 3,
+          "train_rows": 445,
+          "validation_rows": 89
+        }
+      ],
+      "folds_with_positive_improvement": 2,
+      "future_shift_negative_control_mean_improvement": 3.208355933365687e-06,
+      "hac_95pct_interval": [
+        -5.179876828477667e-07,
+        6.123596057862137e-07
+      ],
+      "hac_max_lag": 5,
+      "hac_standard_error": 2.883539001617297e-07,
+      "holm_adjusted_p_value": 1.0,
+      "horizon": 1,
+      "latency_robustness": [
+        {
+          "delay_observations": 0,
+          "hac_95pct_interval": [
+            -5.179876828477667e-07,
+            6.123596057862137e-07
+          ],
+          "hac_standard_error": 2.883539001617297e-07,
+          "mean_squared_error_improvement_vs_training_mean": 4.7185961469223484e-08,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 1,
+          "hac_95pct_interval": [
+            -6.898590947909612e-07,
+            8.637694942165377e-07
+          ],
+          "hac_standard_error": 3.963338237264028e-07,
+          "mean_squared_error_improvement_vs_training_mean": 8.695519971278825e-08,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 5,
+          "hac_95pct_interval": [
+            -5.247469090862814e-07,
+            9.287539494184053e-07
+          ],
+          "hac_standard_error": 3.7079103533282825e-07,
+          "mean_squared_error_improvement_vs_training_mean": 2.02003520166062e-07,
+          "n_oos_observations": 268
+        }
+      ],
+      "latency_robustness_warning": "Delays are native-observation shifts, not measured vendor/network latency.",
+      "mean_squared_error_improvement_vs_training_mean": 4.7185961469223484e-08,
+      "missing_fraction": 0.0,
+      "n_hypotheses_frozen": 14,
+      "n_oos_observations": 268,
+      "negative_control_is_noncausal_and_not_selected": true,
+      "negative_control_shift_observations": 5,
+      "p_value": 0.8700152929067337,
+      "paper_portfolio_scenarios": [
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 1,
+          "gross_mean_return": 0.0009222012962014267,
+          "net_mean_return": 0.0009222012962014267,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 4.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 1,
+          "gross_mean_return": 0.0009222012962014267,
+          "net_mean_return": 0.0008999790739792044,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 4.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 1,
+          "gross_mean_return": 0.0009222012962014267,
+          "net_mean_return": 0.0008777568517569822,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 4.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 1,
+          "gross_mean_return": 0.0009222012962014267,
+          "net_mean_return": 0.0008333124073125377,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 4.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016178650034453057,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016291009585014855,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016403369135576653,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016628088236700248,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 3,
+          "gross_mean_return": 0.001322009398885271,
+          "net_mean_return": 0.001322009398885271,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 4.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 3,
+          "gross_mean_return": 0.001322009398885271,
+          "net_mean_return": 0.0012995374887729114,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 4.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 3,
+          "gross_mean_return": 0.001322009398885271,
+          "net_mean_return": 0.001277065578660552,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 4.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 3,
+          "gross_mean_return": 0.001322009398885271,
+          "net_mean_return": 0.0012321217584358327,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 4.0,
+          "validation_rows": 89
+        }
+      ],
+      "paper_portfolio_warning": "Illustrative single-unit sequential positions; active target overlaps are skipped, while execution timing, capacity, funding, spread, and slippage are not modeled."
+    },
+    {
+      "correction": "Holm across all features x declared horizons in family",
+      "coverage": 1.0,
+      "decision": "EXPLORATORY",
+      "decision_reason": "Synthetic or exploratory development result; no verified market-data claim.",
+      "family_id": "engineering_demo_registry_v1_h1",
+      "feature_id": "drawdown_20",
+      "fold_count_evaluated": 3,
+      "fold_effect_max": 6.254592499025471e-07,
+      "fold_effect_min": -5.721469872035499e-07,
+      "fold_effect_std": 6.025093193273953e-07,
+      "fold_row_counts": [
+        {
+          "fold": 1,
+          "train_rows": 266,
+          "validation_rows": 90
+        },
+        {
+          "fold": 2,
+          "train_rows": 356,
+          "validation_rows": 89
+        },
+        {
+          "fold": 3,
+          "train_rows": 445,
+          "validation_rows": 89
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "future_shift_negative_control_mean_improvement": 6.295686234926505e-06,
+      "hac_95pct_interval": [
+        -6.358011339802499e-07,
+        6.11490330016113e-07
+      ],
+      "hac_max_lag": 5,
+      "hac_standard_error": 3.1818659795825585e-07,
+      "holm_adjusted_p_value": 1.0,
+      "horizon": 1,
+      "latency_robustness": [
+        {
+          "delay_observations": 0,
+          "hac_95pct_interval": [
+            -6.358011339802499e-07,
+            6.11490330016113e-07
+          ],
+          "hac_standard_error": 3.1818659795825585e-07,
+          "mean_squared_error_improvement_vs_training_mean": -1.2155401982068472e-08,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 1,
+          "hac_95pct_interval": [
+            -6.022403930273293e-07,
+            5.543515594280696e-07
+          ],
+          "hac_standard_error": 2.95048967463112e-07,
+          "mean_squared_error_improvement_vs_training_mean": -2.394441679962992e-08,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 5,
+          "hac_95pct_interval": [
+            -8.651917578526246e-07,
+            4.298084977303044e-07
+          ],
+          "hac_standard_error": 3.3035720805686967e-07,
+          "mean_squared_error_improvement_vs_training_mean": -2.1769163006116006e-07,
+          "n_oos_observations": 268
+        }
+      ],
+      "latency_robustness_warning": "Delays are native-observation shifts, not measured vendor/network latency.",
+      "mean_squared_error_improvement_vs_training_mean": -1.2155401982068472e-08,
+      "missing_fraction": 0.0,
+      "n_hypotheses_frozen": 14,
+      "n_oos_observations": 268,
+      "negative_control_is_noncausal_and_not_selected": true,
+      "negative_control_shift_observations": 5,
+      "p_value": 0.9695265321581996,
+      "paper_portfolio_scenarios": [
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00018372154905268445,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00017261043794157332,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00016149932683046222,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00013927710460824,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016178650034453057,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016291009585014855,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016403369135576653,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016628088236700248,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 3,
+          "gross_mean_return": -0.001102687034308806,
+          "net_mean_return": -0.001102687034308806,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 24.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 3,
+          "gross_mean_return": -0.001102687034308806,
+          "net_mean_return": -0.0012375184949829632,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 24.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 3,
+          "gross_mean_return": -0.001102687034308806,
+          "net_mean_return": -0.0013723499556571204,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 24.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 3,
+          "gross_mean_return": -0.001102687034308806,
+          "net_mean_return": -0.001642012877005435,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 24.0,
+          "validation_rows": 89
+        }
+      ],
+      "paper_portfolio_warning": "Illustrative single-unit sequential positions; active target overlaps are skipped, while execution timing, capacity, funding, spread, and slippage are not modeled."
+    },
+    {
+      "correction": "Holm across all features x declared horizons in family",
+      "coverage": 1.0,
+      "decision": "EXPLORATORY",
+      "decision_reason": "Synthetic or exploratory development result; no verified market-data claim.",
+      "family_id": "engineering_demo_registry_v1_h1",
+      "feature_id": "return_skew_60",
+      "fold_count_evaluated": 3,
+      "fold_effect_max": 1.8849422111640623e-07,
+      "fold_effect_min": -2.7222191322825845e-06,
+      "fold_effect_std": 1.639934705624884e-06,
+      "fold_row_counts": [
+        {
+          "fold": 1,
+          "train_rows": 266,
+          "validation_rows": 90
+        },
+        {
+          "fold": 2,
+          "train_rows": 356,
+          "validation_rows": 89
+        },
+        {
+          "fold": 3,
+          "train_rows": 445,
+          "validation_rows": 89
+        }
+      ],
+      "folds_with_positive_improvement": 2,
+      "future_shift_negative_control_mean_improvement": 7.740403640329728e-08,
+      "hac_95pct_interval": [
+        -2.6087802945494565e-06,
+        9.337285901453858e-07
+      ],
+      "hac_max_lag": 5,
+      "hac_standard_error": 9.03701246095623e-07,
+      "holm_adjusted_p_value": 1.0,
+      "horizon": 1,
+      "latency_robustness": [
+        {
+          "delay_observations": 0,
+          "hac_95pct_interval": [
+            -2.6087802945494565e-06,
+            9.337285901453858e-07
+          ],
+          "hac_standard_error": 9.03701246095623e-07,
+          "mean_squared_error_improvement_vs_training_mean": -8.375258522020354e-07,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 1,
+          "hac_95pct_interval": [
+            -2.1894850406680294e-06,
+            9.94261863935404e-07
+          ],
+          "hac_standard_error": 8.121803328069983e-07,
+          "mean_squared_error_improvement_vs_training_mean": -5.976115883663127e-07,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 5,
+          "hac_95pct_interval": [
+            -1.5728903844463034e-06,
+            9.54496496536719e-07
+          ],
+          "hac_standard_error": 6.447415512711792e-07,
+          "mean_squared_error_improvement_vs_training_mean": -3.0919694395479223e-07,
+          "n_oos_observations": 268
+        }
+      ],
+      "latency_robustness_warning": "Delays are native-observation shifts, not measured vendor/network latency.",
+      "mean_squared_error_improvement_vs_training_mean": -8.375258522020354e-07,
+      "missing_fraction": 0.0,
+      "n_hypotheses_frozen": 14,
+      "n_oos_observations": 268,
+      "negative_control_is_noncausal_and_not_selected": true,
+      "negative_control_shift_observations": 5,
+      "p_value": 0.35404444234960464,
+      "paper_portfolio_scenarios": [
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 1,
+          "gross_mean_return": -0.0012134592273942127,
+          "net_mean_return": -0.0012134592273942127,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 6.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 1,
+          "gross_mean_return": -0.0012134592273942127,
+          "net_mean_return": -0.0012467925607275462,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 6.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 1,
+          "gross_mean_return": -0.0012134592273942127,
+          "net_mean_return": -0.0012801258940608796,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 6.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 1,
+          "gross_mean_return": -0.0012134592273942127,
+          "net_mean_return": -0.001346792560727546,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 6.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016178650034453057,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016291009585014855,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016403369135576653,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016628088236700248,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 3,
+          "gross_mean_return": 0.0006552092638416233,
+          "net_mean_return": 0.0006552092638416233,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 3,
+          "gross_mean_return": 0.0006552092638416233,
+          "net_mean_return": 0.0006439733087854434,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 3,
+          "gross_mean_return": 0.0006552092638416233,
+          "net_mean_return": 0.0006327373537292637,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 3,
+          "gross_mean_return": 0.0006552092638416233,
+          "net_mean_return": 0.0006102654436169041,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        }
+      ],
+      "paper_portfolio_warning": "Illustrative single-unit sequential positions; active target overlaps are skipped, while execution timing, capacity, funding, spread, and slippage are not modeled."
+    },
+    {
+      "correction": "Holm across all features x declared horizons in family",
+      "coverage": 1.0,
+      "decision": "EXPLORATORY",
+      "decision_reason": "Synthetic or exploratory development result; no verified market-data claim.",
+      "family_id": "engineering_demo_registry_v1_h1",
+      "feature_id": "return_excess_kurtosis_60",
+      "fold_count_evaluated": 3,
+      "fold_effect_max": 1.2055105050693036e-06,
+      "fold_effect_min": -4.522812143682565e-06,
+      "fold_effect_std": 2.8943935215292167e-06,
+      "fold_row_counts": [
+        {
+          "fold": 1,
+          "train_rows": 266,
+          "validation_rows": 90
+        },
+        {
+          "fold": 2,
+          "train_rows": 356,
+          "validation_rows": 89
+        },
+        {
+          "fold": 3,
+          "train_rows": 445,
+          "validation_rows": 89
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "future_shift_negative_control_mean_improvement": -1.0876333775145812e-06,
+      "hac_95pct_interval": [
+        -4.26505976838952e-06,
+        1.4063796000008063e-06
+      ],
+      "hac_max_lag": 5,
+      "hac_standard_error": 1.4467957572424302e-06,
+      "holm_adjusted_p_value": 1.0,
+      "horizon": 1,
+      "latency_robustness": [
+        {
+          "delay_observations": 0,
+          "hac_95pct_interval": [
+            -4.26505976838952e-06,
+            1.4063796000008063e-06
+          ],
+          "hac_standard_error": 1.4467957572424302e-06,
+          "mean_squared_error_improvement_vs_training_mean": -1.429340084194357e-06,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 1,
+          "hac_95pct_interval": [
+            -2.2930621532085115e-06,
+            1.4008518594278134e-06
+          ],
+          "hac_standard_error": 9.423250032235524e-07,
+          "mean_squared_error_improvement_vs_training_mean": -4.4610514689034914e-07,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 5,
+          "hac_95pct_interval": [
+            -5.400234565214048e-06,
+            1.5924902090612932e-06
+          ],
+          "hac_standard_error": 1.7838583607845259e-06,
+          "mean_squared_error_improvement_vs_training_mean": -1.9038721780763774e-06,
+          "n_oos_observations": 268
+        }
+      ],
+      "latency_robustness_warning": "Delays are native-observation shifts, not measured vendor/network latency.",
+      "mean_squared_error_improvement_vs_training_mean": -1.429340084194357e-06,
+      "missing_fraction": 0.0,
+      "n_hypotheses_frozen": 14,
+      "n_oos_observations": 268,
+      "negative_control_is_noncausal_and_not_selected": true,
+      "negative_control_shift_observations": 5,
+      "p_value": 0.3231845107094359,
+      "paper_portfolio_scenarios": [
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00018372154905268445,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00017261043794157332,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00016149932683046222,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00013927710460824,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016178650034453057,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016291009585014855,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016403369135576653,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016628088236700248,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 3,
+          "gross_mean_return": -0.00045103131341059024,
+          "net_mean_return": -0.00045103131341059024,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 12.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 3,
+          "gross_mean_return": -0.00045103131341059024,
+          "net_mean_return": -0.0005184470437476689,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 12.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 3,
+          "gross_mean_return": -0.00045103131341059024,
+          "net_mean_return": -0.0005858627740847475,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 12.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 3,
+          "gross_mean_return": -0.00045103131341059024,
+          "net_mean_return": -0.0007206942347589047,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 12.0,
+          "validation_rows": 89
+        }
+      ],
+      "paper_portfolio_warning": "Illustrative single-unit sequential positions; active target overlaps are skipped, while execution timing, capacity, funding, spread, and slippage are not modeled."
+    },
+    {
+      "correction": "Holm across all features x declared horizons in family",
+      "coverage": 1.0,
+      "decision": "EXPLORATORY",
+      "decision_reason": "Synthetic or exploratory development result; no verified market-data claim.",
+      "family_id": "engineering_demo_registry_v1_h1",
+      "feature_id": "absolute_return_q95_60",
+      "fold_count_evaluated": 3,
+      "fold_effect_max": 3.5362168213105333e-07,
+      "fold_effect_min": -1.0581036670737488e-07,
+      "fold_effect_std": 2.420714292328478e-07,
+      "fold_row_counts": [
+        {
+          "fold": 1,
+          "train_rows": 266,
+          "validation_rows": 90
+        },
+        {
+          "fold": 2,
+          "train_rows": 356,
+          "validation_rows": 89
+        },
+        {
+          "fold": 3,
+          "train_rows": 445,
+          "validation_rows": 89
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "future_shift_negative_control_mean_improvement": 5.946043266824045e-07,
+      "hac_95pct_interval": [
+        -1.3464690259713614e-07,
+        2.936404159388606e-07
+      ],
+      "hac_max_lag": 5,
+      "hac_standard_error": 1.0925696901428488e-07,
+      "holm_adjusted_p_value": 1.0,
+      "horizon": 1,
+      "latency_robustness": [
+        {
+          "delay_observations": 0,
+          "hac_95pct_interval": [
+            -1.3464690259713614e-07,
+            2.936404159388606e-07
+          ],
+          "hac_standard_error": 1.0925696901428488e-07,
+          "mean_squared_error_improvement_vs_training_mean": 7.949675667086222e-08,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 1,
+          "hac_95pct_interval": [
+            -2.412425470828419e-07,
+            2.547773761776825e-07
+          ],
+          "hac_standard_error": 1.2653569470931745e-07,
+          "mean_squared_error_improvement_vs_training_mean": 6.767414547420303e-09,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 5,
+          "hac_95pct_interval": [
+            -3.422863208617369e-07,
+            6.77668220084258e-08
+          ],
+          "hac_standard_error": 1.0460539358932722e-07,
+          "mean_squared_error_improvement_vs_training_mean": -1.3725974942665554e-07,
+          "n_oos_observations": 268
+        }
+      ],
+      "latency_robustness_warning": "Delays are native-observation shifts, not measured vendor/network latency.",
+      "mean_squared_error_improvement_vs_training_mean": 7.949675667086222e-08,
+      "missing_fraction": 0.0,
+      "n_hypotheses_frozen": 14,
+      "n_oos_observations": 268,
+      "negative_control_is_noncausal_and_not_selected": true,
+      "negative_control_shift_observations": 5,
+      "p_value": 0.46685071279470036,
+      "paper_portfolio_scenarios": [
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00018372154905268445,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00017261043794157332,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00016149932683046222,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00013927710460824,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016178650034453057,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016291009585014855,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016403369135576653,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016628088236700248,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 3,
+          "gross_mean_return": 0.0006552092638416233,
+          "net_mean_return": 0.0006552092638416233,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 3,
+          "gross_mean_return": 0.0006552092638416233,
+          "net_mean_return": 0.0006439733087854434,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 3,
+          "gross_mean_return": 0.0006552092638416233,
+          "net_mean_return": 0.0006327373537292637,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 3,
+          "gross_mean_return": 0.0006552092638416233,
+          "net_mean_return": 0.0006102654436169041,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        }
+      ],
+      "paper_portfolio_warning": "Illustrative single-unit sequential positions; active target overlaps are skipped, while execution timing, capacity, funding, spread, and slippage are not modeled."
+    },
+    {
+      "correction": "Holm across all features x declared horizons in family",
+      "coverage": 1.0,
+      "decision": "EXPLORATORY",
+      "decision_reason": "Synthetic or exploratory development result; no verified market-data claim.",
+      "family_id": "engineering_demo_registry_v1_h1",
+      "feature_id": "return_autocorrelation_1_60",
+      "fold_count_evaluated": 3,
+      "fold_effect_max": 1.5518429630533225e-07,
+      "fold_effect_min": -9.757870336354108e-07,
+      "fold_effect_std": 6.013388215056653e-07,
+      "fold_row_counts": [
+        {
+          "fold": 1,
+          "train_rows": 266,
+          "validation_rows": 90
+        },
+        {
+          "fold": 2,
+          "train_rows": 356,
+          "validation_rows": 89
+        },
+        {
+          "fold": 3,
+          "train_rows": 445,
+          "validation_rows": 89
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "future_shift_negative_control_mean_improvement": -1.310161337486712e-07,
+      "hac_95pct_interval": [
+        -7.22337344073908e-07,
+        1.412494339025353e-07
+      ],
+      "hac_max_lag": 5,
+      "hac_standard_error": 2.2030274948378655e-07,
+      "holm_adjusted_p_value": 1.0,
+      "horizon": 1,
+      "latency_robustness": [
+        {
+          "delay_observations": 0,
+          "hac_95pct_interval": [
+            -7.22337344073908e-07,
+            1.412494339025353e-07
+          ],
+          "hac_standard_error": 2.2030274948378655e-07,
+          "mean_squared_error_improvement_vs_training_mean": -2.9054395508568634e-07,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 1,
+          "hac_95pct_interval": [
+            -7.129977923161897e-07,
+            2.9431321942328775e-07
+          ],
+          "hac_standard_error": 2.5696709483149937e-07,
+          "mean_squared_error_improvement_vs_training_mean": -2.0934228644645098e-07,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 5,
+          "hac_95pct_interval": [
+            -1.1974446193801767e-06,
+            1.5238602067091646e-06
+          ],
+          "hac_standard_error": 6.942104148187095e-07,
+          "mean_squared_error_improvement_vs_training_mean": 1.6320779366449383e-07,
+          "n_oos_observations": 268
+        }
+      ],
+      "latency_robustness_warning": "Delays are native-observation shifts, not measured vendor/network latency.",
+      "mean_squared_error_improvement_vs_training_mean": -2.9054395508568634e-07,
+      "missing_fraction": 0.0,
+      "n_hypotheses_frozen": 14,
+      "n_oos_observations": 268,
+      "negative_control_is_noncausal_and_not_selected": true,
+      "negative_control_shift_observations": 5,
+      "p_value": 0.1872227952615384,
+      "paper_portfolio_scenarios": [
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00018372154905268445,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00017261043794157332,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00016149932683046222,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00013927710460824,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016178650034453057,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016291009585014855,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016403369135576653,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016628088236700248,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 3,
+          "gross_mean_return": 0.0006552092638416233,
+          "net_mean_return": 0.0006552092638416233,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 3,
+          "gross_mean_return": 0.0006552092638416233,
+          "net_mean_return": 0.0006439733087854434,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 3,
+          "gross_mean_return": 0.0006552092638416233,
+          "net_mean_return": 0.0006327373537292637,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 3,
+          "gross_mean_return": 0.0006552092638416233,
+          "net_mean_return": 0.0006102654436169041,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        }
+      ],
+      "paper_portfolio_warning": "Illustrative single-unit sequential positions; active target overlaps are skipped, while execution timing, capacity, funding, spread, and slippage are not modeled."
+    },
+    {
+      "correction": "Holm across all features x declared horizons in family",
+      "coverage": 1.0,
+      "decision": "EXPLORATORY",
+      "decision_reason": "Synthetic or exploratory development result; no verified market-data claim.",
+      "family_id": "engineering_demo_registry_v1_h1",
+      "feature_id": "variance_ratio_5_60",
+      "fold_count_evaluated": 3,
+      "fold_effect_max": 7.911477384855057e-08,
+      "fold_effect_min": -1.430510052102615e-06,
+      "fold_effect_std": 8.393442046206589e-07,
+      "fold_row_counts": [
+        {
+          "fold": 1,
+          "train_rows": 266,
+          "validation_rows": 90
+        },
+        {
+          "fold": 2,
+          "train_rows": 356,
+          "validation_rows": 89
+        },
+        {
+          "fold": 3,
+          "train_rows": 445,
+          "validation_rows": 89
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "future_shift_negative_control_mean_improvement": -1.7640187229381279e-07,
+      "hac_95pct_interval": [
+        -1.2396176637560474e-06,
+        3.152676089123954e-07
+      ],
+      "hac_max_lag": 5,
+      "hac_standard_error": 3.966544062929701e-07,
+      "holm_adjusted_p_value": 1.0,
+      "horizon": 1,
+      "latency_robustness": [
+        {
+          "delay_observations": 0,
+          "hac_95pct_interval": [
+            -1.2396176637560474e-06,
+            3.152676089123954e-07
+          ],
+          "hac_standard_error": 3.966544062929701e-07,
+          "mean_squared_error_improvement_vs_training_mean": -4.6217502742182594e-07,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 1,
+          "hac_95pct_interval": [
+            -1.0088823602615343e-06,
+            2.3112354629407414e-07
+          ],
+          "hac_standard_error": 3.163280373866348e-07,
+          "mean_squared_error_improvement_vs_training_mean": -3.8887940698373e-07,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 5,
+          "hac_95pct_interval": [
+            -1.6313147387056372e-06,
+            4.5480123487540347e-07
+          ],
+          "hac_standard_error": 5.321724422400614e-07,
+          "mean_squared_error_improvement_vs_training_mean": -5.882567519151168e-07,
+          "n_oos_observations": 268
+        }
+      ],
+      "latency_robustness_warning": "Delays are native-observation shifts, not measured vendor/network latency.",
+      "mean_squared_error_improvement_vs_training_mean": -4.6217502742182594e-07,
+      "missing_fraction": 0.0,
+      "n_hypotheses_frozen": 14,
+      "n_oos_observations": 268,
+      "negative_control_is_noncausal_and_not_selected": true,
+      "negative_control_shift_observations": 5,
+      "p_value": 0.24394486794640857,
+      "paper_portfolio_scenarios": [
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00018372154905268445,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00017261043794157332,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00016149932683046222,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00013927710460824,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016178650034453057,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016291009585014855,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016403369135576653,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016628088236700248,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 3,
+          "gross_mean_return": -0.0007514261234576568,
+          "net_mean_return": -0.0007514261234576568,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 6.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 3,
+          "gross_mean_return": -0.0007514261234576568,
+          "net_mean_return": -0.0007851339886261961,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 6.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 3,
+          "gross_mean_return": -0.0007514261234576568,
+          "net_mean_return": -0.0008188418537947355,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 6.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 3,
+          "gross_mean_return": -0.0007514261234576568,
+          "net_mean_return": -0.0008862575841318141,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 6.0,
+          "validation_rows": 89
+        }
+      ],
+      "paper_portfolio_warning": "Illustrative single-unit sequential positions; active target overlaps are skipped, while execution timing, capacity, funding, spread, and slippage are not modeled."
+    },
+    {
+      "correction": "Holm across all features x declared horizons in family",
+      "coverage": 1.0,
+      "decision": "EXPLORATORY",
+      "decision_reason": "Synthetic or exploratory development result; no verified market-data claim.",
+      "family_id": "engineering_demo_registry_v1_h1",
+      "feature_id": "return_zscore_20",
+      "fold_count_evaluated": 3,
+      "fold_effect_max": 1.1570169749171836e-07,
+      "fold_effect_min": -5.7038587052147586e-08,
+      "fold_effect_std": 9.213484535010704e-08,
+      "fold_row_counts": [
+        {
+          "fold": 1,
+          "train_rows": 266,
+          "validation_rows": 90
+        },
+        {
+          "fold": 2,
+          "train_rows": 356,
+          "validation_rows": 89
+        },
+        {
+          "fold": 3,
+          "train_rows": 445,
+          "validation_rows": 89
+        }
+      ],
+      "folds_with_positive_improvement": 1,
+      "future_shift_negative_control_mean_improvement": 4.9215314567229895e-08,
+      "hac_95pct_interval": [
+        -2.3167162975208848e-07,
+        2.5301728778560636e-07
+      ],
+      "hac_max_lag": 5,
+      "hac_standard_error": 1.2364513202492217e-07,
+      "holm_adjusted_p_value": 1.0,
+      "horizon": 1,
+      "latency_robustness": [
+        {
+          "delay_observations": 0,
+          "hac_95pct_interval": [
+            -2.3167162975208848e-07,
+            2.5301728778560636e-07
+          ],
+          "hac_standard_error": 1.2364513202492217e-07,
+          "mean_squared_error_improvement_vs_training_mean": 1.0672829016758941e-08,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 1,
+          "hac_95pct_interval": [
+            -1.4139342083468885e-06,
+            2.232913979263549e-07
+          ],
+          "hac_standard_error": 4.176595934370519e-07,
+          "mean_squared_error_improvement_vs_training_mean": -5.953214052102668e-07,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 5,
+          "hac_95pct_interval": [
+            -1.6774429877678574e-06,
+            4.903284405515838e-07
+          ],
+          "hac_standard_error": 5.530029153876125e-07,
+          "mean_squared_error_improvement_vs_training_mean": -5.935572736081368e-07,
+          "n_oos_observations": 268
+        }
+      ],
+      "latency_robustness_warning": "Delays are native-observation shifts, not measured vendor/network latency.",
+      "mean_squared_error_improvement_vs_training_mean": 1.0672829016758941e-08,
+      "missing_fraction": 0.0,
+      "n_hypotheses_frozen": 14,
+      "n_oos_observations": 268,
+      "negative_control_is_noncausal_and_not_selected": true,
+      "negative_control_shift_observations": 5,
+      "p_value": 0.9312134466530294,
+      "paper_portfolio_scenarios": [
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00018372154905268445,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00017261043794157332,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00016149932683046222,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00013927710460824,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016178650034453057,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016291009585014855,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016403369135576653,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 2,
+          "gross_mean_return": -0.0016178650034453057,
+          "net_mean_return": -0.0016628088236700248,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 2.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 3,
+          "gross_mean_return": 0.0008925879012805742,
+          "net_mean_return": 0.0008925879012805742,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 70.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 3,
+          "gross_mean_return": 0.0008925879012805742,
+          "net_mean_return": 0.0004993294743142819,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 70.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 3,
+          "gross_mean_return": 0.0008925879012805742,
+          "net_mean_return": 0.0001060710473479898,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 70.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 3,
+          "gross_mean_return": 0.0008925879012805742,
+          "net_mean_return": -0.0006804458065845946,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 70.0,
+          "validation_rows": 89
+        }
+      ],
+      "paper_portfolio_warning": "Illustrative single-unit sequential positions; active target overlaps are skipped, while execution timing, capacity, funding, spread, and slippage are not modeled."
+    },
+    {
+      "correction": "Holm across all features x declared horizons in family",
+      "coverage": 1.0,
+      "decision": "EXPLORATORY",
+      "decision_reason": "Synthetic or exploratory development result; no verified market-data claim.",
+      "family_id": "engineering_demo_registry_v1_h1",
+      "feature_id": "volatility_regime_ratio_20_60",
+      "fold_count_evaluated": 3,
+      "fold_effect_max": 3.051836011498575e-07,
+      "fold_effect_min": 1.2203686965957667e-08,
+      "fold_effect_std": 1.4680006083032228e-07,
+      "fold_row_counts": [
+        {
+          "fold": 1,
+          "train_rows": 266,
+          "validation_rows": 90
+        },
+        {
+          "fold": 2,
+          "train_rows": 356,
+          "validation_rows": 89
+        },
+        {
+          "fold": 3,
+          "train_rows": 445,
+          "validation_rows": 89
+        }
+      ],
+      "folds_with_positive_improvement": 3,
+      "future_shift_negative_control_mean_improvement": -5.051460560966777e-07,
+      "hac_95pct_interval": [
+        -7.509149925265994e-07,
+        1.0781801165317287e-06
+      ],
+      "hac_max_lag": 5,
+      "hac_standard_error": 4.6660589516794086e-07,
+      "holm_adjusted_p_value": 1.0,
+      "horizon": 1,
+      "latency_robustness": [
+        {
+          "delay_observations": 0,
+          "hac_95pct_interval": [
+            -7.509149925265994e-07,
+            1.0781801165317287e-06
+          ],
+          "hac_standard_error": 4.6660589516794086e-07,
+          "mean_squared_error_improvement_vs_training_mean": 1.6363256200256465e-07,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 1,
+          "hac_95pct_interval": [
+            -9.317997620849101e-07,
+            1.6071879590336483e-06
+          ],
+          "hac_standard_error": 6.477009492649384e-07,
+          "mean_squared_error_improvement_vs_training_mean": 3.3769409847436915e-07,
+          "n_oos_observations": 268
+        },
+        {
+          "delay_observations": 5,
+          "hac_95pct_interval": [
+            -5.336266421048465e-07,
+            2.6726000592152268e-06
+          ],
+          "hac_standard_error": 8.179149748265494e-07,
+          "mean_squared_error_improvement_vs_training_mean": 1.0694867085551902e-06,
+          "n_oos_observations": 268
+        }
+      ],
+      "latency_robustness_warning": "Delays are native-observation shifts, not measured vendor/network latency.",
+      "mean_squared_error_improvement_vs_training_mean": 1.6363256200256465e-07,
+      "missing_fraction": 0.0,
+      "n_hypotheses_frozen": 14,
+      "n_oos_observations": 268,
+      "negative_control_is_noncausal_and_not_selected": true,
+      "negative_control_shift_observations": 5,
+      "p_value": 0.7258232751993967,
+      "paper_portfolio_scenarios": [
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00018372154905268445,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00017261043794157332,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00016149932683046222,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 1,
+          "gross_mean_return": 0.00018372154905268445,
+          "net_mean_return": 0.00013927710460824,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 90,
+          "turnover_units": 2.0,
+          "validation_rows": 90
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 2,
+          "gross_mean_return": -0.001430288792666038,
+          "net_mean_return": -0.001430288792666038,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 14.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 2,
+          "gross_mean_return": -0.001430288792666038,
+          "net_mean_return": -0.0015089404780592966,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 14.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 2,
+          "gross_mean_return": -0.001430288792666038,
+          "net_mean_return": -0.0015875921634525552,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 14.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 2,
+          "gross_mean_return": -0.001430288792666038,
+          "net_mean_return": -0.0017448955342390718,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 14.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 0.0,
+          "fold": 3,
+          "gross_mean_return": -8.795740307366987e-05,
+          "net_mean_return": -8.795740307366987e-05,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 12.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 5.0,
+          "fold": 3,
+          "gross_mean_return": -8.795740307366987e-05,
+          "net_mean_return": -0.00015537313341074853,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 12.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 10.0,
+          "fold": 3,
+          "gross_mean_return": -8.795740307366987e-05,
+          "net_mean_return": -0.0002227888637478272,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 12.0,
+          "validation_rows": 89
+        },
+        {
+          "cost_bps_per_turnover_unit": 20.0,
+          "fold": 3,
+          "gross_mean_return": -8.795740307366987e-05,
+          "net_mean_return": -0.0003576203244219845,
+          "skipped_overlapping_signals": 0,
+          "time_in_market_fraction_approximation": 1.0,
+          "trade_count": 89,
+          "turnover_units": 12.0,
+          "validation_rows": 89
+        }
+      ],
+      "paper_portfolio_warning": "Illustrative single-unit sequential positions; active target overlaps are skipped, while execution timing, capacity, funding, spread, and slippage are not modeled."
+    }
+  ],
+  "warnings": [
+    "Screening does not authenticate source clocks.",
+    "Negative controls are diagnostics and do not enter candidate selection.",
+    "No trial result is a trading-performance claim."
+  ]
+}

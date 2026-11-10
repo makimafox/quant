@@ -1,0 +1,75 @@
+{
+  "fields_absent_in_current_market_schema": [
+    "available_at",
+    "published_at",
+    "completed_at",
+    "bar_start_time",
+    "is_complete",
+    "session_id",
+    "vintage_id",
+    "revised_at",
+    "source_access_log"
+  ],
+  "gaps": [
+    {
+      "implication": "native row order/date labels only; no verified strict-prior clock; XAG event remains quarantined",
+      "missing_or_unauthenticated": [
+        "instrument/provider/source authenticity",
+        "session calendar/timezone/close",
+        "bar start/completion and available_at",
+        "revision/vintage history",
+        "access history"
+      ],
+      "observed_fields": [
+        "trade_date",
+        "stored OHLC",
+        "source=tradingview",
+        "provider_symbol OANDA:XAUUSD/OANDA:XAGUSD",
+        "source_interval=1d"
+      ],
+      "source": "TradingView/OANDA XAUUSD and XAGUSD"
+    },
+    {
+      "implication": "date equality cannot synchronize close or establish strict-prior; DXY only conditional date-label exploration",
+      "missing_or_unauthenticated": [
+        "provider_symbol",
+        "source_interval",
+        "exchange/product/session/timezone/close",
+        "bar completion and publication/availability",
+        "revision history/access log",
+        "VIX units/methodology/annualization identity"
+      ],
+      "observed_fields": [
+        "trade_date",
+        "stored OHLC",
+        "source=yfinance"
+      ],
+      "source": "yfinance ^GSPC, ^VIX, DX-Y.NYB"
+    },
+    {
+      "implication": "observation dates do not justify predictive joins; no forward filling",
+      "missing_or_unauthenticated": [
+        "announcement/publication timestamp at each vintage",
+        "revision/vintage history and as-of availability"
+      ],
+      "observed_fields": [
+        "series ID, observation date, stored value, source=fred"
+      ],
+      "source": "FRED CPIAUCSL, DFF, DFII10"
+    },
+    {
+      "implication": "report date is not release date; daily alignment predictive use blocked",
+      "missing_or_unauthenticated": [
+        "report-as-of vs actual release instant and timezone",
+        "holiday calendar, revisions/vintages, availability at forecast cutoff"
+      ],
+      "observed_fields": [
+        "report_date, GOLD, 11 numeric stored fields, source=cftc"
+      ],
+      "source": "CFTC GOLD COT"
+    }
+  ],
+  "ingested_at_semantics": "ingestion metadata only; not authenticated historical availability",
+  "schema_version": "phase31_clock_gap_register_v1",
+  "snapshot_id": "777:777:"
+}

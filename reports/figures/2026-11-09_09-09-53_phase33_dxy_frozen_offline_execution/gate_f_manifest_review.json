@@ -1,0 +1,40 @@
+{
+  "artifact_verification": {
+    "artifact_manifest_entries": 34,
+    "artifact_manifest_failures": [],
+    "manifest_exclusions": {
+      "artifact_manifest": [
+        "artifact_manifest.json (self-reference)",
+        "gate_f_manifest_review.json (post-manifest independent attestation; excluded to avoid a circular digest)"
+      ],
+      "run_manifest": [
+        "run_manifest.json self-reference",
+        "artifact_manifest.json final hash index",
+        "gate_f_manifest_review.json post-manifest independent attestation; excluded to avoid circular digest"
+      ]
+    },
+    "run_manifest_entries": 33,
+    "run_manifest_failures": []
+  },
+  "claims": {
+    "decision_supported": true,
+    "gate_e_finalized_after_gate_f": true,
+    "ledger_preservation_claim_supported": true,
+    "model_and_fit_claims_supported": true,
+    "no_unauthorized_actions_supported": true,
+    "pooled_statistics_match_gate_e_and_report": true,
+    "row_precision_match": true,
+    "run_manifest_phase_and_gate_statuses": true,
+    "source_fingerprint_and_timing_supported": true
+  },
+  "digest_recompute": {
+    "algorithm": "SHA-256 of UTF-8 json.dumps(files, sort_keys=True, separators=(',',':')); digest excludes wrapper fields.",
+    "canonical_sha256": "47b6d5e9da9431772e89a98614d95a1c5c99fcd285e82ca915db11f3d58ca20c",
+    "claimed_sha256": "47b6d5e9da9431772e89a98614d95a1c5c99fcd285e82ca915db11f3d58ca20c",
+    "match": true
+  },
+  "issues": [],
+  "review": "read-only final manifest and claim verification",
+  "schema_version": 1,
+  "status": "PASS"
+}

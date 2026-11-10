@@ -1,0 +1,116 @@
+{
+  "captured_at_utc": "2026-11-08T12:58:48.551333+00:00",
+  "missing_availability_fields": [
+    "available_at",
+    "bar_start_time",
+    "is_complete",
+    "published_at",
+    "revision_id",
+    "session_id",
+    "source_access_log",
+    "vintage_id"
+  ],
+  "ordered_content_hashes": {
+    "cot_positioning": {
+      "row_count_hashed": 522,
+      "sha256": "6e4622dcb5fefac6b97b7f5820f5d7532e894d8f4a29300c39ed26c8d40b1522"
+    },
+    "macro_indicators": {
+      "row_count_hashed": 6380,
+      "sha256": "33842b983beeb13a9ded45e625259040c8124d3b37d7d5b18fb9f0bd486a9f75"
+    },
+    "market_prices": {
+      "row_count_hashed": 12706,
+      "sha256": "0c05b2e34796a77500d35072858b978078fb1d7e47919ddfddb80137367ef85b"
+    },
+    "quant_daily_features": {
+      "row_count_hashed": 2068,
+      "sha256": "69a8df20facd7c52496fac10a1eb2966ac8bb9017b259ed31c577a9ee409c42c"
+    }
+  },
+  "raw_rows_persisted": false,
+  "read_only": true,
+  "relations": [
+    {
+      "table_name": "cot_positioning",
+      "table_schema": "public",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "macro_indicators",
+      "table_schema": "public",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "market_prices",
+      "table_schema": "public",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "quant_daily_features",
+      "table_schema": "public",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "view_gold_eda_daily",
+      "table_schema": "public",
+      "table_type": "VIEW"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "snapshot_id": "774:774:",
+  "source_identity_groups": [
+    {
+      "first_date": "2016-11-07",
+      "last_date": "2026-11-05",
+      "provider_symbol": "not_supplied",
+      "rows": 2514,
+      "source": "yfinance",
+      "source_interval": "not_supplied",
+      "symbol": "DX-Y.NYB"
+    },
+    {
+      "first_date": "2016-11-07",
+      "last_date": "2026-11-05",
+      "provider_symbol": "not_supplied",
+      "rows": 2513,
+      "source": "yfinance",
+      "source_interval": "not_supplied",
+      "symbol": "^GSPC"
+    },
+    {
+      "first_date": "2016-11-07",
+      "last_date": "2026-11-05",
+      "provider_symbol": "not_supplied",
+      "rows": 2515,
+      "source": "yfinance",
+      "source_interval": "not_supplied",
+      "symbol": "^VIX"
+    },
+    {
+      "first_date": "2016-11-06",
+      "last_date": "2026-11-05",
+      "provider_symbol": "OANDA:XAGUSD",
+      "rows": 2582,
+      "source": "tradingview",
+      "source_interval": "1d",
+      "symbol": "XAGUSD"
+    },
+    {
+      "first_date": "2016-11-06",
+      "last_date": "2026-11-05",
+      "provider_symbol": "OANDA:XAUUSD",
+      "rows": 2582,
+      "source": "tradingview",
+      "source_interval": "1d",
+      "symbol": "XAUUSD"
+    }
+  ],
+  "view_definitions": [
+    {
+      "definition": " SELECT trade_date,\n    gold_close AS spot_gold_close,\n    silver_close AS spot_silver_close,\n    round(((gold_close / NULLIF(silver_close, (0)::double precision)))::numeric, 4) AS gold_silver_ratio,\n    sp500_close,\n    sp500_close_obs_date,\n    sp500_close_age_days,\n    sp500_close_is_carried,\n    vix_close,\n    vix_close_obs_date,\n    vix_close_is_carried,\n    dxy_close,\n    dxy_close_obs_date,\n    dxy_close_is_carried,\n    fed_funds_rate,\n    real_yield_10y,\n    real_yield_10y_obs_date,\n    real_yield_10y_is_carried,\n    cpi,\n    cpi_obs_date,\n    cpi_skipped_null_period,\n    gold_return_1d,\n    sp500_return_1d,\n    feature_status\n   FROM quant_daily_features f;",
+      "schemaname": "public",
+      "viewname": "view_gold_eda_daily"
+    }
+  ]
+}

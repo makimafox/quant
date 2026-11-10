@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "Prospective configurable descriptive alignment contract; no empirical join or predictive search performed by this workstream.",
+  "empirical_sources": "PostgreSQL only; source observations are date-labeled and current warehouse has no verified event/availability clocks.",
+  "policy": "Calendar-date equality, lag, row hashes, ingestion timestamps, or source labels do not establish information availability. Cross-source same-date signals are descriptive only.",
+  "default_mode": "DESCRIPTIVE_ONLY",
+  "asset_contracts": [
+    {
+      "source": "market_prices XAUUSD/XAGUSD",
+      "observed_grain": "DATE; nominal daily from prior inventory",
+      "semantic": "FX/metal spot-like price labels, units/provider instrument identity not authenticated",
+      "session_availability": "Unknown; bar completion, timezone, revisions and known-at time absent",
+      "predictive_join": "Disallow same-date; even strict-prior date lags remain ASSUMED_AVAILABILITY until clocks/session verified."
+    },
+    {
+      "source": "market_prices ^GSPC",
+      "observed_grain": "DATE; source interval metadata absent",
+      "semantic": "equity index level; exchange close calendar differs from continuously traded/FX-like instruments",
+      "session_availability": "Unknown venue calendar, close timestamp and publication timing",
+      "predictive_join": "Descriptive only; no same-date joins; strict-prior scenarios are sensitivity assumptions only."
+    },
+    {
+      "source": "market_prices ^VIX",
+      "observed_grain": "DATE; source interval metadata absent",
+      "semantic": "volatility index level, not a gold volatility observation and not directly interchangeable with price returns",
+      "session_availability": "Unknown calculation/close/publication timing",
+      "predictive_join": "Do not infer same-day availability or interpret as gold implied volatility. Descriptive level/changes only."
+    },
+    {
+      "source": "market_prices DX-Y.NYB",
+      "observed_grain": "DATE; source interval metadata absent",
+      "semantic": "dollar-index level; instrument/session metadata unverified",
+      "session_availability": "Unknown",
+      "predictive_join": "Descriptive only; no same-date predictive joins."
+    },
+    {
+      "source": "macro_indicators CPIAUCSL/DFF/DFII10",
+      "observed_grain": "monthly CPI; daily-labeled DFF and DFII10",
+      "semantic": "macro observation-period values/rates; units and vintage treatment follow source schema but announcement time unavailable",
+      "session_availability": "No published_at/available_at or historical vintage/revision clocks",
+      "predictive_join": "Excluded from PIT predictive design. Do not forward-fill as historically known; descriptive observation-period plots only. Exploratory lag analyses would require separately frozen conservative release-lag sensitivity."
+    },
+    {
+      "source": "cot_positioning GOLD/CFTC",
+      "observed_grain": "weekly report-date labels",
+      "semantic": "positioning snapshot; report date is reference period, not publication date",
+      "session_availability": "No release/publication/vintage clocks",
+      "predictive_join": "Descriptive only; no same-date or carried-forward predictive values."
+    }
+  ],
+  "configurable_exploratory_market_lag": {
+    "implementation": "src/quant/eda/multisource_alignment.py:build_market_lag_scenarios",
+    "lags_in_observation_order": [
+      1,
+      2,
+      3
+    ],
+    "maximum_calendar_age_days": 4,
+    "returns": "log(close_t / close_previous_source_observation) on each source native observation chronology",
+    "fill_or_interpolation": "none",
+    "status": "ASSUMED_AVAILABILITY; actual_known_at UNKNOWN",
+    "interpretation": "Strict-prior date-label sensitivities only, not verified PIT and not a valid production predictive contract."
+  },
+  "verified_join_requirements_in_existing_code": {
+    "implementation": "src/quant/eda/source_alignment.py:join_pit_market_observations; src/quant/eda/datasets/pit_joins.py:join_latest_available_release",
+    "requirements": [
+      "explicit timezone-aware decision and available_at clocks",
+      "completed bar and bar_start_time plus is_complete for market bars",
+      "source identity/evidence claims whose artifact hashes verify",
+      "explicit session identity/schedule when relevant",
+      "macro/COT available_at plus vintage_id and observation period",
+      "available_at <= decision time after configured latency",
+      "maximum-age rule; duplicate/order/clock validation"
+    ],
+    "current_warehouse_status": "Not satisfied for current daily market/macro/COT rows; predictive joins are blocked."
+  },
+  "tests_and_limitations": {
+    "existing_alignment_helpers_tested": "Repository has dedicated PIT and exploratory alignment tests; this workstream did not run tests or make joins.",
+    "calendar_perturbation": "Should be required before any future cross-series predictive protocol: shift labels/session dates and verify descriptive overlap changes while no availability claim upgrades.",
+    "clock_regression": "Must reject naive timestamps, nonmonotonic availability, source/session conflicts and revised vintages not valid at decision time.",
+    "source_basis": "Owner-provided academic authorization per Phase22 goal; not independently authenticated provider documentation."
+  },
+  "evidence_paths": [
+    "EDA/Final_Report/Phase18_CoJump_Feature_Research.md",
+    "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/warehouse_capability.json",
+    "src/quant/eda/source_alignment.py",
+    "src/quant/eda/multisource_alignment.py",
+    "src/quant/eda/datasets/pit_joins.py",
+    "EDA_MISSION.md"
+  ]
+}

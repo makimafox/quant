@@ -1,0 +1,527 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "interpretation": "Local CSV labels, hashes, connector configuration, source notes, and deterministic validation do not independently authenticate the historical source, its clocks, revisions, or rights.",
+  "missing_evidence": [
+    {
+      "field": "source_identity",
+      "required_action": "Obtain a dated vendor-backed source/feed statement and independently review it.",
+      "status": "MISSING_OR_UNVERIFIED"
+    },
+    {
+      "field": "provider_endpoint_and_instrument_specification",
+      "required_action": "Obtain official product/endpoint documentation identifying the exact instrument and feed.",
+      "status": "MISSING_OR_UNVERIFIED"
+    },
+    {
+      "field": "venue_otc_convention_quote_currency_precision",
+      "required_action": "Obtain the feed specification for OTC/venue convention, quote currency, price basis, and precision.",
+      "status": "MISSING_OR_UNVERIFIED"
+    },
+    {
+      "field": "session_calendar_holidays_dst_timezone",
+      "required_action": "Obtain a dated session/holiday/DST calendar with IANA timezone and coverage.",
+      "status": "MISSING_OR_UNVERIFIED"
+    },
+    {
+      "field": "bar_start_end_completion_and_publication_clocks",
+      "required_action": "Obtain source documentation and raw examples defining start/end, finalization, and publication timestamps.",
+      "status": "MISSING_OR_UNVERIFIED"
+    },
+    {
+      "field": "historical_first_available_and_ingestion_clocks",
+      "required_action": "Collect prospective immutable first-seen and local-ingestion clocks; historical values cannot be reconstructed by assumption.",
+      "status": "MISSING_OR_UNVERIFIED"
+    },
+    {
+      "field": "revision_correction_outage_policy",
+      "required_action": "Obtain correction/revision/outage policy and retain revision IDs or immutable snapshots.",
+      "status": "MISSING_OR_UNVERIFIED"
+    },
+    {
+      "field": "license_retention_redistribution_rights",
+      "required_action": "Obtain the applicable license/receipt and have an authorized data owner review storage and derived-output rights.",
+      "status": "MISSING_OR_UNVERIFIED"
+    },
+    {
+      "field": "independent_evidence_provenance_reviewer_and_validity",
+      "required_action": "Retain each evidence artifact, URI, retrieval time, issuer, SHA-256, validity and an independent review decision.",
+      "status": "MISSING_OR_UNVERIFIED"
+    },
+    {
+      "field": "prospective_same_feed_observations",
+      "required_action": "After source and rights gates pass, collect genuinely new same-feed bars prospectively.",
+      "status": "MISSING_OR_UNVERIFIED"
+    },
+    {
+      "field": "precommitted_holdout_sample_and_coverage",
+      "required_action": "Freeze the protocol before new bars arrive; satisfy sample/coverage rules and keep labels sealed until authorized one-time evaluation.",
+      "status": "MISSING_OR_UNVERIFIED"
+    },
+    {
+      "field": "fred_release_and_vintage_timestamps",
+      "required_action": "Acquire FRED release/publication clocks and real-time vintage/revision records; observation dates are insufficient.",
+      "status": "MISSING_OR_UNVERIFIED"
+    },
+    {
+      "field": "cftc_publication_and_revision_history",
+      "required_action": "Acquire CFTC publication clocks, corrections, and revision history; report/reference dates are insufficient.",
+      "status": "MISSING_OR_UNVERIFIED"
+    },
+    {
+      "field": "trusted_reviewer_policy",
+      "required_action": "Provision an independently managed reviewer key map through QUANT_TRUSTED_REVIEWERS_FILE; do not generate a key from the claim being reviewed.",
+      "status": "MISSING_OR_UNVERIFIED"
+    }
+  ],
+  "overall_status": "BLOCKED",
+  "requirements": {
+    "bar_start_end_completion_and_publication_clocks": "BLOCKED",
+    "cftc_publication_and_revision_history": "BLOCKED",
+    "fred_release_and_vintage_timestamps": "BLOCKED",
+    "historical_first_available_and_ingestion_clocks": "BLOCKED",
+    "independent_evidence_provenance_reviewer_and_validity": "BLOCKED",
+    "license_retention_redistribution_rights": "BLOCKED",
+    "precommitted_holdout_sample_and_coverage": "BLOCKED",
+    "prospective_same_feed_observations": "BLOCKED",
+    "provider_endpoint_and_instrument_specification": "BLOCKED",
+    "revision_correction_outage_policy": "BLOCKED",
+    "session_calendar_holidays_dst_timezone": "BLOCKED",
+    "source_identity": "BLOCKED",
+    "trusted_reviewer_policy": "BLOCKED",
+    "venue_otc_convention_quote_currency_precision": "BLOCKED"
+  },
+  "schema_version": "1.0.0",
+  "source_evidence": [
+    {
+      "clock_status": "UNKNOWN",
+      "hash": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+      "observed_fields": [
+        "trade_date",
+        "symbol",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "price_status",
+        "ohlc_valid",
+        "volume_status",
+        "source",
+        "source_timestamp_th",
+        "ingested_at",
+        "provider_timestamp_raw",
+        "provider_symbol",
+        "source_exchange",
+        "source_interval"
+      ],
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "pit_status": "BLOCKED",
+      "provider_label": "OBSERVED_LABEL_ONLY",
+      "revision_status": "UNKNOWN",
+      "rights_status": "UNKNOWN",
+      "source": "DX-Y.NYB"
+    },
+    {
+      "clock_status": "UNKNOWN",
+      "hash": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+      "observed_fields": [
+        "trade_date",
+        "symbol",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "price_status",
+        "ohlc_valid",
+        "volume_status",
+        "source",
+        "source_timestamp_th",
+        "ingested_at",
+        "provider_timestamp_raw",
+        "provider_symbol",
+        "source_exchange",
+        "source_interval"
+      ],
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "pit_status": "BLOCKED",
+      "provider_label": "OBSERVED_LABEL_ONLY",
+      "revision_status": "UNKNOWN",
+      "rights_status": "UNKNOWN",
+      "source": "XAGUSD"
+    },
+    {
+      "clock_status": "UNKNOWN",
+      "hash": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+      "observed_fields": [
+        "trade_date",
+        "symbol",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "price_status",
+        "ohlc_valid",
+        "volume_status",
+        "source",
+        "source_timestamp_th",
+        "ingested_at",
+        "provider_timestamp_raw",
+        "provider_symbol",
+        "source_exchange",
+        "source_interval"
+      ],
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "pit_status": "BLOCKED",
+      "provider_label": "OBSERVED_LABEL_ONLY",
+      "revision_status": "UNKNOWN",
+      "rights_status": "UNKNOWN",
+      "source": "XAUUSD"
+    },
+    {
+      "clock_status": "UNKNOWN",
+      "hash": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+      "observed_fields": [
+        "trade_date",
+        "symbol",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "price_status",
+        "ohlc_valid",
+        "volume_status",
+        "source",
+        "source_timestamp_th",
+        "ingested_at",
+        "provider_timestamp_raw",
+        "provider_symbol",
+        "source_exchange",
+        "source_interval"
+      ],
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "pit_status": "BLOCKED",
+      "provider_label": "OBSERVED_LABEL_ONLY",
+      "revision_status": "UNKNOWN",
+      "rights_status": "UNKNOWN",
+      "source": "^GSPC"
+    },
+    {
+      "clock_status": "UNKNOWN",
+      "hash": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+      "observed_fields": [
+        "trade_date",
+        "symbol",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "price_status",
+        "ohlc_valid",
+        "volume_status",
+        "source",
+        "source_timestamp_th",
+        "ingested_at",
+        "provider_timestamp_raw",
+        "provider_symbol",
+        "source_exchange",
+        "source_interval"
+      ],
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "pit_status": "BLOCKED",
+      "provider_label": "OBSERVED_LABEL_ONLY",
+      "revision_status": "UNKNOWN",
+      "rights_status": "UNKNOWN",
+      "source": "^VIX"
+    },
+    {
+      "clock_status": "UNKNOWN",
+      "hash": "c1d0925ea3c1ecc9f7a9785c2ea5da05d7fd0f5e5628703625e7736a09866644",
+      "observed_fields": [
+        "obs_date",
+        "series_id",
+        "value",
+        "value_status",
+        "source",
+        "ingested_at",
+        "source_obs_date"
+      ],
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "pit_status": "BLOCKED",
+      "provider_label": "OBSERVED_LABEL_ONLY",
+      "revision_status": "UNKNOWN",
+      "rights_status": "UNKNOWN",
+      "source": "CPIAUCSL"
+    },
+    {
+      "clock_status": "UNKNOWN",
+      "hash": "c1d0925ea3c1ecc9f7a9785c2ea5da05d7fd0f5e5628703625e7736a09866644",
+      "observed_fields": [
+        "obs_date",
+        "series_id",
+        "value",
+        "value_status",
+        "source",
+        "ingested_at",
+        "source_obs_date"
+      ],
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "pit_status": "BLOCKED",
+      "provider_label": "OBSERVED_LABEL_ONLY",
+      "revision_status": "UNKNOWN",
+      "rights_status": "UNKNOWN",
+      "source": "DFF"
+    },
+    {
+      "clock_status": "UNKNOWN",
+      "hash": "c1d0925ea3c1ecc9f7a9785c2ea5da05d7fd0f5e5628703625e7736a09866644",
+      "observed_fields": [
+        "obs_date",
+        "series_id",
+        "value",
+        "value_status",
+        "source",
+        "ingested_at",
+        "source_obs_date"
+      ],
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "pit_status": "BLOCKED",
+      "provider_label": "OBSERVED_LABEL_ONLY",
+      "revision_status": "UNKNOWN",
+      "rights_status": "UNKNOWN",
+      "source": "DFII10"
+    },
+    {
+      "clock_status": "UNKNOWN",
+      "hash": "d79e343edab1b7782f5cc5b8fae5a3cb394470c99282068a7f440eb7fccbc5f9",
+      "observed_fields": [
+        "report_date",
+        "commodity",
+        "market_name",
+        "open_interest",
+        "net_speculative_position",
+        "noncomm_long",
+        "noncomm_short",
+        "noncomm_spread",
+        "comm_long",
+        "comm_short",
+        "reportable_long",
+        "reportable_short",
+        "nonreportable_long",
+        "nonreportable_short",
+        "source",
+        "ingested_at"
+      ],
+      "path": "src/quant/data/cleaned/cleaned_cot_positioning.csv",
+      "pit_status": "BLOCKED",
+      "provider_label": "OBSERVED_LABEL_ONLY",
+      "revision_status": "UNKNOWN",
+      "rights_status": "UNKNOWN",
+      "source": "GOLD"
+    },
+    {
+      "clock_status": "UNKNOWN",
+      "hash": "90d48f0e95420f346ca8fd05fbff739cac4601f76fc784cadfc4d4745e4b90bd",
+      "observed_fields": [
+        "trade_date",
+        "gold_close",
+        "silver_close",
+        "sp500_close",
+        "vix_close",
+        "dxy_close",
+        "fed_funds_rate",
+        "real_yield_10y",
+        "cpi",
+        "gold_return_1d",
+        "sp500_return_1d",
+        "gold_volume_status",
+        "gold_ohlc_valid",
+        "market_availability_status",
+        "outlier_review_status",
+        "feature_status",
+        "silver_close_obs_date",
+        "silver_close_age_days",
+        "silver_close_is_carried",
+        "silver_close_availability_status",
+        "sp500_close_obs_date",
+        "sp500_close_age_days",
+        "sp500_close_is_carried",
+        "sp500_close_availability_status",
+        "vix_close_obs_date",
+        "vix_close_age_days",
+        "vix_close_is_carried",
+        "vix_close_availability_status",
+        "dxy_close_obs_date",
+        "dxy_close_age_days",
+        "dxy_close_is_carried",
+        "dxy_close_availability_status",
+        "fed_funds_rate_obs_date",
+        "fed_funds_rate_age_days",
+        "fed_funds_rate_is_carried",
+        "fed_funds_rate_availability_status",
+        "real_yield_10y_obs_date",
+        "real_yield_10y_age_days",
+        "real_yield_10y_is_carried",
+        "real_yield_10y_availability_status",
+        "cpi_obs_date",
+        "cpi_age_days",
+        "cpi_is_carried",
+        "cpi_availability_status",
+        "cpi_skipped_null_period"
+      ],
+      "path": "src/quant/data/cleaned/quant_daily_features.csv",
+      "pit_status": "BLOCKED",
+      "provider_label": "OBSERVED_LABEL_ONLY",
+      "revision_status": "UNKNOWN",
+      "rights_status": "UNKNOWN",
+      "source": "date-aligned multi-source panel"
+    }
+  ],
+  "source_matrix_missing_evidence": [
+    {
+      "asset_class": "gold",
+      "missing_evidence": [
+        "authenticated_provider_feed_id",
+        "instrument_specification",
+        "session_calendar",
+        "completed_at",
+        "published_at",
+        "available_at",
+        "revision_policy",
+        "license_evidence",
+        "authenticated provider/product/venue evidence",
+        "rights/redistribution evidence"
+      ],
+      "source_id": "XAUUSD",
+      "status": "BLOCKED"
+    },
+    {
+      "asset_class": "silver",
+      "missing_evidence": [
+        "authenticated_provider_feed_id",
+        "instrument_specification",
+        "session_calendar",
+        "completed_at",
+        "published_at",
+        "available_at",
+        "revision_policy",
+        "license_evidence",
+        "authenticated provider/product/venue evidence",
+        "rights/redistribution evidence"
+      ],
+      "source_id": "XAGUSD",
+      "status": "BLOCKED"
+    },
+    {
+      "asset_class": "DXY",
+      "missing_evidence": [
+        "authenticated_provider_feed_id",
+        "instrument_specification",
+        "session_calendar",
+        "completed_at",
+        "published_at",
+        "available_at",
+        "revision_policy",
+        "license_evidence",
+        "authenticated provider/product/venue evidence",
+        "rights/redistribution evidence"
+      ],
+      "source_id": "DX-Y.NYB",
+      "status": "BLOCKED"
+    },
+    {
+      "asset_class": "equity_index",
+      "missing_evidence": [
+        "authenticated_provider_feed_id",
+        "instrument_specification",
+        "session_calendar",
+        "completed_at",
+        "published_at",
+        "available_at",
+        "revision_policy",
+        "license_evidence",
+        "authenticated provider/product/venue evidence",
+        "rights/redistribution evidence"
+      ],
+      "source_id": "^GSPC",
+      "status": "BLOCKED"
+    },
+    {
+      "asset_class": "VIX",
+      "missing_evidence": [
+        "authenticated_provider_feed_id",
+        "instrument_specification",
+        "session_calendar",
+        "completed_at",
+        "published_at",
+        "available_at",
+        "revision_policy",
+        "license_evidence",
+        "authenticated provider/product/venue evidence",
+        "rights/redistribution evidence"
+      ],
+      "source_id": "^VIX",
+      "status": "BLOCKED"
+    },
+    {
+      "asset_class": "macro",
+      "missing_evidence": [
+        "required_clock_missing:published_at",
+        "required_clock_missing:available_at",
+        "required_clock_missing:vintage_id",
+        "release/publication clock absent",
+        "historical vintage/revision history absent",
+        "license/redistribution evidence absent"
+      ],
+      "source_id": "CPIAUCSL",
+      "status": "BLOCKED"
+    },
+    {
+      "asset_class": "macro",
+      "missing_evidence": [
+        "required_clock_missing:published_at",
+        "required_clock_missing:available_at",
+        "required_clock_missing:vintage_id",
+        "release/publication clock absent",
+        "historical vintage/revision history absent",
+        "license/redistribution evidence absent"
+      ],
+      "source_id": "DFF",
+      "status": "BLOCKED"
+    },
+    {
+      "asset_class": "macro",
+      "missing_evidence": [
+        "required_clock_missing:published_at",
+        "required_clock_missing:available_at",
+        "required_clock_missing:vintage_id",
+        "release/publication clock absent",
+        "historical vintage/revision history absent",
+        "license/redistribution evidence absent"
+      ],
+      "source_id": "DFII10",
+      "status": "BLOCKED"
+    },
+    {
+      "asset_class": "cot",
+      "missing_evidence": [
+        "required_clock_missing:published_at",
+        "required_clock_missing:available_at",
+        "required_clock_missing:revised_at",
+        "report date is a reference period, not a publication clock",
+        "CFTC publication/revision history absent",
+        "license/redistribution evidence absent"
+      ],
+      "source_id": "GOLD",
+      "status": "BLOCKED"
+    }
+  ]
+}

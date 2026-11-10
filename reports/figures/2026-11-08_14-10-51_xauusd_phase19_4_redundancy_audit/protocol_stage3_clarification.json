@@ -1,0 +1,15 @@
+{
+  "base_protocol_sha256": "5f26fe9849782fedbcef81e664183ff00d5a38acde56129dc39ad8e7d33ad765",
+  "common_sample": "For each candidate\u00d7horizon, compare augmented and parent forecasts only on the same outer folds and exact horizon/fold/origin/target-end/actual keys. Parent prediction artifacts may exist outside this matched conditional sample but do not enter the paired test.",
+  "controls": "The shuffled-label negative control is software-only and uses a deterministic synthetic fixture; the future-OHLC perturbation check is software-only. They validate implementation behavior and are not empirical evidence.",
+  "frozen_at": "2026-11-08T14:26:31.488426+07:00",
+  "inference_minimum": "A candidate\u00d7horizon hypothesis is inferentially estimable only if at least two of its three outer folds are valid. With fewer than two, report paired n=0, p-value/interval=null and status INSUFFICIENT_VALID_OUTER_FOLDS; retain the hypothesis in the fixed 9-test Holm/Bonferroni family as an unavailable non-win.",
+  "inner_fold_degenerate_rule": "For a candidate\u00d7horizon\u00d7outer-fold comparison, both registered inner folds must have a valid nonconstant candidate response for residualizer fitting. If either residualizer is degenerate, mark that outer-fold comparison unavailable and do not tune either parent or augmented model on a reduced/unequal inner sample.",
+  "outer_fold_degenerate_rule": "After inner tuning, refit residualizer on complete candidate-response rows in the entire outer-training set. If candidate response is constant or unavailable, mark the paired outer-fold comparison unavailable; do not impute the residualizer response or score either arm for that fold.",
+  "phase": "19.4",
+  "protocol_amendment_sha256": "48de244f19dfb75949280cf83f2292a9d2498f2eb8a93a5fc56f05a8b73a776d",
+  "scope": "Defines degenerate residualizer handling before any conditional association or forecast score. No candidate, outcome, threshold, metric, budget, or decision rule changed.",
+  "status": "FROZEN_BEFORE_CONDITIONAL_SCORES",
+  "type": "PRE_CONDITIONAL_SCORE_CLARIFICATION",
+  "version": "1.0.2"
+}

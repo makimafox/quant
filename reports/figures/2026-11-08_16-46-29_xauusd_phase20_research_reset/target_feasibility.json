@@ -1,0 +1,189 @@
+{
+  "adaptive_reuse": true,
+  "effective_sample_warning": "The n/h figures are a geometric maximum count of nonoverlapping origins, not effective sample size or independent event count. No new target model is fit and no future model score is computed.",
+  "holdout_status": "NO_SEALED_PROTECTED_HOLDOUT_DOCUMENTED; all analyzed history is adaptive development",
+  "snapshot_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+  "stage2_coverage_note": "All target types named by the Phase20 goal are individually assessed. Conditional shock magnitude and future drawdown cards are design feasibility only; their label distributions were not computed in this reset.",
+  "target_cards": [
+    {
+      "baseline": "Existing EWMA(0.94), GARCH(1,1), rolling20 and training-mean benchmarks already tested under Phase15.3; no new model fit.",
+      "class_balance": "continuous target; not applicable",
+      "data_feasibility": "MEASURED_DESCRIPTIVELY",
+      "equation": "RV_{t,h}=sum_{j=1..h}(log(C_{t+j}/C_{t+j-1}))^2",
+      "failure_criteria": "Existing family fails continuation gates or no future predeclared candidate beats fixed baseline under dependence-aware familywise inference.",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "measured_label_counts": {
+        "1": 2075,
+        "20": 2056,
+        "5": 2071
+      },
+      "nonoverlap_geometry_not_ess": {
+        "1": 2075,
+        "20": 102,
+        "5": 414
+      },
+      "null_implication": "No demonstrated incremental information for the proposed model/family on adaptive development data; not proof of universal equality.",
+      "origin_cutoff": "assumed after labeled close t; features through t; label endpoint t+h; strict endpoint < 2024-11-20",
+      "overlap": "adjacent target intervals overlap up to h-1 observations",
+      "positivity": {
+        "1": true,
+        "20": true,
+        "5": true
+      },
+      "target_id": "cumulative_forward_realized_variance",
+      "units": "squared log return (not annualized)"
+    },
+    {
+      "baseline": "training-fold mean ratio or persistence; transformation/scale choice requires prespecified loss and baseline",
+      "class_balance": "not applicable",
+      "data_feasibility": "CALCULABLE_BUT_NOT_A_DISTINCT_TARGET_FAMILY",
+      "decision": "DUPLICATE_REPARAMETERIZATION; do not open a search for this alone.",
+      "equation": "RV_{t,h}/mean(r_{t-19}^2..r_t^2), with denominator fitted/defined from causally available history only",
+      "failure_criteria": "no improvement over baseline after fixed scale/benchmark and dependence-aware intervals",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "measured_label_counts": "same availability as cumulative variance; not recomputed as separate labels",
+      "nonoverlap_geometry_not_ess": "same floor(n/h) only; not ESS",
+      "null_implication": "normalizing the already tested variance target supplies no established new predictive content.",
+      "origin_cutoff": "after close t; target endpoint t+h < exclusive cutoff",
+      "overlap": "inherits h-overlap from RV; denominator uses overlapping past window",
+      "positivity": "positive if denominator finite positive; no separate empirical target computation made",
+      "target_id": "relative_normalized_forward_variance",
+      "units": "dimensionless ratio"
+    },
+    {
+      "baseline": "training-fold prevalence and previous-event persistence; Brier/log score and calibration",
+      "class_balance": "train construction near 5% by threshold definition; validation balance unknown and must not be assumed",
+      "data_feasibility": "TARGET_CAN_BE_DEFINED; usable validation balance and independent event count NOT ESTIMATED",
+      "decision": "REJECT_FOR_CURRENT_RESET; overlaps prior downside/tail work and uses adaptive sample.",
+      "equation": "I(RV_{t,h}>Q_0.95(RV_h in training history))",
+      "failure_criteria": "no dependence-aware, multiplicity-adjusted gain over prevalence/persistence, or insufficient event episodes/calibration",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "measured_label_counts": "parent RV labels available at 2075/2071/2056; event counts not computed because no frozen split/threshold decision authorized in this reset",
+      "nonoverlap_geometry_not_ess": "2075/1=2075, 2071/5=414, 2056/20=102 maximum disjoint-origin geometry; not independent episodes or ESS",
+      "null_implication": "no supported forecast of extreme variance exceedance beyond base rate on the evaluated sample.",
+      "origin_cutoff": "after close t; threshold uses training labels only; outcome ends t+h < exclusive cutoff",
+      "overlap": "same overlapping forward intervals; event clustering further reduces independent episodes",
+      "positivity": "binary target; not applicable",
+      "target_id": "future_tail_exceedance",
+      "units": "binary event"
+    },
+    {
+      "baseline": "training-fold prevalence and previous-state persistence; Brier/log score",
+      "class_balance": "not recomputed; train threshold implies marginal balance only in threshold population, validation may drift",
+      "data_feasibility": "ALREADY DESCRIBED in Phase15.3 using training-only trailing-RV quartile; no new status/episodes counted here",
+      "decision": "DUPLICATE/DEFER; existing train-only regime slices and Phase17 proposal.",
+      "equation": "I(RV_{t,h}>Q_0.75(RV_h in training history)); transitions defined between causal past state and future state",
+      "failure_criteria": "no stable calibrated gain beyond persistence, state definitions shift materially across folds, or too few transitions",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "measured_label_counts": "parent labels available at 2075/2071/2056",
+      "nonoverlap_geometry_not_ess": "floor(n/h) 2075/414/102 only; state episodes and ESS unknown",
+      "null_implication": "no evidence that state transition carries incremental forecast information.",
+      "origin_cutoff": "after close t; threshold training-only; outcome end t+h strictly before cutoff",
+      "overlap": "overlapping h windows and persistent states create long dependent episodes",
+      "positivity": "binary",
+      "target_id": "regime_transition_state",
+      "units": "binary state/event"
+    },
+    {
+      "baseline": "training-history mean dispersion; a valid EWMA fourth-moment baseline would need a separately frozen derivation and parity test",
+      "class_balance": "not applicable",
+      "data_feasibility": "COMPUTABLE from daily close but distribution/zero fraction/ESS not estimated in this reset",
+      "decision": "DEFER; target distinctness vs existing volatility_of_variance_20 feature is unresolved and evidence sample is adaptive.",
+      "equation": "sqrt(mean_{j=1..h}((r_{t+j}^2-mean_{k=1..h}(r_{t+k}^2))^2))",
+      "failure_criteria": "no predeclared improvement under proper positive-target score, familywise time-dependent intervals, positivity/zero checks and tail sensitivity",
+      "horizons": [
+        5,
+        20
+      ],
+      "measured_label_counts": {
+        "20": 2056,
+        "5": 2071
+      },
+      "nonoverlap_geometry_not_ess": {
+        "20": 102,
+        "5": 414
+      },
+      "null_implication": "no evidence that variance instability is forecastable beyond simple history-based baseline.",
+      "origin_cutoff": "after close t; all r_{t+1..t+h} labels end before exclusive cutoff",
+      "overlap": "overlapping h future windows; fourth-moment tail leverage; at most floor(n/h) disjoint-origin geometries",
+      "positivity": "nonnegative; may be exactly zero; require frozen variance floor/score and explicit zero handling",
+      "target_id": "future_volatility_of_volatility",
+      "units": "squared log return"
+    },
+    {
+      "baseline": "training-fold median or empirical training distribution; MAE for point magnitude or CRPS for a distribution forecast",
+      "class_balance": "not applicable",
+      "data_feasibility": "COMPUTABLE from daily close, but no separate shock target was estimated in this reset",
+      "decision": "DEFER; overlaps prior return, absolute-return-quantile and tail-risk diagnostics; sample is adaptive.",
+      "equation": "max_{j=1..h} abs(r_{t+j})",
+      "failure_criteria": "no dependence-aware, multiplicity-adjusted proper-score improvement over the frozen simple baseline, or extreme fold/tail instability",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "measured_label_counts": {
+        "1": 2075,
+        "20": 2056,
+        "5": 2071
+      },
+      "nonoverlap_geometry_not_ess": {
+        "1": 2075,
+        "20": 102,
+        "5": 414
+      },
+      "null_implication": "no incremental predictability of within-horizon shock magnitude demonstrated",
+      "origin_cutoff": "assumed after labeled close t; all returns t+1..t+h; endpoint strictly before 2024-11-20",
+      "overlap": "max-return windows overlap by up to h-1 observations",
+      "positivity": "nonnegative; can be zero only if all forward returns are zero; empirical distribution not separately computed",
+      "target_id": "conditional_future_shock_magnitude",
+      "units": "absolute log return"
+    },
+    {
+      "baseline": "training-fold median/quantile with MAE or pinball loss; for exceedance variant, training prevalence/persistence with Brier/log score",
+      "class_balance": "not applicable unless a separate drawdown threshold is frozen",
+      "data_feasibility": "COMPUTABLE from daily close, but no new drawdown target distribution was estimated in this reset",
+      "decision": "DEFER; drawdown_20 is already a Phase9/10 feature and earlier risk-tail analysis; this target would reuse the same adaptive path.",
+      "equation": "max_{0<=a<=b<=h} (C_{t+a}-C_{t+b})/C_{t+a}, with a=0 including origin close and closes observed on native daily labels",
+      "failure_criteria": "no improvement over baseline under dependence-aware uncertainty, tail sensitivity and a multiplicity budget frozen before labels are inspected",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "measured_label_counts": {
+        "1": 2075,
+        "20": 2056,
+        "5": 2071
+      },
+      "nonoverlap_geometry_not_ess": {
+        "1": 2075,
+        "20": 102,
+        "5": 414
+      },
+      "null_implication": "no incremental forecast of future close-path drawdown established",
+      "origin_cutoff": "assumed after labeled close t; future close labels through t+h must end strictly before 2024-11-20",
+      "overlap": "future path windows overlap by up to h-1 observations; drawdown episodes cluster",
+      "positivity": "nonnegative; may be zero; empirical zero fraction not estimated",
+      "target_id": "future_close_drawdown_depth",
+      "units": "fractional peak-to-trough close drawdown (not intraday OHLC drawdown)"
+    }
+  ],
+  "target_selection_rule": "Do not select among these targets using their descriptive distributions; new targets require independent rationale, target/baseline protocol and separate approval."
+}

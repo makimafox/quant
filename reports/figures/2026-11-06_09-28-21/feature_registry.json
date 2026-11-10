@@ -1,0 +1,1271 @@
+[
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -60,
+      -59,
+      -58,
+      -57,
+      -56,
+      -55,
+      -54,
+      -53,
+      -52,
+      -51,
+      -50,
+      -49,
+      -48,
+      -47,
+      -46,
+      -45,
+      -44,
+      -43,
+      -42,
+      -41,
+      -40,
+      -39,
+      -38,
+      -37,
+      -36,
+      -35,
+      -34,
+      -33,
+      -32,
+      -31,
+      -30,
+      -29,
+      -28,
+      -27,
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+    "eligible_for_predictive_screening": true,
+    "feature_id": "absolute_return_q95_60",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "quantile(abs(log_return_1), 0.95, trailing 60)",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 60,
+    "minimum_history": 61,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "log return"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "COT release availability and historical revisions are not verified.",
+    "eligible_for_predictive_screening": false,
+    "feature_id": "cot_vintage_change",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "latest available COT vintage change as of decision_time",
+    "lag_offset": 0,
+    "lineage": [
+      "report_period",
+      "available_at",
+      "vintage_id",
+      "position"
+    ],
+    "lookback": 1,
+    "minimum_history": 2,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "report_period",
+      "available_at",
+      "vintage_id",
+      "position"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Requires verified cross-asset alignment, calendars, and decision-time availability.",
+    "eligible_for_predictive_screening": false,
+    "feature_id": "cross_asset_return_spread",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "asset_A_return_t-1 - asset_B_return_t-1",
+    "lag_offset": 0,
+    "lineage": [
+      "close_A",
+      "close_B",
+      "available_at_A",
+      "available_at_B"
+    ],
+    "lookback": 1,
+    "minimum_history": 2,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close_A",
+      "close_B",
+      "available_at_A",
+      "available_at_B"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+    "eligible_for_predictive_screening": true,
+    "feature_id": "downside_semivolatility_20",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "sqrt(mean(min(log_return_1, 0)^2, trailing 20))",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 20,
+    "minimum_history": 21,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "log return"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+    "eligible_for_predictive_screening": true,
+    "feature_id": "drawdown_20",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "close_t / max(close[t-19:t]) - 1",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 20,
+    "minimum_history": 20,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.1",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Timestamp event semantics and expected trading sessions are not authenticated; reports elapsed time only, not a missing-bar/session gap.",
+    "eligible_for_predictive_screening": false,
+    "feature_id": "elapsed_calendar_days_since_prior_bar",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "(decision_time_t - decision_time_{t-1}) in calendar days",
+    "lag_offset": 0,
+    "lineage": [
+      "decision_time"
+    ],
+    "lookback": 1,
+    "minimum_history": 2,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "decision_time"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "calendar days"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": null,
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Recursive EMA depends on all earlier closes; the fixed-window PIT auditor cannot certify its full state history.",
+    "eligible_for_predictive_screening": false,
+    "feature_id": "ema_gap_20",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "close_t / EMA_20(close)_t - 1",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 20,
+    "minimum_history": 21,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": null,
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Recursive EWMA depends on all earlier returns; the fixed-window PIT auditor cannot certify its full state history.",
+    "eligible_for_predictive_screening": false,
+    "feature_id": "ewma_volatility_20",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "sqrt(EWMA(log_return_1^2, span=20, adjust=False))",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 20,
+    "minimum_history": 21,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "log return"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+    "eligible_for_predictive_screening": true,
+    "feature_id": "log_return_1",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "log(close_t / close_{t-1})",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 1,
+    "minimum_history": 2,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "log return"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+    "eligible_for_predictive_screening": true,
+    "feature_id": "log_return_5",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "log(close_t / close_{t-5})",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 5,
+    "minimum_history": 6,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "log return"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Macro vintages, release clocks, and revision history are not verified.",
+    "eligible_for_predictive_screening": false,
+    "feature_id": "macro_release_value",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "latest first-release macro vintage available by decision_time",
+    "lag_offset": 0,
+    "lineage": [
+      "release_time",
+      "available_at",
+      "vintage_id",
+      "value"
+    ],
+    "lookback": 1,
+    "minimum_history": 2,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "release_time",
+      "available_at",
+      "vintage_id",
+      "value"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+    "eligible_for_predictive_screening": true,
+    "feature_id": "momentum_20",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "close_t / close_{t-20} - 1",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 20,
+    "minimum_history": 21,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Range feature requires authenticated OHLC semantics and bar availability.",
+    "eligible_for_predictive_screening": false,
+    "feature_id": "range_ratio",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "(high_t - low_t) / close_t",
+    "lag_offset": 0,
+    "lineage": [
+      "high",
+      "low",
+      "close"
+    ],
+    "lookback": 1,
+    "minimum_history": 1,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "high",
+      "low",
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.1",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+    "eligible_for_predictive_screening": true,
+    "feature_id": "realized_volatility_20",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "sqrt(sum(log_return_1^2, trailing 20))",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 20,
+    "minimum_history": 21,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "log return"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -60,
+      -59,
+      -58,
+      -57,
+      -56,
+      -55,
+      -54,
+      -53,
+      -52,
+      -51,
+      -50,
+      -49,
+      -48,
+      -47,
+      -46,
+      -45,
+      -44,
+      -43,
+      -42,
+      -41,
+      -40,
+      -39,
+      -38,
+      -37,
+      -36,
+      -35,
+      -34,
+      -33,
+      -32,
+      -31,
+      -30,
+      -29,
+      -28,
+      -27,
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+    "eligible_for_predictive_screening": true,
+    "feature_id": "return_autocorrelation_1_60",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "lag-1 autocorrelation of log_return_1 over trailing 60 returns [t-59:t]",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 60,
+    "minimum_history": 61,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.1",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -60,
+      -59,
+      -58,
+      -57,
+      -56,
+      -55,
+      -54,
+      -53,
+      -52,
+      -51,
+      -50,
+      -49,
+      -48,
+      -47,
+      -46,
+      -45,
+      -44,
+      -43,
+      -42,
+      -41,
+      -40,
+      -39,
+      -38,
+      -37,
+      -36,
+      -35,
+      -34,
+      -33,
+      -32,
+      -31,
+      -30,
+      -29,
+      -28,
+      -27,
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+    "eligible_for_predictive_screening": true,
+    "feature_id": "return_excess_kurtosis_60",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "Fisher excess kurtosis(log_return_1, trailing 60)",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 60,
+    "minimum_history": 61,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -60,
+      -59,
+      -58,
+      -57,
+      -56,
+      -55,
+      -54,
+      -53,
+      -52,
+      -51,
+      -50,
+      -49,
+      -48,
+      -47,
+      -46,
+      -45,
+      -44,
+      -43,
+      -42,
+      -41,
+      -40,
+      -39,
+      -38,
+      -37,
+      -36,
+      -35,
+      -34,
+      -33,
+      -32,
+      -31,
+      -30,
+      -29,
+      -28,
+      -27,
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+    "eligible_for_predictive_screening": true,
+    "feature_id": "return_skew_60",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "sample_skew(log_return_1, trailing 60)",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 60,
+    "minimum_history": 61,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+    "eligible_for_predictive_screening": true,
+    "feature_id": "return_zscore_20",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "(log_return_1_t - trailing_mean_20) / trailing_std_20",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 20,
+    "minimum_history": 21,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+    "eligible_for_predictive_screening": true,
+    "feature_id": "sma_gap_20",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "close_t / mean(close[t-19:t]) - 1",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 20,
+    "minimum_history": 20,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.1",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -64,
+      -63,
+      -62,
+      -61,
+      -60,
+      -59,
+      -58,
+      -57,
+      -56,
+      -55,
+      -54,
+      -53,
+      -52,
+      -51,
+      -50,
+      -49,
+      -48,
+      -47,
+      -46,
+      -45,
+      -44,
+      -43,
+      -42,
+      -41,
+      -40,
+      -39,
+      -38,
+      -37,
+      -36,
+      -35,
+      -34,
+      -33,
+      -32,
+      -31,
+      -30,
+      -29,
+      -28,
+      -27,
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+    "eligible_for_predictive_screening": true,
+    "feature_id": "variance_ratio_5_60",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "var(sum(log_return_1 over 5), trailing 60) / (5 * var(log_return_1, trailing 60))",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 64,
+    "minimum_history": 65,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      -60,
+      -59,
+      -58,
+      -57,
+      -56,
+      -55,
+      -54,
+      -53,
+      -52,
+      -51,
+      -50,
+      -49,
+      -48,
+      -47,
+      -46,
+      -45,
+      -44,
+      -43,
+      -42,
+      -41,
+      -40,
+      -39,
+      -38,
+      -37,
+      -36,
+      -35,
+      -34,
+      -33,
+      -32,
+      -31,
+      -30,
+      -29,
+      -28,
+      -27,
+      -26,
+      -25,
+      -24,
+      -23,
+      -22,
+      -21,
+      -20,
+      -19,
+      -18,
+      -17,
+      -16,
+      -15,
+      -14,
+      -13,
+      -12,
+      -11,
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1,
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+    "eligible_for_predictive_screening": true,
+    "feature_id": "volatility_regime_ratio_20_60",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "sqrt(mean(log_return_1^2, trailing 20)) / sqrt(mean(log_return_1^2, trailing 60))",
+    "lag_offset": 0,
+    "lineage": [
+      "close"
+    ],
+    "lookback": 60,
+    "minimum_history": 61,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "close"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless volatility ratio"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Timestamp labels and trading sessions are not authenticated; descriptive only.",
+    "eligible_for_predictive_screening": false,
+    "feature_id": "weekday_cos",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "cos(2*pi*UTC-index-weekday/7)",
+    "lag_offset": 0,
+    "lineage": [
+      "decision_time"
+    ],
+    "lookback": 0,
+    "minimum_history": 1,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "decision_time"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless"
+  },
+  {
+    "applicable_markets": [
+      "market data with verified bar semantics"
+    ],
+    "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+    "computation_time": "after all required input bars complete",
+    "dependency_offsets": [
+      0
+    ],
+    "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+    "eligibility_reason": "Timestamp labels and trading sessions are not authenticated; descriptive only.",
+    "eligible_for_predictive_screening": false,
+    "feature_id": "weekday_sin",
+    "fill_policy": "preserve NaN warmup; no fill",
+    "formula": "sin(2*pi*UTC-index-weekday/7)",
+    "lag_offset": 0,
+    "lineage": [
+      "decision_time"
+    ],
+    "lookback": 0,
+    "minimum_history": 1,
+    "pit_assumptions": [
+      "chronological rows",
+      "bar availability precedes decision time"
+    ],
+    "required_inputs": [
+      "decision_time"
+    ],
+    "sampling_frequency": "input row frequency",
+    "semantic_version": "1.0.0",
+    "transformation_fit_period": "none; trailing transform",
+    "units": "dimensionless"
+  }
+]

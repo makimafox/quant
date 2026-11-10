@@ -1,0 +1,334 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "comparison_only_anchor": "2024-11-20T00:00:00Z",
+  "development_cutoff_exclusion": "All outer/inner training and evaluation rows have origin and label end strictly before 2024-11-20T00:00:00Z. The anchor is inherited from the previously inspected Phase 9 boundary; date labels remain unverified observation-order proxies.",
+  "eligibility_rule": "exclude any row whose origin observation label or h-step target-end observation label is greater than or equal to the comparison-only anchor; require causal feature warmup and finite target",
+  "input_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+  "observation_label_semantics": "trade_date labels are chronology/order proxies only; UTC-midnight conversion is a comparison representation, not an asserted real clock",
+  "protocols": {
+    "1": {
+      "adaptive_status": "ADAPTIVE_EXPLORATORY: prior full-history feature screening has occurred",
+      "baselines": [
+        "zero_return: constant 0 forecast",
+        "historical_mean: mean target fitted on the current training fold only",
+        "persistence: h-scaled last causally available one-period log return (h * last return)"
+      ],
+      "candidate_models": {
+        "elastic_net": {
+          "alpha_grid": [
+            0.0001,
+            0.001,
+            0.01
+          ],
+          "l1_ratio_grid": [
+            0.2,
+            0.8
+          ]
+        },
+        "hist_gradient_boosting_regressor": {
+          "l2_regularization": 1.0,
+          "learning_rate": 0.05,
+          "max_iter": 100,
+          "max_leaf_nodes": 7,
+          "min_samples_leaf": 20,
+          "random_state_rule": "seed + outer_fold_index",
+          "seed": 2718
+        },
+        "random_forest_regressor": {
+          "max_depth": 4,
+          "max_features": 0.7,
+          "min_samples_leaf": 10,
+          "n_estimators": 100,
+          "n_jobs": 1,
+          "random_state_rule": "seed + outer_fold_index",
+          "seed": 2718
+        },
+        "ridge": {
+          "alpha_grid": [
+            0.1,
+            1.0,
+            10.0
+          ],
+          "feature_sets": [
+            "all_permitted_features",
+            "leave_one_feature_family_out_each"
+          ]
+        }
+      },
+      "classification": "DEVELOPMENT_ONLY_EXPLORATORY",
+      "development_window_rule": "require decision_time < 2024-11-20T00:00:00Z and label_end_time < 2024-11-20T00:00:00Z before constructing any outer or inner split; this is the Phase 9 h=1 frozen boundary and excludes rows whose h=5/20 outcomes reach the inspected segment",
+      "embargo_policy": "zero additional elapsed-time embargo after interval purge; expanding folds have no post-evaluation training rows",
+      "exclusive_development_label_cutoff": "2024-11-20T00:00:00Z",
+      "horizon": 1,
+      "inference_limitations": "overlapping serial outcomes invalidate naive iid standard errors; nested selection does not replace prospective evaluation",
+      "inner_design": "expanding chronological walk-forward within each outer training window; 2 blocks",
+      "interval_convention": "closed [label_start_time, label_end_time]; any intersection is overlap",
+      "minimum_outer_startup_training_rows": 200,
+      "minimum_size_failure": "raise ValueError; do not silently shrink folds or report scores",
+      "minimum_sizes": {
+        "inner_eval": 10,
+        "inner_train": 60,
+        "outer_eval": 20,
+        "outer_train": 120
+      },
+      "outer_design": "expanding chronological walk-forward; 3 contiguous evaluation blocks",
+      "preprocessing": {
+        "linear_models": "median imputation and standardization fit on each inner/outer training fold only; apply frozen transform to that fold's evaluation rows",
+        "tree_models": "median imputation fit on each training fold only; no feature scaling",
+        "tuning_scope": "all hyperparameter selection occurs only in inner chronological folds of the current outer training window; outer evaluation never selects settings"
+      },
+      "primary_metric": "RMSE",
+      "protocol_version": "phase10-development-nested-walk-forward-v1.0.0",
+      "purge_policy": "remove candidate training rows whose label interval intersects any evaluation label interval",
+      "secondary_metrics": [
+        "MAE",
+        "directional_accuracy"
+      ],
+      "seed": 2718,
+      "sklearn_version": "1.9.1",
+      "targets": [
+        "forward_log_return_h1",
+        "forward_log_return_h5",
+        "forward_log_return_h20"
+      ],
+      "timestamp_semantics": "cleaned-source date-only observation labels are normalized to midnight UTC solely for chronological comparison with the frozen date boundary; they are not authenticated event, decision, or label-availability clocks, and no elapsed-time interpretation is made",
+      "trial_registry": [
+        "zero_return",
+        "historical_mean",
+        "h_scaled_persistence",
+        "ridge_inner_grid",
+        "ridge_leave_one_feature_family_out",
+        "elastic_net_inner_grid",
+        "random_forest_fixed",
+        "hist_gradient_boosting_fixed"
+      ]
+    },
+    "20": {
+      "adaptive_status": "ADAPTIVE_EXPLORATORY: prior full-history feature screening has occurred",
+      "baselines": [
+        "zero_return: constant 0 forecast",
+        "historical_mean: mean target fitted on the current training fold only",
+        "persistence: h-scaled last causally available one-period log return (h * last return)"
+      ],
+      "candidate_models": {
+        "elastic_net": {
+          "alpha_grid": [
+            0.0001,
+            0.001,
+            0.01
+          ],
+          "l1_ratio_grid": [
+            0.2,
+            0.8
+          ]
+        },
+        "hist_gradient_boosting_regressor": {
+          "l2_regularization": 1.0,
+          "learning_rate": 0.05,
+          "max_iter": 100,
+          "max_leaf_nodes": 7,
+          "min_samples_leaf": 20,
+          "random_state_rule": "seed + outer_fold_index",
+          "seed": 2718
+        },
+        "random_forest_regressor": {
+          "max_depth": 4,
+          "max_features": 0.7,
+          "min_samples_leaf": 10,
+          "n_estimators": 100,
+          "n_jobs": 1,
+          "random_state_rule": "seed + outer_fold_index",
+          "seed": 2718
+        },
+        "ridge": {
+          "alpha_grid": [
+            0.1,
+            1.0,
+            10.0
+          ],
+          "feature_sets": [
+            "all_permitted_features",
+            "leave_one_feature_family_out_each"
+          ]
+        }
+      },
+      "classification": "DEVELOPMENT_ONLY_EXPLORATORY",
+      "development_window_rule": "require decision_time < 2024-11-20T00:00:00Z and label_end_time < 2024-11-20T00:00:00Z before constructing any outer or inner split; this is the Phase 9 h=1 frozen boundary and excludes rows whose h=5/20 outcomes reach the inspected segment",
+      "embargo_policy": "zero additional elapsed-time embargo after interval purge; expanding folds have no post-evaluation training rows",
+      "exclusive_development_label_cutoff": "2024-11-20T00:00:00Z",
+      "horizon": 20,
+      "inference_limitations": "overlapping serial outcomes invalidate naive iid standard errors; nested selection does not replace prospective evaluation",
+      "inner_design": "expanding chronological walk-forward within each outer training window; 2 blocks",
+      "interval_convention": "closed [label_start_time, label_end_time]; any intersection is overlap",
+      "minimum_outer_startup_training_rows": 390,
+      "minimum_size_failure": "raise ValueError; do not silently shrink folds or report scores",
+      "minimum_sizes": {
+        "inner_eval": 15,
+        "inner_train": 120,
+        "outer_eval": 30,
+        "outer_train": 240
+      },
+      "outer_design": "expanding chronological walk-forward; 3 contiguous evaluation blocks",
+      "preprocessing": {
+        "linear_models": "median imputation and standardization fit on each inner/outer training fold only; apply frozen transform to that fold's evaluation rows",
+        "tree_models": "median imputation fit on each training fold only; no feature scaling",
+        "tuning_scope": "all hyperparameter selection occurs only in inner chronological folds of the current outer training window; outer evaluation never selects settings"
+      },
+      "primary_metric": "RMSE",
+      "protocol_version": "phase10-development-nested-walk-forward-v1.0.0",
+      "purge_policy": "remove candidate training rows whose label interval intersects any evaluation label interval",
+      "secondary_metrics": [
+        "MAE",
+        "directional_accuracy"
+      ],
+      "seed": 2718,
+      "sklearn_version": "1.9.1",
+      "targets": [
+        "forward_log_return_h1",
+        "forward_log_return_h5",
+        "forward_log_return_h20"
+      ],
+      "timestamp_semantics": "cleaned-source date-only observation labels are normalized to midnight UTC solely for chronological comparison with the frozen date boundary; they are not authenticated event, decision, or label-availability clocks, and no elapsed-time interpretation is made",
+      "trial_registry": [
+        "zero_return",
+        "historical_mean",
+        "h_scaled_persistence",
+        "ridge_inner_grid",
+        "ridge_leave_one_feature_family_out",
+        "elastic_net_inner_grid",
+        "random_forest_fixed",
+        "hist_gradient_boosting_fixed"
+      ]
+    },
+    "5": {
+      "adaptive_status": "ADAPTIVE_EXPLORATORY: prior full-history feature screening has occurred",
+      "baselines": [
+        "zero_return: constant 0 forecast",
+        "historical_mean: mean target fitted on the current training fold only",
+        "persistence: h-scaled last causally available one-period log return (h * last return)"
+      ],
+      "candidate_models": {
+        "elastic_net": {
+          "alpha_grid": [
+            0.0001,
+            0.001,
+            0.01
+          ],
+          "l1_ratio_grid": [
+            0.2,
+            0.8
+          ]
+        },
+        "hist_gradient_boosting_regressor": {
+          "l2_regularization": 1.0,
+          "learning_rate": 0.05,
+          "max_iter": 100,
+          "max_leaf_nodes": 7,
+          "min_samples_leaf": 20,
+          "random_state_rule": "seed + outer_fold_index",
+          "seed": 2718
+        },
+        "random_forest_regressor": {
+          "max_depth": 4,
+          "max_features": 0.7,
+          "min_samples_leaf": 10,
+          "n_estimators": 100,
+          "n_jobs": 1,
+          "random_state_rule": "seed + outer_fold_index",
+          "seed": 2718
+        },
+        "ridge": {
+          "alpha_grid": [
+            0.1,
+            1.0,
+            10.0
+          ],
+          "feature_sets": [
+            "all_permitted_features",
+            "leave_one_feature_family_out_each"
+          ]
+        }
+      },
+      "classification": "DEVELOPMENT_ONLY_EXPLORATORY",
+      "development_window_rule": "require decision_time < 2024-11-20T00:00:00Z and label_end_time < 2024-11-20T00:00:00Z before constructing any outer or inner split; this is the Phase 9 h=1 frozen boundary and excludes rows whose h=5/20 outcomes reach the inspected segment",
+      "embargo_policy": "zero additional elapsed-time embargo after interval purge; expanding folds have no post-evaluation training rows",
+      "exclusive_development_label_cutoff": "2024-11-20T00:00:00Z",
+      "horizon": 5,
+      "inference_limitations": "overlapping serial outcomes invalidate naive iid standard errors; nested selection does not replace prospective evaluation",
+      "inner_design": "expanding chronological walk-forward within each outer training window; 2 blocks",
+      "interval_convention": "closed [label_start_time, label_end_time]; any intersection is overlap",
+      "minimum_outer_startup_training_rows": 264,
+      "minimum_size_failure": "raise ValueError; do not silently shrink folds or report scores",
+      "minimum_sizes": {
+        "inner_eval": 12,
+        "inner_train": 80,
+        "outer_eval": 25,
+        "outer_train": 160
+      },
+      "outer_design": "expanding chronological walk-forward; 3 contiguous evaluation blocks",
+      "preprocessing": {
+        "linear_models": "median imputation and standardization fit on each inner/outer training fold only; apply frozen transform to that fold's evaluation rows",
+        "tree_models": "median imputation fit on each training fold only; no feature scaling",
+        "tuning_scope": "all hyperparameter selection occurs only in inner chronological folds of the current outer training window; outer evaluation never selects settings"
+      },
+      "primary_metric": "RMSE",
+      "protocol_version": "phase10-development-nested-walk-forward-v1.0.0",
+      "purge_policy": "remove candidate training rows whose label interval intersects any evaluation label interval",
+      "secondary_metrics": [
+        "MAE",
+        "directional_accuracy"
+      ],
+      "seed": 2718,
+      "sklearn_version": "1.9.1",
+      "targets": [
+        "forward_log_return_h1",
+        "forward_log_return_h5",
+        "forward_log_return_h20"
+      ],
+      "timestamp_semantics": "cleaned-source date-only observation labels are normalized to midnight UTC solely for chronological comparison with the frozen date boundary; they are not authenticated event, decision, or label-availability clocks, and no elapsed-time interpretation is made",
+      "trial_registry": [
+        "zero_return",
+        "historical_mean",
+        "h_scaled_persistence",
+        "ridge_inner_grid",
+        "ridge_leave_one_feature_family_out",
+        "elastic_net_inner_grid",
+        "random_forest_fixed",
+        "hist_gradient_boosting_fixed"
+      ]
+    }
+  },
+  "ridge_ablation_feature_groups": {
+    "distribution_dependence": [
+      "return_skew_60",
+      "return_excess_kurtosis_60",
+      "return_autocorrelation_1_60",
+      "variance_ratio_5_60"
+    ],
+    "returns_momentum": [
+      "log_return_1",
+      "log_return_5",
+      "momentum_20"
+    ],
+    "trend_reversion": [
+      "sma_gap_20",
+      "drawdown_20",
+      "return_zscore_20"
+    ],
+    "volatility_risk": [
+      "realized_volatility_20",
+      "downside_semivolatility_20",
+      "absolute_return_q95_60",
+      "volatility_regime_ratio_20_60"
+    ]
+  },
+  "schema_version": "1.0.0",
+  "seed": 2718,
+  "uncertainty_settings": {
+    "block_length_rule": "max(forecast horizon, ceil(number of pooled outer-evaluation rows ** (1/3)))",
+    "multiple_testing": "Holm across all feature x outer fold x horizon x Pearson/rank IC hypotheses; and all candidate x baseline x horizon model comparisons, with unavailable hypotheses counted as p=1",
+    "primary_interval": "paired circular moving-block bootstrap RMSE delta intervals",
+    "replicates": 1000
+  },
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

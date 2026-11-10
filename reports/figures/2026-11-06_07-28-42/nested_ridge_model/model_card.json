@@ -1,0 +1,4445 @@
+{
+  "alpha": 1.0,
+  "alpha_grid": [
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "coefficients_standardized": [
+    9.629865479744611e-05,
+    0.0005981387843912853,
+    -0.0004270244648548121,
+    -7.032246031136413e-05,
+    -0.0016218119642742374,
+    0.0007692842944615406,
+    0.000553757252086562,
+    0.00028103257435308204,
+    -0.0011109055936748065,
+    0.0005742004055543975,
+    0.0007385877905652325,
+    -0.0009027175470983921,
+    -0.0005184361891325999,
+    0.000961679351793685
+  ],
+  "dataset_contract_sha256": "5288735a701fb48574f502f63f17e4e0c952db01f930d2c9a952a26335220917",
+  "feature_columns": [
+    "log_return_1",
+    "log_return_5",
+    "momentum_20",
+    "sma_gap_20",
+    "realized_volatility_20",
+    "downside_semivolatility_20",
+    "drawdown_20",
+    "return_skew_60",
+    "return_excess_kurtosis_60",
+    "absolute_return_q95_60",
+    "return_autocorrelation_1_60",
+    "variance_ratio_5_60",
+    "return_zscore_20",
+    "volatility_regime_ratio_20_60"
+  ],
+  "illustrative_portfolio": {
+    "assumptions": [
+      "positions are assumed executable at the decision price, which is not established by this dataset",
+      "non-overlapping target returns are treated as sequential unit-notional log returns; financing and reinvestment mechanics are simplified",
+      "spread, market impact, funding, borrow, margin, capacity, and execution delay are omitted",
+      "fee and slippage values are illustrative and have not been externally calibrated"
+    ],
+    "cost_rule": "fee and slippage bps multiplied by unit-notional turnover, subtracted as a log-return approximation",
+    "observations": [
+      {
+        "actual_log_return": 0.0019352966002292,
+        "decision_time": "2011-11-22T00:00:00+00:00",
+        "evaluation_row": 0,
+        "gross_strategy_log_return": 0.0019352966002292,
+        "held_position_before_decision": 0.0,
+        "net_log_return_fee_0bps": 0.0014352966002292,
+        "net_log_return_fee_10bps": 0.00043529660022920006,
+        "net_log_return_fee_20bps": -0.0005647033997708,
+        "net_log_return_fee_5bps": 0.0009352966002292001,
+        "position": 1.0,
+        "predicted_log_return": 0.0016123469672766509,
+        "skip_reason": null,
+        "target_end_time": "2011-11-23T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 1.0
+      },
+      {
+        "actual_log_return": 0.0066708059086391,
+        "decision_time": "2011-11-23T00:00:00+00:00",
+        "evaluation_row": 1,
+        "gross_strategy_log_return": 0.0066708059086391,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0066708059086391,
+        "net_log_return_fee_10bps": 0.0066708059086391,
+        "net_log_return_fee_20bps": 0.0066708059086391,
+        "net_log_return_fee_5bps": 0.0066708059086391,
+        "position": 1.0,
+        "predicted_log_return": 0.0006166522243131425,
+        "skip_reason": null,
+        "target_end_time": "2011-11-24T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0009559539748495,
+        "decision_time": "2011-11-24T00:00:00+00:00",
+        "evaluation_row": 2,
+        "gross_strategy_log_return": 0.0009559539748495,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -4.4046025150500014e-05,
+        "net_log_return_fee_10bps": -0.0020440460251505,
+        "net_log_return_fee_20bps": -0.0040440460251505005,
+        "net_log_return_fee_5bps": -0.0010440460251505,
+        "position": -1.0,
+        "predicted_log_return": -0.0001320599941502808,
+        "skip_reason": null,
+        "target_end_time": "2011-11-25T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": 0.0067099916472566,
+        "decision_time": "2011-11-25T00:00:00+00:00",
+        "evaluation_row": 3,
+        "gross_strategy_log_return": -0.0067099916472566,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": -0.0067099916472566,
+        "net_log_return_fee_10bps": -0.0067099916472566,
+        "net_log_return_fee_20bps": -0.0067099916472566,
+        "net_log_return_fee_5bps": -0.0067099916472566,
+        "position": -1.0,
+        "predicted_log_return": -8.444711734193857e-05,
+        "skip_reason": null,
+        "target_end_time": "2011-11-28T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0067513175077591,
+        "decision_time": "2011-11-28T00:00:00+00:00",
+        "evaluation_row": 4,
+        "gross_strategy_log_return": -0.0067513175077591,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": -0.0067513175077591,
+        "net_log_return_fee_10bps": -0.0067513175077591,
+        "net_log_return_fee_20bps": -0.0067513175077591,
+        "net_log_return_fee_5bps": -0.0067513175077591,
+        "position": -1.0,
+        "predicted_log_return": -0.0003256495148715961,
+        "skip_reason": null,
+        "target_end_time": "2011-11-29T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0094845548334285,
+        "decision_time": "2011-11-29T00:00:00+00:00",
+        "evaluation_row": 5,
+        "gross_strategy_log_return": 0.0094845548334285,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.008484554833428502,
+        "net_log_return_fee_10bps": 0.006484554833428501,
+        "net_log_return_fee_20bps": 0.004484554833428501,
+        "net_log_return_fee_5bps": 0.007484554833428501,
+        "position": 1.0,
+        "predicted_log_return": 0.00012733875235393027,
+        "skip_reason": null,
+        "target_end_time": "2011-11-30T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": 0.0063163476753862,
+        "decision_time": "2011-11-30T00:00:00+00:00",
+        "evaluation_row": 6,
+        "gross_strategy_log_return": 0.0063163476753862,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0063163476753862,
+        "net_log_return_fee_10bps": 0.0063163476753862,
+        "net_log_return_fee_20bps": 0.0063163476753862,
+        "net_log_return_fee_5bps": 0.0063163476753862,
+        "position": 1.0,
+        "predicted_log_return": 2.8494456594020705e-05,
+        "skip_reason": null,
+        "target_end_time": "2011-12-01T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0129948844499976,
+        "decision_time": "2011-12-01T00:00:00+00:00",
+        "evaluation_row": 7,
+        "gross_strategy_log_return": -0.0129948844499976,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0129948844499976,
+        "net_log_return_fee_10bps": -0.0129948844499976,
+        "net_log_return_fee_20bps": -0.0129948844499976,
+        "net_log_return_fee_5bps": -0.0129948844499976,
+        "position": 1.0,
+        "predicted_log_return": 0.0002156555467533429,
+        "skip_reason": null,
+        "target_end_time": "2011-12-02T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0270741442177984,
+        "decision_time": "2011-12-02T00:00:00+00:00",
+        "evaluation_row": 8,
+        "gross_strategy_log_return": 0.0270741442177984,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0270741442177984,
+        "net_log_return_fee_10bps": 0.0270741442177984,
+        "net_log_return_fee_20bps": 0.0270741442177984,
+        "net_log_return_fee_5bps": 0.0270741442177984,
+        "position": 1.0,
+        "predicted_log_return": 0.0013901522053681814,
+        "skip_reason": null,
+        "target_end_time": "2011-12-05T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0116442272558643,
+        "decision_time": "2011-12-05T00:00:00+00:00",
+        "evaluation_row": 9,
+        "gross_strategy_log_return": -0.0116442272558643,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0126442272558643,
+        "net_log_return_fee_10bps": -0.014644227255864301,
+        "net_log_return_fee_20bps": -0.0166442272558643,
+        "net_log_return_fee_5bps": -0.0136442272558643,
+        "position": -1.0,
+        "predicted_log_return": -0.0012471372836878605,
+        "skip_reason": null,
+        "target_end_time": "2011-12-06T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": -0.0184880086096654,
+        "decision_time": "2011-12-06T00:00:00+00:00",
+        "evaluation_row": 10,
+        "gross_strategy_log_return": 0.0184880086096654,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0184880086096654,
+        "net_log_return_fee_10bps": 0.0184880086096654,
+        "net_log_return_fee_20bps": 0.0184880086096654,
+        "net_log_return_fee_5bps": 0.0184880086096654,
+        "position": -1.0,
+        "predicted_log_return": -0.0013081638890031883,
+        "skip_reason": null,
+        "target_end_time": "2011-12-07T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0005391147758064,
+        "decision_time": "2011-12-07T00:00:00+00:00",
+        "evaluation_row": 11,
+        "gross_strategy_log_return": 0.0005391147758064,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0005391147758064,
+        "net_log_return_fee_10bps": 0.0005391147758064,
+        "net_log_return_fee_20bps": 0.0005391147758064,
+        "net_log_return_fee_5bps": 0.0005391147758064,
+        "position": -1.0,
+        "predicted_log_return": -0.00030440994756737803,
+        "skip_reason": null,
+        "target_end_time": "2011-12-08T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0012010502719528,
+        "decision_time": "2011-12-08T00:00:00+00:00",
+        "evaluation_row": 12,
+        "gross_strategy_log_return": 0.0012010502719528,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0012010502719528,
+        "net_log_return_fee_10bps": 0.0012010502719528,
+        "net_log_return_fee_20bps": 0.0012010502719528,
+        "net_log_return_fee_5bps": 0.0012010502719528,
+        "position": -1.0,
+        "predicted_log_return": -0.0010346094256019997,
+        "skip_reason": null,
+        "target_end_time": "2011-12-09T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.001010451420738,
+        "decision_time": "2011-12-09T00:00:00+00:00",
+        "evaluation_row": 13,
+        "gross_strategy_log_return": 0.001010451420738,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.001010451420738,
+        "net_log_return_fee_10bps": 0.001010451420738,
+        "net_log_return_fee_20bps": 0.001010451420738,
+        "net_log_return_fee_5bps": 0.001010451420738,
+        "position": -1.0,
+        "predicted_log_return": -0.0006315776457634293,
+        "skip_reason": null,
+        "target_end_time": "2011-12-12T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0046137150298344,
+        "decision_time": "2011-12-12T00:00:00+00:00",
+        "evaluation_row": 14,
+        "gross_strategy_log_return": 0.0046137150298344,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0046137150298344,
+        "net_log_return_fee_10bps": 0.0046137150298344,
+        "net_log_return_fee_20bps": 0.0046137150298344,
+        "net_log_return_fee_5bps": 0.0046137150298344,
+        "position": -1.0,
+        "predicted_log_return": -0.0011756685838874951,
+        "skip_reason": null,
+        "target_end_time": "2011-12-13T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0101376419715899,
+        "decision_time": "2011-12-13T00:00:00+00:00",
+        "evaluation_row": 15,
+        "gross_strategy_log_return": 0.0101376419715899,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0101376419715899,
+        "net_log_return_fee_10bps": 0.0101376419715899,
+        "net_log_return_fee_20bps": 0.0101376419715899,
+        "net_log_return_fee_5bps": 0.0101376419715899,
+        "position": -1.0,
+        "predicted_log_return": -0.001807181358015112,
+        "skip_reason": null,
+        "target_end_time": "2011-12-14T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0048284707418773,
+        "decision_time": "2011-12-14T00:00:00+00:00",
+        "evaluation_row": 16,
+        "gross_strategy_log_return": 0.0048284707418773,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0048284707418773,
+        "net_log_return_fee_10bps": 0.0048284707418773,
+        "net_log_return_fee_20bps": 0.0048284707418773,
+        "net_log_return_fee_5bps": 0.0048284707418773,
+        "position": -1.0,
+        "predicted_log_return": -0.0009348067855943677,
+        "skip_reason": null,
+        "target_end_time": "2011-12-15T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0027748906962008,
+        "decision_time": "2011-12-15T00:00:00+00:00",
+        "evaluation_row": 17,
+        "gross_strategy_log_return": -0.0027748906962008,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": -0.0027748906962008,
+        "net_log_return_fee_10bps": -0.0027748906962008,
+        "net_log_return_fee_20bps": -0.0027748906962008,
+        "net_log_return_fee_5bps": -0.0027748906962008,
+        "position": -1.0,
+        "predicted_log_return": -0.0013166062325816596,
+        "skip_reason": null,
+        "target_end_time": "2011-12-16T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0139280914777861,
+        "decision_time": "2011-12-16T00:00:00+00:00",
+        "evaluation_row": 18,
+        "gross_strategy_log_return": -0.0139280914777861,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": -0.0139280914777861,
+        "net_log_return_fee_10bps": -0.0139280914777861,
+        "net_log_return_fee_20bps": -0.0139280914777861,
+        "net_log_return_fee_5bps": -0.0139280914777861,
+        "position": -1.0,
+        "predicted_log_return": -0.0015741357142428807,
+        "skip_reason": null,
+        "target_end_time": "2011-12-19T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0148908637663653,
+        "decision_time": "2011-12-19T00:00:00+00:00",
+        "evaluation_row": 19,
+        "gross_strategy_log_return": 0.0148908637663653,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0148908637663653,
+        "net_log_return_fee_10bps": 0.0148908637663653,
+        "net_log_return_fee_20bps": 0.0148908637663653,
+        "net_log_return_fee_5bps": 0.0148908637663653,
+        "position": -1.0,
+        "predicted_log_return": -0.001524194206846401,
+        "skip_reason": null,
+        "target_end_time": "2011-12-20T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0124095919314051,
+        "decision_time": "2011-12-20T00:00:00+00:00",
+        "evaluation_row": 20,
+        "gross_strategy_log_return": -0.0124095919314051,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": -0.0124095919314051,
+        "net_log_return_fee_10bps": -0.0124095919314051,
+        "net_log_return_fee_20bps": -0.0124095919314051,
+        "net_log_return_fee_5bps": -0.0124095919314051,
+        "position": -1.0,
+        "predicted_log_return": -0.0007111292031587768,
+        "skip_reason": null,
+        "target_end_time": "2011-12-21T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0048365433927815,
+        "decision_time": "2011-12-21T00:00:00+00:00",
+        "evaluation_row": 21,
+        "gross_strategy_log_return": 0.0048365433927815,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0048365433927815,
+        "net_log_return_fee_10bps": 0.0048365433927815,
+        "net_log_return_fee_20bps": 0.0048365433927815,
+        "net_log_return_fee_5bps": 0.0048365433927815,
+        "position": -1.0,
+        "predicted_log_return": -0.0013405257112340007,
+        "skip_reason": null,
+        "target_end_time": "2011-12-22T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0019649477670933,
+        "decision_time": "2011-12-22T00:00:00+00:00",
+        "evaluation_row": 22,
+        "gross_strategy_log_return": 0.0019649477670933,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0019649477670933,
+        "net_log_return_fee_10bps": 0.0019649477670933,
+        "net_log_return_fee_20bps": 0.0019649477670933,
+        "net_log_return_fee_5bps": 0.0019649477670933,
+        "position": -1.0,
+        "predicted_log_return": -0.0007360596473956976,
+        "skip_reason": null,
+        "target_end_time": "2011-12-23T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0041626425765084,
+        "decision_time": "2011-12-23T00:00:00+00:00",
+        "evaluation_row": 23,
+        "gross_strategy_log_return": -0.0041626425765084,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": -0.0041626425765084,
+        "net_log_return_fee_10bps": -0.0041626425765084,
+        "net_log_return_fee_20bps": -0.0041626425765084,
+        "net_log_return_fee_5bps": -0.0041626425765084,
+        "position": -1.0,
+        "predicted_log_return": -0.0012977725867536554,
+        "skip_reason": null,
+        "target_end_time": "2011-12-26T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0127222242196101,
+        "decision_time": "2011-12-26T00:00:00+00:00",
+        "evaluation_row": 24,
+        "gross_strategy_log_return": -0.0127222242196101,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": -0.0127222242196101,
+        "net_log_return_fee_10bps": -0.0127222242196101,
+        "net_log_return_fee_20bps": -0.0127222242196101,
+        "net_log_return_fee_5bps": -0.0127222242196101,
+        "position": -1.0,
+        "predicted_log_return": -0.0016440138943113103,
+        "skip_reason": null,
+        "target_end_time": "2011-12-27T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0011045514598828,
+        "decision_time": "2011-12-27T00:00:00+00:00",
+        "evaluation_row": 25,
+        "gross_strategy_log_return": 0.0011045514598828,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0011045514598828,
+        "net_log_return_fee_10bps": 0.0011045514598828,
+        "net_log_return_fee_20bps": 0.0011045514598828,
+        "net_log_return_fee_5bps": 0.0011045514598828,
+        "position": -1.0,
+        "predicted_log_return": -0.0008619607508088093,
+        "skip_reason": null,
+        "target_end_time": "2011-12-28T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0019783785853233,
+        "decision_time": "2011-12-28T00:00:00+00:00",
+        "evaluation_row": 26,
+        "gross_strategy_log_return": 0.0019783785853233,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0019783785853233,
+        "net_log_return_fee_10bps": 0.0019783785853233,
+        "net_log_return_fee_20bps": 0.0019783785853233,
+        "net_log_return_fee_5bps": 0.0019783785853233,
+        "position": -1.0,
+        "predicted_log_return": -0.0003881016986648477,
+        "skip_reason": null,
+        "target_end_time": "2011-12-29T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0130041348756106,
+        "decision_time": "2011-12-29T00:00:00+00:00",
+        "evaluation_row": 27,
+        "gross_strategy_log_return": -0.0130041348756106,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": -0.0140041348756106,
+        "net_log_return_fee_10bps": -0.0160041348756106,
+        "net_log_return_fee_20bps": -0.0180041348756106,
+        "net_log_return_fee_5bps": -0.0150041348756106,
+        "position": 1.0,
+        "predicted_log_return": 4.658589935363421e-05,
+        "skip_reason": null,
+        "target_end_time": "2011-12-30T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": 0.0109999048341862,
+        "decision_time": "2011-12-30T00:00:00+00:00",
+        "evaluation_row": 28,
+        "gross_strategy_log_return": 0.0109999048341862,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0109999048341862,
+        "net_log_return_fee_10bps": 0.0109999048341862,
+        "net_log_return_fee_20bps": 0.0109999048341862,
+        "net_log_return_fee_5bps": 0.0109999048341862,
+        "position": 1.0,
+        "predicted_log_return": 0.0003122727777791248,
+        "skip_reason": null,
+        "target_end_time": "2012-01-02T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0238946521185665,
+        "decision_time": "2012-01-02T00:00:00+00:00",
+        "evaluation_row": 29,
+        "gross_strategy_log_return": -0.0238946521185665,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0238946521185665,
+        "net_log_return_fee_10bps": -0.0238946521185665,
+        "net_log_return_fee_20bps": -0.0238946521185665,
+        "net_log_return_fee_5bps": -0.0238946521185665,
+        "position": 1.0,
+        "predicted_log_return": 0.00031225960177600593,
+        "skip_reason": null,
+        "target_end_time": "2012-01-03T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.007890131636338,
+        "decision_time": "2012-01-03T00:00:00+00:00",
+        "evaluation_row": 30,
+        "gross_strategy_log_return": 0.007890131636338,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.007890131636338,
+        "net_log_return_fee_10bps": 0.007890131636338,
+        "net_log_return_fee_20bps": 0.007890131636338,
+        "net_log_return_fee_5bps": 0.007890131636338,
+        "position": 1.0,
+        "predicted_log_return": 0.000748116153983006,
+        "skip_reason": null,
+        "target_end_time": "2012-01-04T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0014947118563917,
+        "decision_time": "2012-01-04T00:00:00+00:00",
+        "evaluation_row": 31,
+        "gross_strategy_log_return": 0.0014947118563917,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0004947118563917001,
+        "net_log_return_fee_10bps": -0.0015052881436083,
+        "net_log_return_fee_20bps": -0.0035052881436083002,
+        "net_log_return_fee_5bps": -0.0005052881436083,
+        "position": -1.0,
+        "predicted_log_return": -0.0005553607811690501,
+        "skip_reason": null,
+        "target_end_time": "2012-01-05T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": -0.0143404772841808,
+        "decision_time": "2012-01-05T00:00:00+00:00",
+        "evaluation_row": 32,
+        "gross_strategy_log_return": 0.0143404772841808,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0143404772841808,
+        "net_log_return_fee_10bps": 0.0143404772841808,
+        "net_log_return_fee_20bps": 0.0143404772841808,
+        "net_log_return_fee_5bps": 0.0143404772841808,
+        "position": -1.0,
+        "predicted_log_return": -0.0003536444626032403,
+        "skip_reason": null,
+        "target_end_time": "2012-01-06T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0032255526158362,
+        "decision_time": "2012-01-06T00:00:00+00:00",
+        "evaluation_row": 33,
+        "gross_strategy_log_return": -0.0032255526158362,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": -0.0042255526158362,
+        "net_log_return_fee_10bps": -0.0062255526158362,
+        "net_log_return_fee_20bps": -0.0082255526158362,
+        "net_log_return_fee_5bps": -0.0052255526158362,
+        "position": 1.0,
+        "predicted_log_return": 0.0004021975363886324,
+        "skip_reason": null,
+        "target_end_time": "2012-01-09T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": 0.016002202431137,
+        "decision_time": "2012-01-09T00:00:00+00:00",
+        "evaluation_row": 34,
+        "gross_strategy_log_return": -0.016002202431137,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.017002202431137002,
+        "net_log_return_fee_10bps": -0.019002202431137,
+        "net_log_return_fee_20bps": -0.021002202431137002,
+        "net_log_return_fee_5bps": -0.018002202431137003,
+        "position": -1.0,
+        "predicted_log_return": -0.001094559418954166,
+        "skip_reason": null,
+        "target_end_time": "2012-01-10T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": -0.004406837124586,
+        "decision_time": "2012-01-10T00:00:00+00:00",
+        "evaluation_row": 35,
+        "gross_strategy_log_return": 0.004406837124586,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.004406837124586,
+        "net_log_return_fee_10bps": 0.004406837124586,
+        "net_log_return_fee_20bps": 0.004406837124586,
+        "net_log_return_fee_5bps": 0.004406837124586,
+        "position": -1.0,
+        "predicted_log_return": -0.0005955854791086568,
+        "skip_reason": null,
+        "target_end_time": "2012-01-11T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0009706828788065,
+        "decision_time": "2012-01-11T00:00:00+00:00",
+        "evaluation_row": 36,
+        "gross_strategy_log_return": 0.0009706828788065,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0009706828788065,
+        "net_log_return_fee_10bps": 0.0009706828788065,
+        "net_log_return_fee_20bps": 0.0009706828788065,
+        "net_log_return_fee_5bps": 0.0009706828788065,
+        "position": -1.0,
+        "predicted_log_return": -0.0002353913512683734,
+        "skip_reason": null,
+        "target_end_time": "2012-01-12T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0211088202523157,
+        "decision_time": "2012-01-12T00:00:00+00:00",
+        "evaluation_row": 37,
+        "gross_strategy_log_return": -0.0211088202523157,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": -0.0211088202523157,
+        "net_log_return_fee_10bps": -0.0211088202523157,
+        "net_log_return_fee_20bps": -0.0211088202523157,
+        "net_log_return_fee_5bps": -0.0211088202523157,
+        "position": -1.0,
+        "predicted_log_return": -0.0005507082779981713,
+        "skip_reason": null,
+        "target_end_time": "2012-01-13T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0052588480795234,
+        "decision_time": "2012-01-13T00:00:00+00:00",
+        "evaluation_row": 38,
+        "gross_strategy_log_return": 0.0052588480795234,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0042588480795234,
+        "net_log_return_fee_10bps": 0.0022588480795234,
+        "net_log_return_fee_20bps": 0.0002588480795233999,
+        "net_log_return_fee_5bps": 0.0032588480795234,
+        "position": 1.0,
+        "predicted_log_return": 2.4703944291821735e-05,
+        "skip_reason": null,
+        "target_end_time": "2012-01-16T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": -0.0048044264593958,
+        "decision_time": "2012-01-16T00:00:00+00:00",
+        "evaluation_row": 39,
+        "gross_strategy_log_return": -0.0048044264593958,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0048044264593958,
+        "net_log_return_fee_10bps": -0.0048044264593958,
+        "net_log_return_fee_20bps": -0.0048044264593958,
+        "net_log_return_fee_5bps": -0.0048044264593958,
+        "position": 1.0,
+        "predicted_log_return": 0.0010939288391025495,
+        "skip_reason": null,
+        "target_end_time": "2012-01-17T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0051273428486693,
+        "decision_time": "2012-01-17T00:00:00+00:00",
+        "evaluation_row": 40,
+        "gross_strategy_log_return": -0.0051273428486693,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0051273428486693,
+        "net_log_return_fee_10bps": -0.0051273428486693,
+        "net_log_return_fee_20bps": -0.0051273428486693,
+        "net_log_return_fee_5bps": -0.0051273428486693,
+        "position": 1.0,
+        "predicted_log_return": 0.0006479224436698369,
+        "skip_reason": null,
+        "target_end_time": "2012-01-18T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0037065883736193,
+        "decision_time": "2012-01-18T00:00:00+00:00",
+        "evaluation_row": 41,
+        "gross_strategy_log_return": 0.0037065883736193,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0037065883736193,
+        "net_log_return_fee_10bps": 0.0037065883736193,
+        "net_log_return_fee_20bps": 0.0037065883736193,
+        "net_log_return_fee_5bps": 0.0037065883736193,
+        "position": 1.0,
+        "predicted_log_return": 0.000986891096782333,
+        "skip_reason": null,
+        "target_end_time": "2012-01-19T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0019443225131574,
+        "decision_time": "2012-01-19T00:00:00+00:00",
+        "evaluation_row": 42,
+        "gross_strategy_log_return": -0.0019443225131574,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0019443225131574,
+        "net_log_return_fee_10bps": -0.0019443225131574,
+        "net_log_return_fee_20bps": -0.0019443225131574,
+        "net_log_return_fee_5bps": -0.0019443225131574,
+        "position": 1.0,
+        "predicted_log_return": 0.0002424641643720798,
+        "skip_reason": null,
+        "target_end_time": "2012-01-20T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0007245047720596,
+        "decision_time": "2012-01-20T00:00:00+00:00",
+        "evaluation_row": 43,
+        "gross_strategy_log_return": -0.0007245047720596,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0017245047720596,
+        "net_log_return_fee_10bps": -0.0037245047720596003,
+        "net_log_return_fee_20bps": -0.0057245047720596,
+        "net_log_return_fee_5bps": -0.0027245047720596003,
+        "position": -1.0,
+        "predicted_log_return": -0.00028340370951249205,
+        "skip_reason": null,
+        "target_end_time": "2012-01-23T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": -0.0115101986985504,
+        "decision_time": "2012-01-23T00:00:00+00:00",
+        "evaluation_row": 44,
+        "gross_strategy_log_return": 0.0115101986985504,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0115101986985504,
+        "net_log_return_fee_10bps": 0.0115101986985504,
+        "net_log_return_fee_20bps": 0.0115101986985504,
+        "net_log_return_fee_5bps": 0.0115101986985504,
+        "position": -1.0,
+        "predicted_log_return": -0.00043103555371343044,
+        "skip_reason": null,
+        "target_end_time": "2012-01-24T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0011738267290626,
+        "decision_time": "2012-01-24T00:00:00+00:00",
+        "evaluation_row": 45,
+        "gross_strategy_log_return": 0.0011738267290626,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.00017382672906259998,
+        "net_log_return_fee_10bps": -0.0018261732709374,
+        "net_log_return_fee_20bps": -0.0038261732709374,
+        "net_log_return_fee_5bps": -0.0008261732709374,
+        "position": 1.0,
+        "predicted_log_return": 0.0003052107155546293,
+        "skip_reason": null,
+        "target_end_time": "2012-01-25T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": 0.0130745225816522,
+        "decision_time": "2012-01-25T00:00:00+00:00",
+        "evaluation_row": 46,
+        "gross_strategy_log_return": 0.0130745225816522,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0130745225816522,
+        "net_log_return_fee_10bps": 0.0130745225816522,
+        "net_log_return_fee_20bps": 0.0130745225816522,
+        "net_log_return_fee_5bps": 0.0130745225816522,
+        "position": 1.0,
+        "predicted_log_return": 3.8531698606281264e-05,
+        "skip_reason": null,
+        "target_end_time": "2012-01-26T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0183210287903374,
+        "decision_time": "2012-01-26T00:00:00+00:00",
+        "evaluation_row": 47,
+        "gross_strategy_log_return": -0.0183210287903374,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0193210287903374,
+        "net_log_return_fee_10bps": -0.0213210287903374,
+        "net_log_return_fee_20bps": -0.0233210287903374,
+        "net_log_return_fee_5bps": -0.020321028790337398,
+        "position": -1.0,
+        "predicted_log_return": -3.1519805364955234e-05,
+        "skip_reason": null,
+        "target_end_time": "2012-01-27T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": -0.0058975485304655,
+        "decision_time": "2012-01-27T00:00:00+00:00",
+        "evaluation_row": 48,
+        "gross_strategy_log_return": -0.0058975485304655,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": -0.0068975485304655,
+        "net_log_return_fee_10bps": -0.0088975485304655,
+        "net_log_return_fee_20bps": -0.010897548530465501,
+        "net_log_return_fee_5bps": -0.0078975485304655,
+        "position": 1.0,
+        "predicted_log_return": 0.0002671607258380844,
+        "skip_reason": null,
+        "target_end_time": "2012-01-30T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": -0.0144002658136175,
+        "decision_time": "2012-01-30T00:00:00+00:00",
+        "evaluation_row": 49,
+        "gross_strategy_log_return": -0.0144002658136175,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0144002658136175,
+        "net_log_return_fee_10bps": -0.0144002658136175,
+        "net_log_return_fee_20bps": -0.0144002658136175,
+        "net_log_return_fee_5bps": -0.0144002658136175,
+        "position": 1.0,
+        "predicted_log_return": 0.0009228480313569061,
+        "skip_reason": null,
+        "target_end_time": "2012-01-31T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0118856156207165,
+        "decision_time": "2012-01-31T00:00:00+00:00",
+        "evaluation_row": 50,
+        "gross_strategy_log_return": 0.0118856156207165,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0118856156207165,
+        "net_log_return_fee_10bps": 0.0118856156207165,
+        "net_log_return_fee_20bps": 0.0118856156207165,
+        "net_log_return_fee_5bps": 0.0118856156207165,
+        "position": 1.0,
+        "predicted_log_return": 0.0008242837920321846,
+        "skip_reason": null,
+        "target_end_time": "2012-02-01T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0100515556637965,
+        "decision_time": "2012-02-01T00:00:00+00:00",
+        "evaluation_row": 51,
+        "gross_strategy_log_return": -0.0100515556637965,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0100515556637965,
+        "net_log_return_fee_10bps": -0.0100515556637965,
+        "net_log_return_fee_20bps": -0.0100515556637965,
+        "net_log_return_fee_5bps": -0.0100515556637965,
+        "position": 1.0,
+        "predicted_log_return": 4.2675484973775244e-05,
+        "skip_reason": null,
+        "target_end_time": "2012-02-02T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0235800975803694,
+        "decision_time": "2012-02-02T00:00:00+00:00",
+        "evaluation_row": 52,
+        "gross_strategy_log_return": -0.0235800975803694,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0235800975803694,
+        "net_log_return_fee_10bps": -0.0235800975803694,
+        "net_log_return_fee_20bps": -0.0235800975803694,
+        "net_log_return_fee_5bps": -0.0235800975803694,
+        "position": 1.0,
+        "predicted_log_return": 0.0003081692896942876,
+        "skip_reason": null,
+        "target_end_time": "2012-02-03T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0070152635322502,
+        "decision_time": "2012-02-03T00:00:00+00:00",
+        "evaluation_row": 53,
+        "gross_strategy_log_return": -0.0070152635322502,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0080152635322502,
+        "net_log_return_fee_10bps": -0.0100152635322502,
+        "net_log_return_fee_20bps": -0.0120152635322502,
+        "net_log_return_fee_5bps": -0.009015263532250201,
+        "position": -1.0,
+        "predicted_log_return": -0.0002719148148355399,
+        "skip_reason": null,
+        "target_end_time": "2012-02-06T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": -0.0099521242595486,
+        "decision_time": "2012-02-06T00:00:00+00:00",
+        "evaluation_row": 54,
+        "gross_strategy_log_return": 0.0099521242595486,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0099521242595486,
+        "net_log_return_fee_10bps": 0.0099521242595486,
+        "net_log_return_fee_20bps": 0.0099521242595486,
+        "net_log_return_fee_5bps": 0.0099521242595486,
+        "position": -1.0,
+        "predicted_log_return": -0.001171824869641258,
+        "skip_reason": null,
+        "target_end_time": "2012-02-07T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -4.6730665676619765e-05,
+        "decision_time": "2012-02-07T00:00:00+00:00",
+        "evaluation_row": 55,
+        "gross_strategy_log_return": 4.6730665676619765e-05,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 4.6730665676619765e-05,
+        "net_log_return_fee_10bps": 4.6730665676619765e-05,
+        "net_log_return_fee_20bps": 4.6730665676619765e-05,
+        "net_log_return_fee_5bps": 4.6730665676619765e-05,
+        "position": -1.0,
+        "predicted_log_return": -0.0002021471863862403,
+        "skip_reason": null,
+        "target_end_time": "2012-02-08T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0146547341486797,
+        "decision_time": "2012-02-08T00:00:00+00:00",
+        "evaluation_row": 56,
+        "gross_strategy_log_return": 0.0146547341486797,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0146547341486797,
+        "net_log_return_fee_10bps": 0.0146547341486797,
+        "net_log_return_fee_20bps": 0.0146547341486797,
+        "net_log_return_fee_5bps": 0.0146547341486797,
+        "position": -1.0,
+        "predicted_log_return": -0.0010589151008640384,
+        "skip_reason": null,
+        "target_end_time": "2012-02-09T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0093611416604018,
+        "decision_time": "2012-02-09T00:00:00+00:00",
+        "evaluation_row": 57,
+        "gross_strategy_log_return": 0.0093611416604018,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0093611416604018,
+        "net_log_return_fee_10bps": 0.0093611416604018,
+        "net_log_return_fee_20bps": 0.0093611416604018,
+        "net_log_return_fee_5bps": 0.0093611416604018,
+        "position": -1.0,
+        "predicted_log_return": -0.0007940589075318307,
+        "skip_reason": null,
+        "target_end_time": "2012-02-10T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0030333932577493,
+        "decision_time": "2012-02-10T00:00:00+00:00",
+        "evaluation_row": 58,
+        "gross_strategy_log_return": 0.0030333932577493,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0020333932577493,
+        "net_log_return_fee_10bps": 3.339325774929982e-05,
+        "net_log_return_fee_20bps": -0.0019666067422507002,
+        "net_log_return_fee_5bps": 0.0010333932577492998,
+        "position": 1.0,
+        "predicted_log_return": 0.00015441956077722144,
+        "skip_reason": null,
+        "target_end_time": "2012-02-13T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": 0.0083544356467344,
+        "decision_time": "2012-02-13T00:00:00+00:00",
+        "evaluation_row": 59,
+        "gross_strategy_log_return": -0.0083544356467344,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0093544356467344,
+        "net_log_return_fee_10bps": -0.011354435646734402,
+        "net_log_return_fee_20bps": -0.0133544356467344,
+        "net_log_return_fee_5bps": -0.0103544356467344,
+        "position": -1.0,
+        "predicted_log_return": -0.0005149530237495849,
+        "skip_reason": null,
+        "target_end_time": "2012-02-14T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": -0.009382683400223,
+        "decision_time": "2012-02-14T00:00:00+00:00",
+        "evaluation_row": 60,
+        "gross_strategy_log_return": 0.009382683400223,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.009382683400223,
+        "net_log_return_fee_10bps": 0.009382683400223,
+        "net_log_return_fee_20bps": 0.009382683400223,
+        "net_log_return_fee_5bps": 0.009382683400223,
+        "position": -1.0,
+        "predicted_log_return": -0.00020240629805832753,
+        "skip_reason": null,
+        "target_end_time": "2012-02-15T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0067197870972792,
+        "decision_time": "2012-02-15T00:00:00+00:00",
+        "evaluation_row": 61,
+        "gross_strategy_log_return": 0.0067197870972792,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": 0.0057197870972792,
+        "net_log_return_fee_10bps": 0.0037197870972792,
+        "net_log_return_fee_20bps": 0.0017197870972791999,
+        "net_log_return_fee_5bps": 0.0047197870972792,
+        "position": 1.0,
+        "predicted_log_return": 7.979862024896497e-05,
+        "skip_reason": null,
+        "target_end_time": "2012-02-16T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": 0.0039773853161362,
+        "decision_time": "2012-02-16T00:00:00+00:00",
+        "evaluation_row": 62,
+        "gross_strategy_log_return": 0.0039773853161362,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0039773853161362,
+        "net_log_return_fee_10bps": 0.0039773853161362,
+        "net_log_return_fee_20bps": 0.0039773853161362,
+        "net_log_return_fee_5bps": 0.0039773853161362,
+        "position": 1.0,
+        "predicted_log_return": 7.339458413492092e-05,
+        "skip_reason": null,
+        "target_end_time": "2012-02-17T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0173269161239026,
+        "decision_time": "2012-02-17T00:00:00+00:00",
+        "evaluation_row": 63,
+        "gross_strategy_log_return": 0.0173269161239026,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0173269161239026,
+        "net_log_return_fee_10bps": 0.0173269161239026,
+        "net_log_return_fee_20bps": 0.0173269161239026,
+        "net_log_return_fee_5bps": 0.0173269161239026,
+        "position": 1.0,
+        "predicted_log_return": 0.0005721702526984294,
+        "skip_reason": null,
+        "target_end_time": "2012-02-20T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0021208230884912,
+        "decision_time": "2012-02-20T00:00:00+00:00",
+        "evaluation_row": 64,
+        "gross_strategy_log_return": -0.0021208230884912,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0021208230884912,
+        "net_log_return_fee_10bps": -0.0021208230884912,
+        "net_log_return_fee_20bps": -0.0021208230884912,
+        "net_log_return_fee_5bps": -0.0021208230884912,
+        "position": 1.0,
+        "predicted_log_return": 0.0005005414797840815,
+        "skip_reason": null,
+        "target_end_time": "2012-02-21T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0023893504161662,
+        "decision_time": "2012-02-21T00:00:00+00:00",
+        "evaluation_row": 65,
+        "gross_strategy_log_return": 0.0023893504161662,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0023893504161662,
+        "net_log_return_fee_10bps": 0.0023893504161662,
+        "net_log_return_fee_20bps": 0.0023893504161662,
+        "net_log_return_fee_5bps": 0.0023893504161662,
+        "position": 1.0,
+        "predicted_log_return": 0.0006599561790247027,
+        "skip_reason": null,
+        "target_end_time": "2012-02-22T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0055402994484037,
+        "decision_time": "2012-02-22T00:00:00+00:00",
+        "evaluation_row": 66,
+        "gross_strategy_log_return": 0.0055402994484037,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0055402994484037,
+        "net_log_return_fee_10bps": 0.0055402994484037,
+        "net_log_return_fee_20bps": 0.0055402994484037,
+        "net_log_return_fee_5bps": 0.0055402994484037,
+        "position": 1.0,
+        "predicted_log_return": 0.0006960924596117016,
+        "skip_reason": null,
+        "target_end_time": "2012-02-23T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0089509722810428,
+        "decision_time": "2012-02-23T00:00:00+00:00",
+        "evaluation_row": 67,
+        "gross_strategy_log_return": -0.0089509722810428,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0089509722810428,
+        "net_log_return_fee_10bps": -0.0089509722810428,
+        "net_log_return_fee_20bps": -0.0089509722810428,
+        "net_log_return_fee_5bps": -0.0089509722810428,
+        "position": 1.0,
+        "predicted_log_return": 0.0009193445354764915,
+        "skip_reason": null,
+        "target_end_time": "2012-02-24T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0085219438633448,
+        "decision_time": "2012-02-24T00:00:00+00:00",
+        "evaluation_row": 68,
+        "gross_strategy_log_return": -0.0085219438633448,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0085219438633448,
+        "net_log_return_fee_10bps": -0.0085219438633448,
+        "net_log_return_fee_20bps": -0.0085219438633448,
+        "net_log_return_fee_5bps": -0.0085219438633448,
+        "position": 1.0,
+        "predicted_log_return": 0.0018350687099818787,
+        "skip_reason": null,
+        "target_end_time": "2012-02-27T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0094370441568489,
+        "decision_time": "2012-02-27T00:00:00+00:00",
+        "evaluation_row": 69,
+        "gross_strategy_log_return": -0.0094370441568489,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0094370441568489,
+        "net_log_return_fee_10bps": -0.0094370441568489,
+        "net_log_return_fee_20bps": -0.0094370441568489,
+        "net_log_return_fee_5bps": -0.0094370441568489,
+        "position": 1.0,
+        "predicted_log_return": 0.00020761872467640145,
+        "skip_reason": null,
+        "target_end_time": "2012-02-28T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0013133775457676,
+        "decision_time": "2012-02-28T00:00:00+00:00",
+        "evaluation_row": 70,
+        "gross_strategy_log_return": -0.0013133775457676,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0013133775457676,
+        "net_log_return_fee_10bps": -0.0013133775457676,
+        "net_log_return_fee_20bps": -0.0013133775457676,
+        "net_log_return_fee_5bps": -0.0013133775457676,
+        "position": 1.0,
+        "predicted_log_return": 0.00033454790964171355,
+        "skip_reason": null,
+        "target_end_time": "2012-02-29T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0181182947371123,
+        "decision_time": "2012-02-29T00:00:00+00:00",
+        "evaluation_row": 71,
+        "gross_strategy_log_return": 0.0181182947371123,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0181182947371123,
+        "net_log_return_fee_10bps": 0.0181182947371123,
+        "net_log_return_fee_20bps": 0.0181182947371123,
+        "net_log_return_fee_5bps": 0.0181182947371123,
+        "position": 1.0,
+        "predicted_log_return": 4.4040979051742285e-05,
+        "skip_reason": null,
+        "target_end_time": "2012-03-01T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0081224100539669,
+        "decision_time": "2012-03-01T00:00:00+00:00",
+        "evaluation_row": 72,
+        "gross_strategy_log_return": -0.0081224100539669,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.009122410053966901,
+        "net_log_return_fee_10bps": -0.0111224100539669,
+        "net_log_return_fee_20bps": -0.013122410053966901,
+        "net_log_return_fee_5bps": -0.0101224100539669,
+        "position": -1.0,
+        "predicted_log_return": -7.405603835680048e-05,
+        "skip_reason": null,
+        "target_end_time": "2012-03-02T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": -0.0058631407987306,
+        "decision_time": "2012-03-02T00:00:00+00:00",
+        "evaluation_row": 73,
+        "gross_strategy_log_return": -0.0058631407987306,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": -0.0068631407987306,
+        "net_log_return_fee_10bps": -0.008863140798730601,
+        "net_log_return_fee_20bps": -0.0108631407987306,
+        "net_log_return_fee_5bps": -0.0078631407987306,
+        "position": 1.0,
+        "predicted_log_return": 0.000686869143749348,
+        "skip_reason": null,
+        "target_end_time": "2012-03-05T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": -0.0210116826690054,
+        "decision_time": "2012-03-05T00:00:00+00:00",
+        "evaluation_row": 74,
+        "gross_strategy_log_return": -0.0210116826690054,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0210116826690054,
+        "net_log_return_fee_10bps": -0.0210116826690054,
+        "net_log_return_fee_20bps": -0.0210116826690054,
+        "net_log_return_fee_5bps": -0.0210116826690054,
+        "position": 1.0,
+        "predicted_log_return": 0.0014455240362635192,
+        "skip_reason": null,
+        "target_end_time": "2012-03-06T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0069947508515859,
+        "decision_time": "2012-03-06T00:00:00+00:00",
+        "evaluation_row": 75,
+        "gross_strategy_log_return": -0.0069947508515859,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0069947508515859,
+        "net_log_return_fee_10bps": -0.0069947508515859,
+        "net_log_return_fee_20bps": -0.0069947508515859,
+        "net_log_return_fee_5bps": -0.0069947508515859,
+        "position": 1.0,
+        "predicted_log_return": 0.0026578261143135403,
+        "skip_reason": null,
+        "target_end_time": "2012-03-07T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0141687241876038,
+        "decision_time": "2012-03-07T00:00:00+00:00",
+        "evaluation_row": 76,
+        "gross_strategy_log_return": -0.0141687241876038,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0141687241876038,
+        "net_log_return_fee_10bps": -0.0141687241876038,
+        "net_log_return_fee_20bps": -0.0141687241876038,
+        "net_log_return_fee_5bps": -0.0141687241876038,
+        "position": 1.0,
+        "predicted_log_return": 0.001953560269227933,
+        "skip_reason": null,
+        "target_end_time": "2012-03-08T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0001402305269628,
+        "decision_time": "2012-03-08T00:00:00+00:00",
+        "evaluation_row": 77,
+        "gross_strategy_log_return": -0.0001402305269628,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0001402305269628,
+        "net_log_return_fee_10bps": -0.0001402305269628,
+        "net_log_return_fee_20bps": -0.0001402305269628,
+        "net_log_return_fee_5bps": -0.0001402305269628,
+        "position": 1.0,
+        "predicted_log_return": 0.0012086226387687752,
+        "skip_reason": null,
+        "target_end_time": "2012-03-09T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0021696815931901,
+        "decision_time": "2012-03-09T00:00:00+00:00",
+        "evaluation_row": 78,
+        "gross_strategy_log_return": -0.0021696815931901,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0031696815931901,
+        "net_log_return_fee_10bps": -0.0051696815931901,
+        "net_log_return_fee_20bps": -0.0071696815931901,
+        "net_log_return_fee_5bps": -0.0041696815931901,
+        "position": -1.0,
+        "predicted_log_return": -1.0061279930394983e-05,
+        "skip_reason": null,
+        "target_end_time": "2012-03-12T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": -0.0249958156539555,
+        "decision_time": "2012-03-12T00:00:00+00:00",
+        "evaluation_row": 79,
+        "gross_strategy_log_return": -0.0249958156539555,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": -0.0259958156539555,
+        "net_log_return_fee_10bps": -0.027995815653955498,
+        "net_log_return_fee_20bps": -0.0299958156539555,
+        "net_log_return_fee_5bps": -0.0269958156539555,
+        "position": 1.0,
+        "predicted_log_return": 2.0722220990863964e-05,
+        "skip_reason": null,
+        "target_end_time": "2012-03-13T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": 0.0186518749744655,
+        "decision_time": "2012-03-13T00:00:00+00:00",
+        "evaluation_row": 80,
+        "gross_strategy_log_return": 0.0186518749744655,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0186518749744655,
+        "net_log_return_fee_10bps": 0.0186518749744655,
+        "net_log_return_fee_20bps": 0.0186518749744655,
+        "net_log_return_fee_5bps": 0.0186518749744655,
+        "position": 1.0,
+        "predicted_log_return": 0.0006810512341279176,
+        "skip_reason": null,
+        "target_end_time": "2012-03-14T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0046771322160559,
+        "decision_time": "2012-03-14T00:00:00+00:00",
+        "evaluation_row": 81,
+        "gross_strategy_log_return": -0.0046771322160559,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0056771322160559,
+        "net_log_return_fee_10bps": -0.0076771322160559,
+        "net_log_return_fee_20bps": -0.0096771322160559,
+        "net_log_return_fee_5bps": -0.0066771322160559,
+        "position": -1.0,
+        "predicted_log_return": -0.0007731642773456844,
+        "skip_reason": null,
+        "target_end_time": "2012-03-15T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": -0.0123594682245116,
+        "decision_time": "2012-03-15T00:00:00+00:00",
+        "evaluation_row": 82,
+        "gross_strategy_log_return": -0.0123594682245116,
+        "held_position_before_decision": -1.0,
+        "net_log_return_fee_0bps": -0.0133594682245116,
+        "net_log_return_fee_10bps": -0.015359468224511601,
+        "net_log_return_fee_20bps": -0.0173594682245116,
+        "net_log_return_fee_5bps": -0.0143594682245116,
+        "position": 1.0,
+        "predicted_log_return": 0.00046681439341253667,
+        "skip_reason": null,
+        "target_end_time": "2012-03-16T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 2.0
+      },
+      {
+        "actual_log_return": -0.0060754436407917,
+        "decision_time": "2012-03-16T00:00:00+00:00",
+        "evaluation_row": 83,
+        "gross_strategy_log_return": -0.0060754436407917,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0060754436407917,
+        "net_log_return_fee_10bps": -0.0060754436407917,
+        "net_log_return_fee_20bps": -0.0060754436407917,
+        "net_log_return_fee_5bps": -0.0060754436407917,
+        "position": 1.0,
+        "predicted_log_return": 0.0007313741008259807,
+        "skip_reason": null,
+        "target_end_time": "2012-03-19T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0068075093650348,
+        "decision_time": "2012-03-19T00:00:00+00:00",
+        "evaluation_row": 84,
+        "gross_strategy_log_return": 0.0068075093650348,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0068075093650348,
+        "net_log_return_fee_10bps": 0.0068075093650348,
+        "net_log_return_fee_20bps": 0.0068075093650348,
+        "net_log_return_fee_5bps": 0.0068075093650348,
+        "position": 1.0,
+        "predicted_log_return": 0.0006383299389287146,
+        "skip_reason": null,
+        "target_end_time": "2012-03-20T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0046400819727301,
+        "decision_time": "2012-03-20T00:00:00+00:00",
+        "evaluation_row": 85,
+        "gross_strategy_log_return": 0.0046400819727301,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0046400819727301,
+        "net_log_return_fee_10bps": 0.0046400819727301,
+        "net_log_return_fee_20bps": 0.0046400819727301,
+        "net_log_return_fee_5bps": 0.0046400819727301,
+        "position": 1.0,
+        "predicted_log_return": 0.0009756702366533603,
+        "skip_reason": null,
+        "target_end_time": "2012-03-21T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0021758681872201,
+        "decision_time": "2012-03-21T00:00:00+00:00",
+        "evaluation_row": 86,
+        "gross_strategy_log_return": -0.0021758681872201,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0021758681872201,
+        "net_log_return_fee_10bps": -0.0021758681872201,
+        "net_log_return_fee_20bps": -0.0021758681872201,
+        "net_log_return_fee_5bps": -0.0021758681872201,
+        "position": 1.0,
+        "predicted_log_return": 0.000812153752363116,
+        "skip_reason": null,
+        "target_end_time": "2012-03-22T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.013103429201875,
+        "decision_time": "2012-03-22T00:00:00+00:00",
+        "evaluation_row": 87,
+        "gross_strategy_log_return": -0.013103429201875,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.013103429201875,
+        "net_log_return_fee_10bps": -0.013103429201875,
+        "net_log_return_fee_20bps": -0.013103429201875,
+        "net_log_return_fee_5bps": -0.013103429201875,
+        "position": 1.0,
+        "predicted_log_return": 0.0009639830620595116,
+        "skip_reason": null,
+        "target_end_time": "2012-03-23T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0099567712966823,
+        "decision_time": "2012-03-23T00:00:00+00:00",
+        "evaluation_row": 88,
+        "gross_strategy_log_return": -0.0099567712966823,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0099567712966823,
+        "net_log_return_fee_10bps": -0.0099567712966823,
+        "net_log_return_fee_20bps": -0.0099567712966823,
+        "net_log_return_fee_5bps": -0.0099567712966823,
+        "position": 1.0,
+        "predicted_log_return": 0.0013001372671769553,
+        "skip_reason": null,
+        "target_end_time": "2012-03-26T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0085187067492542,
+        "decision_time": "2012-03-26T00:00:00+00:00",
+        "evaluation_row": 89,
+        "gross_strategy_log_return": -0.0085187067492542,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0085187067492542,
+        "net_log_return_fee_10bps": -0.0085187067492542,
+        "net_log_return_fee_20bps": -0.0085187067492542,
+        "net_log_return_fee_5bps": -0.0085187067492542,
+        "position": 1.0,
+        "predicted_log_return": 0.0012820461972933633,
+        "skip_reason": null,
+        "target_end_time": "2012-03-27T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0030071527276644,
+        "decision_time": "2012-03-27T00:00:00+00:00",
+        "evaluation_row": 90,
+        "gross_strategy_log_return": 0.0030071527276644,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0030071527276644,
+        "net_log_return_fee_10bps": 0.0030071527276644,
+        "net_log_return_fee_20bps": 0.0030071527276644,
+        "net_log_return_fee_5bps": 0.0030071527276644,
+        "position": 1.0,
+        "predicted_log_return": 0.000965211205361719,
+        "skip_reason": null,
+        "target_end_time": "2012-03-28T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0071364587587332,
+        "decision_time": "2012-03-28T00:00:00+00:00",
+        "evaluation_row": 91,
+        "gross_strategy_log_return": -0.0071364587587332,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0071364587587332,
+        "net_log_return_fee_10bps": -0.0071364587587332,
+        "net_log_return_fee_20bps": -0.0071364587587332,
+        "net_log_return_fee_5bps": -0.0071364587587332,
+        "position": 1.0,
+        "predicted_log_return": 0.0003539223860778301,
+        "skip_reason": null,
+        "target_end_time": "2012-03-29T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0088972530379631,
+        "decision_time": "2012-03-29T00:00:00+00:00",
+        "evaluation_row": 92,
+        "gross_strategy_log_return": -0.0088972530379631,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0088972530379631,
+        "net_log_return_fee_10bps": -0.0088972530379631,
+        "net_log_return_fee_20bps": -0.0088972530379631,
+        "net_log_return_fee_5bps": -0.0088972530379631,
+        "position": 1.0,
+        "predicted_log_return": 0.000872904670018896,
+        "skip_reason": null,
+        "target_end_time": "2012-03-30T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0045205310373788,
+        "decision_time": "2012-03-30T00:00:00+00:00",
+        "evaluation_row": 93,
+        "gross_strategy_log_return": 0.0045205310373788,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0045205310373788,
+        "net_log_return_fee_10bps": 0.0045205310373788,
+        "net_log_return_fee_20bps": 0.0045205310373788,
+        "net_log_return_fee_5bps": 0.0045205310373788,
+        "position": 1.0,
+        "predicted_log_return": 0.0010836037069556993,
+        "skip_reason": null,
+        "target_end_time": "2012-04-02T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0008766700619293,
+        "decision_time": "2012-04-02T00:00:00+00:00",
+        "evaluation_row": 94,
+        "gross_strategy_log_return": -0.0008766700619293,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0008766700619293,
+        "net_log_return_fee_10bps": -0.0008766700619293,
+        "net_log_return_fee_20bps": -0.0008766700619293,
+        "net_log_return_fee_5bps": -0.0008766700619293,
+        "position": 1.0,
+        "predicted_log_return": 0.001428805078356855,
+        "skip_reason": null,
+        "target_end_time": "2012-04-03T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0012525097894142,
+        "decision_time": "2012-04-03T00:00:00+00:00",
+        "evaluation_row": 95,
+        "gross_strategy_log_return": 0.0012525097894142,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0012525097894142,
+        "net_log_return_fee_10bps": 0.0012525097894142,
+        "net_log_return_fee_20bps": 0.0012525097894142,
+        "net_log_return_fee_5bps": 0.0012525097894142,
+        "position": 1.0,
+        "predicted_log_return": 0.0015977862752394984,
+        "skip_reason": null,
+        "target_end_time": "2012-04-04T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0081506065932703,
+        "decision_time": "2012-04-04T00:00:00+00:00",
+        "evaluation_row": 96,
+        "gross_strategy_log_return": 0.0081506065932703,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0081506065932703,
+        "net_log_return_fee_10bps": 0.0081506065932703,
+        "net_log_return_fee_20bps": 0.0081506065932703,
+        "net_log_return_fee_5bps": 0.0081506065932703,
+        "position": 1.0,
+        "predicted_log_return": 0.001638139667884126,
+        "skip_reason": null,
+        "target_end_time": "2012-04-05T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0060542183411111,
+        "decision_time": "2012-04-05T00:00:00+00:00",
+        "evaluation_row": 97,
+        "gross_strategy_log_return": -0.0060542183411111,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0060542183411111,
+        "net_log_return_fee_10bps": -0.0060542183411111,
+        "net_log_return_fee_20bps": -0.0060542183411111,
+        "net_log_return_fee_5bps": -0.0060542183411111,
+        "position": 1.0,
+        "predicted_log_return": 0.0017666843204180197,
+        "skip_reason": null,
+        "target_end_time": "2012-04-06T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0042816502529134,
+        "decision_time": "2012-04-06T00:00:00+00:00",
+        "evaluation_row": 98,
+        "gross_strategy_log_return": 0.0042816502529134,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0042816502529134,
+        "net_log_return_fee_10bps": 0.0042816502529134,
+        "net_log_return_fee_20bps": 0.0042816502529134,
+        "net_log_return_fee_5bps": 0.0042816502529134,
+        "position": 1.0,
+        "predicted_log_return": 0.001387735697708703,
+        "skip_reason": null,
+        "target_end_time": "2012-04-09T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0007774940133575,
+        "decision_time": "2012-04-09T00:00:00+00:00",
+        "evaluation_row": 99,
+        "gross_strategy_log_return": -0.0007774940133575,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0007774940133575,
+        "net_log_return_fee_10bps": -0.0007774940133575,
+        "net_log_return_fee_20bps": -0.0007774940133575,
+        "net_log_return_fee_5bps": -0.0007774940133575,
+        "position": 1.0,
+        "predicted_log_return": 0.0012614028291279627,
+        "skip_reason": null,
+        "target_end_time": "2012-04-10T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0028617540258855,
+        "decision_time": "2012-04-10T00:00:00+00:00",
+        "evaluation_row": 100,
+        "gross_strategy_log_return": 0.0028617540258855,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0028617540258855,
+        "net_log_return_fee_10bps": 0.0028617540258855,
+        "net_log_return_fee_20bps": 0.0028617540258855,
+        "net_log_return_fee_5bps": 0.0028617540258855,
+        "position": 1.0,
+        "predicted_log_return": 0.0011136856501969673,
+        "skip_reason": null,
+        "target_end_time": "2012-04-11T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": -0.0004962802428432,
+        "decision_time": "2012-04-11T00:00:00+00:00",
+        "evaluation_row": 101,
+        "gross_strategy_log_return": -0.0004962802428432,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": -0.0004962802428432,
+        "net_log_return_fee_10bps": -0.0004962802428432,
+        "net_log_return_fee_20bps": -0.0004962802428432,
+        "net_log_return_fee_5bps": -0.0004962802428432,
+        "position": 1.0,
+        "predicted_log_return": 0.001565442285042941,
+        "skip_reason": null,
+        "target_end_time": "2012-04-12T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0037992783722797,
+        "decision_time": "2012-04-12T00:00:00+00:00",
+        "evaluation_row": 102,
+        "gross_strategy_log_return": 0.0037992783722797,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0037992783722797,
+        "net_log_return_fee_10bps": 0.0037992783722797,
+        "net_log_return_fee_20bps": 0.0037992783722797,
+        "net_log_return_fee_5bps": 0.0037992783722797,
+        "position": 1.0,
+        "predicted_log_return": 0.0018234525557869268,
+        "skip_reason": null,
+        "target_end_time": "2012-04-13T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0101588485223604,
+        "decision_time": "2012-04-13T00:00:00+00:00",
+        "evaluation_row": 103,
+        "gross_strategy_log_return": 0.0101588485223604,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0101588485223604,
+        "net_log_return_fee_10bps": 0.0101588485223604,
+        "net_log_return_fee_20bps": 0.0101588485223604,
+        "net_log_return_fee_5bps": 0.0101588485223604,
+        "position": 1.0,
+        "predicted_log_return": 0.0016743007123743334,
+        "skip_reason": null,
+        "target_end_time": "2012-04-16T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0065230358925472,
+        "decision_time": "2012-04-16T00:00:00+00:00",
+        "evaluation_row": 104,
+        "gross_strategy_log_return": 0.0065230358925472,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0065230358925472,
+        "net_log_return_fee_10bps": 0.0065230358925472,
+        "net_log_return_fee_20bps": 0.0065230358925472,
+        "net_log_return_fee_5bps": 0.0065230358925472,
+        "position": 1.0,
+        "predicted_log_return": 0.0015192944282031839,
+        "skip_reason": null,
+        "target_end_time": "2012-04-17T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0026971806181048,
+        "decision_time": "2012-04-17T00:00:00+00:00",
+        "evaluation_row": 105,
+        "gross_strategy_log_return": 0.0026971806181048,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.0026971806181048,
+        "net_log_return_fee_10bps": 0.0026971806181048,
+        "net_log_return_fee_20bps": 0.0026971806181048,
+        "net_log_return_fee_5bps": 0.0026971806181048,
+        "position": 1.0,
+        "predicted_log_return": 0.001968435200630416,
+        "skip_reason": null,
+        "target_end_time": "2012-04-18T00:00:00+00:00",
+        "trade_accepted": true,
+        "unit_notional_turnover": 0.0
+      },
+      {
+        "actual_log_return": 0.0102935409764297,
+        "decision_time": "2012-04-18T00:00:00+00:00",
+        "evaluation_row": 106,
+        "gross_strategy_log_return": 0.0102935409764297,
+        "held_position_before_decision": 1.0,
+        "net_log_return_fee_0bps": 0.009793540976429699,
+        "net_log_return_fee_10bps": 0.0087935409764297,
+        "net_log_return_fee_20bps": 0.007793540976429699,
+        "net_log_return_fee_5bps": 0.0092935409764297,
+        "position": 1.0,
+        "predicted_log_return": 0.0022153881943288317,
+        "skip_reason": null,
+        "target_end_time": "2012-04-19T00:00:00+00:00",
+        "terminal_close_time": "2012-04-19T00:00:00+00:00",
+        "terminal_close_turnover": 1.0,
+        "trade_accepted": true,
+        "unit_notional_turnover": 1.0
+      }
+    ],
+    "overlap_rule": "skip any signal whose decision time occurs before the active target_end_time; accepted target-return intervals do not overlap",
+    "position_rule": "at most one unit-notional trade; accept sign(predicted forward return) only while flat; no signal threshold",
+    "scenarios": [
+      {
+        "cumulative_net_return_approximation": -0.08293619142650654,
+        "fee_bps_per_unit_turnover": 0.0,
+        "fee_cost_log_approximation": 0.0,
+        "gross_cumulative_log_return": -0.0635782250969187,
+        "long_fraction_of_trades": 0.6261682242990654,
+        "net_cumulative_log_return": -0.0865782250969187,
+        "position_changes": 24,
+        "short_fraction_of_trades": 0.37383177570093457,
+        "skipped_overlapping_signals": 0,
+        "slippage_bps_per_unit_turnover": 5.0,
+        "slippage_cost_log_approximation": 0.023,
+        "time_in_market_fraction_approximation": 1.0,
+        "total_unit_notional_turnover": 46.0,
+        "trade_count": 107
+      },
+      {
+        "cumulative_net_return_approximation": -0.10378794465488668,
+        "fee_bps_per_unit_turnover": 5.0,
+        "fee_cost_log_approximation": 0.023,
+        "gross_cumulative_log_return": -0.0635782250969187,
+        "long_fraction_of_trades": 0.6261682242990654,
+        "net_cumulative_log_return": -0.1095782250969187,
+        "position_changes": 24,
+        "short_fraction_of_trades": 0.37383177570093457,
+        "skipped_overlapping_signals": 0,
+        "slippage_bps_per_unit_turnover": 5.0,
+        "slippage_cost_log_approximation": 0.023,
+        "time_in_market_fraction_approximation": 1.0,
+        "total_unit_notional_turnover": 46.0,
+        "trade_count": 107
+      },
+      {
+        "cumulative_net_return_approximation": -0.12416558080588089,
+        "fee_bps_per_unit_turnover": 10.0,
+        "fee_cost_log_approximation": 0.046,
+        "gross_cumulative_log_return": -0.0635782250969187,
+        "long_fraction_of_trades": 0.6261682242990654,
+        "net_cumulative_log_return": -0.1325782250969187,
+        "position_changes": 24,
+        "short_fraction_of_trades": 0.37383177570093457,
+        "skipped_overlapping_signals": 0,
+        "slippage_bps_per_unit_turnover": 5.0,
+        "slippage_cost_log_approximation": 0.023,
+        "time_in_market_fraction_approximation": 1.0,
+        "total_unit_notional_turnover": 46.0,
+        "trade_count": 107
+      },
+      {
+        "cumulative_net_return_approximation": -0.1635413777386836,
+        "fee_bps_per_unit_turnover": 20.0,
+        "fee_cost_log_approximation": 0.092,
+        "gross_cumulative_log_return": -0.0635782250969187,
+        "long_fraction_of_trades": 0.6261682242990654,
+        "net_cumulative_log_return": -0.1785782250969187,
+        "position_changes": 24,
+        "short_fraction_of_trades": 0.37383177570093457,
+        "skipped_overlapping_signals": 0,
+        "slippage_bps_per_unit_turnover": 5.0,
+        "slippage_cost_log_approximation": 0.023,
+        "time_in_market_fraction_approximation": 1.0,
+        "total_unit_notional_turnover": 46.0,
+        "trade_count": 107
+      }
+    ],
+    "status": "ILLUSTRATIVE_ONLY_NOT_A_BACKTEST",
+    "trades": [
+      {
+        "actual_target_log_return": 0.0019352966002292,
+        "decision_time": "2011-11-22T00:00:00+00:00",
+        "evaluation_row": 0,
+        "gross_strategy_log_return": 0.0019352966002292,
+        "position": 1.0,
+        "target_end_time": "2011-11-23T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0066708059086391,
+        "decision_time": "2011-11-23T00:00:00+00:00",
+        "evaluation_row": 1,
+        "gross_strategy_log_return": 0.0066708059086391,
+        "position": 1.0,
+        "target_end_time": "2011-11-24T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0009559539748495,
+        "decision_time": "2011-11-24T00:00:00+00:00",
+        "evaluation_row": 2,
+        "gross_strategy_log_return": 0.0009559539748495,
+        "position": -1.0,
+        "target_end_time": "2011-11-25T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0067099916472566,
+        "decision_time": "2011-11-25T00:00:00+00:00",
+        "evaluation_row": 3,
+        "gross_strategy_log_return": -0.0067099916472566,
+        "position": -1.0,
+        "target_end_time": "2011-11-28T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0067513175077591,
+        "decision_time": "2011-11-28T00:00:00+00:00",
+        "evaluation_row": 4,
+        "gross_strategy_log_return": -0.0067513175077591,
+        "position": -1.0,
+        "target_end_time": "2011-11-29T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0094845548334285,
+        "decision_time": "2011-11-29T00:00:00+00:00",
+        "evaluation_row": 5,
+        "gross_strategy_log_return": 0.0094845548334285,
+        "position": 1.0,
+        "target_end_time": "2011-11-30T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0063163476753862,
+        "decision_time": "2011-11-30T00:00:00+00:00",
+        "evaluation_row": 6,
+        "gross_strategy_log_return": 0.0063163476753862,
+        "position": 1.0,
+        "target_end_time": "2011-12-01T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0129948844499976,
+        "decision_time": "2011-12-01T00:00:00+00:00",
+        "evaluation_row": 7,
+        "gross_strategy_log_return": -0.0129948844499976,
+        "position": 1.0,
+        "target_end_time": "2011-12-02T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0270741442177984,
+        "decision_time": "2011-12-02T00:00:00+00:00",
+        "evaluation_row": 8,
+        "gross_strategy_log_return": 0.0270741442177984,
+        "position": 1.0,
+        "target_end_time": "2011-12-05T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0116442272558643,
+        "decision_time": "2011-12-05T00:00:00+00:00",
+        "evaluation_row": 9,
+        "gross_strategy_log_return": -0.0116442272558643,
+        "position": -1.0,
+        "target_end_time": "2011-12-06T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0184880086096654,
+        "decision_time": "2011-12-06T00:00:00+00:00",
+        "evaluation_row": 10,
+        "gross_strategy_log_return": 0.0184880086096654,
+        "position": -1.0,
+        "target_end_time": "2011-12-07T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0005391147758064,
+        "decision_time": "2011-12-07T00:00:00+00:00",
+        "evaluation_row": 11,
+        "gross_strategy_log_return": 0.0005391147758064,
+        "position": -1.0,
+        "target_end_time": "2011-12-08T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0012010502719528,
+        "decision_time": "2011-12-08T00:00:00+00:00",
+        "evaluation_row": 12,
+        "gross_strategy_log_return": 0.0012010502719528,
+        "position": -1.0,
+        "target_end_time": "2011-12-09T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.001010451420738,
+        "decision_time": "2011-12-09T00:00:00+00:00",
+        "evaluation_row": 13,
+        "gross_strategy_log_return": 0.001010451420738,
+        "position": -1.0,
+        "target_end_time": "2011-12-12T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0046137150298344,
+        "decision_time": "2011-12-12T00:00:00+00:00",
+        "evaluation_row": 14,
+        "gross_strategy_log_return": 0.0046137150298344,
+        "position": -1.0,
+        "target_end_time": "2011-12-13T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0101376419715899,
+        "decision_time": "2011-12-13T00:00:00+00:00",
+        "evaluation_row": 15,
+        "gross_strategy_log_return": 0.0101376419715899,
+        "position": -1.0,
+        "target_end_time": "2011-12-14T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0048284707418773,
+        "decision_time": "2011-12-14T00:00:00+00:00",
+        "evaluation_row": 16,
+        "gross_strategy_log_return": 0.0048284707418773,
+        "position": -1.0,
+        "target_end_time": "2011-12-15T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0027748906962008,
+        "decision_time": "2011-12-15T00:00:00+00:00",
+        "evaluation_row": 17,
+        "gross_strategy_log_return": -0.0027748906962008,
+        "position": -1.0,
+        "target_end_time": "2011-12-16T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0139280914777861,
+        "decision_time": "2011-12-16T00:00:00+00:00",
+        "evaluation_row": 18,
+        "gross_strategy_log_return": -0.0139280914777861,
+        "position": -1.0,
+        "target_end_time": "2011-12-19T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0148908637663653,
+        "decision_time": "2011-12-19T00:00:00+00:00",
+        "evaluation_row": 19,
+        "gross_strategy_log_return": 0.0148908637663653,
+        "position": -1.0,
+        "target_end_time": "2011-12-20T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0124095919314051,
+        "decision_time": "2011-12-20T00:00:00+00:00",
+        "evaluation_row": 20,
+        "gross_strategy_log_return": -0.0124095919314051,
+        "position": -1.0,
+        "target_end_time": "2011-12-21T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0048365433927815,
+        "decision_time": "2011-12-21T00:00:00+00:00",
+        "evaluation_row": 21,
+        "gross_strategy_log_return": 0.0048365433927815,
+        "position": -1.0,
+        "target_end_time": "2011-12-22T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0019649477670933,
+        "decision_time": "2011-12-22T00:00:00+00:00",
+        "evaluation_row": 22,
+        "gross_strategy_log_return": 0.0019649477670933,
+        "position": -1.0,
+        "target_end_time": "2011-12-23T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0041626425765084,
+        "decision_time": "2011-12-23T00:00:00+00:00",
+        "evaluation_row": 23,
+        "gross_strategy_log_return": -0.0041626425765084,
+        "position": -1.0,
+        "target_end_time": "2011-12-26T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0127222242196101,
+        "decision_time": "2011-12-26T00:00:00+00:00",
+        "evaluation_row": 24,
+        "gross_strategy_log_return": -0.0127222242196101,
+        "position": -1.0,
+        "target_end_time": "2011-12-27T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0011045514598828,
+        "decision_time": "2011-12-27T00:00:00+00:00",
+        "evaluation_row": 25,
+        "gross_strategy_log_return": 0.0011045514598828,
+        "position": -1.0,
+        "target_end_time": "2011-12-28T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0019783785853233,
+        "decision_time": "2011-12-28T00:00:00+00:00",
+        "evaluation_row": 26,
+        "gross_strategy_log_return": 0.0019783785853233,
+        "position": -1.0,
+        "target_end_time": "2011-12-29T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0130041348756106,
+        "decision_time": "2011-12-29T00:00:00+00:00",
+        "evaluation_row": 27,
+        "gross_strategy_log_return": -0.0130041348756106,
+        "position": 1.0,
+        "target_end_time": "2011-12-30T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0109999048341862,
+        "decision_time": "2011-12-30T00:00:00+00:00",
+        "evaluation_row": 28,
+        "gross_strategy_log_return": 0.0109999048341862,
+        "position": 1.0,
+        "target_end_time": "2012-01-02T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0238946521185665,
+        "decision_time": "2012-01-02T00:00:00+00:00",
+        "evaluation_row": 29,
+        "gross_strategy_log_return": -0.0238946521185665,
+        "position": 1.0,
+        "target_end_time": "2012-01-03T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.007890131636338,
+        "decision_time": "2012-01-03T00:00:00+00:00",
+        "evaluation_row": 30,
+        "gross_strategy_log_return": 0.007890131636338,
+        "position": 1.0,
+        "target_end_time": "2012-01-04T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0014947118563917,
+        "decision_time": "2012-01-04T00:00:00+00:00",
+        "evaluation_row": 31,
+        "gross_strategy_log_return": 0.0014947118563917,
+        "position": -1.0,
+        "target_end_time": "2012-01-05T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0143404772841808,
+        "decision_time": "2012-01-05T00:00:00+00:00",
+        "evaluation_row": 32,
+        "gross_strategy_log_return": 0.0143404772841808,
+        "position": -1.0,
+        "target_end_time": "2012-01-06T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0032255526158362,
+        "decision_time": "2012-01-06T00:00:00+00:00",
+        "evaluation_row": 33,
+        "gross_strategy_log_return": -0.0032255526158362,
+        "position": 1.0,
+        "target_end_time": "2012-01-09T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.016002202431137,
+        "decision_time": "2012-01-09T00:00:00+00:00",
+        "evaluation_row": 34,
+        "gross_strategy_log_return": -0.016002202431137,
+        "position": -1.0,
+        "target_end_time": "2012-01-10T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.004406837124586,
+        "decision_time": "2012-01-10T00:00:00+00:00",
+        "evaluation_row": 35,
+        "gross_strategy_log_return": 0.004406837124586,
+        "position": -1.0,
+        "target_end_time": "2012-01-11T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0009706828788065,
+        "decision_time": "2012-01-11T00:00:00+00:00",
+        "evaluation_row": 36,
+        "gross_strategy_log_return": 0.0009706828788065,
+        "position": -1.0,
+        "target_end_time": "2012-01-12T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0211088202523157,
+        "decision_time": "2012-01-12T00:00:00+00:00",
+        "evaluation_row": 37,
+        "gross_strategy_log_return": -0.0211088202523157,
+        "position": -1.0,
+        "target_end_time": "2012-01-13T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0052588480795234,
+        "decision_time": "2012-01-13T00:00:00+00:00",
+        "evaluation_row": 38,
+        "gross_strategy_log_return": 0.0052588480795234,
+        "position": 1.0,
+        "target_end_time": "2012-01-16T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0048044264593958,
+        "decision_time": "2012-01-16T00:00:00+00:00",
+        "evaluation_row": 39,
+        "gross_strategy_log_return": -0.0048044264593958,
+        "position": 1.0,
+        "target_end_time": "2012-01-17T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0051273428486693,
+        "decision_time": "2012-01-17T00:00:00+00:00",
+        "evaluation_row": 40,
+        "gross_strategy_log_return": -0.0051273428486693,
+        "position": 1.0,
+        "target_end_time": "2012-01-18T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0037065883736193,
+        "decision_time": "2012-01-18T00:00:00+00:00",
+        "evaluation_row": 41,
+        "gross_strategy_log_return": 0.0037065883736193,
+        "position": 1.0,
+        "target_end_time": "2012-01-19T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0019443225131574,
+        "decision_time": "2012-01-19T00:00:00+00:00",
+        "evaluation_row": 42,
+        "gross_strategy_log_return": -0.0019443225131574,
+        "position": 1.0,
+        "target_end_time": "2012-01-20T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0007245047720596,
+        "decision_time": "2012-01-20T00:00:00+00:00",
+        "evaluation_row": 43,
+        "gross_strategy_log_return": -0.0007245047720596,
+        "position": -1.0,
+        "target_end_time": "2012-01-23T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0115101986985504,
+        "decision_time": "2012-01-23T00:00:00+00:00",
+        "evaluation_row": 44,
+        "gross_strategy_log_return": 0.0115101986985504,
+        "position": -1.0,
+        "target_end_time": "2012-01-24T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0011738267290626,
+        "decision_time": "2012-01-24T00:00:00+00:00",
+        "evaluation_row": 45,
+        "gross_strategy_log_return": 0.0011738267290626,
+        "position": 1.0,
+        "target_end_time": "2012-01-25T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0130745225816522,
+        "decision_time": "2012-01-25T00:00:00+00:00",
+        "evaluation_row": 46,
+        "gross_strategy_log_return": 0.0130745225816522,
+        "position": 1.0,
+        "target_end_time": "2012-01-26T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0183210287903374,
+        "decision_time": "2012-01-26T00:00:00+00:00",
+        "evaluation_row": 47,
+        "gross_strategy_log_return": -0.0183210287903374,
+        "position": -1.0,
+        "target_end_time": "2012-01-27T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0058975485304655,
+        "decision_time": "2012-01-27T00:00:00+00:00",
+        "evaluation_row": 48,
+        "gross_strategy_log_return": -0.0058975485304655,
+        "position": 1.0,
+        "target_end_time": "2012-01-30T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0144002658136175,
+        "decision_time": "2012-01-30T00:00:00+00:00",
+        "evaluation_row": 49,
+        "gross_strategy_log_return": -0.0144002658136175,
+        "position": 1.0,
+        "target_end_time": "2012-01-31T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0118856156207165,
+        "decision_time": "2012-01-31T00:00:00+00:00",
+        "evaluation_row": 50,
+        "gross_strategy_log_return": 0.0118856156207165,
+        "position": 1.0,
+        "target_end_time": "2012-02-01T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0100515556637965,
+        "decision_time": "2012-02-01T00:00:00+00:00",
+        "evaluation_row": 51,
+        "gross_strategy_log_return": -0.0100515556637965,
+        "position": 1.0,
+        "target_end_time": "2012-02-02T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0235800975803694,
+        "decision_time": "2012-02-02T00:00:00+00:00",
+        "evaluation_row": 52,
+        "gross_strategy_log_return": -0.0235800975803694,
+        "position": 1.0,
+        "target_end_time": "2012-02-03T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0070152635322502,
+        "decision_time": "2012-02-03T00:00:00+00:00",
+        "evaluation_row": 53,
+        "gross_strategy_log_return": -0.0070152635322502,
+        "position": -1.0,
+        "target_end_time": "2012-02-06T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0099521242595486,
+        "decision_time": "2012-02-06T00:00:00+00:00",
+        "evaluation_row": 54,
+        "gross_strategy_log_return": 0.0099521242595486,
+        "position": -1.0,
+        "target_end_time": "2012-02-07T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -4.6730665676619765e-05,
+        "decision_time": "2012-02-07T00:00:00+00:00",
+        "evaluation_row": 55,
+        "gross_strategy_log_return": 4.6730665676619765e-05,
+        "position": -1.0,
+        "target_end_time": "2012-02-08T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0146547341486797,
+        "decision_time": "2012-02-08T00:00:00+00:00",
+        "evaluation_row": 56,
+        "gross_strategy_log_return": 0.0146547341486797,
+        "position": -1.0,
+        "target_end_time": "2012-02-09T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0093611416604018,
+        "decision_time": "2012-02-09T00:00:00+00:00",
+        "evaluation_row": 57,
+        "gross_strategy_log_return": 0.0093611416604018,
+        "position": -1.0,
+        "target_end_time": "2012-02-10T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0030333932577493,
+        "decision_time": "2012-02-10T00:00:00+00:00",
+        "evaluation_row": 58,
+        "gross_strategy_log_return": 0.0030333932577493,
+        "position": 1.0,
+        "target_end_time": "2012-02-13T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0083544356467344,
+        "decision_time": "2012-02-13T00:00:00+00:00",
+        "evaluation_row": 59,
+        "gross_strategy_log_return": -0.0083544356467344,
+        "position": -1.0,
+        "target_end_time": "2012-02-14T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.009382683400223,
+        "decision_time": "2012-02-14T00:00:00+00:00",
+        "evaluation_row": 60,
+        "gross_strategy_log_return": 0.009382683400223,
+        "position": -1.0,
+        "target_end_time": "2012-02-15T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0067197870972792,
+        "decision_time": "2012-02-15T00:00:00+00:00",
+        "evaluation_row": 61,
+        "gross_strategy_log_return": 0.0067197870972792,
+        "position": 1.0,
+        "target_end_time": "2012-02-16T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0039773853161362,
+        "decision_time": "2012-02-16T00:00:00+00:00",
+        "evaluation_row": 62,
+        "gross_strategy_log_return": 0.0039773853161362,
+        "position": 1.0,
+        "target_end_time": "2012-02-17T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0173269161239026,
+        "decision_time": "2012-02-17T00:00:00+00:00",
+        "evaluation_row": 63,
+        "gross_strategy_log_return": 0.0173269161239026,
+        "position": 1.0,
+        "target_end_time": "2012-02-20T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0021208230884912,
+        "decision_time": "2012-02-20T00:00:00+00:00",
+        "evaluation_row": 64,
+        "gross_strategy_log_return": -0.0021208230884912,
+        "position": 1.0,
+        "target_end_time": "2012-02-21T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0023893504161662,
+        "decision_time": "2012-02-21T00:00:00+00:00",
+        "evaluation_row": 65,
+        "gross_strategy_log_return": 0.0023893504161662,
+        "position": 1.0,
+        "target_end_time": "2012-02-22T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0055402994484037,
+        "decision_time": "2012-02-22T00:00:00+00:00",
+        "evaluation_row": 66,
+        "gross_strategy_log_return": 0.0055402994484037,
+        "position": 1.0,
+        "target_end_time": "2012-02-23T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0089509722810428,
+        "decision_time": "2012-02-23T00:00:00+00:00",
+        "evaluation_row": 67,
+        "gross_strategy_log_return": -0.0089509722810428,
+        "position": 1.0,
+        "target_end_time": "2012-02-24T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0085219438633448,
+        "decision_time": "2012-02-24T00:00:00+00:00",
+        "evaluation_row": 68,
+        "gross_strategy_log_return": -0.0085219438633448,
+        "position": 1.0,
+        "target_end_time": "2012-02-27T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0094370441568489,
+        "decision_time": "2012-02-27T00:00:00+00:00",
+        "evaluation_row": 69,
+        "gross_strategy_log_return": -0.0094370441568489,
+        "position": 1.0,
+        "target_end_time": "2012-02-28T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0013133775457676,
+        "decision_time": "2012-02-28T00:00:00+00:00",
+        "evaluation_row": 70,
+        "gross_strategy_log_return": -0.0013133775457676,
+        "position": 1.0,
+        "target_end_time": "2012-02-29T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0181182947371123,
+        "decision_time": "2012-02-29T00:00:00+00:00",
+        "evaluation_row": 71,
+        "gross_strategy_log_return": 0.0181182947371123,
+        "position": 1.0,
+        "target_end_time": "2012-03-01T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0081224100539669,
+        "decision_time": "2012-03-01T00:00:00+00:00",
+        "evaluation_row": 72,
+        "gross_strategy_log_return": -0.0081224100539669,
+        "position": -1.0,
+        "target_end_time": "2012-03-02T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0058631407987306,
+        "decision_time": "2012-03-02T00:00:00+00:00",
+        "evaluation_row": 73,
+        "gross_strategy_log_return": -0.0058631407987306,
+        "position": 1.0,
+        "target_end_time": "2012-03-05T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0210116826690054,
+        "decision_time": "2012-03-05T00:00:00+00:00",
+        "evaluation_row": 74,
+        "gross_strategy_log_return": -0.0210116826690054,
+        "position": 1.0,
+        "target_end_time": "2012-03-06T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0069947508515859,
+        "decision_time": "2012-03-06T00:00:00+00:00",
+        "evaluation_row": 75,
+        "gross_strategy_log_return": -0.0069947508515859,
+        "position": 1.0,
+        "target_end_time": "2012-03-07T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0141687241876038,
+        "decision_time": "2012-03-07T00:00:00+00:00",
+        "evaluation_row": 76,
+        "gross_strategy_log_return": -0.0141687241876038,
+        "position": 1.0,
+        "target_end_time": "2012-03-08T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0001402305269628,
+        "decision_time": "2012-03-08T00:00:00+00:00",
+        "evaluation_row": 77,
+        "gross_strategy_log_return": -0.0001402305269628,
+        "position": 1.0,
+        "target_end_time": "2012-03-09T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0021696815931901,
+        "decision_time": "2012-03-09T00:00:00+00:00",
+        "evaluation_row": 78,
+        "gross_strategy_log_return": -0.0021696815931901,
+        "position": -1.0,
+        "target_end_time": "2012-03-12T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0249958156539555,
+        "decision_time": "2012-03-12T00:00:00+00:00",
+        "evaluation_row": 79,
+        "gross_strategy_log_return": -0.0249958156539555,
+        "position": 1.0,
+        "target_end_time": "2012-03-13T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0186518749744655,
+        "decision_time": "2012-03-13T00:00:00+00:00",
+        "evaluation_row": 80,
+        "gross_strategy_log_return": 0.0186518749744655,
+        "position": 1.0,
+        "target_end_time": "2012-03-14T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0046771322160559,
+        "decision_time": "2012-03-14T00:00:00+00:00",
+        "evaluation_row": 81,
+        "gross_strategy_log_return": -0.0046771322160559,
+        "position": -1.0,
+        "target_end_time": "2012-03-15T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0123594682245116,
+        "decision_time": "2012-03-15T00:00:00+00:00",
+        "evaluation_row": 82,
+        "gross_strategy_log_return": -0.0123594682245116,
+        "position": 1.0,
+        "target_end_time": "2012-03-16T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0060754436407917,
+        "decision_time": "2012-03-16T00:00:00+00:00",
+        "evaluation_row": 83,
+        "gross_strategy_log_return": -0.0060754436407917,
+        "position": 1.0,
+        "target_end_time": "2012-03-19T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0068075093650348,
+        "decision_time": "2012-03-19T00:00:00+00:00",
+        "evaluation_row": 84,
+        "gross_strategy_log_return": 0.0068075093650348,
+        "position": 1.0,
+        "target_end_time": "2012-03-20T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0046400819727301,
+        "decision_time": "2012-03-20T00:00:00+00:00",
+        "evaluation_row": 85,
+        "gross_strategy_log_return": 0.0046400819727301,
+        "position": 1.0,
+        "target_end_time": "2012-03-21T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0021758681872201,
+        "decision_time": "2012-03-21T00:00:00+00:00",
+        "evaluation_row": 86,
+        "gross_strategy_log_return": -0.0021758681872201,
+        "position": 1.0,
+        "target_end_time": "2012-03-22T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.013103429201875,
+        "decision_time": "2012-03-22T00:00:00+00:00",
+        "evaluation_row": 87,
+        "gross_strategy_log_return": -0.013103429201875,
+        "position": 1.0,
+        "target_end_time": "2012-03-23T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0099567712966823,
+        "decision_time": "2012-03-23T00:00:00+00:00",
+        "evaluation_row": 88,
+        "gross_strategy_log_return": -0.0099567712966823,
+        "position": 1.0,
+        "target_end_time": "2012-03-26T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0085187067492542,
+        "decision_time": "2012-03-26T00:00:00+00:00",
+        "evaluation_row": 89,
+        "gross_strategy_log_return": -0.0085187067492542,
+        "position": 1.0,
+        "target_end_time": "2012-03-27T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0030071527276644,
+        "decision_time": "2012-03-27T00:00:00+00:00",
+        "evaluation_row": 90,
+        "gross_strategy_log_return": 0.0030071527276644,
+        "position": 1.0,
+        "target_end_time": "2012-03-28T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0071364587587332,
+        "decision_time": "2012-03-28T00:00:00+00:00",
+        "evaluation_row": 91,
+        "gross_strategy_log_return": -0.0071364587587332,
+        "position": 1.0,
+        "target_end_time": "2012-03-29T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0088972530379631,
+        "decision_time": "2012-03-29T00:00:00+00:00",
+        "evaluation_row": 92,
+        "gross_strategy_log_return": -0.0088972530379631,
+        "position": 1.0,
+        "target_end_time": "2012-03-30T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0045205310373788,
+        "decision_time": "2012-03-30T00:00:00+00:00",
+        "evaluation_row": 93,
+        "gross_strategy_log_return": 0.0045205310373788,
+        "position": 1.0,
+        "target_end_time": "2012-04-02T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0008766700619293,
+        "decision_time": "2012-04-02T00:00:00+00:00",
+        "evaluation_row": 94,
+        "gross_strategy_log_return": -0.0008766700619293,
+        "position": 1.0,
+        "target_end_time": "2012-04-03T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0012525097894142,
+        "decision_time": "2012-04-03T00:00:00+00:00",
+        "evaluation_row": 95,
+        "gross_strategy_log_return": 0.0012525097894142,
+        "position": 1.0,
+        "target_end_time": "2012-04-04T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0081506065932703,
+        "decision_time": "2012-04-04T00:00:00+00:00",
+        "evaluation_row": 96,
+        "gross_strategy_log_return": 0.0081506065932703,
+        "position": 1.0,
+        "target_end_time": "2012-04-05T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0060542183411111,
+        "decision_time": "2012-04-05T00:00:00+00:00",
+        "evaluation_row": 97,
+        "gross_strategy_log_return": -0.0060542183411111,
+        "position": 1.0,
+        "target_end_time": "2012-04-06T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0042816502529134,
+        "decision_time": "2012-04-06T00:00:00+00:00",
+        "evaluation_row": 98,
+        "gross_strategy_log_return": 0.0042816502529134,
+        "position": 1.0,
+        "target_end_time": "2012-04-09T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0007774940133575,
+        "decision_time": "2012-04-09T00:00:00+00:00",
+        "evaluation_row": 99,
+        "gross_strategy_log_return": -0.0007774940133575,
+        "position": 1.0,
+        "target_end_time": "2012-04-10T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0028617540258855,
+        "decision_time": "2012-04-10T00:00:00+00:00",
+        "evaluation_row": 100,
+        "gross_strategy_log_return": 0.0028617540258855,
+        "position": 1.0,
+        "target_end_time": "2012-04-11T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": -0.0004962802428432,
+        "decision_time": "2012-04-11T00:00:00+00:00",
+        "evaluation_row": 101,
+        "gross_strategy_log_return": -0.0004962802428432,
+        "position": 1.0,
+        "target_end_time": "2012-04-12T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0037992783722797,
+        "decision_time": "2012-04-12T00:00:00+00:00",
+        "evaluation_row": 102,
+        "gross_strategy_log_return": 0.0037992783722797,
+        "position": 1.0,
+        "target_end_time": "2012-04-13T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0101588485223604,
+        "decision_time": "2012-04-13T00:00:00+00:00",
+        "evaluation_row": 103,
+        "gross_strategy_log_return": 0.0101588485223604,
+        "position": 1.0,
+        "target_end_time": "2012-04-16T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0065230358925472,
+        "decision_time": "2012-04-16T00:00:00+00:00",
+        "evaluation_row": 104,
+        "gross_strategy_log_return": 0.0065230358925472,
+        "position": 1.0,
+        "target_end_time": "2012-04-17T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0026971806181048,
+        "decision_time": "2012-04-17T00:00:00+00:00",
+        "evaluation_row": 105,
+        "gross_strategy_log_return": 0.0026971806181048,
+        "position": 1.0,
+        "target_end_time": "2012-04-18T00:00:00+00:00"
+      },
+      {
+        "actual_target_log_return": 0.0102935409764297,
+        "decision_time": "2012-04-18T00:00:00+00:00",
+        "evaluation_row": 106,
+        "gross_strategy_log_return": 0.0102935409764297,
+        "position": 1.0,
+        "target_end_time": "2012-04-19T00:00:00+00:00"
+      }
+    ],
+    "trading_ready": false,
+    "turnover_rule": "absolute exposure change at accepted entries, flips, exits, and terminal close; matching adjacent signals at a shared endpoint roll without extra turnover"
+  },
+  "inference_artifact": "model_artifact.json",
+  "intercept": -0.00014868048274172736,
+  "l1_ratio": null,
+  "l1_ratio_grid": null,
+  "metrics": {
+    "directional_accuracy": 0.5233644859813084,
+    "directional_accuracy_moving_block_bootstrap_95pct": [
+      0.411214953271028,
+      0.6074766355140186
+    ],
+    "directional_prevalence_baseline": 0.5327102803738317,
+    "evaluation_start_row": 428,
+    "hac_mse_improvement_sensitivity": {
+      "lag_rule": "unique of 0, target-overlap span minus one, round(n^(1/3)), and ceil(sqrt(n)); capped at n-1",
+      "limitation": "Newey-West Bartlett HAC normal approximation is a sensitivity check, not validated finite-sample inference or a model-selection gate.",
+      "quantity": "training-mean baseline squared error minus model squared error; positive favors model",
+      "scenarios": [
+        {
+          "hac_max_lag_observations": 0,
+          "mean_mse_improvement": -1.1369735053567728e-06,
+          "normal_approximation_95pct_interval": [
+            -5.021754888704293e-06,
+            2.747807877990747e-06
+          ],
+          "standard_error": 1.9820677389942775e-06
+        },
+        {
+          "hac_max_lag_observations": 5,
+          "mean_mse_improvement": -1.1369735053567728e-06,
+          "normal_approximation_95pct_interval": [
+            -5.752843038800819e-06,
+            3.4788960280872726e-06
+          ],
+          "standard_error": 2.355078751371676e-06
+        },
+        {
+          "hac_max_lag_observations": 11,
+          "mean_mse_improvement": -1.1369735053567728e-06,
+          "normal_approximation_95pct_interval": [
+            -6.2493041381007326e-06,
+            3.9753571273871865e-06
+          ],
+          "standard_error": 2.608379885074099e-06
+        }
+      ],
+      "status": "illustrative_hac_sensitivity"
+    },
+    "mae": 0.007896160279783165,
+    "mae_moving_block_bootstrap_95pct": [
+      0.0067868432001446976,
+      0.009436098889048254
+    ],
+    "model": "ridge",
+    "rmse": 0.010090933873672115,
+    "rmse_moving_block_bootstrap_95pct": [
+      0.008879729839297199,
+      0.011674305250997037
+    ],
+    "rows_evaluation": 107,
+    "rows_purged_for_label_overlap": 1,
+    "rows_train": 427,
+    "spearman_ic": 0.008924547894747155,
+    "spearman_ic_block_bootstrap_95pct": [
+      -0.2017167790581036,
+      0.19276514918190757
+    ],
+    "training_end_row_exclusive": 427,
+    "training_start_row": 0,
+    "uncertainty_block_length_sensitivity": {
+      "candidate_rule": "unique of overlap minimum, max(overlap minimum, round(n^(1/3))), max(base, ceil(sqrt(n))), and max(base, 2*base); lengths >= n omitted",
+      "interpretation": "Intervals are shown across block lengths; this sensitivity does not validate coverage or select a preferred inference method.",
+      "minimum_block_length_from_target_overlap": 1,
+      "scenarios": [
+        {
+          "block_length_observations": 1,
+          "intervals_95pct": {
+            "directional_accuracy": [
+              0.42990654205607476,
+              0.6261682242990654
+            ],
+            "mae": [
+              0.006684739597283006,
+              0.009076243104626885
+            ],
+            "rmse": [
+              0.008735719599292431,
+              0.011380587590819575
+            ],
+            "spearman_ic": [
+              -0.1856180106915499,
+              0.2076205349953468
+            ]
+          }
+        },
+        {
+          "block_length_observations": 5,
+          "intervals_95pct": {
+            "directional_accuracy": [
+              0.411214953271028,
+              0.6074766355140186
+            ],
+            "mae": [
+              0.0067868432001446976,
+              0.009436098889048254
+            ],
+            "rmse": [
+              0.008879729839297199,
+              0.011674305250997037
+            ],
+            "spearman_ic": [
+              -0.2017167790581036,
+              0.19276514918190757
+            ]
+          }
+        },
+        {
+          "block_length_observations": 10,
+          "intervals_95pct": {
+            "directional_accuracy": [
+              0.38317757009345793,
+              0.6123831775700932
+            ],
+            "mae": [
+              0.006799132393633266,
+              0.009325932343357067
+            ],
+            "rmse": [
+              0.008791454405117227,
+              0.011553988541180933
+            ],
+            "spearman_ic": [
+              -0.23607835701904956,
+              0.17391552266718666
+            ]
+          }
+        },
+        {
+          "block_length_observations": 11,
+          "intervals_95pct": {
+            "directional_accuracy": [
+              0.3689252336448598,
+              0.6261682242990654
+            ],
+            "mae": [
+              0.006649055712867917,
+              0.009541965075215904
+            ],
+            "rmse": [
+              0.008737754851706551,
+              0.011772039897853937
+            ],
+            "spearman_ic": [
+              -0.2576525473552402,
+              0.15735079760357057
+            ]
+          }
+        }
+      ],
+      "status": "illustrative_sensitivity"
+    },
+    "uncertainty_method": {
+      "block_length_observations": 5,
+      "limitation": "Illustrative dependence-aware uncertainty only; small-sample percentile bounds are not validated OOS inference.",
+      "method": "non-circular moving-block percentile bootstrap",
+      "minimum_block_length_from_target_overlap": 1,
+      "requested_replicates": 500,
+      "scope": "evaluation segment only",
+      "seed": 2718
+    },
+    "volatility_regime_metrics": {
+      "interpretation": "Exploratory conditional diagnostics; the threshold is refit independently inside each training segment.",
+      "state_rule": "high_volatility when validation feature exceeds its training-segment 75th percentile",
+      "states": {
+        "high_volatility": {
+          "improvement_vs_training_mean_baseline": -6.497884007372959e-05,
+          "model_rmse": 0.009912171763202632,
+          "training_mean_baseline_rmse": 0.009847192923128903,
+          "validation_rows": 31
+        },
+        "low_or_normal": {
+          "improvement_vs_training_mean_baseline": -5.31267571831015e-05,
+          "model_rmse": 0.010162947179532745,
+          "training_mean_baseline_rmse": 0.010109820422349643,
+          "validation_rows": 76
+        }
+      },
+      "status": "completed",
+      "threshold_feature": "volatility_regime_ratio_20_60",
+      "threshold_quantile": 0.75,
+      "threshold_value_from_training_only": 1.071640066311613
+    }
+  },
+  "mode": "engineering_demo",
+  "model": "ridge",
+  "parameter_selection": {
+    "final_development_selection": {
+      "inner_fold_count": 3,
+      "method": "nested_expanding_walk_forward_rmse",
+      "selected": {
+        "alpha": 10.0,
+        "l1_ratio": 0.5
+      },
+      "selected_candidate_index": 3,
+      "training_rows": 427,
+      "trials": [
+        {
+          "candidate_index": 0,
+          "failure": null,
+          "folds": [
+            {
+              "embargoed_rows": 0,
+              "fold": 1,
+              "purged_rows": 1,
+              "rmse": 0.01004701141900803,
+              "train_rows": 212,
+              "validation_end": "2011-05-04T00:00:00+00:00",
+              "validation_rows": 72,
+              "validation_start": "2011-01-25T00:00:00+00:00"
+            },
+            {
+              "embargoed_rows": 0,
+              "fold": 2,
+              "purged_rows": 1,
+              "rmse": 0.00957986109696252,
+              "train_rows": 284,
+              "validation_end": "2011-08-11T00:00:00+00:00",
+              "validation_rows": 71,
+              "validation_start": "2011-05-05T00:00:00+00:00"
+            },
+            {
+              "embargoed_rows": 0,
+              "fold": 3,
+              "purged_rows": 1,
+              "rmse": 0.009485106385817307,
+              "train_rows": 355,
+              "validation_end": "2011-11-18T00:00:00+00:00",
+              "validation_rows": 71,
+              "validation_start": "2011-08-12T00:00:00+00:00"
+            }
+          ],
+          "parameters": {
+            "alpha": 0.01,
+            "l1_ratio": 0.5
+          },
+          "pooled_inner_rmse": 0.009708716883846768,
+          "validation_rows": 214
+        },
+        {
+          "candidate_index": 1,
+          "failure": null,
+          "folds": [
+            {
+              "embargoed_rows": 0,
+              "fold": 1,
+              "purged_rows": 1,
+              "rmse": 0.010046181773034709,
+              "train_rows": 212,
+              "validation_end": "2011-05-04T00:00:00+00:00",
+              "validation_rows": 72,
+              "validation_start": "2011-01-25T00:00:00+00:00"
+            },
+            {
+              "embargoed_rows": 0,
+              "fold": 2,
+              "purged_rows": 1,
+              "rmse": 0.00957238873369846,
+              "train_rows": 284,
+              "validation_end": "2011-08-11T00:00:00+00:00",
+              "validation_rows": 71,
+              "validation_start": "2011-05-05T00:00:00+00:00"
+            },
+            {
+              "embargoed_rows": 0,
+              "fold": 3,
+              "purged_rows": 1,
+              "rmse": 0.009485483062301365,
+              "train_rows": 355,
+              "validation_end": "2011-11-18T00:00:00+00:00",
+              "validation_rows": 71,
+              "validation_start": "2011-08-12T00:00:00+00:00"
+            }
+          ],
+          "parameters": {
+            "alpha": 0.1,
+            "l1_ratio": 0.5
+          },
+          "pooled_inner_rmse": 0.009706104490205576,
+          "validation_rows": 214
+        },
+        {
+          "candidate_index": 2,
+          "failure": null,
+          "folds": [
+            {
+              "embargoed_rows": 0,
+              "fold": 1,
+              "purged_rows": 1,
+              "rmse": 0.010019088904993126,
+              "train_rows": 212,
+              "validation_end": "2011-05-04T00:00:00+00:00",
+              "validation_rows": 72,
+              "validation_start": "2011-01-25T00:00:00+00:00"
+            },
+            {
+              "embargoed_rows": 0,
+              "fold": 2,
+              "purged_rows": 1,
+              "rmse": 0.009525031205669839,
+              "train_rows": 284,
+              "validation_end": "2011-08-11T00:00:00+00:00",
+              "validation_rows": 71,
+              "validation_start": "2011-05-05T00:00:00+00:00"
+            },
+            {
+              "embargoed_rows": 0,
+              "fold": 3,
+              "purged_rows": 1,
+              "rmse": 0.0094891285786303,
+              "train_rows": 355,
+              "validation_end": "2011-11-18T00:00:00+00:00",
+              "validation_rows": 71,
+              "validation_start": "2011-08-12T00:00:00+00:00"
+            }
+          ],
+          "parameters": {
+            "alpha": 1.0,
+            "l1_ratio": 0.5
+          },
+          "pooled_inner_rmse": 0.009682378416486032,
+          "validation_rows": 214
+        },
+        {
+          "candidate_index": 3,
+          "failure": null,
+          "folds": [
+            {
+              "embargoed_rows": 0,
+              "fold": 1,
+              "purged_rows": 1,
+              "rmse": 0.00972223079156714,
+              "train_rows": 212,
+              "validation_end": "2011-05-04T00:00:00+00:00",
+              "validation_rows": 72,
+              "validation_start": "2011-01-25T00:00:00+00:00"
+            },
+            {
+              "embargoed_rows": 0,
+              "fold": 2,
+              "purged_rows": 1,
+              "rmse": 0.009447157346305876,
+              "train_rows": 284,
+              "validation_end": "2011-08-11T00:00:00+00:00",
+              "validation_rows": 71,
+              "validation_start": "2011-05-05T00:00:00+00:00"
+            },
+            {
+              "embargoed_rows": 0,
+              "fold": 3,
+              "purged_rows": 1,
+              "rmse": 0.009515160391777485,
+              "train_rows": 355,
+              "validation_end": "2011-11-18T00:00:00+00:00",
+              "validation_rows": 71,
+              "validation_start": "2011-08-12T00:00:00+00:00"
+            }
+          ],
+          "parameters": {
+            "alpha": 10.0,
+            "l1_ratio": 0.5
+          },
+          "pooled_inner_rmse": 0.009562985680378524,
+          "validation_rows": 214
+        }
+      ]
+    },
+    "method": "nested_expanding_walk_forward_rmse",
+    "outer_folds": [
+      {
+        "inner_fold_count": 3,
+        "method": "nested_expanding_walk_forward_rmse",
+        "outer_fold": 1,
+        "selected": {
+          "alpha": 10.0,
+          "l1_ratio": 0.5
+        },
+        "selected_candidate_index": 3,
+        "training_rows": 213,
+        "trials": [
+          {
+            "candidate_index": 0,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.01053150728094683,
+                "train_rows": 105,
+                "validation_end": "2010-10-15T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-08-27T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.012496504685452237,
+                "train_rows": 141,
+                "validation_end": "2010-12-06T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.011935658585187116,
+                "train_rows": 177,
+                "validation_end": "2011-01-24T00:00:00+00:00",
+                "validation_rows": 35,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 0.01,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.011681444669575254,
+            "validation_rows": 107
+          },
+          {
+            "candidate_index": 1,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010484770772616564,
+                "train_rows": 105,
+                "validation_end": "2010-10-15T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-08-27T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.012318479571684802,
+                "train_rows": 141,
+                "validation_end": "2010-12-06T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.011910808345338638,
+                "train_rows": 177,
+                "validation_end": "2011-01-24T00:00:00+00:00",
+                "validation_rows": 35,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 0.1,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.011595064328799354,
+            "validation_rows": 107
+          },
+          {
+            "candidate_index": 2,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.0103695214784447,
+                "train_rows": 105,
+                "validation_end": "2010-10-15T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-08-27T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.01146412204346466,
+                "train_rows": 141,
+                "validation_end": "2010-12-06T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.01173987118014347,
+                "train_rows": 177,
+                "validation_end": "2011-01-24T00:00:00+00:00",
+                "validation_rows": 35,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 1.0,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.011201706584567017,
+            "validation_rows": 107
+          },
+          {
+            "candidate_index": 3,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010451017861771206,
+                "train_rows": 105,
+                "validation_end": "2010-10-15T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-08-27T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.010697850717012,
+                "train_rows": 141,
+                "validation_end": "2010-12-06T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.011405574109851371,
+                "train_rows": 177,
+                "validation_end": "2011-01-24T00:00:00+00:00",
+                "validation_rows": 35,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 10.0,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.01085378157206789,
+            "validation_rows": 107
+          }
+        ]
+      },
+      {
+        "inner_fold_count": 3,
+        "method": "nested_expanding_walk_forward_rmse",
+        "outer_fold": 2,
+        "selected": {
+          "alpha": 10.0,
+          "l1_ratio": 0.5
+        },
+        "selected_candidate_index": 3,
+        "training_rows": 285,
+        "trials": [
+          {
+            "candidate_index": 0,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.011545812460834026,
+                "train_rows": 141,
+                "validation_end": "2010-12-22T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.01122974834906978,
+                "train_rows": 189,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-12-23T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009408180113873971,
+                "train_rows": 237,
+                "validation_end": "2011-05-04T00:00:00+00:00",
+                "validation_rows": 47,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 0.01,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.010778110650586953,
+            "validation_rows": 143
+          },
+          {
+            "candidate_index": 1,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.011405063848459723,
+                "train_rows": 141,
+                "validation_end": "2010-12-22T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.011204780771603905,
+                "train_rows": 189,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-12-23T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009408021173715773,
+                "train_rows": 237,
+                "validation_end": "2011-05-04T00:00:00+00:00",
+                "validation_rows": 47,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 0.1,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.010718879175809787,
+            "validation_rows": 143
+          },
+          {
+            "candidate_index": 2,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010757022857720438,
+                "train_rows": 141,
+                "validation_end": "2010-12-22T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.011032154010496979,
+                "train_rows": 189,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-12-23T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009397103486651731,
+                "train_rows": 237,
+                "validation_end": "2011-05-04T00:00:00+00:00",
+                "validation_rows": 47,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 1.0,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.010426772711724989,
+            "validation_rows": 143
+          },
+          {
+            "candidate_index": 3,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010162250453071212,
+                "train_rows": 141,
+                "validation_end": "2010-12-22T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.010683400652987124,
+                "train_rows": 189,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-12-23T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009247492937162021,
+                "train_rows": 237,
+                "validation_end": "2011-05-04T00:00:00+00:00",
+                "validation_rows": 47,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 10.0,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.010053967774618179,
+            "validation_rows": 143
+          }
+        ]
+      },
+      {
+        "inner_fold_count": 3,
+        "method": "nested_expanding_walk_forward_rmse",
+        "outer_fold": 3,
+        "selected": {
+          "alpha": 10.0,
+          "l1_ratio": 0.5
+        },
+        "selected_candidate_index": 3,
+        "training_rows": 356,
+        "trials": [
+          {
+            "candidate_index": 0,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010705821650435253,
+                "train_rows": 177,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 60,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.00935400687345333,
+                "train_rows": 237,
+                "validation_end": "2011-05-20T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009970626781386346,
+                "train_rows": 296,
+                "validation_end": "2011-08-11T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-05-23T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 0.01,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.010029343680508361,
+            "validation_rows": 178
+          },
+          {
+            "candidate_index": 1,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010686563783480943,
+                "train_rows": 177,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 60,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.009347614064904928,
+                "train_rows": 237,
+                "validation_end": "2011-05-20T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009962435041346933,
+                "train_rows": 296,
+                "validation_end": "2011-08-11T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-05-23T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 0.1,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.01001774009838167,
+            "validation_rows": 178
+          },
+          {
+            "candidate_index": 2,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010556557419844063,
+                "train_rows": 177,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 60,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.009302986079151497,
+                "train_rows": 237,
+                "validation_end": "2011-05-20T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009902859362847127,
+                "train_rows": 296,
+                "validation_end": "2011-08-11T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-05-23T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 1.0,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.00993760662098455,
+            "validation_rows": 178
+          },
+          {
+            "candidate_index": 3,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010314355575412158,
+                "train_rows": 177,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 60,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.009159765418070471,
+                "train_rows": 237,
+                "validation_end": "2011-05-20T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009756948532576604,
+                "train_rows": 296,
+                "validation_end": "2011-08-11T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-05-23T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 10.0,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.009758320373717167,
+            "validation_rows": 178
+          }
+        ]
+      }
+    ],
+    "selection_data_boundary": "development training rows only; final evaluation segment excluded"
+  },
+  "persistence_feature": null,
+  "preprocessing": "standardization fit on chronological training rows only",
+  "scaler_mean": [
+    -0.00014107159071130972,
+    -0.0005764377365516221,
+    -0.0013895502143797297,
+    -0.0010081483744487072,
+    0.04158225887005416,
+    0.006517938834540752,
+    -0.029910237249946514,
+    -0.0009473438079270316,
+    0.0436713923338096,
+    0.01795800294024079,
+    -0.019998154752826208,
+    0.9692756433320052,
+    0.001104977957825037,
+    0.9901707077839587
+  ],
+  "scaler_scale": [
+    0.009417623707300924,
+    0.02160351992557977,
+    0.04594234936201014,
+    0.025254688697030746,
+    0.006096989609722422,
+    0.0017961935210974503,
+    0.027347339710068457,
+    0.32253398928504384,
+    0.6964027867183329,
+    0.001697896113190192,
+    0.10458847490568672,
+    0.19406381245482027,
+    0.9903721145920724,
+    0.12229009254923848
+  ],
+  "selected_alpha": 10.0,
+  "status": "RESEARCH_SANDBOX",
+  "train_fraction": 0.8,
+  "walk_forward_evaluation": {
+    "folds": [
+      {
+        "embargoed_rows": 0,
+        "fold": 1,
+        "purged_rows": 1,
+        "selected_alpha": 10.0,
+        "selected_l1_ratio": null,
+        "train_rows": 213,
+        "training_end": "2011-01-24T00:00:00+00:00",
+        "training_start": "2010-04-01T00:00:00+00:00",
+        "validation_end": "2011-05-05T00:00:00+00:00",
+        "validation_rows": 72,
+        "validation_start": "2011-01-26T00:00:00+00:00",
+        "volatility_regime_metrics": {
+          "interpretation": "Exploratory conditional diagnostics; the threshold is refit independently inside each training segment.",
+          "state_rule": "high_volatility when validation feature exceeds its training-segment 75th percentile",
+          "states": {
+            "high_volatility": {
+              "improvement_vs_training_mean_baseline": -0.0009132732049612954,
+              "model_rmse": 0.008982846978403175,
+              "training_mean_baseline_rmse": 0.00806957377344188,
+              "validation_rows": 20
+            },
+            "low_or_normal": {
+              "improvement_vs_training_mean_baseline": -0.000792417130248628,
+              "model_rmse": 0.009686743676879224,
+              "training_mean_baseline_rmse": 0.008894326546630596,
+              "validation_rows": 52
+            }
+          },
+          "status": "completed",
+          "threshold_feature": "volatility_regime_ratio_20_60",
+          "threshold_quantile": 0.75,
+          "threshold_value_from_training_only": 1.0820457435255624
+        }
+      },
+      {
+        "embargoed_rows": 0,
+        "fold": 2,
+        "purged_rows": 1,
+        "selected_alpha": 10.0,
+        "selected_l1_ratio": null,
+        "train_rows": 285,
+        "training_end": "2011-05-04T00:00:00+00:00",
+        "training_start": "2010-04-01T00:00:00+00:00",
+        "validation_end": "2011-08-12T00:00:00+00:00",
+        "validation_rows": 71,
+        "validation_start": "2011-05-06T00:00:00+00:00",
+        "volatility_regime_metrics": {
+          "interpretation": "Exploratory conditional diagnostics; the threshold is refit independently inside each training segment.",
+          "state_rule": "high_volatility when validation feature exceeds its training-segment 75th percentile",
+          "states": {
+            "high_volatility": {
+              "improvement_vs_training_mean_baseline": 6.287244693662167e-05,
+              "model_rmse": 0.004194708328561202,
+              "training_mean_baseline_rmse": 0.0042575807754978235,
+              "validation_rows": 4
+            },
+            "low_or_normal": {
+              "improvement_vs_training_mean_baseline": -0.00014038940482363066,
+              "model_rmse": 0.009664669897149298,
+              "training_mean_baseline_rmse": 0.009524280492325668,
+              "validation_rows": 67
+            }
+          },
+          "status": "completed",
+          "threshold_feature": "volatility_regime_ratio_20_60",
+          "threshold_quantile": 0.75,
+          "threshold_value_from_training_only": 1.0842528294441542
+        }
+      },
+      {
+        "embargoed_rows": 0,
+        "fold": 3,
+        "purged_rows": 1,
+        "selected_alpha": 10.0,
+        "selected_l1_ratio": null,
+        "train_rows": 356,
+        "training_end": "2011-08-11T00:00:00+00:00",
+        "training_start": "2010-04-01T00:00:00+00:00",
+        "validation_end": "2011-11-21T00:00:00+00:00",
+        "validation_rows": 71,
+        "validation_start": "2011-08-15T00:00:00+00:00",
+        "volatility_regime_metrics": {
+          "interpretation": "Exploratory conditional diagnostics; the threshold is refit independently inside each training segment.",
+          "state_rule": "high_volatility when validation feature exceeds its training-segment 75th percentile",
+          "states": {
+            "high_volatility": {
+              "improvement_vs_training_mean_baseline": 0.00015877387165380563,
+              "model_rmse": 0.00647776101837777,
+              "training_mean_baseline_rmse": 0.006636534890031576,
+              "validation_rows": 15
+            },
+            "low_or_normal": {
+              "improvement_vs_training_mean_baseline": 0.00012536177463038506,
+              "model_rmse": 0.010122247091908275,
+              "training_mean_baseline_rmse": 0.01024760886653866,
+              "validation_rows": 56
+            }
+          },
+          "status": "completed",
+          "threshold_feature": "volatility_regime_ratio_20_60",
+          "threshold_quantile": 0.75,
+          "threshold_value_from_training_only": 1.0732624583525228
+        }
+      }
+    ],
+    "metrics": [
+      {
+        "directional_accuracy": 0.5416666666666666,
+        "fold": 1,
+        "mae": 0.006984947397787748,
+        "rmse": 0.009496451790558733,
+        "rows": 72,
+        "spearman_ic": -0.013087658370313206
+      },
+      {
+        "directional_accuracy": 0.43661971830985913,
+        "fold": 2,
+        "mae": 0.007333170563063765,
+        "rmse": 0.009441125107997174,
+        "rows": 71,
+        "spearman_ic": -0.14852448021462106
+      },
+      {
+        "directional_accuracy": 0.39436619718309857,
+        "fold": 3,
+        "mae": 0.007882493098962697,
+        "rmse": 0.009469873985053544,
+        "rows": 71,
+        "spearman_ic": 0.02692823608316566
+      }
+    ],
+    "parameter_selection": [
+      {
+        "inner_fold_count": 3,
+        "method": "nested_expanding_walk_forward_rmse",
+        "outer_fold": 1,
+        "selected": {
+          "alpha": 10.0,
+          "l1_ratio": 0.5
+        },
+        "selected_candidate_index": 3,
+        "training_rows": 213,
+        "trials": [
+          {
+            "candidate_index": 0,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.01053150728094683,
+                "train_rows": 105,
+                "validation_end": "2010-10-15T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-08-27T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.012496504685452237,
+                "train_rows": 141,
+                "validation_end": "2010-12-06T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.011935658585187116,
+                "train_rows": 177,
+                "validation_end": "2011-01-24T00:00:00+00:00",
+                "validation_rows": 35,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 0.01,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.011681444669575254,
+            "validation_rows": 107
+          },
+          {
+            "candidate_index": 1,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010484770772616564,
+                "train_rows": 105,
+                "validation_end": "2010-10-15T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-08-27T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.012318479571684802,
+                "train_rows": 141,
+                "validation_end": "2010-12-06T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.011910808345338638,
+                "train_rows": 177,
+                "validation_end": "2011-01-24T00:00:00+00:00",
+                "validation_rows": 35,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 0.1,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.011595064328799354,
+            "validation_rows": 107
+          },
+          {
+            "candidate_index": 2,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.0103695214784447,
+                "train_rows": 105,
+                "validation_end": "2010-10-15T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-08-27T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.01146412204346466,
+                "train_rows": 141,
+                "validation_end": "2010-12-06T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.01173987118014347,
+                "train_rows": 177,
+                "validation_end": "2011-01-24T00:00:00+00:00",
+                "validation_rows": 35,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 1.0,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.011201706584567017,
+            "validation_rows": 107
+          },
+          {
+            "candidate_index": 3,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010451017861771206,
+                "train_rows": 105,
+                "validation_end": "2010-10-15T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-08-27T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.010697850717012,
+                "train_rows": 141,
+                "validation_end": "2010-12-06T00:00:00+00:00",
+                "validation_rows": 36,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.011405574109851371,
+                "train_rows": 177,
+                "validation_end": "2011-01-24T00:00:00+00:00",
+                "validation_rows": 35,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 10.0,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.01085378157206789,
+            "validation_rows": 107
+          }
+        ]
+      },
+      {
+        "inner_fold_count": 3,
+        "method": "nested_expanding_walk_forward_rmse",
+        "outer_fold": 2,
+        "selected": {
+          "alpha": 10.0,
+          "l1_ratio": 0.5
+        },
+        "selected_candidate_index": 3,
+        "training_rows": 285,
+        "trials": [
+          {
+            "candidate_index": 0,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.011545812460834026,
+                "train_rows": 141,
+                "validation_end": "2010-12-22T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.01122974834906978,
+                "train_rows": 189,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-12-23T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009408180113873971,
+                "train_rows": 237,
+                "validation_end": "2011-05-04T00:00:00+00:00",
+                "validation_rows": 47,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 0.01,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.010778110650586953,
+            "validation_rows": 143
+          },
+          {
+            "candidate_index": 1,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.011405063848459723,
+                "train_rows": 141,
+                "validation_end": "2010-12-22T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.011204780771603905,
+                "train_rows": 189,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-12-23T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009408021173715773,
+                "train_rows": 237,
+                "validation_end": "2011-05-04T00:00:00+00:00",
+                "validation_rows": 47,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 0.1,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.010718879175809787,
+            "validation_rows": 143
+          },
+          {
+            "candidate_index": 2,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010757022857720438,
+                "train_rows": 141,
+                "validation_end": "2010-12-22T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.011032154010496979,
+                "train_rows": 189,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-12-23T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009397103486651731,
+                "train_rows": 237,
+                "validation_end": "2011-05-04T00:00:00+00:00",
+                "validation_rows": 47,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 1.0,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.010426772711724989,
+            "validation_rows": 143
+          },
+          {
+            "candidate_index": 3,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010162250453071212,
+                "train_rows": 141,
+                "validation_end": "2010-12-22T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-10-18T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.010683400652987124,
+                "train_rows": 189,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 48,
+                "validation_start": "2010-12-23T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009247492937162021,
+                "train_rows": 237,
+                "validation_end": "2011-05-04T00:00:00+00:00",
+                "validation_rows": 47,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 10.0,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.010053967774618179,
+            "validation_rows": 143
+          }
+        ]
+      },
+      {
+        "inner_fold_count": 3,
+        "method": "nested_expanding_walk_forward_rmse",
+        "outer_fold": 3,
+        "selected": {
+          "alpha": 10.0,
+          "l1_ratio": 0.5
+        },
+        "selected_candidate_index": 3,
+        "training_rows": 356,
+        "trials": [
+          {
+            "candidate_index": 0,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010705821650435253,
+                "train_rows": 177,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 60,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.00935400687345333,
+                "train_rows": 237,
+                "validation_end": "2011-05-20T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009970626781386346,
+                "train_rows": 296,
+                "validation_end": "2011-08-11T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-05-23T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 0.01,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.010029343680508361,
+            "validation_rows": 178
+          },
+          {
+            "candidate_index": 1,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010686563783480943,
+                "train_rows": 177,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 60,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.009347614064904928,
+                "train_rows": 237,
+                "validation_end": "2011-05-20T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009962435041346933,
+                "train_rows": 296,
+                "validation_end": "2011-08-11T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-05-23T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 0.1,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.01001774009838167,
+            "validation_rows": 178
+          },
+          {
+            "candidate_index": 2,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010556557419844063,
+                "train_rows": 177,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 60,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.009302986079151497,
+                "train_rows": 237,
+                "validation_end": "2011-05-20T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009902859362847127,
+                "train_rows": 296,
+                "validation_end": "2011-08-11T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-05-23T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 1.0,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.00993760662098455,
+            "validation_rows": 178
+          },
+          {
+            "candidate_index": 3,
+            "failure": null,
+            "folds": [
+              {
+                "embargoed_rows": 0,
+                "fold": 1,
+                "purged_rows": 1,
+                "rmse": 0.010314355575412158,
+                "train_rows": 177,
+                "validation_end": "2011-02-28T00:00:00+00:00",
+                "validation_rows": 60,
+                "validation_start": "2010-12-07T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 2,
+                "purged_rows": 1,
+                "rmse": 0.009159765418070471,
+                "train_rows": 237,
+                "validation_end": "2011-05-20T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-03-01T00:00:00+00:00"
+              },
+              {
+                "embargoed_rows": 0,
+                "fold": 3,
+                "purged_rows": 1,
+                "rmse": 0.009756948532576604,
+                "train_rows": 296,
+                "validation_end": "2011-08-11T00:00:00+00:00",
+                "validation_rows": 59,
+                "validation_start": "2011-05-23T00:00:00+00:00"
+              }
+            ],
+            "parameters": {
+              "alpha": 10.0,
+              "l1_ratio": 0.5
+            },
+            "pooled_inner_rmse": 0.009758320373717167,
+            "validation_rows": 178
+          }
+        ]
+      }
+    ],
+    "status": "COMPLETED"
+  },
+  "warning": "NOT VALIDATED / NOT FOR TRADING"
+}

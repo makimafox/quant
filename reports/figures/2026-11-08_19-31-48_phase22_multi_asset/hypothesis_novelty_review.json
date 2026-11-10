@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "review_scope": "Deduplicated against Phase 9–20 history; Phase21 adds forecast ledger but no new feature family. This is novelty review only, no empirical search or fit.",
+  "prior_registry": "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json",
+  "already_tested_or_closed": [
+    "close-derived return/momentum/mean-gap, rolling/downside volatility, drawdown, skew/kurtosis/tail quantile, autocorrelation, variance ratio, z-score and volatility-ratio (Phases9-10)",
+    "normalized momentum and median/MAD robust shocks (Phase11)",
+    "OHLC body/range and Parkinson volatility estimators (Phases11-12)",
+    "XAU-VIX/macro/COT cross-source effects under date alignment assumptions (Phases13-14.1; failed eligibility/gates)",
+    "downside-share/tail/regime targets (Phase15 risk state; Phase20 duplicates/deferred)",
+    "fixed OHLC/return panel and daily HAR proxies; training mean, persistence, rolling20, EWMA(.94), GARCH(1,1), Ridge (Phases15.1-15.3)",
+    "downside gap squared, gap×range, body×range (Phases19.2-19.6; continuation failed, no selected features)",
+    "intraday co-jump is distinct but unavailable with date-grain observations and no GVZ (Phase18)",
+    "Phase20 found no new XAU hypothesis; Phase21 recorded forecasts only."
+  ],
+  "candidates_for_consideration": [
+    {
+      "id": "silver_own_variance_forecast",
+      "asset": "XAGUSD",
+      "target": "cumulative future squared close-to-close log return, h in {1,5,20}; target endpoint t+h",
+      "features": "A new candidate set is not defined; do not assume transferred XAU features have incremental value.",
+      "novelty": "Targeting silver separately is asset-level novelty relative to the saved XAU-focused experiments, but not a new untouched sample or guaranteed mechanism.",
+      "baseline": "Asset-specific training mean, rolling variance, and fixed EWMA should only be prespecified after variance unit parity and origin cutoffs are reviewed; XAU EWMA winner does not transfer by assertion.",
+      "feasibility": "Daily closes and approx 2,582 rows observed; no target counts, overlapping-label power, source availability or independent holdout established.",
+      "decision": "CONSIDER_FOR_A_SEPARATE_BOUNDED_PROTOCOL_ONLY_AFTER_ASSET_DATA_CONTRACT; no current protocol approved."
+    },
+    {
+      "id": "equity_index_variance_forecast",
+      "asset": "^GSPC",
+      "target": "cumulative future squared close-to-close log return, h in {1,5,20}; target endpoint t+h",
+      "features": "No feature set proposed. Cross-source predictors excluded absent verified session/availability alignment.",
+      "novelty": "Distinct target asset and market calendar from gold, not a new XAU feature transformation; no asset-specific research in prior registry identified.",
+      "baseline": "Equity-specific rolling/EWMA or training mean after target/origin/unit protocol freeze; do not reuse XAU benchmark ranking without evidence.",
+      "feasibility": "Daily close-level series approx 2,513 rows; target labels and effective evaluation power not calculated; interval metadata/session close unknown.",
+      "decision": "CONSIDER_FOR_A_SEPARATE_BOUNDED_PROTOCOL_ONLY_AFTER_SESSION_AND_TARGET_CONTRACT; no current protocol approved."
+    }
+  ],
+  "gate_decision": {
+    "novelty_survives": "At most two asset-specific target questions are plausible based on existing registry; neither has enough observed target/effective-sample and timing evidence here to freeze a protocol.",
+    "protocol_freeze": "NO",
+    "phase22_1_protocol": "NOT_CREATED",
+    "reason": "No sufficiently supported and governed candidate survives the combined distinctness, asset-target feasibility and timing gate without additional predeclared asset-specific evidence; current aggregate extension is not demonstrably untouched. Continue only safe forward-ledger engineering/readiness."
+  },
+  "evidence_paths": [
+    "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json",
+    "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/hypothesis_catalog.json",
+    "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/target_feasibility.json",
+    "EDA/Final_Report/Phase19_6_Failure_Attribution.md",
+    "EDA/Final_Report/Phase18_CoJump_Feature_Research.md",
+    "EDA_MISSION.md"
+  ]
+}

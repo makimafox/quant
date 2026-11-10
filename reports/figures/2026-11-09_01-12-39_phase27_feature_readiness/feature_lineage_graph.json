@@ -1,0 +1,2422 @@
+{
+  "classification": "static semantic lineage; not execution trace or PIT proof",
+  "edges": [
+    {
+      "from": "market_prices",
+      "risk": "cross-source date alignment/carry can contaminate causal timing absent authenticated known-at rules",
+      "to": "quant_daily_features",
+      "type": "derives_or_asof_aligns"
+    },
+    {
+      "from": "macro_indicators",
+      "risk": "release time and historical vintage unavailable; same-date/macro carry is not PIT",
+      "to": "quant_daily_features",
+      "type": "derives_or_asof_aligns"
+    },
+    {
+      "from": "quant_daily_features",
+      "risk": "not an independent source",
+      "to": "view_gold_eda_daily",
+      "type": "view_projects"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "(decision_time_t - decision_time_{t-1}) in calendar days",
+      "from": "market_prices.trade_date",
+      "past_lookback_native_rows": 1,
+      "to": "elapsed_calendar_days_since_prior_bar",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "elapsed_calendar_days_since_prior_bar",
+      "horizons": [],
+      "to": "target:candidate target not frozen",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "cos(2*pi*UTC-index-weekday/7)",
+      "from": "market_prices.trade_date",
+      "past_lookback_native_rows": 0,
+      "to": "weekday_cos",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "weekday_cos",
+      "horizons": [],
+      "to": "target:candidate target not frozen",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sin(2*pi*UTC-index-weekday/7)",
+      "from": "market_prices.trade_date",
+      "past_lookback_native_rows": 0,
+      "to": "weekday_sin",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "weekday_sin",
+      "horizons": [],
+      "to": "target:candidate target not frozen",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "latest available COT vintage change as of decision_time",
+      "from": "cot_positioning.report_period",
+      "past_lookback_native_rows": 1,
+      "to": "cot_vintage_change",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "latest available COT vintage change as of decision_time",
+      "from": "macro_indicators.available_at",
+      "past_lookback_native_rows": 1,
+      "to": "cot_vintage_change",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "latest available COT vintage change as of decision_time",
+      "from": "macro_indicators.vintage_id",
+      "past_lookback_native_rows": 1,
+      "to": "cot_vintage_change",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "latest available COT vintage change as of decision_time",
+      "from": "cot_positioning.position",
+      "past_lookback_native_rows": 1,
+      "to": "cot_vintage_change",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "cot_vintage_change",
+      "horizons": [],
+      "to": "target:candidate target not frozen",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "asset_A_return_t-1 - asset_B_return_t-1",
+      "from": "market_prices.close_A",
+      "past_lookback_native_rows": 1,
+      "to": "cross_asset_return_spread",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "asset_A_return_t-1 - asset_B_return_t-1",
+      "from": "market_prices.close_B",
+      "past_lookback_native_rows": 1,
+      "to": "cross_asset_return_spread",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "asset_A_return_t-1 - asset_B_return_t-1",
+      "from": "market_prices.available_at_A",
+      "past_lookback_native_rows": 1,
+      "to": "cross_asset_return_spread",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "asset_A_return_t-1 - asset_B_return_t-1",
+      "from": "market_prices.available_at_B",
+      "past_lookback_native_rows": 1,
+      "to": "cross_asset_return_spread",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "cross_asset_return_spread",
+      "horizons": [],
+      "to": "target:candidate target not frozen",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "vix_log_return_lag_1 * realized_volatility_20",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "evo_g1_interaction_product_3e5abbabeb46",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "vix_log_return_lag_1 * realized_volatility_20",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "evo_g1_interaction_product_3e5abbabeb46",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "evo_g1_interaction_product_3e5abbabeb46",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward XAU return / realized volatility",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "vix_log_return_lag_3 * realized_volatility_20",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "evo_g1_interaction_product_44d9159d2695",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "vix_log_return_lag_3 * realized_volatility_20",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "evo_g1_interaction_product_44d9159d2695",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "evo_g1_interaction_product_44d9159d2695",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward XAU return / realized volatility",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "vix_log_return_lag_2 * realized_volatility_20",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "evo_g1_interaction_product_a479a4a475ae",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "vix_log_return_lag_2 * realized_volatility_20",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "evo_g1_interaction_product_a479a4a475ae",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "evo_g1_interaction_product_a479a4a475ae",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward XAU return / realized volatility",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "source_log_return at strict-prior source-native lag 1",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "vix_log_return_lag_1",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "vix_log_return_lag_1",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward XAU return / realized volatility",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "source_log_return at strict-prior source-native lag 2",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "vix_log_return_lag_2",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "vix_log_return_lag_2",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward XAU return / realized volatility",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "source_log_return at strict-prior source-native lag 3",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "vix_log_return_lag_3",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "vix_log_return_lag_3",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward XAU return / realized volatility",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sum(r_i^2 for r_i<0, i=t-19..t) / sum(r_i^2, i=t-19..t)",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "downside_share20",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "downside_share20",
+      "horizons": [
+        5
+      ],
+      "to": "target:binary future high-risk state over next 5 observations",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "max(-b_t,0)*q_t",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 0,
+      "to": "downside_body_range",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "max(-b_t,0)*q_t",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 0,
+      "to": "downside_body_range",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "max(-b_t,0)*q_t",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 0,
+      "to": "downside_body_range",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "max(-b_t,0)*q_t",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 0,
+      "to": "downside_body_range",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "downside_body_range",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "mean(downside_body_range[t-4:t])",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 4,
+      "to": "downside_body_range_mean5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "mean(downside_body_range[t-4:t])",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 4,
+      "to": "downside_body_range_mean5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "mean(downside_body_range[t-4:t])",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 4,
+      "to": "downside_body_range_mean5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "mean(downside_body_range[t-4:t])",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 4,
+      "to": "downside_body_range_mean5",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "downside_body_range_mean5",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sum(downside_body_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 4,
+      "to": "downside_body_range_share5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sum(downside_body_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 4,
+      "to": "downside_body_range_share5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sum(downside_body_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 4,
+      "to": "downside_body_range_share5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sum(downside_body_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 4,
+      "to": "downside_body_range_share5",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "downside_body_range_share5",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "max(-g_t,0)*q_t",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 0,
+      "to": "downside_gap_range",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "max(-g_t,0)*q_t",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 0,
+      "to": "downside_gap_range",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "max(-g_t,0)*q_t",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 0,
+      "to": "downside_gap_range",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "max(-g_t,0)*q_t",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 0,
+      "to": "downside_gap_range",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "downside_gap_range",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "mean(downside_gap_range[t-4:t])",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_range_mean5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "mean(downside_gap_range[t-4:t])",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_range_mean5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "mean(downside_gap_range[t-4:t])",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_range_mean5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "mean(downside_gap_range[t-4:t])",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_range_mean5",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "downside_gap_range_mean5",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sum(downside_gap_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_range_share5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sum(downside_gap_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_range_share5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sum(downside_gap_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_range_share5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sum(downside_gap_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_range_share5",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "downside_gap_range_share5",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "max(-g_t,0)^2",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 0,
+      "to": "downside_gap_sq",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "max(-g_t,0)^2",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 0,
+      "to": "downside_gap_sq",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "max(-g_t,0)^2",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 0,
+      "to": "downside_gap_sq",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "max(-g_t,0)^2",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 0,
+      "to": "downside_gap_sq",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "downside_gap_sq",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "mean(downside_gap_sq[t-4:t])",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_sq_mean5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "mean(downside_gap_sq[t-4:t])",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_sq_mean5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "mean(downside_gap_sq[t-4:t])",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_sq_mean5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "mean(downside_gap_sq[t-4:t])",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_sq_mean5",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "downside_gap_sq_mean5",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sum(downside_gap_sq[t-4:t])/(sum(r^2[t-4:t])+epsilon)",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_sq_share5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sum(downside_gap_sq[t-4:t])/(sum(r^2[t-4:t])+epsilon)",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_sq_share5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sum(downside_gap_sq[t-4:t])/(sum(r^2[t-4:t])+epsilon)",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_sq_share5",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sum(downside_gap_sq[t-4:t])/(sum(r^2[t-4:t])+epsilon)",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 4,
+      "to": "downside_gap_sq_share5",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "downside_gap_sq_share5",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "latest first-release macro vintage available by decision_time",
+      "from": "macro_indicators.release_time",
+      "past_lookback_native_rows": 1,
+      "to": "macro_release_value",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "latest first-release macro vintage available by decision_time",
+      "from": "macro_indicators.available_at",
+      "past_lookback_native_rows": 1,
+      "to": "macro_release_value",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "latest first-release macro vintage available by decision_time",
+      "from": "macro_indicators.vintage_id",
+      "past_lookback_native_rows": 1,
+      "to": "macro_release_value",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "latest first-release macro vintage available by decision_time",
+      "from": "macro_indicators.value",
+      "past_lookback_native_rows": 1,
+      "to": "macro_release_value",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "macro_release_value",
+      "horizons": [],
+      "to": "target:candidate target not frozen",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(close_t / close_t-20) / sqrt(mean(r_i^2, i=t-59..t)); r_i=log(close_i/close_i-1)",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": null,
+      "to": "evo_g1_normalized_momentum_76e143d640ba",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "evo_g1_normalized_momentum_76e143d640ba",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(close_t / close_t-10) / sqrt(mean(r_i^2, i=t-39..t)); r_i=log(close_i/close_i-1)",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": null,
+      "to": "evo_g1_normalized_momentum_92eaa534691a",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "evo_g1_normalized_momentum_92eaa534691a",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(close_t / close_t-5) / sqrt(mean(r_i^2, i=t-19..t)); r_i=log(close_i/close_i-1)",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": null,
+      "to": "evo_g1_normalized_momentum_bfcab62b2ef7",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "evo_g1_normalized_momentum_bfcab62b2ef7",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(close[t-1] / open[t-1])",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 20,
+      "to": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(close[t-1] / open[t-1])",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 20,
+      "to": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(close[t-1] / open[t-1])",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 20,
+      "to": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(close[t-1] / open[t-1])",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward realized volatility",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sqrt(mean(log(high[i]/low[i])**2, i=t-20..t-1)/(4*ln(2)))",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 20,
+      "to": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sqrt(mean(log(high[i]/low[i])**2, i=t-20..t-1)/(4*ln(2)))",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 20,
+      "to": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sqrt(mean(log(high[i]/low[i])**2, i=t-20..t-1)/(4*ln(2)))",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 20,
+      "to": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sqrt(mean(log(high[i]/low[i])**2, i=t-20..t-1)/(4*ln(2)))",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward realized volatility",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "0.5*log(H[t]/L[t])^2-(2*log(2)-1)*log(C[t]/O[t])^2",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 20,
+      "to": "garman_klass_variance",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "0.5*log(H[t]/L[t])^2-(2*log(2)-1)*log(C[t]/O[t])^2",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 20,
+      "to": "garman_klass_variance",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "0.5*log(H[t]/L[t])^2-(2*log(2)-1)*log(C[t]/O[t])^2",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 20,
+      "to": "garman_klass_variance",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "0.5*log(H[t]/L[t])^2-(2*log(2)-1)*log(C[t]/O[t])^2",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "garman_klass_variance",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "garman_klass_variance",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(C[t]/O[t])",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 20,
+      "to": "log_body",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(C[t]/O[t])",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 20,
+      "to": "log_body",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(C[t]/O[t])",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 20,
+      "to": "log_body",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(C[t]/O[t])",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "log_body",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "log_body",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(O[t]/C[t-1])",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 20,
+      "to": "log_gap",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(O[t]/C[t-1])",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 20,
+      "to": "log_gap",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(O[t]/C[t-1])",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 20,
+      "to": "log_gap",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(O[t]/C[t-1])",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "log_gap",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "log_gap",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(H[t]/L[t])",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 20,
+      "to": "log_range",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(H[t]/L[t])",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 20,
+      "to": "log_range",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(H[t]/L[t])",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 20,
+      "to": "log_range",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(H[t]/L[t])",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "log_range",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "log_range",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(H[t]/L[t])^2/(4*log(2))",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 20,
+      "to": "parkinson_variance",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(H[t]/L[t])^2/(4*log(2))",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 20,
+      "to": "parkinson_variance",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(H[t]/L[t])^2/(4*log(2))",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 20,
+      "to": "parkinson_variance",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(H[t]/L[t])^2/(4*log(2))",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "parkinson_variance",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "parkinson_variance",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(H[t]/C[t])*log(H[t]/O[t])+log(L[t]/C[t])*log(L[t]/O[t])",
+      "from": "market_prices.XAUUSD.open",
+      "past_lookback_native_rows": 20,
+      "to": "rogers_satchell_variance",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(H[t]/C[t])*log(H[t]/O[t])+log(L[t]/C[t])*log(L[t]/O[t])",
+      "from": "market_prices.XAUUSD.high",
+      "past_lookback_native_rows": 20,
+      "to": "rogers_satchell_variance",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(H[t]/C[t])*log(H[t]/O[t])+log(L[t]/C[t])*log(L[t]/O[t])",
+      "from": "market_prices.XAUUSD.low",
+      "past_lookback_native_rows": 20,
+      "to": "rogers_satchell_variance",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(H[t]/C[t])*log(H[t]/O[t])+log(L[t]/C[t])*log(L[t]/O[t])",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "rogers_satchell_variance",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "rogers_satchell_variance",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "Pearson correlation of adjacent returns within the 20 strictly prior log returns (19 adjacent pairs)",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "return_autocorr_20",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "return_autocorr_20",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "quantile(abs(log_return_1), 0.95, trailing 60)",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 60,
+      "to": "absolute_return_q95_60",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "absolute_return_q95_60",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sqrt(mean(min(log_return_1, 0)^2, trailing 20))",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "downside_semivolatility_20",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "downside_semivolatility_20",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "close_t / max(close[t-19:t]) - 1",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "drawdown_20",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "drawdown_20",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(close_t / close_{t-1})",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 1,
+      "to": "log_return_1",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "log_return_1",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "log(close_t / close_{t-5})",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 5,
+      "to": "log_return_5",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "log_return_5",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "close_t / close_{t-20} - 1",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "momentum_20",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "momentum_20",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sqrt(sum(log_return_1^2, trailing 20))",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "realized_volatility_20",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "realized_volatility_20",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward XAU return / realized volatility",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "realized_volatility_20",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "lag-1 autocorrelation of log_return_1 over trailing 60 returns [t-59:t]",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 60,
+      "to": "return_autocorrelation_1_60",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "return_autocorrelation_1_60",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "Fisher excess kurtosis(log_return_1, trailing 60)",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 60,
+      "to": "return_excess_kurtosis_60",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "return_excess_kurtosis_60",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sample_skew(log_return_1, trailing 60)",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 60,
+      "to": "return_skew_60",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "return_skew_60",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "(log_return_1_t - trailing_mean_20) / trailing_std_20",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "return_zscore_20",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "return_zscore_20",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "close_t / mean(close[t-19:t]) - 1",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "sma_gap_20",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "sma_gap_20",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "var(sum(log_return_1 over 5), trailing 60) / (5 * var(log_return_1, trailing 60))",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 64,
+      "to": "variance_ratio_5_60",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "variance_ratio_5_60",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sqrt(mean(log_return_1^2, trailing 20)) / sqrt(mean(log_return_1^2, trailing 60))",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 60,
+      "to": "volatility_regime_ratio_20_60",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "volatility_regime_ratio_20_60",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "close_t / EMA_20(close)_t - 1",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "ema_gap_20",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "ema_gap_20",
+      "horizons": [],
+      "to": "target:candidate target not frozen",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "sqrt(EWMA(log_return_1^2, span=20, adjust=False))",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "ewma_volatility_20",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "ewma_volatility_20",
+      "horizons": [],
+      "to": "target:candidate target not frozen",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "(high_t - low_t) / close_t",
+      "from": "market_prices.high",
+      "past_lookback_native_rows": 1,
+      "to": "range_ratio",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "(high_t - low_t) / close_t",
+      "from": "market_prices.low",
+      "past_lookback_native_rows": 1,
+      "to": "range_ratio",
+      "type": "transforms_from"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "(high_t - low_t) / close_t",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 1,
+      "to": "range_ratio",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "range_ratio",
+      "horizons": [],
+      "to": "target:candidate target not frozen",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "abs(r[t])",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "abs_return",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "abs_return",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "r[t]^2",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "squared_return",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "squared_return",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "(r_t - median(r[t-40:t])) / (1.4826 * MAD(r[t-40:t]))",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": null,
+      "to": "evo_g1_robust_shock_1b51f8d59431",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "evo_g1_robust_shock_1b51f8d59431",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "(r_t - median(r[t-60:t])) / (1.4826 * MAD(r[t-60:t]))",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": null,
+      "to": "evo_g1_robust_shock_3e6653e38458",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "evo_g1_robust_shock_3e6653e38458",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "(r_t - median(r[t-20:t])) / (1.4826 * MAD(r[t-20:t]))",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": null,
+      "to": "evo_g1_robust_shock_db8e7eec3491",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "evo_g1_robust_shock_db8e7eec3491",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward close-to-close log return",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "EWMA(r[i]^2, lambda=.94), initialized at first finite r^2 and updated through i=t",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "ewma_variance_094",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "ewma_variance_094",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "mean(r[t-19:t]^2)",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "realized_variance_20",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "realized_variance_20",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "mean(r[t-4:t]^2)",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "realized_variance_5",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "realized_variance_5",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "availability": "assumed / unverified unless feature disabled",
+      "formula": "population_std(r[t-19:t]^2)",
+      "from": "market_prices.close",
+      "past_lookback_native_rows": 20,
+      "to": "volatility_of_variance_20",
+      "type": "transforms_from"
+    },
+    {
+      "does_not_materialize_target": true,
+      "from": "volatility_of_variance_20",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "to": "target:forward cumulative realized variance",
+      "type": "was_tested_or_proposed_for"
+    },
+    {
+      "from": "market_prices.close",
+      "risk": "positive shift / overlapping labels; target must remain future relative to origin; not queried",
+      "to": "future_target_labels",
+      "type": "future_close_to_close_return_or_RV_definition_only"
+    },
+    {
+      "from": "quant_daily_features.gold_close",
+      "risk": "positive shift / overlapping labels; target must remain future relative to origin; not queried",
+      "to": "future_target_labels",
+      "type": "future_close_to_close_return_or_RV_definition_only"
+    },
+    {
+      "from": "global_transform_fit",
+      "risk": "imputation/scaling/winsorization/PCA/regime fits must be training-fold-local",
+      "to": "return_autocorr_20",
+      "type": "prohibited_fit_path"
+    }
+  ],
+  "explicit_risks": [
+    "same-date cross-source derived panel may be timing-contaminated",
+    "quant_daily_features and view_gold_eda_daily are derived, not independent samples",
+    "observation date and ingested_at do not establish availability or commit time",
+    "future target definitions must not be materialized during Phase27"
+  ],
+  "nodes": [
+    {
+      "empirical_source": "PostgreSQL",
+      "id": "market_prices",
+      "timing": "trade_date labels; completion/available_at/revisions unverified",
+      "type": "source_table"
+    },
+    {
+      "id": "market_prices.open",
+      "table": "market_prices",
+      "timing_status": "observation label or provenance proxy; not authenticated availability",
+      "type": "source_field"
+    },
+    {
+      "id": "market_prices.high",
+      "table": "market_prices",
+      "timing_status": "observation label or provenance proxy; not authenticated availability",
+      "type": "source_field"
+    },
+    {
+      "id": "market_prices.low",
+      "table": "market_prices",
+      "timing_status": "observation label or provenance proxy; not authenticated availability",
+      "type": "source_field"
+    },
+    {
+      "id": "market_prices.close",
+      "table": "market_prices",
+      "timing_status": "observation label or provenance proxy; not authenticated availability",
+      "type": "source_field"
+    },
+    {
+      "id": "market_prices.trade_date",
+      "table": "market_prices",
+      "timing_status": "observation label or provenance proxy; not authenticated availability",
+      "type": "source_field"
+    },
+    {
+      "id": "market_prices.source",
+      "table": "market_prices",
+      "timing_status": "observation label or provenance proxy; not authenticated availability",
+      "type": "source_field"
+    },
+    {
+      "id": "market_prices.source_timestamp_th",
+      "table": "market_prices",
+      "timing_status": "observation label or provenance proxy; not authenticated availability",
+      "type": "source_field"
+    },
+    {
+      "id": "market_prices.ingested_at",
+      "table": "market_prices",
+      "timing_status": "observation label or provenance proxy; not authenticated availability",
+      "type": "source_field"
+    },
+    {
+      "empirical_source": "PostgreSQL",
+      "id": "macro_indicators",
+      "timing": "obs_date only; release/vintage clocks not available",
+      "type": "source_table"
+    },
+    {
+      "id": "macro_indicators.series_id",
+      "table": "macro_indicators",
+      "timing_status": "release/available/vintage not authenticated",
+      "type": "source_field"
+    },
+    {
+      "id": "macro_indicators.obs_date",
+      "table": "macro_indicators",
+      "timing_status": "release/available/vintage not authenticated",
+      "type": "source_field"
+    },
+    {
+      "id": "macro_indicators.value",
+      "table": "macro_indicators",
+      "timing_status": "release/available/vintage not authenticated",
+      "type": "source_field"
+    },
+    {
+      "id": "macro_indicators.source",
+      "table": "macro_indicators",
+      "timing_status": "release/available/vintage not authenticated",
+      "type": "source_field"
+    },
+    {
+      "id": "macro_indicators.ingested_at",
+      "table": "macro_indicators",
+      "timing_status": "release/available/vintage not authenticated",
+      "type": "source_field"
+    },
+    {
+      "empirical_source": "PostgreSQL",
+      "id": "cot_positioning",
+      "timing": "report_date only; publication/revision clocks not available",
+      "type": "source_table"
+    },
+    {
+      "id": "cot_positioning.commodity",
+      "table": "cot_positioning",
+      "timing_status": "publication/available/vintage not authenticated",
+      "type": "source_field"
+    },
+    {
+      "id": "cot_positioning.report_date",
+      "table": "cot_positioning",
+      "timing_status": "publication/available/vintage not authenticated",
+      "type": "source_field"
+    },
+    {
+      "id": "cot_positioning.open_interest",
+      "table": "cot_positioning",
+      "timing_status": "publication/available/vintage not authenticated",
+      "type": "source_field"
+    },
+    {
+      "id": "cot_positioning.net_speculative_position",
+      "table": "cot_positioning",
+      "timing_status": "publication/available/vintage not authenticated",
+      "type": "source_field"
+    },
+    {
+      "id": "cot_positioning.source",
+      "table": "cot_positioning",
+      "timing_status": "publication/available/vintage not authenticated",
+      "type": "source_field"
+    },
+    {
+      "id": "cot_positioning.ingested_at",
+      "table": "cot_positioning",
+      "timing_status": "publication/available/vintage not authenticated",
+      "type": "source_field"
+    },
+    {
+      "empirical_source": "derived from market/macro feeds",
+      "id": "quant_daily_features",
+      "risk": "carry/as-of aligned wide table; dates can mix source sessions; not independent sample and not PIT authenticated",
+      "type": "derived_table"
+    },
+    {
+      "id": "view_gold_eda_daily",
+      "risk": "view of derived wide table; duplicate lineage, not independent observations",
+      "type": "derived_view"
+    },
+    {
+      "formula": "(decision_time_t - decision_time_{t-1}) in calendar days",
+      "id": "elapsed_calendar_days_since_prior_bar",
+      "identity_sha256": "e80e5d9d59f344a6f9df4b52bc84be0752809121ce93015828a11eda6a52cf38",
+      "status": "implementation_only_unverified_or_disabled",
+      "type": "derived_feature"
+    },
+    {
+      "computed": false,
+      "horizons": [],
+      "id": "target:candidate target not frozen",
+      "type": "target_contract_reference"
+    },
+    {
+      "formula": "cos(2*pi*UTC-index-weekday/7)",
+      "id": "weekday_cos",
+      "identity_sha256": "ce433b370f503fb3977cfc3460495d3cbc096eeb774322f5db4e1cb3afa5b757",
+      "status": "implementation_only_unverified_or_disabled",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "sin(2*pi*UTC-index-weekday/7)",
+      "id": "weekday_sin",
+      "identity_sha256": "16a404e6a556c69f0051022959db54b414c3afbdb1c9ba9265d70eadafb1dd33",
+      "status": "implementation_only_unverified_or_disabled",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "latest available COT vintage change as of decision_time",
+      "id": "cot_vintage_change",
+      "identity_sha256": "d13e67bf0bd7a7910bed52f313916eb177e91436c7541354e7220bc170c6ec57",
+      "status": "implementation_only_unverified_or_disabled",
+      "type": "derived_feature"
+    },
+    {
+      "id": "cot_positioning.report_period",
+      "table": "cot_positioning",
+      "timing_status": "source clock unverified",
+      "type": "source_field"
+    },
+    {
+      "id": "macro_indicators.available_at",
+      "table": "macro_indicators",
+      "timing_status": "source clock unverified",
+      "type": "source_field"
+    },
+    {
+      "id": "macro_indicators.vintage_id",
+      "table": "macro_indicators",
+      "timing_status": "source clock unverified",
+      "type": "source_field"
+    },
+    {
+      "id": "cot_positioning.position",
+      "table": "cot_positioning",
+      "timing_status": "source clock unverified",
+      "type": "source_field"
+    },
+    {
+      "formula": "asset_A_return_t-1 - asset_B_return_t-1",
+      "id": "cross_asset_return_spread",
+      "identity_sha256": "6e08f14647f8833331c0fdba11d9715630d30d9e1dec8929c7513564f80794c8",
+      "status": "implementation_only_unverified_or_disabled",
+      "type": "derived_feature"
+    },
+    {
+      "id": "market_prices.close_A",
+      "table": "market_prices",
+      "timing_status": "source clock unverified",
+      "type": "source_field"
+    },
+    {
+      "id": "market_prices.close_B",
+      "table": "market_prices",
+      "timing_status": "source clock unverified",
+      "type": "source_field"
+    },
+    {
+      "id": "market_prices.available_at_A",
+      "table": "market_prices",
+      "timing_status": "source clock unverified",
+      "type": "source_field"
+    },
+    {
+      "id": "market_prices.available_at_B",
+      "table": "market_prices",
+      "timing_status": "source clock unverified",
+      "type": "source_field"
+    },
+    {
+      "formula": "vix_log_return_lag_1 * realized_volatility_20",
+      "id": "evo_g1_interaction_product_3e5abbabeb46",
+      "identity_sha256": "cf85b4c2e789e58cb86418b4796190d09f164e26ee590831f8bee6ddac369b4d",
+      "status": "not_selected_clock_uncertain",
+      "type": "derived_feature"
+    },
+    {
+      "computed": false,
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "id": "target:forward XAU return / realized volatility",
+      "type": "target_contract_reference"
+    },
+    {
+      "formula": "vix_log_return_lag_3 * realized_volatility_20",
+      "id": "evo_g1_interaction_product_44d9159d2695",
+      "identity_sha256": "3fb75ef60240d89059bb2ccc25aca013c783a9473d3d171888cb9f0f5b7cd90c",
+      "status": "not_selected_clock_uncertain",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "vix_log_return_lag_2 * realized_volatility_20",
+      "id": "evo_g1_interaction_product_a479a4a475ae",
+      "identity_sha256": "11a71f1d0c3fb107917cabf78739c7dcbf173be971a5ac85000a6561a219afee",
+      "status": "not_selected_clock_uncertain",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "source_log_return at strict-prior source-native lag 1",
+      "id": "vix_log_return_lag_1",
+      "identity_sha256": "5ab87331375b4c744502608555f3492f5cb50faa4b686c55b39bd8571e042c0b",
+      "status": "not_selected_clock_uncertain",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "source_log_return at strict-prior source-native lag 2",
+      "id": "vix_log_return_lag_2",
+      "identity_sha256": "50e7b2902044cd8a853829a84acddf1bc1e214091ea182f1142096ebaba7771c",
+      "status": "not_selected_clock_uncertain",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "source_log_return at strict-prior source-native lag 3",
+      "id": "vix_log_return_lag_3",
+      "identity_sha256": "73d1294b59cdb3f501815b66d8fa5e54d5bbbd4c11f6cd825e06c2268e871204",
+      "status": "not_selected_clock_uncertain",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "sum(r_i^2 for r_i<0, i=t-19..t) / sum(r_i^2, i=t-19..t)",
+      "id": "downside_share20",
+      "identity_sha256": "5f4df7fd0682f520294f162cc60053887bd16cd95b2bf1fc62f3552cbeb11120",
+      "status": "inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "computed": false,
+      "horizons": [
+        5
+      ],
+      "id": "target:binary future high-risk state over next 5 observations",
+      "type": "target_contract_reference"
+    },
+    {
+      "formula": "max(-b_t,0)*q_t",
+      "id": "downside_body_range",
+      "identity_sha256": "65d4adb0523d4ad2a9c733fb01d2562a5e733738564f027fd36dc6594c8c4200",
+      "status": "tested_negative_no_continuation",
+      "type": "derived_feature"
+    },
+    {
+      "id": "market_prices.XAUUSD.open",
+      "table": "market_prices",
+      "timing_status": "source clock unverified",
+      "type": "source_field"
+    },
+    {
+      "id": "market_prices.XAUUSD.high",
+      "table": "market_prices",
+      "timing_status": "source clock unverified",
+      "type": "source_field"
+    },
+    {
+      "id": "market_prices.XAUUSD.low",
+      "table": "market_prices",
+      "timing_status": "source clock unverified",
+      "type": "source_field"
+    },
+    {
+      "computed": false,
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "id": "target:forward cumulative realized variance",
+      "type": "target_contract_reference"
+    },
+    {
+      "formula": "mean(downside_body_range[t-4:t])",
+      "id": "downside_body_range_mean5",
+      "identity_sha256": "d9cef9c75eb30a7c347b60f3a40e00ff406e15795026e399157f3f7a8c198791",
+      "status": "generated_not_empirically_scored",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "sum(downside_body_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "id": "downside_body_range_share5",
+      "identity_sha256": "7d5079d35d9bb911199afbd6d80f0ecd77968dad578ad53f077fb6a520763608",
+      "status": "generated_not_empirically_scored",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "max(-g_t,0)*q_t",
+      "id": "downside_gap_range",
+      "identity_sha256": "1b727cd5dacd8d3da000f6c353f3970d131e4dc7a9c439880f0d4fcfa8dbae25",
+      "status": "tested_negative_no_continuation",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "mean(downside_gap_range[t-4:t])",
+      "id": "downside_gap_range_mean5",
+      "identity_sha256": "6306085e56c00dc1f897d5b094e48a919a02b6304a5f3d7de09fa0e4d7b6f4e0",
+      "status": "generated_not_empirically_scored",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "sum(downside_gap_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "id": "downside_gap_range_share5",
+      "identity_sha256": "2d9e176677e13ef4c545081c69a3093bfc3e3424ca0f078265caf4825e5b209b",
+      "status": "generated_not_empirically_scored",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "max(-g_t,0)^2",
+      "id": "downside_gap_sq",
+      "identity_sha256": "7cf9d543a4f2aaadcc1bc3bdf0e5e74a36f779296520683d937b635fa20e0e29",
+      "status": "tested_negative_no_continuation",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "mean(downside_gap_sq[t-4:t])",
+      "id": "downside_gap_sq_mean5",
+      "identity_sha256": "19653dc4bb95e385a388e4acbd388e02aaa38d9ccb8d171e173d37e96c122c08",
+      "status": "generated_not_empirically_scored",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "sum(downside_gap_sq[t-4:t])/(sum(r^2[t-4:t])+epsilon)",
+      "id": "downside_gap_sq_share5",
+      "identity_sha256": "b00b2e572fc5bf976b05b7b9f632fea29d9d9e4352b1205092d25a41111ed084",
+      "status": "generated_not_empirically_scored",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "latest first-release macro vintage available by decision_time",
+      "id": "macro_release_value",
+      "identity_sha256": "c3541abf1c8c94bd7c6a7ac9a6c127e08e8c88805912f24327c08151185ede25",
+      "status": "implementation_only_unverified_or_disabled",
+      "type": "derived_feature"
+    },
+    {
+      "id": "macro_indicators.release_time",
+      "table": "macro_indicators",
+      "timing_status": "source clock unverified",
+      "type": "source_field"
+    },
+    {
+      "formula": "log(close_t / close_t-20) / sqrt(mean(r_i^2, i=t-59..t)); r_i=log(close_i/close_i-1)",
+      "id": "evo_g1_normalized_momentum_76e143d640ba",
+      "identity_sha256": "594fb7c08073920c2760521cbe3c6b6b2e3ab9498049dff7148045172ce645a4",
+      "status": "redundant_or_pruned",
+      "type": "derived_feature"
+    },
+    {
+      "computed": false,
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "id": "target:forward close-to-close log return",
+      "type": "target_contract_reference"
+    },
+    {
+      "formula": "log(close_t / close_t-10) / sqrt(mean(r_i^2, i=t-39..t)); r_i=log(close_i/close_i-1)",
+      "id": "evo_g1_normalized_momentum_92eaa534691a",
+      "identity_sha256": "b96184f742daae61e1811da083374ad783af11c48d31cd8932dd13ffbcb2895e",
+      "status": "inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "log(close_t / close_t-5) / sqrt(mean(r_i^2, i=t-19..t)); r_i=log(close_i/close_i-1)",
+      "id": "evo_g1_normalized_momentum_bfcab62b2ef7",
+      "identity_sha256": "04c3c8c9f2c74a283f9d84af135ed19b1dbd72f423a25b47283a9974c66809c4",
+      "status": "redundant_or_pruned",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "log(close[t-1] / open[t-1])",
+      "id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "identity_sha256": "668513b11487c58e8b5567e4dc94d70e6c77cf11e12e170df7bba8b360e967b2",
+      "status": "inconclusive_or_redundant",
+      "type": "derived_feature"
+    },
+    {
+      "computed": false,
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "id": "target:forward close-to-close return",
+      "type": "target_contract_reference"
+    },
+    {
+      "computed": false,
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "id": "target:forward realized volatility",
+      "type": "target_contract_reference"
+    },
+    {
+      "formula": "sqrt(mean(log(high[i]/low[i])**2, i=t-20..t-1)/(4*ln(2)))",
+      "id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "identity_sha256": "8f86018354f1aadbec68f3117fece1571955eb624e7bc41e6e1983a745817edd",
+      "status": "inconclusive_or_redundant",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "0.5*log(H[t]/L[t])^2-(2*log(2)-1)*log(C[t]/O[t])^2",
+      "id": "garman_klass_variance",
+      "identity_sha256": "aae4e34b7b830375f2e2a34a785674552bc18304f9dac385863294036ef43530",
+      "status": "tested_in_model_panel_no_individual_selection",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "log(C[t]/O[t])",
+      "id": "log_body",
+      "identity_sha256": "ac7fb3f8e5f95f8adb2241f733382a611577678000793a10befbba602f764659",
+      "status": "tested_in_model_panel_no_individual_selection",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "log(O[t]/C[t-1])",
+      "id": "log_gap",
+      "identity_sha256": "e9e657462da349b667ceec9ac8d729f51054980507234615c4abf2d99b9df125",
+      "status": "tested_in_model_panel_no_individual_selection",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "log(H[t]/L[t])",
+      "id": "log_range",
+      "identity_sha256": "33d26b8c2527054f78749d89784f1ccb01b78a2ad76744f4c63725d151f77876",
+      "status": "tested_in_model_panel_no_individual_selection",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "log(H[t]/L[t])^2/(4*log(2))",
+      "id": "parkinson_variance",
+      "identity_sha256": "d8548fe140a2ddb244865733c7af94ed705049f9fc8caa5a3d1d3520d32bac63",
+      "status": "tested_in_model_panel_no_individual_selection",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "log(H[t]/C[t])*log(H[t]/O[t])+log(L[t]/C[t])*log(L[t]/O[t])",
+      "id": "rogers_satchell_variance",
+      "identity_sha256": "9fac737149f924fc60051291ac3f33667e39c0a175a829b8ae82e8bddf15fc28",
+      "status": "tested_in_model_panel_no_individual_selection",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "Pearson correlation of adjacent returns within the 20 strictly prior log returns (19 adjacent pairs)",
+      "id": "return_autocorr_20",
+      "identity_sha256": "f4128793fdf0e449fe2fa7a719e910702eaa5ab7d049fe4c1c3ecf0c9dd592b7",
+      "status": "tested_inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "quantile(abs(log_return_1), 0.95, trailing 60)",
+      "id": "absolute_return_q95_60",
+      "identity_sha256": "72e6c7110b029bdc3679f310ae3610cfe733313a6eaaec67ce42ae393526e1cc",
+      "status": "tested_inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "sqrt(mean(min(log_return_1, 0)^2, trailing 20))",
+      "id": "downside_semivolatility_20",
+      "identity_sha256": "42795b20499c7bd9b234b50bad99dfaa563fc6c7d06f6c0015638923f6c4a5f4",
+      "status": "tested_inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "close_t / max(close[t-19:t]) - 1",
+      "id": "drawdown_20",
+      "identity_sha256": "2131eb169a1aa7522dff397112dcc12f0383379f2bdabf0312a20076926ba2e6",
+      "status": "tested_inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "log(close_t / close_{t-1})",
+      "id": "log_return_1",
+      "identity_sha256": "54834088daf5554f0a2a117896c65aae2aa71e49b4387f978c84bdde270734e5",
+      "status": "tested_inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "log(close_t / close_{t-5})",
+      "id": "log_return_5",
+      "identity_sha256": "9f76c4e8ab0ef8b4d4bae0db01d6d62c26d66e434d82c0edd777f4ddab1ec448",
+      "status": "tested_inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "close_t / close_{t-20} - 1",
+      "id": "momentum_20",
+      "identity_sha256": "5ba8191a56963e217d1f6392f4e89f83852ec35380f5674b73fce4e6e9c067da",
+      "status": "tested_inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "sqrt(sum(log_return_1^2, trailing 20))",
+      "id": "realized_volatility_20",
+      "identity_sha256": "7085ab41d6ab4875338a5cd99fe5acf492dbff1428325c3051c3e4d83cfc2086",
+      "status": "tested_inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "lag-1 autocorrelation of log_return_1 over trailing 60 returns [t-59:t]",
+      "id": "return_autocorrelation_1_60",
+      "identity_sha256": "b4dbdbdcd271873f0d994859eb5ad6f73f189e6099bcc5e47860e20afee7fd53",
+      "status": "tested_inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "Fisher excess kurtosis(log_return_1, trailing 60)",
+      "id": "return_excess_kurtosis_60",
+      "identity_sha256": "0df4ef79ca488a3bcf9735677913ce1602b469dd664e15d6f2312dd4b81f77a3",
+      "status": "tested_inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "sample_skew(log_return_1, trailing 60)",
+      "id": "return_skew_60",
+      "identity_sha256": "5008b8dc78c391e97197a7968bf2324ed4046793c87c5d355d8eab7633963b63",
+      "status": "tested_inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "(log_return_1_t - trailing_mean_20) / trailing_std_20",
+      "id": "return_zscore_20",
+      "identity_sha256": "9e9d92352c53680fa40a45f627372087ffda07dcf9efd218c6fa9c008abdabf8",
+      "status": "tested_inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "close_t / mean(close[t-19:t]) - 1",
+      "id": "sma_gap_20",
+      "identity_sha256": "e367ba71b57edf5e25d032dec3cba3e54bee543dc4c528fb8776009c216370ec",
+      "status": "tested_inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "var(sum(log_return_1 over 5), trailing 60) / (5 * var(log_return_1, trailing 60))",
+      "id": "variance_ratio_5_60",
+      "identity_sha256": "012439c7a87088d0cbada49b4d542fd97fbc5c7b2ca2368a1fe0b2f72cd4bfa6",
+      "status": "tested_inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "sqrt(mean(log_return_1^2, trailing 20)) / sqrt(mean(log_return_1^2, trailing 60))",
+      "id": "volatility_regime_ratio_20_60",
+      "identity_sha256": "7b22a1683e971f049230be5353423405d54e1feb54ac0989a349388c9d49cc87",
+      "status": "tested_inconclusive",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "close_t / EMA_20(close)_t - 1",
+      "id": "ema_gap_20",
+      "identity_sha256": "4415188b422afdab4f3abf4a2790c7e45477690c5e1d12be1a637bd78f7c9925",
+      "status": "implementation_only_unverified_or_disabled",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "sqrt(EWMA(log_return_1^2, span=20, adjust=False))",
+      "id": "ewma_volatility_20",
+      "identity_sha256": "bbbef05382bd96d2a1c14b319714c629d0c64c7bf19500db6295b638bc71406b",
+      "status": "implementation_only_unverified_or_disabled",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "(high_t - low_t) / close_t",
+      "id": "range_ratio",
+      "identity_sha256": "316f558663adfb51cff9b968eb8da81c66f2b7faab397bf81338856fd6f59e37",
+      "status": "implementation_only_unverified_or_disabled",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "abs(r[t])",
+      "id": "abs_return",
+      "identity_sha256": "312e3a7946d5ca6090f0e30013bf01678de1b55bb21a29381052026394c86400",
+      "status": "tested_in_model_panel_no_individual_selection",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "r[t]^2",
+      "id": "squared_return",
+      "identity_sha256": "095dd8e553600db9d685d4f4ca816a3b1fe73aac5a9cf263096a5de9239bcda6",
+      "status": "tested_in_model_panel_no_individual_selection",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "(r_t - median(r[t-40:t])) / (1.4826 * MAD(r[t-40:t]))",
+      "id": "evo_g1_robust_shock_1b51f8d59431",
+      "identity_sha256": "f66b13afb76d7ff0ff8d4fe33062a80060e7d4e1e04f318521b9fd871cc6e5fc",
+      "status": "redundant_or_pruned",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "(r_t - median(r[t-60:t])) / (1.4826 * MAD(r[t-60:t]))",
+      "id": "evo_g1_robust_shock_3e6653e38458",
+      "identity_sha256": "67fe55597ec35de855587ef09029af48405de72d2c5bb5a50101e9d374ea9abb",
+      "status": "redundant_or_pruned",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "(r_t - median(r[t-20:t])) / (1.4826 * MAD(r[t-20:t]))",
+      "id": "evo_g1_robust_shock_db8e7eec3491",
+      "identity_sha256": "1e3d662567a77ab5918823cdba01d9ef579d316ffae0f0179984531d996907e6",
+      "status": "redundant_or_pruned",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "EWMA(r[i]^2, lambda=.94), initialized at first finite r^2 and updated through i=t",
+      "id": "ewma_variance_094",
+      "identity_sha256": "b8408cdb484d814b51d8ae78c1cbc8160428365c8b4c569300ea26c79fd19817",
+      "status": "tested_in_model_panel_no_individual_selection",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "mean(r[t-19:t]^2)",
+      "id": "realized_variance_20",
+      "identity_sha256": "aed05c0d5226a14c253e4cc53157f777af8f8cbaabebdcf9ea3e53f061e22897",
+      "status": "tested_in_model_panel_no_individual_selection",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "mean(r[t-4:t]^2)",
+      "id": "realized_variance_5",
+      "identity_sha256": "70e33b95b93676bd1eb464ee37abc0bf3096fcabffce710d916b56105e15ac87",
+      "status": "tested_in_model_panel_no_individual_selection",
+      "type": "derived_feature"
+    },
+    {
+      "formula": "population_std(r[t-19:t]^2)",
+      "id": "volatility_of_variance_20",
+      "identity_sha256": "beddc4bd1f14e544681557525a569873cb6c143a8b327fcf8294f14f3a9973af",
+      "status": "tested_in_model_panel_no_individual_selection",
+      "type": "derived_feature"
+    },
+    {
+      "access": "not queried in Phase27",
+      "computed": false,
+      "id": "future_target_labels",
+      "type": "protected_target"
+    },
+    {
+      "id": "quant_daily_features.gold_close",
+      "table": "quant_daily_features",
+      "timing_status": "source clock unverified",
+      "type": "source_field"
+    },
+    {
+      "id": "global_transform_fit",
+      "status": "prohibited for future fold-based experiment",
+      "type": "leakage_risk"
+    }
+  ],
+  "schema_version": "phase27-lineage-graph-v1",
+  "source": "feature_inventory.json and active schema/code; no row-level values used"
+}

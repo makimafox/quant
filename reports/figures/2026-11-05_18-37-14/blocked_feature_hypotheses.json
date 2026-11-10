@@ -1,0 +1,71 @@
+[
+  {
+    "feature": "DFII10_change",
+    "formula": "DFII10[t] - DFII10[t-1]",
+    "input_columns": [
+      "series_id",
+      "value",
+      "obs_date"
+    ],
+    "window": "adjacent native weekday observations",
+    "source_frequency": "daily-like",
+    "rationale": "Real-yield changes are an economically motivated rates hypothesis.",
+    "eligibility": "BLOCKED: release time, historical vintage, and availability are absent",
+    "oos_evidence": null
+  },
+  {
+    "feature": "DFF_change",
+    "formula": "DFF[t] - DFF[t-1]",
+    "input_columns": [
+      "series_id",
+      "value",
+      "obs_date"
+    ],
+    "window": "adjacent native calendar observations",
+    "source_frequency": "daily-like",
+    "rationale": "Policy-rate changes are a candidate macro state variable.",
+    "eligibility": "BLOCKED: release time, historical vintage, and availability are absent",
+    "oos_evidence": null
+  },
+  {
+    "feature": "CPIAUCSL_pct_change",
+    "formula": "CPI[t] / CPI[t-1] - 1",
+    "input_columns": [
+      "series_id",
+      "value",
+      "obs_date"
+    ],
+    "window": "adjacent monthly observations",
+    "source_frequency": "monthly-like",
+    "rationale": "Monthly inflation change is a candidate macro state variable.",
+    "eligibility": "BLOCKED: publication timestamps/vintages are absent; reference month is not release time",
+    "oos_evidence": null
+  },
+  {
+    "feature": "COT_net_position_change",
+    "formula": "net_speculative_position[t] - net_speculative_position[t-1]",
+    "input_columns": [
+      "net_speculative_position",
+      "report_date"
+    ],
+    "window": "adjacent weekly reports",
+    "source_frequency": "weekly-like",
+    "rationale": "Position changes may proxy speculative positioning changes.",
+    "eligibility": "BLOCKED: historical CFTC release timestamps and availability are absent",
+    "oos_evidence": null
+  },
+  {
+    "feature": "COT_net_position_share",
+    "formula": "net_speculative_position / open_interest",
+    "input_columns": [
+      "net_speculative_position",
+      "open_interest",
+      "report_date"
+    ],
+    "window": "weekly report",
+    "source_frequency": "weekly-like",
+    "rationale": "Denominator-normalized positioning may improve comparability over time.",
+    "eligibility": "BLOCKED: historical CFTC release timestamps and availability are absent",
+    "oos_evidence": null
+  }
+]

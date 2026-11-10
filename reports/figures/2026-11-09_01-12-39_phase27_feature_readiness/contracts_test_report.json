@@ -1,0 +1,130 @@
+{
+  "schema_version": "phase27-contract-test-report-v1",
+  "run_id": "2026-11-09_01-12-39_phase27_feature_readiness",
+  "classification": "software_contract_verification_only; synthetic_and_in_memory_fixtures; no empirical scoring",
+  "focused_tests": {
+    "command": "PYTHONPATH=src ./.venv/bin/python; unittest TestLoader.discover for the four listed tests/eda modules",
+    "modules": [
+      "tests/eda/test_multisource_features.py",
+      "tests/eda/test_feature_registry.py",
+      "tests/eda/test_target_diagnostics.py",
+      "tests/eda/test_phase12_foundations.py"
+    ],
+    "tests_run": 40,
+    "passed": 40,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "observed_result": "Ran 40 tests in 1.047s; OK"
+  },
+  "verified_scenarios": [
+    {
+      "area": "feature causality and numeric behavior",
+      "evidence": "test_feature_registry.py",
+      "cases": [
+        "hand-calculated one- and multi-period return, trend, volatility, skew, kurtosis, tail and serial features",
+        "future perturbation leaves earlier features unchanged",
+        "nonpositive close and unsorted indexes rejected",
+        "warmup and zero-variance behavior preserved",
+        "descriptive timestamp features labeled; source-dependent range disabled"
+      ],
+      "result": "PASS"
+    },
+    {
+      "area": "target alignment and chronology",
+      "evidence": "test_target_diagnostics.py; test_phase12_foundations.py",
+      "cases": [
+        "forward horizons aligned to origin with missing trailing targets",
+        "future variance target boundary and squared-volatility equivalence",
+        "invalid horizons, values, duplicate keys and chronology rejected",
+        "future-price perturbation does not relabel an earlier volatility regime",
+        "cross-market data remain descriptive absent alignment evidence"
+      ],
+      "result": "PASS"
+    },
+    {
+      "area": "cross-source VIX feature provenance and strict-prior guard",
+      "evidence": "test_multisource_features.py",
+      "cases": [
+        "future VIX perturbation cannot change earlier feature values",
+        "warmup and unavailable VIX observations remain missing",
+        "same-time/non-strict-prior scenario and invalid provenance rejected",
+        "missing source observation date for a matched return rejected",
+        "malformed matched source return rejected"
+      ],
+      "result": "PASS"
+    },
+    {
+      "area": "chronological split, purge and train-only transform controls",
+      "evidence": "test_phase12_foundations.py; test_phase10_evaluation.py; test_phase19_1_training.py; test_chronological_validation.py",
+      "cases": [
+        "closed target intervals purged at split boundaries",
+        "fold-local fits and baselines use training data only",
+        "fallback regime threshold uses only supplied training rows",
+        "invalid or misaligned targets fail closed"
+      ],
+      "result": "PASS; additional referenced cases ran in the full repository suite"
+    },
+    {
+      "area": "ledger contract and immutable history protection",
+      "evidence": "test_phase23_comprehensive.py; test_multi_asset_ledger.py; test_multi_asset_forward_workflow.py; test_forward_workflow.py",
+      "cases": [
+        "ledger audit opens read-only and checks the hash chain",
+        "absent Phase24 ledger status does not create a file",
+        "unknown completion clock blocks commit",
+        "target remains pending without post-commit observations",
+        "prefix revision invalidates without scoring"
+      ],
+      "result": "PASS; tests use isolated temporary ledgers"
+    }
+  ],
+  "artifact_contract_checks": {
+    "result": "PASS",
+    "feature_inventory_json_csv_rows": 60,
+    "feature_contracts": 60,
+    "complete_contract_sha256_verified": 60,
+    "historical_dedup_mappings": 94,
+    "unmapped_historical_definitions": 0,
+    "lineage_graph_nodes": 106,
+    "lineage_graph_edges": 194,
+    "lineage_endpoints_valid": true,
+    "readiness_matrix_rows": 595,
+    "experiment_ready_rows": 6,
+    "predictively_validated_rows": 0,
+    "json_artifacts_parse": true
+  },
+  "repository_suite": {
+    "command": "PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests -q",
+    "tests_run": 523,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "observed_result": "Ran 523 tests in 52.971s; OK (skipped=1)",
+    "scope_note": "The skipped provider integration test is not evidence of external source availability or source rights."
+  },
+  "static_checks": [
+    {
+      "command": "PYTHONPATH=src ./.venv/bin/python -m compileall -q src/quant",
+      "result": "PASS"
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    }
+  ],
+  "data_and_research_safety": {
+    "postgresql_access": "aggregate/schema inventory only in REPEATABLE READ, READ ONLY snapshot 774:774:; no raw rows persisted",
+    "target_labels_or_qlike_computed_in_phase27": false,
+    "model_fit_or_feature_search_in_phase27": false,
+    "phase21_or_phase24_ledger_mutation": false,
+    "synthetic_use": "software contract tests only",
+    "phase21_ledger_sha256_checked_read_only": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72",
+    "phase24_ledger": "absent; no ledger was created"
+  },
+  "limitations": [
+    "These tests establish software invariants, not predictive validity or Verified PIT.",
+    "The fixed Phase28 candidate has not been executed or fit.",
+    "Registry entries weekday_sin/cos, range_ratio and recursive EMA/EWMA states remain disabled or readiness-gated; they are excluded from the fixed candidate panel.",
+    "Source completion, provider availability, publication/vintage and revision clocks remain unverified."
+  ]
+}

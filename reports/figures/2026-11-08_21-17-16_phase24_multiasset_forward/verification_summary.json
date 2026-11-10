@@ -1,0 +1,77 @@
+{
+  "acceptance_regressions": [
+    "DST-aware timezone labels remain distinct identity hashes",
+    "mixed source intervals fail closed",
+    "same-date target observations are rejected",
+    "missing later native bars remain PENDING without scoring"
+  ],
+  "determinism": "isolated synthetic fixture replay produced identical core ledger hashes (regression test passed)",
+  "final_report": {
+    "path": "EDA/Final_Report/Phase24_Multi_Asset_Forward_Ledger.md",
+    "sha256": "e26bee4d6e5c8a5a48923acaa884a735049c43361590a3470faf3b6b89184713",
+    "size_bytes": 7833
+  },
+  "focused_tests": {
+    "command": "PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests/eda -p 'test_multi_asset_*.py' -q",
+    "failed": 0,
+    "passed": 35
+  },
+  "full_repository_tests": {
+    "command": "PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests -q",
+    "failed": 0,
+    "passed": 492,
+    "runtime_seconds": 53.262,
+    "skipped": 1
+  },
+  "future_target_labels_read_by_forecast": false,
+  "other_checks": {
+    "cli_help": "PASS",
+    "compileall": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "phase21_legacy_audit": {
+    "baseline_chain_head_sha256": "289edc7321db52a1bea2c53cfc97596ab27bc807f21d07ee82e70218547cfa63",
+    "baseline_sha256": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72",
+    "bytes_unchanged": true,
+    "chain_head_sha256": "289edc7321db52a1bea2c53cfc97596ab27bc807f21d07ee82e70218547cfa63",
+    "chain_valid": true,
+    "event_count": 3,
+    "file_path": "reports/figures/2026-11-08_18-42-00_xauusd_phase21_forward/forecast_ledger.sqlite",
+    "forecast_count": 3,
+    "latest_status_counts": {
+      "INVALIDATED": 0,
+      "MATURED": 0,
+      "PENDING": 3,
+      "SCORED": 0
+    },
+    "read_mode": "immutable SQLite URI, mode=ro; query_only=ON",
+    "record_count": 6,
+    "sha256": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72",
+    "size_bytes": 98304,
+    "sqlite_integrity_check": "ok"
+  },
+  "phase24_ledger_created": false,
+  "protocol_checksum_valid": true,
+  "run_manifests": [
+    {
+      "artifact_count": 5,
+      "run_directory": "reports/figures/2026-11-08_21-16-04_phase24_multiasset_forward",
+      "valid": true
+    },
+    {
+      "artifact_count": 3,
+      "run_directory": "reports/figures/2026-11-08_21-16-04_phase24_multiasset_forward_01",
+      "valid": true
+    },
+    {
+      "artifact_count": 4,
+      "run_directory": "reports/figures/2026-11-08_21-16-05_phase24_multiasset_forward",
+      "valid": true
+    },
+    {
+      "artifact_count": 4,
+      "run_directory": "reports/figures/2026-11-08_21-16-05_phase24_multiasset_forward_01",
+      "valid": true
+    }
+  ]
+}

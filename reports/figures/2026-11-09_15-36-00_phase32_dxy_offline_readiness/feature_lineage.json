@@ -1,0 +1,73 @@
+{
+  "causality_boundary": "Feature rows at t depend only on close rows <=t\u22121. Target starts at return t+1 and ends t+h. No cross-asset or publication-clock inputs.",
+  "edges": [
+    {
+      "field": "close",
+      "from": "postgresql.public.market_prices",
+      "to": "market_prices.close"
+    },
+    {
+      "dependency": "adjacent rows",
+      "from": "market_prices.close",
+      "to": "dxy_log_return"
+    },
+    {
+      "dependency": "returns end at t\u22121",
+      "from": "dxy_log_return",
+      "to": "dxy_prior_close_panel_v1"
+    },
+    {
+      "dependency": "subsequent returns t+1..t+h",
+      "from": "dxy_log_return",
+      "to": "dxy_future_cumulative_variance"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "postgresql.public.market_prices",
+      "identity": "observed alias; provider instrument unverified",
+      "kind": "source_table",
+      "source_label": "yfinance",
+      "symbol": "DX-Y.NYB"
+    },
+    {
+      "id": "market_prices.close",
+      "keys": [
+        "symbol",
+        "trade_date"
+      ],
+      "kind": "observed_field",
+      "units": "stored close units unknown"
+    },
+    {
+      "formula": "ln(C[t]/C[t\u22121])",
+      "id": "dxy_log_return",
+      "kind": "derived_formula"
+    },
+    {
+      "feature_ids": [
+        "squared_return_lag1",
+        "realized_variance_5_lag1",
+        "realized_variance_20_lag1",
+        "volatility_of_variance_20_lag1"
+      ],
+      "id": "dxy_prior_close_panel_v1",
+      "kind": "feature_panel"
+    },
+    {
+      "formulas": [
+        "RV[t,1]=sum(r[t+j]^2,j=1..1)",
+        "RV[t,5]=sum(r[t+j]^2,j=1..5)",
+        "RV[t,20]=sum(r[t+j]^2,j=1..20)"
+      ],
+      "id": "dxy_future_cumulative_variance",
+      "kind": "target_family"
+    }
+  ],
+  "phase32_feature_or_target_values_constructed": false,
+  "schema_version": "phase32_feature_lineage_v1",
+  "source_files": [
+    "src/quant/eda/phase15_1_real_baseline.py",
+    "src/quant/eda/target_research.py"
+  ]
+}

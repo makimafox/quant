@@ -1,0 +1,175 @@
+{
+  "checks": {
+    "close_finite_positive": true,
+    "database_quant_warehouse": true,
+    "date_key_digest_matches": true,
+    "dates_unique_and_increasing": true,
+    "ohlc_valid": true,
+    "repeatable_read_read_only": true,
+    "row_count_matches": true,
+    "schema_exact_match": true
+  },
+  "database": "quant_warehouse",
+  "date_key_sha256": "db306fe4d60067d9d00f85968c5cdee9c90dbb904728ad79a90159cd5eb43bf1",
+  "first_date": "2016-11-07",
+  "gate_status": "GATE_B_PASS",
+  "independent_review": {
+    "date_key_sha256": "db306fe4d60067d9d00f85968c5cdee9c90dbb904728ad79a90159cd5eb43bf1",
+    "manifest_note": "16/17 Phase28.1 manifest file records verify; only EDA_MISSION.md differs because later checkpoint material was appended. Frozen protocol and empirical contract artifacts match.",
+    "ordered_close_sha256": "a8a294ea0cccd4942edf79500d23733c0ac144a45e457859df357c1fd8ffc534",
+    "raw_values_persisted": false,
+    "reviewer": "independent agent phase28_2_gate_b_independent",
+    "row_count": 2513,
+    "snapshot_id": "777:777:",
+    "targets_or_features_accessed": false,
+    "transaction": "REPEATABLE READ, READ ONLY",
+    "verdict": "GATE_B_PASS"
+  },
+  "last_date": "2026-11-05",
+  "limitations": [
+    "ordered close digest is newly frozen for this execution, not a Phase28.1 expected value",
+    "provider identity and historical PIT remain unverified",
+    "market values are retained only in process memory and not serialized"
+  ],
+  "model_fits": 0,
+  "ohlc_quality_aggregate": {
+    "incoherent_ohlc": 0,
+    "invalid_flag": 0,
+    "nonfinite_ohlc": 0,
+    "nonpositive_ohlc": 0,
+    "null_ohlc": 0,
+    "rows": 2513
+  },
+  "ordered_close_sha256": "a8a294ea0cccd4942edf79500d23733c0ac144a45e457859df357c1fd8ffc534",
+  "protocol_sha256": "a6bdecf41d55ce99dbeb06a177936fd8c785b846269469743a8179fc53b447ef",
+  "provenance_groups": [
+    {
+      "provider_symbol": "not_supplied",
+      "rows": 2513,
+      "source": "yfinance",
+      "source_exchange": "not_supplied",
+      "source_interval": "not_supplied"
+    }
+  ],
+  "provisional_gate_status": "GATE_B_PASS",
+  "qlike_computations": 0,
+  "raw_rows_persisted": false,
+  "row_count": 2513,
+  "schema_columns": [
+    [
+      1,
+      "trade_date",
+      "date",
+      "NO"
+    ],
+    [
+      2,
+      "symbol",
+      "character varying",
+      "NO"
+    ],
+    [
+      3,
+      "open",
+      "double precision",
+      "NO"
+    ],
+    [
+      4,
+      "high",
+      "double precision",
+      "NO"
+    ],
+    [
+      5,
+      "low",
+      "double precision",
+      "NO"
+    ],
+    [
+      6,
+      "close",
+      "double precision",
+      "NO"
+    ],
+    [
+      7,
+      "adj_close",
+      "double precision",
+      "NO"
+    ],
+    [
+      8,
+      "volume",
+      "bigint",
+      "NO"
+    ],
+    [
+      9,
+      "price_status",
+      "character varying",
+      "NO"
+    ],
+    [
+      10,
+      "ohlc_valid",
+      "boolean",
+      "NO"
+    ],
+    [
+      11,
+      "volume_status",
+      "character varying",
+      "NO"
+    ],
+    [
+      12,
+      "source",
+      "character varying",
+      "NO"
+    ],
+    [
+      13,
+      "source_timestamp_th",
+      "character varying",
+      "NO"
+    ],
+    [
+      14,
+      "ingested_at",
+      "character varying",
+      "NO"
+    ],
+    [
+      15,
+      "provider_timestamp_raw",
+      "character varying",
+      "NO"
+    ],
+    [
+      16,
+      "provider_symbol",
+      "character varying",
+      "NO"
+    ],
+    [
+      17,
+      "source_exchange",
+      "character varying",
+      "NO"
+    ],
+    [
+      18,
+      "source_interval",
+      "character varying",
+      "NO"
+    ]
+  ],
+  "schema_sha256_claimed": false,
+  "snapshot_id": "777:777:",
+  "symbol": "^GSPC",
+  "target_values_constructed_or_read": false,
+  "transaction_isolation": "repeatable read",
+  "transaction_read_only": "on",
+  "transaction_time": "2026-11-09 03:37:03.923722+00"
+}

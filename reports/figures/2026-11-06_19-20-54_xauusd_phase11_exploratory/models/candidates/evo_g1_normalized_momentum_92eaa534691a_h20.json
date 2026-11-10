@@ -1,0 +1,134 @@
+{
+  "candidate_gates": {
+    "at_least_1pct_better_than_parent_ridge": false,
+    "at_least_1pct_better_than_strongest_frozen_comparator": false,
+    "holm_adjusted_p_below_0_05": false,
+    "paired_block_interval_excludes_zero_vs_parent_and_best_baseline": false,
+    "positive_loss_improvement_in_at_least_2_of_3_folds": false
+  },
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "dataset_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+  "decision": "INCONCLUSIVE",
+  "feature_id": "evo_g1_normalized_momentum_92eaa534691a",
+  "fit_settings": "fold-local median imputation/scaling; alpha selected on inner chronological folds from [0.1, 1.0, 10.0]",
+  "fold_metrics": [
+    {
+      "candidate": {
+        "directional_accuracy": 0.3712121212121212,
+        "mae": 0.07136327658639849,
+        "n": 528,
+        "rmse": 0.09045326759904553
+      },
+      "feature_coverage": 1.0,
+      "feature_ic": {
+        "interpretation": "descriptive development-fold statistic; no inferential claim",
+        "n": 528,
+        "pearson_ic": -0.12650684323802505,
+        "rank_ic": -0.025104814334250856
+      },
+      "fold": 1,
+      "n": 528,
+      "parent_ridge": {
+        "directional_accuracy": 0.375,
+        "mae": 0.0714137701351207,
+        "n": 528,
+        "rmse": 0.09051827448430382
+      },
+      "selected_alpha": 10.0
+    },
+    {
+      "candidate": {
+        "directional_accuracy": 0.4629981024667932,
+        "mae": 0.03335627999374156,
+        "n": 527,
+        "rmse": 0.040822024163407536
+      },
+      "feature_coverage": 1.0,
+      "feature_ic": {
+        "interpretation": "descriptive development-fold statistic; no inferential claim",
+        "n": 527,
+        "pearson_ic": -0.18204079810040671,
+        "rank_ic": -0.16502291404168018
+      },
+      "fold": 2,
+      "n": 527,
+      "parent_ridge": {
+        "directional_accuracy": 0.4573055028462998,
+        "mae": 0.033063855827573506,
+        "n": 527,
+        "rmse": 0.040470656529368584
+      },
+      "selected_alpha": 10.0
+    },
+    {
+      "candidate": {
+        "directional_accuracy": 0.6129032258064516,
+        "mae": 0.031190208281193094,
+        "n": 527,
+        "rmse": 0.03784629500323762
+      },
+      "feature_coverage": 1.0,
+      "feature_ic": {
+        "interpretation": "descriptive development-fold statistic; no inferential claim",
+        "n": 527,
+        "pearson_ic": -0.16235027234112526,
+        "rank_ic": -0.13723967949857377
+      },
+      "fold": 3,
+      "n": 527,
+      "parent_ridge": {
+        "directional_accuracy": 0.6166982922201139,
+        "mae": 0.031153376983007033,
+        "n": 527,
+        "rmse": 0.03770715228201077
+      },
+      "selected_alpha": 10.0
+    }
+  ],
+  "holm_adjusted_p": 1.0,
+  "horizon": 20,
+  "limitations": [
+    "Development-only adaptive research; not independent confirmation.",
+    "Provider, bar completion, feature availability, revision history and license remain unauthenticated.",
+    "Overlapping forward labels reduce effective independent sample size.",
+    "Not validated and not for trading."
+  ],
+  "metrics": {
+    "candidate": {
+      "directional_accuracy": 0.4823008849557522,
+      "mae": 0.045319727786668124,
+      "n": 1582,
+      "rmse": 0.06134318260330774
+    },
+    "historical_mean": {
+      "directional_accuracy": 0.5006321112515802,
+      "mae": 0.030593639568212785,
+      "n": 1582,
+      "rmse": 0.039295130977159996
+    },
+    "parent_ridge": {
+      "directional_accuracy": 0.4829329962073325,
+      "mae": 0.045226897801845564,
+      "n": 1582,
+      "rmse": 0.061269040023621164
+    },
+    "persistence": {
+      "directional_accuracy": 0.47850821744627053,
+      "mae": 0.1367408390812921,
+      "n": 1582,
+      "rmse": 0.18593253011986524
+    },
+    "zero_return": {
+      "directional_accuracy": 0.0,
+      "mae": 0.030246879501848456,
+      "n": 1582,
+      "rmse": 0.03874812901956265
+    }
+  },
+  "model": "Ridge",
+  "protocol_sha256": "bb1a2a879bd42cf1c7f8093fe5528f53e93d9fed578a4eb4c3cfa67431fdcd80",
+  "schema_version": "1.0.0",
+  "status": "ADAPTIVE_EXPLORATORY",
+  "target_definition": "log(close[t+h] / close[t])",
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

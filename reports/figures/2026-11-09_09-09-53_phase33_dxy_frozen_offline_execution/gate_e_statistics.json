@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "gate": "E",
+  "status": "GATE_E_PASS_PROVISIONAL_PENDING_GATE_F",
+  "formula": "ln(max(f,1e-12))+y/max(f,1e-12)",
+  "floor": 1e-12,
+  "pair_key": [
+    "symbol",
+    "horizon",
+    "outer_fold",
+    "origin_trade_date",
+    "target_end_trade_date"
+  ],
+  "delta_definition": "ridge_qlike-ewma_qlike",
+  "horizon_summaries": {
+    "1": {
+      "matched_rows": 1246,
+      "ridge": -7.820261295022239,
+      "ewma": -9.896274551053619,
+      "delta": 2.076013256031379,
+      "bootstrap_upper_bound": 2.505058181742007,
+      "bootstrap_quantile": 0.9833333333333333,
+      "gate_horizon_pass": false,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 423,
+          "ridge_qlike": -6.6951507370657515,
+          "ewma_qlike": -9.510957534873212,
+          "mean_delta": 2.815806797807461
+        },
+        {
+          "fold": 2,
+          "n": 424,
+          "ridge_qlike": -8.265613583022612,
+          "ewma_qlike": -10.012697409784838,
+          "mean_delta": 1.747083826762228
+        },
+        {
+          "fold": 3,
+          "n": 399,
+          "ridge_qlike": -8.539791109316567,
+          "ewma_qlike": -10.181051006548039,
+          "mean_delta": 1.6412598972314725
+        }
+      ]
+    },
+    "5": {
+      "matched_rows": 1244,
+      "ridge": -8.17067360675034,
+      "ewma": -8.279259629138554,
+      "delta": 0.10858602238821445,
+      "bootstrap_upper_bound": 0.17519450904068326,
+      "bootstrap_quantile": 0.9833333333333333,
+      "gate_horizon_pass": false,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 422,
+          "ridge_qlike": -7.586099802130658,
+          "ewma_qlike": -7.897144749779131,
+          "mean_delta": 0.3110449476484736
+        },
+        {
+          "fold": 2,
+          "n": 423,
+          "ridge_qlike": -8.423867938328154,
+          "ewma_qlike": -8.42668572867755,
+          "mean_delta": 0.0028177903493944935
+        },
+        {
+          "fold": 3,
+          "n": 399,
+          "ridge_qlike": -8.520520582419739,
+          "ewma_qlike": -8.52710734589214,
+          "mean_delta": 0.006586763472403629
+        }
+      ]
+    },
+    "20": {
+      "matched_rows": 1237,
+      "ridge": -6.7962345407990865,
+      "ewma": -6.872050001207852,
+      "delta": 0.07581546040876538,
+      "bootstrap_upper_bound": 0.15041506679369546,
+      "bootstrap_quantile": 0.9833333333333333,
+      "gate_horizon_pass": false,
+      "folds": [
+        {
+          "fold": 1,
+          "n": 420,
+          "ridge_qlike": -6.210554705507359,
+          "ewma_qlike": -6.4921268393171125,
+          "mean_delta": 0.28157213380975393
+        },
+        {
+          "fold": 2,
+          "n": 421,
+          "ridge_qlike": -7.082244672431768,
+          "ewma_qlike": -7.057630709524353,
+          "mean_delta": -0.024613962907415275
+        },
+        {
+          "fold": 3,
+          "n": 396,
+          "ridge_qlike": -7.11334379687274,
+          "ewma_qlike": -7.077702147149427,
+          "mean_delta": -0.03564164972331323
+        }
+      ]
+    }
+  },
+  "joint_frozen_gate_pass": false,
+  "pooled_summaries_recomputed_from_saved_roundtrip_rows": true,
+  "bootstrap_recomputed_in_finalizer": false,
+  "source_result_file_sha256": "0cfce89a471e95618c82c2126f097fa37e337e705547e9742a285e92abaa21c8",
+  "paired_forecasts_sha256": "246ef4f05a00a32895e723e3ed7f615d73414c7fc34b006d119b2f7c4b028f3c",
+  "fold_metrics_sha256": "b8f6a640d15b34fa00b60a0bcfa3ea6fc9b9d3db70806e9416351afa488ba389",
+  "decision_pending_independent_gate_f": true,
+  "notes": [
+    "Finalizer performs only arithmetic means over already-saved row QLIKE/deltas. It does not invoke a scorer, refit models, regenerate forecasts, or rerun bootstrap.",
+    "Phase32 freezes bootstrap method/seed/count/pooling/quantile level; Phase33 records one concrete RNG stream order and NumPy linear quantile method. Independent Gate F must replay."
+  ]
+}

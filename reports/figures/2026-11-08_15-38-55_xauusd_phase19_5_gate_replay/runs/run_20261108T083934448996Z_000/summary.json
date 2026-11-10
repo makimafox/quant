@@ -1,0 +1,62 @@
+{
+  "candidate_forecast_rows_persisted": false,
+  "counts": {
+    "candidate_selected_outer_folds": 0,
+    "counting_units": {
+      "inner_evaluation": "one candidate\u00d7family\u00d7outer-fold invocation; 2 references\u00d72 inner folds=comparison count 4",
+      "inner_model_fit_call": "one sklearn estimator fit; 2 variants\u00d7configuration count\u00d72 inner folds",
+      "outer_model_fit_call": "one sklearn estimator fit for selected candidate or matched parent",
+      "outer_reference_comparison": "one candidate loss vector paired with parent or EWMA on one outer fold"
+    },
+    "eligible_model_evaluations": 30,
+    "gate_identities": 54,
+    "inner_model_fit_calls": 1200,
+    "inner_reference_comparisons": 120,
+    "model_fit_calls": 1200,
+    "outer_model_fit_calls": 0,
+    "outer_origin_keys_hashed": 0,
+    "outer_reference_comparisons": 0,
+    "skipped_by_reason": {
+      "NOT_COMPARABLE": 24,
+      "NO_G1_CANDIDATE_SELECTED": 9
+    }
+  },
+  "decision": "FIX_VALIDATED_G1_REPLAY_NEGATIVE",
+  "gate_ledger_identity_count": 54,
+  "git_head": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+  "outer_inference_limitation": {
+    "block_rule": "For each fold n, form {h,ceil(n^(1/3)),max(h,ceil(n^(1/3))),min(n,2h)}; union these requested lengths, cap each union length at the minimum fold n, sort/deduplicate; within each fold use min(block,n), sample circular moving blocks with replacement, concatenate/truncate to n; pool fold means weighted by fold row counts.",
+    "family_size": 108,
+    "method": "paired circular moving-block bootstrap inside disjoint outer folds, pooled by fold row-count weights",
+    "minimum_valid_outer_folds": 2,
+    "p_values": "not computed",
+    "replicates": 10000,
+    "scope_note": "Inference is conditional on the outer folds where the inner-only procedure selected that candidate/family; report fold count. No candidate score means no comparison or CI.",
+    "seed_rule": "19201 + generation(1)*1000 + sum(ord(feature_id)) + horizon*10 + family_offset; same seed for parent and EWMA comparisons",
+    "tail_probability_per_side": 0.0002314814814814815,
+    "when_no_candidate_selected": "no outer candidate comparison or CI exists"
+  },
+  "phase": "19.5",
+  "plots": {
+    "gate_status_plot": "gate_status_summary.png",
+    "qlike_plot": null,
+    "qlike_plot_reason": "NO_SELECTED_G1_CANDIDATE_WITH_AT_LEAST_TWO_VALID_OUTER_FOLDS"
+  },
+  "predictive_claim": false,
+  "prepared_integrity": {
+    "deep_source_recomputation": true,
+    "fold_indices_share_eligible_rows": true,
+    "origin_arrays_aligned": true,
+    "rows": 2076,
+    "status": "VALIDATED"
+  },
+  "reproducibility": {
+    "first_result_sha256": "c00f8577506ebd0fa853102cb0fd027e71c78908a71c01cd106c9bace3f1b4e0",
+    "identical": true,
+    "same_in_memory_snapshot_reused": true,
+    "second_result_sha256": "c00f8577506ebd0fa853102cb0fd027e71c78908a71c01cd106c9bace3f1b4e0"
+  },
+  "row_level_predictions_persisted": false,
+  "source_snapshot_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+  "status": "EMPIRICAL_REPLAY_COMPLETE"
+}

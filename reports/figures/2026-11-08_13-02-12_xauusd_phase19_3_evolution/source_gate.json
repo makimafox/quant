@@ -1,0 +1,44 @@
+{
+  "decision": "BLOCKED_SOURCE_RIGHTS",
+  "lineage_metadata_only": {
+    "date_bounds": [
+      "2016-11-06",
+      "2026-11-05"
+    ],
+    "evidence_artifact": "reports/figures/2026-11-07_11-41-59_phase18_intraday_cojump/warehouse_lineage_summary.json",
+    "evidence_sha256": "7b838fea379c396ff5d811ae91524e7c9f20cafad47d18fe02733485ad10c5b0",
+    "grouped_rows": 2582,
+    "interval": "1d",
+    "permission_fields_present": false,
+    "row_level_data_loaded": false,
+    "schema_artifact": "reports/figures/2026-11-07_11-41-59_phase18_intraday_cojump/warehouse_schema_metadata.json",
+    "schema_sha256": "16b02254e36980d02a1cbf860224cc306c63e96204c365e7780d28ce74714368",
+    "source": "tradingview",
+    "symbol": "XAUUSD"
+  },
+  "missing_evidence": [
+    "Written provider permission or institutional license/legal review explicitly covering ML training AND testing on TradingView-labeled XAUUSD.",
+    "Scope/source identity and reviewer/evidence reference recorded in docs/source_use/xauusd_ml_authorization.json with a verified evidence-file hash."
+  ],
+  "permission_gate": {
+    "authorization_record": null,
+    "fit_or_tuning_performed": false,
+    "lineage_evidence": "Phase 18 grouped warehouse lineage: XAUUSD, source=tradingview, interval=1d; warehouse schema has no permission fields",
+    "observations_loaded": false,
+    "permission_evidence": "No scoped ML train/test authorization record with a verified evidence-file hash found; EDA_MISSION.md records unresolved permission for TradingView-labeled data.",
+    "permission_record_found": false,
+    "required_evidence": [
+      "written provider permission or institutional license/legal review that explicitly covers ML training and testing",
+      "scope identifying TradingView-labeled XAUUSD and the intended warehouse research use",
+      "docs/source_use/xauusd_ml_authorization.json with evidence_path and matching evidence_sha256"
+    ],
+    "source": "PostgreSQL market_prices / XAUUSD / TradingView-labeled warehouse lineage",
+    "status": "EMPIRICAL_TUNING_BLOCKED_SOURCE_USE"
+  },
+  "timing_limitations": [
+    "trade_date is DATE only",
+    "bar completion/known-at and label-availability clocks unauthenticated",
+    "revision history unavailable",
+    "Verified PIT remains NO-GO"
+  ]
+}

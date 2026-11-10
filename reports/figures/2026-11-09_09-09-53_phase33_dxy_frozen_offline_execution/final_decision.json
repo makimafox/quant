@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "phase": 33,
+  "decision": "BOUNDED_OFFLINE_NEGATIVE_RESULT",
+  "classification": "UNVERIFIED_EXPLORATORY_REAL_DEVELOPMENT_SAMPLE",
+  "gate_status": {
+    "A": "GATE_A_PASS",
+    "B": "GATE_B_PASS",
+    "C": "GATE_C_PASS",
+    "D": "GATE_D_PASS",
+    "E": "GATE_E_PASS",
+    "F": "GATE_F_PASS"
+  },
+  "frozen_improvement_gate": "For each h in {1,5,20}, mean paired Ridge\u2212EWMA QLIKE difference <0 and one-sided Bonferroni upper bootstrap bound <0. Ridge did not satisfy this at any horizon.",
+  "horizons": {
+    "1": {
+      "n": 1246,
+      "pooled_mean_delta": 2.076013256031379,
+      "upper_bound": 2.505058181742007,
+      "gate_pass": false
+    },
+    "5": {
+      "n": 1244,
+      "pooled_mean_delta": 0.10858602238821445,
+      "upper_bound": 0.17519450904068326,
+      "gate_pass": false
+    },
+    "20": {
+      "n": 1237,
+      "pooled_mean_delta": 0.0758154604087654,
+      "upper_bound": 0.15041506679369546,
+      "gate_pass": false
+    }
+  },
+  "paired_rows": 3727,
+  "row_qlike_values": 7454,
+  "ridge_fit_count": 99,
+  "gate_f_row_score_exact_equal_count": 7454,
+  "gate_f_max_row_score_abs_error": 0.0,
+  "bootstrap_replay": "Independent replay exactly matched recorded Phase33 bounds for its recorded stream order and linear quantile. This does not prove protocol-level unique replicate reproducibility because Phase32 omitted stream allocation/order/interpolation.",
+  "claims_prohibited": [
+    "PIT or authenticated market-close timing",
+    "untouched/independent holdout",
+    "prospective forecasting",
+    "causal effect",
+    "trading or live performance",
+    "general model superiority"
+  ],
+  "next_step": "Stop this candidate family. Any future predictive work requires authenticated provider/session/availability evidence and a new future untouched sample under a separate pre-registered protocol.",
+  "no_prior_phase_changed": true
+}

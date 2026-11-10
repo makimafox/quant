@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "classification": "GATE_B_READ_ONLY_SOURCE_FINGERPRINT",
+  "started_utc": "2026-11-09T09:13:46.492271+00:00",
+  "expected": {
+    "database": "quant_warehouse",
+    "symbol": "DX-Y.NYB",
+    "table": "public.market_prices",
+    "row_count": 2514,
+    "first_date": "2016-11-07",
+    "last_date": "2026-11-05",
+    "schema_sha256": "98dc9a2245965bd0b2a8de0f746f959e0e156912a249a99cdaaf37ab35ffdff2",
+    "date_key_sha256": "23a35c2312b96c1e94e9e26b1cd548fb12cb53df7401c0140ba5cd971c93a152",
+    "ordered_close_sha256": "32cda574bf34af05026e2318e423acf863452672c39281c74d9013d13a20f482",
+    "primary_key": [
+      "symbol",
+      "trade_date"
+    ],
+    "labels": {
+      "provider_symbol": "not_supplied",
+      "source": "yfinance",
+      "source_exchange": "not_supplied",
+      "source_interval": "not_supplied",
+      "symbol": "DX-Y.NYB"
+    }
+  },
+  "actual": {
+    "row_count": 2514,
+    "first_date": "2016-11-07",
+    "last_date": "2026-11-05",
+    "date_key_sha256": "23a35c2312b96c1e94e9e26b1cd548fb12cb53df7401c0140ba5cd971c93a152",
+    "ordered_close_sha256": "32cda574bf34af05026e2318e423acf863452672c39281c74d9013d13a20f482",
+    "snapshot_id": "777:777:",
+    "transaction_started_at": "2026-11-09 09:13:46.753544+00:00",
+    "wall_clock_at_start": "2026-11-09 09:13:46.754254+00:00",
+    "wall_clock_at_end": "2026-11-09 09:13:46.801203+00:00",
+    "isolation": "repeatable read",
+    "read_only": "on",
+    "database": "quant_warehouse",
+    "schema_sha256": "98dc9a2245965bd0b2a8de0f746f959e0e156912a249a99cdaaf37ab35ffdff2"
+  },
+  "checks": {
+    "database": {
+      "expected": "quant_warehouse",
+      "actual": "quant_warehouse",
+      "match": true
+    },
+    "schema_exact": {
+      "expected_sha256": "98dc9a2245965bd0b2a8de0f746f959e0e156912a249a99cdaaf37ab35ffdff2",
+      "actual_sha256": "98dc9a2245965bd0b2a8de0f746f959e0e156912a249a99cdaaf37ab35ffdff2",
+      "ordered_schema_equal": true,
+      "match": true
+    },
+    "primary_key": {
+      "expected": [
+        "symbol",
+        "trade_date"
+      ],
+      "actual": [
+        "symbol",
+        "trade_date"
+      ],
+      "match": true
+    },
+    "fingerprints": {
+      "row_count": {
+        "expected": 2514,
+        "actual": 2514,
+        "match": true
+      },
+      "first_date": {
+        "expected": "2016-11-07",
+        "actual": "2016-11-07",
+        "match": true
+      },
+      "last_date": {
+        "expected": "2026-11-05",
+        "actual": "2026-11-05",
+        "match": true
+      },
+      "date_key_sha256": {
+        "expected": "23a35c2312b96c1e94e9e26b1cd548fb12cb53df7401c0140ba5cd971c93a152",
+        "actual": "23a35c2312b96c1e94e9e26b1cd548fb12cb53df7401c0140ba5cd971c93a152",
+        "match": true
+      },
+      "ordered_close_sha256": {
+        "expected": "32cda574bf34af05026e2318e423acf863452672c39281c74d9013d13a20f482",
+        "actual": "32cda574bf34af05026e2318e423acf863452672c39281c74d9013d13a20f482",
+        "match": true
+      }
+    },
+    "row_quality": {
+      "duplicate_key_rows": 0,
+      "null_close_rows": 0,
+      "nonfinite_close_rows": 0,
+      "nonpositive_close_rows": 0,
+      "strictly_increasing_date_order": true,
+      "match": true
+    },
+    "labels": {
+      "provider_symbol": {
+        "expected": "not_supplied",
+        "actual_unique_values": [
+          "not_supplied"
+        ],
+        "match": true
+      },
+      "source": {
+        "expected": "yfinance",
+        "actual_unique_values": [
+          "yfinance"
+        ],
+        "match": true
+      },
+      "source_exchange": {
+        "expected": "not_supplied",
+        "actual_unique_values": [
+          "not_supplied"
+        ],
+        "match": true
+      },
+      "source_interval": {
+        "expected": "not_supplied",
+        "actual_unique_values": [
+          "not_supplied"
+        ],
+        "match": true
+      },
+      "symbol": {
+        "expected": "DX-Y.NYB",
+        "actual_unique_values": [
+          "DX-Y.NYB"
+        ],
+        "match": true
+      }
+    },
+    "transaction": {
+      "repeatable_read": true,
+      "read_only": true,
+      "same_snapshot": true
+    }
+  },
+  "raw_rows_persisted": false,
+  "target_or_label_values_constructed_or_read": false,
+  "postgresql_writes": 0,
+  "status": "GATE_B_PASS",
+  "finished_utc": "2026-11-09T09:13:46.802783+00:00"
+}

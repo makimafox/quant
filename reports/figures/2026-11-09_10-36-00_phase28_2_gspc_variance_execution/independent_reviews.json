@@ -1,0 +1,62 @@
+{
+  "gate_a": {
+    "evidence": "reports/figures/2026-11-09_09-55-25_phase28_1_protocol_reconciliation/independent_gate_a_review.md",
+    "protocol_sha256": "a6bdecf41d55ce99dbeb06a177936fd8c785b846269469743a8179fc53b447ef",
+    "review_type": "independent static review",
+    "status": "PASS"
+  },
+  "gate_b": {
+    "OHLC_integrity_errors": 0,
+    "date_key_sha256": "db306fe4d60067d9d00f85968c5cdee9c90dbb904728ad79a90159cd5eb43bf1",
+    "limitations": [
+      "provider symbol/exchange/interval not supplied",
+      "PIT is not verified"
+    ],
+    "ordered_close_sha256": "a8a294ea0cccd4942edf79500d23733c0ac144a45e457859df357c1fd8ffc534",
+    "raw_values_persisted": false,
+    "reviewer": "phase28_2_gate_b_independent",
+    "rows": 2513,
+    "schema_match": true,
+    "snapshot_id": "777:777:",
+    "status": "PASS",
+    "transaction": "REPEATABLE READ, READ ONLY"
+  },
+  "gate_c": {
+    "feature_matrix_sha256": "c212d4a787b1e74d12eb8ed670374662a7a8a19160b0f9366cd4e90187655588",
+    "folds_and_purges_match": true,
+    "label_interval_overlap": false,
+    "nonfinite_or_missing_rows_dropped": 0,
+    "raw_rows_or_row_level_targets_persisted_before_fit": false,
+    "reviewer": "phase28_2_gate_c_independent",
+    "snapshot_id": "777:777:",
+    "status": "PASS",
+    "target_checksums_by_horizon": {
+      "1": "855267a13318b5428b19884e599e5eabec0e5e7f3fd922caa31e1b5f853a5d4e",
+      "20": "1fb0ebbc57650e7839e992a0522c8147b631080336d2dfdce4c26c8a2e1b60a2",
+      "5": "ca60ebb1c5ff71104b32e548b678e69b758f1b1f5bb48c1475a3fbc789637ec8"
+    },
+    "transaction": "REPEATABLE READ, READ ONLY"
+  },
+  "gate_d_preflight": {
+    "model_fit_budget": 1,
+    "output_table_scope": "derived paired targets/forecasts/losses only; controlled run bundle",
+    "pre_score_decision_mapping": "direct interpretation of goal taxonomy and frozen zero thresholds",
+    "reviewed_code": "model_execution.py",
+    "reviewer": "phase28_2_model_preflight",
+    "status": "GO"
+  },
+  "gate_e": {
+    "alpha_choice_reproduced": true,
+    "bootstrap_upper_reproduced": true,
+    "differences": [],
+    "fit_calls_verified": 63,
+    "fold_and_pooled_metrics_reproduced": true,
+    "output_hashes_reproduced": true,
+    "raw_OHLC_or_close_in_forecast_file": false,
+    "recomputed_row_qlike_max_error": 0,
+    "reviewer": "phase28_2_independent_statistical_audit",
+    "status": "PASS",
+    "tail_diagnostics_reproduced": true,
+    "unique_matched_keys": 3727
+  }
+}

@@ -1,0 +1,67 @@
+[
+  {
+    "family": "Fixed multi-scale/HAR-like linear",
+    "status": "FAIL",
+    "hypothesis": "Lagged multi-scale realized variance summaries improve cumulative forward-variance QLIKE over fixed EWMA(.94).",
+    "evidence": "Overlaps existing fixed RV5/RV20/variance-dispersion features; HAR was already in Phase15.3 XAU study; Phase28 panel Ridge failed all horizons.",
+    "asset_target": "No new asset-target selected.",
+    "information_set": "Strict-prior completed own-close returns only; authenticated close/availability clocks still required.",
+    "hard_blockers": [
+      "Substantive novelty absent on reused panel",
+      "Repeatedly inspected samples",
+      "No independent confirmation sample"
+    ],
+    "budget": "No Phase35 fit budget assigned."
+  },
+  {
+    "family": "State-aware volatility / HMM",
+    "status": "FAIL_READINESS",
+    "hypothesis": "Causal filtered regime probabilities yield better calibrated conditional variance forecasts than a fixed linear panel and EWMA.",
+    "evidence": "Mechanistically distinct in principle; no frozen executed HMM study located; Phase27 forbade global HMM fit.",
+    "asset_target": "Unselected; would require new untouched sample.",
+    "information_set": "Training-only state estimation and causal filtering at origin; never full-series smoothing.",
+    "hard_blockers": [
+      "Source availability/PIT unresolved",
+      "Effective state occupancy unknown on small chronology",
+      "No untouched sample or fixed regularization/state count"
+    ],
+    "budget": "No Phase35 fit budget assigned."
+  },
+  {
+    "family": "Kernel/nonparametric conditional variance",
+    "status": "FAIL",
+    "hypothesis": "A single predeclared local conditional estimator improves proper variance score without unstable tails.",
+    "evidence": "No distinct frozen study; overlaps nonlinear reweighting of same own-series state summaries.",
+    "asset_target": "Unselected.",
+    "information_set": "Train-fold-only distance scaling and fixed bandwidth; no search.",
+    "hard_blockers": [
+      "No distinct mechanism supported",
+      "High researcher degrees of freedom",
+      "Sparse local/tail effective sample"
+    ],
+    "budget": "No Phase35 fit budget assigned."
+  },
+  {
+    "family": "EWMA calibration/conditioning",
+    "status": "FAIL",
+    "hypothesis": "A predeclared train-only calibration map improves EWMA forecasts on a later untouched period.",
+    "evidence": "EWMA(.94) is comparator across studies; retuning after results is adaptive reuse.",
+    "asset_target": "Unselected.",
+    "information_set": "Separate calibration period then untouched evaluation period.",
+    "hard_blockers": [
+      "No separate calibration/evaluation data",
+      "Repeated sample reuse"
+    ],
+    "budget": "No Phase35 fit budget assigned."
+  },
+  {
+    "family": "NONE",
+    "status": "SELECTED",
+    "hypothesis": "No additional model family is justified from current evidence; reopen only after a source-authenticated untouched sample and independently reviewed protocol exist.",
+    "evidence": "All candidate families fail novelty or readiness hard gate; Phase31 selected zero protocols.",
+    "asset_target": "None.",
+    "information_set": "No forecast information set claimed.",
+    "hard_blockers": [],
+    "budget": "Zero fits and zero scoring."
+  }
+]

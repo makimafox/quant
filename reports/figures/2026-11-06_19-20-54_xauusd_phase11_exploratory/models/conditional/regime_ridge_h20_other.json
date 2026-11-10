@@ -1,0 +1,113 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "dataset_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+  "decision": "INCONCLUSIVE",
+  "horizon": 20,
+  "limitations": [
+    "State threshold learned within each outer training fold; no threshold was fit on evaluation labels.",
+    "Only volatility state was evaluated; provider availability is assumed and labels overlap.",
+    "Development-only, non-confirmatory, not for trading."
+  ],
+  "metrics": {
+    "classification": "ADAPTIVE_EXPLORATORY_DEVELOPMENT_ONLY",
+    "comparison": {
+      "block_length": 20,
+      "lower_95": -0.002914963049684315,
+      "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+      "positive_values_favor_candidate": true,
+      "replicates": 1000,
+      "seed": 30818,
+      "status": "COMPLETED",
+      "two_sided_p": 0.728,
+      "upper_95": 0.0023952725742474377
+    },
+    "decision": "INCONCLUSIVE",
+    "fold_metrics": [
+      {
+        "alpha_frozen_from_parent": 10.0,
+        "evaluation_state_rows": 332,
+        "fold": 1,
+        "parent_ridge": {
+          "directional_accuracy": 0.35240963855421686,
+          "mae": 0.06311123661358868,
+          "n": 332,
+          "rmse": 0.07925201423881846
+        },
+        "state_ridge": {
+          "directional_accuracy": 0.3313253012048193,
+          "mae": 0.05892382949266014,
+          "n": 332,
+          "rmse": 0.07600072879889949
+        },
+        "training_state_rows": 292,
+        "training_threshold_q75": 1.0614352453264886
+      },
+      {
+        "alpha_frozen_from_parent": 10.0,
+        "evaluation_state_rows": 417,
+        "fold": 2,
+        "parent_ridge": {
+          "directional_accuracy": 0.44364508393285373,
+          "mae": 0.034514512539532326,
+          "n": 417,
+          "rmse": 0.04159846793032906
+        },
+        "state_ridge": {
+          "directional_accuracy": 0.3405275779376499,
+          "mae": 0.039071162299462434,
+          "n": 417,
+          "rmse": 0.04645156437922645
+        },
+        "training_state_rows": 688,
+        "training_threshold_q75": 1.1025217164367955
+      },
+      {
+        "alpha_frozen_from_parent": 10.0,
+        "evaluation_state_rows": 381,
+        "fold": 3,
+        "parent_ridge": {
+          "directional_accuracy": 0.5511811023622047,
+          "mae": 0.033763918870476736,
+          "n": 381,
+          "rmse": 0.039749280973417934
+        },
+        "state_ridge": {
+          "directional_accuracy": 0.5328083989501312,
+          "mae": 0.03436054087854355,
+          "n": 381,
+          "rmse": 0.04116834408969049
+        },
+        "training_state_rows": 1083,
+        "training_threshold_q75": 1.0910235817309977
+      }
+    ],
+    "holm_adjusted_p": 1.0,
+    "horizon": 20,
+    "hypothesis_id": "regime_refit:other:h20",
+    "incremental_rmse_improvement": -0.00043616656505066076,
+    "n": 1130,
+    "parent_ridge": {
+      "directional_accuracy": 0.45309734513274336,
+      "mae": 0.04266330564101598,
+      "n": 1130,
+      "rmse": 0.05492412421191804
+    },
+    "positive_improvement_folds": 1,
+    "raw_p_value": 0.728,
+    "reason": [],
+    "state": "other",
+    "state_ridge": {
+      "directional_accuracy": 0.4026548672566372,
+      "mae": 0.04331570986297707,
+      "n": 1130,
+      "rmse": 0.055360290776968704
+    },
+    "status": "SCORED"
+  },
+  "model": "state-specific Ridge",
+  "protocol_sha256": "bb1a2a879bd42cf1c7f8093fe5528f53e93d9fed578a4eb4c3cfa67431fdcd80",
+  "schema_version": "1.0.0",
+  "state": "other",
+  "status": "ADAPTIVE_EXPLORATORY",
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "terminal_decision": "DIAGNOSTIC_ATTRIBUTION_COMPLETE_NO_NEW_MODEL_EVIDENCE",
+  "gate_status": {
+    "A_certified_baseline": "PASS",
+    "B_descriptive_attribution": "COMPLETE",
+    "C_interpretive_controls": "PASS_WITH_LIMITATIONS",
+    "D_independent_review": "PASS_WITH_LIMITATIONS"
+  },
+  "historical_phase28_2_decision": "BOUNDED_OFFLINE_NEGATIVE_RESULT",
+  "summary": {
+    "pooled_mean_delta_ridge_minus_ewma": {
+      "h1": 4.5913132729688995,
+      "h5": 0.6109157690897665,
+      "h20": 0.30092118400417744
+    },
+    "positive_row_share": {
+      "h1": 0.5008025682182986,
+      "h5": 0.5418006430868167,
+      "h20": 0.5181891673403395
+    },
+    "qlike_decomposition": "log(ridge_forecast/ewma_forecast) + actual_rv*(1/ridge_forecast-1/ewma_forecast); inverse-forecast component sums exceed negative log-component sums at all horizons",
+    "posthoc_top5_positive_leave_out_means_remain_positive": true
+  },
+  "interpretation": "A near-even row sign split and small positive medians coexist with larger positive loss tails; fold/time pattern is uneven. The inverse-forecast QLIKE component accounts arithmetically for the positive aggregate loss gap. This is descriptive association only, not a feature attribution or causal market mechanism.",
+  "future_hypothesis_card": null,
+  "cross_asset_context": "NOT_COMPARABLE; Phase15.3 XAUUSD evidence remains UNVERIFIED_EXPLORATORY_REAL and was not pooled.",
+  "unresolved": [
+    "Phase29 historical row-score mismatch cause",
+    "provider identity and source completeness",
+    "point-in-time availability and revision clocks",
+    "untouched holdout provenance",
+    "Phase21 logical SQLite chain/content"
+  ],
+  "next_action": "Stop this frozen candidate family. Before any new confirmatory model study, establish authenticated independent point-in-time source and holdout evidence, then preregister a separate protocol. No Phase30 hypothesis is proposed for testing.",
+  "evidence_paths": {
+    "gate_a": "gate_a_reconciliation.json",
+    "loss_distribution": "paired_loss_distribution_by_horizon.csv",
+    "tail_contributions": "tail_contributions_by_horizon.csv",
+    "qlike_decomposition": "qlike_component_decomposition.csv",
+    "forecast_scale": "forecast_scale_diagnostics.csv",
+    "fold_time": "fold_horizon_attribution.csv; rolling_time_diagnostics.csv; rolling_paired_delta_means.png",
+    "independent_review": "independent_review.json"
+  },
+  "prohibited_claims": [
+    "No causal attribution to any feature or market event",
+    "No independent predictive generalization or untouched-holdout claim",
+    "No model selection or promotion",
+    "No cross-asset pooled result"
+  ]
+}

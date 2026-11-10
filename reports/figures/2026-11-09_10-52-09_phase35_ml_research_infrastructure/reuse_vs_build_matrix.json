@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "reused": [
+    {
+      "capability": "Feature registry",
+      "path": "src/quant/eda/features/registry.py",
+      "action": "Bind exact unique IDs and content digest; do not duplicate definitions."
+    },
+    {
+      "capability": "Dataset contract and readiness",
+      "path": "src/quant/eda/datasets/contract.py",
+      "action": "Keep v1.6 legacy dataset contract; experiment snapshot is a thin wrapper."
+    },
+    {
+      "capability": "Source/PIT evidence",
+      "path": "src/quant/eda/provenance_contract.py",
+      "action": "Retain explicit UNKNOWN/UNVERIFIED/VERIFIED/NOT_APPLICABLE statuses."
+    },
+    {
+      "capability": "Purged chronological validation",
+      "path": "src/quant/eda/validation/chronological.py",
+      "action": "Store frozen fold boundaries and membership digests."
+    },
+    {
+      "capability": "Training and QLIKE",
+      "path": "src/quant/models/offline_volatility_training.py",
+      "action": "Use existing fold-local Ridge fit and QLIKE only on synthetic fixtures."
+    },
+    {
+      "capability": "Existing synthetic full demo",
+      "path": "src/quant/eda/demo.py",
+      "action": "Preserved; Phase35 adds smaller control-plane fixture."
+    },
+    {
+      "capability": "Forecast ledger",
+      "path": "src/quant/eda/forecast_ledger.py",
+      "action": "Pattern considered only. Phase21/24 ledgers remain untouched."
+    }
+  ],
+  "built": [
+    {
+      "capability": "Eight versioned experiment contracts",
+      "path": "src/quant/eda/experiments/contracts.py"
+    },
+    {
+      "capability": "Append-only hash-chained plan state, independent review event, separate approval",
+      "path": "src/quant/eda/experiments/registry.py"
+    },
+    {
+      "capability": "Synthetic supplied-forecast scorer and fold-local Ridge adapter",
+      "path": "src/quant/eda/experiments/synthetic.py"
+    },
+    {
+      "capability": "Keyed replay audit/persistence, read-only legacy index, tiny fixture lifecycle",
+      "paths": [
+        "src/quant/eda/experiments/replay_audit.py",
+        "src/quant/eda/experiments/legacy_index.py",
+        "src/quant/eda/experiments/examples.py"
+      ]
+    }
+  ],
+  "deliberately_deferred": [
+    "No CLI: quant entry point is a placeholder; current EDA CLI launches broad historical workflows. Runnable API example supplied.",
+    "No real-source adapter, PostgreSQL, market scoring, forecast commit, or real-data runner; any such use needs separate approval and live fingerprint gate.",
+    "Local registry actor IDs/references are not cryptographically authenticated; no trusted signer keys in this phase.",
+    "No generic bootstrap/metric engine or online inference/scheduler/SaaS; MetricSpec freezes uncertainty procedure only.",
+    "Synthetic Ridge fit adapter is a narrow helper and is not an empirical model-selection or training service."
+  ]
+}

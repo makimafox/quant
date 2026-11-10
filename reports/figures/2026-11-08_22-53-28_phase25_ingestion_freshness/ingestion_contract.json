@@ -1,0 +1,34 @@
+{
+  "cleaner": {
+    "derived_feature_window": "gold/XAU aligned",
+    "market_source_windows": "per-symbol source windows",
+    "policy_version": "observation_date_eda_v8_source_windows_request_echoes",
+    "request_echo": "yfinance request ticker and interval stored as REQUEST_ECHO values; not provider-authenticated"
+  },
+  "freshness_and_forecast": {
+    "completion_clock": "required and currently UNKNOWN",
+    "forecast_commit_eligible": 0,
+    "forecast_committed": false,
+    "target_labels_read": false
+  },
+  "market_reconciliation": {
+    "key": [
+      "symbol",
+      "trade_date"
+    ],
+    "live_postgresql_transaction_tested": false,
+    "policy": "APPEND_ONLY; immutable existing rows; replay-equal allowed; conflicting identity/value rejected; ingested_at ignored for replay comparison; new bar validity and source identity required",
+    "write_attempted": false
+  },
+  "provider_calls": false,
+  "raw_rows_persisted": false,
+  "retry_contract": {
+    "backoff": "bounded exponential capped at 60 seconds",
+    "permanent": "HTTP 4xx including 401/403, PermissionError, schema/validation errors",
+    "retry_only": "TRANSIENT",
+    "secrets_in_logs": false,
+    "transient": "network timeout/connection failures; HTTP 429/5xx; recognized yfinance rate limit",
+    "unknown": "fail fast"
+  },
+  "xagusd": "QUARANTINED_ANOMALY; no correction, smoothing, or deletion; anomaly remains unresolved"
+}

@@ -1,0 +1,33 @@
+{
+  "current_replay": "Phase29.1 and Phase29.2 found no current row mismatch in preserved data; this does not identify the historical exception cause.",
+  "forensic_search": "Exact error-string search in repository reports, logs, Phase29 and Phase29.1 run folders found the exception in the EDA_MISSION checkpoint and the source raise site; no contemporaneous stdout/stderr or row-specific diagnostic artifact found.",
+  "interpretation": "Do not infer a cause from code parity or later successful replay. Do not substitute hypothesized parsing, ordering, rounding, runtime, or missing-value explanations for absent evidence.",
+  "not_preserved": [
+    "failing horizon",
+    "failing fold",
+    "forecast-origin composite key",
+    "saved expected score",
+    "recomputed score",
+    "absolute error",
+    "relative error",
+    "ULP difference",
+    "stdout/stderr capture",
+    "standalone traceback",
+    "historical Phase29 runtime banner or exact environment"
+  ],
+  "observed": {
+    "downstream_gate_order": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/phase29_diagnostics.py:488-515",
+    "frozen_absolute_tolerance": 1e-12,
+    "original_input_loading": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/phase29_diagnostics.py:477-487",
+    "reconciliation_path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/phase29_diagnostics.py:424-440",
+    "recorded_context": "EDA_MISSION.md:1197 and Phase29.1 report",
+    "recorded_exception": "ValueError: row score mismatch (ridge)",
+    "recorded_source_location": "phase29_diagnostics.py:436-437",
+    "run_manifest_sha256": "0f1641cf27d11c99feddb495b25fcce86643df74d44ccc33f41f28d4e2d779dd",
+    "source_formula_path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/phase29_diagnostics.py:95-102",
+    "source_sha256": "3408e4b51ef6277483c67556276099b65048b378ce2717b23aadf999165082c7"
+  },
+  "observed_code_behavior": "Phase29 invokes the frozen Phase28 scorer for same-row actual and forecast vectors, compares against saved per-model scores, and raises when max absolute error exceeds 1e-12. The normal downstream diagnostics and writes occur only after reconciliation returns.",
+  "question": "Recover exact original Phase29 row-score mismatch",
+  "status": "HISTORICAL_FAILURE_CAUSE_UNKNOWN"
+}

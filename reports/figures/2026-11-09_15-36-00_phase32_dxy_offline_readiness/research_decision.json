@@ -1,0 +1,17 @@
+{
+  "phase": "32",
+  "decision": "DXY_OFFLINE_PROTOCOL_READY_FOR_SEPARATE_AUTHORIZED_EXPLORATORY_EXECUTION",
+  "classification": "EXPLORATORY_REAL_DATE_LABEL_SNAPSHOT",
+  "execution_authorized": false,
+  "protocol_digest_sha256": "06dc10aebe616b05de107130da9c3ded46e11d79f76598d958cc1adf1c4f38d2",
+  "independent_review": "PASS_CONDITIONAL",
+  "conditions": [
+    "A separate execution authorization is required.",
+    "At execution start, rerun read-only Gate A against the exact source contract and require schema, label, primary-key, ordered key and ordered close fingerprints to match.",
+    "Abort before features/targets on any fingerprint or contract mismatch.",
+    "No PIT, authentic instrument/product, venue, interval, session-clock or untouched-holdout claim."
+  ],
+  "phase32_empirical_targets_or_qlike": 0,
+  "phase32_model_fits": 0,
+  "reason": "Source count/quality, exact feature/target mapping, purged fold arithmetic, frozen single comparison and budget are internally consistent; independent review passed conditionally. The source alias metadata do not establish authentic market-series identity or historical availability."
+}

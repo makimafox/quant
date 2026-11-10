@@ -1,0 +1,53 @@
+{
+  "cleaning": {
+    "derived_quant_daily_features_window": "remains gold-session anchored",
+    "legacy_rows": "retained",
+    "market_prices_window": "ten-year window independently anchored to each symbol's own latest source label"
+  },
+  "freshness_contract": {
+    "bar_completion_time": null,
+    "calendar_basis": "UNKNOWN",
+    "default_operation": "read-only",
+    "expected_missing_bars": null,
+    "forecast_commit_eligible": false,
+    "provider_availability_time": null,
+    "status_and_check_forecast_or_maturity": false,
+    "status_and_check_trigger_ingestion": false,
+    "unknown_completion_clock": "explicit forecast commit blocked; status remains UNVERIFIED"
+  },
+  "market_write_contract": {
+    "changed_existing_content": "fail closed; correction policy disabled",
+    "identical_replay": "no-op; original ingested_at remains",
+    "key": [
+      "symbol",
+      "trade_date"
+    ],
+    "live_postgresql_write_performed": false,
+    "new_row_checks": [
+      "unique and increasing (symbol, trade_date) keys",
+      "explicit source, provider/request-symbol echo, and interval labels",
+      "finite positive coherent OHLC",
+      "ohlc_valid=true and price_status=observed"
+    ],
+    "omitted_existing_rows": "retained",
+    "postgresql_transaction_path_tested": false,
+    "source_identity_fields_are_immutable_content": true,
+    "write_shape": "one SQLAlchemy transaction; existing market rows locked; append only new keys; validate staged rows; other warehouse tables remain transactionally staged"
+  },
+  "quarantine": {
+    "XAGUSD_2026-01-29": "preserved and quarantined; no correction, smoothing, or overwrite"
+  },
+  "repair_state": "IMPLEMENTED_LOCALLY_PENDING_SCHEDULED_VERIFICATION",
+  "request_identity": {
+    "daily_bar_identity_contract": "provider symbol and interval remain UNVERIFIED; Phase24 protocol unchanged",
+    "meaning": "request parameters echoed by the caller; not provider-authenticated identity",
+    "yfinance_fields": "REQUEST_ECHO:<requested ticker> and REQUEST_ECHO:<requested interval>"
+  },
+  "retry_contract": {
+    "bounded_retries": true,
+    "provider_network_call_performed": false,
+    "test_scope": "synthetic transient exceptions, retry recovery/exhaustion, malformed input"
+  },
+  "schema_version": "1.0.0",
+  "source_of_empirical_rows": "PostgreSQL public.market_prices only"
+}

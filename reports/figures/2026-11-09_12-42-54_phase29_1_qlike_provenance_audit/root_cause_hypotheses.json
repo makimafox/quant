@@ -1,0 +1,89 @@
+{
+  "hypotheses": [
+    {
+      "cause": "Frozen protocol formula differs from saved-score or Phase29 formula.",
+      "evidence_against": [
+        "Phase28.1 and Phase28.2 frozen protocol files byte-identical, SHA f8b09e\u2026f99c39.",
+        "Phase28 scorer and Phase29 replayer both implement log(max(f,1e-12))+y/max(f,1e-12).",
+        "Current independent inline NumPy expression matches every one of 3,727 saved Ridge and 3,727 EWMA row scores exactly."
+      ],
+      "evidence_for": [],
+      "falsification": "Formula and current row-level equality checked; prior exception has no retained max/key.",
+      "id": "H1",
+      "status": "DISFAVORED_FOR_CURRENT_BYTES"
+    },
+    {
+      "cause": "CSV serialization/decimal truncation caused current score difference.",
+      "evidence_against": [
+        "Phase28 scorer writes CSV floats using %.17g.",
+        "Current parsed target/forecast values reproduce saved score values bit-for-bit at reported decimal precision (absolute error 0 for every compared score)."
+      ],
+      "evidence_for": [],
+      "falsification": "Second keyed replay of hash-verified original CSV; no mismatch.",
+      "id": "H2",
+      "status": "DISFAVORED_FOR_CURRENT_BYTES"
+    },
+    {
+      "cause": "Key/fold alignment caused the prior per-row score mismatch.",
+      "evidence_against": [
+        "Current saved file has 3,727 unique composite keys; horizon counts 1,246/1,244/1,237 and fold counts match frozen totals.",
+        "Each saved score was recomputed from target and forecast columns on its own row; score identity does not join across rows."
+      ],
+      "evidence_for": [],
+      "id": "H3",
+      "limitations": [
+        "No external independent expected-keyset; missing/extra origins versus source sequence not estimable without source reread.",
+        "Prior run transcript says schema/key/support validation reached the score check but no detailed log exists."
+      ],
+      "status": "NOT_SUPPORTED_AS_EXPLANATION_FOR_SCORE_IDENTITY"
+    },
+    {
+      "cause": "Phase29 prior execution used different runtime, stale code, or different input bytes.",
+      "evidence_against": [
+        "Recorded current NumPy/Pandas/Python versions match Phase28.2\u2019s recorded versions.",
+        "Current Phase28 model and Phase29 runner source hashes match Phase29 inventory records."
+      ],
+      "evidence_for": [
+        "Prior failure not reproduced by current hashed inputs and current environment.",
+        "Prior Phase29 runtime banner, executed file hashes, and exact error row were not preserved."
+      ],
+      "falsification": "Not possible from preserved artifacts; need original process log or separately authorized exact rerun.",
+      "id": "H4",
+      "status": "PLAUSIBLE_UNPROVEN"
+    },
+    {
+      "cause": "Original Phase28.2 scorer generated invalid saved Ridge scores.",
+      "evidence_against": [
+        "Saved Ridge and EWMA row QLIKE each exactly equal direct current recomputation.",
+        "All 26 Phase28.2 manifest entries match current bytes."
+      ],
+      "evidence_for": [],
+      "id": "H5",
+      "limitations": [
+        "Original live source data, actual invocation environment, and target reconstruction were not repeated; no claim of current source/PIT validity."
+      ],
+      "status": "NOT_SUPPORTED_BY_CURRENT_ROW_REPLAY_BUT_NOT_FULLY_CERTIFIED"
+    },
+    {
+      "cause": "Audit harness exception or transient execution defect caused the Phase29 incident.",
+      "evidence_against": [
+        "Phase29 source control flow and expression appear internally consistent under the current saved inputs."
+      ],
+      "evidence_for": [
+        "Prior exact error/key/magnitude was lost; Phase29 runner fails fast but no structured exception record was written.",
+        "A separate initial scalar audit command in this Phase29.1 task also terminated in its own post-processing branch on min(empty mismatch list); that failure was recorded as incomplete and not used as metric evidence."
+      ],
+      "falsification": "No preserved runtime/traceback artifact can identify transient process state; reviewer unable to certify a root cause.",
+      "id": "H6",
+      "status": "POSSIBLE_NOT_PROVEN"
+    }
+  ],
+  "not_findings": [
+    "No row-level QLIKE mismatch in the current two keyed replays using the current saved CSV.",
+    "No evidence that the historical model winner or Phase28 archived decision should change.",
+    "No claim that source/PIT/independent holdout evidence is verified."
+  ],
+  "root_cause_classification": "UNKNOWN_PRIOR_MISMATCH_UNEXPLAINED",
+  "schema_version": "phase29_1_root_cause_hypotheses_v1",
+  "terminal_decision": "REPLAY_MATCH_PRIOR_FAILURE_UNEXPLAINED"
+}

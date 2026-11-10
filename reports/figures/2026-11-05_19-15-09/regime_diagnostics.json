@@ -1,0 +1,42 @@
+{
+  "status": "completed",
+  "definition": "high volatility when prior 20-observation sample volatility exceeds its trailing 75th percentile from up to 252 earlier observed volatility values (minimum 60); otherwise low/normal",
+  "interpretation": "Descriptive persistence summary only; the quantile state is not a formal latent-state or structural-break model.",
+  "observations": 2500,
+  "date_start": "2017-02-28T00:00:00+00:00",
+  "date_end": "2026-11-03T00:00:00+00:00",
+  "state_counts": {
+    "low_or_normal": 1827,
+    "high_volatility": 673
+  },
+  "state_fractions": {
+    "low_or_normal": 0.7308,
+    "high_volatility": 0.2692
+  },
+  "adjacent_observation_transition_counts": {
+    "low_or_normal": {
+      "low_or_normal": 1776,
+      "high_volatility": 50
+    },
+    "high_volatility": {
+      "low_or_normal": 50,
+      "high_volatility": 623
+    }
+  },
+  "episode_persistence": {
+    "low_or_normal": {
+      "episode_count": 51,
+      "mean_episode_observations": 35.8235294117647,
+      "median_episode_observations": 17.0,
+      "max_episode_observations": 321,
+      "median_episode_elapsed_calendar_days": 22.0
+    },
+    "high_volatility": {
+      "episode_count": 50,
+      "mean_episode_observations": 13.46,
+      "median_episode_observations": 7.0,
+      "max_episode_observations": 78,
+      "median_episode_elapsed_calendar_days": 9.0
+    }
+  }
+}

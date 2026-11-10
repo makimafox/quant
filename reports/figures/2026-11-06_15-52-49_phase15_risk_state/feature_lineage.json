@@ -1,0 +1,22 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "features": [
+    {
+      "availability": "through origin t",
+      "formula": "log(sqrt(sum(r[t-4:t]^2)))",
+      "id": "log_rv5"
+    },
+    {
+      "availability": "through origin t",
+      "formula": "log(sqrt(sum(r[t-19:t]^2)))",
+      "id": "log_rv20"
+    },
+    {
+      "availability": "through origin t",
+      "formula": "sum(negative r_i^2, t-19..t)/sum(r_i^2, t-19..t)",
+      "hypothesis": "P15_H_XAU_DOWNSIDE_TO_FUTURE_RISK",
+      "id": "downside_share20"
+    }
+  ],
+  "transform_policy": "all fitted transforms are training-fold local"
+}

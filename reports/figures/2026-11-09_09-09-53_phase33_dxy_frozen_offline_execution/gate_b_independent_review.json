@@ -1,0 +1,69 @@
+{
+  "gate": "B",
+  "status": "GATE_B_PASS",
+  "independent_reviewer": "p33_gate_b_source_audit",
+  "review_method": "fresh PostgreSQL REPEATABLE READ, READ ONLY transaction; independently recomputed schema/key/close fingerprints and exact label values; no target, feature or prediction construction",
+  "reviewer_snapshot": {
+    "database": "quant_warehouse",
+    "snapshot_id": "777:777:",
+    "transaction_started_at_utc": "2026-11-09T09:15:22.276267+00:00",
+    "repeatable_read": true,
+    "read_only": true,
+    "same_snapshot_before_after": true
+  },
+  "expected_vs_reviewer_actual": {
+    "rows": {
+      "expected": 2514,
+      "actual": 2514,
+      "match": true
+    },
+    "date_range": {
+      "expected": [
+        "2016-11-07",
+        "2026-11-05"
+      ],
+      "actual": [
+        "2016-11-07",
+        "2026-11-05"
+      ],
+      "match": true
+    },
+    "schema_sha256": {
+      "expected": "98dc9a2245965bd0b2a8de0f746f959e0e156912a249a99cdaaf37ab35ffdff2",
+      "actual": "98dc9a2245965bd0b2a8de0f746f959e0e156912a249a99cdaaf37ab35ffdff2",
+      "match": true
+    },
+    "primary_key": {
+      "expected": [
+        "symbol",
+        "trade_date"
+      ],
+      "actual": [
+        "symbol",
+        "trade_date"
+      ],
+      "match": true
+    },
+    "date_key_sha256": {
+      "expected": "23a35c2312b96c1e94e9e26b1cd548fb12cb53df7401c0140ba5cd971c93a152",
+      "actual": "23a35c2312b96c1e94e9e26b1cd548fb12cb53df7401c0140ba5cd971c93a152",
+      "match": true
+    },
+    "ordered_close_sha256": {
+      "expected": "32cda574bf34af05026e2318e423acf863452672c39281c74d9013d13a20f482",
+      "actual": "32cda574bf34af05026e2318e423acf863452672c39281c74d9013d13a20f482",
+      "match": true
+    },
+    "duplicate_or_invalid_close_rows": {
+      "actual": 0,
+      "match": true
+    },
+    "strictly_increasing_keys": true,
+    "metadata_labels_match": true
+  },
+  "producer_gate_b_artifact_sha256": "4f14a8873a83739e5a284ca0ae1191a3096387a34e5e956049a5132937e233ee",
+  "no_raw_rows_persisted": true,
+  "no_returns_features_targets_or_qlike_computed": true,
+  "toctou_control": "Before Gate C, the producer will open a new read-only repeatable-read transaction, revalidate the exact frozen fingerprint within that transaction, derive features and targets only from those in-memory rows, and retain that coherent source snapshot through Gate D/E.",
+  "evidence": "Independent reviewer message: all observed values matched Phase32 expected fingerprint and Gate B artifact."
+}

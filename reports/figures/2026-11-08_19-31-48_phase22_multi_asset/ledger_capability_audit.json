@@ -1,0 +1,76 @@
+{
+  "audit_scope": "read-only source and synthetic test review; no DB query, no protected labels, no new model fit",
+  "capabilities": {
+    "training": {
+      "status": "implemented_offline_bounded",
+      "evidence": [
+        {"path": "src/quant/models/offline_volatility_training.py", "lines": "23-109", "detail": "QLIKE and fold-local Ridge/ElasticNet train/tune primitives; caller supplies indices and folds."},
+        {"path": "src/quant/models/baseline.py", "lines": "180-212", "detail": "train/evaluation split, optional purging, nested selection and fit."},
+        {"path": "src/quant/models/cli.py", "lines": "13-53", "detail": "offline CLI train/readiness; no service endpoint."}
+      ],
+      "limitations": ["No model training was run for Phase 22.", "The fold-local variance trainer has no data loader; upstream source and temporal eligibility remain caller responsibilities."]
+    },
+    "tuning": {
+      "status": "implemented_offline_inner_fold_only",
+      "evidence": [
+        {"path": "src/quant/models/offline_volatility_training.py", "lines": "18-20,34-48,75-107", "detail": "Frozen 5 Ridge + 15 ElasticNet settings; imputation/scaling inside training-fold pipeline; selection by inner-fold pooled QLIKE."},
+        {"path": "src/quant/models/baseline.py", "lines": "200-212,364-369", "detail": "Optional nested expanding walk-forward parameter selection, with final evaluation excluded from selection."}
+      ]
+    },
+    "walk_forward": {
+      "status": "implemented_research_validation_helpers",
+      "evidence": [
+        {"path": "src/quant/models/evaluation.py", "lines": "1-5,16-23,41-87,103-149", "detail": "Chronological nested folds with label interval purge; explicitly development-only and not a holdout."},
+        {"path": "src/quant/models/baseline.py", "lines": "137-173,287-309", "detail": "Expanding outer folds and saved fold predictions/metrics."}
+      ],
+      "limitations": ["Date labels are not authenticated decision/availability clocks.", "Research helper, not an always-on walk-forward service."]
+    },
+    "inference": {
+      "status": "artifact_scaffold_only",
+      "evidence": [
+        {"path": "src/quant/models/baseline.py", "lines": "384-404", "detail": "Writes coefficient/scaler/imputation JSON artifact; no dedicated prediction API/endpoint or deployment loop found."}
+      ]
+    },
+    "model_registry": {
+      "status": "no_persistent_model_registry_found",
+      "evidence": [
+        {"path": "src/quant/eda/features/registry.py", "lines": "1-15", "detail": "Registry is a feature-definition registry, not a model registry."},
+        {"path": "src/quant/models/baseline.py", "lines": "349-404", "detail": "Per-run model card and inference JSON are artifacts, not a lifecycle registry."}
+      ]
+    },
+    "prospective_bar_collection": {
+      "status": "scaffold_implemented_not_authenticated_or_configured",
+      "evidence": [
+        {"path": "src/quant/eda/forward.py", "lines": "59-75,111-141,158-177", "detail": "Precommit protocol with source/instrument/horizon/hash declarations and fail-closed evidence verification."},
+        {"path": "src/quant/eda/acquisition/ledger.py", "lines": "1-7,33-97,117-153", "detail": "Append-only source/instrument bar batches, UTC clock fields, idempotency and conflict detection."},
+        {"path": "src/quant/eda/acquisition/sealed_collector.py", "lines": "1-6,87-120", "detail": "Content-addressed raw response archive and sealed unscored batches."}
+      ],
+      "limitations": ["No evidence here of a configured authenticated provider or live source-to-model deployment.", "The generic bar ledger is not a forecast registry and does not itself produce forecasts."]
+    },
+    "prospective_forecast_logging": {
+      "status": "implemented_for_xauusd_only; generic ledger reusable but orchestration is asset-specific",
+      "evidence": [
+        {"path": "src/quant/eda/forward_warehouse.py", "lines": "20-28,124-151", "detail": "Read-only PostgreSQL reader hard-codes XAUUSD."},
+        {"path": "src/quant/eda/forward_workflow.py", "lines": "138-159,174-207,262-370", "detail": "Current-origin forecast and delayed maturity/scoring flow are hard-coded to XAUUSD and h=1/5/20."},
+        {"path": "src/quant/eda/forward_cli.py", "lines": "22-33,35-66", "detail": "CLI exposes preflight/forecast/status/mature/audit/demo for the frozen Phase21 protocol."},
+        {"path": "src/quant/eda/forecast_ledger.py", "lines": "61-80,112-128,145-180", "detail": "Payload carries source, instrument, frequency, origin, horizon, target, model hashes and snapshot identifiers; idempotency identity includes source/instrument/origin/model/config/horizon/snapshot; SQLite uniqueness, append-only triggers and hash chain."}
+      ],
+      "limitations": ["The database-stamped created_at_utc is an application precommit UTC claim, not a trusted commit timestamp (forecast_ledger.py:88-90).", "Idempotency identity omits frequency, explicit information cutoff, forecast units and separate model version (forecast_ledger.py:112-119); changed payload at a reused identity fails closed, but a first-class multi-asset identity contract is not yet frozen.", "Current reader, model and workflow explicitly target XAUUSD; no multi-asset real forecasts were committed or matured.", "Keep the Phase21 SQLite file and protocol immutable; do not migrate or rewrite its rows."]
+    }
+  },
+  "existing_synthetic_test_coverage": [
+    {"path": "tests/eda/test_forecast_ledger.py", "lines": "49-70", "detail": "Atomic batches, idempotent retry and conflicting payload rejection."},
+    {"path": "tests/eda/test_forecast_ledger.py", "lines": "72-99", "detail": "Prospective guard, synthetic class separation, event state transitions, scoring check."},
+    {"path": "tests/eda/test_forecast_ledger.py", "lines": "110-134", "detail": "Timezone-aware timestamps, update/delete prevention and hash-chain tamper detection."},
+    {"path": "tests/eda/test_forward_workflow.py", "lines": "102-172", "detail": "Source revision rejection, post-commit maturation, preexisting-target invalidation and ingestion timing checks."},
+    {"path": "tests/eda/test_forward_workflow.py", "lines": "174-190", "detail": "Synthetic lifecycle isolated from PostgreSQL; refuses an existing ledger path."}
+  ],
+  "multi_asset_gaps_to_test_before_any_forecast": [
+    "Instrument/source/frequency namespaced idempotency with cross-asset same-origin and same-horizon fixtures.",
+    "Distinct information_cutoff_utc, observed_read_at_utc and committed_at_utc semantics; reject clock regressions.",
+    "Explicit variance unit/target semantics and asset-specific model/protocol version hashes.",
+    "Missing-row and native-session maturity policy per asset, including exchange/OTC calendars.",
+    "Prove old Phase21 records, record hashes, sequence and pending states are byte-for-byte unchanged after any future versioned extension."
+  ],
+  "recommendation": "Do not implement a forecast runner or commit forecasts in Phase22. Preserve Phase21 ledger; freeze a versioned multi-asset protocol and identity schema only after source/session availability contracts and asset feasibility gates are satisfied. Current engineering is adequate as a reusable base, not a complete multi-asset production capability."
+}

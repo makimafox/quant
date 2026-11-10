@@ -1,0 +1,18 @@
+{
+  "weights_percent": {
+    "distinctness": 25,
+    "temporal_data_feasibility": 25,
+    "falsifiability": 20,
+    "power_complexity": 15,
+    "interpretability_cost": 15
+  },
+  "interpretation": "Prioritization rubric only, not a predictive score or p-value. Hard gates dominate: candidate must be substantively new and have a leakage-controlled information set.",
+  "results": {
+    "HAR_like": "FAIL",
+    "HMM_state_aware": "FAIL_READINESS",
+    "kernel_nonparametric": "FAIL",
+    "EWMA_calibration_conditioning": "FAIL",
+    "NONE": "SELECTED"
+  },
+  "hard_gate_rule": "No weighted ranking can override FAIL on distinctness or timing."
+}

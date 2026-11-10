@@ -15,6 +15,7 @@ Usage as module:
 import argparse
 from datetime import datetime, timezone
 import io
+import os
 from pathlib import Path
 from typing import Optional
 import pandas as pd
@@ -27,6 +28,7 @@ class FredSource(BaseDataSource):
     """Data source connector for Federal Reserve Economic Data (FRED)."""
 
     BASE_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+    OBSERVATIONS_URL = "https://api.stlouisfed.org/fred/series/observations"
     HEADERS = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
     }
@@ -114,6 +116,105 @@ class FredSource(BaseDataSource):
             fetched_at=now_utc,
         )
 
+    def fetch_vintage_snapshots(
+        self,
+        symbol: str,
+        vintage_dates: list[str],
+        *,
+        api_key: str | None = None,
+        observation_start: str | None = None,
+        observation_end: str | None = None,
+    ) -> RawDataResult:
+        """Fetch date-level FRED snapshots while preserving revision metadata.
+
+        Vintage dates are snapshot dates, not intraday publication timestamps.
+        This method deliberately does not synthesize ``published_at`` or
+        ``available_at``; callers need independent timing evidence for PIT use.
+        """
+        clean_symbol = symbol.strip().upper()
+        if not clean_symbol:
+            raise ValueError("symbol must be non-empty")
+        if not vintage_dates:
+            raise ValueError("at least one vintage date is required")
+        normalized_dates = []
+        for vintage_date in vintage_dates:
+            try:
+                parsed_date = datetime.strptime(vintage_date, "%Y-%m-%d").date()
+            except (TypeError, ValueError) as exc:
+                raise ValueError(f"invalid vintage date: {vintage_date!r}; expected YYYY-MM-DD") from exc
+            if parsed_date.isoformat() != vintage_date:
+                raise ValueError(f"invalid vintage date: {vintage_date!r}; expected YYYY-MM-DD")
+            normalized_dates.append(vintage_date)
+        if len(set(normalized_dates)) != len(normalized_dates):
+            raise ValueError("vintage dates must be distinct")
+        key = api_key or os.getenv("FRED_API_KEY")
+        if not key:
+            raise ValueError("FRED vintage snapshots require a registered API key via api_key or FRED_API_KEY")
+
+        fetched_at = datetime.now(timezone.utc).isoformat()
+        rows: list[dict[str, str]] = []
+        for vintage_date in normalized_dates:
+            offset = 0
+            total_count: int | None = None
+            while total_count is None or offset < total_count:
+                params = {"series_id": clean_symbol, "api_key": key, "file_type": "json",
+                          "output_type": 1, "realtime_start": vintage_date,
+                          "realtime_end": vintage_date, "limit": 100000, "offset": offset,
+                          "sort_order": "asc"}
+                if observation_start:
+                    params["observation_start"] = observation_start
+                if observation_end:
+                    params["observation_end"] = observation_end
+                try:
+                    response = requests.get(self.OBSERVATIONS_URL, params=params,
+                                            headers=self.HEADERS, timeout=25)
+                    response.raise_for_status()
+                    payload = response.json()
+                except requests.RequestException as exc:
+                    raise ConnectionError(f"Failed to fetch FRED vintage for '{clean_symbol}' on {vintage_date} ({type(exc).__name__})") from exc
+                except ValueError as exc:
+                    raise ValueError(f"FRED returned invalid JSON for '{clean_symbol}' on {vintage_date}") from exc
+                observations = payload.get("observations") if isinstance(payload, dict) else None
+                if not isinstance(observations, list):
+                    raise ValueError(f"FRED response lacks observations for '{clean_symbol}' on {vintage_date}")
+                if total_count is None:
+                    try:
+                        total_count = int(payload["count"])
+                    except (KeyError, TypeError, ValueError) as exc:
+                        raise ValueError("FRED vintage response lacks a valid observation count") from exc
+                if not observations and offset < total_count:
+                    raise ValueError("FRED vintage pagination returned no observations before the reported count")
+                for observation in observations:
+                    required = {"date", "value", "realtime_start", "realtime_end"}
+                    if not isinstance(observation, dict) or not required.issubset(observation):
+                        raise ValueError("FRED vintage observation is missing date, value, or real-time fields")
+                    rows.append({"date": observation["date"],
+                                 "value": observation["value"],
+                                 "symbol": clean_symbol,
+                                 "source": self.source_name,
+                                 "vintage_date": vintage_date,
+                                 "vintage_id": f"{clean_symbol}:{vintage_date}",
+                                 "realtime_start": observation["realtime_start"],
+                                 "realtime_end": observation["realtime_end"],
+                                 "availability_status": "date_level_vintage_intraday_publication_unknown",
+                                 "ingested_at": fetched_at})
+                offset += len(observations)
+                if len(observations) == 0:
+                    break
+
+        frame = pd.DataFrame(rows, columns=["date", "value", "symbol", "source", "vintage_date",
+                                            "vintage_id", "realtime_start", "realtime_end",
+                                            "availability_status", "ingested_at"])
+        frame["value"] = pd.to_numeric(frame["value"].replace(".", pd.NA), errors="coerce")
+        frame = frame.sort_values(["date", "vintage_date"], kind="stable").reset_index(drop=True)
+        date_values = pd.to_datetime(frame["date"], errors="coerce")
+        if date_values.isna().any():
+            raise ValueError("FRED vintage response contains invalid observation dates")
+        return RawDataResult(source_name=self.source_name, symbol=clean_symbol, data=frame,
+                             start_date=date_values.min().strftime("%Y-%m-%d") if len(frame) else None,
+                             end_date=date_values.max().strftime("%Y-%m-%d") if len(frame) else None,
+                             total_rows=len(frame), fetched_at=fetched_at)
+
 
 # ---------------------------------------------------------------------------
 # CLI: python -m quant.data.sources.fred_fetch --symbol DFF
@@ -151,11 +252,22 @@ def main() -> None:
                         help="Start date 'YYYY-MM-DD'")
     parser.add_argument("--end", type=str, default=None,
                         help="End date 'YYYY-MM-DD'")
+    parser.add_argument("--vintage-date", nargs="+", default=None,
+                        help="Opt-in vintage snapshot dates (requires FRED_API_KEY; output keeps date-level vintage fields and does not infer availability time)")
+    parser.add_argument("--vintage-output", type=Path, default=None,
+                        help="Output CSV for vintage snapshots; defaults to <raw-dir>/<symbol>_vintages.csv")
     args = parser.parse_args()
 
     from quant.data.pipeline.raw_ingestion import RawIngestionPipeline
 
     pipeline = RawIngestionPipeline()
+    if args.vintage_date:
+        result = FredSource().fetch_vintage_snapshots(args.symbol, args.vintage_date)
+        output_path = args.vintage_output or pipeline.output_dir / f"{args.symbol}_vintages.csv"
+        pipeline._atomic_save_csv(result.data, output_path)
+        _print_summary(result, str(output_path))
+        return
+
     result = pipeline.ingest_symbol(
         symbol=args.symbol,
         source=FredSource(),

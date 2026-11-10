@@ -1,0 +1,29 @@
+{
+  "focused_test": {
+    "command": "PYTHONPATH=src /opt/homebrew/anaconda3/bin/pytest tests/eda/test_phase23_comprehensive.py -q",
+    "result": "6 passed in 1.64s"
+  },
+  "attempts": [
+    {
+      "command": ".venv/bin/python -m pytest tests/eda/test_phase23_comprehensive.py -q",
+      "result": "unavailable: project venv has no pytest module"
+    },
+    {
+      "command": "/opt/homebrew/anaconda3/bin/pytest tests/eda/test_phase23_comprehensive.py -q",
+      "result": "initial collection failed because repository src package was not on global Python path; succeeded with PYTHONPATH=src"
+    }
+  ],
+  "compileall": {
+    "command": "python -m compileall -q src/quant/eda/phase23_comprehensive.py src/quant/eda/phase23_cli.py",
+    "result": "passed"
+  },
+  "git_diff_check": {
+    "command": "git diff --check",
+    "result": "passed"
+  },
+  "full_repository_tests": "not run; no implementation changes, focused pure/synthetic contract tests used",
+  "protected_holdout_labels_accessed": false,
+  "model_fit_or_feature_search": false,
+  "postgresql_writes": false,
+  "ledger_access": false
+}

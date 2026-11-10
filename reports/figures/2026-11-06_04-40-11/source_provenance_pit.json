@@ -1,0 +1,965 @@
+{
+  "schema_version": 1,
+  "overall_g1_source_provenance": "UNVERIFIED",
+  "overall_g2_point_in_time": "NO-GO",
+  "clock_field_meaning": "Unknown means the input does not establish the timestamp; no time is inferred.",
+  "assembly_contract": {
+    "function": "quant.eda.pipeline.pit_asof_join",
+    "required_observation_clocks": [
+      "event_time",
+      "available_at"
+    ],
+    "completion_gate": "optional input flag; when supplied, only explicit true rows pass",
+    "revision_key": "source key + event_time; latest available_at not later than decision_time wins",
+    "timezone_rule": "all populated clock values must carry explicit timezone offsets",
+    "source_evidence_warning": "The function enforces declared clock fields; it does not authenticate their source semantics."
+  },
+  "source_contracts": {
+    "market": {
+      "status": "BLOCKED_MISSING_REQUIRED_FIELDS",
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "grain": "one instrument bar/observation; date labels alone do not identify a tradable close",
+      "fields": {
+        "instrument_key": {
+          "column": "symbol",
+          "required": true,
+          "present_in_input": true
+        },
+        "source_identity": {
+          "column": "source",
+          "required": true,
+          "present_in_input": true
+        },
+        "reference_label": {
+          "column": "trade_date",
+          "required": true,
+          "meaning": "date label only",
+          "present_in_input": true
+        },
+        "bar_open_time": {
+          "column": "bar_open_time",
+          "required": true,
+          "present_in_input": false
+        },
+        "bar_close_time": {
+          "column": "bar_close_time",
+          "required": true,
+          "present_in_input": false
+        },
+        "available_at": {
+          "column": "available_at",
+          "required": true,
+          "present_in_input": false
+        },
+        "is_complete": {
+          "column": "is_complete",
+          "required": true,
+          "present_in_input": false
+        },
+        "revision_id": {
+          "column": "revision_id",
+          "required": true,
+          "present_in_input": false
+        },
+        "unverified_source_timestamp": {
+          "column": "source_timestamp_th",
+          "required": false,
+          "meaning": "observed field; not assumed to be open, close, publication, or availability time",
+          "present_in_input": true
+        },
+        "ingested_at": {
+          "column": "ingested_at",
+          "required": false,
+          "present_in_input": true
+        }
+      },
+      "missing_required_fields": [
+        "bar_open_time",
+        "bar_close_time",
+        "available_at",
+        "is_complete",
+        "revision_id"
+      ],
+      "admission_rule": "require explicit timezone-aware bar_close_time and available_at no later than decision_time, is_complete=true, plus stable instrument/source identity and revision policy"
+    },
+    "macro": {
+      "status": "BLOCKED_MISSING_REQUIRED_FIELDS",
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "grain": "one native economic series observation/reference period",
+      "fields": {
+        "series_key": {
+          "column": "series_id",
+          "required": true,
+          "present_in_input": true
+        },
+        "source_identity": {
+          "column": "source",
+          "required": true,
+          "present_in_input": true
+        },
+        "reference_period": {
+          "column": "obs_date",
+          "required": true,
+          "meaning": "reference period, not publication time",
+          "present_in_input": true
+        },
+        "published_at": {
+          "column": "published_at",
+          "required": true,
+          "present_in_input": false
+        },
+        "available_at": {
+          "column": "available_at",
+          "required": true,
+          "present_in_input": false
+        },
+        "vintage_id": {
+          "column": "vintage_id",
+          "required": true,
+          "present_in_input": false
+        },
+        "ingested_at": {
+          "column": "ingested_at",
+          "required": false,
+          "present_in_input": true
+        }
+      },
+      "missing_required_fields": [
+        "published_at",
+        "available_at",
+        "vintage_id"
+      ],
+      "admission_rule": "require vintage-specific value with explicit timezone-aware publication/availability times not later than decision_time; observation period is not availability"
+    },
+    "cot": {
+      "status": "BLOCKED_MISSING_REQUIRED_FIELDS",
+      "path": "src/quant/data/cleaned/cleaned_cot_positioning.csv",
+      "grain": "one market/reporting-period COT record and its vintage",
+      "fields": {
+        "market_key": {
+          "column": "market_name",
+          "required": true,
+          "present_in_input": true
+        },
+        "source_identity": {
+          "column": "source",
+          "required": true,
+          "present_in_input": true
+        },
+        "report_period": {
+          "column": "report_date",
+          "required": true,
+          "meaning": "report reference date, not publication time",
+          "present_in_input": true
+        },
+        "published_at": {
+          "column": "published_at",
+          "required": true,
+          "present_in_input": false
+        },
+        "available_at": {
+          "column": "available_at",
+          "required": true,
+          "present_in_input": false
+        },
+        "vintage_id": {
+          "column": "vintage_id",
+          "required": true,
+          "present_in_input": false
+        },
+        "ingested_at": {
+          "column": "ingested_at",
+          "required": false,
+          "present_in_input": true
+        }
+      },
+      "missing_required_fields": [
+        "published_at",
+        "available_at",
+        "vintage_id"
+      ],
+      "admission_rule": "require report-vintage-specific value with explicit timezone-aware publication/availability times not later than decision_time; report date is not availability"
+    },
+    "external_holdout": {
+      "status": "NOT_SUPPLIED",
+      "grain": "one instrument bar/observation; date labels alone do not identify a tradable close",
+      "fields": {},
+      "missing_required_fields": [
+        "instrument_key",
+        "source_identity",
+        "reference_label",
+        "bar_open_time",
+        "bar_close_time",
+        "available_at",
+        "is_complete",
+        "revision_id"
+      ],
+      "admission_rule": "require explicit timezone-aware bar_close_time and available_at no later than decision_time, is_complete=true, plus stable instrument/source identity and revision policy"
+    }
+  },
+  "datasets": {
+    "market": {
+      "dataset": "market",
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+      "rows": 2581,
+      "date_min": "2016-11-06T00:00:00+00:00",
+      "date_max": "2026-11-04T00:00:00+00:00",
+      "source_identifier": "XAUUSD",
+      "grain": "selected asset native observations",
+      "clocks": {
+        "event_or_reference_time": {
+          "status": "observed_date_label",
+          "column": "trade_date",
+          "value": null,
+          "minimum": "2016-11-04",
+          "maximum": "2026-11-04",
+          "non_null_rows": 12702,
+          "interpretation": "date/reference label only; not asserted to be an event or availability time"
+        },
+        "bar_open_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "bar_close_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "published_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "available_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "ingested_at": {
+          "status": "observed_ingestion_metadata",
+          "column": "ingested_at",
+          "value": null,
+          "minimum": "2026-11-05T23:10:58.788317+00:00",
+          "maximum": "2026-11-05T23:11:03.000958+00:00",
+          "unique_values": 5,
+          "valid_rows": 12702,
+          "invalid_rows": 0,
+          "interpretation": "pipeline ingestion metadata; not source publication, bar completion, or feature availability"
+        },
+        "decision_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "source_timestamp": {
+          "status": "observed_timestamp_semantics_unverified",
+          "column": "source_timestamp_th",
+          "value": null,
+          "minimum": "2016-11-04T11:00:00+0700",
+          "maximum": "2026-11-05T05:00:00+0700",
+          "non_null_rows": 12702,
+          "interpretation": "source timestamp field preserved as observed; provider meaning is not authenticated"
+        }
+      },
+      "observed_clock_metadata": {
+        "date_label": {
+          "status": "observed_date_label",
+          "column": "trade_date",
+          "value": null,
+          "minimum": "2016-11-04",
+          "maximum": "2026-11-04",
+          "non_null_rows": 12702,
+          "interpretation": "date/reference label only; not asserted to be an event or availability time"
+        },
+        "source_timestamp": {
+          "status": "observed_timestamp_semantics_unverified",
+          "column": "source_timestamp_th",
+          "value": null,
+          "minimum": "2016-11-04T11:00:00+0700",
+          "maximum": "2026-11-05T05:00:00+0700",
+          "non_null_rows": 12702,
+          "interpretation": "source timestamp field preserved as observed; provider meaning is not authenticated"
+        },
+        "ingested_at": {
+          "status": "observed_ingestion_metadata",
+          "column": "ingested_at",
+          "value": null,
+          "minimum": "2026-11-05T23:10:58.788317+00:00",
+          "maximum": "2026-11-05T23:11:03.000958+00:00",
+          "unique_values": 5,
+          "valid_rows": 12702,
+          "invalid_rows": 0,
+          "interpretation": "pipeline ingestion metadata; not source publication, bar completion, or feature availability"
+        }
+      },
+      "source_status": "UNVERIFIED",
+      "observed_provider_metadata": {
+        "status": "observed_labels_only",
+        "fields": {
+          "provider_symbol": {
+            "present_rows": 2581,
+            "missing_rows": 0,
+            "unique_values": [
+              "OANDA:XAUUSD"
+            ],
+            "unique_value_count": 1,
+            "values_truncated": false
+          },
+          "source_exchange": {
+            "present_rows": 2581,
+            "missing_rows": 0,
+            "unique_values": [
+              "OANDA"
+            ],
+            "unique_value_count": 1,
+            "values_truncated": false
+          },
+          "source_interval": {
+            "present_rows": 2581,
+            "missing_rows": 0,
+            "unique_values": [
+              "1d"
+            ],
+            "unique_value_count": 1,
+            "values_truncated": false
+          },
+          "provider_timestamp_raw": {
+            "present_rows": 2581,
+            "missing_rows": 0,
+            "unique_values": [
+              "2016-11-06 22:00:00",
+              "2016-11-07 22:00:00",
+              "2016-11-08 22:00:00",
+              "2016-11-09 22:00:00",
+              "2016-11-10 22:00:00",
+              "2016-11-13 22:00:00",
+              "2016-11-14 22:00:00",
+              "2016-11-15 22:00:00",
+              "2016-11-16 22:00:00",
+              "2016-11-17 22:00:00",
+              "2016-11-20 22:00:00",
+              "2016-11-21 22:00:00",
+              "2016-11-22 22:00:00",
+              "2016-11-23 22:00:00",
+              "2016-11-24 22:00:00",
+              "2016-11-27 22:00:00",
+              "2016-11-28 22:00:00",
+              "2016-11-29 22:00:00",
+              "2016-11-30 22:00:00",
+              "2016-12-01 22:00:00",
+              "2016-12-04 22:00:00",
+              "2016-12-05 22:00:00",
+              "2016-12-06 22:00:00",
+              "2016-12-07 22:00:00",
+              "2016-12-08 22:00:00",
+              "2016-12-11 22:00:00",
+              "2016-12-12 22:00:00",
+              "2016-12-13 22:00:00",
+              "2016-12-14 22:00:00",
+              "2016-12-15 22:00:00",
+              "2016-12-18 22:00:00",
+              "2016-12-19 22:00:00",
+              "2016-12-20 22:00:00",
+              "2016-12-21 22:00:00",
+              "2016-12-22 22:00:00",
+              "2016-12-26 22:00:00",
+              "2016-12-27 22:00:00",
+              "2016-12-28 22:00:00",
+              "2016-12-29 22:00:00",
+              "2017-01-02 22:00:00",
+              "2017-01-03 22:00:00",
+              "2017-01-04 22:00:00",
+              "2017-01-05 22:00:00",
+              "2017-01-08 22:00:00",
+              "2017-01-09 22:00:00",
+              "2017-01-10 22:00:00",
+              "2017-01-11 22:00:00",
+              "2017-01-12 22:00:00",
+              "2017-01-15 22:00:00",
+              "2017-01-16 22:00:00",
+              "2017-01-17 22:00:00",
+              "2017-01-18 22:00:00",
+              "2017-01-19 22:00:00",
+              "2017-01-22 22:00:00",
+              "2017-01-23 22:00:00",
+              "2017-01-24 22:00:00",
+              "2017-01-25 22:00:00",
+              "2017-01-26 22:00:00",
+              "2017-01-29 22:00:00",
+              "2017-01-30 22:00:00",
+              "2017-01-31 22:00:00",
+              "2017-02-01 22:00:00",
+              "2017-02-02 22:00:00",
+              "2017-02-05 22:00:00",
+              "2017-02-06 22:00:00",
+              "2017-02-07 22:00:00",
+              "2017-02-08 22:00:00",
+              "2017-02-09 22:00:00",
+              "2017-02-12 22:00:00",
+              "2017-02-13 22:00:00",
+              "2017-02-14 22:00:00",
+              "2017-02-15 22:00:00",
+              "2017-02-16 22:00:00",
+              "2017-02-19 22:00:00",
+              "2017-02-20 22:00:00",
+              "2017-02-21 22:00:00",
+              "2017-02-22 22:00:00",
+              "2017-02-23 22:00:00",
+              "2017-02-26 22:00:00",
+              "2017-02-27 22:00:00",
+              "2017-02-28 22:00:00",
+              "2017-03-01 22:00:00",
+              "2017-03-02 22:00:00",
+              "2017-03-05 22:00:00",
+              "2017-03-06 22:00:00",
+              "2017-03-07 22:00:00",
+              "2017-03-08 22:00:00",
+              "2017-03-09 22:00:00",
+              "2017-03-12 21:00:00",
+              "2017-03-13 21:00:00",
+              "2017-03-14 21:00:00",
+              "2017-03-15 21:00:00",
+              "2017-03-16 21:00:00",
+              "2017-03-19 21:00:00",
+              "2017-03-20 21:00:00",
+              "2017-03-21 21:00:00",
+              "2017-03-22 21:00:00",
+              "2017-03-23 21:00:00",
+              "2017-03-26 21:00:00",
+              "2017-03-27 21:00:00"
+            ],
+            "unique_value_count": 2581,
+            "values_truncated": true
+          }
+        },
+        "field_provenance": {
+          "provider_symbol": {
+            "status": "client_echo_of_requested_symbol",
+            "origin": "TradingViewSource copies the tvDatafeed DataFrame symbol field; the installed client version constructs that field from its formatted request symbol.",
+            "client": "tvDatafeed",
+            "runtime_client_version": "2.1.0",
+            "record_generation_client_version": null,
+            "version_interpretation": "runtime_client_version describes this EDA environment only; the source file's generation version is unknown",
+            "limitation": "This is not an independent provider attestation of the instrument."
+          },
+          "source_exchange": {
+            "status": "requested_value",
+            "origin": "TradingViewSource.fetch_raw exchange argument",
+            "limitation": "The request label does not authenticate the returned feed or venue."
+          },
+          "source_interval": {
+            "status": "requested_value",
+            "origin": "TradingViewSource.fetch_raw interval argument",
+            "limitation": "The request label does not authenticate the returned bar convention."
+          },
+          "provider_timestamp_raw": {
+            "status": "decoded_provider_timestamp_value",
+            "origin": "Stringified from the tvDatafeed DataFrame timestamp before project timezone normalization; tvDatafeed decodes response Unix seconds to a local datetime.",
+            "client": "tvDatafeed",
+            "runtime_client_version": "2.1.0",
+            "record_generation_client_version": null,
+            "version_interpretation": "runtime_client_version describes this EDA environment only; the source file's generation version is unknown",
+            "event_semantics": "unknown",
+            "limitation": "It does not establish bar open, close, completion, publication, or availability time."
+          }
+        },
+        "interpretation": "Provider metadata is preserved as supplied. Timestamp, symbol, exchange and interval semantics are not independently authenticated. Runtime client versions describe the current EDA environment, not necessarily source file generation."
+      },
+      "timestamp_label_profile": {
+        "status": "OBSERVED_VALUES_ONLY",
+        "timestamp_column": "source_timestamp_th",
+        "date_label_column": "trade_date",
+        "valid_timezone_aware_pairs": 2581,
+        "naive_timestamp_rows": 0,
+        "invalid_pairs": 0,
+        "source_timestamp_utc_hour_counts": {
+          "22": 890,
+          "21": 1690,
+          "23": 1
+        },
+        "source_timestamp_utc_date_vs_label": {
+          "before_label": 0,
+          "same_utc_date": 2581,
+          "after_label": 0
+        },
+        "interpretation": "Descriptive comparison of supplied values only. UTC conversion standardizes represented offsets; it does not establish whether the field marks bar open, close, session date, publication, or availability."
+      },
+      "timing_schema": {
+        "status": "BLOCKED_MISSING_REQUIRED_FIELDS",
+        "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+        "grain": "one instrument bar/observation; date labels alone do not identify a tradable close",
+        "fields": {
+          "instrument_key": {
+            "column": "symbol",
+            "required": true,
+            "present_in_input": true
+          },
+          "source_identity": {
+            "column": "source",
+            "required": true,
+            "present_in_input": true
+          },
+          "reference_label": {
+            "column": "trade_date",
+            "required": true,
+            "meaning": "date label only",
+            "present_in_input": true
+          },
+          "bar_open_time": {
+            "column": "bar_open_time",
+            "required": true,
+            "present_in_input": false
+          },
+          "bar_close_time": {
+            "column": "bar_close_time",
+            "required": true,
+            "present_in_input": false
+          },
+          "available_at": {
+            "column": "available_at",
+            "required": true,
+            "present_in_input": false
+          },
+          "is_complete": {
+            "column": "is_complete",
+            "required": true,
+            "present_in_input": false
+          },
+          "revision_id": {
+            "column": "revision_id",
+            "required": true,
+            "present_in_input": false
+          },
+          "unverified_source_timestamp": {
+            "column": "source_timestamp_th",
+            "required": false,
+            "meaning": "observed field; not assumed to be open, close, publication, or availability time",
+            "present_in_input": true
+          },
+          "ingested_at": {
+            "column": "ingested_at",
+            "required": false,
+            "present_in_input": true
+          }
+        },
+        "missing_required_fields": [
+          "bar_open_time",
+          "bar_close_time",
+          "available_at",
+          "is_complete",
+          "revision_id"
+        ],
+        "admission_rule": "require explicit timezone-aware bar_close_time and available_at no later than decision_time, is_complete=true, plus stable instrument/source identity and revision policy"
+      },
+      "revision_policy": "unknown; no source vintage or correction history supplied",
+      "session_timezone_and_bar_completion": "unknown; timestamp normalization does not authenticate session or finalization",
+      "provider_evidence": {
+        "status": "context_only_not_feed_authentication",
+        "evidence_reviewed_on": "2026-11-06",
+        "references": [
+          {
+            "url": "https://www.tradingview.com/support/solutions/43000729030-trading-sessions/",
+            "finding": "TradingView documents that session start/end times use a selected timezone, defaulting to the symbol exchange's IANA timezone when blank, and recommends IANA zones for DST-aware behavior."
+          },
+          {
+            "url": "https://www.tradingview.com/support/solutions/43000476526-is-there-a-way-to-change-chart-timezone-or-clock-time-at-the-bottom-of-the-chart/",
+            "finding": "TradingView chart display timezone can be changed in chart settings."
+          },
+          {
+            "url": "https://www.tradingview.com/charting-library-docs/latest/api/interfaces/Datafeed.Bar/",
+            "finding": "TradingView Charting Library documents daily bar time as a UTC trading-day label at 00:00 UTC; this describes that library interface, not the tvDatafeed response used here."
+          }
+        ],
+        "inference": "These materials establish that TradingView distinguishes session timezone, chart display timezone, and daily date labels; they do not establish the semantics, completion time, availability time, or revision history of the legacy tvDatafeed/OANDA rows. Keep all such fields unknown and predictive use blocked."
+      },
+      "descriptive_eligibility": "eligible for file-level and descriptive analysis",
+      "predictive_eligibility": "BLOCKED",
+      "blockers": [
+        "feed identity/venue not authenticated",
+        "bar close/finalization and per-record available_at are unknown",
+        "historical revisions are unknown"
+      ]
+    },
+    "fred_vintages": {
+      "dataset": "fred_vintages",
+      "path": null,
+      "sha256": null,
+      "rows": null,
+      "source_status": "NOT_SUPPLIED",
+      "vintage_audit_status": "NOT_SUPPLIED",
+      "vintage_dates": [],
+      "clocks": {
+        "vintage_date": {
+          "status": "unknown",
+          "value": null
+        },
+        "published_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "available_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "ingested_at": {
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "predictive_eligibility": "BLOCKED",
+      "blockers": [
+        "vintage date is not intraday available_at",
+        "provider publication/availability time is not represented"
+      ]
+    },
+    "macro": {
+      "dataset": "macro",
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "sha256": "c1d0925ea3c1ecc9f7a9785c2ea5da05d7fd0f5e5628703625e7736a09866644",
+      "rows": 6380,
+      "date_min": "2016-11-04",
+      "date_max": "2026-11-04",
+      "source_identifiers": [
+        "fred"
+      ],
+      "grain": "native observation/reference-date rows",
+      "clocks": {
+        "event_or_reference_time": {
+          "status": "observed_date_label",
+          "column": "obs_date",
+          "value": null,
+          "minimum": "2016-11-04",
+          "maximum": "2026-11-04",
+          "non_null_rows": 6380,
+          "interpretation": "date/reference label only; not asserted to be an event or availability time"
+        },
+        "bar_open_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "bar_close_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "published_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "available_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "ingested_at": {
+          "status": "observed_ingestion_metadata",
+          "column": "ingested_at",
+          "value": null,
+          "minimum": "2026-11-05T23:11:03.714145+00:00",
+          "maximum": "2026-11-05T23:11:05.842052+00:00",
+          "unique_values": 3,
+          "valid_rows": 6380,
+          "invalid_rows": 0,
+          "interpretation": "pipeline ingestion metadata; not source publication, bar completion, or feature availability"
+        },
+        "decision_time": {
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "observed_clock_metadata": {
+        "date_label": {
+          "status": "observed_date_label",
+          "column": "obs_date",
+          "value": null,
+          "minimum": "2016-11-04",
+          "maximum": "2026-11-04",
+          "non_null_rows": 6380,
+          "interpretation": "date/reference label only; not asserted to be an event or availability time"
+        },
+        "source_timestamp": {
+          "status": "unknown",
+          "column": null,
+          "value": null
+        },
+        "ingested_at": {
+          "status": "observed_ingestion_metadata",
+          "column": "ingested_at",
+          "value": null,
+          "minimum": "2026-11-05T23:11:03.714145+00:00",
+          "maximum": "2026-11-05T23:11:05.842052+00:00",
+          "unique_values": 3,
+          "valid_rows": 6380,
+          "invalid_rows": 0,
+          "interpretation": "pipeline ingestion metadata; not source publication, bar completion, or feature availability"
+        }
+      },
+      "source_status": "PARTIAL",
+      "timing_schema": {
+        "status": "BLOCKED_MISSING_REQUIRED_FIELDS",
+        "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+        "grain": "one native economic series observation/reference period",
+        "fields": {
+          "series_key": {
+            "column": "series_id",
+            "required": true,
+            "present_in_input": true
+          },
+          "source_identity": {
+            "column": "source",
+            "required": true,
+            "present_in_input": true
+          },
+          "reference_period": {
+            "column": "obs_date",
+            "required": true,
+            "meaning": "reference period, not publication time",
+            "present_in_input": true
+          },
+          "published_at": {
+            "column": "published_at",
+            "required": true,
+            "present_in_input": false
+          },
+          "available_at": {
+            "column": "available_at",
+            "required": true,
+            "present_in_input": false
+          },
+          "vintage_id": {
+            "column": "vintage_id",
+            "required": true,
+            "present_in_input": false
+          },
+          "ingested_at": {
+            "column": "ingested_at",
+            "required": false,
+            "present_in_input": true
+          }
+        },
+        "missing_required_fields": [
+          "published_at",
+          "available_at",
+          "vintage_id"
+        ],
+        "admission_rule": "require vintage-specific value with explicit timezone-aware publication/availability times not later than decision_time; observation period is not availability"
+      },
+      "revision_policy": "unknown; current snapshot does not establish historical vintages",
+      "provider_evidence": null,
+      "descriptive_eligibility": "eligible at native grain with date labels only",
+      "predictive_eligibility": "BLOCKED",
+      "blockers": [
+        "release/publication timestamps absent",
+        "historical vintages/revisions unavailable",
+        "reference/report date is not available_at"
+      ]
+    },
+    "cot": {
+      "dataset": "cot",
+      "path": "src/quant/data/cleaned/cleaned_cot_positioning.csv",
+      "sha256": "d79e343edab1b7782f5cc5b8fae5a3cb394470c99282068a7f440eb7fccbc5f9",
+      "rows": 521,
+      "date_min": "2016-11-08",
+      "date_max": "2026-10-27",
+      "source_identifiers": [
+        "cftc"
+      ],
+      "grain": "native weekly report-date rows",
+      "clocks": {
+        "event_or_reference_time": {
+          "status": "observed_date_label",
+          "column": "report_date",
+          "value": null,
+          "minimum": "2016-11-08",
+          "maximum": "2026-10-27",
+          "non_null_rows": 521,
+          "interpretation": "date/reference label only; not asserted to be an event or availability time"
+        },
+        "bar_open_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "bar_close_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "published_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "available_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "ingested_at": {
+          "status": "observed_ingestion_metadata",
+          "column": "ingested_at",
+          "value": "2026-11-05T23:11:06.453892+00:00",
+          "minimum": "2026-11-05T23:11:06.453892+00:00",
+          "maximum": "2026-11-05T23:11:06.453892+00:00",
+          "unique_values": 1,
+          "valid_rows": 521,
+          "invalid_rows": 0,
+          "interpretation": "pipeline ingestion metadata; not source publication, bar completion, or feature availability"
+        },
+        "decision_time": {
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "observed_clock_metadata": {
+        "date_label": {
+          "status": "observed_date_label",
+          "column": "report_date",
+          "value": null,
+          "minimum": "2016-11-08",
+          "maximum": "2026-10-27",
+          "non_null_rows": 521,
+          "interpretation": "date/reference label only; not asserted to be an event or availability time"
+        },
+        "source_timestamp": {
+          "status": "unknown",
+          "column": null,
+          "value": null
+        },
+        "ingested_at": {
+          "status": "observed_ingestion_metadata",
+          "column": "ingested_at",
+          "value": "2026-11-05T23:11:06.453892+00:00",
+          "minimum": "2026-11-05T23:11:06.453892+00:00",
+          "maximum": "2026-11-05T23:11:06.453892+00:00",
+          "unique_values": 1,
+          "valid_rows": 521,
+          "invalid_rows": 0,
+          "interpretation": "pipeline ingestion metadata; not source publication, bar completion, or feature availability"
+        }
+      },
+      "source_status": "PARTIAL",
+      "timing_schema": {
+        "status": "BLOCKED_MISSING_REQUIRED_FIELDS",
+        "path": "src/quant/data/cleaned/cleaned_cot_positioning.csv",
+        "grain": "one market/reporting-period COT record and its vintage",
+        "fields": {
+          "market_key": {
+            "column": "market_name",
+            "required": true,
+            "present_in_input": true
+          },
+          "source_identity": {
+            "column": "source",
+            "required": true,
+            "present_in_input": true
+          },
+          "report_period": {
+            "column": "report_date",
+            "required": true,
+            "meaning": "report reference date, not publication time",
+            "present_in_input": true
+          },
+          "published_at": {
+            "column": "published_at",
+            "required": true,
+            "present_in_input": false
+          },
+          "available_at": {
+            "column": "available_at",
+            "required": true,
+            "present_in_input": false
+          },
+          "vintage_id": {
+            "column": "vintage_id",
+            "required": true,
+            "present_in_input": false
+          },
+          "ingested_at": {
+            "column": "ingested_at",
+            "required": false,
+            "present_in_input": true
+          }
+        },
+        "missing_required_fields": [
+          "published_at",
+          "available_at",
+          "vintage_id"
+        ],
+        "admission_rule": "require report-vintage-specific value with explicit timezone-aware publication/availability times not later than decision_time; report date is not availability"
+      },
+      "revision_policy": "unknown; current snapshot does not establish historical vintages",
+      "provider_evidence": {
+        "provider": "U.S. Commodity Futures Trading Commission",
+        "evidence_reviewed_on": "2026-11-06",
+        "references": [
+          {
+            "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+            "finding": "CFTC states COT is generally published Friday at 3:30 p.m. Eastern using the prior Tuesday's data; holidays can change release timing; its FAQ says only release dates for the rolling 13 months are listed."
+          },
+          {
+            "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalViewable/index.htm",
+            "finding": "Historical viewable page explicitly says its dates are report dates, not release dates."
+          },
+          {
+            "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalSpecialAnnouncements/index.htm",
+            "finding": "Special announcements document schedule disruptions and adjustments for selected historical reports; they are not a complete row-level release log."
+          }
+        ],
+        "inference": "The public materials reviewed do not establish actual historical publication timestamps for the full input history. The usual weekly schedule must not be assigned to report rows as available_at."
+      },
+      "descriptive_eligibility": "eligible at native grain with date labels only",
+      "predictive_eligibility": "BLOCKED",
+      "blockers": [
+        "per-report publication timestamps absent",
+        "historical vintages/revisions unavailable",
+        "report date is not available_at"
+      ]
+    },
+    "external_holdout": {
+      "dataset": "external_holdout",
+      "source_status": "NOT_SUPPLIED",
+      "clocks": {
+        "event_or_reference_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "bar_open_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "bar_close_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "published_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "available_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "ingested_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "decision_time": {
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "predictive_eligibility": "BLOCKED",
+      "timing_schema": {
+        "status": "NOT_SUPPLIED",
+        "grain": "one instrument bar/observation; date labels alone do not identify a tradable close",
+        "fields": {},
+        "missing_required_fields": [
+          "instrument_key",
+          "source_identity",
+          "reference_label",
+          "bar_open_time",
+          "bar_close_time",
+          "available_at",
+          "is_complete",
+          "revision_id"
+        ],
+        "admission_rule": "require explicit timezone-aware bar_close_time and available_at no later than decision_time, is_complete=true, plus stable instrument/source identity and revision policy"
+      },
+      "blockers": [
+        "no separate later-dated input supplied"
+      ]
+    }
+  }
+}

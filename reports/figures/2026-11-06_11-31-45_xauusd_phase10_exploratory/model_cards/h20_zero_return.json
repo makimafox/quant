@@ -1,0 +1,220 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "code_sha256": {
+    "quant/eda/feature_diagnostics.py": "d49d5b273f3bd931b97d1b36ed17ad3d4405a39efc6b1265b0893e121693d649",
+    "quant/eda/features/registry.py": "2ed215495fff0e5adf173adb1a1721aab6d43fe25aac2df2e7dd0154857bb880",
+    "quant/eda/phase10_run.py": "3383ac3fa39431d64de50a0e177795173916dc67e2cc36319ea5be5c8d29b8e2",
+    "quant/eda/target_diagnostics.py": "777b69b7c94193dea7b383654a9fe5a2f667b75189e951d9868a52442c195aac",
+    "quant/models/benchmark.py": "f24b966b1ef71d8921cd7e6b207083063469a2aa07a42bc53f3b2833e66a3e41",
+    "quant/models/evaluation.py": "913cdfb88cfab262d8bb90502cace4d9d9ca08f5ec4fdc5824dcf79de91086fe"
+  },
+  "dataset_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+  "feature_names": [
+    "absolute_return_q95_60",
+    "downside_semivolatility_20",
+    "drawdown_20",
+    "log_return_1",
+    "log_return_5",
+    "momentum_20",
+    "realized_volatility_20",
+    "return_autocorrelation_1_60",
+    "return_excess_kurtosis_60",
+    "return_skew_60",
+    "return_zscore_20",
+    "sma_gap_20",
+    "variance_ratio_5_60",
+    "volatility_regime_ratio_20_60"
+  ],
+  "feature_registry_version": "1.4.0",
+  "fit_settings": {
+    "ablation_trials": 0,
+    "baseline_definition": "constant zero forecast",
+    "fold_parameters": [
+      null,
+      null,
+      null
+    ],
+    "selection": "inner chronological folds only; outer evaluation used once for scoring",
+    "tuning_trials": 0
+  },
+  "fold_metrics": [
+    {
+      "directional_accuracy": 0.0,
+      "fold": 1,
+      "mae": 0.029578106148564792,
+      "n": 528,
+      "regime_metrics": {
+        "feature": "volatility_regime_ratio_20_60",
+        "groups": {
+          "high_volatility": {
+            "zero_return": {
+              "directional_accuracy": 0.0,
+              "mae": 0.031363312872636724,
+              "n": 196,
+              "rmse": 0.04245953953573907
+            }
+          },
+          "missing_regime": {
+            "zero_return": {
+              "directional_accuracy": null,
+              "mae": null,
+              "n": 0,
+              "rmse": null
+            }
+          },
+          "other": {
+            "zero_return": {
+              "directional_accuracy": 0.0,
+              "mae": 0.028524188925919913,
+              "n": 332,
+              "rmse": 0.038148398967294085
+            }
+          }
+        },
+        "status": "COMPLETED",
+        "threshold_quantile": 0.75,
+        "training_only_threshold": 1.0614352453264886
+      },
+      "rmse": 0.039803279607766515
+    },
+    {
+      "directional_accuracy": 0.0,
+      "fold": 2,
+      "mae": 0.029175132657437156,
+      "n": 527,
+      "regime_metrics": {
+        "feature": "volatility_regime_ratio_20_60",
+        "groups": {
+          "high_volatility": {
+            "zero_return": {
+              "directional_accuracy": 0.0,
+              "mae": 0.026820930790797396,
+              "n": 110,
+              "rmse": 0.03255637338816756
+            }
+          },
+          "missing_regime": {
+            "zero_return": {
+              "directional_accuracy": null,
+              "mae": null,
+              "n": 0,
+              "rmse": null
+            }
+          },
+          "other": {
+            "zero_return": {
+              "directional_accuracy": 0.0,
+              "mae": 0.02979614514024381,
+              "n": 417,
+              "rmse": 0.03686977219729896
+            }
+          }
+        },
+        "status": "COMPLETED",
+        "threshold_quantile": 0.75,
+        "training_only_threshold": 1.1025217164367955
+      },
+      "rmse": 0.03601213220050215
+    },
+    {
+      "directional_accuracy": 0.0,
+      "fold": 3,
+      "mae": 0.031988668719189116,
+      "n": 527,
+      "regime_metrics": {
+        "feature": "volatility_regime_ratio_20_60",
+        "groups": {
+          "high_volatility": {
+            "zero_return": {
+              "directional_accuracy": 0.0,
+              "mae": 0.029311645352814778,
+              "n": 146,
+              "rmse": 0.03876459008710711
+            }
+          },
+          "missing_regime": {
+            "zero_return": {
+              "directional_accuracy": null,
+              "mae": null,
+              "n": 0,
+              "rmse": null
+            }
+          },
+          "other": {
+            "zero_return": {
+              "directional_accuracy": 0.0,
+              "mae": 0.033014509694230205,
+              "n": 381,
+              "rmse": 0.0408532955851393
+            }
+          }
+        },
+        "status": "COMPLETED",
+        "threshold_quantile": 0.75,
+        "training_only_threshold": 1.0910235817309977
+      },
+      "rmse": 0.04028548746226876
+    }
+  ],
+  "horizon": 20,
+  "label_protocol_version": "forward-log-return-row-order-v1.0.0",
+  "leakage_checks": [
+    "all outcomes ending at or after the frozen development anchor were excluded",
+    "training/evaluation label intervals were purged on overlap",
+    "imputer and scaler were fit within each training fold only",
+    "no arbitrary model pickle was serialized"
+  ],
+  "limitations": [
+    "Prior full-history screening makes all scores adaptive/exploratory.",
+    "Folds are development-only; the inspected 504-row tail is excluded by evaluation protocol.",
+    "Moving-block intervals and diagnostic iid p-values are not validation evidence.",
+    "No PIT authentication, prospective holdout, trading rule, or profitability claim."
+  ],
+  "model": "zero_return",
+  "negative_control": {
+    "classification": "SANITY_CONTROL_ONLY",
+    "folds": [
+      {
+        "fold": 1,
+        "improved_replicates": 2,
+        "mean_rmse_delta_vs_zero": 0.0067263731821666254,
+        "replicates": 50
+      },
+      {
+        "fold": 2,
+        "improved_replicates": 0,
+        "mean_rmse_delta_vs_zero": 0.0028339752566534505,
+        "replicates": 50
+      },
+      {
+        "fold": 3,
+        "improved_replicates": 50,
+        "mean_rmse_delta_vs_zero": -0.001546096821599799,
+        "replicates": 50
+      }
+    ],
+    "improved_fraction": 0.3466666666666667,
+    "improved_replicates": 52,
+    "limitation": "A shuffled-label negative control is a leakage sanity check, not evidence of validity or absence of leakage.",
+    "mean_rmse_delta_vs_zero": 0.002671417205740092,
+    "median_rmse_delta_vs_zero": 0.0022365979294566435,
+    "method": "fixed Ridge alpha=1; independently permute labels within each outer training window; score on original outer evaluation labels",
+    "outer_fold_count": 3,
+    "replicates_per_outer_fold": 50,
+    "reproducible_improvement_flag": false,
+    "seed": 11718,
+    "total_replicates": 150
+  },
+  "pooled_comparisons_vs_baselines": null,
+  "protocol_sha256": "d94c7626d9f1ff286407bbd7dc12c5fb9b723a0daa980527e87bb7e6a4f8c443",
+  "ridge_ablations": null,
+  "run_config_sha256": "5dec46a48f2009c4d3707976b356f86042a70e7bd777f2131e2a2cd951e6599a",
+  "run_id": "2026-11-06_11-31-45_xauusd_phase10_exploratory",
+  "schema_version": "1.0.0",
+  "seed": 2718,
+  "skip_reason": null,
+  "split_protocol_version": "phase10-development-nested-walk-forward-v1.0.0",
+  "status": "ADAPTIVE_EXPLORATORY",
+  "target_definition": "log(close[t+20] / close[t])",
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

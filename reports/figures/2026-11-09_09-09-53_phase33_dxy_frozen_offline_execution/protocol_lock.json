@@ -1,0 +1,1883 @@
+{
+  "schema_version": 1,
+  "classification": "GATE_A_PROTOCOL_LOCK_PHASE32_FROZEN",
+  "source_run": "reports/figures/2026-11-09_15-36-00_phase32_dxy_offline_readiness",
+  "phase32_protocol_bundle_digest_sha256": "06dc10aebe616b05de107130da9c3ded46e11d79f76598d958cc1adf1c4f38d2",
+  "source": {
+    "database": "quant_warehouse",
+    "table": "public.market_prices",
+    "symbol": "DX-Y.NYB",
+    "expected_rows": 2514,
+    "expected_date_range": [
+      "2016-11-07",
+      "2026-11-05"
+    ],
+    "schema_sha256": "98dc9a2245965bd0b2a8de0f746f959e0e156912a249a99cdaaf37ab35ffdff2",
+    "date_key_sha256": "23a35c2312b96c1e94e9e26b1cd548fb12cb53df7401c0140ba5cd971c93a152",
+    "ordered_close_sha256": "32cda574bf34af05026e2318e423acf863452672c39281c74d9013d13a20f482",
+    "canonical_serialization": {
+      "close_bytes": "UTF-8 ISO_DATE + TAB + Python float(close) format .17g + LF",
+      "date": "PostgreSQL DATE normalized to ISO YYYY-MM-DD",
+      "digest": "SHA-256",
+      "encoding": "UTF-8",
+      "key_bytes": "UTF-8 date + LF for each key",
+      "null_policy": "Any null/non-numeric/nonfinite/nonpositive close or missing/duplicate key is a hard error; no null token in close digest",
+      "query_order": "trade_date ASC, symbol ASC; one exact symbol only",
+      "row_order_policy": "Do not sort after query; require strict ascending date order so shuffled rows fail closed"
+    },
+    "expected_schema": [
+      {
+        "column_name": "trade_date",
+        "data_type": "date",
+        "is_nullable": "NO",
+        "ordinal_position": 1,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "date"
+      },
+      {
+        "column_name": "symbol",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "ordinal_position": 2,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "varchar"
+      },
+      {
+        "column_name": "open",
+        "data_type": "double precision",
+        "is_nullable": "NO",
+        "ordinal_position": 3,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "float8"
+      },
+      {
+        "column_name": "high",
+        "data_type": "double precision",
+        "is_nullable": "NO",
+        "ordinal_position": 4,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "float8"
+      },
+      {
+        "column_name": "low",
+        "data_type": "double precision",
+        "is_nullable": "NO",
+        "ordinal_position": 5,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "float8"
+      },
+      {
+        "column_name": "close",
+        "data_type": "double precision",
+        "is_nullable": "NO",
+        "ordinal_position": 6,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "float8"
+      },
+      {
+        "column_name": "adj_close",
+        "data_type": "double precision",
+        "is_nullable": "NO",
+        "ordinal_position": 7,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "float8"
+      },
+      {
+        "column_name": "volume",
+        "data_type": "bigint",
+        "is_nullable": "NO",
+        "ordinal_position": 8,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "int8"
+      },
+      {
+        "column_name": "price_status",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "ordinal_position": 9,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "varchar"
+      },
+      {
+        "column_name": "ohlc_valid",
+        "data_type": "boolean",
+        "is_nullable": "NO",
+        "ordinal_position": 10,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "bool"
+      },
+      {
+        "column_name": "volume_status",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "ordinal_position": 11,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "varchar"
+      },
+      {
+        "column_name": "source",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "ordinal_position": 12,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "varchar"
+      },
+      {
+        "column_name": "source_timestamp_th",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "ordinal_position": 13,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "varchar"
+      },
+      {
+        "column_name": "ingested_at",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "ordinal_position": 14,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "varchar"
+      },
+      {
+        "column_name": "provider_timestamp_raw",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "ordinal_position": 15,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "varchar"
+      },
+      {
+        "column_name": "provider_symbol",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "ordinal_position": 16,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "varchar"
+      },
+      {
+        "column_name": "source_exchange",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "ordinal_position": 17,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "varchar"
+      },
+      {
+        "column_name": "source_interval",
+        "data_type": "character varying",
+        "is_nullable": "NO",
+        "ordinal_position": 18,
+        "table_name": "market_prices",
+        "table_schema": "public",
+        "udt_name": "varchar"
+      }
+    ],
+    "expected_primary_key": [
+      "symbol",
+      "trade_date"
+    ],
+    "observed_labels": {
+      "provider_symbol": "not_supplied",
+      "source": "yfinance",
+      "source_exchange": "not_supplied",
+      "source_interval": "not_supplied",
+      "symbol": "DX-Y.NYB"
+    },
+    "source_contract_file_sha256": "bb89af5f5d7a988c2d8de6eb6f823d5dfe9174051f4dfbd7b018067d95ca382f"
+  },
+  "features": [
+    {
+      "available_at_origin": "Assume the t\u22121 bar is complete before the t origin; actual completion/availability unknown.",
+      "feature_id": "squared_return_lag1",
+      "formula": "r[t\u22121]^2 = (ln(C[t\u22121]/C[t\u22122]))^2",
+      "identity_sha256": "82162d18b72cb07da1abf01039e19724fd88e6add4d689d736d21f26e13115b6",
+      "lookback_returns": 1,
+      "prior_lag_rows": 1,
+      "role": "prior one-row squared return shock",
+      "source_columns": [
+        "close"
+      ],
+      "warmup_first_valid_source_row_index": 2
+    },
+    {
+      "available_at_origin": "Assume all five prior native rows were complete before the t origin; actual availability unknown.",
+      "feature_id": "realized_variance_5_lag1",
+      "formula": "mean(r[i]^2 for i=t\u22125..t\u22121)",
+      "identity_sha256": "169901d7c14b4d7d2fba3d18b6589490ea4e6425ff80f14e242ae07b59f3bc7a",
+      "lookback_returns": 5,
+      "prior_lag_rows": 1,
+      "role": "short prior realized variance state",
+      "source_columns": [
+        "close"
+      ],
+      "warmup_first_valid_source_row_index": 6
+    },
+    {
+      "available_at_origin": "Assume all twenty prior native rows were complete before the t origin; actual availability unknown.",
+      "feature_id": "realized_variance_20_lag1",
+      "formula": "mean(r[i]^2 for i=t\u221220..t\u22121)",
+      "identity_sha256": "a24f6968fdd677a415b06218fd3d0d5627e5533d731ea38534583a7442df3f63",
+      "lookback_returns": 20,
+      "prior_lag_rows": 1,
+      "role": "longer prior realized variance state",
+      "source_columns": [
+        "close"
+      ],
+      "warmup_first_valid_source_row_index": 21
+    },
+    {
+      "available_at_origin": "Assume all twenty prior native rows were complete before the t origin; actual availability unknown.",
+      "feature_id": "volatility_of_variance_20_lag1",
+      "formula": "population_std(r[i]^2 for i=t\u221220..t\u22121; ddof=0)",
+      "identity_sha256": "4ead17df5598fb91d8814d3718b4cefda5274cf2c0727e346a482386270bbcfb",
+      "lookback_returns": 20,
+      "prior_lag_rows": 1,
+      "role": "dispersion of recent squared-return variance contributions",
+      "source_columns": [
+        "close"
+      ],
+      "warmup_first_valid_source_row_index": 21
+    }
+  ],
+  "feature_panel_id": "dxy_close_variance_panel_v1",
+  "feature_clock": "Strict-prior by one native observation; origin time itself is an assumed date-label ordering only.",
+  "warmup": "Full panel first complete at source row index 21 (22 closes); preserve earlier NaNs and drop those warmup rows once, identically for every horizon/model.",
+  "feature_source_code": "src/quant/eda/phase15_1_real_baseline.py:_engineer_real_features (close-only expressions); IDs are selected from its four lagged columns.",
+  "target_contract": {
+    "QLIKE_contract": {
+      "actual_support": "y finite and >=0; y=0 permitted.",
+      "formula": "L(y,f)=ln(max(f,1e-12)) + y/max(f,1e-12)",
+      "missing_nan_infinity": "Reject nonfinite y or f; preserve trailing missing labels by exclusion from eligible origins; no imputation.",
+      "numeric_precision": "IEEE-754 float64 for input values, target arithmetic, forecast arithmetic and np.log in referenced helper.",
+      "prediction_support": "f must be finite and strictly positive before floor; model forecast construction also clips in log space to [ln(1e-12),10].",
+      "serialization": "Source fingerprint close serialization is separately frozen; target/score values must not be serialized in Phase32.",
+      "target_only_constant": "The omitted \u2212ln(y)\u22121 term is common for models on the same positive target row; at y=0 it is undefined, so report this as the fixed forecast-dependent QLIKE component used for paired model comparison, never as a full proper loss value.",
+      "variance_floor": 1e-12
+    },
+    "QLIKE_source_code": "src/quant/models/offline_volatility_training.py:20-31",
+    "classification": "UNVERIFIED_EXPLORATORY_REAL",
+    "decision_information_cutoff": "Forecast at origin row t uses only the predeclared features through row t\u22121. This is deliberately strict-prior relative to t; date labels do not prove when the data were available.",
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "no_actual_phase32_target_or_QLIKE_values": true,
+    "ordered_observation_index": "t=0..N\u22121 after unique trade_date ascending; this is a native row-order assumption, not a verified session clock.",
+    "primary_question": "On the frozen date-labeled DX-Y.NYB development snapshot, does the fixed four-feature prior-close Ridge panel improve h=1/5/20 cumulative future realized variance forecasts relative to fixed EWMA(0.94), under exact purged chronological folds?",
+    "return_definition": "r[t]=ln(C[t]/C[t\u22121]) for t>=1; r[0] undefined.",
+    "schema_version": "phase32_target_contract_v1",
+    "single_estimand": "Ridge-minus-EWMA paired out-of-fold QLIKE difference for the same DXY origin, target end, horizon, and outer fold.",
+    "target_missingness": "Do not fill; origins with t+h>N\u22121 are ineligible. Keep target endpoints keyed by trade_date[t+h].",
+    "target_source_code": "src/quant/eda/target_research.py:18-21,42-93",
+    "target_support": "Y finite and nonnegative; exact zero is allowed. Any negative/nonfinite target at execution is a fail-closed data/implementation error.",
+    "targets": [
+      {
+        "eligible_origin_mapping": "source row indices 21 through N\u22121\u2212h inclusive; subject to schema/key/close and fixed panel checks",
+        "eligible_origins_arithmetic_count": 2492,
+        "first_return_increment": "r[t+1]",
+        "formula": "RV[t,h] = sum((ln(C[t+j]/C[t+j-1]))^2 for j=1..h)",
+        "horizon": 1,
+        "last_return_increment": "r[t+1]",
+        "origin_close": "C[t]",
+        "target_end_date": "trade_date[t+h]",
+        "target_end_source_row": "t+h",
+        "target_id": "dxy_forward_realized_variance_h1",
+        "target_values_constructed_in_phase32": false,
+        "units": "cumulative squared log returns (dimensionless variance), unannualized"
+      },
+      {
+        "eligible_origin_mapping": "source row indices 21 through N\u22121\u2212h inclusive; subject to schema/key/close and fixed panel checks",
+        "eligible_origins_arithmetic_count": 2488,
+        "first_return_increment": "r[t+1]",
+        "formula": "RV[t,h] = sum((ln(C[t+j]/C[t+j-1]))^2 for j=1..h)",
+        "horizon": 5,
+        "last_return_increment": "r[t+5]",
+        "origin_close": "C[t]",
+        "target_end_date": "trade_date[t+h]",
+        "target_end_source_row": "t+h",
+        "target_id": "dxy_forward_realized_variance_h5",
+        "target_values_constructed_in_phase32": false,
+        "units": "cumulative squared log returns (dimensionless variance), unannualized"
+      },
+      {
+        "eligible_origin_mapping": "source row indices 21 through N\u22121\u2212h inclusive; subject to schema/key/close and fixed panel checks",
+        "eligible_origins_arithmetic_count": 2473,
+        "first_return_increment": "r[t+1]",
+        "formula": "RV[t,h] = sum((ln(C[t+j]/C[t+j-1]))^2 for j=1..h)",
+        "horizon": 20,
+        "last_return_increment": "r[t+20]",
+        "origin_close": "C[t]",
+        "target_end_date": "trade_date[t+h]",
+        "target_end_source_row": "t+h",
+        "target_id": "dxy_forward_realized_variance_h20",
+        "target_values_constructed_in_phase32": false,
+        "units": "cumulative squared log returns (dimensionless variance), unannualized"
+      }
+    ],
+    "units_comparison": "Each h target is cumulative variance over h subsequent native observations. Units are consistent across models within a horizon; magnitudes are mechanically horizon-dependent and not compared as equal-scale outcomes across h."
+  },
+  "fold_contract": {
+    "classification": "DRAFT_FROZEN_FOR_INDEPENDENT_REVIEW",
+    "date_labels_are_clocks": false,
+    "embargo_observations": 0,
+    "feature_warmup": {
+      "features_constructed": false,
+      "full_panel_complete_count": 2493,
+      "requires_22_closes": true,
+      "source_row_index_first_valid": 21
+    },
+    "first_date": "2016-11-07",
+    "fold_rule": "Nh=N\u2212W\u2212h; boundaries b=[floor(.50Nh),floor(.67Nh),floor(.84Nh),Nh]. Outer fold j uses train offsets [0,bj\u2212h), purges [bj\u2212h,bj), validates [bj,b(j+1)). Inner M=bj\u2212h; c1=floor(.60M), c2=floor(.80M); inner1 train [0,c1\u2212h), purge [c1\u2212h,c1), validate [c1,c2); inner2 train [0,c2\u2212h), purge [c2\u2212h,c2), validate [c2,M).",
+    "horizons": {
+      "1": {
+        "boundary_offsets": [
+          1246,
+          1669,
+          2093,
+          2492
+        ],
+        "eligible_origins": 2492,
+        "horizon": 1,
+        "outer_folds": [
+          {
+            "fold": 1,
+            "inner_folds": [
+              {
+                "inner_fold": 1,
+                "purge": {
+                  "n": 1,
+                  "origin_dates": [
+                    "2019-11-26",
+                    "2019-11-26"
+                  ],
+                  "source_row_indices": [
+                    767,
+                    767
+                  ],
+                  "target_end_dates": [
+                    "2019-11-27",
+                    "2019-11-27"
+                  ]
+                },
+                "train": {
+                  "n": 746,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2019-11-25"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    766
+                  ],
+                  "target_end_dates": [
+                    "2016-12-09",
+                    "2019-11-26"
+                  ]
+                },
+                "validation": {
+                  "n": 249,
+                  "origin_dates": [
+                    "2019-11-27",
+                    "2020-11-20"
+                  ],
+                  "source_row_indices": [
+                    768,
+                    1016
+                  ],
+                  "target_end_dates": [
+                    "2019-11-29",
+                    "2020-11-23"
+                  ]
+                }
+              },
+              {
+                "inner_fold": 2,
+                "purge": {
+                  "n": 1,
+                  "origin_dates": [
+                    "2020-11-20",
+                    "2020-11-20"
+                  ],
+                  "source_row_indices": [
+                    1016,
+                    1016
+                  ],
+                  "target_end_dates": [
+                    "2020-11-23",
+                    "2020-11-23"
+                  ]
+                },
+                "train": {
+                  "n": 995,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2020-11-19"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    1015
+                  ],
+                  "target_end_dates": [
+                    "2016-12-09",
+                    "2020-11-20"
+                  ]
+                },
+                "validation": {
+                  "n": 249,
+                  "origin_dates": [
+                    "2020-11-23",
+                    "2021-11-17"
+                  ],
+                  "source_row_indices": [
+                    1017,
+                    1265
+                  ],
+                  "target_end_dates": [
+                    "2020-11-24",
+                    "2021-11-18"
+                  ]
+                }
+              }
+            ],
+            "purge": {
+              "n": 1,
+              "origin_dates": [
+                "2021-11-18",
+                "2021-11-18"
+              ],
+              "source_row_indices": [
+                1266,
+                1266
+              ],
+              "target_end_dates": [
+                "2021-11-19",
+                "2021-11-19"
+              ]
+            },
+            "train": {
+              "n": 1245,
+              "origin_dates": [
+                "2016-12-08",
+                "2021-11-17"
+              ],
+              "source_row_indices": [
+                21,
+                1265
+              ],
+              "target_end_dates": [
+                "2016-12-09",
+                "2021-11-18"
+              ]
+            },
+            "validation": {
+              "n": 423,
+              "origin_dates": [
+                "2021-11-19",
+                "2023-07-28"
+              ],
+              "source_row_indices": [
+                1267,
+                1689
+              ],
+              "target_end_dates": [
+                "2021-11-22",
+                "2023-07-31"
+              ]
+            }
+          },
+          {
+            "fold": 2,
+            "inner_folds": [
+              {
+                "inner_fold": 1,
+                "purge": {
+                  "n": 1,
+                  "origin_dates": [
+                    "2020-11-27",
+                    "2020-11-27"
+                  ],
+                  "source_row_indices": [
+                    1020,
+                    1020
+                  ],
+                  "target_end_dates": [
+                    "2020-11-30",
+                    "2020-11-30"
+                  ]
+                },
+                "train": {
+                  "n": 999,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2020-11-25"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    1019
+                  ],
+                  "target_end_dates": [
+                    "2016-12-09",
+                    "2020-11-27"
+                  ]
+                },
+                "validation": {
+                  "n": 334,
+                  "origin_dates": [
+                    "2020-11-30",
+                    "2022-03-28"
+                  ],
+                  "source_row_indices": [
+                    1021,
+                    1354
+                  ],
+                  "target_end_dates": [
+                    "2020-12-01",
+                    "2022-03-29"
+                  ]
+                }
+              },
+              {
+                "inner_fold": 2,
+                "purge": {
+                  "n": 1,
+                  "origin_dates": [
+                    "2022-03-28",
+                    "2022-03-28"
+                  ],
+                  "source_row_indices": [
+                    1354,
+                    1354
+                  ],
+                  "target_end_dates": [
+                    "2022-03-29",
+                    "2022-03-29"
+                  ]
+                },
+                "train": {
+                  "n": 1333,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2022-03-25"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    1353
+                  ],
+                  "target_end_dates": [
+                    "2016-12-09",
+                    "2022-03-28"
+                  ]
+                },
+                "validation": {
+                  "n": 334,
+                  "origin_dates": [
+                    "2022-03-29",
+                    "2023-07-27"
+                  ],
+                  "source_row_indices": [
+                    1355,
+                    1688
+                  ],
+                  "target_end_dates": [
+                    "2022-03-30",
+                    "2023-07-28"
+                  ]
+                }
+              }
+            ],
+            "purge": {
+              "n": 1,
+              "origin_dates": [
+                "2023-07-28",
+                "2023-07-28"
+              ],
+              "source_row_indices": [
+                1689,
+                1689
+              ],
+              "target_end_dates": [
+                "2023-07-31",
+                "2023-07-31"
+              ]
+            },
+            "train": {
+              "n": 1668,
+              "origin_dates": [
+                "2016-12-08",
+                "2023-07-27"
+              ],
+              "source_row_indices": [
+                21,
+                1688
+              ],
+              "target_end_dates": [
+                "2016-12-09",
+                "2023-07-28"
+              ]
+            },
+            "validation": {
+              "n": 424,
+              "origin_dates": [
+                "2023-07-31",
+                "2025-04-04"
+              ],
+              "source_row_indices": [
+                1690,
+                2113
+              ],
+              "target_end_dates": [
+                "2023-08-01",
+                "2025-04-07"
+              ]
+            }
+          },
+          {
+            "fold": 3,
+            "inner_folds": [
+              {
+                "inner_fold": 1,
+                "purge": {
+                  "n": 1,
+                  "origin_dates": [
+                    "2021-12-02",
+                    "2021-12-02"
+                  ],
+                  "source_row_indices": [
+                    1275,
+                    1275
+                  ],
+                  "target_end_dates": [
+                    "2021-12-03",
+                    "2021-12-03"
+                  ]
+                },
+                "train": {
+                  "n": 1254,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2021-12-01"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    1274
+                  ],
+                  "target_end_dates": [
+                    "2016-12-09",
+                    "2021-12-02"
+                  ]
+                },
+                "validation": {
+                  "n": 418,
+                  "origin_dates": [
+                    "2021-12-03",
+                    "2023-08-03"
+                  ],
+                  "source_row_indices": [
+                    1276,
+                    1693
+                  ],
+                  "target_end_dates": [
+                    "2021-12-06",
+                    "2023-08-04"
+                  ]
+                }
+              },
+              {
+                "inner_fold": 2,
+                "purge": {
+                  "n": 1,
+                  "origin_dates": [
+                    "2023-08-03",
+                    "2023-08-03"
+                  ],
+                  "source_row_indices": [
+                    1693,
+                    1693
+                  ],
+                  "target_end_dates": [
+                    "2023-08-04",
+                    "2023-08-04"
+                  ]
+                },
+                "train": {
+                  "n": 1672,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2023-08-02"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    1692
+                  ],
+                  "target_end_dates": [
+                    "2016-12-09",
+                    "2023-08-03"
+                  ]
+                },
+                "validation": {
+                  "n": 419,
+                  "origin_dates": [
+                    "2023-08-04",
+                    "2025-04-03"
+                  ],
+                  "source_row_indices": [
+                    1694,
+                    2112
+                  ],
+                  "target_end_dates": [
+                    "2023-08-07",
+                    "2025-04-04"
+                  ]
+                }
+              }
+            ],
+            "purge": {
+              "n": 1,
+              "origin_dates": [
+                "2025-04-04",
+                "2025-04-04"
+              ],
+              "source_row_indices": [
+                2113,
+                2113
+              ],
+              "target_end_dates": [
+                "2025-04-07",
+                "2025-04-07"
+              ]
+            },
+            "train": {
+              "n": 2092,
+              "origin_dates": [
+                "2016-12-08",
+                "2025-04-03"
+              ],
+              "source_row_indices": [
+                21,
+                2112
+              ],
+              "target_end_dates": [
+                "2016-12-09",
+                "2025-04-04"
+              ]
+            },
+            "validation": {
+              "n": 399,
+              "origin_dates": [
+                "2025-04-07",
+                "2026-11-04"
+              ],
+              "source_row_indices": [
+                2114,
+                2512
+              ],
+              "target_end_dates": [
+                "2025-04-08",
+                "2026-11-05"
+              ]
+            }
+          }
+        ]
+      },
+      "20": {
+        "boundary_offsets": [
+          1236,
+          1656,
+          2077,
+          2473
+        ],
+        "eligible_origins": 2473,
+        "horizon": 20,
+        "outer_folds": [
+          {
+            "fold": 1,
+            "inner_folds": [
+              {
+                "inner_fold": 1,
+                "purge": {
+                  "n": 20,
+                  "origin_dates": [
+                    "2019-10-04",
+                    "2019-10-31"
+                  ],
+                  "source_row_indices": [
+                    730,
+                    749
+                  ],
+                  "target_end_dates": [
+                    "2019-11-01",
+                    "2019-11-29"
+                  ]
+                },
+                "train": {
+                  "n": 709,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2019-10-03"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    729
+                  ],
+                  "target_end_dates": [
+                    "2017-01-09",
+                    "2019-10-31"
+                  ]
+                },
+                "validation": {
+                  "n": 243,
+                  "origin_dates": [
+                    "2019-11-01",
+                    "2020-10-19"
+                  ],
+                  "source_row_indices": [
+                    750,
+                    992
+                  ],
+                  "target_end_dates": [
+                    "2019-12-02",
+                    "2020-11-16"
+                  ]
+                }
+              },
+              {
+                "inner_fold": 2,
+                "purge": {
+                  "n": 20,
+                  "origin_dates": [
+                    "2020-09-22",
+                    "2020-10-19"
+                  ],
+                  "source_row_indices": [
+                    973,
+                    992
+                  ],
+                  "target_end_dates": [
+                    "2020-10-20",
+                    "2020-11-16"
+                  ]
+                },
+                "train": {
+                  "n": 952,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2020-09-21"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    972
+                  ],
+                  "target_end_dates": [
+                    "2017-01-09",
+                    "2020-10-19"
+                  ]
+                },
+                "validation": {
+                  "n": 244,
+                  "origin_dates": [
+                    "2020-10-20",
+                    "2021-10-07"
+                  ],
+                  "source_row_indices": [
+                    993,
+                    1236
+                  ],
+                  "target_end_dates": [
+                    "2020-11-17",
+                    "2021-11-04"
+                  ]
+                }
+              }
+            ],
+            "purge": {
+              "n": 20,
+              "origin_dates": [
+                "2021-10-08",
+                "2021-11-04"
+              ],
+              "source_row_indices": [
+                1237,
+                1256
+              ],
+              "target_end_dates": [
+                "2021-11-05",
+                "2021-12-03"
+              ]
+            },
+            "train": {
+              "n": 1216,
+              "origin_dates": [
+                "2016-12-08",
+                "2021-10-07"
+              ],
+              "source_row_indices": [
+                21,
+                1236
+              ],
+              "target_end_dates": [
+                "2017-01-09",
+                "2021-11-04"
+              ]
+            },
+            "validation": {
+              "n": 420,
+              "origin_dates": [
+                "2021-11-05",
+                "2023-07-11"
+              ],
+              "source_row_indices": [
+                1257,
+                1676
+              ],
+              "target_end_dates": [
+                "2021-12-06",
+                "2023-08-08"
+              ]
+            }
+          },
+          {
+            "fold": 2,
+            "inner_folds": [
+              {
+                "inner_fold": 1,
+                "purge": {
+                  "n": 20,
+                  "origin_dates": [
+                    "2020-10-05",
+                    "2020-10-30"
+                  ],
+                  "source_row_indices": [
+                    982,
+                    1001
+                  ],
+                  "target_end_dates": [
+                    "2020-11-02",
+                    "2020-11-30"
+                  ]
+                },
+                "train": {
+                  "n": 961,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2020-10-02"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    981
+                  ],
+                  "target_end_dates": [
+                    "2017-01-09",
+                    "2020-10-30"
+                  ]
+                },
+                "validation": {
+                  "n": 327,
+                  "origin_dates": [
+                    "2020-11-02",
+                    "2022-02-17"
+                  ],
+                  "source_row_indices": [
+                    1002,
+                    1328
+                  ],
+                  "target_end_dates": [
+                    "2020-12-01",
+                    "2022-03-18"
+                  ]
+                }
+              },
+              {
+                "inner_fold": 2,
+                "purge": {
+                  "n": 20,
+                  "origin_dates": [
+                    "2022-01-21",
+                    "2022-02-17"
+                  ],
+                  "source_row_indices": [
+                    1309,
+                    1328
+                  ],
+                  "target_end_dates": [
+                    "2022-02-18",
+                    "2022-03-18"
+                  ]
+                },
+                "train": {
+                  "n": 1288,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2022-01-20"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    1308
+                  ],
+                  "target_end_dates": [
+                    "2017-01-09",
+                    "2022-02-17"
+                  ]
+                },
+                "validation": {
+                  "n": 328,
+                  "origin_dates": [
+                    "2022-02-18",
+                    "2023-06-09"
+                  ],
+                  "source_row_indices": [
+                    1329,
+                    1656
+                  ],
+                  "target_end_dates": [
+                    "2022-03-21",
+                    "2023-07-11"
+                  ]
+                }
+              }
+            ],
+            "purge": {
+              "n": 20,
+              "origin_dates": [
+                "2023-06-12",
+                "2023-07-11"
+              ],
+              "source_row_indices": [
+                1657,
+                1676
+              ],
+              "target_end_dates": [
+                "2023-07-12",
+                "2023-08-08"
+              ]
+            },
+            "train": {
+              "n": 1636,
+              "origin_dates": [
+                "2016-12-08",
+                "2023-06-09"
+              ],
+              "source_row_indices": [
+                21,
+                1656
+              ],
+              "target_end_dates": [
+                "2017-01-09",
+                "2023-07-11"
+              ]
+            },
+            "validation": {
+              "n": 421,
+              "origin_dates": [
+                "2023-07-12",
+                "2025-03-13"
+              ],
+              "source_row_indices": [
+                1677,
+                2097
+              ],
+              "target_end_dates": [
+                "2023-08-09",
+                "2025-04-10"
+              ]
+            }
+          },
+          {
+            "fold": 3,
+            "inner_folds": [
+              {
+                "inner_fold": 1,
+                "purge": {
+                  "n": 20,
+                  "origin_dates": [
+                    "2021-10-06",
+                    "2021-11-02"
+                  ],
+                  "source_row_indices": [
+                    1235,
+                    1254
+                  ],
+                  "target_end_dates": [
+                    "2021-11-03",
+                    "2021-12-01"
+                  ]
+                },
+                "train": {
+                  "n": 1214,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2021-10-05"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    1234
+                  ],
+                  "target_end_dates": [
+                    "2017-01-09",
+                    "2021-11-02"
+                  ]
+                },
+                "validation": {
+                  "n": 411,
+                  "origin_dates": [
+                    "2021-11-03",
+                    "2023-06-23"
+                  ],
+                  "source_row_indices": [
+                    1255,
+                    1665
+                  ],
+                  "target_end_dates": [
+                    "2021-12-02",
+                    "2023-07-24"
+                  ]
+                }
+              },
+              {
+                "inner_fold": 2,
+                "purge": {
+                  "n": 20,
+                  "origin_dates": [
+                    "2023-05-25",
+                    "2023-06-23"
+                  ],
+                  "source_row_indices": [
+                    1646,
+                    1665
+                  ],
+                  "target_end_dates": [
+                    "2023-06-26",
+                    "2023-07-24"
+                  ]
+                },
+                "train": {
+                  "n": 1625,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2023-05-24"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    1645
+                  ],
+                  "target_end_dates": [
+                    "2017-01-09",
+                    "2023-06-23"
+                  ]
+                },
+                "validation": {
+                  "n": 412,
+                  "origin_dates": [
+                    "2023-06-26",
+                    "2025-02-12"
+                  ],
+                  "source_row_indices": [
+                    1666,
+                    2077
+                  ],
+                  "target_end_dates": [
+                    "2023-07-25",
+                    "2025-03-13"
+                  ]
+                }
+              }
+            ],
+            "purge": {
+              "n": 20,
+              "origin_dates": [
+                "2025-02-13",
+                "2025-03-13"
+              ],
+              "source_row_indices": [
+                2078,
+                2097
+              ],
+              "target_end_dates": [
+                "2025-03-14",
+                "2025-04-10"
+              ]
+            },
+            "train": {
+              "n": 2057,
+              "origin_dates": [
+                "2016-12-08",
+                "2025-02-12"
+              ],
+              "source_row_indices": [
+                21,
+                2077
+              ],
+              "target_end_dates": [
+                "2017-01-09",
+                "2025-03-13"
+              ]
+            },
+            "validation": {
+              "n": 396,
+              "origin_dates": [
+                "2025-03-14",
+                "2026-10-08"
+              ],
+              "source_row_indices": [
+                2098,
+                2493
+              ],
+              "target_end_dates": [
+                "2025-04-11",
+                "2026-11-05"
+              ]
+            }
+          }
+        ]
+      },
+      "5": {
+        "boundary_offsets": [
+          1244,
+          1666,
+          2089,
+          2488
+        ],
+        "eligible_origins": 2488,
+        "horizon": 5,
+        "outer_folds": [
+          {
+            "fold": 1,
+            "inner_folds": [
+              {
+                "inner_fold": 1,
+                "purge": {
+                  "n": 5,
+                  "origin_dates": [
+                    "2019-11-14",
+                    "2019-11-20"
+                  ],
+                  "source_row_indices": [
+                    759,
+                    763
+                  ],
+                  "target_end_dates": [
+                    "2019-11-21",
+                    "2019-11-27"
+                  ]
+                },
+                "train": {
+                  "n": 738,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2019-11-13"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    758
+                  ],
+                  "target_end_dates": [
+                    "2016-12-15",
+                    "2019-11-20"
+                  ]
+                },
+                "validation": {
+                  "n": 248,
+                  "origin_dates": [
+                    "2019-11-21",
+                    "2020-11-13"
+                  ],
+                  "source_row_indices": [
+                    764,
+                    1011
+                  ],
+                  "target_end_dates": [
+                    "2019-11-29",
+                    "2020-11-20"
+                  ]
+                }
+              },
+              {
+                "inner_fold": 2,
+                "purge": {
+                  "n": 5,
+                  "origin_dates": [
+                    "2020-11-09",
+                    "2020-11-13"
+                  ],
+                  "source_row_indices": [
+                    1007,
+                    1011
+                  ],
+                  "target_end_dates": [
+                    "2020-11-16",
+                    "2020-11-20"
+                  ]
+                },
+                "train": {
+                  "n": 986,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2020-11-06"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    1006
+                  ],
+                  "target_end_dates": [
+                    "2016-12-15",
+                    "2020-11-13"
+                  ]
+                },
+                "validation": {
+                  "n": 248,
+                  "origin_dates": [
+                    "2020-11-16",
+                    "2021-11-09"
+                  ],
+                  "source_row_indices": [
+                    1012,
+                    1259
+                  ],
+                  "target_end_dates": [
+                    "2020-11-23",
+                    "2021-11-16"
+                  ]
+                }
+              }
+            ],
+            "purge": {
+              "n": 5,
+              "origin_dates": [
+                "2021-11-10",
+                "2021-11-16"
+              ],
+              "source_row_indices": [
+                1260,
+                1264
+              ],
+              "target_end_dates": [
+                "2021-11-17",
+                "2021-11-23"
+              ]
+            },
+            "train": {
+              "n": 1239,
+              "origin_dates": [
+                "2016-12-08",
+                "2021-11-09"
+              ],
+              "source_row_indices": [
+                21,
+                1259
+              ],
+              "target_end_dates": [
+                "2016-12-15",
+                "2021-11-16"
+              ]
+            },
+            "validation": {
+              "n": 422,
+              "origin_dates": [
+                "2021-11-17",
+                "2023-07-25"
+              ],
+              "source_row_indices": [
+                1265,
+                1686
+              ],
+              "target_end_dates": [
+                "2021-11-24",
+                "2023-08-01"
+              ]
+            }
+          },
+          {
+            "fold": 2,
+            "inner_folds": [
+              {
+                "inner_fold": 1,
+                "purge": {
+                  "n": 5,
+                  "origin_dates": [
+                    "2020-11-16",
+                    "2020-11-20"
+                  ],
+                  "source_row_indices": [
+                    1012,
+                    1016
+                  ],
+                  "target_end_dates": [
+                    "2020-11-23",
+                    "2020-11-30"
+                  ]
+                },
+                "train": {
+                  "n": 991,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2020-11-13"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    1011
+                  ],
+                  "target_end_dates": [
+                    "2016-12-15",
+                    "2020-11-20"
+                  ]
+                },
+                "validation": {
+                  "n": 332,
+                  "origin_dates": [
+                    "2020-11-23",
+                    "2022-03-18"
+                  ],
+                  "source_row_indices": [
+                    1017,
+                    1348
+                  ],
+                  "target_end_dates": [
+                    "2020-12-01",
+                    "2022-03-25"
+                  ]
+                }
+              },
+              {
+                "inner_fold": 2,
+                "purge": {
+                  "n": 5,
+                  "origin_dates": [
+                    "2022-03-14",
+                    "2022-03-18"
+                  ],
+                  "source_row_indices": [
+                    1344,
+                    1348
+                  ],
+                  "target_end_dates": [
+                    "2022-03-21",
+                    "2022-03-25"
+                  ]
+                },
+                "train": {
+                  "n": 1323,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2022-03-11"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    1343
+                  ],
+                  "target_end_dates": [
+                    "2016-12-15",
+                    "2022-03-18"
+                  ]
+                },
+                "validation": {
+                  "n": 333,
+                  "origin_dates": [
+                    "2022-03-21",
+                    "2023-07-18"
+                  ],
+                  "source_row_indices": [
+                    1349,
+                    1681
+                  ],
+                  "target_end_dates": [
+                    "2022-03-28",
+                    "2023-07-25"
+                  ]
+                }
+              }
+            ],
+            "purge": {
+              "n": 5,
+              "origin_dates": [
+                "2023-07-19",
+                "2023-07-25"
+              ],
+              "source_row_indices": [
+                1682,
+                1686
+              ],
+              "target_end_dates": [
+                "2023-07-26",
+                "2023-08-01"
+              ]
+            },
+            "train": {
+              "n": 1661,
+              "origin_dates": [
+                "2016-12-08",
+                "2023-07-18"
+              ],
+              "source_row_indices": [
+                21,
+                1681
+              ],
+              "target_end_dates": [
+                "2016-12-15",
+                "2023-07-25"
+              ]
+            },
+            "validation": {
+              "n": 423,
+              "origin_dates": [
+                "2023-07-26",
+                "2025-03-31"
+              ],
+              "source_row_indices": [
+                1687,
+                2109
+              ],
+              "target_end_dates": [
+                "2023-08-02",
+                "2025-04-07"
+              ]
+            }
+          },
+          {
+            "fold": 3,
+            "inner_folds": [
+              {
+                "inner_fold": 1,
+                "purge": {
+                  "n": 5,
+                  "origin_dates": [
+                    "2021-11-18",
+                    "2021-11-24"
+                  ],
+                  "source_row_indices": [
+                    1266,
+                    1270
+                  ],
+                  "target_end_dates": [
+                    "2021-11-26",
+                    "2021-12-02"
+                  ]
+                },
+                "train": {
+                  "n": 1245,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2021-11-17"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    1265
+                  ],
+                  "target_end_dates": [
+                    "2016-12-15",
+                    "2021-11-24"
+                  ]
+                },
+                "validation": {
+                  "n": 417,
+                  "origin_dates": [
+                    "2021-11-26",
+                    "2023-07-26"
+                  ],
+                  "source_row_indices": [
+                    1271,
+                    1687
+                  ],
+                  "target_end_dates": [
+                    "2021-12-03",
+                    "2023-08-02"
+                  ]
+                }
+              },
+              {
+                "inner_fold": 2,
+                "purge": {
+                  "n": 5,
+                  "origin_dates": [
+                    "2023-07-20",
+                    "2023-07-26"
+                  ],
+                  "source_row_indices": [
+                    1683,
+                    1687
+                  ],
+                  "target_end_dates": [
+                    "2023-07-27",
+                    "2023-08-02"
+                  ]
+                },
+                "train": {
+                  "n": 1662,
+                  "origin_dates": [
+                    "2016-12-08",
+                    "2023-07-19"
+                  ],
+                  "source_row_indices": [
+                    21,
+                    1682
+                  ],
+                  "target_end_dates": [
+                    "2016-12-15",
+                    "2023-07-26"
+                  ]
+                },
+                "validation": {
+                  "n": 417,
+                  "origin_dates": [
+                    "2023-07-27",
+                    "2025-03-24"
+                  ],
+                  "source_row_indices": [
+                    1688,
+                    2104
+                  ],
+                  "target_end_dates": [
+                    "2023-08-03",
+                    "2025-03-31"
+                  ]
+                }
+              }
+            ],
+            "purge": {
+              "n": 5,
+              "origin_dates": [
+                "2025-03-25",
+                "2025-03-31"
+              ],
+              "source_row_indices": [
+                2105,
+                2109
+              ],
+              "target_end_dates": [
+                "2025-04-01",
+                "2025-04-07"
+              ]
+            },
+            "train": {
+              "n": 2084,
+              "origin_dates": [
+                "2016-12-08",
+                "2025-03-24"
+              ],
+              "source_row_indices": [
+                21,
+                2104
+              ],
+              "target_end_dates": [
+                "2016-12-15",
+                "2025-03-31"
+              ]
+            },
+            "validation": {
+              "n": 399,
+              "origin_dates": [
+                "2025-04-01",
+                "2026-10-29"
+              ],
+              "source_row_indices": [
+                2110,
+                2508
+              ],
+              "target_end_dates": [
+                "2025-04-08",
+                "2026-11-05"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "key_audit_transaction": {
+      "database": "quant_warehouse",
+      "isolation": "repeatable read",
+      "read_only": "on",
+      "same_snapshot_as_gate_a": true,
+      "started_at": "2026-11-09 08:23:20.950678+00:00",
+      "wall_clock_end": "2026-11-09 08:23:20.966505+00:00",
+      "wall_clock_start": "2026-11-09 08:23:20.952522+00:00"
+    },
+    "key_query": "SELECT trade_date,symbol FROM public.market_prices WHERE symbol=:symbol ORDER BY trade_date ASC,symbol ASC",
+    "key_query_sha256": "2bb3ef9b8ff4d65e19c62730ae68e05a053484deba0ec814cc9ea6ff9d321a50",
+    "last_date": "2026-11-05",
+    "ordered_key_sha256": "23a35c2312b96c1e94e9e26b1cd548fb12cb53df7401c0140ba5cd971c93a152",
+    "protected_holdout_labels_accessed": false,
+    "qlike_computed": false,
+    "row_count": 2514,
+    "schema_version": "phase32_fold_contract_v1",
+    "snapshot_id": "777:777:",
+    "source_symbol": "DX-Y.NYB",
+    "target_mapping": "For eligible origin offset u, source row t=W+u; RV target endpoints use closes through source row t+h; no target values constructed.",
+    "target_values_constructed": false,
+    "why_no_extra_embargo": "Chronological labels are fully purged by native target-end offsets; no additional calendar embargo is justified by authenticated session gaps (none available)."
+  },
+  "models": {
+    "baseline": {
+      "comparison_use": "Only ewma_daily_variance is compared. Other helper outputs (training mean/median, persistence, rolling) are ignored, not extra tests.",
+      "family": "fixed EWMA daily variance",
+      "formula": "state starts at first supplied prior daily squared return and updates state_i=0.94*state_(i\u22121)+0.06*r_i^2; forecast=h*state at each origin",
+      "implementation": "quant.models.volatility_baseline.variance_baseline_forecasts(..., ewma_decay=0.94, variance_floor=1e-12)",
+      "information_cutoff": "Each supplied history contains only return squares through source row t\u22121; no current origin row or future data.",
+      "status": "fixed comparator, not previously validated as optimal on DXY"
+    },
+    "baseline_count": 1,
+    "candidate": {
+      "alphas": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "family": "Ridge regression",
+      "forecast_transform": "exp(clip(predicted_log_variance, log(1e-12), 10.0))",
+      "implementation": "quant.eda.offline_volatility_training.select_and_fit_outer_fold(family=\"ridge\")",
+      "preprocessor": "Existing pipeline SimpleImputer(strategy=median), StandardScaler, Ridge; preflight must require a fully finite feature panel, so no imputation may actually occur. Imputer/scaler fit only on the current training rows.",
+      "selection": "pooled row QLIKE across the two predeclared inner folds within each outer fold and horizon; deterministic smallest alpha on exact ties",
+      "target_transform": "log(max(y, 1e-12))"
+    },
+    "classification": "FROZEN_FOR_REVIEW; NO_FIT_OR_SCORE_IN_PHASE32",
+    "existing_source_hashes": {
+      "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/model_execution.py": "237cabe35efaefe36066325672e33988bebc87de968079d8d7c2278df74a1302",
+      "src/quant/eda/phase15_1_real_baseline.py": "d068a1e29e91fc8e52e11e1b85e414ecad973e488429ec0632c466f8e2f403bd",
+      "src/quant/eda/target_research.py": "f6e2cac40e6e12fdb5a84af3b7861fe40f923189f2d22cd528c23109b25ad7a0",
+      "src/quant/eda/validation/chronological.py": "b09a7714f5f374208ad5e9d8fc2cc93486872f2fb4f3c24114fdee11b03c56cb",
+      "src/quant/models/offline_volatility_training.py": "91073fd32194d48ebf884fc0d74e9c2ddd6759ce0f9e77926321cd24ec440797",
+      "src/quant/models/volatility_baseline.py": "c3dd5075c1b04812c8d2606558a08c256fec6ad8f3effba6ff3e2bb96ae71522"
+    },
+    "feature_search": false,
+    "forecast_support": "Finite positive before floor; any nonfinite/negative forecast aborts; floor 1e-12 used by QLIKE and baseline. Ridge log output is clipped to stated interval.",
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "hypothesis_count": 3,
+    "model_family_count": 1,
+    "paired_difference": {
+      "formula": "QLIKE_Ridge \u2212 QLIKE_EWMA",
+      "interpretation": "negative favors Ridge; positive favors EWMA",
+      "paired_key": [
+        "symbol",
+        "horizon",
+        "outer_fold",
+        "origin_trade_date",
+        "target_end_trade_date"
+      ]
+    },
+    "performance_results_in_phase32": false,
+    "primary_metric": {
+      "formula": "ln(max(f,1e-12))+y/max(f,1e-12)",
+      "horizon_aggregation": "Within each horizon, row-weight pooled means over the three outer folds. No cross-horizon pooling.",
+      "id": "forecast_dependent_qlike_component",
+      "lower_is_better": true,
+      "row_validation": "Require same (symbol,horizon,outer_fold,origin_trade_date,target_end_trade_date); one Ridge and one EWMA forecast per key; no missing/duplicate/extra keys.",
+      "target_only_constant": "Do not add the omitted \u2212ln(y)\u22121 term; at y=0 it is undefined. Paired comparisons use identical target rows so the frozen forecast-dependent component suffices."
+    },
+    "schema_version": "phase32_model_comparison_contract_v1",
+    "secondary_metrics": [],
+    "single_stop_go_gate": {
+      "continue_only_if": "For EACH h in {1,5,20}, pooled mean paired difference < 0 AND one-sided Bonferroni upper bootstrap bound < 0.",
+      "otherwise": "STOP; retain as exploratory result and make no feature/horizon substitution, threshold relaxation, model addition or repeat run."
+    },
+    "source_code": {
+      "Phase28 precedent": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/model_execution.py",
+      "QLIKE": "src/quant/models/offline_volatility_training.py:20-31",
+      "baseline": "src/quant/models/volatility_baseline.py",
+      "training": "src/quant/eda/offline_volatility_training.py"
+    },
+    "training_target_support": "Finite nonnegative cumulative variance; zero allowed. Any invalid target aborts. Missing trailing labels never filled.",
+    "uncertainty": {
+      "block_length_by_fold": "min(n_fold, max(h, ceil(n_fold**(1/3))))",
+      "circular_wrap": true,
+      "co_primary_hypotheses": 3,
+      "familywise_alpha": 0.05,
+      "method": "Within-outer-fold circular moving-block bootstrap of paired row deltas; bootstrap each fold independently and combine fold means weighted by that fold validation row count.",
+      "multiplicity": "one-sided Bonferroni upper percentile across h=1,5,20",
+      "replicates": 10000,
+      "resample_blocks_per_fold": "ceil(n_fold / block_length); concatenate then trim to n_fold",
+      "rng": "numpy.random.default_rng",
+      "seed": 2701,
+      "upper_quantile_each_horizon": 0.9833333333333333
+    }
+  },
+  "budget": {
+    "classification": "FROZEN_NO_EXECUTION_AUTHORIZED",
+    "minimum_fold_support_rule": "For every train/validation fold require n >= 10*h and n >= 100; this is only a mechanical feasibility floor and not effective sample size, power, or independence. No calendar embargo; purge h native origins.",
+    "phase32_fit_count": 0,
+    "phase32_target_or_qlike_count": 0,
+    "phase33_single_attempt_budget": {
+      "additional_model_families": 0,
+      "bootstrap_replicates_per_horizon": 10000,
+      "candidate_family": "Ridge",
+      "derivation": "3 horizons \u00d7 3 outer folds \u00d7 (5 alpha values \u00d7 2 inner folds + 1 final outer fit) = 99 fits",
+      "feature_ids": 4,
+      "feature_search_trials": 0,
+      "inner_folds_per_outer_fold": 2,
+      "max_alpha_values": 5,
+      "max_candidate_families": 1,
+      "max_ewma_baseline_variants_compared": 1,
+      "max_execution_runs": 1,
+      "max_paired_evaluation_origins": 3727,
+      "max_ridge_fit_calls": 99,
+      "max_row_qlike_values": 7454,
+      "multiplicity_hypotheses": 3,
+      "paired_evaluation_origins_by_horizon": {
+        "1": 1246,
+        "20": 1237,
+        "5": 1244
+      },
+      "retry_policy": "One execution attempt. Fail closed on any schema, source hash, feature/target key, split or numerical contract mismatch; do not rerun to seek a favorable result.",
+      "total_bootstrap_replicate_vectors": 30000
+    },
+    "resources": "No provider fetch, database write, scheduler, forecast ledger, training in Phase32, or production endpoint. Phase33 resource ceiling is the 99 fit / 30,000 bootstrap replicate vector budget above; no extra search.",
+    "schema_version": "phase32_experiment_budget_v1"
+  },
+  "implementation_resolution": {
+    "frozen_contract_path_typo": "model_comparison_contract.json names quant.eda.offline_volatility_training and source_code.training src/quant/eda/offline_volatility_training.py; that module path does not exist. The contract source hash map pins src/quant/models/offline_volatility_training.py (SHA-256 91073fd32194d48ebf884fc0d74e9c2ddd6759ce0f9e77926321cd24ec440797), which contains select_and_fit_outer_fold. This content-hash mapping resolves the reference without changing method or frozen artifacts.",
+    "bootstrap_detail": "Phase32 freezes method, block formula, draws, generator, seed and quantile. It does not freeze RNG stream allocation/order or explicit quantile interpolation. Gate F will report exact bootstrap replay limits and will not claim exact replicates unless independently established. No Phase28.2 bootstrap implementation will be authority."
+  },
+  "runtime_observed": {
+    "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.9.1",
+    "sqlalchemy": "2.0.52"
+  },
+  "prespecified_stop_go_rule": {
+    "continue_only_if": "For EACH h in {1,5,20}, pooled mean paired difference < 0 AND one-sided Bonferroni upper bootstrap bound < 0.",
+    "otherwise": "STOP; retain as exploratory result and make no feature/horizon substitution, threshold relaxation, model addition or repeat run."
+  },
+  "fit_budget": 99,
+  "manifest_checks": [
+    {
+      "manifest": "reports/figures/2026-11-09_15-36-00_phase32_dxy_offline_readiness/protocol_bundle_manifest.json",
+      "entries": 22,
+      "bad_entries": [],
+      "result": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-09_15-36-00_phase32_dxy_offline_readiness/deliverable_manifest.json",
+      "entries": 24,
+      "bad_entries": [],
+      "result": "PASS"
+    }
+  ],
+  "gate_a_reviewer_result": "PASS_CONDITIONAL_ON_GATE_B",
+  "gate_a_independent_reviews": [
+    "p33_gate_a_protocol: PASS, hashes and protocol completeness; source revalidation still required",
+    "p33_fold_review: PASS static fold/time contract; empirical membership remains Gate C",
+    "p33_stats_review: PASS after reconciliation with Gate F bootstrap reproducibility clause"
+  ]
+}

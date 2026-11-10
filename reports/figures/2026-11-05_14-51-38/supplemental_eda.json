@@ -1,0 +1,264 @@
+{
+  "datasets": {
+    "macro": {
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "sha256": "890fd62f1588ce509a7a2a86b8215d13e379b15770fd974473b4f53ddbce8f56",
+      "required_columns": [
+        "obs_date",
+        "series_id",
+        "value",
+        "value_status",
+        "source",
+        "source_obs_date"
+      ],
+      "missing_required_columns": [],
+      "schema_valid": true,
+      "rows": 6380,
+      "invalid_date_rows": 0,
+      "duplicate_key_rows": 0,
+      "out_of_order_transitions": 0,
+      "date_min": "2016-11-03",
+      "date_max": "2026-11-03",
+      "missing_by_column": {
+        "obs_date": 0,
+        "series_id": 0,
+        "value": 111,
+        "value_status": 0,
+        "source": 0,
+        "ingested_at": 0,
+        "source_obs_date": 0
+      },
+      "frequency_by_group": {
+        "CPIAUCSL": {
+          "inferred_label": "monthly-like",
+          "median_interval_days": 31.0,
+          "interval_counts_days": {
+            "28.0": 8,
+            "29.0": 2,
+            "30.0": 38,
+            "31.0": 69
+          }
+        },
+        "DFF": {
+          "inferred_label": "daily-like",
+          "median_interval_days": 1.0,
+          "interval_counts_days": {
+            "1.0": 3652
+          }
+        },
+        "DFII10": {
+          "inferred_label": "daily-like",
+          "median_interval_days": 1.0,
+          "interval_counts_days": {
+            "1.0": 2086,
+            "3.0": 522
+          }
+        }
+      },
+      "timestamp_semantics": "Date-only observation/reference labels; no time of day, timezone, release timestamp, or point-in-time availability is inferred.",
+      "source_identifiers": [
+        "fred"
+      ],
+      "value_status_consistent": true,
+      "source_date_matches_observation_date": true
+    },
+    "cot": {
+      "path": "src/quant/data/cleaned/cleaned_cot_positioning.csv",
+      "sha256": "b6a97d18c9294b283800e39b139e9575a4ddd1e987ca962327c0b9907cb74457",
+      "required_columns": [
+        "report_date",
+        "commodity",
+        "market_name",
+        "open_interest",
+        "net_speculative_position",
+        "noncomm_long",
+        "noncomm_short",
+        "source"
+      ],
+      "missing_required_columns": [],
+      "schema_valid": true,
+      "rows": 521,
+      "invalid_date_rows": 0,
+      "duplicate_key_rows": 0,
+      "out_of_order_transitions": 0,
+      "date_min": "2016-11-08",
+      "date_max": "2026-10-27",
+      "missing_by_column": {
+        "report_date": 0,
+        "commodity": 0,
+        "market_name": 0,
+        "open_interest": 0,
+        "net_speculative_position": 0,
+        "noncomm_long": 0,
+        "noncomm_short": 0,
+        "noncomm_spread": 0,
+        "comm_long": 0,
+        "comm_short": 0,
+        "reportable_long": 0,
+        "reportable_short": 0,
+        "nonreportable_long": 0,
+        "nonreportable_short": 0,
+        "source": 0,
+        "ingested_at": 0
+      },
+      "frequency_by_group": {
+        "GOLD": {
+          "inferred_label": "weekly-like",
+          "median_interval_days": 7.0,
+          "interval_counts_days": {
+            "6.0": 5,
+            "7.0": 510,
+            "8.0": 5
+          }
+        }
+      },
+      "timestamp_semantics": "Date-only observation/reference labels; no time of day, timezone, release timestamp, or point-in-time availability is inferred.",
+      "source_identifiers": [
+        "cftc"
+      ],
+      "non_numeric_numeric_cells": {
+        "open_interest": 0,
+        "net_speculative_position": 0,
+        "noncomm_long": 0,
+        "noncomm_short": 0,
+        "noncomm_spread": 0,
+        "comm_long": 0,
+        "comm_short": 0,
+        "reportable_long": 0,
+        "reportable_short": 0,
+        "nonreportable_long": 0,
+        "nonreportable_short": 0
+      },
+      "net_position_identity_valid": true,
+      "open_interest_long_identity_valid": true
+    }
+  },
+  "descriptives": {
+    "macro": {
+      "CPIAUCSL": {
+        "n_rows": 118,
+        "source_missing_values": 1,
+        "level": {
+          "n": 117,
+          "mean": 282.76506837606837,
+          "std": 30.247595782693466,
+          "min": 242.637,
+          "median": 276.55,
+          "max": 336.298,
+          "skew": 0.22998854410420969,
+          "excess_kurtosis": -1.5086827415211987
+        },
+        "first_difference": {
+          "n": 116,
+          "mean": 0.8074224137931034,
+          "std": 0.8213895453634571,
+          "min": -2.0440000000000396,
+          "median": 0.7210000000000036,
+          "max": 3.658999999999992,
+          "skew": 0.3814837277720735,
+          "excess_kurtosis": 2.5502639081045113
+        },
+        "frequency": {
+          "inferred_label": "monthly-like",
+          "median_interval_days": 31.0,
+          "interval_counts_days": {
+            "28.0": 8,
+            "29.0": 2,
+            "30.0": 38,
+            "31.0": 69
+          }
+        },
+        "units": "source units undocumented in this table; values are not standardized"
+      },
+      "DFF": {
+        "n_rows": 3653,
+        "source_missing_values": 0,
+        "level": {
+          "n": 3653,
+          "mean": 2.467851081303038,
+          "std": 1.865269305307434,
+          "min": 0.04,
+          "median": 2.2,
+          "max": 5.33,
+          "skew": 0.16279707811197308,
+          "excess_kurtosis": -1.412921024647924
+        },
+        "first_difference": {
+          "n": 3652,
+          "mean": 0.0009501642935377875,
+          "std": 0.03946507190950097,
+          "min": -0.8500000000000001,
+          "median": 0.0,
+          "max": 0.7500000000000001,
+          "skew": 4.932836526789431,
+          "excess_kurtosis": 237.5874144306992
+        },
+        "frequency": {
+          "inferred_label": "daily-like",
+          "median_interval_days": 1.0,
+          "interval_counts_days": {
+            "1.0": 3652
+          }
+        },
+        "units": "source units undocumented in this table; values are not standardized"
+      },
+      "DFII10": {
+        "n_rows": 2609,
+        "source_missing_values": 110,
+        "level": {
+          "n": 2499,
+          "mean": 0.8096038415366146,
+          "std": 1.0807491744821105,
+          "min": -1.19,
+          "median": 0.76,
+          "max": 2.95,
+          "skew": -0.2197353122303383,
+          "excess_kurtosis": -1.0993080703734084
+        },
+        "first_difference": {
+          "n": 2498,
+          "mean": 0.0010048038430744595,
+          "std": 0.0488398769166573,
+          "min": -0.44999999999999996,
+          "median": 0.0,
+          "max": 0.39,
+          "skew": -0.09842188825139846,
+          "excess_kurtosis": 7.427236410572853
+        },
+        "frequency": {
+          "inferred_label": "daily-like",
+          "median_interval_days": 1.0,
+          "interval_counts_days": {
+            "1.0": 2086,
+            "3.0": 522
+          }
+        },
+        "units": "source units undocumented in this table; values are not standardized"
+      }
+    },
+    "cot": {
+      "GOLD": {
+        "open_interest": {
+          "n": 521,
+          "mean": 496208.3992322457,
+          "std": 71711.99481433944,
+          "min": 326052.0,
+          "median": 487515.0,
+          "max": 796883.0,
+          "skew": 1.078064983905769,
+          "excess_kurtosis": 2.4692518038389184
+        },
+        "net_speculative_position": {
+          "n": 521,
+          "mean": 186575.49136276392,
+          "std": 70884.74122499864,
+          "min": -38175.0,
+          "median": 193349.0,
+          "max": 353649.0,
+          "skew": -0.5327656891332648,
+          "excess_kurtosis": 0.2060873195225268
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "baseline_manifest_sha256": "87effecf6518853ba856bc5bd11f4fd6bb48318f31e80ca7ac422960dfc92d7a",
+  "baseline_run": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility",
+  "baseline_snapshot_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "code_sha256_before_scoring": {
+    "evaluation.py": "72f6151bcc8e5cb8e3b96fe5a22a96d8ffa491ec03e175ceefbd2707ab73d890",
+    "phase15_1_real_baseline.py": "d068a1e29e91fc8e52e11e1b85e414ecad973e488429ec0632c466f8e2f403bd",
+    "phase15_3_fair_cutoff.py": "a7155889b7b7547f6adf205d6bd3b364deef87b8a008abe2f79bba0d05675126",
+    "pipeline.py": "78f4b2459c06418254eecd09b0f061309abe48968b688ee9242cac9d8076130e",
+    "target_research.py": "d86a2134d92aab8b63f571d7ee03f4fb30c71af1a9b4e273339959d073e8744b",
+    "volatility_baseline.py": "c3dd5075c1b04812c8d2606558a08c256fec6ad8f3effba6ff3e2bb96ae71522"
+  },
+  "dataset": {
+    "date_end": "2024-11-19",
+    "date_gaps_are_preserved_native_observation_gaps": true,
+    "date_labels_are_authenticated_closes": false,
+    "date_start": "2016-11-06",
+    "intervals": [
+      "1d"
+    ],
+    "non_one_calendar_day_adjacent_intervals": 422,
+    "provider_symbols": [
+      "OANDA:XAUUSD"
+    ],
+    "query_filter": "trade_date < 2024-11-20T00:00:00Z (exclusive)",
+    "row_count": 2076,
+    "row_key": [
+      "symbol",
+      "trade_date"
+    ],
+    "sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+    "source_labels": [
+      "tradingview"
+    ],
+    "symbol": "XAUUSD",
+    "table": "market_prices"
+  },
+  "failure_rules": "fail closed on duplicate/mismatched keys, target mismatch, noncausal source index, nonfinite metric, invalid forecast or changed input snapshot. GARCH fit failure remains missing and is reported; primary pairwise comparisons use global six-model common intersection.",
+  "feature_cutoff": {
+    "fixed_panel": "same 12 Phase 15.2 definitions recomputed at row t without lag shift; maximum source row t",
+    "har_panel": "r[t]^2, mean(r[t-4:t]^2), mean(r[t-19:t]^2); maximum source row t",
+    "warmup": "missing values retained and median-imputed using current training fold only"
+  },
+  "folds": {
+    "1": [
+      {
+        "embargoed_rows": 0,
+        "fold": 1,
+        "purged_rows": 1,
+        "train_origin_end": "2017-08-15",
+        "train_origin_start": "2016-11-06",
+        "train_rows": 200,
+        "validation_origin_end": "2020-01-19",
+        "validation_origin_start": "2017-08-17",
+        "validation_rows": 625
+      },
+      {
+        "embargoed_rows": 0,
+        "fold": 2,
+        "purged_rows": 1,
+        "train_origin_end": "2020-01-16",
+        "train_origin_start": "2016-11-06",
+        "train_rows": 825,
+        "validation_origin_end": "2022-06-20",
+        "validation_origin_start": "2020-01-20",
+        "validation_rows": 625
+      },
+      {
+        "embargoed_rows": 0,
+        "fold": 3,
+        "purged_rows": 1,
+        "train_origin_end": "2022-06-19",
+        "train_origin_start": "2016-11-06",
+        "train_rows": 1450,
+        "validation_origin_end": "2024-11-18",
+        "validation_origin_start": "2022-06-21",
+        "validation_rows": 624
+      }
+    ],
+    "20": [
+      {
+        "embargoed_rows": 0,
+        "fold": 1,
+        "purged_rows": 20,
+        "train_origin_end": "2018-05-13",
+        "train_origin_start": "2016-11-06",
+        "train_rows": 390,
+        "validation_origin_end": "2020-07-23",
+        "validation_origin_start": "2018-06-11",
+        "validation_rows": 549
+      },
+      {
+        "embargoed_rows": 0,
+        "fold": 2,
+        "purged_rows": 20,
+        "train_origin_end": "2020-06-25",
+        "train_origin_start": "2016-11-06",
+        "train_rows": 939,
+        "validation_origin_end": "2022-09-07",
+        "validation_origin_start": "2020-07-26",
+        "validation_rows": 549
+      },
+      {
+        "embargoed_rows": 0,
+        "fold": 3,
+        "purged_rows": 20,
+        "train_origin_end": "2022-08-10",
+        "train_origin_start": "2016-11-06",
+        "train_rows": 1488,
+        "validation_origin_end": "2024-10-22",
+        "validation_origin_start": "2022-09-08",
+        "validation_rows": 548
+      }
+    ],
+    "5": [
+      {
+        "embargoed_rows": 0,
+        "fold": 1,
+        "purged_rows": 5,
+        "train_origin_end": "2017-11-13",
+        "train_origin_start": "2016-11-06",
+        "train_rows": 264,
+        "validation_origin_end": "2020-03-19",
+        "validation_origin_start": "2017-11-21",
+        "validation_rows": 601
+      },
+      {
+        "embargoed_rows": 0,
+        "fold": 2,
+        "purged_rows": 5,
+        "train_origin_end": "2020-03-12",
+        "train_origin_start": "2016-11-06",
+        "train_rows": 865,
+        "validation_origin_end": "2022-07-18",
+        "validation_origin_start": "2020-03-22",
+        "validation_rows": 601
+      },
+      {
+        "embargoed_rows": 0,
+        "fold": 3,
+        "purged_rows": 5,
+        "train_origin_end": "2022-07-11",
+        "train_origin_start": "2016-11-06",
+        "train_rows": 1466,
+        "validation_origin_end": "2024-11-12",
+        "validation_origin_start": "2022-07-19",
+        "validation_rows": 600
+      }
+    ]
+  },
+  "horizons": [
+    1,
+    5,
+    20
+  ],
+  "illustrative_plot_segment": "first 100 common forecast origins of outer fold 3, separately per horizon; fixed by chronology, no result selection.",
+  "metrics": {
+    "floor": 1e-12,
+    "primary": "QLIKE = log(max(f,1e-12))+y/max(f,1e-12)",
+    "raw_log_prediction_clip": [
+      -27.631021115928547,
+      10.0
+    ],
+    "secondary": [
+      "RMSE variance units",
+      "MAE variance units"
+    ]
+  },
+  "models": {
+    "ewma_094_variance": "lambda=.94 EWMA, initialized at first finite daily squared return, recursed through r[t]^2; h times final conditional daily variance (constant conditional variance expectation at future steps)",
+    "fixed_panel_ridge": "direct horizon-specific Ridge on log(max(y,1e-12)) with the fixed 12 feature panel at t; median imputation and standardization fitted inside training folds; alpha selected from [0.1,1,10] by pooled inner-fold QLIKE, smaller alpha on ties; exp prediction clipped to [1e-12,exp(10)]",
+    "garch11_gaussian": "fixed Gaussian GARCH(1,1); MLE parameters fitted only on returns through the maximum outer training origin; state updated using returns through t; sum h analytic conditional variance forecasts; Gaussian distribution fixed, no distribution selection/tuning; any optimizer failure reported as unavailable, no substitution",
+    "har_daily_ridge": "direct horizon-specific Ridge on log(max(y,1e-12)) with daily 1/5/20 squared-return proxy means ending at t; same train-only preprocessing, alpha grid, tie rule and positivity mapping; daily proxy is not high-frequency HAR-RV",
+    "rolling20_variance": "h times mean of the last 20 daily squared close returns ending at t",
+    "training_mean_variance": "mean purged training targets for this horizon; fixed per outer fold"
+  },
+  "no_holdout_or_new_data": true,
+  "origin_contract": "t is the latest completed daily bar under an assumed after-close forecast origin; source clocks remain UNKNOWN. Every feature, observed-return state and forecast recursion may use indices <= t. No historical PIT claim is made.",
+  "outer_inner": "3 expanding outer and 2 expanding inner chronological folds per horizon; label intervals [origin, origin+h] use actual native observation endpoints; purge every training label intersecting evaluation labels; zero additional embargo; all hyperparameter selection train-only.",
+  "paired_subset": "For each horizon, exact common-key intersection across all six models, restricted to rows with finite forecasts for every model. Missing forecasts are explicitly counted and excluded from all primary paired metrics; no fill/substitution. Individual coverage and own-available metrics reported separately.",
+  "primary_inference": {
+    "block_lengths_by_horizon": {
+      "1": [
+        5,
+        9
+      ],
+      "20": [
+        20,
+        40
+      ],
+      "5": [
+        10
+      ]
+    },
+    "bootstrap": "10,000 circular moving-block resamples within each outer fold; combine fold means weighted by eligible rows",
+    "comparison_family": "5 non-EWMA models x 3 horizons = 15 comparisons",
+    "delta": "candidate QLIKE - EWMA QLIKE; positive favors EWMA",
+    "intervals": "ordinary percentile 95% and Bonferroni familywise 95% intervals across all 15 primary comparisons; adaptive development only",
+    "reference": "ewma_094_variance",
+    "seed": 15153
+  },
+  "result_status": [
+    "NOT INDEPENDENTLY VALIDATED",
+    "NOT FOR TRADING"
+  ],
+  "shock_diagnostics": "h=1 mean/median/tails, top 1/top 5 positive paired-gap shares, largest paired-loss origin, and remove-largest-positive-gap mean; descriptive only.",
+  "source_acquisition": "none; no new external sources or data retrieval",
+  "split_fingerprint_sha256": "e77f749e5d58700509111acd7bc11e04027150da46af5bd355424f9b2d193e3e",
+  "split_geometry_only_no_scores": true,
+  "status": "FROZEN_BEFORE_SCORING",
+  "target": "r[t]=ln(C[t]/C[t-1]); y[t,h]=sum_{j=1..h} r[t+j]^2; cumulative, unannualized squared log returns; endpoint observation t+h; exclude endpoint labels at/after 2024-11-20T00:00:00Z."
+}

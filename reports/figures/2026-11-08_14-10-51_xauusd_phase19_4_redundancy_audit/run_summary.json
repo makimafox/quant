@@ -1,0 +1,104 @@
+{
+  "all_empirical_results_claims": "NOT VALIDATED / NOT FOR TRADING",
+  "all_empirical_results_classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "canonical_rows_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+  "claims": "NOT VALIDATED / NOT FOR TRADING",
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "conditional_forecast_findings": "Only downside_body_range was estimable at all horizons. Mean paired QLIKE deltas were positive (worse augmentation) and all familywise intervals crossed zero; Holm adjusted p=1.0 for each. The six gap candidate comparisons were unavailable, not wins.",
+  "conditional_stage_triggered": true,
+  "conditional_tests_run": true,
+  "correlation_gate_passes": 0,
+  "decision": "FIX_GATE_OR_ALIGNMENT_BUG",
+  "forecast_tests_run": true,
+  "gate_breakdowns": {
+    "candidate_id": {
+      "downside_body_range": {
+        "all_original_maxima_match": true,
+        "constant_fallback_attributions": 18,
+        "correlation_gate_passes": 0,
+        "identities": 18
+      },
+      "downside_gap_range": {
+        "all_original_maxima_match": true,
+        "constant_fallback_attributions": 18,
+        "correlation_gate_passes": 0,
+        "identities": 18
+      },
+      "downside_gap_sq": {
+        "all_original_maxima_match": true,
+        "constant_fallback_attributions": 18,
+        "correlation_gate_passes": 0,
+        "identities": 18
+      }
+    },
+    "horizon": {
+      "1": {
+        "all_original_maxima_match": true,
+        "constant_fallback_attributions": 18,
+        "correlation_gate_passes": 0,
+        "identities": 18
+      },
+      "20": {
+        "all_original_maxima_match": true,
+        "constant_fallback_attributions": 18,
+        "correlation_gate_passes": 0,
+        "identities": 18
+      },
+      "5": {
+        "all_original_maxima_match": true,
+        "constant_fallback_attributions": 18,
+        "correlation_gate_passes": 0,
+        "identities": 18
+      }
+    },
+    "outer_fold": {
+      "1": {
+        "all_original_maxima_match": true,
+        "constant_fallback_attributions": 18,
+        "correlation_gate_passes": 0,
+        "identities": 18
+      },
+      "2": {
+        "all_original_maxima_match": true,
+        "constant_fallback_attributions": 18,
+        "correlation_gate_passes": 0,
+        "identities": 18
+      },
+      "3": {
+        "all_original_maxima_match": true,
+        "constant_fallback_attributions": 18,
+        "correlation_gate_passes": 0,
+        "identities": 18
+      }
+    }
+  },
+  "gate_identities_reconstructed": 54,
+  "gate_pair_attributions": 270,
+  "horizons": [
+    1,
+    5,
+    20
+  ],
+  "inner_train_contexts": 18,
+  "interpretation": "Original 0/54 remains historically correct under the frozen implementation; all 54 maxima came from mapping undefined constant-pair Pearson values to 1.0. The mapping was an implementation defect/metric ambiguity. No retroactive Phase 19.3 rerun or relabeling was performed.",
+  "model_families": [
+    "ridge",
+    "elasticnet"
+  ],
+  "original_gate_records_all_matched": true,
+  "outer_folds": 3,
+  "plots": [
+    "plots/candidate_parent_correlations.png",
+    "plots/training_residual_variance_fraction.png"
+  ],
+  "protocol_sha256": "5f26fe9849782fedbcef81e664183ff00d5a38acde56129dc39ad8e7d33ad765",
+  "raw_rows_persisted": false,
+  "reconstructed_corr_max": 1.0,
+  "reconstructed_corr_median": 1.0,
+  "reconstructed_corr_min": 1.0,
+  "rows_loaded": 2076,
+  "source": "existing PostgreSQL warehouse only; read-only snapshot",
+  "stage3_status": "STAGE_3_COMPLETE",
+  "status": "STAGE_3_COMPLETE_GATE_FIX_VERIFIED",
+  "unique_g1_candidates": 3
+}

@@ -1,0 +1,115 @@
+{
+  "availability_scenarios": {
+    "lags": [
+      1,
+      2,
+      3
+    ],
+    "matched_status": "ASSUMED_AVAILABILITY",
+    "maximum_source_age_days": 4,
+    "no_fill_or_interpolation": true,
+    "rule": "strict prior source observation date"
+  },
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "design_grid": {
+    "configuration_count": 18,
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "lags": [
+      1,
+      2,
+      3
+    ],
+    "source_comparisons": [
+      "gold_only",
+      "vix_only",
+      "full"
+    ],
+    "target_families": [
+      "forward_log_return",
+      "forward_realized_volatility"
+    ]
+  },
+  "development_advantage_gate": {
+    "full_vs_gold_only_parent": "at least 1% pooled RMSE improvement, paired bootstrap lower 95% bound > 0, Holm p <= 0.05, and positive RMSE improvement in at least 2 of 3 folds",
+    "full_vs_strongest_simple_baseline": "same exact criteria against best of zero, fold historical mean, and horizon-matched persistence, evaluated on matched rows",
+    "full_vs_vix_only": "same exact criteria; mandatory source-family gate",
+    "interpretation": "development diagnostic only; passing does not select a feature or establish independent evidence"
+  },
+  "evaluation": {
+    "cutoff_exclusive": "2024-11-20T00:00:00Z",
+    "folds": "phase10_run._folds / nested expanding chronological folds",
+    "label_interval": "[decision label, forward endpoint label]; overlapping training intervals purged",
+    "matched_rows": "all source-group models and baselines use intersection of gold, VIX, interaction, and target-ready rows per lag/horizon",
+    "outer_evaluation": "development-only and adaptive; no protected/forward holdout read"
+  },
+  "feature_definitions": {
+    "full": [
+      "gold_only + vix_only + (lagged VIX return \u00d7 trailing gold realized volatility 20)"
+    ],
+    "gold_only_parent": {
+      "features": [
+        "gold log return lag 1",
+        "gold log return lag 5",
+        "gold log return lag 20",
+        "trailing realized volatility 20"
+      ],
+      "rationale": "interpretable own-market momentum and trailing risk controls; all are computed from gold observations at or before the date-label origin and use no future rows"
+    },
+    "maximum_new_feature_definitions": 3,
+    "vix_only": [
+      "strict-prior source-native VIX log return at lag k"
+    ]
+  },
+  "inputs_sha256": {
+    "gold": "6def59d1bead5c510ae12b548878c987c465d6a9a39f17372fb9e141360aee27",
+    "vix": "6c732327fe5eadaaad2f1388c41c181087fbb9618d3bedf3e17d7047cb6ca256"
+  },
+  "models": {
+    "alpha_grid": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "baselines": [
+      "zero",
+      "training-fold historical mean",
+      "return persistence: h \u00d7 latest prior gold one-period log return",
+      "forward realized-volatility persistence: trailing historical RV_h = sqrt(sum of the prior h squared gold log returns through origin t)"
+    ],
+    "preprocessing": "median imputation and standardization fit within training fold",
+    "primary": "Ridge",
+    "selection": "inner chronological folds only"
+  },
+  "negative_control": {
+    "method": "10 shuffled-training-label refits per outer fold using fixed Ridge alpha=1; score shuffled fits on untouched evaluation labels",
+    "seed_rule": "run seed + lag*1000 + horizon*10 + fold"
+  },
+  "protocol_id": "phase14_1_multisource_v1",
+  "schema_version": "1.0.0",
+  "seed": 2718,
+  "selection_stopping": "No feature selection or evolutionary expansion; report comparisons and gate status only. No winner designation.",
+  "source_clock_status": "UNKNOWN; observation date labels used for order only",
+  "source_inputs": [
+    "raw local XAUUSD",
+    "raw local ^VIX"
+  ],
+  "target": "XAUUSD",
+  "uncertainty": {
+    "comparisons": [
+      "Ridge vs zero",
+      "Ridge vs training mean",
+      "Ridge vs persistence",
+      "VIX-only vs gold-only",
+      "full vs gold-only",
+      "full vs VIX-only"
+    ],
+    "method": "paired circular moving-block bootstrap within each outer fold; 1000 replicates; block length max(horizon, ceil(n^(1/3)))",
+    "multiplicity": "Holm step-down across all frozen lag \u00d7 target \u00d7 horizon \u00d7 source/comparator paired tests; unavailable tests counted p=1"
+  },
+  "verified_pit": "NO-GO; actual event/bar/publication/availability times and revisions remain unknown",
+  "warning": "UNVERIFIED_EXPLORATORY_REAL \u2014 NOT VALIDATED / NOT FOR TRADING"
+}

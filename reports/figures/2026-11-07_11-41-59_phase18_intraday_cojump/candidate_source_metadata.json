@@ -1,0 +1,443 @@
+{
+  "schema": "phase18-warehouse-candidate-metadata.v2",
+  "warehouse_only": true,
+  "warehouse_schema": {
+    "schema": "phase18-warehouse-schema-metadata.v1",
+    "warehouse_access": "PASS",
+    "access_layer": "quant.data.warehouse.get_engine + SQLAlchemy Inspector",
+    "scope": "Public table, column, type, and primary-key metadata only; no observation values queried.",
+    "schema_name": "public",
+    "table_names": [
+      "cot_positioning",
+      "macro_indicators",
+      "market_prices",
+      "quant_daily_features"
+    ],
+    "market_prices": {
+      "columns": [
+        {
+          "name": "trade_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "symbol",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "open",
+          "type": "DOUBLE PRECISION",
+          "nullable": false
+        },
+        {
+          "name": "high",
+          "type": "DOUBLE PRECISION",
+          "nullable": false
+        },
+        {
+          "name": "low",
+          "type": "DOUBLE PRECISION",
+          "nullable": false
+        },
+        {
+          "name": "close",
+          "type": "DOUBLE PRECISION",
+          "nullable": false
+        },
+        {
+          "name": "adj_close",
+          "type": "DOUBLE PRECISION",
+          "nullable": false
+        },
+        {
+          "name": "volume",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "price_status",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "ohlc_valid",
+          "type": "BOOLEAN",
+          "nullable": false
+        },
+        {
+          "name": "volume_status",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "source",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "source_timestamp_th",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "ingested_at",
+          "type": "VARCHAR(128)",
+          "nullable": false
+        },
+        {
+          "name": "provider_timestamp_raw",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "provider_symbol",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "source_exchange",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "source_interval",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "symbol",
+        "trade_date"
+      ]
+    },
+    "quant_daily_features": {
+      "columns": [
+        {
+          "name": "trade_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "gold_close",
+          "type": "DOUBLE PRECISION",
+          "nullable": false
+        },
+        {
+          "name": "silver_close",
+          "type": "DOUBLE PRECISION",
+          "nullable": false
+        },
+        {
+          "name": "sp500_close",
+          "type": "DOUBLE PRECISION",
+          "nullable": false
+        },
+        {
+          "name": "vix_close",
+          "type": "DOUBLE PRECISION",
+          "nullable": false
+        },
+        {
+          "name": "dxy_close",
+          "type": "DOUBLE PRECISION",
+          "nullable": false
+        },
+        {
+          "name": "fed_funds_rate",
+          "type": "DOUBLE PRECISION",
+          "nullable": false
+        },
+        {
+          "name": "real_yield_10y",
+          "type": "DOUBLE PRECISION",
+          "nullable": false
+        },
+        {
+          "name": "cpi",
+          "type": "DOUBLE PRECISION",
+          "nullable": false
+        },
+        {
+          "name": "gold_return_1d",
+          "type": "DOUBLE PRECISION",
+          "nullable": false
+        },
+        {
+          "name": "sp500_return_1d",
+          "type": "DOUBLE PRECISION",
+          "nullable": false
+        },
+        {
+          "name": "gold_volume_status",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "gold_ohlc_valid",
+          "type": "BOOLEAN",
+          "nullable": false
+        },
+        {
+          "name": "market_availability_status",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "outlier_review_status",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "feature_status",
+          "type": "VARCHAR(128)",
+          "nullable": false
+        },
+        {
+          "name": "silver_close_obs_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "silver_close_age_days",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "silver_close_is_carried",
+          "type": "BOOLEAN",
+          "nullable": false
+        },
+        {
+          "name": "silver_close_availability_status",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "sp500_close_obs_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "sp500_close_age_days",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "sp500_close_is_carried",
+          "type": "BOOLEAN",
+          "nullable": false
+        },
+        {
+          "name": "sp500_close_availability_status",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "vix_close_obs_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "vix_close_age_days",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "vix_close_is_carried",
+          "type": "BOOLEAN",
+          "nullable": false
+        },
+        {
+          "name": "vix_close_availability_status",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "dxy_close_obs_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "dxy_close_age_days",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "dxy_close_is_carried",
+          "type": "BOOLEAN",
+          "nullable": false
+        },
+        {
+          "name": "dxy_close_availability_status",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "fed_funds_rate_obs_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "fed_funds_rate_age_days",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "fed_funds_rate_is_carried",
+          "type": "BOOLEAN",
+          "nullable": false
+        },
+        {
+          "name": "fed_funds_rate_availability_status",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "real_yield_10y_obs_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "real_yield_10y_age_days",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "real_yield_10y_is_carried",
+          "type": "BOOLEAN",
+          "nullable": false
+        },
+        {
+          "name": "real_yield_10y_availability_status",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "cpi_obs_date",
+          "type": "DATE",
+          "nullable": false
+        },
+        {
+          "name": "cpi_age_days",
+          "type": "BIGINT",
+          "nullable": false
+        },
+        {
+          "name": "cpi_is_carried",
+          "type": "BOOLEAN",
+          "nullable": false
+        },
+        {
+          "name": "cpi_availability_status",
+          "type": "VARCHAR(64)",
+          "nullable": false
+        },
+        {
+          "name": "cpi_skipped_null_period",
+          "type": "BOOLEAN",
+          "nullable": false
+        }
+      ],
+      "primary_key": [
+        "trade_date"
+      ]
+    },
+    "permission_or_license_columns": [],
+    "version_or_revision_columns": [],
+    "permission_or_license_metadata_present": false
+  },
+  "warehouse_lineage_summary": {
+    "schema": "phase18-warehouse-lineage-summary.v1",
+    "warehouse_access": "PASS",
+    "access_layer": "quant.data.warehouse.get_engine",
+    "query_scope": "Aggregate lineage and coverage only; source/symbol/interval groups, counts and date bounds. No prices or row-level observations selected. No joins.",
+    "query": "SELECT symbol, source, source_interval, COUNT(*) AS row_count, MIN(trade_date) AS first_trade_date, MAX(trade_date) AS last_trade_date FROM market_prices GROUP BY symbol, source, source_interval ORDER BY symbol, source, source_interval",
+    "groups": [
+      {
+        "symbol": "DX-Y.NYB",
+        "source": "yfinance",
+        "source_interval": "not_supplied",
+        "row_count": 2514,
+        "first_trade_date": "2016-11-07",
+        "last_trade_date": "2026-11-05"
+      },
+      {
+        "symbol": "^GSPC",
+        "source": "yfinance",
+        "source_interval": "not_supplied",
+        "row_count": 2513,
+        "first_trade_date": "2016-11-07",
+        "last_trade_date": "2026-11-05"
+      },
+      {
+        "symbol": "^VIX",
+        "source": "yfinance",
+        "source_interval": "not_supplied",
+        "row_count": 2515,
+        "first_trade_date": "2016-11-07",
+        "last_trade_date": "2026-11-05"
+      },
+      {
+        "symbol": "XAGUSD",
+        "source": "tradingview",
+        "source_interval": "1d",
+        "row_count": 2582,
+        "first_trade_date": "2016-11-06",
+        "last_trade_date": "2026-11-05"
+      },
+      {
+        "symbol": "XAUUSD",
+        "source": "tradingview",
+        "source_interval": "1d",
+        "row_count": 2582,
+        "first_trade_date": "2016-11-06",
+        "last_trade_date": "2026-11-05"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "series": "XAUUSD",
+      "table": "public.market_prices",
+      "warehouse_lineage": {
+        "symbol": "XAUUSD",
+        "source": "tradingview",
+        "source_interval": "1d",
+        "row_count": 2582,
+        "first_trade_date": "2016-11-06",
+        "last_trade_date": "2026-11-05"
+      },
+      "source_permission": "NO-GO according to saved mission restriction; no separate written ML authorization documented",
+      "intraday_status": "FAIL: source_interval is 1d; trade_date is DATE and PK symbol/trade_date",
+      "availability_revisions": "UNKNOWN; timestamp metadata types exist but no established completion/known-at/revision semantics",
+      "prior_history": "Daily series was explored in Phases 1-17; do not call any latest date untouched.",
+      "eligibility": "NO_GO_DATA_SOURCE"
+    },
+    {
+      "series": "^VIX",
+      "table": "public.market_prices",
+      "warehouse_lineage": {
+        "symbol": "^VIX",
+        "source": "yfinance",
+        "source_interval": "not_supplied",
+        "row_count": 2515,
+        "first_trade_date": "2016-11-07",
+        "last_trade_date": "2026-11-05"
+      },
+      "source_permission": "UNKNOWN; warehouse schema has no permission/license metadata",
+      "intraday_status": "FAIL: source_interval is not_supplied; trade_date is DATE and PK symbol/trade_date; no intraday timestamp key",
+      "availability_revisions": "UNKNOWN",
+      "prior_history": "Daily VIX has prior descriptive and Phase 14.1 assumed-alignment exposure.",
+      "eligibility": "NO_GO_DATA_SOURCE"
+    },
+    {
+      "series": "GVZ alternative",
+      "table": "not present as a market_prices group in the grouped metadata summary",
+      "source_permission": "No warehouse permission record identified; prior mission record states written permission required for storage/reproduction",
+      "intraday_status": "not established/not suitable as intraday co-jump source",
+      "eligibility": "NO_GO_DATA_SOURCE"
+    }
+  ],
+  "metadata_only_note": "Counts and date bounds are grouped warehouse metadata, not downloaded or exported raw observation rows. No prices, returns, or empirical features/targets were read."
+}

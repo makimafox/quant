@@ -1,0 +1,130 @@
+{
+  "created_utc": "2026-11-09T07:02:27.897677+00:00",
+  "exclusions": {
+    "phase29_1_quarantine_index_entries": 11,
+    "quarantine_index_only": true,
+    "quarantined_phase29_outputs_read": false
+  },
+  "gate": "A \u2014 certified baseline and dataset reconciliation",
+  "gate_status": "PASS",
+  "independent_qlike_reconciliation": {
+    "formula": "log(max(f,1e-12)) + y/max(f,1e-12)",
+    "method": "standalone Python csv + scalar binary64 float + math.log; no import/call of Phase28.2 scorer or Phase29.2 replay code",
+    "models_and_deltas": {
+      "delta": {
+        "count": 3727,
+        "first_mismatch_key": null,
+        "max_abs_error": 0.0,
+        "mismatches_over_tolerance": 0,
+        "pass": true
+      },
+      "ewma": {
+        "count": 3727,
+        "first_mismatch_key": null,
+        "max_abs_error": 0.0,
+        "mismatches_over_tolerance": 0,
+        "pass": true
+      },
+      "ridge": {
+        "count": 3727,
+        "first_mismatch_key": null,
+        "max_abs_error": 0.0,
+        "mismatches_over_tolerance": 0,
+        "pass": true
+      }
+    },
+    "note": "This track calculated only rowwise score and paired-delta identities required by Gate A; no loss distributions, pooled means, tail attribution, forecast-scale diagnostics, or uncertainty statistics were calculated.",
+    "paired_deltas_recomputed": 3727,
+    "result": "PASS",
+    "row_scores_recomputed": {
+      "ewma": 3727,
+      "ridge": 3727,
+      "total": 7454
+    },
+    "source_code": {
+      "code": "import csv, math, json\npath = \"reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/paired_forecasts.csv\"\ntol = 1e-12\nkeys = (\"horizon\", \"outer_fold\", \"origin_date\", \"target_end_date\")\ndef qlike(y, f):\n    y, f = float(y), float(f)\n    if not math.isfinite(y) or y < 0 or not math.isfinite(f) or f <= 0:\n        raise ValueError(\"invalid QLIKE support\")\n    safe = max(f, 1e-12)\n    return math.log(safe) + y / safe\nchecks = {m: {\"n\": 0, \"mismatches\": 0, \"max_abs_error\": 0.0, \"first_key\": None}\n          for m in (\"ridge\", \"ewma\", \"delta\")}\nwith open(path, newline=\"\", encoding=\"utf-8\") as fh:\n    for row in csv.DictReader(fh):\n        key = {k: row[k] for k in keys}\n        y = float(row[\"actual_rv\"])\n        values = {\"ridge\": qlike(y, row[\"ridge_forecast\"]),\n                  \"ewma\": qlike(y, row[\"ewma_forecast\"])}\n        values[\"delta\"] = values[\"ridge\"] - values[\"ewma\"]\n        saved = {\"ridge\": float(row[\"ridge_qlike\"]),\n                 \"ewma\": float(row[\"ewma_qlike\"]),\n                 \"delta\": float(row[\"delta_ridge_minus_ewma\"])}\n        for model in checks:\n            err = abs(values[model] - saved[model])\n            item = checks[model]\n            item[\"n\"] += 1\n            item[\"max_abs_error\"] = max(item[\"max_abs_error\"], err)\n            if err > tol:\n                item[\"mismatches\"] += 1\n                if item[\"first_key\"] is None:\n                    item[\"first_key\"] = key\nprint(json.dumps({\"threshold\": tol, \"checks\": checks}, sort_keys=True))\n",
+      "invocation": "Extract this UTF-8 string to a .py file and run with Python 3 from the repository root.",
+      "language": "Python 3 standard library",
+      "path": "gate_a_reconciliation.json#/independent_qlike_reconciliation/source_code",
+      "sha256": "7b26ca75ed8ac4f487b7efae242beb16a95c84c75803b7b8515650dcd376e64c"
+    },
+    "tolerance_absolute": 1e-12
+  },
+  "manifest_gate": {
+    "phase28_2_entries": "26/26",
+    "phase29_1_entries": "13/13",
+    "phase29_2_entries": "15/15"
+  },
+  "note": "This Gate A metadata/validity check did not calculate QLIKE or any model/loss statistic.",
+  "paired_csv": {
+    "bytes": 574714,
+    "columns": [
+      "horizon",
+      "outer_fold",
+      "origin_date",
+      "target_end_date",
+      "actual_rv",
+      "ridge_forecast",
+      "ewma_forecast",
+      "ridge_qlike",
+      "ewma_qlike",
+      "delta_ridge_minus_ewma"
+    ],
+    "composite_key": [
+      "horizon",
+      "outer_fold",
+      "origin_date",
+      "target_end_date"
+    ],
+    "counts_by_horizon": {
+      "1": 1246,
+      "20": 1237,
+      "5": 1244
+    },
+    "counts_by_horizon_fold": {
+      "h1_f1": 423,
+      "h1_f2": 424,
+      "h1_f3": 399,
+      "h20_f1": 420,
+      "h20_f2": 421,
+      "h20_f3": 396,
+      "h5_f1": 422,
+      "h5_f2": 423,
+      "h5_f3": 399
+    },
+    "duplicate_key_count": 0,
+    "expected_columns": [
+      "horizon",
+      "outer_fold",
+      "origin_date",
+      "target_end_date",
+      "actual_rv",
+      "ridge_forecast",
+      "ewma_forecast",
+      "ridge_qlike",
+      "ewma_qlike",
+      "delta_ridge_minus_ewma"
+    ],
+    "missing_key_rows": [],
+    "negative_target_rows": [],
+    "nonfinite_numeric_fields": [],
+    "nonpositive_forecast_rows": [],
+    "path": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/paired_forecasts.csv",
+    "row_count": 3727,
+    "sha256": "f0f1cba361517939d06fc14b58297e95bc037a2d7861c1808bb03c23d543ac07",
+    "sorted_canonical_horizon_fold_origin_target_end": true,
+    "strict_origin_monotonic_by_horizon": {
+      "1": true,
+      "20": true,
+      "5": true
+    },
+    "unique_key_count": 3727
+  },
+  "phase29_2_certification": {
+    "historical_replay_recomputed_by_this_gate_a_agent": false,
+    "historical_review_verdict": "QLIKE_EVIDENCE_CERTIFIED",
+    "historical_row_replay_status": "ROW_REPLAY_PASS",
+    "this_gate_a_track_reperformed_rowwise_checks": true
+  },
+  "scope": "Gate A row identity/support checks and mandated independent rowwise score/delta reconciliation only; no distributional or model-failure diagnostics."
+}

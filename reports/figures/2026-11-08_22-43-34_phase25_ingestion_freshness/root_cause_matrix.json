@@ -1,0 +1,104 @@
+{
+  "actions_not_taken": [
+    "No DAG trigger or scheduler activation",
+    "No external provider request",
+    "No PostgreSQL write",
+    "No future-label read or forecast maturity operation"
+  ],
+  "checked_at_utc": "2026-11-08T15:43:35.114484+00:00",
+  "database_snapshot_id": "774:774:",
+  "findings": [
+    {
+      "cause": "The prior cleaner used the latest quant_daily_features trade_date (2026-11-05) as one common market_prices window end. It therefore removed the available 2026-11-06 yfinance rows.",
+      "current_code_action": "Per-symbol market windows retain each feed through its own maximum source label. The repair is present locally but has not run in the scheduled DAG or been verified in PostgreSQL.",
+      "evidence": [
+        "logs/dag_id=quant_data_pipeline/run_id=scheduled__2026-11-07T23:00:00+00:00/task_id=ingest_raw/attempt=1.log",
+        "logs/dag_id=quant_data_pipeline/run_id=scheduled__2026-11-07T23:00:00+00:00/task_id=clean_data/attempt=1.log",
+        "logs/dag_id=quant_data_pipeline/run_id=scheduled__2026-11-07T23:00:00+00:00/task_id=load_warehouse/attempt=1.log",
+        "src/quant/data/pipeline/clean_pipeline.py"
+      ],
+      "observed": {
+        "cleaned_csv_max_label": "2026-11-05",
+        "postgresql_max_label": "2026-11-05",
+        "raw_csv_max_label": "2026-11-06",
+        "source_fetch_success": true
+      },
+      "scope": [
+        "^GSPC",
+        "^VIX",
+        "DX-Y.NYB"
+      ],
+      "status": "CONFIRMED"
+    },
+    {
+      "cause": "The TradingView response and warehouse both ended at label 2026-11-05. No connector error was logged. The provider's daily timestamp label does not establish whether the row represents a bar opening time, closing time, or completed session; the reason a Friday-labeled row is absent cannot be determined from repository evidence.",
+      "evidence": [
+        "logs/dag_id=quant_data_pipeline/run_id=scheduled__2026-11-07T23:00:00+00:00/task_id=ingest_raw/attempt=1.log",
+        "src/quant/data/sources/tradingview_fetch.py",
+        "src/quant/data/pipeline/clean_pipeline.py"
+      ],
+      "observed": {
+        "bar_timestamp_semantics": "UNKNOWN",
+        "completion_clock": null,
+        "connector_error_logged": false,
+        "postgresql_max_label": "2026-11-05",
+        "raw_source_max_label": "2026-11-05"
+      },
+      "scope": [
+        "XAUUSD",
+        "XAGUSD"
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "cause": "Scheduler outage is not supported by current evidence: Airflow services were running, the DAG was unpaused, the latest scheduled run succeeded, and all 9 source pulls succeeded.",
+      "evidence": [
+        "dags/quant_data_pipeline.py",
+        "logs/dag_id=quant_data_pipeline/run_id=scheduled__2026-11-07T23:00:00+00:00/task_id=ingest_raw/attempt=1.log"
+      ],
+      "observed": {
+        "dag_paused": false,
+        "dag_schedule": "0 6 * * * Asia/Bangkok",
+        "latest_run_state": "success",
+        "latest_scheduled_run": "scheduled__2026-11-07T23:00:00+00:00",
+        "source_pull_total": 9,
+        "successful_source_pulls": 9
+      },
+      "scope": "quant_data_pipeline scheduler",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "cause": "At 2026-11-08 10:43 ET, US equity venues were closed and OANDA's Sunday FX/metal session had not reopened. This explains why no additional Sunday completed bar was due at check time; it does not explain the earlier TradingView label discrepancy.",
+      "evidence": [
+        "https://www.nyse.com/publicdocs/nyse/ICE_NYSE_2026_Yearly_Trading_Calendar.pdf",
+        "https://www.oanda.com/uk-en/trading/hours-of-operation/"
+      ],
+      "observed": {
+        "check_time_bangkok": "2026-11-08T22:43:35+07:00",
+        "check_time_et": "2026-11-08T10:43:35-05:00",
+        "expected_new_us_equity_session": false,
+        "oanda_sunday_session_open_at_check": false
+      },
+      "scope": "Sunday session timing at check",
+      "status": "NOT_APPLICABLE"
+    },
+    {
+      "cause": "Stored ingested_at is a fetcher wall-clock value copied into source rows. PostgreSQL commit timestamps and durable per-attempt history are not exposed to the freshness reader.",
+      "evidence": [
+        "src/quant/data/sources/yfinance_fetch.py",
+        "src/quant/data/sources/tradingview_fetch.py",
+        "src/quant/eda/multi_asset_warehouse.py"
+      ],
+      "observed": {
+        "database_commit_at": null,
+        "latest_row_ingested_at_utc": "2026-11-07T23:12:00.676808+00:00",
+        "verified_bar_complete_at": null,
+        "verified_provider_available_at": null
+      },
+      "scope": "last attempt, source availability, and PostgreSQL commit clocks",
+      "status": "UNKNOWN"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "summary": "The scheduler and connectors were active. A confirmed cleaner cutoff dropped three yfinance Nov 6 rows. The TradingView XAU/XAG Nov 5 source labels remain unexplained because bar timestamp semantics are unauthenticated."
+}

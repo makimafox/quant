@@ -1,0 +1,22 @@
+{
+  "artifact_recommendation": "For the next run, record each scenario\u2019s exact command/test node, input/output hashes, observed result, exit status and evidence path.",
+  "blockers": [
+    "Causal validator is outside registry execution path; no mutation matrix or manifest-bound causal trace.",
+    "No Phase36 end-to-end causal replay or independent row-level numerical recomputation was performed.",
+    "No Gate D crash/restart, retry, concurrency, recovery or fault-injection scenarios were run.",
+    "record_run_review accepts caller-supplied manifest digest without checking the actual run-directory manifest.",
+    "Local reviewer identity is unauthenticated."
+  ],
+  "identity_assurance": "LOCAL_IDENTITY_UNVERIFIED",
+  "review_scope": "Independent skeptical review of current Phase36 evidence bundle, source change, and regression assertion; no production data, PostgreSQL, market labels, or ledgers accessed.",
+  "reviewed_repair": "Archive decision digest now must equal the latest passing run-review digest; test covers wrong digest rejection, matching digest acceptance, and duplicate archive rejection.",
+  "reviewer_identity": "/root/phase36_exec_reliability_governance",
+  "status": "FAIL",
+  "verdict": "Phase36 acceptance is not established; this reflects missing required evidence, not evidence of historical corruption.",
+  "verification": {
+    "all_listed_size_sha256_verified": true,
+    "manifest_artifact_count": 9,
+    "meaning": "Artifact integrity only; not proof of behavioral correctness or score validity.",
+    "unlisted_files": false
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "acquisition": "sealed bar collection scaffold exists; provider/session identity not authenticated/configured here",
+  "classification": "CODE_PRESENCE_AUDIT_NOT_DEPLOYMENT_PROOF",
+  "evidence_files": {
+    "append_only_forecast_ledger": {
+      "exists": true,
+      "path": "src/quant/eda/forecast_ledger.py"
+    },
+    "bar_ledger": {
+      "exists": true,
+      "path": "src/quant/eda/acquisition/ledger.py"
+    },
+    "feature_registry": {
+      "exists": true,
+      "path": "src/quant/eda/features/registry.py"
+    },
+    "forward_reader": {
+      "exists": true,
+      "path": "src/quant/eda/forward_warehouse.py"
+    },
+    "forward_workflow": {
+      "exists": true,
+      "path": "src/quant/eda/forward_workflow.py"
+    },
+    "sealed_bar_collection": {
+      "exists": true,
+      "path": "src/quant/eda/acquisition/sealed_collector.py"
+    },
+    "training": {
+      "exists": true,
+      "path": "src/quant/models/offline_volatility_training.py"
+    },
+    "training_orchestration": {
+      "exists": true,
+      "path": "src/quant/models/baseline.py"
+    },
+    "walk_forward": {
+      "exists": true,
+      "path": "src/quant/models/evaluation.py"
+    }
+  },
+  "inference": "artifact/scaffold only; no deployed endpoint found in cited code paths",
+  "limitations": [
+    "file presence does not prove running service",
+    "PIT/source availability not verified",
+    "no Phase23 model fit or forecast commitment"
+  ],
+  "model_registry": "no persistent model registry found; feature registry is not a model registry",
+  "prospective_logging": "Phase21 orchestration is XAUUSD-specific; generic append-only base exists",
+  "training": "bounded offline primitives implemented; not run by Phase23",
+  "tuning": "offline fold-local tuning helpers exist; caller supplies data/splits",
+  "walk_forward": "chronological/purged validation helpers exist; research workflow, not service"
+}

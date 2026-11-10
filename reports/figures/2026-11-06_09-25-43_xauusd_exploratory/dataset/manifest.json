@@ -1,0 +1,76 @@
+{
+  "artifacts": {
+    "X.csv": {
+      "bytes": 730917,
+      "sha256": "a8cf414119de21b18e1d8c914d93b83f93828b99dc731614926dcb1511a06c3e"
+    },
+    "contract.json": {
+      "bytes": 45159,
+      "sha256": "c663bbe4d8031bf599803e8ad50125bbeb02502c92a4f50026dd4378e99b5243"
+    },
+    "development_split.json": {
+      "bytes": 97579,
+      "sha256": "889b0d03859645c18728dae10b121c58001275a664a8519a7cde8aef9360260d"
+    },
+    "metadata.csv": {
+      "bytes": 377901,
+      "sha256": "7e91a4fdd4bf3a02674e6c09f850e5066213bd83df120d4a51a08c7d672e69ab"
+    },
+    "readiness.json": {
+      "bytes": 427,
+      "sha256": "e698d9cfb24017e8697d0a8ed670904cf32cff975347b8cc82643f67df2b195b"
+    },
+    "y.csv": {
+      "bytes": 55921,
+      "sha256": "8203c90c5bc721669c60c05827ce9d901836a93cb8164077877e9e949fed4d44"
+    }
+  },
+  "contract_version": "1.5.0",
+  "feature_registry_catalog_sha256": "53711fce6204888c399199f005bf22b79147a6c2007393bc133735efbacc65e2",
+  "feature_registry_version": "1.3.0",
+  "mode": "exploratory_unverified",
+  "provenance": {
+    "evidence": {
+      "candidate_features": [
+        "log_return_1",
+        "log_return_5",
+        "momentum_20",
+        "sma_gap_20",
+        "realized_volatility_20",
+        "downside_semivolatility_20",
+        "drawdown_20",
+        "return_skew_60",
+        "return_excess_kurtosis_60",
+        "absolute_return_q95_60",
+        "return_autocorrelation_1_60",
+        "variance_ratio_5_60",
+        "return_zscore_20",
+        "volatility_regime_ratio_20_60"
+      ],
+      "classification": "EXPLORATORY_UNVERIFIED_SOURCE_CLOCKS",
+      "config_version": "xauusd_exploratory_v1",
+      "excluded_clock_fields": [
+        "decision_time",
+        "feature_available_at",
+        "bar_completed_at",
+        "available_at"
+      ],
+      "exported_rows": 2516,
+      "feature_registry_version": "1.3.0",
+      "input_rows_for_asset": 2581,
+      "instrument_label": "XAUUSD",
+      "observation_label_column": "trade_date; not asserted to be event close or decision time",
+      "run_id": "2026-11-06_09-25-43_xauusd_exploratory",
+      "source_file_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+      "source_label": "tradingview",
+      "source_pit_status": "BLOCKED",
+      "target_formula": "log(close[t+1] / close[t])",
+      "target_horizon_observations": 1,
+      "target_unavailable_rows_excluded": 1,
+      "warmup_rows_excluded": 64
+    },
+    "limitation": "Provenance fields are descriptive metadata and do not authenticate a source or grant PIT eligibility.",
+    "schema_version": "1.0.0",
+    "status": "SUPPLIED_UNVERIFIED"
+  }
+}

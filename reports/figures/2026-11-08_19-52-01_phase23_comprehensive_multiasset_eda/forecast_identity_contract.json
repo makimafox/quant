@@ -1,0 +1,127 @@
+{
+  "clock_trust": "explicit UTC required; database ledger commit time unavailable; application read/create/commit clocks are untrusted claims",
+  "dry_run_uses_synthetic_fixture": true,
+  "identity_fields": [
+    "source",
+    "canonical_symbol",
+    "provider_stream",
+    "instrument_type",
+    "frequency",
+    "calendar_session",
+    "currency_return_convention",
+    "protocol_id",
+    "protocol_version",
+    "protocol_sha256",
+    "information_cutoff_utc",
+    "origin_key",
+    "horizon",
+    "target_definition",
+    "target_units",
+    "model_id",
+    "model_version",
+    "model_code_sha256",
+    "model_config_sha256",
+    "model_state_sha256",
+    "input_snapshot_sha256"
+  ],
+  "phase21_database_mutated": false,
+  "phase21_immutable": true,
+  "recorded_clock_fields": [
+    "observed_read_at_utc",
+    "created_at_utc",
+    "committed_at_utc"
+  ],
+  "retry_collision_policy": "same complete identity yields the same key; changes to source, asset/provider, instrument type, frequency/session, currency/convention, protocol/cutoff/origin, horizon/target units, model version/hash, or input snapshot must produce a distinct key; conflicting payload under same key fails closed",
+  "schema_version": "2.0.0-draft",
+  "status": "DESIGN_ONLY_NOT_IMPLEMENTED",
+  "synthetic_contract_proof": {
+    "all_variants_distinct": true,
+    "same_identity_retry_stable": true,
+    "variants_tested": [
+      {
+        "field": "source",
+        "key_differs": true
+      },
+      {
+        "field": "canonical_symbol",
+        "key_differs": true
+      },
+      {
+        "field": "provider_stream",
+        "key_differs": true
+      },
+      {
+        "field": "instrument_type",
+        "key_differs": true
+      },
+      {
+        "field": "frequency",
+        "key_differs": true
+      },
+      {
+        "field": "calendar_session",
+        "key_differs": true
+      },
+      {
+        "field": "currency_return_convention",
+        "key_differs": true
+      },
+      {
+        "field": "protocol_id",
+        "key_differs": true
+      },
+      {
+        "field": "protocol_version",
+        "key_differs": true
+      },
+      {
+        "field": "protocol_sha256",
+        "key_differs": true
+      },
+      {
+        "field": "information_cutoff_utc",
+        "key_differs": true
+      },
+      {
+        "field": "origin_key",
+        "key_differs": true
+      },
+      {
+        "field": "horizon",
+        "key_differs": true
+      },
+      {
+        "field": "target_definition",
+        "key_differs": true
+      },
+      {
+        "field": "target_units",
+        "key_differs": true
+      },
+      {
+        "field": "model_id",
+        "key_differs": true
+      },
+      {
+        "field": "model_version",
+        "key_differs": true
+      },
+      {
+        "field": "model_code_sha256",
+        "key_differs": true
+      },
+      {
+        "field": "model_config_sha256",
+        "key_differs": true
+      },
+      {
+        "field": "model_state_sha256",
+        "key_differs": true
+      },
+      {
+        "field": "input_snapshot_sha256",
+        "key_differs": true
+      }
+    ]
+  }
+}

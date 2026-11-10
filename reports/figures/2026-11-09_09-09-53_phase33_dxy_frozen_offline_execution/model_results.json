@@ -1,0 +1,644 @@
+{
+  "schema_version": 1,
+  "classification": "UNVERIFIED_EXPLORATORY_REAL_DEVELOPMENT_SAMPLE",
+  "source_symbol": "DX-Y.NYB",
+  "source_row_count": 2514,
+  "source_date_range": [
+    "2016-11-07",
+    "2026-11-05"
+  ],
+  "source_fingerprint": {
+    "row_count": 2514,
+    "first_date": "2016-11-07",
+    "last_date": "2026-11-05",
+    "date_key_sha256": "23a35c2312b96c1e94e9e26b1cd548fb12cb53df7401c0140ba5cd971c93a152",
+    "ordered_close_sha256": "32cda574bf34af05026e2318e423acf863452672c39281c74d9013d13a20f482"
+  },
+  "protocol_bundle_digest_sha256": "06dc10aebe616b05de107130da9c3ded46e11d79f76598d958cc1adf1c4f38d2",
+  "feature_panel_sha256": "16157cb3dd2821a2ee07ac355900427a6d3deb87983eecf127b31cf964b37d9d",
+  "target_sha256_by_horizon": {
+    "1": "834e8909eb4559deff95e073fe3df83ef97f3aeeebefd605c079c0baa70af307",
+    "5": "8caaa8aa6e5a86dc93d5a871c558715ad5e6f25de6721d55f23f56668f8360e6",
+    "20": "e91a3cedbfd78038ef4eefe49bff812e1c173dc83611b9053f46d345668b8fcf"
+  },
+  "horizons": {
+    "1": {
+      "horizon": 1,
+      "matched_oof_origins": 1246,
+      "folds": [
+        {
+          "horizon": 1,
+          "outer_fold": 1,
+          "train_origins": 1245,
+          "validation_origins": 423,
+          "chosen_alpha": 100.0,
+          "chosen_inner_pooled_qlike": -8.258388364460217,
+          "inner_qlike_by_alpha": {
+            "0.01": -8.04231463145807,
+            "0.1": -8.042663418006098,
+            "1.0": -8.046120904156115,
+            "10.0": -8.077960996372664,
+            "100.0": -8.258388364460217
+          },
+          "transform_fit_rows": 1245,
+          "imputer_statistics_train_only": [
+            4.975544778062451e-06,
+            1.0823450771107367e-05,
+            1.1965710089959443e-05,
+            1.5526354701935033e-05
+          ],
+          "scaler_mean_train_only": [
+            1.3613064959176852e-05,
+            1.362100523032814e-05,
+            1.3623314941595786e-05,
+            1.7285574509981825e-05
+          ],
+          "scaler_scale_train_only": [
+            2.3974478465351108e-05,
+            1.4845874569200754e-05,
+            1.1261821100215922e-05,
+            1.2242309291886777e-05
+          ],
+          "ridge_coefficients_standardized": [
+            0.08299296958790979,
+            0.022816348018373945,
+            0.08731298102100073,
+            0.17691571463432693
+          ],
+          "ridge_intercept": -12.641172858308806,
+          "ridge_qlike": -6.6951507370657515,
+          "ewma_qlike": -9.510957534873212,
+          "mean_paired_delta_ridge_minus_ewma": 2.815806797807461,
+          "ridge_forecast_min": 2.5827887210203806e-06,
+          "ridge_forecast_max": 0.00014721257231473808,
+          "ewma_forecast_min": 9.090954530574076e-06,
+          "ewma_forecast_max": 0.00010475451593469824,
+          "origin_first": "2021-11-19",
+          "origin_last": "2023-07-28",
+          "target_end_first": "2021-11-22",
+          "target_end_last": "2023-07-31",
+          "warnings": []
+        },
+        {
+          "horizon": 1,
+          "outer_fold": 2,
+          "train_origins": 1668,
+          "validation_origins": 424,
+          "chosen_alpha": 0.01,
+          "chosen_inner_pooled_qlike": -7.535098909524215,
+          "inner_qlike_by_alpha": {
+            "0.01": -7.535098909524215,
+            "0.1": -7.535045810428231,
+            "1.0": -7.534517149087455,
+            "10.0": -7.5294726996306105,
+            "100.0": -7.4948397366732715
+          },
+          "transform_fit_rows": 1668,
+          "imputer_statistics_train_only": [
+            6.035226486926674e-06,
+            1.241193240110704e-05,
+            1.3189789430182384e-05,
+            1.7160568377530695e-05
+          ],
+          "scaler_mean_train_only": [
+            1.747247933901713e-05,
+            1.7484471589492714e-05,
+            1.7469137445989657e-05,
+            2.2172861599136167e-05
+          ],
+          "scaler_scale_train_only": [
+            3.265914017817077e-05,
+            1.967675198625428e-05,
+            1.4959594147153945e-05,
+            1.868361637218628e-05
+          ],
+          "ridge_coefficients_standardized": [
+            0.008187568311852236,
+            -0.058785509183626634,
+            0.32076683608655326,
+            0.11259656148926568
+          ],
+          "ridge_intercept": -12.490147481003296,
+          "ridge_qlike": -8.26561358302261,
+          "ewma_qlike": -10.012697409784838,
+          "mean_paired_delta_ridge_minus_ewma": 1.747083826762228,
+          "ridge_forecast_min": 2.6862470473122103e-06,
+          "ridge_forecast_max": 6.930177428803413e-06,
+          "ewma_forecast_min": 6.782307495129378e-06,
+          "ewma_forecast_max": 3.936942341646926e-05,
+          "origin_first": "2023-07-31",
+          "origin_last": "2025-04-04",
+          "target_end_first": "2023-08-01",
+          "target_end_last": "2025-04-07",
+          "warnings": []
+        },
+        {
+          "horizon": 1,
+          "outer_fold": 3,
+          "train_origins": 2092,
+          "validation_origins": 399,
+          "chosen_alpha": 0.1,
+          "chosen_inner_pooled_qlike": -7.500705791884926,
+          "inner_qlike_by_alpha": {
+            "0.01": -7.500705408098772,
+            "0.1": -7.500705791884926,
+            "1.0": -7.500702892634209,
+            "10.0": -7.5001301447097335,
+            "100.0": -7.479588517926867
+          },
+          "transform_fit_rows": 2092,
+          "imputer_statistics_train_only": [
+            5.993229642228683e-06,
+            1.2247228930917012e-05,
+            1.3161659536605822e-05,
+            1.7434784513863414e-05
+          ],
+          "scaler_mean_train_only": [
+            1.6989667226222057e-05,
+            1.7001205827925188e-05,
+            1.7045921726351416e-05,
+            2.248218151293002e-05
+          ],
+          "scaler_scale_train_only": [
+            3.180219963140772e-05,
+            1.8549204890332953e-05,
+            1.3729498677628407e-05,
+            1.7889025574303374e-05
+          ],
+          "ridge_coefficients_standardized": [
+            0.005822957076928926,
+            -0.08920912126857089,
+            0.30751968472569924,
+            0.12296861155227083
+          ],
+          "ridge_intercept": -12.531163848337055,
+          "ridge_qlike": -8.539791109316567,
+          "ewma_qlike": -10.181051006548039,
+          "mean_paired_delta_ridge_minus_ewma": 1.6412598972314725,
+          "ridge_forecast_min": 2.487111749698968e-06,
+          "ridge_forecast_max": 1.9794064252458772e-05,
+          "ewma_forecast_min": 4.73618139708833e-06,
+          "ewma_forecast_max": 5.687007734498593e-05,
+          "origin_first": "2025-04-07",
+          "origin_last": "2026-11-04",
+          "target_end_first": "2025-04-08",
+          "target_end_last": "2026-11-05",
+          "warnings": []
+        }
+      ],
+      "pooled_ridge_qlike": -7.820261295022239,
+      "pooled_ewma_qlike": -9.896274551053619,
+      "mean_paired_delta": 2.076013256031379,
+      "median_paired_delta": -0.14241831693715312,
+      "sd_paired_delta": 6.218673729124852,
+      "bootstrap": {
+        "replicates": 10000,
+        "seed": 2701,
+        "generator": "numpy.random.default_rng",
+        "rng_stream": "one generator shared across horizons in [1,5,20] order and folds [1,2,3] order",
+        "block_lengths_by_fold": [
+          8,
+          8,
+          8
+        ],
+        "fold_sizes": [
+          423,
+          424,
+          399
+        ],
+        "blocks_per_replicate_by_fold": [
+          53,
+          53,
+          50
+        ],
+        "circular_wrap": true,
+        "trim_to_fold_n": true,
+        "fold_weighted": true,
+        "upper_quantile": 0.9833333333333333,
+        "quantile_method": "linear",
+        "upper_bound": 2.505058181742007,
+        "bootstrap_mean": 2.0772588067597764
+      },
+      "gate_horizon_pass": false
+    },
+    "5": {
+      "horizon": 5,
+      "matched_oof_origins": 1244,
+      "folds": [
+        {
+          "horizon": 5,
+          "outer_fold": 1,
+          "train_origins": 1239,
+          "validation_origins": 422,
+          "chosen_alpha": 100.0,
+          "chosen_inner_pooled_qlike": -8.437467870948163,
+          "inner_qlike_by_alpha": {
+            "0.01": -8.398516169464894,
+            "0.1": -8.39857149189448,
+            "1.0": -8.399120805177004,
+            "10.0": -8.404263229674866,
+            "100.0": -8.437467870948163
+          },
+          "transform_fit_rows": 1239,
+          "imputer_statistics_train_only": [
+            4.946978405688416e-06,
+            1.0774166809213547e-05,
+            1.196319412396544e-05,
+            1.5481664298667127e-05
+          ],
+          "scaler_mean_train_only": [
+            1.356664526616467e-05,
+            1.3584119033148636e-05,
+            1.362411314607559e-05,
+            1.726355291257927e-05
+          ],
+          "scaler_scale_train_only": [
+            2.3927227576829804e-05,
+            1.4866293071674525e-05,
+            1.1288420468779937e-05,
+            1.2266337816052142e-05
+          ],
+          "ridge_coefficients_standardized": [
+            0.009742753685294607,
+            0.13940752510488957,
+            0.007235012775288325,
+            0.1106164187510847
+          ],
+          "ridge_intercept": -9.908075361572818,
+          "ridge_qlike": -7.586099802130658,
+          "ewma_qlike": -7.897144749779131,
+          "mean_paired_delta_ridge_minus_ewma": 0.3110449476484736,
+          "ridge_forecast_min": 4.124785368876721e-05,
+          "ridge_forecast_max": 0.0007849215134209252,
+          "ewma_forecast_min": 4.5454772652870384e-05,
+          "ewma_forecast_max": 0.0005237725796734912,
+          "origin_first": "2021-11-17",
+          "origin_last": "2023-07-25",
+          "target_end_first": "2021-11-24",
+          "target_end_last": "2023-08-01",
+          "warnings": []
+        },
+        {
+          "horizon": 5,
+          "outer_fold": 2,
+          "train_origins": 1661,
+          "validation_origins": 423,
+          "chosen_alpha": 0.01,
+          "chosen_inner_pooled_qlike": -8.060071235574584,
+          "inner_qlike_by_alpha": {
+            "0.01": -8.060071235574584,
+            "0.1": -8.060064050666545,
+            "1.0": -8.059991862310712,
+            "10.0": -8.059257299872806,
+            "100.0": -8.053870071988424
+          },
+          "transform_fit_rows": 1661,
+          "imputer_statistics_train_only": [
+            6.030584333553177e-06,
+            1.2414881501172624e-05,
+            1.31551085450723e-05,
+            1.7153538636123866e-05
+          ],
+          "scaler_mean_train_only": [
+            1.7497943781807207e-05,
+            1.7490529315607482e-05,
+            1.7450461334298956e-05,
+            2.2124038633603183e-05
+          ],
+          "scaler_scale_train_only": [
+            3.271646153814585e-05,
+            1.9707054112570347e-05,
+            1.4988282103778642e-05,
+            1.8707766402960215e-05
+          ],
+          "ridge_coefficients_standardized": [
+            -0.011541891619181186,
+            0.12663607618227815,
+            0.05236525886830332,
+            0.2205642731913251
+          ],
+          "ridge_intercept": -9.722453648582167,
+          "ridge_qlike": -8.423867938328154,
+          "ewma_qlike": -8.42668572867755,
+          "mean_paired_delta_ridge_minus_ewma": 0.002817790349394489,
+          "ridge_forecast_min": 4.409655315166876e-05,
+          "ridge_forecast_max": 0.00014753017808593992,
+          "ewma_forecast_min": 3.391153747564689e-05,
+          "ewma_forecast_max": 0.0001968471170823463,
+          "origin_first": "2023-07-26",
+          "origin_last": "2025-03-31",
+          "target_end_first": "2023-08-02",
+          "target_end_last": "2025-04-07",
+          "warnings": []
+        },
+        {
+          "horizon": 5,
+          "outer_fold": 3,
+          "train_origins": 2084,
+          "validation_origins": 399,
+          "chosen_alpha": 0.01,
+          "chosen_inner_pooled_qlike": -8.019478380894853,
+          "inner_qlike_by_alpha": {
+            "0.01": -8.019478380894853,
+            "0.1": -8.019470820377379,
+            "1.0": -8.019395417247324,
+            "10.0": -8.018670464212997,
+            "100.0": -8.014127855485603
+          },
+          "transform_fit_rows": 2084,
+          "imputer_statistics_train_only": [
+            5.9985341693035495e-06,
+            1.2282676399963894e-05,
+            1.313721742030423e-05,
+            1.7357075353685453e-05
+          ],
+          "scaler_mean_train_only": [
+            1.7026726406829344e-05,
+            1.703850297963862e-05,
+            1.7016354805501895e-05,
+            2.235015830300865e-05
+          ],
+          "scaler_scale_train_only": [
+            3.18534744332691e-05,
+            1.8574884960850723e-05,
+            1.3745527582935106e-05,
+            1.7795579592523306e-05
+          ],
+          "ridge_coefficients_standardized": [
+            -0.01248923039201788,
+            0.08047465637463327,
+            0.16433379648533658,
+            0.11006213157033155
+          ],
+          "ridge_intercept": -9.739420882349195,
+          "ridge_qlike": -8.520520582419739,
+          "ewma_qlike": -8.52710734589214,
+          "mean_paired_delta_ridge_minus_ewma": 0.006586763472403629,
+          "ridge_forecast_min": 4.2621941197244454e-05,
+          "ridge_forecast_max": 0.00023519944768295948,
+          "ewma_forecast_min": 2.368090698544165e-05,
+          "ewma_forecast_max": 0.00028435038672492964,
+          "origin_first": "2025-04-01",
+          "origin_last": "2026-10-29",
+          "target_end_first": "2025-04-08",
+          "target_end_last": "2026-11-05",
+          "warnings": []
+        }
+      ],
+      "pooled_ridge_qlike": -8.17067360675034,
+      "pooled_ewma_qlike": -8.279259629138554,
+      "mean_paired_delta": 0.10858602238821445,
+      "median_paired_delta": 0.0008399098479454636,
+      "sd_paired_delta": 0.559311840082409,
+      "bootstrap": {
+        "replicates": 10000,
+        "seed": 2701,
+        "generator": "numpy.random.default_rng",
+        "rng_stream": "one generator shared across horizons in [1,5,20] order and folds [1,2,3] order",
+        "block_lengths_by_fold": [
+          8,
+          8,
+          8
+        ],
+        "fold_sizes": [
+          422,
+          423,
+          399
+        ],
+        "blocks_per_replicate_by_fold": [
+          53,
+          53,
+          50
+        ],
+        "circular_wrap": true,
+        "trim_to_fold_n": true,
+        "fold_weighted": true,
+        "upper_quantile": 0.9833333333333333,
+        "quantile_method": "linear",
+        "upper_bound": 0.17519450904068326,
+        "bootstrap_mean": 0.10861791282086199
+      },
+      "gate_horizon_pass": false
+    },
+    "20": {
+      "horizon": 20,
+      "matched_oof_origins": 1237,
+      "folds": [
+        {
+          "horizon": 20,
+          "outer_fold": 1,
+          "train_origins": 1216,
+          "validation_origins": 420,
+          "chosen_alpha": 100.0,
+          "chosen_inner_pooled_qlike": -7.06750533828254,
+          "inner_qlike_by_alpha": {
+            "0.01": -7.051530214029737,
+            "0.1": -7.051553787720977,
+            "1.0": -7.051787258582772,
+            "10.0": -7.053930754589801,
+            "100.0": -7.06750533828254
+          },
+          "transform_fit_rows": 1216,
+          "imputer_statistics_train_only": [
+            4.9612615918754335e-06,
+            1.093193118294894e-05,
+            1.2032401414275869e-05,
+            1.5698456487673594e-05
+          ],
+          "scaler_mean_train_only": [
+            1.3648513243259489e-05,
+            1.367102416006766e-05,
+            1.373510777116624e-05,
+            1.739036382623996e-05
+          ],
+          "scaler_scale_train_only": [
+            2.4059062654496864e-05,
+            1.4961140475457524e-05,
+            1.1363865193406749e-05,
+            1.233834007873654e-05
+          ],
+          "ridge_coefficients_standardized": [
+            0.02595756203030541,
+            0.10921823901471811,
+            -0.02523607603561876,
+            0.08473085870122807
+          ],
+          "ridge_intercept": -8.375915167925315,
+          "ridge_qlike": -6.210554705507359,
+          "ewma_qlike": -6.4921268393171125,
+          "mean_paired_delta_ridge_minus_ewma": 0.28157213380975393,
+          "ridge_forecast_min": 0.00020031639062159757,
+          "ridge_forecast_max": 0.0021849575217047605,
+          "ewma_forecast_min": 0.00018181909061148154,
+          "ewma_forecast_max": 0.002095090318693965,
+          "origin_first": "2021-11-05",
+          "origin_last": "2023-07-11",
+          "target_end_first": "2021-12-06",
+          "target_end_last": "2023-08-08",
+          "warnings": []
+        },
+        {
+          "horizon": 20,
+          "outer_fold": 2,
+          "train_origins": 1636,
+          "validation_origins": 421,
+          "chosen_alpha": 0.01,
+          "chosen_inner_pooled_qlike": -6.693481585731055,
+          "inner_qlike_by_alpha": {
+            "0.01": -6.693481585731055,
+            "0.1": -6.693471773879955,
+            "1.0": -6.693373724838251,
+            "10.0": -6.692421693840338,
+            "100.0": -6.686945716278853
+          },
+          "transform_fit_rows": 1636,
+          "imputer_statistics_train_only": [
+            6.022043159922482e-06,
+            1.2331978501338937e-05,
+            1.3038975330934773e-05,
+            1.700705755353465e-05
+          ],
+          "scaler_mean_train_only": [
+            1.7439779237252253e-05,
+            1.743775774995698e-05,
+            1.7468229086854958e-05,
+            2.2123314337838112e-05
+          ],
+          "scaler_scale_train_only": [
+            3.2715791267254695e-05,
+            1.9791596441143044e-05,
+            1.5094611204282164e-05,
+            1.8837555411759796e-05
+          ],
+          "ridge_coefficients_standardized": [
+            0.01860047500164367,
+            0.11094466676460223,
+            0.029719791136406146,
+            0.20019120012219654
+          ],
+          "ridge_intercept": -8.184127404753976,
+          "ridge_qlike": -7.082244672431768,
+          "ewma_qlike": -7.057630709524353,
+          "mean_paired_delta_ridge_minus_ewma": -0.02461396290741528,
+          "ridge_forecast_min": 0.00021333220187223572,
+          "ridge_forecast_max": 0.0007005777360000715,
+          "ewma_forecast_min": 0.00013564614990258756,
+          "ewma_forecast_max": 0.0007873884683293852,
+          "origin_first": "2023-07-12",
+          "origin_last": "2025-03-13",
+          "target_end_first": "2023-08-09",
+          "target_end_last": "2025-04-10",
+          "warnings": []
+        },
+        {
+          "horizon": 20,
+          "outer_fold": 3,
+          "train_origins": 2057,
+          "validation_origins": 396,
+          "chosen_alpha": 0.01,
+          "chosen_inner_pooled_qlike": -6.663094672033305,
+          "inner_qlike_by_alpha": {
+            "0.01": -6.663094672033305,
+            "0.1": -6.663084539043364,
+            "1.0": -6.662983800102279,
+            "10.0": -6.6620412733006065,
+            "100.0": -6.65702004561626
+          },
+          "transform_fit_rows": 2057,
+          "imputer_statistics_train_only": [
+            5.996617984889475e-06,
+            1.2207711615429647e-05,
+            1.2993787909316308e-05,
+            1.727016541449318e-05
+          ],
+          "scaler_mean_train_only": [
+            1.6893876195802503e-05,
+            1.690506821419787e-05,
+            1.689125250380186e-05,
+            2.2110051631259872e-05
+          ],
+          "scaler_scale_train_only": [
+            3.150230185615118e-05,
+            1.8459809364711208e-05,
+            1.3775971493157751e-05,
+            1.7697212641665286e-05
+          ],
+          "ridge_coefficients_standardized": [
+            0.01484936433702876,
+            0.0934648996786999,
+            0.11140782809774405,
+            0.10128108760300555
+          ],
+          "ridge_intercept": -8.185496309810878,
+          "ridge_qlike": -7.11334379687274,
+          "ewma_qlike": -7.077702147149427,
+          "mean_paired_delta_ridge_minus_ewma": -0.03564164972331323,
+          "ridge_forecast_min": 0.00020961090125961638,
+          "ridge_forecast_max": 0.0010545745281995288,
+          "ewma_forecast_min": 9.47236279417666e-05,
+          "ewma_forecast_max": 0.0011374015468997186,
+          "origin_first": "2025-03-14",
+          "origin_last": "2026-10-08",
+          "target_end_first": "2025-04-11",
+          "target_end_last": "2026-11-05",
+          "warnings": []
+        }
+      ],
+      "pooled_ridge_qlike": -6.7962345407990865,
+      "pooled_ewma_qlike": -6.872050001207852,
+      "mean_paired_delta": 0.0758154604087654,
+      "median_paired_delta": 0.004335203099182117,
+      "sd_paired_delta": 0.3808887653034816,
+      "bootstrap": {
+        "replicates": 10000,
+        "seed": 2701,
+        "generator": "numpy.random.default_rng",
+        "rng_stream": "one generator shared across horizons in [1,5,20] order and folds [1,2,3] order",
+        "block_lengths_by_fold": [
+          20,
+          20,
+          20
+        ],
+        "fold_sizes": [
+          420,
+          421,
+          396
+        ],
+        "blocks_per_replicate_by_fold": [
+          21,
+          22,
+          20
+        ],
+        "circular_wrap": true,
+        "trim_to_fold_n": true,
+        "fold_weighted": true,
+        "upper_quantile": 0.9833333333333333,
+        "quantile_method": "linear",
+        "upper_bound": 0.15041506679369546,
+        "bootstrap_mean": 0.0752493508410495
+      },
+      "gate_horizon_pass": false
+    }
+  },
+  "fit_counts": {
+    "ridge_total": 99,
+    "ridge_inner": 90,
+    "ridge_outer": 9,
+    "ewma_fit": 0
+  },
+  "paired_rows": 3727,
+  "row_qlike_values": 7454,
+  "models": [
+    "ridge",
+    "ewma_0.94"
+  ],
+  "no_adaptive_changes": true,
+  "gate_pass_all_horizons": false,
+  "gate_decision": "PENDING_INDEPENDENT_GATE_F",
+  "interpretation_limits": [
+    "Date labels are not authenticated availability clocks.",
+    "DXY history is previously inspected development data, not an untouched holdout.",
+    "Provider instrument/product identity remains unverified.",
+    "Bootstrap stream order and quantile implementation are concrete Phase33 realization details; exact protocol-level replicate equality was not frozen in Phase32."
+  ]
+}

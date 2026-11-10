@@ -1,0 +1,309 @@
+{
+  "inner_amendment_A1": "For each outer validation start b_j, inner parent M=b_j-h (outer train after its h-row purge). Set c1=floor(.60*M), c2=floor(.80*M). Inner 1 train [0,c1-h), purge [c1-h,c1), validation [c1,c2); inner 2 train [0,c2-h), purge [c2-h,c2), validation [c2,M). Thus all inner labels end before outer validation origins.",
+  "inner_date_ranges_from_metadata_only": true,
+  "metadata_snapshot": "777:777:",
+  "no_targets_or_labels_constructed": true,
+  "origin_grid": "Eligible origin indices 0..N_h-1 map to source row indices 20..2512-h. N_h=2513-20-h. Date labels establish ordering only.",
+  "outer_cut_rule": "b1=floor(.50*N_h), b2=floor(.67*N_h), b3=floor(.84*N_h), b4=N_h; folds validate [b_j,b_{j+1}) with expanding train prefix [0,b_j-h) and purge [b_j-h,b_j).",
+  "outer_date_ranges_from_metadata_only": true,
+  "outer_inner_folds": [
+    {
+      "eligible_origins": 2492,
+      "horizon_native_observations": 1,
+      "outer_folds": [
+        {
+          "fold": 1,
+          "inner_folds": [
+            {
+              "fold": 1,
+              "purge_date_range": "2019-11-22",
+              "purge_origins": 1,
+              "train_date_range": "2016-12-06..2019-11-21",
+              "train_origins": 746,
+              "validation_date_range": "2019-11-25..2020-11-18",
+              "validation_origins": 249,
+              "validation_target_endpoint_dates": "2019-11-26..2020-11-19"
+            },
+            {
+              "fold": 2,
+              "purge_date_range": "2020-11-18",
+              "purge_origins": 1,
+              "train_date_range": "2016-12-06..2020-11-17",
+              "train_origins": 995,
+              "validation_date_range": "2020-11-19..2021-11-15",
+              "validation_origins": 249,
+              "validation_target_endpoint_dates": "2020-11-20..2021-11-16"
+            }
+          ],
+          "purge_date_range": "2021-11-16",
+          "train_date_range": "2016-12-06..2021-11-15",
+          "train_origins": 1245,
+          "validation_dates": "2021-11-17..2023-07-26",
+          "validation_origins": 423,
+          "validation_target_endpoint_dates": "2021-11-18..2023-07-27"
+        },
+        {
+          "fold": 2,
+          "inner_folds": [
+            {
+              "fold": 1,
+              "purge_date_range": "2020-11-24",
+              "purge_origins": 1,
+              "train_date_range": "2016-12-06..2020-11-23",
+              "train_origins": 999,
+              "validation_date_range": "2020-11-25..2022-03-24",
+              "validation_origins": 334,
+              "validation_target_endpoint_dates": "2020-11-27..2022-03-25"
+            },
+            {
+              "fold": 2,
+              "purge_date_range": "2022-03-24",
+              "purge_origins": 1,
+              "train_date_range": "2016-12-06..2022-03-23",
+              "train_origins": 1333,
+              "validation_date_range": "2022-03-25..2023-07-25",
+              "validation_origins": 334,
+              "validation_target_endpoint_dates": "2022-03-28..2023-07-26"
+            }
+          ],
+          "purge_date_range": "2023-07-26",
+          "train_date_range": "2016-12-06..2023-07-25",
+          "train_origins": 1668,
+          "validation_dates": "2023-07-27..2025-04-03",
+          "validation_origins": 424,
+          "validation_target_endpoint_dates": "2023-07-28..2025-04-04"
+        },
+        {
+          "fold": 3,
+          "inner_folds": [
+            {
+              "fold": 1,
+              "purge_date_range": "2021-11-30",
+              "purge_origins": 1,
+              "train_date_range": "2016-12-06..2021-11-29",
+              "train_origins": 1254,
+              "validation_date_range": "2021-12-01..2023-08-01",
+              "validation_origins": 418,
+              "validation_target_endpoint_dates": "2021-12-02..2023-08-02"
+            },
+            {
+              "fold": 2,
+              "purge_date_range": "2023-08-01",
+              "purge_origins": 1,
+              "train_date_range": "2016-12-06..2023-07-31",
+              "train_origins": 1672,
+              "validation_date_range": "2023-08-02..2025-04-02",
+              "validation_origins": 419,
+              "validation_target_endpoint_dates": "2023-08-03..2025-04-03"
+            }
+          ],
+          "purge_date_range": "2025-04-03",
+          "train_date_range": "2016-12-06..2025-04-02",
+          "train_origins": 2092,
+          "validation_dates": "2025-04-04..2026-11-04",
+          "validation_origins": 399,
+          "validation_target_endpoint_dates": "2025-04-07..2026-11-05"
+        }
+      ]
+    },
+    {
+      "eligible_origins": 2488,
+      "horizon_native_observations": 5,
+      "outer_folds": [
+        {
+          "fold": 1,
+          "inner_folds": [
+            {
+              "fold": 1,
+              "purge_date_range": "2019-11-12..2019-11-18",
+              "purge_origins": 5,
+              "train_date_range": "2016-12-06..2019-11-11",
+              "train_origins": 738,
+              "validation_date_range": "2019-11-19..2020-11-11",
+              "validation_origins": 248,
+              "validation_target_endpoint_dates": "2019-11-26..2020-11-18"
+            },
+            {
+              "fold": 2,
+              "purge_date_range": "2020-11-05..2020-11-11",
+              "purge_origins": 5,
+              "train_date_range": "2016-12-06..2020-11-04",
+              "train_origins": 986,
+              "validation_date_range": "2020-11-12..2021-11-05",
+              "validation_origins": 248,
+              "validation_target_endpoint_dates": "2020-11-19..2021-11-12"
+            }
+          ],
+          "purge_date_range": "2021-11-08..2021-11-12",
+          "train_date_range": "2016-12-06..2021-11-05",
+          "train_origins": 1239,
+          "validation_dates": "2021-11-15..2023-07-21",
+          "validation_origins": 422,
+          "validation_target_endpoint_dates": "2021-11-22..2023-07-28"
+        },
+        {
+          "fold": 2,
+          "inner_folds": [
+            {
+              "fold": 1,
+              "purge_date_range": "2020-11-12..2020-11-18",
+              "purge_origins": 5,
+              "train_date_range": "2016-12-06..2020-11-11",
+              "train_origins": 991,
+              "validation_date_range": "2020-11-19..2022-03-16",
+              "validation_origins": 332,
+              "validation_target_endpoint_dates": "2020-11-27..2022-03-23"
+            },
+            {
+              "fold": 2,
+              "purge_date_range": "2022-03-10..2022-03-16",
+              "purge_origins": 5,
+              "train_date_range": "2016-12-06..2022-03-09",
+              "train_origins": 1323,
+              "validation_date_range": "2022-03-17..2023-07-14",
+              "validation_origins": 333,
+              "validation_target_endpoint_dates": "2022-03-24..2023-07-21"
+            }
+          ],
+          "purge_date_range": "2023-07-17..2023-07-21",
+          "train_date_range": "2016-12-06..2023-07-14",
+          "train_origins": 1661,
+          "validation_dates": "2023-07-24..2025-03-28",
+          "validation_origins": 423,
+          "validation_target_endpoint_dates": "2023-07-31..2025-04-04"
+        },
+        {
+          "fold": 3,
+          "inner_folds": [
+            {
+              "fold": 1,
+              "purge_date_range": "2021-11-16..2021-11-22",
+              "purge_origins": 5,
+              "train_date_range": "2016-12-06..2021-11-15",
+              "train_origins": 1245,
+              "validation_date_range": "2021-11-23..2023-07-24",
+              "validation_origins": 417,
+              "validation_target_endpoint_dates": "2021-12-01..2023-07-31"
+            },
+            {
+              "fold": 2,
+              "purge_date_range": "2023-07-18..2023-07-24",
+              "purge_origins": 5,
+              "train_date_range": "2016-12-06..2023-07-17",
+              "train_origins": 1662,
+              "validation_date_range": "2023-07-25..2025-03-21",
+              "validation_origins": 417,
+              "validation_target_endpoint_dates": "2023-08-01..2025-03-28"
+            }
+          ],
+          "purge_date_range": "2025-03-24..2025-03-28",
+          "train_date_range": "2016-12-06..2025-03-21",
+          "train_origins": 2084,
+          "validation_dates": "2025-03-31..2026-10-29",
+          "validation_origins": 399,
+          "validation_target_endpoint_dates": "2025-04-07..2026-11-05"
+        }
+      ]
+    },
+    {
+      "eligible_origins": 2473,
+      "horizon_native_observations": 20,
+      "outer_folds": [
+        {
+          "fold": 1,
+          "inner_folds": [
+            {
+              "fold": 1,
+              "purge_date_range": "2019-10-02..2019-10-29",
+              "purge_origins": 20,
+              "train_date_range": "2016-12-06..2019-10-01",
+              "train_origins": 709,
+              "validation_date_range": "2019-10-30..2020-10-15",
+              "validation_origins": 243,
+              "validation_target_endpoint_dates": "2019-11-27..2020-11-12"
+            },
+            {
+              "fold": 2,
+              "purge_date_range": "2020-09-18..2020-10-15",
+              "purge_origins": 20,
+              "train_date_range": "2016-12-06..2020-09-17",
+              "train_origins": 952,
+              "validation_date_range": "2020-10-16..2021-10-05",
+              "validation_origins": 244,
+              "validation_target_endpoint_dates": "2020-11-13..2021-11-02"
+            }
+          ],
+          "purge_date_range": "2021-10-06..2021-11-02",
+          "train_date_range": "2016-12-06..2021-10-05",
+          "train_origins": 1216,
+          "validation_dates": "2021-11-03..2023-07-07",
+          "validation_origins": 420,
+          "validation_target_endpoint_dates": "2021-12-02..2023-08-04"
+        },
+        {
+          "fold": 2,
+          "inner_folds": [
+            {
+              "fold": 1,
+              "purge_date_range": "2020-10-01..2020-10-28",
+              "purge_origins": 20,
+              "train_date_range": "2016-12-06..2020-09-30",
+              "train_origins": 961,
+              "validation_date_range": "2020-10-29..2022-02-15",
+              "validation_origins": 327,
+              "validation_target_endpoint_dates": "2020-11-27..2022-03-16"
+            },
+            {
+              "fold": 2,
+              "purge_date_range": "2022-01-19..2022-02-15",
+              "purge_origins": 20,
+              "train_date_range": "2016-12-06..2022-01-18",
+              "train_origins": 1288,
+              "validation_date_range": "2022-02-16..2023-06-07",
+              "validation_origins": 328,
+              "validation_target_endpoint_dates": "2022-03-17..2023-07-07"
+            }
+          ],
+          "purge_date_range": "2023-06-08..2023-07-07",
+          "train_date_range": "2016-12-06..2023-06-07",
+          "train_origins": 1636,
+          "validation_dates": "2023-07-10..2025-03-12",
+          "validation_origins": 421,
+          "validation_target_endpoint_dates": "2023-08-07..2025-04-09"
+        },
+        {
+          "fold": 3,
+          "inner_folds": [
+            {
+              "fold": 1,
+              "purge_date_range": "2021-10-04..2021-10-29",
+              "purge_origins": 20,
+              "train_date_range": "2016-12-06..2021-10-01",
+              "train_origins": 1214,
+              "validation_date_range": "2021-11-01..2023-06-21",
+              "validation_origins": 411,
+              "validation_target_endpoint_dates": "2021-11-30..2023-07-20"
+            },
+            {
+              "fold": 2,
+              "purge_date_range": "2023-05-23..2023-06-21",
+              "purge_origins": 20,
+              "train_date_range": "2016-12-06..2023-05-22",
+              "train_origins": 1625,
+              "validation_date_range": "2023-06-22..2025-02-11",
+              "validation_origins": 412,
+              "validation_target_endpoint_dates": "2023-07-21..2025-03-12"
+            }
+          ],
+          "purge_date_range": "2025-02-12..2025-03-12",
+          "train_date_range": "2016-12-06..2025-02-11",
+          "train_origins": 2057,
+          "validation_dates": "2025-03-13..2026-10-08",
+          "validation_origins": 396,
+          "validation_target_endpoint_dates": "2025-04-10..2026-11-05"
+        }
+      ]
+    }
+  ],
+  "overlap_rule": "Purge training origins whose target intervals intersect validation target intervals across the boundary; within-validation origin target intervals may overlap and remain. No calendar-day embargo inferred."
+}

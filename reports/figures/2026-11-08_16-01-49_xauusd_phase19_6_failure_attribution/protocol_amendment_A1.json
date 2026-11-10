@@ -1,0 +1,16 @@
+{
+  "amendment": "A1",
+  "calculation": {
+    "input": "trade_date column from the validated existing 2,076-row PostgreSQL snapshot only",
+    "interpretation": "Calendar spacing description only. Do not classify any interval as a missing trading session, closure, holiday, or data defect without an authenticated schedule.",
+    "method": "Compute sorted consecutive date differences in whole calendar days; report count and histogram by gap-day length plus min/median/p95/max. No calendar or external source lookup.",
+    "persistence": "Aggregate counts only; no dates or rows exported."
+  },
+  "decision_effect": "none; descriptive only; cannot alter eligibility or selection.",
+  "error_handling": "If dates are duplicate, unsorted after validation, nonpositive-delta, or count differs from frozen snapshot, stop diagnostics and report integrity failure.",
+  "frozen_at_bangkok": "2026-11-08T16:11:22.529959+07:00",
+  "parent_protocol_sha256": "84656c383e62d3bd3b498e21a874b10622796cf2ed67fb0653055aaeafb67709",
+  "phase": "19.6",
+  "scope": "Add one descriptive source-date spacing summary required by Stage 3. No change to data source, candidate set, hypotheses, targets, folds, thresholds, gates, model configurations, loss calculations, familywise inference, or selection rules.",
+  "status": "FROZEN_BEFORE_NEW_DIAGNOSTICS"
+}

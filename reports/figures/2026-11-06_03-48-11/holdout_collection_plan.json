@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "status": "BLOCKED_NO_SEPARATE_HOLDOUT_SUPPLIED",
+  "development_cutoff": "2026-11-04T00:00:00+00:00",
+  "development_input_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+  "asset": "XAUUSD",
+  "minimum_labeled_external_rows_per_feature": 10,
+  "minimum_development_rows_per_feature": 30,
+  "horizon_native_observations": 20,
+  "minimum_contiguous_external_observations_for_ten_labels": 30,
+  "minimum_observation_rule": "At least ten external origin rows must each have a nonmissing target through t+h; with a contiguous native grid this requires 10+h observations. Recheck actual eligible rows after collection.",
+  "source_requirements": [
+    "Continue the same XAUUSD provider, feed, instrument identifier, and native observation interval as development; record provider symbol/venue and units.",
+    "Retain original provider payload and timestamps; separately record bar close/completion, available_at, ingested_at, completeness, and revision identifiers with timezone offsets.",
+    "Do not substitute another feed or infer availability/finalization from the date label or snapshot ingestion time."
+  ],
+  "provider_capture_guidance": {
+    "oanda_v20": {
+      "applicability": "separate OANDA REST v20 capture only; not evidence that the current TradingView/tvDatafeed file came from this API",
+      "official_documentation": [
+        "https://developer.oanda.com/rest-live-v20/instrument-df/",
+        "https://developer.oanda.com/rest-live-v20/pricing-ep/"
+      ],
+      "preserve_request_fields": [
+        "instrument",
+        "granularity",
+        "price",
+        "smooth",
+        "dailyAlignment",
+        "alignmentTimezone",
+        "weeklyAlignment",
+        "from",
+        "to",
+        "includeFirst"
+      ],
+      "preserve_response_fields": [
+        "instrument",
+        "granularity",
+        "candles[].time",
+        "candles[].complete",
+        "candles[].volume",
+        "candles[].mid",
+        "candles[].bid",
+        "candles[].ask"
+      ],
+      "clock_interpretation": {
+        "candles[].time": "provider-documented candle start time",
+        "candles[].complete": "provider flag that candle end time is not in the future; preserve raw flag",
+        "bar_close_time": "not returned by the cited schema; do not synthesize without a separately validated calendar rule",
+        "available_at": "not returned by the cited schema; record capture/first-observed time separately and do not label it provider publication time"
+      },
+      "equivalence_gate": "Do not append or compare this stream as the legacy TradingView series until instrument, price component, daily alignment, timezone, and value equivalence are independently established."
+    }
+  },
+  "separate_holdout_input": null,
+  "governance_protocol": [
+    "Before collection, freeze and hash this development input, code, horizon, candidate catalog, and scoring configuration.",
+    "Collect only observations strictly later than the recorded development cutoff; preserve the raw append-only capture and its hash.",
+    "Keep the holdout access restricted; do not inspect outcomes, tune candidates, or rerun scoring during collection.",
+    "When sufficient completed observations and source evidence exist, score once with --holdout-input; report skipped rows/features and do not use results to select or reorder features."
+  ],
+  "current_gate": "BLOCKED",
+  "blocking_evidence": "No separate holdout input was supplied to this run; source identity, bar completion/availability, and untouched governance must also be established before the gate can pass."
+}

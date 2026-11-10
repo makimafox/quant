@@ -1,0 +1,39 @@
+{
+  "N_distinct_model_input_columns": 4,
+  "N_feature_definitions": 4,
+  "N_feature_families": 2,
+  "N_horizon_rows": 6,
+  "feature_horizon_rows": [
+    {
+      "feature_family": "return_magnitude_predictor",
+      "horizon_native_observations": 1
+    },
+    {
+      "feature_family": "return_magnitude_predictor",
+      "horizon_native_observations": 5
+    },
+    {
+      "feature_family": "return_magnitude_predictor",
+      "horizon_native_observations": 20
+    },
+    {
+      "feature_family": "variance_state_or_har_summary",
+      "horizon_native_observations": 1
+    },
+    {
+      "feature_family": "variance_state_or_har_summary",
+      "horizon_native_observations": 5
+    },
+    {
+      "feature_family": "variance_state_or_har_summary",
+      "horizon_native_observations": 20
+    }
+  ],
+  "feature_ids": [
+    "squared_return",
+    "realized_variance_5",
+    "realized_variance_20",
+    "volatility_of_variance_20"
+  ],
+  "reconciliation": "The six ready rows in the Phase27 matrix are two feature families crossed with three horizons, not six unique IDs or model input columns. The matrix has no stable row-ID column; the crosswalk records selectors and leaves readiness_row_ids empty."
+}

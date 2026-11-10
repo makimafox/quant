@@ -1,0 +1,47 @@
+{
+  "schema_version": "phase35_independent_review_v1",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "reviewer": "/root/p35_independent_skeptical_review",
+  "reviewer_identity_status": "LOCAL_IDENTITY_UNVERIFIED",
+  "scope": [
+    "synthetic fixture QLIKE recomputation",
+    "source digest verification",
+    "per-run artifact manifest",
+    "registry review and approval separation",
+    "failure gates, tamper quarantine, and synthetic Ridge chronology tests",
+    "scoped preservation review"
+  ],
+  "independent_numeric_check": {
+    "method": "scalar Python math.log(max(prediction, 1e-12)) + target / max(prediction, 1e-12); no production QLIKE helper imported",
+    "rows_checked": 6,
+    "exact_float_matches": 6,
+    "mismatches": 0
+  },
+  "source_hash_check": {
+    "files_checked": [
+      "src/quant/eda/experiments/contracts.py",
+      "src/quant/eda/experiments/registry.py",
+      "src/quant/eda/experiments/synthetic.py",
+      "src/quant/models/offline_volatility_training.py"
+    ],
+    "status": "PASS"
+  },
+  "run_manifest_check": {
+    "status": "PASS",
+    "verified_count": 6,
+    "missing": [],
+    "unexpected": [],
+    "mismatches": [],
+    "symlinks": []
+  },
+  "limitations": [
+    "Local actor IDs and reviewer attribution are not cryptographically authenticated.",
+    "Review certifies synthetic software behavior only, not real-data provenance, point-in-time validity, or empirical performance."
+  ],
+  "code_correction_requested": false,
+  "evidence": {
+    "run_id": "922c8becb796a778fe3e0fdbea6a0b7060069d3ee348c034c1793d1bbf3c8d9c",
+    "plan_sha256": "45aba16bb4a51e376126a20ce9c14ac2ebfeeb271d914926fd352aa0695dc2f3",
+    "run_directory": "reports/figures/2026-11-09_10-52-09_phase35_ml_research_infrastructure/synthetic_example/runs/922c8becb796a778fe3e0fdbea6a0b7060069d3ee348c034c1793d1bbf3c8d9c"
+  }
+}

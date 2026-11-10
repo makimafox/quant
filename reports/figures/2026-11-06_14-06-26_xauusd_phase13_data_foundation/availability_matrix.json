@@ -1,0 +1,672 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "policy": "Local source labels, row hashes, date alignment, ingestion timestamps and panel carry metadata do not authenticate identity, completed bars, availability, revisions, session compatibility or rights.",
+  "predictive_eligibility": "BLOCKED",
+  "schema_version": "1.0.0",
+  "sources": [
+    {
+      "asset_class": "gold",
+      "coverage": {
+        "first_date_label": "2016-11-06",
+        "last_date_label": "2026-11-04"
+      },
+      "cross_asset_alignment": "BLOCKED_UNKNOWN_SESSION_AND_AVAILABILITY",
+      "event_or_session_clock_status": "UNKNOWN_DATE_LABELS_ONLY",
+      "fields": [
+        "trade_date",
+        "symbol",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "price_status",
+        "ohlc_valid",
+        "volume_status",
+        "source",
+        "source_timestamp_th",
+        "ingested_at",
+        "provider_timestamp_raw",
+        "provider_symbol",
+        "source_exchange",
+        "source_interval"
+      ],
+      "file_status": "PRESENT",
+      "missing_evidence": [
+        "authenticated_provider_feed_id",
+        "instrument_specification",
+        "session_calendar",
+        "completed_at",
+        "published_at",
+        "available_at",
+        "revision_policy",
+        "license_evidence",
+        "authenticated provider/product/venue evidence",
+        "rights/redistribution evidence"
+      ],
+      "observed_clock_fields": [
+        "ingested_at"
+      ],
+      "observed_label_gap_diagnostics": {
+        "interpretation": "UNKNOWN_WITHOUT_AUTHENTICATED_SESSION_SCHEDULE",
+        "observed_nonconsecutive_calendar_label_steps": 528
+      },
+      "ohlc_fields_present": true,
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "predictive_eligibility": "BLOCKED",
+      "provider_label": "tradingview",
+      "provider_symbol_label": "OANDA:XAUUSD",
+      "raw_source": {
+        "bytes": 1050902,
+        "fields": [
+          "timestamp",
+          "open",
+          "high",
+          "low",
+          "close",
+          "adj_close",
+          "volume",
+          "dividends",
+          "stock_splits",
+          "timestamp_utc",
+          "date",
+          "symbol",
+          "source",
+          "ingested_at",
+          "provider_timestamp_raw",
+          "provider_symbol",
+          "source_exchange",
+          "source_interval"
+        ],
+        "path": "src/quant/data/raw/XAUUSD_raw.csv",
+        "provider_labels": {
+          "provider_symbol": [
+            "OANDA:XAUUSD"
+          ],
+          "source": [
+            "tradingview"
+          ],
+          "source_exchange": [
+            "OANDA"
+          ],
+          "source_interval": [
+            "1d"
+          ]
+        },
+        "rows": 5000,
+        "sha256": "6def59d1bead5c510ae12b548878c987c465d6a9a39f17372fb9e141360aee27",
+        "status": "PRESENT",
+        "timestamp_fields": [
+          "timestamp",
+          "timestamp_utc",
+          "provider_timestamp_raw",
+          "ingested_at"
+        ],
+        "timestamp_semantics": "field presence/values observed; event, finalization, publication and availability meanings are unverified"
+      },
+      "rows": 2581,
+      "sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+      "source_id": "XAUUSD",
+      "status": "BLOCKED",
+      "trust_class": "UNVERIFIED_EXPLORATORY_REAL",
+      "volume_field_present": true
+    },
+    {
+      "asset_class": "silver",
+      "coverage": {
+        "first_date_label": "2016-11-06",
+        "last_date_label": "2026-11-04"
+      },
+      "cross_asset_alignment": "BLOCKED_UNKNOWN_SESSION_AND_AVAILABILITY",
+      "event_or_session_clock_status": "UNKNOWN_DATE_LABELS_ONLY",
+      "fields": [
+        "trade_date",
+        "symbol",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "price_status",
+        "ohlc_valid",
+        "volume_status",
+        "source",
+        "source_timestamp_th",
+        "ingested_at",
+        "provider_timestamp_raw",
+        "provider_symbol",
+        "source_exchange",
+        "source_interval"
+      ],
+      "file_status": "PRESENT",
+      "missing_evidence": [
+        "authenticated_provider_feed_id",
+        "instrument_specification",
+        "session_calendar",
+        "completed_at",
+        "published_at",
+        "available_at",
+        "revision_policy",
+        "license_evidence",
+        "authenticated provider/product/venue evidence",
+        "rights/redistribution evidence"
+      ],
+      "observed_clock_fields": [
+        "ingested_at"
+      ],
+      "observed_label_gap_diagnostics": {
+        "interpretation": "UNKNOWN_WITHOUT_AUTHENTICATED_SESSION_SCHEDULE",
+        "observed_nonconsecutive_calendar_label_steps": 528
+      },
+      "ohlc_fields_present": true,
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "predictive_eligibility": "BLOCKED",
+      "provider_label": "tradingview",
+      "provider_symbol_label": "OANDA:XAGUSD",
+      "raw_source": {
+        "bytes": 1039983,
+        "fields": [
+          "timestamp",
+          "open",
+          "high",
+          "low",
+          "close",
+          "adj_close",
+          "volume",
+          "dividends",
+          "stock_splits",
+          "timestamp_utc",
+          "date",
+          "symbol",
+          "source",
+          "ingested_at",
+          "provider_timestamp_raw",
+          "provider_symbol",
+          "source_exchange",
+          "source_interval"
+        ],
+        "path": "src/quant/data/raw/XAGUSD_raw.csv",
+        "provider_labels": {
+          "provider_symbol": [
+            "OANDA:XAGUSD"
+          ],
+          "source": [
+            "tradingview"
+          ],
+          "source_exchange": [
+            "OANDA"
+          ],
+          "source_interval": [
+            "1d"
+          ]
+        },
+        "rows": 5000,
+        "sha256": "38491efecd17a4e7c56f697f416ea6d49d13b5a49c1027b0071181a0c4e67083",
+        "status": "PRESENT",
+        "timestamp_fields": [
+          "timestamp",
+          "timestamp_utc",
+          "provider_timestamp_raw",
+          "ingested_at"
+        ],
+        "timestamp_semantics": "field presence/values observed; event, finalization, publication and availability meanings are unverified"
+      },
+      "rows": 2581,
+      "sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+      "source_id": "XAGUSD",
+      "status": "BLOCKED",
+      "trust_class": "UNVERIFIED_EXPLORATORY_REAL",
+      "volume_field_present": true
+    },
+    {
+      "asset_class": "DXY",
+      "coverage": {
+        "first_date_label": "2016-11-04",
+        "last_date_label": "2026-11-04"
+      },
+      "cross_asset_alignment": "BLOCKED_UNKNOWN_SESSION_AND_AVAILABILITY",
+      "event_or_session_clock_status": "UNKNOWN_DATE_LABELS_ONLY",
+      "fields": [
+        "trade_date",
+        "symbol",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "price_status",
+        "ohlc_valid",
+        "volume_status",
+        "source",
+        "source_timestamp_th",
+        "ingested_at",
+        "provider_timestamp_raw",
+        "provider_symbol",
+        "source_exchange",
+        "source_interval"
+      ],
+      "file_status": "PRESENT",
+      "missing_evidence": [
+        "authenticated_provider_feed_id",
+        "instrument_specification",
+        "session_calendar",
+        "completed_at",
+        "published_at",
+        "available_at",
+        "revision_policy",
+        "license_evidence",
+        "authenticated provider/product/venue evidence",
+        "rights/redistribution evidence"
+      ],
+      "observed_clock_fields": [
+        "ingested_at"
+      ],
+      "observed_label_gap_diagnostics": {
+        "interpretation": "UNKNOWN_WITHOUT_AUTHENTICATED_SESSION_SCHEDULE",
+        "observed_nonconsecutive_calendar_label_steps": 548
+      },
+      "ohlc_fields_present": true,
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "predictive_eligibility": "BLOCKED",
+      "provider_label": "yfinance",
+      "provider_symbol_label": "not_supplied",
+      "raw_source": {
+        "bytes": 3012239,
+        "fields": [
+          "timestamp",
+          "open",
+          "high",
+          "low",
+          "close",
+          "adj_close",
+          "volume",
+          "dividends",
+          "stock_splits",
+          "timestamp_utc",
+          "date",
+          "symbol",
+          "source",
+          "ingested_at"
+        ],
+        "path": "src/quant/data/raw/DX-Y_NYB_raw.csv",
+        "provider_labels": {
+          "source": [
+            "yfinance"
+          ]
+        },
+        "rows": 14180,
+        "sha256": "1d52e7564c4c5e30d71d900d798825e0184a99867e6e0c2fa7df259dd5e69052",
+        "status": "PRESENT",
+        "timestamp_fields": [
+          "timestamp",
+          "timestamp_utc",
+          "ingested_at"
+        ],
+        "timestamp_semantics": "field presence/values observed; event, finalization, publication and availability meanings are unverified"
+      },
+      "rows": 2514,
+      "sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+      "source_id": "DX-Y.NYB",
+      "status": "BLOCKED",
+      "trust_class": "UNVERIFIED_EXPLORATORY_REAL",
+      "volume_field_present": true
+    },
+    {
+      "asset_class": "equity_index",
+      "coverage": {
+        "first_date_label": "2016-11-04",
+        "last_date_label": "2026-11-04"
+      },
+      "cross_asset_alignment": "BLOCKED_UNKNOWN_SESSION_AND_AVAILABILITY",
+      "event_or_session_clock_status": "UNKNOWN_DATE_LABELS_ONLY",
+      "fields": [
+        "trade_date",
+        "symbol",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "price_status",
+        "ohlc_valid",
+        "volume_status",
+        "source",
+        "source_timestamp_th",
+        "ingested_at",
+        "provider_timestamp_raw",
+        "provider_symbol",
+        "source_exchange",
+        "source_interval"
+      ],
+      "file_status": "PRESENT",
+      "missing_evidence": [
+        "authenticated_provider_feed_id",
+        "instrument_specification",
+        "session_calendar",
+        "completed_at",
+        "published_at",
+        "available_at",
+        "revision_policy",
+        "license_evidence",
+        "authenticated provider/product/venue evidence",
+        "rights/redistribution evidence"
+      ],
+      "observed_clock_fields": [
+        "ingested_at"
+      ],
+      "observed_label_gap_diagnostics": {
+        "interpretation": "UNKNOWN_WITHOUT_AUTHENTICATED_SESSION_SCHEDULE",
+        "observed_nonconsecutive_calendar_label_steps": 549
+      },
+      "ohlc_fields_present": true,
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "predictive_eligibility": "BLOCKED",
+      "provider_label": "yfinance",
+      "provider_symbol_label": "not_supplied",
+      "raw_source": {
+        "bytes": 5343477,
+        "fields": [
+          "timestamp",
+          "open",
+          "high",
+          "low",
+          "close",
+          "adj_close",
+          "volume",
+          "dividends",
+          "stock_splits",
+          "timestamp_utc",
+          "date",
+          "symbol",
+          "source",
+          "ingested_at"
+        ],
+        "path": "src/quant/data/raw/GSPC_raw.csv",
+        "provider_labels": {
+          "source": [
+            "yfinance"
+          ]
+        },
+        "rows": 24830,
+        "sha256": "2cc2a4f7b83ed4f4d38311e7ee70c1f66890c14a70f75e3401c4ddb82afc33ca",
+        "status": "PRESENT",
+        "timestamp_fields": [
+          "timestamp",
+          "timestamp_utc",
+          "ingested_at"
+        ],
+        "timestamp_semantics": "field presence/values observed; event, finalization, publication and availability meanings are unverified"
+      },
+      "rows": 2513,
+      "sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+      "source_id": "^GSPC",
+      "status": "BLOCKED",
+      "trust_class": "UNVERIFIED_EXPLORATORY_REAL",
+      "volume_field_present": true
+    },
+    {
+      "asset_class": "VIX",
+      "coverage": {
+        "first_date_label": "2016-11-04",
+        "last_date_label": "2026-11-04"
+      },
+      "cross_asset_alignment": "BLOCKED_UNKNOWN_SESSION_AND_AVAILABILITY",
+      "event_or_session_clock_status": "UNKNOWN_DATE_LABELS_ONLY",
+      "fields": [
+        "trade_date",
+        "symbol",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "price_status",
+        "ohlc_valid",
+        "volume_status",
+        "source",
+        "source_timestamp_th",
+        "ingested_at",
+        "provider_timestamp_raw",
+        "provider_symbol",
+        "source_exchange",
+        "source_interval"
+      ],
+      "file_status": "PRESENT",
+      "missing_evidence": [
+        "authenticated_provider_feed_id",
+        "instrument_specification",
+        "session_calendar",
+        "completed_at",
+        "published_at",
+        "available_at",
+        "revision_policy",
+        "license_evidence",
+        "authenticated provider/product/venue evidence",
+        "rights/redistribution evidence"
+      ],
+      "observed_clock_fields": [
+        "ingested_at"
+      ],
+      "observed_label_gap_diagnostics": {
+        "interpretation": "UNKNOWN_WITHOUT_AUTHENTICATED_SESSION_SCHEDULE",
+        "observed_nonconsecutive_calendar_label_steps": 549
+      },
+      "ohlc_fields_present": true,
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "predictive_eligibility": "BLOCKED",
+      "provider_label": "yfinance",
+      "provider_symbol_label": "not_supplied",
+      "raw_source": {
+        "bytes": 1954676,
+        "fields": [
+          "timestamp",
+          "open",
+          "high",
+          "low",
+          "close",
+          "adj_close",
+          "volume",
+          "dividends",
+          "stock_splits",
+          "timestamp_utc",
+          "date",
+          "symbol",
+          "source",
+          "ingested_at"
+        ],
+        "path": "src/quant/data/raw/VIX_raw.csv",
+        "provider_labels": {
+          "source": [
+            "yfinance"
+          ]
+        },
+        "rows": 9280,
+        "sha256": "6c732327fe5eadaaad2f1388c41c181087fbb9618d3bedf3e17d7047cb6ca256",
+        "status": "PRESENT",
+        "timestamp_fields": [
+          "timestamp",
+          "timestamp_utc",
+          "ingested_at"
+        ],
+        "timestamp_semantics": "field presence/values observed; event, finalization, publication and availability meanings are unverified"
+      },
+      "rows": 2513,
+      "sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+      "source_id": "^VIX",
+      "status": "BLOCKED",
+      "trust_class": "UNVERIFIED_EXPLORATORY_REAL",
+      "volume_field_present": true
+    },
+    {
+      "asset_class": "macro",
+      "coverage": {
+        "first_date_label": "2016-12-01",
+        "last_date_label": "2026-09-01"
+      },
+      "cross_asset_alignment": "BLOCKED_UNKNOWN_AVAILABILITY",
+      "event_or_session_clock_status": "UNKNOWN_DATE_LABELS_ONLY",
+      "fields": [
+        "obs_date",
+        "series_id",
+        "value",
+        "value_status",
+        "source",
+        "ingested_at",
+        "source_obs_date"
+      ],
+      "file_status": "PRESENT",
+      "missing_evidence": [
+        "required_clock_missing:published_at",
+        "required_clock_missing:available_at",
+        "required_clock_missing:vintage_id",
+        "release/publication clock absent",
+        "historical vintage/revision history absent",
+        "license/redistribution evidence absent"
+      ],
+      "observed_clock_fields": [
+        "obs_date",
+        "ingested_at"
+      ],
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "predictive_eligibility": "BLOCKED",
+      "provider_label": "fred",
+      "rows": 118,
+      "sha256": "c1d0925ea3c1ecc9f7a9785c2ea5da05d7fd0f5e5628703625e7736a09866644",
+      "source_id": "CPIAUCSL",
+      "status": "BLOCKED",
+      "trust_class": "UNVERIFIED_EXPLORATORY_REAL"
+    },
+    {
+      "asset_class": "macro",
+      "coverage": {
+        "first_date_label": "2016-11-04",
+        "last_date_label": "2026-11-04"
+      },
+      "cross_asset_alignment": "BLOCKED_UNKNOWN_AVAILABILITY",
+      "event_or_session_clock_status": "UNKNOWN_DATE_LABELS_ONLY",
+      "fields": [
+        "obs_date",
+        "series_id",
+        "value",
+        "value_status",
+        "source",
+        "ingested_at",
+        "source_obs_date"
+      ],
+      "file_status": "PRESENT",
+      "missing_evidence": [
+        "required_clock_missing:published_at",
+        "required_clock_missing:available_at",
+        "required_clock_missing:vintage_id",
+        "release/publication clock absent",
+        "historical vintage/revision history absent",
+        "license/redistribution evidence absent"
+      ],
+      "observed_clock_fields": [
+        "obs_date",
+        "ingested_at"
+      ],
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "predictive_eligibility": "BLOCKED",
+      "provider_label": "fred",
+      "rows": 3653,
+      "sha256": "c1d0925ea3c1ecc9f7a9785c2ea5da05d7fd0f5e5628703625e7736a09866644",
+      "source_id": "DFF",
+      "status": "BLOCKED",
+      "trust_class": "UNVERIFIED_EXPLORATORY_REAL"
+    },
+    {
+      "asset_class": "macro",
+      "coverage": {
+        "first_date_label": "2016-11-04",
+        "last_date_label": "2026-11-04"
+      },
+      "cross_asset_alignment": "BLOCKED_UNKNOWN_AVAILABILITY",
+      "event_or_session_clock_status": "UNKNOWN_DATE_LABELS_ONLY",
+      "fields": [
+        "obs_date",
+        "series_id",
+        "value",
+        "value_status",
+        "source",
+        "ingested_at",
+        "source_obs_date"
+      ],
+      "file_status": "PRESENT",
+      "missing_evidence": [
+        "required_clock_missing:published_at",
+        "required_clock_missing:available_at",
+        "required_clock_missing:vintage_id",
+        "release/publication clock absent",
+        "historical vintage/revision history absent",
+        "license/redistribution evidence absent"
+      ],
+      "observed_clock_fields": [
+        "obs_date",
+        "ingested_at"
+      ],
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "predictive_eligibility": "BLOCKED",
+      "provider_label": "fred",
+      "rows": 2609,
+      "sha256": "c1d0925ea3c1ecc9f7a9785c2ea5da05d7fd0f5e5628703625e7736a09866644",
+      "source_id": "DFII10",
+      "status": "BLOCKED",
+      "trust_class": "UNVERIFIED_EXPLORATORY_REAL"
+    },
+    {
+      "asset_class": "cot",
+      "coverage": {
+        "first_date_label": "2016-11-08",
+        "last_date_label": "2026-10-27"
+      },
+      "cross_asset_alignment": "BLOCKED_UNKNOWN_AVAILABILITY",
+      "event_or_session_clock_status": "UNKNOWN_DATE_LABELS_ONLY",
+      "fields": [
+        "report_date",
+        "commodity",
+        "market_name",
+        "open_interest",
+        "net_speculative_position",
+        "noncomm_long",
+        "noncomm_short",
+        "noncomm_spread",
+        "comm_long",
+        "comm_short",
+        "reportable_long",
+        "reportable_short",
+        "nonreportable_long",
+        "nonreportable_short",
+        "source",
+        "ingested_at"
+      ],
+      "file_status": "PRESENT",
+      "missing_evidence": [
+        "required_clock_missing:published_at",
+        "required_clock_missing:available_at",
+        "required_clock_missing:revised_at",
+        "report date is a reference period, not a publication clock",
+        "CFTC publication/revision history absent",
+        "license/redistribution evidence absent"
+      ],
+      "observed_clock_fields": [
+        "report_date",
+        "ingested_at"
+      ],
+      "path": "src/quant/data/cleaned/cleaned_cot_positioning.csv",
+      "predictive_eligibility": "BLOCKED",
+      "provider_label": "cftc",
+      "rows": 521,
+      "sha256": "d79e343edab1b7782f5cc5b8fae5a3cb394470c99282068a7f440eb7fccbc5f9",
+      "source_id": "GOLD",
+      "status": "BLOCKED",
+      "trust_class": "UNVERIFIED_EXPLORATORY_REAL"
+    }
+  ],
+  "verified_pit_data_status": "BLOCKED"
+}

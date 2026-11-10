@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "delta_identity": "NOT_OBSERVED",
+    "duplicate_or_missing_pair_keys": "NOT_OBSERVED",
+    "ewma_row_qlike_identity": "NOT_OBSERVED",
+    "feature_availability_cutoff": "NOT_ESTIMABLE_FROM_PRESERVED_ARTIFACTS",
+    "per_row_model_config_hash": "NOT_ESTIMABLE_FROM_PRESERVED_ARTIFACTS",
+    "phase28_2_manifest_and_code_hashes": "CONFIRMED",
+    "phase29_input_inventory_hash": "CONFIRMED",
+    "phase29_protocol_hash": "CONFIRMED",
+    "ridge_row_qlike_error_exact_value": "NOT_ESTIMABLE_FROM_PRESERVED_ARTIFACTS",
+    "ridge_row_qlike_identity": "SUSPECTED",
+    "row_order": "NOT_OBSERVED",
+    "target_and_forecast_support": "NOT_OBSERVED",
+    "target_close_rederivation": "NOT_ESTIMABLE_FROM_PRESERVED_ARTIFACTS"
+  },
+  "classification_legend": [
+    "CONFIRMED",
+    "SUSPECTED",
+    "NOT_OBSERVED",
+    "NOT_ESTIMABLE_FROM_PRESERVED_ARTIFACTS"
+  ],
+  "observed_tolerance_failure": {
+    "ridge_max_abs_score_error": "greater than tolerance; exact value not persisted",
+    "tolerance_abs": 1e-12
+  },
+  "protocol_and_input_integrity": {
+    "phase28_2_inputs_unchanged_at_validation": true,
+    "phase28_2_manifest_entries_verified": 26,
+    "phase28_2_run_manifest_sha256": "c18b3f1d10da63db9a260c308c4d348d47fcc35c7d6f4392ead231e32ee99ca2",
+    "phase28_2_scoring_code_sha256": "237cabe35efaefe36066325672e33988bebc87de968079d8d7c2278df74a1302",
+    "phase28_protocol_sha256": "a6bdecf41d55ce99dbeb06a177936fd8c785b846269469743a8179fc53b447ef",
+    "phase29_gate_a": "PASS_WITH_LIMITATIONS",
+    "phase29_input_inventory_sha256": "802f4a7064d301519f77da0f05fff0225f9fb3dbbbef8d6793927840a98ad6d5",
+    "phase29_protocol_sha256": "fb92768330e65b1298ff8f71bc082d066b2943a8173d5398f61d394bc30d704b",
+    "phase29_protocol_sidecar_matches_raw_file": true
+  },
+  "schema_version": "phase29_numerical_audit_stopped_v1",
+  "status": "PARTIAL_HASH_GATE_CONFIRMED_THEN_STOPPED"
+}

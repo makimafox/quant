@@ -1,0 +1,81 @@
+{
+  "database": "quant_warehouse",
+  "fingerprint": {
+    "canonical_serialization": {
+      "close_bytes": "UTF-8 ISO_DATE + TAB + Python float(close) format .17g + LF",
+      "date": "PostgreSQL DATE normalized to ISO YYYY-MM-DD",
+      "digest": "SHA-256",
+      "encoding": "UTF-8",
+      "key_bytes": "UTF-8 date + LF for each key",
+      "null_policy": "Any null/non-numeric/nonfinite/nonpositive close or missing/duplicate key is a hard error; no null token in close digest",
+      "query_order": "trade_date ASC, symbol ASC; one exact symbol only",
+      "row_order_policy": "Do not sort after query; require strict ascending date order so shuffled rows fail closed"
+    },
+    "date_key_sha256": "23a35c2312b96c1e94e9e26b1cd548fb12cb53df7401c0140ba5cd971c93a152",
+    "first_date": "2016-11-07",
+    "last_date": "2026-11-05",
+    "ordered_close_sha256": "32cda574bf34af05026e2318e423acf863452672c39281c74d9013d13a20f482",
+    "row_count": 2514
+  },
+  "fingerprint_script": "fingerprint_verify.py",
+  "protected_holdout_labels_accessed": false,
+  "raw_rows_persisted": false,
+  "schema_sha256": "98dc9a2245965bd0b2a8de0f746f959e0e156912a249a99cdaaf37ab35ffdff2",
+  "schema_version": "phase32_source_fingerprint_v1",
+  "source_code_identity": {
+    "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/gate_c_dataset_fold_rebuild.py": "7ede90febc7b3d353eab94f73ae705b13ebd2636263d99d39795ea9151c03758",
+    "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/model_execution.py": "237cabe35efaefe36066325672e33988bebc87de968079d8d7c2278df74a1302",
+    "src/quant/data/warehouse.py": "43e8130a9f44d74d53879c768b9c2c1533f637d55285b5d7abd008349581d719",
+    "src/quant/eda/features/registry.py": "2ed215495fff0e5adf173adb1a1721aab6d43fe25aac2df2e7dd0154857bb880",
+    "src/quant/eda/phase15_1_real_baseline.py": "d068a1e29e91fc8e52e11e1b85e414ecad973e488429ec0632c466f8e2f403bd",
+    "src/quant/eda/target_research.py": "f6e2cac40e6e12fdb5a84af3b7861fe40f923189f2d22cd528c23109b25ad7a0",
+    "src/quant/eda/validation/chronological.py": "b09a7714f5f374208ad5e9d8fc2cc93486872f2fb4f3c24114fdee11b03c56cb",
+    "src/quant/models/offline_volatility_training.py": "91073fd32194d48ebf884fc0d74e9c2ddd6759ce0f9e77926321cd24ec440797",
+    "src/quant/models/volatility_baseline.py": "c3dd5075c1b04812c8d2606558a08c256fec6ad8f3effba6ff3e2bb96ae71522"
+  },
+  "source_identity": {
+    "source_label": "yfinance",
+    "symbol": "DX-Y.NYB",
+    "table": "public.market_prices"
+  },
+  "sql_files": [
+    "preflight_queries.sql",
+    "fold_contract.json:key_query"
+  ],
+  "transaction": {
+    "canonical_snapshot_note": "One complete schema+metadata+price-row transaction; metadata-only fold-key verification at the same txid snapshot id confirmed the key digest.",
+    "isolation": "REPEATABLE READ",
+    "read_only": true,
+    "snapshot_id": "777:777:",
+    "stable_before_after": true,
+    "transaction_started_at_utc": "2026-11-09T08:21:55.901845+00:00",
+    "wall_clock_end_utc": "2026-11-09T08:21:55.936246+00:00",
+    "wall_clock_start_utc": "2026-11-09T08:21:55.902848+00:00"
+  },
+  "transaction_history": [
+    {
+      "pass": "initial incomplete source inspection",
+      "scope": "read-only schema and DX-Y.NYB rows, preliminary column projection omitted additional price/provider metadata; not used as complete gate evidence.",
+      "snapshot_id": "777:777:",
+      "started_utc": "2026-11-09T08:14:37.172512+00:00"
+    },
+    {
+      "pass": "corrected metadata/quality inspection",
+      "scope": "read-only schema, constraints and all relevant source/price fields; complete aggregates; row dates not retained for explicit fold table.",
+      "snapshot_id": "777:777:",
+      "started_utc": "2026-11-09T08:17:46.406582+00:00"
+    },
+    {
+      "pass": "canonical comprehensive Gate A transaction",
+      "scope": "schema, constraints, all relevant DXY price/provider metadata+OHLC, canonical date-key/close hashes and fold geometry derived in memory; this is the source_contract snapshot.",
+      "snapshot_id": "777:777:",
+      "started_utc": "2026-11-09T08:21:55.901845+00:00"
+    },
+    {
+      "pass": "metadata-only ordered-key/fold boundary revalidation",
+      "scope": "trade_date and symbol only; reproduced key digest and exact fold date ranges; did not reread close values or construct features/targets.",
+      "snapshot_id": "777:777:",
+      "started_utc": "2026-11-09T08:23:20.950678+00:00"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "chain_status": {
+    "historical_PIT_and_source_availability": "MISSING_UNVERIFIED",
+    "output_to_current_replay": "PROVEN_ROW_SCORE_MATCH_FOR_PRESERVED_ROWS_AND_CURRENT_ENV",
+    "prior_phase29_mismatch_event": "CORROBORATED_BY_TRANSCRIPT_ONLY; exact magnitude/key/runtime MISSING",
+    "protocol_to_scorer": "PROVEN_BYTE_MATCH_AND_FORMULA_MATCH",
+    "scorer_to_output": "CORROBORATED_BY_26_ENTRY_MANIFEST; creator correctness not implied by hash",
+    "source_snapshot_to_current_warehouse": "NOT_RECHECKED_NO_DATABASE_QUERY"
+  },
+  "environment": {
+    "BLAS_details": "NOT_RECORDED_FOR_PHASE28; current runtime configuration not used to infer prior behavior",
+    "PYTHONHASHSEED": "NOT_RECORDED",
+    "lockfile": "uv.lock exists, SHA-256 390577fc763556c3cc373c06c61ac76f134ac30d2a14445dc7cc09e7cbb3a3f8; pinned numpy 2.3.5, pandas 2.3.3, scikit-learn 1.9.1, scipy 1.18.1, matplotlib 3.11.2. Whether this lockfile was used for the original Phase28 or failed Phase29 process is not recorded.",
+    "phase28_2_platform": "NOT_RECORDED",
+    "phase28_2_recorded": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.9",
+      "scikit_learn": "1.9.1"
+    },
+    "phase29_1_current": {
+      "packages": {
+        "matplotlib": "3.11.2",
+        "numpy": "2.3.5",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1"
+      },
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+      "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]"
+    },
+    "phase29_1_numpy_pandas_python_match_phase28_2": true,
+    "phase29_prior_runtime": "NOT_RECORDED"
+  },
+  "git": {
+    "head": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+    "relevant_sources_modified_by_this_audit": false,
+    "tracked_diff_stat_at_entry": {
+      "deletions": 5954,
+      "insertions": 645
+    },
+    "tracked_dirty_paths_at_entry": 11,
+    "worktree_status_entries_at_entry": 439
+  },
+  "historical_phase29_invocation": {
+    "command": "PYTHONPATH=reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution python -m phase29_diagnostics",
+    "cwd": "repository root",
+    "evidence": "Executor report of prior tool invocation in conversation; no standalone invocation/traceback file or runtime banner",
+    "exception": "ValueError: row score mismatch (ridge) at phase29_diagnostics.py:437; only bound >1e-12 retained",
+    "root_cause": "NOT_ESTABLISHED"
+  },
+  "preservation": {
+    "phase21_expected_sha256": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72",
+    "phase21_observed_sha256": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72",
+    "phase21_sqlite_opened": false,
+    "phase24_ledger_absent": true,
+    "phase28_historical_artifacts_modified": false
+  },
+  "schema_version": "phase29_1_code_environment_provenance_v1",
+  "source_fingerprints": {
+    "feature_matrix_sha256": "c212d4a787b1e74d12eb8ed670374662a7a8a19160b0f9366cd4e90187655588",
+    "ordered_close_sha256": "a8a294ea0cccd4942edf79500d23733c0ac144a45e457859df357c1fd8ffc534",
+    "row_key_sha256": "db306fe4d60067d9d00f85968c5cdee9c90dbb904728ad79a90159cd5eb43bf1",
+    "verification_scope": "These are saved frozen digests and original Gate B/C claims. No source was queried during Phase29.1, so current warehouse identity/revisions are not reverified."
+  },
+  "sources": [
+    {
+      "bytes": 3884,
+      "path": "reports/figures/2026-11-09_09-55-25_phase28_1_protocol_reconciliation/phase28_protocol_v2.json",
+      "role": "Phase28.1 frozen protocol",
+      "sha256": "f8b09ef895df3caace5effd2621352c3111e4d5fc1efe0b35648aa6847f99c39",
+      "trust": "FROZEN_DOCUMENT"
+    },
+    {
+      "bytes": 3884,
+      "path": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/frozen_protocol.json",
+      "role": "Phase28.2 protocol copy; byte-identical to Phase28.1",
+      "sha256": "f8b09ef895df3caace5effd2621352c3111e4d5fc1efe0b35648aa6847f99c39",
+      "trust": "FROZEN_DOCUMENT"
+    },
+    {
+      "bytes": 17889,
+      "path": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/model_execution.py",
+      "role": "Phase28.2 scorer; scorer qlike function uses np.asarray(dtype=float), np.maximum(f,FLOOR), np.log(safe)+y/safe",
+      "sha256": "237cabe35efaefe36066325672e33988bebc87de968079d8d7c2278df74a1302",
+      "trust": "MANIFEST_VERIFIED_IMPLEMENTATION"
+    },
+    {
+      "bytes": 574714,
+      "path": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/paired_forecasts.csv",
+      "role": "Saved forecast, target, row-score and paired-delta artifact",
+      "sha256": "f0f1cba361517939d06fc14b58297e95bc037a2d7861c1808bb03c23d543ac07",
+      "trust": "MANIFEST_VERIFIED_SOURCE_ROWS"
+    },
+    {
+      "bytes": 13733,
+      "path": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/model_results.json",
+      "role": "Aggregate historical results and recorded Phase28.2 runtime versions",
+      "sha256": "02bd8e49790d00154d340d52d53aa051e3c7372548b311fcc3bd2ff2ad14eeef",
+      "trust": "MANIFEST_VERIFIED_AGGREGATE"
+    },
+    {
+      "bytes": 33913,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/phase29_diagnostics.py",
+      "role": "Prior Phase29 replayer source; same formula expression, error not persisted",
+      "sha256": "3408e4b51ef6277483c67556276099b65048b378ce2717b23aadf999165082c7",
+      "trust": "UNVALIDATED_PRIOR_RUNNER"
+    },
+    {
+      "bytes": 9821,
+      "path": "reports/figures/2026-11-09_12-42-54_phase29_1_qlike_provenance_audit/reconcile_saved_rows_executed.py",
+      "role": "Exact source snapshot used for final Phase29.1 keyed pass",
+      "sha256": "b9964d9f576faa8172a742c931809f481d7c9f1204e5539f9240f0395e6cebeb",
+      "trust": "PHASE29_1_EXECUTED_AUDIT_CODE"
+    },
+    {
+      "bytes": 14607,
+      "path": "reports/figures/2026-11-09_12-42-54_phase29_1_qlike_provenance_audit/reconcile_saved_rows.py",
+      "role": "Current audit tooling source including synthetic-tested helpers; not the exact saved-row execution snapshot after helper edits",
+      "sha256": "65c5bd02aa38ececcd66c2df2cb96edefd37896e59e426f20c503749b57fb7a9",
+      "trust": "AUDIT_TOOL_SOURCE"
+    },
+    {
+      "bytes": 1098538,
+      "path": "uv.lock",
+      "role": "Current repository lockfile; exact package versions agree with Phase28.2 recorded versions for the core numeric stack",
+      "sha256": "390577fc763556c3cc373c06c61ac76f134ac30d2a14445dc7cc09e7cbb3a3f8",
+      "trust": "CURRENT_DEPENDENCY_LOCK_NOT_BOUND_TO_HISTORICAL_PROCESS"
+    }
+  ]
+}

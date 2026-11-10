@@ -1,0 +1,225 @@
+{
+  "authorization_record": "Owner-provided confirmation; not independently verified provider/vendor documentation.",
+  "clarifications": {
+    "forecast_floor": 1e-12,
+    "model_family_tie_order": [
+      "ridge",
+      "elasticnet"
+    ],
+    "parent_feature_panel": [
+      "log_gap",
+      "log_body",
+      "log_range",
+      "squared_return",
+      "realized_variance_5"
+    ],
+    "parent_panel_resolution": "Use the five-column parent explicitly declared in Phase 19.2; Phase 19.1 15-feature panel is a separate experiment.",
+    "ratio_epsilon": 1e-12,
+    "within_family_tie_order": [
+      "lower alpha",
+      "lower l1_ratio"
+    ]
+  },
+  "cutoff": "2024-11-20T00:00:00Z",
+  "evaluation": "nested expanding chronological; 3 outer folds, 2 inner folds; closed label intervals, purge overlaps; zero extra embargo",
+  "families_and_grid": {
+    "elasticnet_alpha": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "elasticnet_l1_ratio": [
+      0.2,
+      0.5,
+      0.8
+    ],
+    "ridge_alpha": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ]
+  },
+  "feature_stability": "report selection frequency among outer training partitions; feature/model improvement requires no one-fold-only effect",
+  "features": {
+    "candidate_definitions": [
+      {
+        "failure_modes": [
+          "high redundancy with squared return or gap",
+          "date label may not match the completed-bar information time"
+        ],
+        "feature_id": "downside_gap_sq",
+        "formula": "max(-g_t,0)^2",
+        "generation": 1,
+        "hypothesis": "A negative overnight gap may add variance information beyond signed gap and total daily range.",
+        "lookback": 0,
+        "parents": [
+          "log_gap"
+        ]
+      },
+      {
+        "failure_modes": [
+          "interaction may be redundant with component features",
+          "gap and range source semantics are unauthenticated"
+        ],
+        "feature_id": "downside_gap_range",
+        "formula": "max(-g_t,0)*q_t",
+        "generation": 1,
+        "hypothesis": "A downside gap followed by a wide daily range may signal unresolved price discovery and higher forward variance.",
+        "lookback": 0,
+        "parents": [
+          "log_gap",
+          "log_range"
+        ]
+      },
+      {
+        "failure_modes": [
+          "daily OHLC does not identify intraday path",
+          "interaction may be redundant with body/range"
+        ],
+        "feature_id": "downside_body_range",
+        "formula": "max(-b_t,0)*q_t",
+        "generation": 1,
+        "hypothesis": "A bearish close-to-open body on a wide-range day may proxy asymmetric intraday repricing.",
+        "lookback": 0,
+        "parents": [
+          "log_body",
+          "log_range"
+        ]
+      },
+      {
+        "failure_modes": [
+          "overlap with trailing realized variance",
+          "short-window estimates are noisy"
+        ],
+        "feature_id": "downside_gap_sq_mean5",
+        "formula": "mean(downside_gap_sq[t-4:t])",
+        "generation": 2,
+        "hypothesis": "A short cluster of downside gaps may be more informative than one isolated gap.",
+        "lookback": 4,
+        "parents": [
+          "downside_gap_sq"
+        ]
+      },
+      {
+        "failure_modes": [
+          "high overlap with trailing range volatility",
+          "bar timing remains unauthenticated"
+        ],
+        "feature_id": "downside_gap_range_mean5",
+        "formula": "mean(downside_gap_range[t-4:t])",
+        "generation": 2,
+        "hypothesis": "Repeated downside-gap/wide-range observations may indicate persistent repricing risk.",
+        "lookback": 4,
+        "parents": [
+          "downside_gap_range"
+        ]
+      },
+      {
+        "failure_modes": [
+          "potential overlap with downside-share and realized-variance research",
+          "small samples after warmup"
+        ],
+        "feature_id": "downside_body_range_mean5",
+        "formula": "mean(downside_body_range[t-4:t])",
+        "generation": 2,
+        "hypothesis": "Repeated bearish wide-range bars may capture short-run downside asymmetry.",
+        "lookback": 4,
+        "parents": [
+          "downside_body_range"
+        ]
+      },
+      {
+        "failure_modes": [
+          "ratio instability at small denominators",
+          "partial overlap with prior downside-share study"
+        ],
+        "feature_id": "downside_gap_sq_share5",
+        "formula": "sum(downside_gap_sq[t-4:t])/(sum(r^2[t-4:t])+epsilon)",
+        "generation": 3,
+        "hypothesis": "The share of recent close-to-close variance associated with downside gaps may distinguish gap-led risk from total volatility.",
+        "lookback": 4,
+        "parents": [
+          "downside_gap_sq",
+          "squared_return"
+        ]
+      },
+      {
+        "failure_modes": [
+          "ratio instability",
+          "redundancy with existing range estimators"
+        ],
+        "feature_id": "downside_gap_range_share5",
+        "formula": "sum(downside_gap_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+        "generation": 3,
+        "hypothesis": "Normalize gap/range interaction by recent total range energy to measure composition rather than scale.",
+        "lookback": 4,
+        "parents": [
+          "downside_gap_range",
+          "log_range"
+        ]
+      },
+      {
+        "failure_modes": [
+          "ratio instability",
+          "daily bars do not reveal intraday ordering"
+        ],
+        "feature_id": "downside_body_range_share5",
+        "formula": "sum(downside_body_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+        "generation": 3,
+        "hypothesis": "Normalize bearish-body/range interaction by recent range energy to isolate directional composition.",
+        "lookback": 4,
+        "parents": [
+          "downside_body_range",
+          "log_range"
+        ]
+      }
+    ],
+    "information_cutoff": "completed daily OHLC bar t, assumed after close; all dependency rows <=t",
+    "parents": [
+      "log_gap",
+      "log_body",
+      "log_range",
+      "squared_return",
+      "realized_variance_5"
+    ],
+    "warmup": "rolling candidates retain missing until full 5-observation window"
+  },
+  "generation_budget": {
+    "maximum_candidate_definitions_per_generation": 3,
+    "maximum_familywise_tests": 108,
+    "maximum_generations": 3,
+    "registered_candidates": 9
+  },
+  "generation_rule": "Within each outer training partition, evaluate registered candidates only on its inner folds. Advance only after a candidate has >=95% inner coverage, max abs train-only correlation <0.95 to parent features, negative paired QLIKE mean and familywise upper interval vs both EWMA and parent, and both comparisons improve in >=2/2 inner folds. Otherwise stop at that generation. Select winner by lowest sum of mean deltas, then feature_id. Never use outer validation to choose or mutate generations.",
+  "inference": "paired circular moving-block bootstrap within fold; per-fold candidates h, ceil(n^(1/3)), max(h,ceil(...)), min(n,2h); report longest-block familywise interval; seed 19201; 10,000 replicates",
+  "multiplicity": "Bonferroni familywise 95% across 3 generations x 3 candidates x 3 horizons x 2 model families x 2 reference comparisons = 108; unavailable tests count as non-wins",
+  "no_post_score_protocol_changes": true,
+  "outer_rule": "After inner-only selection, fit the frozen parent/candidate procedure on outer training and score outer validation once; no outer feedback to evolution.",
+  "phase": "19.3",
+  "pit_limitation": "Historical completed-bar, known-at, revision, and label-availability timestamps remain unverified. This is a limitation, not an empirical research blocker.",
+  "primary_metric": "QLIKE, lower better; candidate-minus-EWMA and candidate-minus-parent",
+  "prior_negative_results": [
+    "Phase 11 G1 selected no feature and explicitly stopped further generations",
+    "Phase 15.3 EWMA had lowest pooled QLIKE across h=1/5/20",
+    "Phase 19.1 did not fit empirical rows due unresolved source permission"
+  ],
+  "source_boundary": "PostgreSQL market_prices only; explicit SELECT columns; repeatable-read read-only transaction; no local or external empirical sources.",
+  "source_gate": {
+    "authorization_basis": "owner-provided authorization as recorded in EDA_MISSION.md",
+    "independent_vendor_permission_verified": false,
+    "observations_loaded": false,
+    "status": "OWNER_AUTHORIZED_RESEARCH"
+  },
+  "status": "FROZEN_BEFORE_EMPIRICAL_DATA_ACCESS",
+  "stop": [
+    "source gate fails",
+    "alignment/source validation fails",
+    "no candidate clears inner-fold gates",
+    "three generations exhausted"
+  ],
+  "target": "RV[t,h]=sum(r[t+j]^2,j=1..h), h=1/5/20; start t+1; native rows"
+}

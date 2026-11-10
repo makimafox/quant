@@ -1,0 +1,571 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "code_sha256": {
+    "quant/eda/feature_diagnostics.py": "d49d5b273f3bd931b97d1b36ed17ad3d4405a39efc6b1265b0893e121693d649",
+    "quant/eda/features/registry.py": "2ed215495fff0e5adf173adb1a1721aab6d43fe25aac2df2e7dd0154857bb880",
+    "quant/eda/phase10_run.py": "3f99a21af7f4bbaad36d2fd7d8ab2a01075b520ead911d75f0b2c179a7d5fa5e",
+    "quant/eda/target_diagnostics.py": "777b69b7c94193dea7b383654a9fe5a2f667b75189e951d9868a52442c195aac",
+    "quant/models/benchmark.py": "6e7e4d7c5e12e902555716358d65e9bf735ea2a7775630c82e7228c84eb19bb8",
+    "quant/models/evaluation.py": "913cdfb88cfab262d8bb90502cace4d9d9ca08f5ec4fdc5824dcf79de91086fe"
+  },
+  "dataset_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+  "feature_names": [
+    "absolute_return_q95_60",
+    "downside_semivolatility_20",
+    "drawdown_20",
+    "log_return_1",
+    "log_return_5",
+    "momentum_20",
+    "realized_volatility_20",
+    "return_autocorrelation_1_60",
+    "return_excess_kurtosis_60",
+    "return_skew_60",
+    "return_zscore_20",
+    "sma_gap_20",
+    "variance_ratio_5_60",
+    "volatility_regime_ratio_20_60"
+  ],
+  "feature_registry_version": "1.4.0",
+  "fit_settings": {
+    "ablation_trials": 45,
+    "baseline_definition": null,
+    "fold_parameters": [
+      {
+        "alpha": 10.0
+      },
+      {
+        "alpha": 10.0
+      },
+      {
+        "alpha": 10.0
+      }
+    ],
+    "selection": "inner chronological folds only; outer evaluation used once for scoring",
+    "tuning_trials": 9
+  },
+  "fold_metrics": [
+    {
+      "directional_accuracy": 0.4672413793103448,
+      "fold": 1,
+      "mae": 0.028088737960769463,
+      "n": 580,
+      "parameters": {
+        "alpha": 10.0
+      },
+      "regime_metrics": {
+        "feature": "volatility_regime_ratio_20_60",
+        "groups": {
+          "high_volatility": {
+            "ridge": {
+              "directional_accuracy": 0.4291497975708502,
+              "mae": 0.03319025822299321,
+              "n": 247,
+              "rmse": 0.04810960957850277
+            }
+          },
+          "missing_regime": {
+            "ridge": {
+              "directional_accuracy": null,
+              "mae": null,
+              "n": 0,
+              "rmse": null
+            }
+          },
+          "other": {
+            "ridge": {
+              "directional_accuracy": 0.4954954954954955,
+              "mae": 0.024304727435936823,
+              "n": 333,
+              "rmse": 0.03094471442901554
+            }
+          }
+        },
+        "status": "COMPLETED",
+        "threshold_quantile": 0.75,
+        "training_only_threshold": 1.047583201431257
+      },
+      "rmse": 0.03918485416766059,
+      "rmse_delta_vs_baselines": {
+        "historical_mean": 0.02004538196075831,
+        "persistence": -0.0067605125593886775,
+        "zero_return": 0.019925625628043845
+      }
+    },
+    {
+      "directional_accuracy": 0.5526770293609672,
+      "fold": 2,
+      "mae": 0.015678400803545593,
+      "n": 579,
+      "parameters": {
+        "alpha": 10.0
+      },
+      "regime_metrics": {
+        "feature": "volatility_regime_ratio_20_60",
+        "groups": {
+          "high_volatility": {
+            "ridge": {
+              "directional_accuracy": 0.59375,
+              "mae": 0.015038048584209164,
+              "n": 128,
+              "rmse": 0.02071406234908366
+            }
+          },
+          "missing_regime": {
+            "ridge": {
+              "directional_accuracy": null,
+              "mae": null,
+              "n": 0,
+              "rmse": null
+            }
+          },
+          "other": {
+            "ridge": {
+              "directional_accuracy": 0.541019955654102,
+              "mae": 0.01586014156646148,
+              "n": 451,
+              "rmse": 0.02081691437659936
+            }
+          }
+        },
+        "status": "COMPLETED",
+        "threshold_quantile": 0.75,
+        "training_only_threshold": 1.1017336983870982
+      },
+      "rmse": 0.02079422059627474,
+      "rmse_delta_vs_baselines": {
+        "historical_mean": 0.00011185381989243723,
+        "persistence": -0.03163415421200095,
+        "zero_return": 0.00019898002486854263
+      }
+    },
+    {
+      "directional_accuracy": 0.5250431778929189,
+      "fold": 3,
+      "mae": 0.015498506131806849,
+      "n": 579,
+      "parameters": {
+        "alpha": 10.0
+      },
+      "regime_metrics": {
+        "feature": "volatility_regime_ratio_20_60",
+        "groups": {
+          "high_volatility": {
+            "ridge": {
+              "directional_accuracy": 0.6163522012578616,
+              "mae": 0.01715505561441961,
+              "n": 159,
+              "rmse": 0.021392118530552822
+            }
+          },
+          "missing_regime": {
+            "ridge": {
+              "directional_accuracy": null,
+              "mae": null,
+              "n": 0,
+              "rmse": null
+            }
+          },
+          "other": {
+            "ridge": {
+              "directional_accuracy": 0.49047619047619045,
+              "mae": 0.014871383827674875,
+              "n": 420,
+              "rmse": 0.019177193029414268
+            }
+          }
+        },
+        "status": "COMPLETED",
+        "threshold_quantile": 0.75,
+        "training_only_threshold": 1.0942563773119751
+      },
+      "rmse": 0.019810117726236028,
+      "rmse_delta_vs_baselines": {
+        "historical_mean": 9.308360350439304e-05,
+        "persistence": -0.028630681712759672,
+        "zero_return": -8.955998110000626e-05
+      }
+    }
+  ],
+  "horizon": 5,
+  "label_protocol_version": "forward-log-return-row-order-v1.0.0",
+  "leakage_checks": [
+    "all outcomes ending at or after the frozen development anchor were excluded",
+    "training/evaluation label intervals were purged on overlap",
+    "imputer and scaler were fit within each training fold only",
+    "no arbitrary model pickle was serialized"
+  ],
+  "limitations": [
+    "Prior full-history screening makes all scores adaptive/exploratory.",
+    "Folds are development-only; the inspected 504-row tail is excluded by evaluation protocol.",
+    "Moving-block intervals and diagnostic iid p-values are not validation evidence.",
+    "No PIT authentication, prospective holdout, trading rule, or profitability claim."
+  ],
+  "model": "ridge",
+  "negative_control": {
+    "classification": "SANITY_CONTROL_ONLY",
+    "folds": [
+      {
+        "fold": 1,
+        "improved_replicates": 2,
+        "mean_rmse_delta_vs_zero": 0.0019765067000350875,
+        "replicates": 50
+      },
+      {
+        "fold": 2,
+        "improved_replicates": 4,
+        "mean_rmse_delta_vs_zero": 0.00047269173217403946,
+        "replicates": 50
+      },
+      {
+        "fold": 3,
+        "improved_replicates": 37,
+        "mean_rmse_delta_vs_zero": -9.79149579595942e-05,
+        "replicates": 50
+      }
+    ],
+    "improved_fraction": 0.2866666666666667,
+    "improved_replicates": 43,
+    "limitation": "A shuffled-label negative control is a leakage sanity check, not evidence of validity or absence of leakage.",
+    "mean_rmse_delta_vs_zero": 0.0007837611580831775,
+    "median_rmse_delta_vs_zero": 0.00028778706467808,
+    "method": "fixed Ridge alpha=1; independently permute labels within each outer training window; score on original outer evaluation labels",
+    "outer_fold_count": 3,
+    "replicates_per_outer_fold": 50,
+    "reproducible_improvement_flag": false,
+    "seed": 11718,
+    "total_replicates": 150
+  },
+  "pooled_comparisons_vs_baselines": {
+    "historical_mean": {
+      "holm_adjusted_diagnostic_iid_p": 7.205440530839802e-18,
+      "p_value_interpretation": "uncorrected descriptive iid approximation; serial dependence and nested selection invalidate formal inference",
+      "paired_rmse_delta_block_bootstrap_95pct": {
+        "block_length": 5,
+        "lower_95": 0.005176543374708069,
+        "method": "paired circular moving-block percentile; exploratory, serial dependence assumptions remain",
+        "replicates": 1000,
+        "seed": 12722,
+        "upper_95": 0.011161750183382743
+      },
+      "raw_diagnostic_iid_squared_error_p": 4.2384944299057657e-19,
+      "rmse_delta": 0.00820090909188748,
+      "status": "COMPLETED"
+    },
+    "persistence": {
+      "holm_adjusted_diagnostic_iid_p": 5.853561226330679e-34,
+      "p_value_interpretation": "uncorrected descriptive iid approximation; serial dependence and nested selection invalidate formal inference",
+      "paired_rmse_delta_block_bootstrap_95pct": {
+        "block_length": 5,
+        "lower_95": -0.02453587049078087,
+        "method": "paired circular moving-block percentile; exploratory, serial dependence assumptions remain",
+        "replicates": 1000,
+        "seed": 12723,
+        "upper_95": -0.017308738580864815
+      },
+      "raw_diagnostic_iid_squared_error_p": 2.787410107776514e-35,
+      "rmse_delta": -0.020952251589443582,
+      "status": "COMPLETED"
+    },
+    "zero_return": {
+      "holm_adjusted_diagnostic_iid_p": 7.181845337794131e-18,
+      "p_value_interpretation": "uncorrected descriptive iid approximation; serial dependence and nested selection invalidate formal inference",
+      "paired_rmse_delta_block_bootstrap_95pct": {
+        "block_length": 5,
+        "lower_95": 0.00521201487630533,
+        "method": "paired circular moving-block percentile; exploratory, serial dependence assumptions remain",
+        "replicates": 1000,
+        "seed": 12721,
+        "upper_95": 0.01152571259550821
+      },
+      "raw_diagnostic_iid_squared_error_p": 3.989914076552295e-19,
+      "rmse_delta": 0.008131855907454556,
+      "status": "COMPLETED"
+    }
+  },
+  "protocol_sha256": "d2d7a97880993b63364eabdcf595c220f16967e591d659cb100f0f87d54ecef5",
+  "ridge_ablations": {
+    "all_features": {
+      "folds": [
+        {
+          "directional_accuracy": 0.4672413793103448,
+          "fold": 1,
+          "inner_trial_count": 3,
+          "mae": 0.028088737960769418,
+          "n": 580,
+          "rmse": 0.03918485416766055,
+          "selected_parameters": {
+            "alpha": 10.0
+          }
+        },
+        {
+          "directional_accuracy": 0.5526770293609672,
+          "fold": 2,
+          "inner_trial_count": 3,
+          "mae": 0.015678400803545593,
+          "n": 579,
+          "rmse": 0.020794220596274737,
+          "selected_parameters": {
+            "alpha": 10.0
+          }
+        },
+        {
+          "directional_accuracy": 0.5250431778929189,
+          "fold": 3,
+          "inner_trial_count": 3,
+          "mae": 0.015498506131806837,
+          "n": 579,
+          "rmse": 0.01981011772623602,
+          "selected_parameters": {
+            "alpha": 10.0
+          }
+        }
+      ],
+      "removed_features": [],
+      "retained_features": [
+        "absolute_return_q95_60",
+        "downside_semivolatility_20",
+        "drawdown_20",
+        "log_return_1",
+        "log_return_5",
+        "momentum_20",
+        "realized_volatility_20",
+        "return_autocorrelation_1_60",
+        "return_excess_kurtosis_60",
+        "return_skew_60",
+        "return_zscore_20",
+        "sma_gap_20",
+        "variance_ratio_5_60",
+        "volatility_regime_ratio_20_60"
+      ]
+    },
+    "distribution_dependence": {
+      "folds": [
+        {
+          "directional_accuracy": 0.496551724137931,
+          "fold": 1,
+          "inner_trial_count": 3,
+          "mae": 0.021087848622870282,
+          "n": 580,
+          "rmse": 0.032716149608470184,
+          "selected_parameters": {
+            "alpha": 10.0
+          }
+        },
+        {
+          "directional_accuracy": 0.5751295336787565,
+          "fold": 2,
+          "inner_trial_count": 3,
+          "mae": 0.015690661621180182,
+          "n": 579,
+          "rmse": 0.020813301828770295,
+          "selected_parameters": {
+            "alpha": 10.0
+          }
+        },
+        {
+          "directional_accuracy": 0.5043177892918825,
+          "fold": 3,
+          "inner_trial_count": 3,
+          "mae": 0.015605585970125,
+          "n": 579,
+          "rmse": 0.019873388173773952,
+          "selected_parameters": {
+            "alpha": 10.0
+          }
+        }
+      ],
+      "removed_features": [
+        "return_skew_60",
+        "return_excess_kurtosis_60",
+        "return_autocorrelation_1_60",
+        "variance_ratio_5_60"
+      ],
+      "retained_features": [
+        "absolute_return_q95_60",
+        "downside_semivolatility_20",
+        "drawdown_20",
+        "log_return_1",
+        "log_return_5",
+        "momentum_20",
+        "realized_volatility_20",
+        "return_zscore_20",
+        "sma_gap_20",
+        "volatility_regime_ratio_20_60"
+      ]
+    },
+    "returns_momentum": {
+      "folds": [
+        {
+          "directional_accuracy": 0.5017241379310344,
+          "fold": 1,
+          "inner_trial_count": 3,
+          "mae": 0.02601603312765044,
+          "n": 580,
+          "rmse": 0.03724459799462646,
+          "selected_parameters": {
+            "alpha": 10.0
+          }
+        },
+        {
+          "directional_accuracy": 0.540587219343696,
+          "fold": 2,
+          "inner_trial_count": 3,
+          "mae": 0.01589093967802372,
+          "n": 579,
+          "rmse": 0.020863254619530147,
+          "selected_parameters": {
+            "alpha": 10.0
+          }
+        },
+        {
+          "directional_accuracy": 0.542314335060449,
+          "fold": 3,
+          "inner_trial_count": 3,
+          "mae": 0.015130360417051788,
+          "n": 579,
+          "rmse": 0.019550957374109983,
+          "selected_parameters": {
+            "alpha": 10.0
+          }
+        }
+      ],
+      "removed_features": [
+        "log_return_1",
+        "log_return_5",
+        "momentum_20"
+      ],
+      "retained_features": [
+        "absolute_return_q95_60",
+        "downside_semivolatility_20",
+        "drawdown_20",
+        "realized_volatility_20",
+        "return_autocorrelation_1_60",
+        "return_excess_kurtosis_60",
+        "return_skew_60",
+        "return_zscore_20",
+        "sma_gap_20",
+        "variance_ratio_5_60",
+        "volatility_regime_ratio_20_60"
+      ]
+    },
+    "trend_reversion": {
+      "folds": [
+        {
+          "directional_accuracy": 0.4724137931034483,
+          "fold": 1,
+          "inner_trial_count": 3,
+          "mae": 0.027565358979920317,
+          "n": 580,
+          "rmse": 0.03829273179167974,
+          "selected_parameters": {
+            "alpha": 10.0
+          }
+        },
+        {
+          "directional_accuracy": 0.5492227979274611,
+          "fold": 2,
+          "inner_trial_count": 3,
+          "mae": 0.015721860679095888,
+          "n": 579,
+          "rmse": 0.020845659728633514,
+          "selected_parameters": {
+            "alpha": 10.0
+          }
+        },
+        {
+          "directional_accuracy": 0.5146804835924007,
+          "fold": 3,
+          "inner_trial_count": 3,
+          "mae": 0.01541695518102276,
+          "n": 579,
+          "rmse": 0.01971821280640353,
+          "selected_parameters": {
+            "alpha": 10.0
+          }
+        }
+      ],
+      "removed_features": [
+        "sma_gap_20",
+        "drawdown_20",
+        "return_zscore_20"
+      ],
+      "retained_features": [
+        "absolute_return_q95_60",
+        "downside_semivolatility_20",
+        "log_return_1",
+        "log_return_5",
+        "momentum_20",
+        "realized_volatility_20",
+        "return_autocorrelation_1_60",
+        "return_excess_kurtosis_60",
+        "return_skew_60",
+        "variance_ratio_5_60",
+        "volatility_regime_ratio_20_60"
+      ]
+    },
+    "volatility_risk": {
+      "folds": [
+        {
+          "directional_accuracy": 0.4810344827586207,
+          "fold": 1,
+          "inner_trial_count": 3,
+          "mae": 0.018240516277452955,
+          "n": 580,
+          "rmse": 0.02385765947286357,
+          "selected_parameters": {
+            "alpha": 10.0
+          }
+        },
+        {
+          "directional_accuracy": 0.5474956822107081,
+          "fold": 2,
+          "inner_trial_count": 3,
+          "mae": 0.015817471089501742,
+          "n": 579,
+          "rmse": 0.02084895022855517,
+          "selected_parameters": {
+            "alpha": 10.0
+          }
+        },
+        {
+          "directional_accuracy": 0.5215889464594128,
+          "fold": 3,
+          "inner_trial_count": 3,
+          "mae": 0.015436798608362558,
+          "n": 579,
+          "rmse": 0.019861842491368062,
+          "selected_parameters": {
+            "alpha": 10.0
+          }
+        }
+      ],
+      "removed_features": [
+        "realized_volatility_20",
+        "downside_semivolatility_20",
+        "absolute_return_q95_60",
+        "volatility_regime_ratio_20_60"
+      ],
+      "retained_features": [
+        "drawdown_20",
+        "log_return_1",
+        "log_return_5",
+        "momentum_20",
+        "return_autocorrelation_1_60",
+        "return_excess_kurtosis_60",
+        "return_skew_60",
+        "return_zscore_20",
+        "sma_gap_20",
+        "variance_ratio_5_60"
+      ]
+    }
+  },
+  "run_config_sha256": "fa279c78a6205edc66a0e2472c799ee58822793dac8c06a2ac1600f2b322bf05",
+  "run_id": "2026-11-06_11-24-39_xauusd_phase10_exploratory",
+  "schema_version": "1.0.0",
+  "seed": 2718,
+  "skip_reason": null,
+  "split_protocol_version": "phase10-development-nested-walk-forward-v1.0.0",
+  "status": "ADAPTIVE_EXPLORATORY",
+  "target_definition": "log(close[t+5] / close[t])",
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

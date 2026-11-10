@@ -1,0 +1,38 @@
+{
+  "empirical_passes_completed": 0,
+  "empirical_passes_started": 1,
+  "frozen_phase28_2_decision": "BOUNDED_OFFLINE_NEGATIVE_RESULT",
+  "limitations": [
+    "No empirical rows were revisited after the fail-fast gate.",
+    "No tail, forecast-magnitude, fold, or cross-asset interpretation is supported by this stopped run.",
+    "Phase28 source identity, PIT, session and availability remain unverified."
+  ],
+  "observed_failure": {
+    "C1_C3": "NOT_RUN_PER_FROZEN_STOP_RULE",
+    "EWMA_row_score_check": "NOT_RUN; execution stopped on Ridge score check",
+    "check": "recomputed saved Ridge row QLIKE against paired_forecasts.csv ridge_qlike",
+    "exact_max_abs_error": "NOT_ESTIMABLE; the value was not persisted before the fail-fast exception and empirical rows were not revisited",
+    "fold_or_pooled_reconciliation": "NOT_RUN",
+    "known_bound": "max absolute error > 1e-12",
+    "official_bootstrap_upper_replay": "NOT_RUN",
+    "outcome": "FAILED_TOLERANCE",
+    "paired_delta_check": "NOT_RUN",
+    "same_draw_lower_quantile": "NOT_RUN",
+    "tolerance_abs": 1e-12
+  },
+  "protocol_and_input_integrity": {
+    "phase28_2_inputs_unchanged_at_validation": true,
+    "phase28_2_manifest_entries_verified": 26,
+    "phase28_2_run_manifest_sha256": "c18b3f1d10da63db9a260c308c4d348d47fcc35c7d6f4392ead231e32ee99ca2",
+    "phase28_2_scoring_code_sha256": "237cabe35efaefe36066325672e33988bebc87de968079d8d7c2278df74a1302",
+    "phase28_protocol_sha256": "a6bdecf41d55ce99dbeb06a177936fd8c785b846269469743a8179fc53b447ef",
+    "phase29_gate_a": "PASS_WITH_LIMITATIONS",
+    "phase29_input_inventory_sha256": "802f4a7064d301519f77da0f05fff0225f9fb3dbbbef8d6793927840a98ad6d5",
+    "phase29_protocol_sha256": "fb92768330e65b1298ff8f71bc082d066b2943a8173d5398f61d394bc30d704b",
+    "phase29_protocol_sidecar_matches_raw_file": true
+  },
+  "schema_version": "phase29_stopped_reconciliation_v1",
+  "status": "STOPPED_AT_FIRST_RECONCILIATION_GATE",
+  "stop_rule": "Material row/key/score/official-upper mismatch -> stop; do not reinterpret tails or proceed to mechanism claims.",
+  "terminal_decision": "INTEGRITY_OR_REPRODUCIBILITY_FAILURE"
+}

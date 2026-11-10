@@ -1,0 +1,23 @@
+{
+  "candidate_features_scored": 0,
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "engineering_feature": {
+    "availability_contract": "synthetic prior bar only; test does not authenticate real source known_at",
+    "formula": "log(high[t-lag]/low[t-lag])^2/(4*ln(2))",
+    "id": "SYNTH_PARKINSON_SINGLE_BAR_DELAY",
+    "lag_scenarios": [
+      1,
+      2,
+      3
+    ],
+    "source_fields": [
+      "high",
+      "low"
+    ],
+    "status": "ENGINEERING_TEST_ONLY_NOT_SCORED"
+  },
+  "feature_clustering": {
+    "reason": "no predictive feature candidates were evaluated under the source-rights block",
+    "status": "NOT_APPLICABLE"
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "baselines": {
+    "forward_log_return": [
+      "zero_return",
+      "training_mean",
+      "persistence",
+      "parent_ridge"
+    ],
+    "forward_realized_volatility": [
+      "training_mean",
+      "historical_volatility",
+      "parent_ridge"
+    ]
+  },
+  "candidates": [
+    {
+      "complexity": 2,
+      "computation_cost_estimate": "O(n * lookback) for rolling windows; O(n) normalized momentum.",
+      "dependency_offsets": [
+        -1
+      ],
+      "evaluation_permission": "UNVERIFIED_EXPLORATORY_REAL_ONLY; source availability assumed.",
+      "failure_modes": [
+        "Underlying provider bar completion and known_at are unauthenticated.",
+        "Near-zero denominators produce NaN; no forward fill is permitted."
+      ],
+      "feature_family": "prior_bar_ohlc",
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "feature_type": "numeric",
+      "fill_policy": "preserve NaN warmup; no fill; invalid divisions are NaN",
+      "formula": "log(close[t-1] / open[t-1])",
+      "generation": 1,
+      "horizon_applicability": [
+        1,
+        5,
+        20
+      ],
+      "hypothesis_id": "P12_H_RETURN_BODY",
+      "known_at_rule": "maximum known_at of every transitive dependency; require <= decision_time",
+      "known_at_status": "ASSUMED",
+      "lag": 1,
+      "lineage": [
+        "open",
+        "close"
+      ],
+      "lookback": 1,
+      "minimum_observations": 2,
+      "name": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "operation": "lagged_ohlc_body",
+      "parameters": {
+        "lag": 1
+      },
+      "parent_ids": [],
+      "pit_status": "UNVERIFIED_SOURCE_AVAILABILITY",
+      "rationale": "Prior completed bar body may reflect directional pressure; local EDA guide W1 and timing caveat.",
+      "research_only": true,
+      "semantic_version": "0.1.0",
+      "source_columns": [
+        "open",
+        "close"
+      ],
+      "target_applicability": [
+        "forward_log_return"
+      ],
+      "units": "log return"
+    },
+    {
+      "complexity": 2,
+      "computation_cost_estimate": "O(n * lookback) for rolling windows; O(n) normalized momentum.",
+      "dependency_offsets": [
+        -20,
+        -19,
+        -18,
+        -17,
+        -16,
+        -15,
+        -14,
+        -13,
+        -12,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1
+      ],
+      "evaluation_permission": "UNVERIFIED_EXPLORATORY_REAL_ONLY; source availability assumed.",
+      "failure_modes": [
+        "Underlying provider bar completion and known_at are unauthenticated.",
+        "Near-zero denominators produce NaN; no forward fill is permitted."
+      ],
+      "feature_family": "prior_bar_ohlc",
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "feature_type": "numeric",
+      "fill_policy": "preserve NaN warmup; no fill; invalid divisions are NaN",
+      "formula": "sqrt(mean(log(high[i]/low[i])**2, i=t-20..t-1)/(4*ln(2)))",
+      "generation": 1,
+      "horizon_applicability": [
+        1,
+        5,
+        20
+      ],
+      "hypothesis_id": "P12_H_VOL_RANGE",
+      "known_at_rule": "maximum known_at of every transitive dependency; require <= decision_time",
+      "known_at_status": "ASSUMED",
+      "lag": 1,
+      "lineage": [
+        "high",
+        "low"
+      ],
+      "lookback": 20,
+      "minimum_observations": 21,
+      "name": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "operation": "lagged_parkinson_volatility",
+      "parameters": {
+        "lag": 1,
+        "window": 20
+      },
+      "parent_ids": [],
+      "pit_status": "UNVERIFIED_SOURCE_AVAILABILITY",
+      "rationale": "Range may describe risk variation; Compendium pp. 14\u201318, exploratory unverified bar availability.",
+      "research_only": true,
+      "semantic_version": "0.1.0",
+      "source_columns": [
+        "high",
+        "low"
+      ],
+      "target_applicability": [
+        "forward_realized_volatility"
+      ],
+      "units": "log return volatility per observation"
+    }
+  ],
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "decision": "at least 1% gain vs parent and strongest simple baseline, positive paired loss in 2/3 folds, Holm p<.05 and paired block intervals >0; otherwise inconclusive/rejected",
+  "exclusive_development_anchor": "2024-11-20T00:00:00Z",
+  "folds": "Phase10: 3 expanding outer / 2 inner chronological; closed interval label purge; no post-evaluation training rows",
+  "g1_evaluated_feature_definitions": 2,
+  "hypothesis_family": "2 feature-target pairs x 3 horizons; Holm across six, unavailable p=1",
+  "inference": "HAC paired squared-error p against parent, Holm six; 1000 fold-bounded block bootstrap intervals; adaptive exploratory only",
+  "input_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+  "max_candidate_definitions": 18,
+  "max_generations": 3,
+  "model": "Ridge, alpha 0.1/1/10 selected in inner folds, fold-local imputation and scaling",
+  "negative_control": "10 training-label shuffles per outer fold/target/horizon; fixed Ridge alpha 1; sanity only",
+  "observation_time": "date labels used for order only; known_at and completion unverified",
+  "prior_search": "Phase 9\u201311 used this history; Phase11 close-only G1 was null. Prior adaptive searches are not covered by this six-test correction; no independent confirmation is claimed.",
+  "protected_holdout": "no reads/unseal/scoring",
+  "prune": "reject |training-fold Pearson correlation| >= 0.95 or invalid OHLC/lineage/coverage",
+  "seed": 2718,
+  "status": "FROZEN_BEFORE_SCORING",
+  "targets": [
+    {
+      "classification": "UNVERIFIED_EXPLORATORY_REAL",
+      "decision_time": "After origin close is assumed complete; actual clock and known_at are unverified.",
+      "formula": "log(close[t+1]/close[t])",
+      "horizon": 1,
+      "interpretation": "Future close-to-close log return; execution is not modeled.",
+      "label_available_at": "No earlier than completed and available close at t+1; actual clock unverified.",
+      "missingness": "Preserve missing trailing h targets; do not fill.",
+      "overlap_policy": "Adjacent h-row outcomes share h-1 increments; purge overlapping closed label intervals.",
+      "target_end": "Close at observation t+1.",
+      "target_id": "forward_log_return_h1",
+      "target_start": "Origin close at observation t; first return increment ends at t+1.",
+      "units": "log return",
+      "version": "1.0.0"
+    },
+    {
+      "classification": "UNVERIFIED_EXPLORATORY_REAL",
+      "decision_time": "After origin close is assumed complete; actual clock and known_at are unverified.",
+      "formula": "sqrt(sum(log(close[i]/close[i-1])**2 for i=t+1..t+1))",
+      "horizon": 1,
+      "interpretation": "Future realized return magnitude proxy; not annualized.",
+      "label_available_at": "No earlier than completed and available close at t+1; actual clock unverified.",
+      "missingness": "Preserve missing trailing h targets; do not fill.",
+      "overlap_policy": "Adjacent h-row outcomes share h-1 increments; purge overlapping closed label intervals.",
+      "target_end": "Close at observation t+1.",
+      "target_id": "forward_realized_volatility_h1",
+      "target_start": "Origin close at observation t; first return increment ends at t+1.",
+      "units": "root sum squared log returns",
+      "version": "1.0.0"
+    },
+    {
+      "classification": "UNVERIFIED_EXPLORATORY_REAL",
+      "decision_time": "After origin close is assumed complete; actual clock and known_at are unverified.",
+      "formula": "log(close[t+5]/close[t])",
+      "horizon": 5,
+      "interpretation": "Future close-to-close log return; execution is not modeled.",
+      "label_available_at": "No earlier than completed and available close at t+5; actual clock unverified.",
+      "missingness": "Preserve missing trailing h targets; do not fill.",
+      "overlap_policy": "Adjacent h-row outcomes share h-1 increments; purge overlapping closed label intervals.",
+      "target_end": "Close at observation t+5.",
+      "target_id": "forward_log_return_h5",
+      "target_start": "Origin close at observation t; first return increment ends at t+1.",
+      "units": "log return",
+      "version": "1.0.0"
+    },
+    {
+      "classification": "UNVERIFIED_EXPLORATORY_REAL",
+      "decision_time": "After origin close is assumed complete; actual clock and known_at are unverified.",
+      "formula": "sqrt(sum(log(close[i]/close[i-1])**2 for i=t+1..t+5))",
+      "horizon": 5,
+      "interpretation": "Future realized return magnitude proxy; not annualized.",
+      "label_available_at": "No earlier than completed and available close at t+5; actual clock unverified.",
+      "missingness": "Preserve missing trailing h targets; do not fill.",
+      "overlap_policy": "Adjacent h-row outcomes share h-1 increments; purge overlapping closed label intervals.",
+      "target_end": "Close at observation t+5.",
+      "target_id": "forward_realized_volatility_h5",
+      "target_start": "Origin close at observation t; first return increment ends at t+1.",
+      "units": "root sum squared log returns",
+      "version": "1.0.0"
+    },
+    {
+      "classification": "UNVERIFIED_EXPLORATORY_REAL",
+      "decision_time": "After origin close is assumed complete; actual clock and known_at are unverified.",
+      "formula": "log(close[t+20]/close[t])",
+      "horizon": 20,
+      "interpretation": "Future close-to-close log return; execution is not modeled.",
+      "label_available_at": "No earlier than completed and available close at t+20; actual clock unverified.",
+      "missingness": "Preserve missing trailing h targets; do not fill.",
+      "overlap_policy": "Adjacent h-row outcomes share h-1 increments; purge overlapping closed label intervals.",
+      "target_end": "Close at observation t+20.",
+      "target_id": "forward_log_return_h20",
+      "target_start": "Origin close at observation t; first return increment ends at t+1.",
+      "units": "log return",
+      "version": "1.0.0"
+    },
+    {
+      "classification": "UNVERIFIED_EXPLORATORY_REAL",
+      "decision_time": "After origin close is assumed complete; actual clock and known_at are unverified.",
+      "formula": "sqrt(sum(log(close[i]/close[i-1])**2 for i=t+1..t+20))",
+      "horizon": 20,
+      "interpretation": "Future realized return magnitude proxy; not annualized.",
+      "label_available_at": "No earlier than completed and available close at t+20; actual clock unverified.",
+      "missingness": "Preserve missing trailing h targets; do not fill.",
+      "overlap_policy": "Adjacent h-row outcomes share h-1 increments; purge overlapping closed label intervals.",
+      "target_end": "Close at observation t+20.",
+      "target_id": "forward_realized_volatility_h20",
+      "target_start": "Origin close at observation t; first return increment ends at t+1.",
+      "units": "root sum squared log returns",
+      "version": "1.0.0"
+    }
+  ],
+  "version": "1.0.0",
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

@@ -1,0 +1,143 @@
+{
+  "alternate_common_expression": {
+    "algebraic_relation_when_y>0": "equals log(f)+y/f-log(y)-1; differs from frozen score by target-only term log(y)+1",
+    "expression": "y/f - log(y/f) - 1",
+    "status": "not the frozen Phase28.2 expression; requires positive y for ordinary formula, so not silently substitutable; no row values were inspected"
+  },
+  "artifacts": {
+    "frozen_protocol": {
+      "bytes": 3884,
+      "exists": true,
+      "path": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/frozen_protocol.json",
+      "sha256": "f8b09ef895df3caace5effd2621352c3111e4d5fc1efe0b35648aa6847f99c39"
+    },
+    "phase28_1_protocol": {
+      "bytes": 3884,
+      "exists": true,
+      "path": "reports/figures/2026-11-09_09-55-25_phase28_1_protocol_reconciliation/phase28_protocol_v2.json",
+      "sha256": "f8b09ef895df3caace5effd2621352c3111e4d5fc1efe0b35648aa6847f99c39"
+    },
+    "phase28_2_output": {
+      "bytes": 574714,
+      "exists": true,
+      "path": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/paired_forecasts.csv",
+      "sha256": "f0f1cba361517939d06fc14b58297e95bc037a2d7861c1808bb03c23d543ac07"
+    },
+    "phase28_2_results_meta": {
+      "bytes": 13733,
+      "exists": true,
+      "path": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/model_results.json",
+      "sha256": "02bd8e49790d00154d340d52d53aa051e3c7372548b311fcc3bd2ff2ad14eeef"
+    },
+    "phase28_2_scorer": {
+      "bytes": 17889,
+      "exists": true,
+      "path": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/model_execution.py",
+      "sha256": "237cabe35efaefe36066325672e33988bebc87de968079d8d7c2278df74a1302"
+    },
+    "phase29_replayer": {
+      "bytes": 33913,
+      "exists": true,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/phase29_diagnostics.py",
+      "sha256": "3408e4b51ef6277483c67556276099b65048b378ce2717b23aadf999165082c7"
+    }
+  },
+  "conclusion": {
+    "executed_scorer_vs_phase29_replayer": "MATCHES_IN_EXPRESSION_FLOOR_AND_FLOAT_CAST",
+    "formula_contract_vs_executed_scorer": "MATCHES_TEXTUALLY_AND_ALGEBRAICALLY",
+    "important_caveat": "Matching expressions do not prove matching saved values, row identities, or actual runtime bytes. The Phase29 recorded >1e-12 mismatch cannot be explained by the inspected formula difference because no difference is present in these static source copies.",
+    "input_precision_loss": "NO_EVIDENCE_OF_DECIMAL_TRUNCATION_IN_WRITER; exact row roundtrip not tested here",
+    "keying_or_alignment": "UNASSESSED_HERE; row values intentionally not read",
+    "root_cause": "NOT_IDENTIFIED_BY_SOURCE_INSPECTION"
+  },
+  "precision_serialization": {
+    "locale_or_decimal_comma": "not indicated; CSV hashes/schema are verifiable",
+    "negative_zero_or_null_handling": "not independently checked on actual rows in this lane",
+    "phase28_2_csv_float_format": "%.17g (round-trip precision for binary64 in ordinary finite cases)",
+    "phase28_2_in_memory_numeric_dtype": "NumPy dtype=float; Phase28 recorded versions above",
+    "phase28_2_runtime_recorded": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "python": "3.13.9",
+      "scikit_learn": "1.9.1"
+    },
+    "phase29_replayer_read": "pandas CSV parse then dtype=float at scoring call",
+    "pre-rounding_score_storage": "Python float score values are placed in output rows; serialization format %.17g; this preserves enough digits to recover binary64 values under ordinary correctly rounded parsing"
+  },
+  "provenance_table": [
+    {
+      "declared_target": "forward cumulative realized variance; cumulative, unannualized squared log returns",
+      "documented_expression": "log(max(f,1e-12)) + y/max(f,1e-12)",
+      "floor": 1e-12,
+      "label": "FROZEN_DOCUMENT",
+      "paired_source_copy": {
+        "bytes": 3884,
+        "exists": true,
+        "path": "reports/figures/2026-11-09_09-55-25_phase28_1_protocol_reconciliation/phase28_protocol_v2.json",
+        "sha256": "f8b09ef895df3caace5effd2621352c3111e4d5fc1efe0b35648aa6847f99c39"
+      },
+      "score_semantics": "absolute row score; lower better; matched origin/target keys compared within horizon",
+      "source": {
+        "bytes": 3884,
+        "exists": true,
+        "path": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/frozen_protocol.json",
+        "sha256": "f8b09ef895df3caace5effd2621352c3111e4d5fc1efe0b35648aa6847f99c39"
+      }
+    },
+    {
+      "label": "PHASE28_2_EXECUTED_CODE",
+      "source": {
+        "class": "PHASE28_2_EXECUTED_CODE",
+        "expression": "np.log(np.maximum(f, 1e-12)) + y / np.maximum(f, 1e-12)",
+        "floor": 1e-12,
+        "function": "qlike",
+        "input_cast": "dtype=float (NumPy float64 on recorded Phase28.2 environment; output JSON records Python/NumPy/pandas/sklearn versions)",
+        "operational_expression": "y,f = np.asarray(actual,dtype=float), np.asarray(forecast,dtype=float); safe=np.maximum(f,FLOOR); return np.log(safe)+y/safe",
+        "path": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/model_execution.py",
+        "phase": "Phase28.2 executed scorer",
+        "row_scores": "ridge_loss[k], ewma_loss[k] converted to Python float; paired delta computed as ridge_loss - ewma_loss",
+        "serialization": "pandas DataFrame.to_csv(index=False, lineterminator=\"\\n\", float_format=\"%.17g\"); in code the full table and scores are sorted by horizon, outer_fold, origin_date; model_results JSON uses json.dumps(indent=2,sort_keys=True) with Python float repr",
+        "sha256": "237cabe35efaefe36066325672e33988bebc87de968079d8d7c2278df74a1302",
+        "source_line_refs": "model_execution.py:28-35, 185-206, 254-263, 312",
+        "validation": "1-D nonempty equal shape; y finite and >=0; f finite and >0 before floor"
+      }
+    },
+    {
+      "label": "PHASE29_REPLAYER_CODE",
+      "source": {
+        "class": "PHASE29_REPLAYER_CODE",
+        "comparison": "recomputed row score compared against saved ridge_qlike / ewma_qlike using absolute error threshold 1e-12; first > threshold raises ValueError without persisting numeric max",
+        "expression": "np.log(np.maximum(f, floor)) + y / np.maximum(f, floor)",
+        "floor_default": 1e-12,
+        "function": "qlike",
+        "input_cast": "np.asarray(..., dtype=float), then frame score columns converted via to_numpy(float)",
+        "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/phase29_diagnostics.py",
+        "phase": "Phase29 original replayer",
+        "read_serialization": "pd.read_csv on paired_forecasts.csv; numeric fields inferred then explicitly converted to float arrays",
+        "sha256": "3408e4b51ef6277483c67556276099b65048b378ce2717b23aadf999165082c7",
+        "source_line_refs": "phase29_diagnostics.py:95-103, 424-437, 477-488"
+      }
+    },
+    {
+      "label": "INDEPENDENT_REPLAY",
+      "reason": "This lane is limited to source/formula provenance; do not claim independent row-level replay from static code inspection.",
+      "status": "NOT_YET_PERFORMED_IN_THIS_LANE"
+    }
+  ],
+  "row_score_vs_paired_delta": {
+    "aggregation": "per-fold and pooled arithmetic means of row scores/deltas; QLIKE row scores are not aggregates or bootstrap intervals",
+    "paired_delta_contract": "Ridge row QLIKE minus EWMA row QLIKE",
+    "saved_row_columns": [
+      "ridge_qlike",
+      "ewma_qlike",
+      "delta_ridge_minus_ewma"
+    ]
+  },
+  "schema_version": "phase29_1_formula_provenance_v1",
+  "scope": {
+    "database_or_provider_access": false,
+    "model_fit_or_forecast": false,
+    "paired_forecast_rows_read": false,
+    "scoring_run": false
+  }
+}

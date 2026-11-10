@@ -1,0 +1,893 @@
+{
+  "all_indexed_definitions_mapped": true,
+  "formula_collision_warnings": [
+    {
+      "ids": [
+        "realized_volatility_20",
+        "realized_variance_20"
+      ],
+      "reason": "Similar name but non-equivalent transform/units: sqrt(sum(r^2)) versus mean(r^2); retain separate identities."
+    },
+    {
+      "ids": [
+        "ewma_volatility_20",
+        "ewma_variance_094"
+      ],
+      "reason": "Different recursive span/decay, initialization and units; retain separate identities."
+    },
+    {
+      "ids": [
+        "range_ratio",
+        "log_range"
+      ],
+      "reason": "Both use OHLC range but ratio (H-L)/C and log(H/L) are not formula duplicates; normalize no units silently."
+    },
+    {
+      "ids": [
+        "return_autocorrelation_1_60",
+        "return_autocorr_20"
+      ],
+      "reason": "Different lag/window definition; related family, not exact duplicate."
+    }
+  ],
+  "limitations": [
+    "The Phase20 machine history index covers individually indexed formulas through Phase19.6; Phase21-26 are separately reconciled above as no new predictive feature search.",
+    "Earlier EDA hypothesis ledgers include large counts of repeated candidate evaluations; this audit deduplicates definitions by formula/source and uses reported family-level outcomes where a row-level formula ledger is not in the Phase20 index.",
+    "Same formula with different source, units, lag window, or recursive initialization remains a separate identity; related families are linked but not collapsed.",
+    "This is static source/history review; no fresh PostgreSQL rows, feature values, labels, scores, or models were computed."
+  ],
+  "mapping_count": 94,
+  "mappings": [
+    {
+      "canonical_feature_id": "absolute_return_q95_60",
+      "evidence": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "quantile(abs(log_return_1), 0.95, trailing 60)",
+      "historical_feature_id": "absolute_return_q95_60",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase10"
+    },
+    {
+      "canonical_feature_id": "downside_semivolatility_20",
+      "evidence": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "sqrt(mean(min(log_return_1, 0)^2, trailing 20))",
+      "historical_feature_id": "downside_semivolatility_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase10"
+    },
+    {
+      "canonical_feature_id": "drawdown_20",
+      "evidence": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "close_t / max(close[t-19:t]) - 1",
+      "historical_feature_id": "drawdown_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase10"
+    },
+    {
+      "canonical_feature_id": "log_return_1",
+      "evidence": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "log(close_t / close_{t-1})",
+      "historical_feature_id": "log_return_1",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase10"
+    },
+    {
+      "canonical_feature_id": "log_return_5",
+      "evidence": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "log(close_t / close_{t-5})",
+      "historical_feature_id": "log_return_5",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase10"
+    },
+    {
+      "canonical_feature_id": "momentum_20",
+      "evidence": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "close_t / close_{t-20} - 1",
+      "historical_feature_id": "momentum_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase10"
+    },
+    {
+      "canonical_feature_id": "realized_volatility_20",
+      "evidence": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "sqrt(sum(log_return_1^2, trailing 20))",
+      "historical_feature_id": "realized_volatility_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase10"
+    },
+    {
+      "canonical_feature_id": "return_autocorrelation_1_60",
+      "evidence": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "lag-1 autocorrelation of log_return_1 over trailing 60 returns [t-59:t]",
+      "historical_feature_id": "return_autocorrelation_1_60",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase10"
+    },
+    {
+      "canonical_feature_id": "return_excess_kurtosis_60",
+      "evidence": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "Fisher excess kurtosis(log_return_1, trailing 60)",
+      "historical_feature_id": "return_excess_kurtosis_60",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase10"
+    },
+    {
+      "canonical_feature_id": "return_skew_60",
+      "evidence": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "sample_skew(log_return_1, trailing 60)",
+      "historical_feature_id": "return_skew_60",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase10"
+    },
+    {
+      "canonical_feature_id": "return_zscore_20",
+      "evidence": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "(log_return_1_t - trailing_mean_20) / trailing_std_20",
+      "historical_feature_id": "return_zscore_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase10"
+    },
+    {
+      "canonical_feature_id": "sma_gap_20",
+      "evidence": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "close_t / mean(close[t-19:t]) - 1",
+      "historical_feature_id": "sma_gap_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase10"
+    },
+    {
+      "canonical_feature_id": "variance_ratio_5_60",
+      "evidence": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "var(sum(log_return_1 over 5), trailing 60) / (5 * var(log_return_1, trailing 60))",
+      "historical_feature_id": "variance_ratio_5_60",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase10"
+    },
+    {
+      "canonical_feature_id": "volatility_regime_ratio_20_60",
+      "evidence": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "sqrt(mean(log_return_1^2, trailing 20)) / sqrt(mean(log_return_1^2, trailing 60))",
+      "historical_feature_id": "volatility_regime_ratio_20_60",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase10"
+    },
+    {
+      "canonical_feature_id": "evo_g1_normalized_momentum_bfcab62b2ef7",
+      "evidence": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/protocol.json",
+      "formula": "log(close_t / close_t-5) / sqrt(mean(r_i^2, i=t-19..t)); r_i=log(close_i/close_i-1)",
+      "historical_feature_id": "evo_g1_normalized_momentum_bfcab62b2ef7",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase11"
+    },
+    {
+      "canonical_feature_id": "evo_g1_normalized_momentum_92eaa534691a",
+      "evidence": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/protocol.json",
+      "formula": "log(close_t / close_t-10) / sqrt(mean(r_i^2, i=t-39..t)); r_i=log(close_i/close_i-1)",
+      "historical_feature_id": "evo_g1_normalized_momentum_92eaa534691a",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase11"
+    },
+    {
+      "canonical_feature_id": "evo_g1_normalized_momentum_76e143d640ba",
+      "evidence": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/protocol.json",
+      "formula": "log(close_t / close_t-20) / sqrt(mean(r_i^2, i=t-59..t)); r_i=log(close_i/close_i-1)",
+      "historical_feature_id": "evo_g1_normalized_momentum_76e143d640ba",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase11"
+    },
+    {
+      "canonical_feature_id": "evo_g1_robust_shock_db8e7eec3491",
+      "evidence": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/protocol.json",
+      "formula": "(r_t - median(r[t-20:t])) / (1.4826 * MAD(r[t-20:t]))",
+      "historical_feature_id": "evo_g1_robust_shock_db8e7eec3491",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase11"
+    },
+    {
+      "canonical_feature_id": "evo_g1_robust_shock_1b51f8d59431",
+      "evidence": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/protocol.json",
+      "formula": "(r_t - median(r[t-40:t])) / (1.4826 * MAD(r[t-40:t]))",
+      "historical_feature_id": "evo_g1_robust_shock_1b51f8d59431",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase11"
+    },
+    {
+      "canonical_feature_id": "evo_g1_robust_shock_3e6653e38458",
+      "evidence": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/protocol.json",
+      "formula": "(r_t - median(r[t-60:t])) / (1.4826 * MAD(r[t-60:t]))",
+      "historical_feature_id": "evo_g1_robust_shock_3e6653e38458",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase11"
+    },
+    {
+      "canonical_feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "evidence": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/frozen_protocol.json; feature_catalog.json",
+      "formula": "log(close[t-1] / open[t-1])",
+      "historical_feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase12"
+    },
+    {
+      "canonical_feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "evidence": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/frozen_protocol.json; feature_catalog.json",
+      "formula": "sqrt(mean(log(high[i]/low[i])**2, i=t-20..t-1)/(4*ln(2)))",
+      "historical_feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase12"
+    },
+    {
+      "canonical_feature_id": "vix_log_return_lag_1",
+      "evidence": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json",
+      "formula": "source_log_return at strict-prior source-native lag 1",
+      "historical_feature_id": "vix_log_return_lag_1",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase14_1"
+    },
+    {
+      "canonical_feature_id": "vix_log_return_lag_2",
+      "evidence": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json",
+      "formula": "source_log_return at strict-prior source-native lag 2",
+      "historical_feature_id": "vix_log_return_lag_2",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase14_1"
+    },
+    {
+      "canonical_feature_id": "vix_log_return_lag_3",
+      "evidence": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json",
+      "formula": "source_log_return at strict-prior source-native lag 3",
+      "historical_feature_id": "vix_log_return_lag_3",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase14_1"
+    },
+    {
+      "canonical_feature_id": "realized_volatility_20",
+      "evidence": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json",
+      "formula": "sqrt(sum(log_return_1^2, trailing 20))",
+      "historical_feature_id": "realized_volatility_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase14_1"
+    },
+    {
+      "canonical_feature_id": "evo_g1_interaction_product_3e5abbabeb46",
+      "evidence": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json",
+      "formula": "vix_log_return_lag_1 * realized_volatility_20",
+      "historical_feature_id": "evo_g1_interaction_product_3e5abbabeb46",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase14_1"
+    },
+    {
+      "canonical_feature_id": "evo_g1_interaction_product_a479a4a475ae",
+      "evidence": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json",
+      "formula": "vix_log_return_lag_2 * realized_volatility_20",
+      "historical_feature_id": "evo_g1_interaction_product_a479a4a475ae",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase14_1"
+    },
+    {
+      "canonical_feature_id": "evo_g1_interaction_product_44d9159d2695",
+      "evidence": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json",
+      "formula": "vix_log_return_lag_3 * realized_volatility_20",
+      "historical_feature_id": "evo_g1_interaction_product_44d9159d2695",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase14_1"
+    },
+    {
+      "canonical_feature_id": "abs_return",
+      "evidence": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+      "formula": "abs(r[t])",
+      "historical_feature_id": "abs_return",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase15_3"
+    },
+    {
+      "canonical_feature_id": "ewma_variance_094",
+      "evidence": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+      "formula": "EWMA(r[i]^2, lambda=.94), initialized at first finite r^2 and updated through i=t",
+      "historical_feature_id": "ewma_variance_094",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase15_3"
+    },
+    {
+      "canonical_feature_id": "garman_klass_variance",
+      "evidence": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+      "formula": "0.5*log(H[t]/L[t])^2-(2*log(2)-1)*log(C[t]/O[t])^2",
+      "historical_feature_id": "garman_klass_variance",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase15_3"
+    },
+    {
+      "canonical_feature_id": "log_body",
+      "evidence": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+      "formula": "log(C[t]/O[t])",
+      "historical_feature_id": "log_body",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase15_3"
+    },
+    {
+      "canonical_feature_id": "log_gap",
+      "evidence": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+      "formula": "log(O[t]/C[t-1])",
+      "historical_feature_id": "log_gap",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase15_3"
+    },
+    {
+      "canonical_feature_id": "log_range",
+      "evidence": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+      "formula": "log(H[t]/L[t])",
+      "historical_feature_id": "log_range",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase15_3"
+    },
+    {
+      "canonical_feature_id": "parkinson_variance",
+      "evidence": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+      "formula": "log(H[t]/L[t])^2/(4*log(2))",
+      "historical_feature_id": "parkinson_variance",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase15_3"
+    },
+    {
+      "canonical_feature_id": "realized_variance_20",
+      "evidence": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+      "formula": "mean(r[t-19:t]^2)",
+      "historical_feature_id": "realized_variance_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase15_3"
+    },
+    {
+      "canonical_feature_id": "realized_variance_5",
+      "evidence": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+      "formula": "mean(r[t-4:t]^2)",
+      "historical_feature_id": "realized_variance_5",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase15_3"
+    },
+    {
+      "canonical_feature_id": "rogers_satchell_variance",
+      "evidence": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+      "formula": "log(H[t]/C[t])*log(H[t]/O[t])+log(L[t]/C[t])*log(L[t]/O[t])",
+      "historical_feature_id": "rogers_satchell_variance",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase15_3"
+    },
+    {
+      "canonical_feature_id": "squared_return",
+      "evidence": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+      "formula": "r[t]^2",
+      "historical_feature_id": "squared_return",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase15_3"
+    },
+    {
+      "canonical_feature_id": "volatility_of_variance_20",
+      "evidence": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+      "formula": "population_std(r[t-19:t]^2)",
+      "historical_feature_id": "volatility_of_variance_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase15_3"
+    },
+    {
+      "canonical_feature_id": "squared_return",
+      "evidence": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+      "formula": "r[t]^2",
+      "historical_feature_id": "daily_variance_1",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase15_3"
+    },
+    {
+      "canonical_feature_id": "realized_variance_20",
+      "evidence": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+      "formula": "mean(r[t-19:t]^2)",
+      "historical_feature_id": "daily_variance_mean_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase15_3"
+    },
+    {
+      "canonical_feature_id": "realized_variance_5",
+      "evidence": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+      "formula": "mean(r[t-4:t]^2)",
+      "historical_feature_id": "daily_variance_mean_5",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase15_3"
+    },
+    {
+      "canonical_feature_id": "downside_gap_sq",
+      "evidence": "reports/figures/2026-11-08_12-59-14_phase19_2_evolution/feature_catalog.json",
+      "formula": "max(-g_t,0)^2",
+      "historical_feature_id": "downside_gap_sq",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase19_2"
+    },
+    {
+      "canonical_feature_id": "downside_gap_range",
+      "evidence": "reports/figures/2026-11-08_12-59-14_phase19_2_evolution/feature_catalog.json",
+      "formula": "max(-g_t,0)*q_t",
+      "historical_feature_id": "downside_gap_range",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase19_2"
+    },
+    {
+      "canonical_feature_id": "downside_body_range",
+      "evidence": "reports/figures/2026-11-08_12-59-14_phase19_2_evolution/feature_catalog.json",
+      "formula": "max(-b_t,0)*q_t",
+      "historical_feature_id": "downside_body_range",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase19_2"
+    },
+    {
+      "canonical_feature_id": "downside_gap_sq_mean5",
+      "evidence": "reports/figures/2026-11-08_12-59-14_phase19_2_evolution/feature_catalog.json",
+      "formula": "mean(downside_gap_sq[t-4:t])",
+      "historical_feature_id": "downside_gap_sq_mean5",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase19_2"
+    },
+    {
+      "canonical_feature_id": "downside_gap_range_mean5",
+      "evidence": "reports/figures/2026-11-08_12-59-14_phase19_2_evolution/feature_catalog.json",
+      "formula": "mean(downside_gap_range[t-4:t])",
+      "historical_feature_id": "downside_gap_range_mean5",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase19_2"
+    },
+    {
+      "canonical_feature_id": "downside_body_range_mean5",
+      "evidence": "reports/figures/2026-11-08_12-59-14_phase19_2_evolution/feature_catalog.json",
+      "formula": "mean(downside_body_range[t-4:t])",
+      "historical_feature_id": "downside_body_range_mean5",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase19_2"
+    },
+    {
+      "canonical_feature_id": "downside_gap_sq_share5",
+      "evidence": "reports/figures/2026-11-08_12-59-14_phase19_2_evolution/feature_catalog.json",
+      "formula": "sum(downside_gap_sq[t-4:t])/(sum(r^2[t-4:t])+epsilon)",
+      "historical_feature_id": "downside_gap_sq_share5",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase19_2"
+    },
+    {
+      "canonical_feature_id": "downside_gap_range_share5",
+      "evidence": "reports/figures/2026-11-08_12-59-14_phase19_2_evolution/feature_catalog.json",
+      "formula": "sum(downside_gap_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "historical_feature_id": "downside_gap_range_share5",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase19_2"
+    },
+    {
+      "canonical_feature_id": "downside_body_range_share5",
+      "evidence": "reports/figures/2026-11-08_12-59-14_phase19_2_evolution/feature_catalog.json",
+      "formula": "sum(downside_body_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "historical_feature_id": "downside_body_range_share5",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase19_2"
+    },
+    {
+      "canonical_feature_id": "downside_gap_sq",
+      "evidence": "P19.2 feature_catalog.json; P19.5 protocol.json; Phase19.6 report",
+      "formula": "max(-g_t,0)^2",
+      "historical_feature_id": "downside_gap_sq",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase19_3_to_6"
+    },
+    {
+      "canonical_feature_id": "downside_gap_range",
+      "evidence": "P19.2 feature_catalog.json; P19.5 protocol.json; Phase19.6 report",
+      "formula": "max(-g_t,0) * log(H_t/L_t)",
+      "historical_feature_id": "downside_gap_range",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase19_3_to_6"
+    },
+    {
+      "canonical_feature_id": "downside_body_range",
+      "evidence": "P19.2 feature_catalog.json; P19.5 protocol.json; Phase19.6 report",
+      "formula": "max(-b_t,0) * log(H_t/L_t)",
+      "historical_feature_id": "downside_body_range",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase19_3_to_6"
+    },
+    {
+      "canonical_feature_id": "log_return_1",
+      "evidence": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv (header only); dataset/contract.json; docs/CODEX_QUANT_PHASE9_GOAL.md; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "log(close_t / close_{t-1})",
+      "historical_feature_id": "log_return_1",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase9"
+    },
+    {
+      "canonical_feature_id": "log_return_5",
+      "evidence": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv (header only); dataset/contract.json; docs/CODEX_QUANT_PHASE9_GOAL.md; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "log(close_t / close_{t-5})",
+      "historical_feature_id": "log_return_5",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase9"
+    },
+    {
+      "canonical_feature_id": "momentum_20",
+      "evidence": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv (header only); dataset/contract.json; docs/CODEX_QUANT_PHASE9_GOAL.md; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "close_t / close_{t-20} - 1",
+      "historical_feature_id": "momentum_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase9"
+    },
+    {
+      "canonical_feature_id": "sma_gap_20",
+      "evidence": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv (header only); dataset/contract.json; docs/CODEX_QUANT_PHASE9_GOAL.md; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "close_t / mean(close[t-19:t]) - 1",
+      "historical_feature_id": "sma_gap_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase9"
+    },
+    {
+      "canonical_feature_id": "realized_volatility_20",
+      "evidence": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv (header only); dataset/contract.json; docs/CODEX_QUANT_PHASE9_GOAL.md; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "sqrt(sum(log_return_1^2, trailing 20))",
+      "historical_feature_id": "realized_volatility_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase9"
+    },
+    {
+      "canonical_feature_id": "downside_semivolatility_20",
+      "evidence": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv (header only); dataset/contract.json; docs/CODEX_QUANT_PHASE9_GOAL.md; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "sqrt(mean(min(log_return_1, 0)^2, trailing 20))",
+      "historical_feature_id": "downside_semivolatility_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase9"
+    },
+    {
+      "canonical_feature_id": "drawdown_20",
+      "evidence": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv (header only); dataset/contract.json; docs/CODEX_QUANT_PHASE9_GOAL.md; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "close_t / max(close[t-19:t]) - 1",
+      "historical_feature_id": "drawdown_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase9"
+    },
+    {
+      "canonical_feature_id": "return_skew_60",
+      "evidence": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv (header only); dataset/contract.json; docs/CODEX_QUANT_PHASE9_GOAL.md; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "sample_skew(log_return_1, trailing 60)",
+      "historical_feature_id": "return_skew_60",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase9"
+    },
+    {
+      "canonical_feature_id": "return_excess_kurtosis_60",
+      "evidence": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv (header only); dataset/contract.json; docs/CODEX_QUANT_PHASE9_GOAL.md; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "Fisher excess kurtosis(log_return_1, trailing 60)",
+      "historical_feature_id": "return_excess_kurtosis_60",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase9"
+    },
+    {
+      "canonical_feature_id": "absolute_return_q95_60",
+      "evidence": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv (header only); dataset/contract.json; docs/CODEX_QUANT_PHASE9_GOAL.md; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "quantile(abs(log_return_1), 0.95, trailing 60)",
+      "historical_feature_id": "absolute_return_q95_60",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase9"
+    },
+    {
+      "canonical_feature_id": "return_autocorrelation_1_60",
+      "evidence": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv (header only); dataset/contract.json; docs/CODEX_QUANT_PHASE9_GOAL.md; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "lag-1 autocorrelation of log_return_1 over trailing 60 returns [t-59:t]",
+      "historical_feature_id": "return_autocorrelation_1_60",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase9"
+    },
+    {
+      "canonical_feature_id": "variance_ratio_5_60",
+      "evidence": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv (header only); dataset/contract.json; docs/CODEX_QUANT_PHASE9_GOAL.md; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "var(sum(log_return_1 over 5), trailing 60) / (5 * var(log_return_1, trailing 60))",
+      "historical_feature_id": "variance_ratio_5_60",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase9"
+    },
+    {
+      "canonical_feature_id": "return_zscore_20",
+      "evidence": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv (header only); dataset/contract.json; docs/CODEX_QUANT_PHASE9_GOAL.md; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "(log_return_1_t - trailing_mean_20) / trailing_std_20",
+      "historical_feature_id": "return_zscore_20",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase9"
+    },
+    {
+      "canonical_feature_id": "volatility_regime_ratio_20_60",
+      "evidence": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv (header only); dataset/contract.json; docs/CODEX_QUANT_PHASE9_GOAL.md; src/quant/eda/features/registry.py (formula catalog)",
+      "formula": "sqrt(mean(log_return_1^2, trailing 20)) / sqrt(mean(log_return_1^2, trailing 60))",
+      "historical_feature_id": "volatility_regime_ratio_20_60",
+      "match_type": "exact_id_or_formula",
+      "phase_index": "phase9"
+    },
+    {
+      "canonical_feature_id": "absolute_return_q95_60",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "quantile(abs(log_return_1), 0.95, trailing 60)",
+      "historical_feature_id": "absolute_return_q95_60",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "cot_vintage_change",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "latest available COT vintage change as of decision_time",
+      "historical_feature_id": "cot_vintage_change",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "cross_asset_return_spread",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "asset_A_return_t-1 - asset_B_return_t-1",
+      "historical_feature_id": "cross_asset_return_spread",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "downside_semivolatility_20",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "sqrt(mean(min(log_return_1, 0)^2, trailing 20))",
+      "historical_feature_id": "downside_semivolatility_20",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "drawdown_20",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "close_t / max(close[t-19:t]) - 1",
+      "historical_feature_id": "drawdown_20",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "elapsed_calendar_days_since_prior_bar",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "(decision_time_t - decision_time_{t-1}) in calendar days",
+      "historical_feature_id": "elapsed_calendar_days_since_prior_bar",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "ema_gap_20",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "close_t / EMA_20(close)_t - 1",
+      "historical_feature_id": "ema_gap_20",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "ewma_volatility_20",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "sqrt(EWMA(log_return_1^2, span=20, adjust=False))",
+      "historical_feature_id": "ewma_volatility_20",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "log_return_1",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "log(close_t / close_{t-1})",
+      "historical_feature_id": "log_return_1",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "log_return_5",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "log(close_t / close_{t-5})",
+      "historical_feature_id": "log_return_5",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "macro_release_value",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "latest first-release macro vintage available by decision_time",
+      "historical_feature_id": "macro_release_value",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "momentum_20",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "close_t / close_{t-20} - 1",
+      "historical_feature_id": "momentum_20",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "range_ratio",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "(high_t - low_t) / close_t",
+      "historical_feature_id": "range_ratio",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "realized_volatility_20",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "sqrt(sum(log_return_1^2, trailing 20))",
+      "historical_feature_id": "realized_volatility_20",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "return_autocorrelation_1_60",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "lag-1 autocorrelation of log_return_1 over trailing 60 returns [t-59:t]",
+      "historical_feature_id": "return_autocorrelation_1_60",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "return_excess_kurtosis_60",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "Fisher excess kurtosis(log_return_1, trailing 60)",
+      "historical_feature_id": "return_excess_kurtosis_60",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "return_skew_60",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "sample_skew(log_return_1, trailing 60)",
+      "historical_feature_id": "return_skew_60",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "return_zscore_20",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "(log_return_1_t - trailing_mean_20) / trailing_std_20",
+      "historical_feature_id": "return_zscore_20",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "sma_gap_20",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "close_t / mean(close[t-19:t]) - 1",
+      "historical_feature_id": "sma_gap_20",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "variance_ratio_5_60",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "var(sum(log_return_1 over 5), trailing 60) / (5 * var(log_return_1, trailing 60))",
+      "historical_feature_id": "variance_ratio_5_60",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "volatility_regime_ratio_20_60",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "sqrt(mean(log_return_1^2, trailing 20)) / sqrt(mean(log_return_1^2, trailing 60))",
+      "historical_feature_id": "volatility_regime_ratio_20_60",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "weekday_cos",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "cos(2*pi*UTC-index-weekday/7)",
+      "historical_feature_id": "weekday_cos",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "weekday_sin",
+      "evidence": "src/quant/eda/features/registry.py",
+      "formula": "sin(2*pi*UTC-index-weekday/7)",
+      "historical_feature_id": "weekday_sin",
+      "match_type": "registry_id",
+      "phase_index": "current_registry"
+    },
+    {
+      "canonical_feature_id": "return_autocorr_20",
+      "evidence": "EDA_MISSION.md:721; src/quant/eda/pipeline.py:963",
+      "formula": "Pearson correlation of adjacent returns within the 20 strictly prior log returns (19 adjacent pairs)",
+      "historical_feature_id": "return_autocorr_20",
+      "match_type": "exact historical id from mission/code; absent Phase20 index",
+      "phase_index": "historical EDA inventory"
+    }
+  ],
+  "phase20_non_feature_hypotheses": [
+    {
+      "classification": "target re-expression, not a distinct predictor family",
+      "proposal": "normalized future realized variance"
+    },
+    {
+      "classification": "deduplicated with existing tail/risk-state work; not scored in Phase20",
+      "proposal": "tail/regime slices"
+    },
+    {
+      "classification": "has Phase15.3 feature analogue; novelty not established",
+      "proposal": "volatility-of-volatility"
+    },
+    {
+      "classification": "overlaps prior return, tail and drawdown features; not searched in Phase20",
+      "proposal": "shock magnitude / drawdown"
+    },
+    {
+      "classification": "distinct concept but infeasible because current warehouse is daily/date-grain without intraday GVZ",
+      "proposal": "intraday co-jump"
+    }
+  ],
+  "phase21_23_no_new_predictive_feature_search": {
+    "evidence": [
+      "EDA_MISSION.md:Phase21",
+      "EDA_MISSION.md:Phase22",
+      "EDA_MISSION.md:Phase23",
+      "EDA_MISSION.md:Phase24",
+      "EDA_MISSION.md:Phase25/26"
+    ],
+    "phase21": "reused the existing fixed EWMA(.94) baseline for forward forecasts; no new feature family or selection",
+    "phase22": "descriptive multi-asset EDA only; no predictive feature search or selection",
+    "phase23": "comprehensive descriptive EDA/ledger/capability review; no model fit/search, no selected feature",
+    "phase24": "fixed multi-asset EWMA(.94) guarded forward path; no new feature definition or forecast commitment",
+    "phase25_26": "ingestion recovery/verification only; no feature search"
+  },
+  "schema_version": "phase27-historical-dedup-v1",
+  "semantic_family_notes": [
+    {
+      "evidence": [
+        "EDA_MISSION.md:Phase9",
+        "EDA_MISSION.md:Phase10",
+        "EDA_MISSION.md:Phase11",
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.json"
+      ],
+      "family": "close-derived return/momentum/distribution/risk-state",
+      "history": "Phases 9-10 tested 14 close-derived definitions h1/5/20 and selected none; Phase11 normalized momentum/robust shocks had 15/18 pruned and only normalized momentum 10/40 scored inconclusively; later registry additions remain semantic relatives, not new evidence."
+    },
+    {
+      "evidence": [
+        "EDA_MISSION.md:Phase12",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json"
+      ],
+      "family": "OHLC body/range/volatility estimators",
+      "history": "Phase12 body/range/Parkinson inconclusive or redundant; Phase15.3 included log body/gap/range and Parkinson/GK/RS panel without feature selection; P19 downside interactions are descendants, not independent family."
+    },
+    {
+      "evidence": [
+        "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json",
+        "EDA_MISSION.md:Phase13/14.1"
+      ],
+      "family": "cross-asset VIX lags/interactions",
+      "history": "Phase13 yielded zero eligible pairs; Phase14.1 0/54 gates; dates do not prove cross-source timing."
+    },
+    {
+      "evidence": [
+        "src/quant/eda/phase15_risk_state.py",
+        "EDA_MISSION.md:Phase15 risk-state, Phase19.5/19.6"
+      ],
+      "family": "downside share/risk state",
+      "history": "Phase15 risk-classification Brier improvement 0.000616 had CI crossing zero and Holm p=1; Phase19 downside gap/body family remained negative; do not rename descendants as novel."
+    },
+    {
+      "evidence": [
+        "src/quant/eda/features/registry.py",
+        "EDA/Final_Report/Forecasting_Handover.md"
+      ],
+      "family": "macro/COT values and vintage changes",
+      "history": "No predictive release/vintage trial with authenticated known-at; these are disabled contract placeholders only."
+    },
+    {
+      "evidence": [
+        "src/quant/eda/features/registry.py"
+      ],
+      "family": "calendar and elapsed time",
+      "history": "Registry-only representations; session calendars and time-zone semantics unverified."
+    },
+    {
+      "evidence": [
+        "src/quant/eda/pipeline.py:963",
+        "EDA_MISSION.md:721",
+        "tests/eda/test_pipeline.py:906"
+      ],
+      "family": "unregistered lag-1 return autocorrelation, window 20",
+      "history": "Historical EDA candidate return_autocorr_20 was tested over h1/5/20, was unselected (raw p=.4436/.6634/.7187; joint Holm p=1.0), and differs from registry return_autocorrelation_1_60."
+    }
+  ],
+  "source_index": "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json",
+  "unmapped_historical_index_definitions": []
+}

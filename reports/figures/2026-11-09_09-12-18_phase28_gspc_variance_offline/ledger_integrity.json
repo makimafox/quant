@@ -1,0 +1,25 @@
+{
+  "classification": "read_only_preflight_preservation_check; no database connection opened",
+  "phase21": {
+    "path": "reports/figures/2026-11-08_18-42-00_xauusd_phase21_forward/forecast_ledger.sqlite",
+    "verification_method": "filesystem size and SHA-256 only; saved independent read-only chain audit cross-referenced",
+    "bytes": 98304,
+    "sha256_current": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72",
+    "sha256_pre_run_anchor": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72",
+    "sha256_matches": true,
+    "chain_head_from_saved_audit": "289edc7321db52a1bea2c53cfc97596ab27bc807f21d07ee82e70218547cfa63",
+    "saved_audit_state": "six records: three forecasts and three lifecycle events; all three forecasts pending; zero matured/scored; SQLite integrity check ok"
+  },
+  "phase24": {
+    "expected_path": "reports/figures/2026-11-08_21-17-16_phase24_multiasset_forward/",
+    "verification_method": "read-only filesystem search for SQLite ledger files and saved Phase24 verification summary",
+    "sqlite_ledger_files_found": 0,
+    "state": "absent; no Phase24 ledger created"
+  },
+  "phase28_mutations": {
+    "phase21_opened_for_write": false,
+    "phase21_or_phase24_events_appended": false,
+    "forecast_committed": false,
+    "maturity_or_scoring_run": false
+  }
+}

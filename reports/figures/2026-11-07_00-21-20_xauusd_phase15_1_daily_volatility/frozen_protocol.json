@@ -1,0 +1,43 @@
+{
+  "baselines": [
+    "training_mean_variance",
+    "training_median_variance",
+    "last_daily_variance_persistence",
+    "rolling_daily_variance_20",
+    "ewma_daily_variance_decay_0.94"
+  ],
+  "candidate_hypotheses_scored": 0,
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "code_sha256": {
+    "phase15_1_real_baseline.py": "7d6db87f0ee1a4fee69ab367258de6b870c11141d042c1ea642c0c327ffd6c53",
+    "volatility_baseline.py": "c3dd5075c1b04812c8d2606558a08c256fec6ad8f3effba6ff3e2bb96ae71522"
+  },
+  "development_cutoff_exclusive_utc": "2024-11-20T00:00:00Z",
+  "features_scored": [],
+  "folds": {
+    "inner_per_outer": 2,
+    "outer": 3,
+    "type": "expanding chronological walk-forward"
+  },
+  "horizons_observations": [
+    1,
+    5,
+    20
+  ],
+  "input_path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+  "input_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+  "interpretation": "adaptive development baseline evidence only; not verified PIT, independent validation, or trading evidence",
+  "lag_policy": "baselines use daily return history through each origin; no OHLC feature candidate is rescored",
+  "metrics": [
+    "QLIKE",
+    "RMSE",
+    "MAE"
+  ],
+  "prediction_origin": "after fully completed bar at t; this is a modeling assumption, not a verified historical clock",
+  "purging": "remove training labels whose closed outcome interval intersects evaluation intervals",
+  "source_basis_claim": "USER_CLAIMED_NONPROFIT_ACADEMIC_RESEARCH_EXCEPTION",
+  "source_basis_status": "user assertion; not independently adjudicated legal advice",
+  "source_metadata": "TradingView-labeled OANDA:XAUUSD daily bars; source/session availability unauthenticated",
+  "status": "FROZEN_BEFORE_SCORING",
+  "target": "sum of next h squared close-to-close log returns; cumulative, not annualized"
+}

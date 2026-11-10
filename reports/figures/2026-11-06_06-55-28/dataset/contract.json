@@ -1,0 +1,142 @@
+{
+  "contract_version": "1.0.0",
+  "feature_columns": [
+    "log_return_1",
+    "log_return_5",
+    "momentum_20",
+    "sma_gap_20",
+    "realized_volatility_20",
+    "downside_semivolatility_20",
+    "drawdown_20",
+    "return_skew_60",
+    "return_excess_kurtosis_60",
+    "absolute_return_q95_60",
+    "return_autocorrelation_1_60",
+    "variance_ratio_5_60",
+    "return_zscore_20",
+    "volatility_regime_ratio_20_60"
+  ],
+  "files": {
+    "X.csv": {
+      "bytes": 156659,
+      "sha256": "7e94a601889c48ba15c83f8c064b80cb328c15bce9a10cac39119f8a4b90a0e8"
+    },
+    "metadata.csv": {
+      "bytes": 89983,
+      "sha256": "86e14579e0af94fc6d834d6a82021c54af7b67213acb41b9f7e0e0f5cff4ce20"
+    },
+    "y.csv": {
+      "bytes": 11868,
+      "sha256": "9e64ee0800737eb8ae04c7b05975e875fc50a6ce3b54a798225ec2e6955e93c8"
+    }
+  },
+  "metadata_columns": [
+    "instrument_id",
+    "source_id",
+    "decision_time",
+    "feature_available_at",
+    "target_end_time",
+    "label_available_at",
+    "run_mode"
+  ],
+  "mode": "engineering_demo",
+  "provenance": {
+    "evidence": {
+      "code": {
+        "git_revision": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+        "source_sha256": {
+          "src/quant/eda/datasets/contract.py": "960644d541934c3af9d09f7d1fc456a9ae9eba2e3b0d35259e919310c5a64d58",
+          "src/quant/eda/datasets/readiness.py": "db44518dd125327d3de7ce8d2cddb9e949d7b3929337d9d6b5ef2384447d4473",
+          "src/quant/eda/demo.py": "68a2e948c6bd4b6122cd3927fe06510227f2ef5e85281430e22260c2353f8da1",
+          "src/quant/eda/features/readiness.py": "da56b5a530566abcc7767ffa41b5b0f31be34905f7a233c4ca1af7e0942fb80c",
+          "src/quant/eda/features/registry.py": "e4514ebe36fc916ddebae0e7fa30bf6b4459eac45a26432f065ad5dafefcc466",
+          "src/quant/eda/validation/chronological.py": "b09a7714f5f374208ad5e9d8fc2cc93486872f2fb4f3c24114fdee11b03c56cb",
+          "src/quant/eda/validation/screening.py": "40c9384e65844c7f9f92fcec6b5583f8581ab11a29abd2ef11c788501dfde50d",
+          "src/quant/models/baseline.py": "3de93527290f78ae6982253df344eebb431ed9850bbf89b7123696f88b2f5ecd"
+        }
+      },
+      "feature_registry": {
+        "catalog_sha256": "2ffdec8d6fcc923166244815c01b44fb85a50c84b4a3f177192821abcef1fef6",
+        "feature_ids": [
+          "log_return_1",
+          "log_return_5",
+          "momentum_20",
+          "sma_gap_20",
+          "realized_volatility_20",
+          "downside_semivolatility_20",
+          "drawdown_20",
+          "return_skew_60",
+          "return_excess_kurtosis_60",
+          "absolute_return_q95_60",
+          "return_autocorrelation_1_60",
+          "variance_ratio_5_60",
+          "return_zscore_20",
+          "volatility_regime_ratio_20_60"
+        ],
+        "version": "1.1.0"
+      },
+      "processing_config": {
+        "feature_ids": [
+          "log_return_1",
+          "log_return_5",
+          "momentum_20",
+          "sma_gap_20",
+          "realized_volatility_20",
+          "downside_semivolatility_20",
+          "drawdown_20",
+          "return_skew_60",
+          "return_excess_kurtosis_60",
+          "absolute_return_q95_60",
+          "return_autocorrelation_1_60",
+          "variance_ratio_5_60",
+          "return_zscore_20",
+          "volatility_regime_ratio_20_60"
+        ],
+        "final_train_fraction": 0.8,
+        "nested_alpha_grid": [
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "prediction_horizon_observations": 1,
+        "rows": 600,
+        "seed": 1729,
+        "walk_forward_splits": 3
+      },
+      "runtime": {
+        "packages": {
+          "matplotlib": "3.11.2",
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "scipy": "1.18.1"
+        },
+        "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+        "python": "3.13.9"
+      },
+      "source": {
+        "input_sha256": "ecbb53cdbb300e2936b3c90755b2d1aba8ba91e56ccd49a5e0e630f93328990d",
+        "source_id": "seeded_synthetic_fixture",
+        "status": "SYNTHETIC_ONLY"
+      }
+    },
+    "limitation": "Provenance fields are descriptive metadata and do not authenticate a source or grant PIT eligibility.",
+    "schema_version": "1.0.0",
+    "status": "SUPPLIED_UNVERIFIED"
+  },
+  "readiness": {
+    "blockers": [
+      "engineering-demo export has no authenticated source/PIT/holdout evidence"
+    ],
+    "pit_verified": false,
+    "source_verified": false,
+    "status": "BLOCKED",
+    "trading_ready": false,
+    "untouched_holdout_verified": false
+  },
+  "readiness_evidence": {},
+  "rows": 535,
+  "status": "ENGINEERING_DEMO",
+  "target_column": "target",
+  "warning": "NOT VALIDATED / NOT FOR TRADING"
+}

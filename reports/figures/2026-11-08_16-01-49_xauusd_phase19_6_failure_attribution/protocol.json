@@ -1,0 +1,215 @@
+{
+  "decision_options": [
+    "FIX_GATE_OR_ALIGNMENT_BUG",
+    "G1_DIAGNOSTICS_NEGATIVE",
+    "INSUFFICIENT_DIAGNOSTIC_EVIDENCE"
+  ],
+  "diagnostic_only": true,
+  "error_handling": {
+    "identity_mismatch": "stop before interpretations; preserve raw P19.5 artifacts",
+    "invalid_or_nonfinite_forecast": "record invariant failure; do not score affected prediction",
+    "missing_inner_measurements": "NOT_ESTIMABLE; do not invent metrics",
+    "missing_prediction_parity": "stop loss recomputation for affected identity and mark NOT_ESTIMABLE",
+    "no_outer_scores": "report NOT_AVAILABLE; do not generate outer forecasts",
+    "snapshot_mismatch": "stop before diagnosis and emit discrepancy-only status",
+    "undefined_pearson": "never coerce to 0 or 1; retain reason code"
+  },
+  "frozen_at_bangkok": "2026-11-08T16:01:49.185831+07:00",
+  "frozen_contract": {
+    "alpha_grid": [
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "bootstrap": {
+      "block_method": "circular moving blocks within inner fold",
+      "family_size": 108,
+      "familywise_tail_each_side": 0.0002314814814814815,
+      "replicates": 10000,
+      "seed_base": 19201
+    },
+    "candidate_ids": [
+      "downside_gap_sq",
+      "downside_gap_range",
+      "downside_body_range"
+    ],
+    "continuation_order": [
+      "COMPARABLE",
+      "coverage >= 0.95",
+      "max abs train Pearson < 0.95",
+      "mean candidate-minus-parent QLIKE < 0",
+      "mean candidate-minus-EWMA QLIKE < 0",
+      "108-family upper endpoint < 0 vs parent",
+      "108-family upper endpoint < 0 vs EWMA",
+      "both inner folds have negative deltas vs both references"
+    ],
+    "elasticnet_l1_ratio_grid": [
+      0.2,
+      0.5,
+      0.8
+    ],
+    "ewma_decay": 0.94,
+    "fold_geometry": "chronological expanding 3 outer \u00d7 2 inner; closed overlapping label intervals purged; zero additional embargo",
+    "g2_g3_enabled": false,
+    "gate": {
+      "kind": "absolute Pearson",
+      "near_constant_relative_tolerance": "8 * machine epsilon",
+      "pairs_per_geometry": 10,
+      "pairwise_finite_min_n": 3,
+      "rule": "strict max abs r < .95",
+      "status_rules": {
+        "max_abs_r_ge_0.95": "REDUNDANT",
+        "no_valid_pairs": "NOT_COMPARABLE",
+        "otherwise": "COMPARABLE"
+      },
+      "threshold": 0.95
+    },
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "inner_folds": 2,
+    "model_families": [
+      "ridge",
+      "elasticnet"
+    ],
+    "outer_folds": 3,
+    "parent_features": [
+      "log_gap",
+      "log_body",
+      "log_range",
+      "squared_return",
+      "realized_variance_5"
+    ],
+    "preprocess": "median imputation then standardization fitted on inner training rows only",
+    "qlike": "log(forecast variance) + realized variance / forecast variance",
+    "target": "sum squared log close returns from t+1 through t+h, h=1/5/20"
+  },
+  "git_head_at_freeze": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+  "input_fingerprints": {
+    "reports/figures/2026-11-08_12-59-14_phase19_2_evolution/candidate_generation_ledger.json": "48d2c2467939f46f38a4ae6cd78dd449ca93d2eabc5982c50090a4c3c3aef549",
+    "reports/figures/2026-11-08_12-59-14_phase19_2_evolution/protocol.json": "f8681eab3cb69bc13220799dd018b975bca5cc21084cb5fc95c78b5c4989eb3e",
+    "reports/figures/2026-11-08_13-32-04_xauusd_phase19_3_real/candidate_generation_ledger.json": "c0bd12945b8f37e627d0658d49bb6c0454ea2da559b35dd0d0910baf67b1f152",
+    "reports/figures/2026-11-08_13-32-04_xauusd_phase19_3_real/data_snapshot.json": "44d469a29ef7db7c423c03b4fb3126044e1a2811b2738bc1118c01b4eb55da97",
+    "reports/figures/2026-11-08_13-32-04_xauusd_phase19_3_real/fold_selection_and_evolution.json": "8dc57477aed8357433cd210a7bcddebaeba87e5757304071ac1e9b19d630011e",
+    "reports/figures/2026-11-08_13-32-04_xauusd_phase19_3_real/protocol.json": "dce450e15c3b7a637a06c2d21bb26da63d36b47848da915531325e43d46193bf",
+    "reports/figures/2026-11-08_14-10-51_xauusd_phase19_4_redundancy_audit/conditional_tests.json": "cb0f247ccbda2c06971b50499b2a98ed68753175732b4132e0d744054b18adc1",
+    "reports/figures/2026-11-08_14-10-51_xauusd_phase19_4_redundancy_audit/feature_diagnostics.json": "09bdf04b7fbf1e94b9744408b9798ce88c300c4c479dae4de0adcf0eb045ca6a",
+    "reports/figures/2026-11-08_14-10-51_xauusd_phase19_4_redundancy_audit/gate_pair_attribution.csv": "880b3b76d337bfe587404f96dc163cbd3a03e8704638c5af0244ecfc153ac6e5",
+    "reports/figures/2026-11-08_14-10-51_xauusd_phase19_4_redundancy_audit/paired_loss_summary.json": "ed1604fc5120a77027db9d592150238aab37980b38c90b817adf73d3cd2cf959",
+    "reports/figures/2026-11-08_14-10-51_xauusd_phase19_4_redundancy_audit/protocol.json": "5f26fe9849782fedbcef81e664183ff00d5a38acde56129dc39ad8e7d33ad765",
+    "reports/figures/2026-11-08_14-10-51_xauusd_phase19_4_redundancy_audit/protocol_stage3_clarification.json": "8f6b0d0ffb254397195dffa22caf657e7c78ace24d114f4106db34b185d5c88e",
+    "reports/figures/2026-11-08_15-38-55_xauusd_phase19_5_gate_replay/protocol.json": "8dd42a41cbca1d4b92c74f15528ed4dd7a307bfe555f4c575a6473ab6cc723c1",
+    "reports/figures/2026-11-08_15-38-55_xauusd_phase19_5_gate_replay/runs/run_20261108T083934448996Z_000/gate_ledger.json": "b70cbc3ada1b329cdb0e3ef3a13309f3f381a301793936be82f94313d6c4e3a1",
+    "reports/figures/2026-11-08_15-38-55_xauusd_phase19_5_gate_replay/runs/run_20261108T083934448996Z_000/manifest.json": "dc9d3b85fb276a74f27e1558814b5579d841ae4a11425129f01e5c2a7567e0a7",
+    "reports/figures/2026-11-08_15-38-55_xauusd_phase19_5_gate_replay/runs/run_20261108T083934448996Z_000/outer_fold_scores.json": "6f45e637c7de902d756838ab82449ab89a85b587d225b96263f43973ccc89c79",
+    "reports/figures/2026-11-08_15-38-55_xauusd_phase19_5_gate_replay/runs/run_20261108T083934448996Z_000/outer_inference.json": "fbc45f951ba5af57b8ec19c32ce9afd55635fb3d39454ef75c56d92ffee6778a",
+    "reports/figures/2026-11-08_15-38-55_xauusd_phase19_5_gate_replay/runs/run_20261108T083934448996Z_000/summary.json": "7e3754b14c61c9dbdda51bd00328c5d494000cbd64de48e699517c7d4ee8130b",
+    "src/quant/eda/phase15_3_fair_cutoff.py": "0ff99d594e82bc7e18fbad876aff4647a1b69f43b3792936b869e5c849617b91",
+    "src/quant/eda/phase19_2_feature_evolution.py": "5f829a294366788d302c23271185768280b3e8a444256a550307de789c5a7749",
+    "src/quant/eda/phase19_3_real_evolution.py": "94255898866b79cb4ae87b880dc2c79aa3260b5f27120d1bb1e42f5774110a00",
+    "src/quant/eda/phase19_5_gate_replay.py": "fc9ad78fa33cc0e2a6d5dbb802b8e9325d86789bdb93243580fa44813932f06a",
+    "src/quant/models/evaluation.py": "72f6151bcc8e5cb8e3b96fe5a22a96d8ffa491ec03e175ceefbd2707ab73d890",
+    "src/quant/models/offline_volatility_training.py": "91073fd32194d48ebf884fc0d74e9c2ddd6759ce0f9e77926321cd24ec440797"
+  },
+  "no_selection_or_promotion": true,
+  "outputs": {
+    "figures": [
+      "failure_waterfall.png",
+      "noncomparability_breakdown.png",
+      "inner_fold_paired_loss_distribution.png only if real inner per-origin recomputation succeeds"
+    ],
+    "no_row_level_data": true,
+    "required": [
+      "protocol.json",
+      "protocol.sha256",
+      "gate_failure_ledger.json",
+      "failure_waterfall.json",
+      "noncomparability_diagnostics.json",
+      "conditional_loss_diagnostics.json",
+      "audit_summary.json",
+      "manifest.json"
+    ],
+    "root": "reports/figures/2026-11-08_16-01-49_xauusd_phase19_6_failure_attribution"
+  },
+  "parent_phase19_5": {
+    "identity_reconciliation": {
+      "COMPARABLE": 30,
+      "NOT_COMPARABLE": 24,
+      "REDUNDANT": 0,
+      "selected": 0,
+      "total": 54
+    },
+    "prior_decision": "FIX_VALIDATED_G1_REPLAY_NEGATIVE",
+    "protocol_path": "reports/figures/2026-11-08_15-38-55_xauusd_phase19_5_gate_replay/protocol.json",
+    "protocol_sha256": "8dd42a41cbca1d4b92c74f15528ed4dd7a307bfe555f4c575a6473ab6cc723c1",
+    "run_manifest_sha256": "dc9d3b85fb276a74f27e1558814b5579d841ae4a11425129f01e5c2a7567e0a7",
+    "run_path": "reports/figures/2026-11-08_15-38-55_xauusd_phase19_5_gate_replay/runs/run_20261108T083934448996Z_000",
+    "snapshot_rows": 2076,
+    "snapshot_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350"
+  },
+  "phase": "19.6",
+  "questions_and_calculations": [
+    {
+      "id": "Q1_identity_reconciliation",
+      "method": "Require exactly 54 frozen identities with identical keys/statuses to P19.5 ledger: 30 COMPARABLE, 24 NOT_COMPARABLE, 0 REDUNDANT, 0 selected; abort interpretation on mismatch."
+    },
+    {
+      "id": "Q2_gate_inputs",
+      "method": "For every identity and each of two inner training folds \u00d7 five parent features, compute pair status, jointly finite n, each side finite/missing counts, unique counts, raw sample variance (ddof=1), near-constant status, finite overlap, and Pearson r only when defined. Also compute per-fold training-only median-imputed/standardized variance and unique count using existing sklearn preprocessing semantics. Persist aggregate counts only."
+    },
+    {
+      "id": "Q3_noncomparability",
+      "method": "For each of the 24 identities preserve all 10 pair records and candidate-level finite/unique/variance summaries by inner fold. Root flags may coexist: CANDIDATE_CONSTANT, PARENT_CONSTANT, BOTH_CONSTANT, INSUFFICIENT_FINITE_OVERLAP, ALL_MISSING_CANDIDATE, ALL_MISSING_PARENT, NUMERICALLY_UNDEFINED, and NO_VALID_PAIR. Primary attribution is assigned only if the pair table identifies a deterministic cause; otherwise UNRESOLVED_MULTI_CAUSE. Compare recomputed statuses with frozen P19.5 statuses."
+    },
+    {
+      "id": "Q4_ordered_failure_waterfall",
+      "method": "For each of 30 COMPARABLE identities reconstruct each frozen continuation predicate from saved inner_result and chosen configuration, in exact frozen order. Report marginal failures, first failure (multi-label if conjunction order does not identify unique cause), and cumulative survivors after each gate. Never change threshold or ranking."
+    },
+    {
+      "id": "Q5_signed_inner_loss",
+      "method": "Using each identity\u2019s already-selected P19.5 parent/candidate alpha and ratios (no retuning), deterministically refit only on the exact two inner training folds and calculate paired per-origin QLIKE deltas on the same inner validation origins against the selected parent and fixed EWMA. Positive candidate-minus-reference means worse. Keep loss arrays in memory only; persist identity/fold-level n, mean, median, sd, p05/p25/p75/p95, positive fraction, 5%-absolute-tail concentration and 5%-trimmed mean; never persist origin keys/actuals/forecasts/loss rows."
+    },
+    {
+      "id": "Q6_scale_and_fold_heterogeneity",
+      "method": "For the same permitted inner-validation scope, record target and candidate/parent/EWMA forecast p05/median/p95/min/max, counts at/below variance floor, nonpositive/nonfinite forecasts, and paired-delta sign/mean per fold. Summarize separately by horizon, feature, and family. No outer validation values are read for diagnostics."
+    },
+    {
+      "id": "Q7_statistical_scope",
+      "method": "Use only frozen saved familywise upper endpoints and seed/family denominator to describe uncertainty; recomputed inner per-origin diagnostics are descriptive and receive no new p-values, CIs, subgroup search, or multiplicity claims. State that no outer inference is available."
+    },
+    {
+      "id": "Q8_alignment_invariants",
+      "method": "Audit exact origin t to target end t+h mapping; feature dependencies <=t; close return labels t+1..t+h; cutoff and purging; shared inner-validation keys; train-only preprocessing. Add synthetic adversarial tests only; do not alter empirical scoring."
+    },
+    {
+      "id": "Q9_interpretation",
+      "method": "Separate demonstrated data/method/numerical facts from plausible mechanisms and unknowns. No new feature proposals are scored; future research alternatives may be proposals only."
+    }
+  ],
+  "source_and_model_fingerprints": {
+    "evaluation.py": "72f6151bcc8e5cb8e3b96fe5a22a96d8ffa491ec03e175ceefbd2707ab73d890",
+    "offline_volatility_training.py": "91073fd32194d48ebf884fc0d74e9c2ddd6759ce0f9e77926321cd24ec440797",
+    "phase15_3_fair_cutoff.py": "0ff99d594e82bc7e18fbad876aff4647a1b69f43b3792936b869e5c849617b91",
+    "phase19_2_feature_evolution.py": "5f829a294366788d302c23271185768280b3e8a444256a550307de789c5a7749",
+    "phase19_3_real_evolution.py": "94255898866b79cb4ae87b880dc2c79aa3260b5f27120d1bb1e42f5774110a00",
+    "phase19_5_gate_replay.py": "fc9ad78fa33cc0e2a6d5dbb802b8e9325d86789bdb93243580fa44813932f06a"
+  },
+  "source_policy": {
+    "empirical_observations": "existing PostgreSQL XAUUSD warehouse only",
+    "expected_snapshot_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+    "no_credentials_persisted": true,
+    "no_external_sources": true,
+    "no_per_origin_forecasts_or_labels_persisted": true,
+    "no_protected_holdout_or_outer_evaluation_labels_used": true,
+    "no_raw_rows_persisted": true,
+    "owner_authorization": "owner-provided academic research authorization; not independently authenticated vendor evidence",
+    "scope": "only existing Phase 19.5 nested inner-training/inner-validation development scope",
+    "transaction": "read-only REPEATABLE READ using Phase 19.3 loader/validator"
+  },
+  "status": "FROZEN_BEFORE_NEW_DIAGNOSTICS",
+  "version": "1.0.0"
+}

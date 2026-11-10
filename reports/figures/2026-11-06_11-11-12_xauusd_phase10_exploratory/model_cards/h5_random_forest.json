@@ -1,0 +1,154 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "dataset_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+  "feature_registry_version": "1.4.0",
+  "fold_metrics": [
+    {
+      "directional_accuracy": 0.5,
+      "fold": 1,
+      "mae": 0.013711632328525219,
+      "n": 580,
+      "parameters": {},
+      "regime_metrics": {
+        "feature": "volatility_regime_ratio_20_60",
+        "groups": {
+          "high_volatility": {
+            "random_forest": {
+              "directional_accuracy": 0.4979757085020243,
+              "mae": 0.01539902979046759,
+              "n": 247,
+              "rmse": 0.023315223580656377
+            }
+          },
+          "missing_regime": {
+            "random_forest": {
+              "directional_accuracy": null,
+              "mae": null,
+              "n": 0,
+              "rmse": null
+            }
+          },
+          "other": {
+            "random_forest": {
+              "directional_accuracy": 0.5015015015015015,
+              "mae": 0.01246001919609349,
+              "n": 333,
+              "rmse": 0.01620600003704325
+            }
+          }
+        },
+        "status": "COMPLETED",
+        "threshold_quantile": 0.75,
+        "training_only_threshold": 1.047583201431257
+      },
+      "rmse": 0.019552157535500894,
+      "rmse_delta_vs_baselines": {
+        "historical_mean": 0.00041268532859861304,
+        "persistence": -0.026393209191548375,
+        "zero_return": 0.0002929289958841473
+      }
+    },
+    {
+      "directional_accuracy": 0.5872193436960277,
+      "fold": 2,
+      "mae": 0.01585447494492728,
+      "n": 579,
+      "parameters": {},
+      "regime_metrics": {
+        "feature": "volatility_regime_ratio_20_60",
+        "groups": {
+          "high_volatility": {
+            "random_forest": {
+              "directional_accuracy": 0.640625,
+              "mae": 0.015281605268649162,
+              "n": 128,
+              "rmse": 0.02065289388826461
+            }
+          },
+          "missing_regime": {
+            "random_forest": {
+              "directional_accuracy": null,
+              "mae": null,
+              "n": 0,
+              "rmse": null
+            }
+          },
+          "other": {
+            "random_forest": {
+              "directional_accuracy": 0.5720620842572062,
+              "mae": 0.016017063234425276,
+              "n": 451,
+              "rmse": 0.020779140678933213
+            }
+          }
+        },
+        "status": "COMPLETED",
+        "threshold_quantile": 0.75,
+        "training_only_threshold": 1.1017336983870982
+      },
+      "rmse": 0.02075129732798287,
+      "rmse_delta_vs_baselines": {
+        "historical_mean": 6.89305516005656e-05,
+        "persistence": -0.03167707748029282,
+        "zero_return": 0.000156056756576671
+      }
+    },
+    {
+      "directional_accuracy": 0.5233160621761658,
+      "fold": 3,
+      "mae": 0.015615795195974638,
+      "n": 579,
+      "parameters": {},
+      "regime_metrics": {
+        "feature": "volatility_regime_ratio_20_60",
+        "groups": {
+          "high_volatility": {
+            "random_forest": {
+              "directional_accuracy": 0.6037735849056604,
+              "mae": 0.01722709587752627,
+              "n": 159,
+              "rmse": 0.02180314157155084
+            }
+          },
+          "missing_regime": {
+            "random_forest": {
+              "directional_accuracy": null,
+              "mae": null,
+              "n": 0,
+              "rmse": null
+            }
+          },
+          "other": {
+            "random_forest": {
+              "directional_accuracy": 0.4928571428571429,
+              "mae": 0.015005802795101518,
+              "n": 420,
+              "rmse": 0.019439113979665853
+            }
+          }
+        },
+        "status": "COMPLETED",
+        "threshold_quantile": 0.75,
+        "training_only_threshold": 1.0942563773119751
+      },
+      "rmse": 0.02011599283722202,
+      "rmse_delta_vs_baselines": {
+        "historical_mean": 0.00039895871449038486,
+        "persistence": -0.02832480660177368,
+        "zero_return": 0.00021631512988598556
+      }
+    }
+  ],
+  "horizon": 5,
+  "limitations": [
+    "Prior full-history screening makes all scores adaptive/exploratory.",
+    "Folds are development-only; the inspected 504-row tail is excluded by evaluation protocol.",
+    "Moving-block intervals and diagnostic iid p-values are not validation evidence.",
+    "No PIT authentication, prospective holdout, trading rule, or profitability claim."
+  ],
+  "model": "random_forest",
+  "protocol_sha256": "d2d7a97880993b63364eabdcf595c220f16967e591d659cb100f0f87d54ecef5",
+  "schema_version": "1.0.0",
+  "status": "ADAPTIVE_EXPLORATORY",
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

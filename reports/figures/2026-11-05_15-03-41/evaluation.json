@@ -1,0 +1,2592 @@
+{
+  "status": "completed",
+  "target": "future_log_return_1",
+  "target_definition": "log(close[t+1] / close[t]); origin at close[t], label starts at next observation",
+  "label_interpretation": "Close-to-close research label; attainable execution prices and trading returns are not modeled.",
+  "split": {
+    "method": "three expanding chronological validation folds; final chronological segment excluded from ranking",
+    "train_rows_final_fit": 1931,
+    "validation_rows_total": 480,
+    "holdout_rows": 483,
+    "train_end": "2024-11-25T00:00:00+00:00",
+    "validation_start": "2022-12-14T00:00:00+00:00",
+    "validation_end": "2024-11-25T00:00:00+00:00",
+    "holdout_start": "2024-11-27T00:00:00+00:00",
+    "last_validation_label_end": "2024-11-26T00:00:00+00:00",
+    "first_holdout_label_start": "2024-11-28T00:00:00+00:00"
+  },
+  "purge_observations": 1,
+  "folds": [
+    {
+      "fold": 1,
+      "train_rows": 1448,
+      "validation_rows": 160,
+      "train_end": "2022-12-12T00:00:00+00:00",
+      "train_label_end": "2022-12-13T00:00:00+00:00",
+      "validation_start": "2022-12-14T00:00:00+00:00",
+      "validation_label_start": "2022-12-15T00:00:00+00:00",
+      "validation_end": "2023-08-13T00:00:00+00:00",
+      "validation_label_end": "2023-08-14T00:00:00+00:00",
+      "purged_training_rows": 1,
+      "purged_validation_rows": 1
+    },
+    {
+      "fold": 2,
+      "train_rows": 1609,
+      "validation_rows": 160,
+      "train_end": "2023-08-13T00:00:00+00:00",
+      "train_label_end": "2023-08-14T00:00:00+00:00",
+      "validation_start": "2023-08-15T00:00:00+00:00",
+      "validation_label_start": "2023-08-16T00:00:00+00:00",
+      "validation_end": "2024-04-10T00:00:00+00:00",
+      "validation_label_end": "2024-04-11T00:00:00+00:00",
+      "purged_training_rows": 1,
+      "purged_validation_rows": 1
+    },
+    {
+      "fold": 3,
+      "train_rows": 1770,
+      "validation_rows": 160,
+      "train_end": "2024-04-10T00:00:00+00:00",
+      "train_label_end": "2024-04-11T00:00:00+00:00",
+      "validation_start": "2024-04-14T00:00:00+00:00",
+      "validation_label_start": "2024-04-15T00:00:00+00:00",
+      "validation_end": "2024-11-25T00:00:00+00:00",
+      "validation_label_end": "2024-11-26T00:00:00+00:00",
+      "purged_training_rows": 1,
+      "purged_validation_rows": 1
+    }
+  ],
+  "baseline": {
+    "type": "training mean return, refit at each fold",
+    "validation_rmse": 0.008948088490738682,
+    "train_rmse": 0.008658607080595987,
+    "holdout_rmse": 0.015071257790871446
+  },
+  "no_change_baseline": {
+    "type": "zero forward return",
+    "validation_rmse": 0.008965288194675854,
+    "train_rmse": 0.008666564037044449,
+    "holdout_rmse": 0.015090488296900878
+  },
+  "ranking_basis": "pooled expanding walk-forward validation RMSE improvement over fold-specific training-mean baseline; final segment is not used for ranking",
+  "validation_loss_test": "two-sided normal approximation HAC test of the mean paired squared-error improvement",
+  "cost_sensitivity_assumptions": {
+    "cost_grid_bps_per_unit_turnover": [
+      0,
+      1,
+      5,
+      10,
+      20
+    ],
+    "position_rule": "sign of the fitted univariate forecast; -1/0/+1",
+    "limitation": "Illustrative turnover and cost scenarios only; feed units, spread, slippage, funding, fills, and execution times are unavailable."
+  },
+  "features": [
+    {
+      "feature": "momentum_20",
+      "status": "completed",
+      "train_rmse": 0.008648618381862856,
+      "validation_rmse": 0.008935277524175651,
+      "validation_improvement_vs_baseline": 1.2810966563031254e-05,
+      "validation_improvement_vs_no_change": 3.0010670500202688e-05,
+      "holdout_rmse": 0.0150660264642672,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.008554329363486953,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": 2.234618805108113e-06
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.007689248963543801,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": -1.027566576523864e-05
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010354537788802605,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": 3.889498498374673e-05
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 6.757136324587431,
+              "net_return_bps_per_observation": 6.757136324587431,
+              "cumulative_net_return_bps": 3243.4254358019666,
+              "total_turnover_units": 97.0,
+              "turnover_units_per_observation": 0.20208333333333334,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 6.757136324587431,
+              "net_return_bps_per_observation": 6.555052991254098,
+              "cumulative_net_return_bps": 3146.425435801967,
+              "total_turnover_units": 97.0,
+              "turnover_units_per_observation": 0.20208333333333334,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 6.757136324587431,
+              "net_return_bps_per_observation": 5.746719657920766,
+              "cumulative_net_return_bps": 2758.4254358019675,
+              "total_turnover_units": 97.0,
+              "turnover_units_per_observation": 0.20208333333333334,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 6.757136324587431,
+              "net_return_bps_per_observation": 4.736302991254098,
+              "cumulative_net_return_bps": 2273.425435801967,
+              "total_turnover_units": 97.0,
+              "turnover_units_per_observation": 0.20208333333333334,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 6.757136324587431,
+              "net_return_bps_per_observation": 2.715469657920765,
+              "cumulative_net_return_bps": 1303.4254358019673,
+              "total_turnover_units": 97.0,
+              "turnover_units_per_observation": 0.20208333333333334,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 0.8135876065094705,
+              "net_return_bps_per_observation": 0.8135876065094705,
+              "cumulative_net_return_bps": 392.96281394407424,
+              "total_turnover_units": 77.0,
+              "turnover_units_per_observation": 0.15942028985507245,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 0.8135876065094705,
+              "net_return_bps_per_observation": 0.654167316654398,
+              "cumulative_net_return_bps": 315.96281394407424,
+              "total_turnover_units": 77.0,
+              "turnover_units_per_observation": 0.15942028985507245,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 0.8135876065094705,
+              "net_return_bps_per_observation": 0.01648615723410816,
+              "cumulative_net_return_bps": 7.962813944074242,
+              "total_turnover_units": 77.0,
+              "turnover_units_per_observation": 0.15942028985507245,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 0.8135876065094705,
+              "net_return_bps_per_observation": -0.7806152920412541,
+              "cumulative_net_return_bps": -377.03718605592576,
+              "total_turnover_units": 77.0,
+              "turnover_units_per_observation": 0.15942028985507245,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 0.8135876065094705,
+              "net_return_bps_per_observation": -2.374818190591979,
+              "cumulative_net_return_bps": -1147.0371860559258,
+              "total_turnover_units": 77.0,
+              "turnover_units_per_observation": 0.15942028985507245,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 2,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": 2.2910320405150758e-07,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": 0.7701800198349379,
+      "validation_loss_p_value": 0.4411931142089359,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "momentum_60",
+      "status": "completed",
+      "train_rmse": 0.008656333228715597,
+      "validation_rmse": 0.008940952347857908,
+      "validation_improvement_vs_baseline": 7.136142880774521e-06,
+      "validation_improvement_vs_no_change": 2.4335846817945955e-05,
+      "holdout_rmse": 0.015074180380018988,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.008553002288700245,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": 3.5616935918168086e-06
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.007674343726383529,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": 4.629571395033637e-06
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010381352844345658,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": 1.2079929440694456e-05
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 8.206689348992036,
+              "net_return_bps_per_observation": 8.206689348992036,
+              "cumulative_net_return_bps": 3939.210887516177,
+              "total_turnover_units": 29.0,
+              "turnover_units_per_observation": 0.06041666666666667,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 8.206689348992036,
+              "net_return_bps_per_observation": 8.14627268232537,
+              "cumulative_net_return_bps": 3910.210887516177,
+              "total_turnover_units": 29.0,
+              "turnover_units_per_observation": 0.06041666666666667,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 8.206689348992036,
+              "net_return_bps_per_observation": 7.904606015658702,
+              "cumulative_net_return_bps": 3794.210887516177,
+              "total_turnover_units": 29.0,
+              "turnover_units_per_observation": 0.06041666666666667,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 8.206689348992036,
+              "net_return_bps_per_observation": 7.602522682325368,
+              "cumulative_net_return_bps": 3649.2108875161766,
+              "total_turnover_units": 29.0,
+              "turnover_units_per_observation": 0.06041666666666667,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 8.206689348992036,
+              "net_return_bps_per_observation": 6.998356015658703,
+              "cumulative_net_return_bps": 3359.2108875161775,
+              "total_turnover_units": 29.0,
+              "turnover_units_per_observation": 0.06041666666666667,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 9.131558582209012,
+              "net_return_bps_per_observation": 9.131558582209012,
+              "cumulative_net_return_bps": 4410.542795206953,
+              "total_turnover_units": 37.0,
+              "turnover_units_per_observation": 0.07660455486542443,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 9.131558582209012,
+              "net_return_bps_per_observation": 9.054954027343587,
+              "cumulative_net_return_bps": 4373.542795206953,
+              "total_turnover_units": 37.0,
+              "turnover_units_per_observation": 0.07660455486542443,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 9.131558582209012,
+              "net_return_bps_per_observation": 8.74853580788189,
+              "cumulative_net_return_bps": 4225.542795206953,
+              "total_turnover_units": 37.0,
+              "turnover_units_per_observation": 0.07660455486542443,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 9.131558582209012,
+              "net_return_bps_per_observation": 8.365513033554768,
+              "cumulative_net_return_bps": 4040.5427952069526,
+              "total_turnover_units": 37.0,
+              "turnover_units_per_observation": 0.07660455486542443,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 9.131558582209012,
+              "net_return_bps_per_observation": 7.599467484900523,
+              "cumulative_net_return_bps": 3670.5427952069526,
+              "total_turnover_units": 37.0,
+              "turnover_units_per_observation": 0.07660455486542443,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 3,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": 1.2765875142423064e-07,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": 0.9466206540506753,
+      "validation_loss_p_value": 0.3438321154611902,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "volatility_20",
+      "status": "completed",
+      "train_rmse": 0.0086580379920491,
+      "validation_rmse": 0.008947552258919259,
+      "validation_improvement_vs_baseline": 5.362318194236659e-07,
+      "validation_improvement_vs_no_change": 1.77359357565951e-05,
+      "holdout_rmse": 0.015068426600996351,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.0085535285906814,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": 3.0353916106607565e-06
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.007678850993518689,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": 1.2230425987334176e-07
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010394636614427959,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": -1.2038406416066405e-06
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.904369603862183,
+              "cumulative_net_return_bps": 3314.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.90228627052885,
+              "cumulative_net_return_bps": 3313.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.893952937195517,
+              "cumulative_net_return_bps": 3309.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.88353627052885,
+              "cumulative_net_return_bps": 3304.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.862702937195517,
+              "cumulative_net_return_bps": 3294.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.667415197698261,
+              "cumulative_net_return_bps": 4669.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.66534480432352,
+              "cumulative_net_return_bps": 4668.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.657063230824555,
+              "cumulative_net_return_bps": 4664.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.64671126395085,
+              "cumulative_net_return_bps": 4659.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.626007330203437,
+              "cumulative_net_return_bps": 4649.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 2,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": 9.596211998928366e-09,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": 0.13737280792707104,
+      "validation_loss_p_value": 0.8907361233885546,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "high_volatility_regime",
+      "status": "completed",
+      "train_rmse": 0.008658190689017192,
+      "validation_rmse": 0.008948091677083509,
+      "validation_improvement_vs_baseline": -3.1863448268776295e-09,
+      "validation_improvement_vs_no_change": 1.7196517592344557e-05,
+      "holdout_rmse": 0.01507991744916007,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.008556971176841675,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": -4.0719454961340995e-07
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.00767903321689644,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": -5.991911787746329e-08
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010393061489136657,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": 3.7128464969518604e-07
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.904369603862183,
+              "cumulative_net_return_bps": 3314.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.90228627052885,
+              "cumulative_net_return_bps": 3313.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.893952937195517,
+              "cumulative_net_return_bps": 3309.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.88353627052885,
+              "cumulative_net_return_bps": 3304.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.862702937195517,
+              "cumulative_net_return_bps": 3294.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.667415197698261,
+              "cumulative_net_return_bps": 4669.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.66534480432352,
+              "cumulative_net_return_bps": 4668.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.657063230824555,
+              "cumulative_net_return_bps": 4664.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.64671126395085,
+              "cumulative_net_return_bps": 4659.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.626007330203437,
+              "cumulative_net_return_bps": 4649.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -5.7023401109282695e-11,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.0049837112736097235,
+      "validation_loss_p_value": 0.9960235901798934,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "return_lag_2",
+      "status": "completed",
+      "train_rmse": 0.008656824751234873,
+      "validation_rmse": 0.008948146773243662,
+      "validation_improvement_vs_baseline": -5.828250498017551e-08,
+      "validation_improvement_vs_no_change": 1.714142143219126e-05,
+      "holdout_rmse": 0.015079823126461587,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.008569029027429498,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": -1.246504513743689e-05
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.007668477958305631,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": 1.0495339472931658e-05
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010391062474866765,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": 2.3702989195868024e-06
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 7.07944908202323,
+              "net_return_bps_per_observation": 7.07944908202323,
+              "cumulative_net_return_bps": 3398.1355593711505,
+              "total_turnover_units": 77.0,
+              "turnover_units_per_observation": 0.16041666666666668,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 7.07944908202323,
+              "net_return_bps_per_observation": 6.919032415356564,
+              "cumulative_net_return_bps": 3321.1355593711505,
+              "total_turnover_units": 77.0,
+              "turnover_units_per_observation": 0.16041666666666668,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 7.07944908202323,
+              "net_return_bps_per_observation": 6.277365748689897,
+              "cumulative_net_return_bps": 3013.1355593711505,
+              "total_turnover_units": 77.0,
+              "turnover_units_per_observation": 0.16041666666666668,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 7.07944908202323,
+              "net_return_bps_per_observation": 5.475282415356563,
+              "cumulative_net_return_bps": 2628.1355593711505,
+              "total_turnover_units": 77.0,
+              "turnover_units_per_observation": 0.16041666666666668,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 7.07944908202323,
+              "net_return_bps_per_observation": 3.8711157486898977,
+              "cumulative_net_return_bps": 1858.135559371151,
+              "total_turnover_units": 77.0,
+              "turnover_units_per_observation": 0.16041666666666668,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 5.160802751862839,
+              "net_return_bps_per_observation": 5.160802751862839,
+              "cumulative_net_return_bps": 2492.6677291497513,
+              "total_turnover_units": 143.0,
+              "turnover_units_per_observation": 0.29606625258799174,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 5.160802751862839,
+              "net_return_bps_per_observation": 4.864736499274847,
+              "cumulative_net_return_bps": 2349.6677291497513,
+              "total_turnover_units": 143.0,
+              "turnover_units_per_observation": 0.29606625258799174,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 5.160802751862839,
+              "net_return_bps_per_observation": 3.6804714889228816,
+              "cumulative_net_return_bps": 1777.6677291497517,
+              "total_turnover_units": 143.0,
+              "turnover_units_per_observation": 0.29606625258799174,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 5.160802751862839,
+              "net_return_bps_per_observation": 2.200140225982923,
+              "cumulative_net_return_bps": 1062.6677291497517,
+              "total_turnover_units": 143.0,
+              "turnover_units_per_observation": 0.29606625258799174,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 5.160802751862839,
+              "net_return_bps_per_observation": -0.7605222998969953,
+              "cumulative_net_return_bps": -367.33227085024873,
+              "total_turnover_units": 143.0,
+              "turnover_units_per_observation": 0.29606625258799174,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 2,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -1.0430374208811906e-09,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.006898556183126319,
+      "validation_loss_p_value": 0.9944957921872997,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "return_lag_1",
+      "status": "completed",
+      "train_rmse": 0.008657223726269196,
+      "validation_rmse": 0.008948349131244579,
+      "validation_improvement_vs_baseline": -2.6064050589677534e-07,
+      "validation_improvement_vs_no_change": 1.693906343127466e-05,
+      "holdout_rmse": 0.015057522967233738,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.008546622639932265,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": 9.941342359796185e-06
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.007696846200574282,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": -1.7872902795719632e-05
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010389064276403301,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": 4.368497383050798e-06
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 6.932985096745265,
+              "net_return_bps_per_observation": 6.932985096745265,
+              "cumulative_net_return_bps": 3327.832846437727,
+              "total_turnover_units": 57.0,
+              "turnover_units_per_observation": 0.11875,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 6.932985096745265,
+              "net_return_bps_per_observation": 6.814235096745264,
+              "cumulative_net_return_bps": 3270.832846437727,
+              "total_turnover_units": 57.0,
+              "turnover_units_per_observation": 0.11875,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 6.932985096745265,
+              "net_return_bps_per_observation": 6.339235096745265,
+              "cumulative_net_return_bps": 3042.832846437727,
+              "total_turnover_units": 57.0,
+              "turnover_units_per_observation": 0.11875,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 6.932985096745265,
+              "net_return_bps_per_observation": 5.745485096745265,
+              "cumulative_net_return_bps": 2757.832846437727,
+              "total_turnover_units": 57.0,
+              "turnover_units_per_observation": 0.11875,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 6.932985096745265,
+              "net_return_bps_per_observation": 4.557985096745265,
+              "cumulative_net_return_bps": 2187.832846437727,
+              "total_turnover_units": 57.0,
+              "turnover_units_per_observation": 0.11875,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 12.371637736464006,
+              "net_return_bps_per_observation": 12.371637736464006,
+              "cumulative_net_return_bps": 5975.501026712115,
+              "total_turnover_units": 113.0,
+              "turnover_units_per_observation": 0.23395445134575568,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 12.371637736464006,
+              "net_return_bps_per_observation": 12.137683285118253,
+              "cumulative_net_return_bps": 5862.501026712116,
+              "total_turnover_units": 113.0,
+              "turnover_units_per_observation": 0.23395445134575568,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 12.371637736464006,
+              "net_return_bps_per_observation": 11.20186547973523,
+              "cumulative_net_return_bps": 5410.501026712116,
+              "total_turnover_units": 113.0,
+              "turnover_units_per_observation": 0.23395445134575568,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 12.371637736464006,
+              "net_return_bps_per_observation": 10.032093223006452,
+              "cumulative_net_return_bps": 4845.501026712116,
+              "total_turnover_units": 113.0,
+              "turnover_units_per_observation": 0.23395445134575568,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 12.371637736464006,
+              "net_return_bps_per_observation": 7.692548709548894,
+              "cumulative_net_return_bps": 3715.5010267121156,
+              "total_turnover_units": 113.0,
+              "turnover_units_per_observation": 0.23395445134575568,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 2,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -4.664536555520888e-09,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.03969934983401843,
+      "validation_loss_p_value": 0.9683328200270852,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "asset_return_GSPC",
+      "status": "completed",
+      "train_rmse": 0.008658602602850068,
+      "validation_rmse": 0.008948822766198931,
+      "validation_improvement_vs_baseline": -7.342754602488594e-07,
+      "validation_improvement_vs_no_change": 1.6465428476922575e-05,
+      "holdout_rmse": 0.015071858729011029,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.008556471521065952,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": 9.246122610953589e-08
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.007677785112980598,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": 1.1881847979643145e-06
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010396282872767637,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": -2.8500989812853955e-06
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.904369603862183,
+              "cumulative_net_return_bps": 3314.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.90228627052885,
+              "cumulative_net_return_bps": 3313.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.893952937195517,
+              "cumulative_net_return_bps": 3309.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.88353627052885,
+              "cumulative_net_return_bps": 3304.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.862702937195517,
+              "cumulative_net_return_bps": 3294.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.667415197698261,
+              "cumulative_net_return_bps": 4669.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.66534480432352,
+              "cumulative_net_return_bps": 4668.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.657063230824555,
+              "cumulative_net_return_bps": 4664.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.64671126395085,
+              "cumulative_net_return_bps": 4659.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.626007330203437,
+              "cumulative_net_return_bps": 4649.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 2,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -1.3141262750226173e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.49642276364971866,
+      "validation_loss_p_value": 0.6195961678085249,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "volatility_60",
+      "status": "completed",
+      "train_rmse": 0.008658604568737845,
+      "validation_rmse": 0.008948887864155307,
+      "validation_improvement_vs_baseline": -7.993734166249905e-07,
+      "validation_improvement_vs_no_change": 1.6400330520546444e-05,
+      "holdout_rmse": 0.015070646093746457,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.008557028469925872,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": -4.6448763381043423e-07
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.00767804555517881,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": 9.277425997529162e-07
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010395800220913997,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": -2.3674471276453196e-06
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.904369603862183,
+              "cumulative_net_return_bps": 3314.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.90228627052885,
+              "cumulative_net_return_bps": 3313.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.893952937195517,
+              "cumulative_net_return_bps": 3309.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.88353627052885,
+              "cumulative_net_return_bps": 3304.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.862702937195517,
+              "cumulative_net_return_bps": 3294.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.667415197698261,
+              "cumulative_net_return_bps": 4669.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.66534480432352,
+              "cumulative_net_return_bps": 4668.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.657063230824555,
+              "cumulative_net_return_bps": 4664.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.64671126395085,
+              "cumulative_net_return_bps": 4659.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.626007330203437,
+              "cumulative_net_return_bps": 4649.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -1.4306367136087187e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.754448892402977,
+      "validation_loss_p_value": 0.4505797227638664,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "mean_reversion_z_20",
+      "status": "completed",
+      "train_rmse": 0.00865852744219743,
+      "validation_rmse": 0.008949257618537284,
+      "validation_improvement_vs_baseline": -1.1691277986020793e-06,
+      "validation_improvement_vs_no_change": 1.6030576138569355e-05,
+      "holdout_rmse": 0.01507222367687518,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.008557254745577586,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": -6.907632855244344e-07
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.00768307980283848,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": -4.106505059917748e-06
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010392849067091668,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": 5.837066946838554e-07
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.904369603862183,
+              "cumulative_net_return_bps": 3314.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.90228627052885,
+              "cumulative_net_return_bps": 3313.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.893952937195517,
+              "cumulative_net_return_bps": 3309.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.88353627052885,
+              "cumulative_net_return_bps": 3304.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.862702937195517,
+              "cumulative_net_return_bps": 3294.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.667415197698261,
+              "cumulative_net_return_bps": 4669.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.66534480432352,
+              "cumulative_net_return_bps": 4668.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.657063230824555,
+              "cumulative_net_return_bps": 4664.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.64671126395085,
+              "cumulative_net_return_bps": 4659.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.626007330203437,
+              "cumulative_net_return_bps": 4649.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -2.092428485754115e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.4671284747462981,
+      "validation_loss_p_value": 0.6404079628632338,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "volatility_5",
+      "status": "completed",
+      "train_rmse": 0.008658606712015767,
+      "validation_rmse": 0.00895029520652763,
+      "validation_improvement_vs_baseline": -2.206715788948335e-06,
+      "validation_improvement_vs_no_change": 1.49929881482231e-05,
+      "holdout_rmse": 0.015071301628340614,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.008554103043739368,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": 2.460938552693165e-06
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.007681070070481784,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": -2.0967727032217623e-06
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010399607518623587,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": -6.174744837234708e-06
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.904369603862183,
+              "cumulative_net_return_bps": 3314.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.90228627052885,
+              "cumulative_net_return_bps": 3313.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.893952937195517,
+              "cumulative_net_return_bps": 3309.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.88353627052885,
+              "cumulative_net_return_bps": 3304.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 6.904369603862183,
+              "net_return_bps_per_observation": 6.862702937195517,
+              "cumulative_net_return_bps": 3294.097409853848,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.0020833333333333333,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.667415197698261,
+              "cumulative_net_return_bps": 4669.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.66534480432352,
+              "cumulative_net_return_bps": 4668.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.657063230824555,
+              "cumulative_net_return_bps": 4664.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.64671126395085,
+              "cumulative_net_return_bps": 4659.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.626007330203437,
+              "cumulative_net_return_bps": 4649.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -3.949664590138337e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.6612857944301053,
+      "validation_loss_p_value": 0.5084290498000501,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "return_lag_20",
+      "status": "completed",
+      "train_rmse": 0.008658406393608353,
+      "validation_rmse": 0.008950428097641768,
+      "validation_improvement_vs_baseline": -2.3396069030855865e-06,
+      "validation_improvement_vs_no_change": 1.4860097034085848e-05,
+      "holdout_rmse": 0.01506472724797444,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.008562872989883633,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": -6.30900759157095e-06
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.007680015077722999,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": -1.0417799444365286e-06
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010393510665710334,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": -7.789192398195699e-08
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 6.337168621379743,
+              "net_return_bps_per_observation": 6.337168621379743,
+              "cumulative_net_return_bps": 3041.8409382622767,
+              "total_turnover_units": 17.0,
+              "turnover_units_per_observation": 0.035416666666666666,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 6.337168621379743,
+              "net_return_bps_per_observation": 6.301751954713077,
+              "cumulative_net_return_bps": 3024.8409382622767,
+              "total_turnover_units": 17.0,
+              "turnover_units_per_observation": 0.035416666666666666,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 6.337168621379743,
+              "net_return_bps_per_observation": 6.160085288046409,
+              "cumulative_net_return_bps": 2956.8409382622767,
+              "total_turnover_units": 17.0,
+              "turnover_units_per_observation": 0.035416666666666666,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 6.337168621379743,
+              "net_return_bps_per_observation": 5.983001954713076,
+              "cumulative_net_return_bps": 2871.8409382622767,
+              "total_turnover_units": 17.0,
+              "turnover_units_per_observation": 0.035416666666666666,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 6.337168621379743,
+              "net_return_bps_per_observation": 5.628835288046409,
+              "cumulative_net_return_bps": 2701.8409382622767,
+              "total_turnover_units": 17.0,
+              "turnover_units_per_observation": 0.035416666666666666,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 9.222161957678585,
+              "net_return_bps_per_observation": 9.222161957678585,
+              "cumulative_net_return_bps": 4454.304225558757,
+              "total_turnover_units": 9.0,
+              "turnover_units_per_observation": 0.018633540372670808,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 9.222161957678585,
+              "net_return_bps_per_observation": 9.203528417305915,
+              "cumulative_net_return_bps": 4445.304225558757,
+              "total_turnover_units": 9.0,
+              "turnover_units_per_observation": 0.018633540372670808,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 9.222161957678585,
+              "net_return_bps_per_observation": 9.128994255815233,
+              "cumulative_net_return_bps": 4409.304225558757,
+              "total_turnover_units": 9.0,
+              "turnover_units_per_observation": 0.018633540372670808,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 9.222161957678585,
+              "net_return_bps_per_observation": 9.035826553951878,
+              "cumulative_net_return_bps": 4364.304225558757,
+              "total_turnover_units": 9.0,
+              "turnover_units_per_observation": 0.018633540372670808,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 9.222161957678585,
+              "net_return_bps_per_observation": 8.84949115022517,
+              "cumulative_net_return_bps": 4274.304225558757,
+              "total_turnover_units": 9.0,
+              "turnover_units_per_observation": 0.018633540372670808,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 0,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -4.187549296516915e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.6418896490218156,
+      "validation_loss_p_value": 0.5209448355012569,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "asset_return_VIX",
+      "status": "completed",
+      "train_rmse": 0.008658553843078901,
+      "validation_rmse": 0.008951815778139983,
+      "validation_improvement_vs_baseline": -3.727287401300919e-06,
+      "validation_improvement_vs_no_change": 1.3472416535870516e-05,
+      "holdout_rmse": 0.0150687313961494,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.008561447831093276,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": -4.883848801214008e-06
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.007677866549210976,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": 1.1067485675862396e-06
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010399855454055277,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": -6.422680268925243e-06
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 6.135838806852392,
+              "net_return_bps_per_observation": 6.135838806852392,
+              "cumulative_net_return_bps": 2945.202627289148,
+              "total_turnover_units": 5.0,
+              "turnover_units_per_observation": 0.010416666666666666,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 6.135838806852392,
+              "net_return_bps_per_observation": 6.125422140185725,
+              "cumulative_net_return_bps": 2940.202627289148,
+              "total_turnover_units": 5.0,
+              "turnover_units_per_observation": 0.010416666666666666,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 6.135838806852392,
+              "net_return_bps_per_observation": 6.083755473519059,
+              "cumulative_net_return_bps": 2920.202627289148,
+              "total_turnover_units": 5.0,
+              "turnover_units_per_observation": 0.010416666666666666,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 6.135838806852392,
+              "net_return_bps_per_observation": 6.031672140185725,
+              "cumulative_net_return_bps": 2895.202627289148,
+              "total_turnover_units": 5.0,
+              "turnover_units_per_observation": 0.010416666666666666,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 6.135838806852392,
+              "net_return_bps_per_observation": 5.927505473519059,
+              "cumulative_net_return_bps": 2845.202627289148,
+              "total_turnover_units": 5.0,
+              "turnover_units_per_observation": 0.010416666666666666,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.667415197698261,
+              "cumulative_net_return_bps": 4669.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.66534480432352,
+              "cumulative_net_return_bps": 4668.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.657063230824555,
+              "cumulative_net_return_bps": 4664.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.64671126395085,
+              "cumulative_net_return_bps": 4659.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.626007330203437,
+              "cumulative_net_return_bps": 4649.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -6.671808766589409e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -1.4074520134831732,
+      "validation_loss_p_value": 0.15929339703637946,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "asset_return_DX_Y_NYB",
+      "status": "completed",
+      "train_rmse": 0.008658587123352273,
+      "validation_rmse": 0.008952613567722131,
+      "validation_improvement_vs_baseline": -4.5250769834491444e-06,
+      "validation_improvement_vs_no_change": 1.267462695372229e-05,
+      "holdout_rmse": 0.01507079917773883,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.008548641924353019,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": 7.922057939042937e-06
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.007691130283216571,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": -1.215698543800825e-05
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010402648955658846,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": -9.216181872493887e-06
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 7.347215342580982,
+              "net_return_bps_per_observation": 7.347215342580982,
+              "cumulative_net_return_bps": 3526.663364438871,
+              "total_turnover_units": 13.0,
+              "turnover_units_per_observation": 0.027083333333333334,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 7.347215342580982,
+              "net_return_bps_per_observation": 7.320132009247648,
+              "cumulative_net_return_bps": 3513.663364438871,
+              "total_turnover_units": 13.0,
+              "turnover_units_per_observation": 0.027083333333333334,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 7.347215342580982,
+              "net_return_bps_per_observation": 7.211798675914315,
+              "cumulative_net_return_bps": 3461.663364438871,
+              "total_turnover_units": 13.0,
+              "turnover_units_per_observation": 0.027083333333333334,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 7.347215342580982,
+              "net_return_bps_per_observation": 7.076382009247649,
+              "cumulative_net_return_bps": 3396.663364438871,
+              "total_turnover_units": 13.0,
+              "turnover_units_per_observation": 0.027083333333333334,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 7.347215342580982,
+              "net_return_bps_per_observation": 6.805548675914315,
+              "cumulative_net_return_bps": 3266.663364438871,
+              "total_turnover_units": 13.0,
+              "turnover_units_per_observation": 0.027083333333333334,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.667415197698261,
+              "cumulative_net_return_bps": 4669.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.66534480432352,
+              "cumulative_net_return_bps": 4668.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.657063230824555,
+              "cumulative_net_return_bps": 4664.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.64671126395085,
+              "cumulative_net_return_bps": 4659.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.626007330203437,
+              "cumulative_net_return_bps": 4649.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -8.100205487232128e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.9899952476827415,
+      "validation_loss_p_value": 0.3221764418680909,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "return_lag_5",
+      "status": "completed",
+      "train_rmse": 0.008658603139035227,
+      "validation_rmse": 0.008953454895658942,
+      "validation_improvement_vs_baseline": -5.3664049202602204e-06,
+      "validation_improvement_vs_no_change": 1.1833299016911214e-05,
+      "holdout_rmse": 0.015072176620020384,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.008551366140494869,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": 5.197841797192904e-06
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.007680238258668638,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": -1.2649608900757933e-06
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010410626356136198,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": -1.7193582349845846e-05
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 7.0280377798616085,
+              "net_return_bps_per_observation": 7.0280377798616085,
+              "cumulative_net_return_bps": 3373.458134333572,
+              "total_turnover_units": 21.0,
+              "turnover_units_per_observation": 0.04375,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 7.0280377798616085,
+              "net_return_bps_per_observation": 6.984287779861608,
+              "cumulative_net_return_bps": 3352.458134333572,
+              "total_turnover_units": 21.0,
+              "turnover_units_per_observation": 0.04375,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 7.0280377798616085,
+              "net_return_bps_per_observation": 6.8092877798616085,
+              "cumulative_net_return_bps": 3268.458134333572,
+              "total_turnover_units": 21.0,
+              "turnover_units_per_observation": 0.04375,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 7.0280377798616085,
+              "net_return_bps_per_observation": 6.5905377798616085,
+              "cumulative_net_return_bps": 3163.458134333572,
+              "total_turnover_units": 21.0,
+              "turnover_units_per_observation": 0.04375,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 7.0280377798616085,
+              "net_return_bps_per_observation": 6.15303777986161,
+              "cumulative_net_return_bps": 2953.458134333573,
+              "total_turnover_units": 21.0,
+              "turnover_units_per_observation": 0.04375,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.667415197698261,
+              "cumulative_net_return_bps": 4669.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.66534480432352,
+              "cumulative_net_return_bps": 4668.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.657063230824555,
+              "cumulative_net_return_bps": 4664.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.64671126395085,
+              "cumulative_net_return_bps": 4659.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 9.667415197698261,
+              "net_return_bps_per_observation": 9.626007330203437,
+              "cumulative_net_return_bps": 4649.36154048826,
+              "total_turnover_units": 1.0,
+              "turnover_units_per_observation": 0.002070393374741201,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -9.606693050900646e-08,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -0.991292358378899,
+      "validation_loss_p_value": 0.3215428432861944,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "asset_return_XAGUSD",
+      "status": "completed",
+      "train_rmse": 0.008657322590652331,
+      "validation_rmse": 0.008958603797047621,
+      "validation_improvement_vs_baseline": -1.0515306308939154e-05,
+      "validation_improvement_vs_no_change": 6.68439762823228e-06,
+      "holdout_rmse": 0.015094062963746666,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.00859673626325509,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": -4.017228096302866e-05
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.007672685020155728,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": 6.2882776228345705e-06
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010392101624740826,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": 1.3311490455261699e-06
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 6.059762927193755,
+              "net_return_bps_per_observation": 6.059762927193755,
+              "cumulative_net_return_bps": 2908.686205053002,
+              "total_turnover_units": 73.0,
+              "turnover_units_per_observation": 0.15208333333333332,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 6.059762927193755,
+              "net_return_bps_per_observation": 5.907679593860421,
+              "cumulative_net_return_bps": 2835.686205053002,
+              "total_turnover_units": 73.0,
+              "turnover_units_per_observation": 0.15208333333333332,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 6.059762927193755,
+              "net_return_bps_per_observation": 5.299346260527088,
+              "cumulative_net_return_bps": 2543.686205053002,
+              "total_turnover_units": 73.0,
+              "turnover_units_per_observation": 0.15208333333333332,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 6.059762927193755,
+              "net_return_bps_per_observation": 4.538929593860422,
+              "cumulative_net_return_bps": 2178.6862050530026,
+              "total_turnover_units": 73.0,
+              "turnover_units_per_observation": 0.15208333333333332,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 6.059762927193755,
+              "net_return_bps_per_observation": 3.0180962605270887,
+              "cumulative_net_return_bps": 1448.6862050530026,
+              "total_turnover_units": 73.0,
+              "turnover_units_per_observation": 0.15208333333333332,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 11.34372464094384,
+              "net_return_bps_per_observation": 11.34372464094384,
+              "cumulative_net_return_bps": 5479.019001575874,
+              "total_turnover_units": 89.0,
+              "turnover_units_per_observation": 0.18426501035196688,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 11.34372464094384,
+              "net_return_bps_per_observation": 11.159459630591872,
+              "cumulative_net_return_bps": 5390.019001575874,
+              "total_turnover_units": 89.0,
+              "turnover_units_per_observation": 0.18426501035196688,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 11.34372464094384,
+              "net_return_bps_per_observation": 10.422399589184005,
+              "cumulative_net_return_bps": 5034.019001575874,
+              "total_turnover_units": 89.0,
+              "turnover_units_per_observation": 0.18426501035196688,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 11.34372464094384,
+              "net_return_bps_per_observation": 9.50107453742417,
+              "cumulative_net_return_bps": 4589.019001575874,
+              "total_turnover_units": 89.0,
+              "turnover_units_per_observation": 0.18426501035196688,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 11.34372464094384,
+              "net_return_bps_per_observation": 7.658424433904503,
+              "cumulative_net_return_bps": 3699.019001575875,
+              "total_turnover_units": 89.0,
+              "turnover_units_per_observation": 0.18426501035196688,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 2,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -1.8829435438597255e-07,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -1.470407304514953,
+      "validation_loss_p_value": 0.1414514742282645,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "momentum_5",
+      "status": "completed",
+      "train_rmse": 0.008655994800552487,
+      "validation_rmse": 0.00897310325244807,
+      "validation_improvement_vs_baseline": -2.5014761709388558e-05,
+      "validation_improvement_vs_no_change": -7.815057772217124e-06,
+      "holdout_rmse": 0.015058695842670857,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.008574615858152123,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": -1.8051875860061392e-05
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.0077506653823975055,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": -7.169208461894287e-05
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010390038255584695,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": 3.3945182016572456e-06
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 4.21080207571224,
+              "net_return_bps_per_observation": 4.21080207571224,
+              "cumulative_net_return_bps": 2021.1849963418754,
+              "total_turnover_units": 113.0,
+              "turnover_units_per_observation": 0.23541666666666666,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 4.21080207571224,
+              "net_return_bps_per_observation": 3.9753854090455736,
+              "cumulative_net_return_bps": 1908.1849963418754,
+              "total_turnover_units": 113.0,
+              "turnover_units_per_observation": 0.23541666666666666,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 4.21080207571224,
+              "net_return_bps_per_observation": 3.033718742378907,
+              "cumulative_net_return_bps": 1456.1849963418754,
+              "total_turnover_units": 113.0,
+              "turnover_units_per_observation": 0.23541666666666666,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 4.21080207571224,
+              "net_return_bps_per_observation": 1.8566354090455732,
+              "cumulative_net_return_bps": 891.1849963418751,
+              "total_turnover_units": 113.0,
+              "turnover_units_per_observation": 0.23541666666666666,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 4.21080207571224,
+              "net_return_bps_per_observation": -0.4975312576210925,
+              "cumulative_net_return_bps": -238.8150036581244,
+              "total_turnover_units": 113.0,
+              "turnover_units_per_observation": 0.23541666666666666,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": 7.931734612839982,
+              "net_return_bps_per_observation": 7.931734612839982,
+              "cumulative_net_return_bps": 3831.0278180017112,
+              "total_turnover_units": 109.0,
+              "turnover_units_per_observation": 0.22567287784679088,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": 7.931734612839982,
+              "net_return_bps_per_observation": 7.706061734993191,
+              "cumulative_net_return_bps": 3722.0278180017112,
+              "total_turnover_units": 109.0,
+              "turnover_units_per_observation": 0.22567287784679088,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": 7.931734612839982,
+              "net_return_bps_per_observation": 6.803370223606027,
+              "cumulative_net_return_bps": 3286.0278180017112,
+              "total_turnover_units": 109.0,
+              "turnover_units_per_observation": 0.22567287784679088,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": 7.931734612839982,
+              "net_return_bps_per_observation": 5.675005834372073,
+              "cumulative_net_return_bps": 2741.0278180017112,
+              "total_turnover_units": 109.0,
+              "turnover_units_per_observation": 0.22567287784679088,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": 7.931734612839982,
+              "net_return_bps_per_observation": 3.418277055904164,
+              "cumulative_net_return_bps": 1651.0278180017112,
+              "total_turnover_units": 109.0,
+              "turnover_units_per_observation": 0.22567287784679088,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -4.4829434100406806e-07,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -1.487161533765702,
+      "validation_loss_p_value": 0.13697215280139563,
+      "validation_loss_p_value_holm": 1.0
+    },
+    {
+      "feature": "log_volume_lag_1",
+      "status": "completed",
+      "train_rmse": 0.008656963685890409,
+      "validation_rmse": 0.00897615674751549,
+      "validation_improvement_vs_baseline": -2.80682567768073e-05,
+      "validation_improvement_vs_no_change": -1.0868552839635864e-05,
+      "holdout_rmse": 0.01509057279645204,
+      "folds": [
+        {
+          "train_rows": 1448,
+          "validation_rows": 160,
+          "validation_rmse": 0.00855504448478723,
+          "baseline_rmse": 0.008556563982292062,
+          "improvement_vs_baseline": 1.5194975048309078e-06
+        },
+        {
+          "train_rows": 1609,
+          "validation_rows": 160,
+          "validation_rmse": 0.007752274810290121,
+          "baseline_rmse": 0.007678973297778563,
+          "improvement_vs_baseline": -7.330151251155881e-05
+        },
+        {
+          "train_rows": 1770,
+          "validation_rows": 160,
+          "validation_rmse": 0.010412858349029648,
+          "baseline_rmse": 0.010393432773786352,
+          "improvement_vs_baseline": -1.9425575243295704e-05
+        }
+      ],
+      "cost_sensitivity": {
+        "validation": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": -4.531275202512309,
+              "net_return_bps_per_observation": -4.531275202512309,
+              "cumulative_net_return_bps": -2175.0120972059085,
+              "total_turnover_units": 115.0,
+              "turnover_units_per_observation": 0.23958333333333334,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": -4.531275202512309,
+              "net_return_bps_per_observation": -4.770858535845643,
+              "cumulative_net_return_bps": -2290.0120972059085,
+              "total_turnover_units": 115.0,
+              "turnover_units_per_observation": 0.23958333333333334,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": -4.531275202512309,
+              "net_return_bps_per_observation": -5.729191869178976,
+              "cumulative_net_return_bps": -2750.0120972059085,
+              "total_turnover_units": 115.0,
+              "turnover_units_per_observation": 0.23958333333333334,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": -4.531275202512309,
+              "net_return_bps_per_observation": -6.927108535845642,
+              "cumulative_net_return_bps": -3325.012097205908,
+              "total_turnover_units": 115.0,
+              "turnover_units_per_observation": 0.23958333333333334,
+              "observations": 480
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": -4.531275202512309,
+              "net_return_bps_per_observation": -9.322941869178978,
+              "cumulative_net_return_bps": -4475.012097205909,
+              "total_turnover_units": 115.0,
+              "turnover_units_per_observation": 0.23958333333333334,
+              "observations": 480
+            }
+          ]
+        },
+        "previously_inspected_diagnostic_segment": {
+          "status": "illustrative_only",
+          "position_rule": "sign of one-feature linear forecast; -1 short, 0 flat, +1 long",
+          "turnover_rule": "absolute position change, including initial transition from flat",
+          "return_proxy": "close-to-close research label converted to basis points; no executable fill model",
+          "scenarios": [
+            {
+              "assumed_cost_bps_per_unit_turnover": 0.0,
+              "gross_return_bps_per_observation": -2.2038127024113803,
+              "net_return_bps_per_observation": -2.2038127024113803,
+              "cumulative_net_return_bps": -1064.4415352646968,
+              "total_turnover_units": 135.0,
+              "turnover_units_per_observation": 0.2795031055900621,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 1.0,
+              "gross_return_bps_per_observation": -2.2038127024113803,
+              "net_return_bps_per_observation": -2.483315808001443,
+              "cumulative_net_return_bps": -1199.4415352646968,
+              "total_turnover_units": 135.0,
+              "turnover_units_per_observation": 0.2795031055900621,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 5.0,
+              "gross_return_bps_per_observation": -2.2038127024113803,
+              "net_return_bps_per_observation": -3.6013282303616916,
+              "cumulative_net_return_bps": -1739.441535264697,
+              "total_turnover_units": 135.0,
+              "turnover_units_per_observation": 0.2795031055900621,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 10.0,
+              "gross_return_bps_per_observation": -2.2038127024113803,
+              "net_return_bps_per_observation": -4.9988437583120024,
+              "cumulative_net_return_bps": -2414.441535264697,
+              "total_turnover_units": 135.0,
+              "turnover_units_per_observation": 0.2795031055900621,
+              "observations": 483
+            },
+            {
+              "assumed_cost_bps_per_unit_turnover": 20.0,
+              "gross_return_bps_per_observation": -2.2038127024113803,
+              "net_return_bps_per_observation": -7.793874814212624,
+              "cumulative_net_return_bps": -3764.4415352646974,
+              "total_turnover_units": 135.0,
+              "turnover_units_per_observation": 0.2795031055900621,
+              "observations": 483
+            }
+          ]
+        }
+      },
+      "folds_with_positive_improvement": 1,
+      "fold_count": 3,
+      "validation_mean_squared_error_improvement": -5.031023178778007e-07,
+      "validation_hac_lags": 4,
+      "validation_loss_hac_statistic": -1.502225659530584,
+      "validation_loss_p_value": 0.13303884015994544,
+      "validation_loss_p_value_holm": 1.0
+    }
+  ],
+  "limitations": [
+    "the final segment was previously inspected in project EDA and is not a genuinely untouched holdout",
+    "cost scenarios use assumed basis-point costs and close-to-close labels, not realized execution returns",
+    "predictive results are descriptive and not PIT-certified"
+  ],
+  "multiple_testing_note": "Holm adjustment applied to HAC tests of paired validation squared-error improvement across 17 candidate hypotheses; inference remains exploratory"
+}

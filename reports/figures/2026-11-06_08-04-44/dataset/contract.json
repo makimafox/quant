@@ -1,0 +1,216 @@
+{
+  "contract_version": "1.1.0",
+  "feature_columns": [
+    "log_return_1",
+    "log_return_5",
+    "momentum_20",
+    "sma_gap_20",
+    "realized_volatility_20",
+    "downside_semivolatility_20",
+    "drawdown_20",
+    "return_skew_60",
+    "return_excess_kurtosis_60",
+    "absolute_return_q95_60",
+    "return_autocorrelation_1_60",
+    "variance_ratio_5_60",
+    "return_zscore_20",
+    "volatility_regime_ratio_20_60"
+  ],
+  "files": {
+    "X.csv": {
+      "bytes": 156659,
+      "sha256": "7e94a601889c48ba15c83f8c064b80cb328c15bce9a10cac39119f8a4b90a0e8"
+    },
+    "metadata.csv": {
+      "bytes": 105359,
+      "sha256": "c885faa458c74601f7ac80ed888d0f0542e50b60535c331a86c8ee6238edb80c"
+    },
+    "y.csv": {
+      "bytes": 11868,
+      "sha256": "9e64ee0800737eb8ae04c7b05975e875fc50a6ce3b54a798225ec2e6955e93c8"
+    }
+  },
+  "metadata_columns": [
+    "instrument_id",
+    "source_id",
+    "decision_time",
+    "feature_available_at",
+    "target_end_time",
+    "label_available_at",
+    "run_mode",
+    "missing__log_return_1",
+    "missing__log_return_5",
+    "missing__momentum_20",
+    "missing__sma_gap_20",
+    "missing__realized_volatility_20",
+    "missing__downside_semivolatility_20",
+    "missing__drawdown_20",
+    "missing__return_skew_60",
+    "missing__return_excess_kurtosis_60",
+    "missing__absolute_return_q95_60",
+    "missing__return_autocorrelation_1_60",
+    "missing__variance_ratio_5_60",
+    "missing__return_zscore_20",
+    "missing__volatility_regime_ratio_20_60"
+  ],
+  "missingness": {
+    "feature_order": [
+      "log_return_1",
+      "log_return_5",
+      "momentum_20",
+      "sma_gap_20",
+      "realized_volatility_20",
+      "downside_semivolatility_20",
+      "drawdown_20",
+      "return_skew_60",
+      "return_excess_kurtosis_60",
+      "absolute_return_q95_60",
+      "return_autocorrelation_1_60",
+      "variance_ratio_5_60",
+      "return_zscore_20",
+      "volatility_regime_ratio_20_60"
+    ],
+    "flag_columns": {
+      "absolute_return_q95_60": "missing__absolute_return_q95_60",
+      "downside_semivolatility_20": "missing__downside_semivolatility_20",
+      "drawdown_20": "missing__drawdown_20",
+      "log_return_1": "missing__log_return_1",
+      "log_return_5": "missing__log_return_5",
+      "momentum_20": "missing__momentum_20",
+      "realized_volatility_20": "missing__realized_volatility_20",
+      "return_autocorrelation_1_60": "missing__return_autocorrelation_1_60",
+      "return_excess_kurtosis_60": "missing__return_excess_kurtosis_60",
+      "return_skew_60": "missing__return_skew_60",
+      "return_zscore_20": "missing__return_zscore_20",
+      "sma_gap_20": "missing__sma_gap_20",
+      "variance_ratio_5_60": "missing__variance_ratio_5_60",
+      "volatility_regime_ratio_20_60": "missing__volatility_regime_ratio_20_60"
+    },
+    "missing_count_by_feature": {
+      "absolute_return_q95_60": 0,
+      "downside_semivolatility_20": 0,
+      "drawdown_20": 0,
+      "log_return_1": 0,
+      "log_return_5": 0,
+      "momentum_20": 0,
+      "realized_volatility_20": 0,
+      "return_autocorrelation_1_60": 0,
+      "return_excess_kurtosis_60": 0,
+      "return_skew_60": 0,
+      "return_zscore_20": 0,
+      "sma_gap_20": 0,
+      "variance_ratio_5_60": 0,
+      "volatility_regime_ratio_20_60": 0
+    },
+    "multi_asset_session_policy": "No automatic session alignment; cross-asset joins require per-feature availability and session evidence before validated use.",
+    "policy": "Preserve feature NaN values in X; add aligned 0/1 flags to metadata; never impute or forward-fill during export.",
+    "rows_with_any_missing_feature": 0,
+    "stale_observation_policy": "No age threshold is inferred; source- and market-specific stale-value limits require explicit evidence and upstream validation.",
+    "warmup_policy": "Export exactly the rows supplied; caller-side warmup exclusions must be recorded in provenance.processing_config."
+  },
+  "mode": "engineering_demo",
+  "provenance": {
+    "evidence": {
+      "code": {
+        "git_revision": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+        "source_sha256": {
+          "src/quant/eda/datasets/contract.py": "fdf2452adde21cd4da937456ed1b4cfb3c2adcbe6897573a2a3a60d892a090d3",
+          "src/quant/eda/datasets/readiness.py": "db44518dd125327d3de7ce8d2cddb9e949d7b3929337d9d6b5ef2384447d4473",
+          "src/quant/eda/demo.py": "26e5a448619f399720d29f2772fd690ff5ad35bca2438f4f28156c1e351bd61a",
+          "src/quant/eda/features/readiness.py": "da56b5a530566abcc7767ffa41b5b0f31be34905f7a233c4ca1af7e0942fb80c",
+          "src/quant/eda/features/registry.py": "e4514ebe36fc916ddebae0e7fa30bf6b4459eac45a26432f065ad5dafefcc466",
+          "src/quant/eda/validation/chronological.py": "b09a7714f5f374208ad5e9d8fc2cc93486872f2fb4f3c24114fdee11b03c56cb",
+          "src/quant/eda/validation/screening.py": "8e195ce523e26aba1f039193d6144677c24c0e1f55ad98dbed73ffbb3d902ebc",
+          "src/quant/models/baseline.py": "534ed0d438c0225161dd75787f202ee401b6bb6929f3283867bca362459d8979"
+        }
+      },
+      "feature_registry": {
+        "catalog_sha256": "2ffdec8d6fcc923166244815c01b44fb85a50c84b4a3f177192821abcef1fef6",
+        "feature_ids": [
+          "log_return_1",
+          "log_return_5",
+          "momentum_20",
+          "sma_gap_20",
+          "realized_volatility_20",
+          "downside_semivolatility_20",
+          "drawdown_20",
+          "return_skew_60",
+          "return_excess_kurtosis_60",
+          "absolute_return_q95_60",
+          "return_autocorrelation_1_60",
+          "variance_ratio_5_60",
+          "return_zscore_20",
+          "volatility_regime_ratio_20_60"
+        ],
+        "version": "1.1.0"
+      },
+      "processing_config": {
+        "exported_rows": 535,
+        "feature_ids": [
+          "log_return_1",
+          "log_return_5",
+          "momentum_20",
+          "sma_gap_20",
+          "realized_volatility_20",
+          "downside_semivolatility_20",
+          "drawdown_20",
+          "return_skew_60",
+          "return_excess_kurtosis_60",
+          "absolute_return_q95_60",
+          "return_autocorrelation_1_60",
+          "variance_ratio_5_60",
+          "return_zscore_20",
+          "volatility_regime_ratio_20_60"
+        ],
+        "final_train_fraction": 0.8,
+        "input_rows": 600,
+        "nested_alpha_grid": [
+          0.01,
+          0.1,
+          1.0,
+          10.0
+        ],
+        "prediction_horizon_observations": 1,
+        "rows": 600,
+        "rows_excluded_for_feature_warmup": 64,
+        "rows_excluded_for_unavailable_target": 1,
+        "seed": 1729,
+        "walk_forward_splits": 3,
+        "warmup_policy": "exclude rows until every frozen candidate feature has its full trailing history; do not fill warmup NaNs"
+      },
+      "runtime": {
+        "packages": {
+          "matplotlib": "3.11.2",
+          "numpy": "2.3.5",
+          "pandas": "2.3.3",
+          "scipy": "1.18.1"
+        },
+        "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+        "python": "3.13.9"
+      },
+      "source": {
+        "input_sha256": "ecbb53cdbb300e2936b3c90755b2d1aba8ba91e56ccd49a5e0e630f93328990d",
+        "source_id": "seeded_synthetic_fixture",
+        "status": "SYNTHETIC_ONLY"
+      }
+    },
+    "limitation": "Provenance fields are descriptive metadata and do not authenticate a source or grant PIT eligibility.",
+    "schema_version": "1.0.0",
+    "status": "SUPPLIED_UNVERIFIED"
+  },
+  "readiness": {
+    "blockers": [
+      "engineering-demo export has no authenticated source/PIT/holdout evidence"
+    ],
+    "pit_verified": false,
+    "source_verified": false,
+    "status": "BLOCKED",
+    "trading_ready": false,
+    "untouched_holdout_verified": false
+  },
+  "readiness_evidence": {},
+  "rows": 535,
+  "status": "ENGINEERING_DEMO",
+  "target_column": "target",
+  "warning": "NOT VALIDATED / NOT FOR TRADING"
+}

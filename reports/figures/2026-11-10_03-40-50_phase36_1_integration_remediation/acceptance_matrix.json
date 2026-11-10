@@ -1,0 +1,124 @@
+{
+  "frozen_semantics_before_retest": true,
+  "scenarios": [
+    {
+      "action": "Run execute_approved_synthetic_ridge; challenge approval, digest, clocks, feature availability, boundaries, fold membership/digests, purge, target overlap, duplicate/out-of-order indices",
+      "evidence_file": "causality_traces.json; e2e_causal_success_final/",
+      "expected": "Every invalid input is rejected before fit or score; fit_calls=0 and score_calls=0",
+      "gate": "A",
+      "id": "A1",
+      "precondition": "Registered approved raw synthetic plan with frozen dataset/feature/target/fold contracts",
+      "result": "PASS",
+      "reviewer_disposition": "PASS: invalid raw fingerprint, future feature, changed fold/purge/keys/digests and other contract failures durably STOP before fit/score; injected score corruption fails before results write",
+      "source_test_path": "tests/eda/test_phase35_experiments.py::Phase35SyntheticRunnerTests::test_approved_causal_runner_*"
+    },
+    {
+      "action": "Call every public execution/scoring path directly",
+      "detail": "The supplied-score replay and direct fitter are private, absent from synthetic.__all__, and no longer called by the packaged example. Public run_synthetic_example registers, reviews, approves, and executes raw causal Ridge. This is an API boundary, not capability security.",
+      "evidence_file": "causality_traces.json; packaged_public_example/",
+      "expected": "No supported public path emits scored run evidence without raw causal validation",
+      "gate": "A",
+      "id": "A2",
+      "precondition": "Approved score-only or fit plan",
+      "result": "PASS_WITH_LIMITATIONS",
+      "reviewer_disposition": "PASS_WITH_LIMITATIONS: only the approved raw runner is exported and packaged example uses it; deliberate imports of underscored Python internals remain possible",
+      "source_test_path": "tests/eda/test_phase35_experiments.py::test_only_approved_raw_runner_is_public_execution_api; test_packaged_example_uses_approved_raw_causal_runner_and_event_trail"
+    },
+    {
+      "action": "Verify actual directory bytes; alter content, size, paths, encoding, symlinks and reviewer digest",
+      "evidence_file": "manifest_integrity_tests.json",
+      "expected": "Current bytes match canonical digest; all tampering rejects",
+      "gate": "B",
+      "id": "B1",
+      "precondition": "Run directory with canonical manifest and reviewer digest",
+      "reviewer_disposition": "PASS_WITH_LIMITATIONS: directory swap not explicitly executed",
+      "source_test_path": "tests/eda/test_phase35_experiments.py::test_run_review_binds_actual_directory_and_rechecks_before_archive and manifest tamper cases"
+    },
+    {
+      "action": "Race file replacement or directory switch against archive commit",
+      "evidence_file": "manifest_integrity_tests.json",
+      "expected": "Archive cannot certify drifted or switched bytes",
+      "gate": "B",
+      "id": "B2",
+      "precondition": "Reviewed verified run directory",
+      "reviewer_disposition": "PASS_WITH_LIMITATIONS: verified staging copy, atomic directory promotion, promoted-copy revalidation and source-mutation/crash tests pass; same-UID mutation in final verification window remains untested",
+      "source_test_path": "tests/eda/test_phase35_experiments.py archive staging/source mutation, tamper and crash/retry tests"
+    },
+    {
+      "action": "Terminate after registration, approval, validation, partial write, result persistence and staged archive; reopen in fresh process",
+      "evidence_file": "fault_injection_results.json; recovery_and_concurrency_results.json",
+      "expected": "Each cut resolves to a documented safe state; no partial output promoted; retries resolve or terminally fail durably",
+      "gate": "C",
+      "id": "C1",
+      "precondition": "Approved attempt with durable registry and run directory",
+      "reviewer_disposition": "PASS_WITH_LIMITATIONS: six fresh-process crash cuts resolve durably or quarantine RUNNING under new-plan-required policy; partial outputs are not promoted",
+      "source_test_path": "tests/eda/test_phase35_experiments.py crash/recovery cases"
+    },
+    {
+      "action": "Barrier-synchronize execute/archive attempts",
+      "evidence_file": "recovery_and_concurrency_results.json",
+      "expected": "Exactly one committed identity or explicit idempotent/conflict result, with no partial promotion",
+      "gate": "C",
+      "id": "C2",
+      "precondition": "Two processes share an approved synthetic attempt",
+      "reviewer_disposition": "PASS for tested POSIX fork/barrier model: one completed execution and one archive event",
+      "source_test_path": "tests/eda/test_phase35_experiments.py::test_two_processes_execute_one_approved_attempt_once and archive barrier test"
+    },
+    {
+      "action": "Independently calculate every keyed QLIKE row and paired mean; perturb one row",
+      "evidence_file": "independent_causal_replay.py; independent_causal_replay.json",
+      "expected": "Exact key/count match within frozen tolerance; perturbation identifies exact key and fails",
+      "gate": "D",
+      "id": "D1",
+      "precondition": "Raw synthetic fixture and supplied forecast fixture with positive variance inputs",
+      "result": "PASS_WITH_LIMITATIONS",
+      "reviewer_disposition": "PASS_WITH_LIMITATIONS: independent standard-library refit/replay matches all ten Ridge/EWMA rows and paired deltas within 1e-12; deliberate +0.01 perturbation is detected at its origin key",
+      "source_test_path": "reports/figures/2026-11-10_03-40-50_phase36_1_integration_remediation/independent_causal_replay.py"
+    },
+    {
+      "action": "Execute full lifecycle including Ridge/EWMA, independent replay, review/archive, and paired negative branches",
+      "evidence_file": "reviewed_archive_lifecycle_final/; e1_negative_paths.json; independent_causal_replay.json",
+      "expected": "Positive run has complete evidence and every invalid branch is rejected/quarantined without promotion",
+      "gate": "E",
+      "id": "E1",
+      "precondition": "Approved synthetic plan and raw fixture",
+      "result": "PASS_WITH_LIMITATIONS",
+      "reviewer_disposition": "PASS_WITH_LIMITATIONS: current public positive run reaches ARCHIVED and required synthetic negative branches have executable evidence; local identity and POSIX/same-UID limits remain",
+      "source_test_path": "tests/eda/test_phase35_experiments.py::test_approved_causal_runner_validates_before_fit_and_persists_trace plus acceptance branch tests"
+    },
+    {
+      "action": "Skeptical review of current source, all scenario evidence and manifest",
+      "detail": "Independent reviewer: all mandatory A-E gates are proven for synthetic-only operation with stated limitations; no empirical authorization.",
+      "evidence_file": "reviewer_verdict.md",
+      "expected": "PASS only if every mandatory A-E proof is substantiated; otherwise exact BLOCKED decision",
+      "gate": "F",
+      "id": "F1",
+      "precondition": "Frozen matrix, source diff, executed artifacts and independent arithmetic",
+      "reviewer_disposition": "PASS_WITH_LIMITATIONS; local reviewer identity remains unauthenticated",
+      "source_test_path": "Read-only reviewer source/evidence audit"
+    },
+    {
+      "action": "Run focused/full tests, compile, CLI help, diff check, independent artifact hash/size audit",
+      "evidence_file": "test_summary.json; run_manifest.json",
+      "expected": "Exact commands/results recorded and scoped to current source",
+      "gate": "Verification",
+      "id": "V1",
+      "precondition": "Final source and evidence bundle",
+      "reviewer_disposition": "PASS_WITH_LIMITATIONS: focused 54 passed/16 subtests; full 622 passed/18 skipped with four Spark setup errors; compile/CLI/diff and 64+ artifact manifest checks recorded",
+      "source_test_path": "test_summary.json; run_manifest.json"
+    }
+  ],
+  "schema_version": "phase36_1_acceptance_matrix_v1",
+  "scope": {
+    "empirical_execution_authorized": false,
+    "prohibited": [
+      "PostgreSQL",
+      "market/macro/COT rows",
+      "protected labels",
+      "live providers",
+      "Airflow",
+      "Phase21/24 ledgers"
+    ],
+    "synthetic_only": true
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "assets": {
+    "XAUUSD": {
+      "asset": "XAUUSD",
+      "bundle": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro",
+      "date_end": "2024-11-19",
+      "date_start": "2016-11-06",
+      "limitations": "Different asset, target/data protocol, development sample, PIT and independent holdout unverified; no metric pooling.",
+      "manifest_entries": 36,
+      "manifest_verified": true,
+      "matched_rows_by_horizon": {
+        "h1": "1,874",
+        "h20": "1,646",
+        "h5": "1,802"
+      },
+      "phase": "15.3",
+      "pooled_best_model": {
+        "h1": "ewma_094_variance",
+        "h20": "ewma_094_variance",
+        "h5": "ewma_094_variance"
+      },
+      "ridge_vs_ewma_interval": {
+        "h1": [
+          2.3396260224178045,
+          71.03550539960086
+        ],
+        "h20": [
+          -0.01669783421747013,
+          1.321843776504421
+        ],
+        "h5": [
+          0.07410367885735812,
+          1.3482196711739316
+        ]
+      },
+      "ridge_vs_ewma_paired_mean_delta": {
+        "h1": 17.47178680903793,
+        "h20": 0.342712809327548,
+        "h5": 0.4440361325656486
+      },
+      "rows": 2076
+    },
+    "^GSPC": {
+      "adjusted_upper_bounds": {
+        "h1": 5.554092,
+        "h20": 0.53293,
+        "h5": 0.856967
+      },
+      "asset": "^GSPC",
+      "matched_rows_by_horizon": {
+        "h1": 1246,
+        "h20": 1237,
+        "h5": 1244
+      },
+      "original_decision": "BOUNDED_OFFLINE_NEGATIVE_RESULT",
+      "phase": "28.2",
+      "phase29_status": "Gate B stopped: Ridge row QLIKE reconciliation exceeded 1e-12; no diagnostic interpretation or lower bootstrap bound.",
+      "ridge_minus_ewma_mean_qlike": {
+        "h1": 4.591313,
+        "h20": 0.300921,
+        "h5": 0.610916
+      },
+      "source": "PostgreSQL read-only snapshot, materialized Phase28.2 bundle; no new query in Phase29"
+    }
+  },
+  "decision": "INTEGRITY_OR_REPRODUCIBILITY_FAILURE",
+  "phase15_version_note": "Use manifest-backed 10-26-13 reproduction; separately manifested 10-22-46 differs and unmanifested 10-22-06 excluded.",
+  "pooling": "Forbidden; asset-specific samples, scales, targets and protocols differ.",
+  "schema_version": "phase29_cross_asset_evidence_matrix_v1"
+}

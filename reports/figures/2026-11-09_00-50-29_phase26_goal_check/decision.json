@@ -1,0 +1,35 @@
+{
+  "corrected_cleaner_currently_visible_to_scheduler": true,
+  "corrected_cleaner_executed_in_scheduled_run": false,
+  "counts_by_this_check": {
+    "DAG_triggers": 0,
+    "maturities_or_qlike_scores": 0,
+    "new_forecast_commits": 0,
+    "postgresql_writes": 0,
+    "protected_target_reads": 0,
+    "provider_fetches": 0
+  },
+  "current_time_utc": "2026-11-08T17:58:36+00:00",
+  "decision": "FIX_INGESTION_BUG_PENDING_VERIFICATION",
+  "expected_run_after_utc": "2026-11-08 23:00:00+00:00",
+  "expected_run_id": "scheduled__2026-11-08T23:00:00+00:00",
+  "forecast_commit_eligibility": {
+    "DX-Y.NYB": false,
+    "XAGUSD": false,
+    "XAUUSD": false,
+    "^GSPC": false,
+    "^VIX": false
+  },
+  "last_successful_run_is_pre_fix": true,
+  "next_action": "After 2026-11-09 06:00 Asia/Bangkok, inspect Airflow for the expected scheduled run; if successful, compare its run-specific raw/clean outputs to a new read-only freshness snapshot.",
+  "nov9_scheduled_run_happened": false,
+  "phase21_ledger_integrity": "VALID; unchanged; three historical forecasts pending",
+  "phase24_ledger": "ABSENT",
+  "post_fix_warehouse_observation_verified": false,
+  "run_state": "NOT_DUE",
+  "source_clocks_independently_verified": false,
+  "specific_asset_rows_changed": [],
+  "three_old_yfinance_nov6_rows": "Still in raw files; absent from clean and warehouse; they predate the fix and are not new fetches.",
+  "warehouse_rows_changed_since_phase26": 0,
+  "xagusd_quarantined": true
+}

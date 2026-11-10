@@ -1,0 +1,482 @@
+{
+  "artifact_quality": {
+    "interpretation": "The Phase 15.2 per-fold metrics contain a training_rows pseudo-model caused by metadata entering the forecast comprehension. It is excluded from independent forecast checks; pooled and actual model-specific scores are unaffected.",
+    "unexpected_per_fold_metric_keys": [
+      "training_rows"
+    ]
+  },
+  "formula": "log(max(f,1e-12)) + y/max(f,1e-12); omitted outcome-only term cancels in paired comparisons",
+  "horizons": {
+    "1": {
+      "ewma": {
+        "absolute_difference": 1.474376176702208e-13,
+        "independent_reference_qlike": -8.553996905664482,
+        "passed": true,
+        "saved_production_qlike": -8.553996905664334,
+        "tolerance": {
+          "atol": 1e-10,
+          "rtol": 1e-12
+        }
+      },
+      "per_fold": {
+        "1": {
+          "ewma_daily_variance": {
+            "absolute_difference": 1.3855583347321954e-13,
+            "independent_reference_qlike": -9.035497444740496,
+            "passed": true,
+            "saved_production_qlike": -9.035497444740358
+          },
+          "garch11_training_bic_selected": {
+            "absolute_difference": 2.2737367544323206e-13,
+            "independent_reference_qlike": -8.802887522741713,
+            "passed": true,
+            "saved_production_qlike": -8.802887522741486
+          },
+          "last_daily_variance_persistence": {
+            "absolute_difference": 9.094947017729282e-12,
+            "independent_reference_qlike": 3762.8722885321818,
+            "passed": true,
+            "saved_production_qlike": 3762.872288532191
+          },
+          "ridge": {
+            "absolute_difference": 4.689582056016661e-13,
+            "independent_reference_qlike": -7.6383971021793275,
+            "passed": true,
+            "saved_production_qlike": -7.638397102178859
+          },
+          "rolling_daily_variance": {
+            "absolute_difference": 1.4921397450962104e-13,
+            "independent_reference_qlike": -8.962984434903877,
+            "passed": true,
+            "saved_production_qlike": -8.962984434903728
+          },
+          "training_mean_variance": {
+            "absolute_difference": 1.2079226507921703e-13,
+            "independent_reference_qlike": -9.039058647855235,
+            "passed": true,
+            "saved_production_qlike": -9.039058647855114
+          },
+          "training_median_variance": {
+            "absolute_difference": 3.4994229736184934e-13,
+            "independent_reference_qlike": -8.330044790529836,
+            "passed": true,
+            "saved_production_qlike": -8.330044790529486
+          }
+        },
+        "2": {
+          "ewma_daily_variance": {
+            "absolute_difference": 1.4210854715202004e-13,
+            "independent_reference_qlike": -8.187068927548788,
+            "passed": true,
+            "saved_production_qlike": -8.187068927548646
+          },
+          "garch11_training_bic_selected": {
+            "absolute_difference": 1.7408297026122455e-13,
+            "independent_reference_qlike": -8.127737768318154,
+            "passed": true,
+            "saved_production_qlike": -8.12773776831798
+          },
+          "last_daily_variance_persistence": {
+            "absolute_difference": 5.661604518536478e-11,
+            "independent_reference_qlike": 2030.2694125588953,
+            "passed": true,
+            "saved_production_qlike": 2030.269412558952
+          },
+          "ridge": {
+            "absolute_difference": 1.0884626533425035e-12,
+            "independent_reference_qlike": -0.27060140900661134,
+            "passed": true,
+            "saved_production_qlike": -0.2706014090055229
+          },
+          "rolling_daily_variance": {
+            "absolute_difference": 1.6342482922482304e-13,
+            "independent_reference_qlike": -8.137853663089187,
+            "passed": true,
+            "saved_production_qlike": -8.137853663089023
+          },
+          "training_mean_variance": {
+            "absolute_difference": 2.6290081223123707e-13,
+            "independent_reference_qlike": -7.657428859679274,
+            "passed": true,
+            "saved_production_qlike": -7.657428859679011
+          },
+          "training_median_variance": {
+            "absolute_difference": 7.833733661755105e-13,
+            "independent_reference_qlike": -4.075238244794881,
+            "passed": true,
+            "saved_production_qlike": -4.075238244794098
+          }
+        },
+        "3": {
+          "ewma_daily_variance": {
+            "absolute_difference": 1.5987211554602254e-13,
+            "independent_reference_qlike": -8.439240734830825,
+            "passed": true,
+            "saved_production_qlike": -8.439240734830666
+          },
+          "garch11_training_bic_selected": {
+            "absolute_difference": 1.545430450278218e-13,
+            "independent_reference_qlike": -8.457637421220639,
+            "passed": true,
+            "saved_production_qlike": -8.457637421220484
+          },
+          "last_daily_variance_persistence": {
+            "absolute_difference": 4.5133674575481564e-11,
+            "independent_reference_qlike": 313.36468166045984,
+            "passed": true,
+            "saved_production_qlike": 313.36468166050497
+          },
+          "ridge": {
+            "absolute_difference": 7.86926079854311e-13,
+            "independent_reference_qlike": -5.765415543301674,
+            "passed": true,
+            "saved_production_qlike": -5.765415543300887
+          },
+          "rolling_daily_variance": {
+            "absolute_difference": 1.7408297026122455e-13,
+            "independent_reference_qlike": -8.402021628537389,
+            "passed": true,
+            "saved_production_qlike": -8.402021628537215
+          },
+          "training_mean_variance": {
+            "absolute_difference": 1.652011860642233e-13,
+            "independent_reference_qlike": -8.429181614871084,
+            "passed": true,
+            "saved_production_qlike": -8.429181614870918
+          },
+          "training_median_variance": {
+            "absolute_difference": 5.995204332975845e-13,
+            "independent_reference_qlike": -6.724990741221163,
+            "passed": true,
+            "saved_production_qlike": -6.724990741220563
+          }
+        }
+      },
+      "ridge": {
+        "absolute_difference": 7.7982065249671e-13,
+        "independent_reference_qlike": -4.557493793229165,
+        "passed": true,
+        "saved_production_qlike": -4.557493793228385,
+        "tolerance": {
+          "atol": 1e-10,
+          "rtol": 1e-12
+        }
+      }
+    },
+    "20": {
+      "ewma": {
+        "absolute_difference": 4.263256414560601e-14,
+        "independent_reference_qlike": -5.3943018345157165,
+        "passed": true,
+        "saved_production_qlike": -5.394301834515674,
+        "tolerance": {
+          "atol": 1e-10,
+          "rtol": 1e-12
+        }
+      },
+      "per_fold": {
+        "1": {
+          "ewma_daily_variance": {
+            "absolute_difference": 5.5067062021407764e-14,
+            "independent_reference_qlike": -5.501352875298816,
+            "passed": true,
+            "saved_production_qlike": -5.501352875298761
+          },
+          "garch11_training_bic_selected": {
+            "absolute_difference": 6.394884621840902e-14,
+            "independent_reference_qlike": -5.122160869835941,
+            "passed": true,
+            "saved_production_qlike": -5.122160869835877
+          },
+          "last_daily_variance_persistence": {
+            "absolute_difference": 9.786162991076708e-10,
+            "independent_reference_qlike": 32258.3749424858,
+            "passed": true,
+            "saved_production_qlike": 32258.37494248678
+          },
+          "ridge": {
+            "absolute_difference": 8.526512829121202e-14,
+            "independent_reference_qlike": -4.6441641217311345,
+            "passed": true,
+            "saved_production_qlike": -4.64416412173122
+          },
+          "rolling_daily_variance": {
+            "absolute_difference": 6.128431095930864e-14,
+            "independent_reference_qlike": -5.412109609063531,
+            "passed": true,
+            "saved_production_qlike": -5.41210960906347
+          },
+          "training_mean_variance": {
+            "absolute_difference": 5.684341886080802e-14,
+            "independent_reference_qlike": -5.258075907520392,
+            "passed": true,
+            "saved_production_qlike": -5.258075907520335
+          },
+          "training_median_variance": {
+            "absolute_difference": 6.039613253960852e-14,
+            "independent_reference_qlike": -5.222532708558391,
+            "passed": true,
+            "saved_production_qlike": -5.22253270855833
+          }
+        },
+        "2": {
+          "ewma_daily_variance": {
+            "absolute_difference": 3.2862601528904634e-14,
+            "independent_reference_qlike": -5.3110615156058945,
+            "passed": true,
+            "saved_production_qlike": -5.311061515605862
+          },
+          "garch11_training_bic_selected": {
+            "absolute_difference": 3.6415315207705135e-14,
+            "independent_reference_qlike": -5.316349778265927,
+            "passed": true,
+            "saved_production_qlike": -5.316349778265891
+          },
+          "last_daily_variance_persistence": {
+            "absolute_difference": 5.056790541857481e-10,
+            "independent_reference_qlike": 13242.333710503868,
+            "passed": true,
+            "saved_production_qlike": 13242.333710504374
+          },
+          "ridge": {
+            "absolute_difference": 1.3322676295501878e-14,
+            "independent_reference_qlike": -5.20803609136624,
+            "passed": true,
+            "saved_production_qlike": -5.2080360913662265
+          },
+          "rolling_daily_variance": {
+            "absolute_difference": 3.552713678800501e-14,
+            "independent_reference_qlike": -5.245380436061173,
+            "passed": true,
+            "saved_production_qlike": -5.245380436061137
+          },
+          "training_mean_variance": {
+            "absolute_difference": 4.085620730620576e-14,
+            "independent_reference_qlike": -5.279190938116169,
+            "passed": true,
+            "saved_production_qlike": -5.279190938116128
+          },
+          "training_median_variance": {
+            "absolute_difference": 6.128431095930864e-14,
+            "independent_reference_qlike": -4.982755283562811,
+            "passed": true,
+            "saved_production_qlike": -4.982755283562749
+          }
+        },
+        "3": {
+          "ewma_daily_variance": {
+            "absolute_difference": 3.907985046680551e-14,
+            "independent_reference_qlike": -5.370447662420041,
+            "passed": true,
+            "saved_production_qlike": -5.370447662420002
+          },
+          "garch11_training_bic_selected": {
+            "absolute_difference": 3.552713678800501e-14,
+            "independent_reference_qlike": -5.4360836473897445,
+            "passed": true,
+            "saved_production_qlike": -5.436083647389709
+          },
+          "last_daily_variance_persistence": {
+            "absolute_difference": 9.038103598868474e-12,
+            "independent_reference_qlike": 264.74356190507393,
+            "passed": true,
+            "saved_production_qlike": 264.74356190508297
+          },
+          "ridge": {
+            "absolute_difference": 2.7533531010703882e-14,
+            "independent_reference_qlike": -5.379438022936252,
+            "passed": true,
+            "saved_production_qlike": -5.379438022936225
+          },
+          "rolling_daily_variance": {
+            "absolute_difference": 4.529709940470639e-14,
+            "independent_reference_qlike": -5.314954948851263,
+            "passed": true,
+            "saved_production_qlike": -5.314954948851217
+          },
+          "training_mean_variance": {
+            "absolute_difference": 3.730349362740526e-14,
+            "independent_reference_qlike": -5.4269580193564035,
+            "passed": true,
+            "saved_production_qlike": -5.426958019356366
+          },
+          "training_median_variance": {
+            "absolute_difference": 5.062616992290714e-14,
+            "independent_reference_qlike": -5.313881607075412,
+            "passed": true,
+            "saved_production_qlike": -5.313881607075361
+          }
+        }
+      },
+      "ridge": {
+        "absolute_difference": 1.4210854715202004e-14,
+        "independent_reference_qlike": -5.077029133389749,
+        "passed": true,
+        "saved_production_qlike": -5.077029133389763,
+        "tolerance": {
+          "atol": 1e-10,
+          "rtol": 1e-12
+        }
+      }
+    },
+    "5": {
+      "ewma": {
+        "absolute_difference": 1.4210854715202004e-13,
+        "independent_reference_qlike": -6.910541724440307,
+        "passed": true,
+        "saved_production_qlike": -6.910541724440165,
+        "tolerance": {
+          "atol": 1e-10,
+          "rtol": 1e-12
+        }
+      },
+      "per_fold": {
+        "1": {
+          "ewma_daily_variance": {
+            "absolute_difference": 1.9095836023552692e-13,
+            "independent_reference_qlike": -7.276960373467384,
+            "passed": true,
+            "saved_production_qlike": -7.276960373467193
+          },
+          "garch11_training_bic_selected": {
+            "absolute_difference": 2.575717417130363e-13,
+            "independent_reference_qlike": -6.593111378914706,
+            "passed": true,
+            "saved_production_qlike": -6.593111378914449
+          },
+          "last_daily_variance_persistence": {
+            "absolute_difference": 1.4224497135728598e-09,
+            "independent_reference_qlike": 13089.390586398446,
+            "passed": true,
+            "saved_production_qlike": 13089.390586399868
+          },
+          "ridge": {
+            "absolute_difference": 3.4638958368304884e-14,
+            "independent_reference_qlike": -6.659222937855504,
+            "passed": true,
+            "saved_production_qlike": -6.6592229378554695
+          },
+          "rolling_daily_variance": {
+            "absolute_difference": 2.007283228522283e-13,
+            "independent_reference_qlike": -7.2418133470767065,
+            "passed": true,
+            "saved_production_qlike": -7.241813347076506
+          },
+          "training_mean_variance": {
+            "absolute_difference": 1.6608936448392342e-13,
+            "independent_reference_qlike": -7.071168933235651,
+            "passed": true,
+            "saved_production_qlike": -7.071168933235485
+          },
+          "training_median_variance": {
+            "absolute_difference": 2.0694557179012918e-13,
+            "independent_reference_qlike": -6.953906890333102,
+            "passed": true,
+            "saved_production_qlike": -6.953906890332895
+          }
+        },
+        "2": {
+          "ewma_daily_variance": {
+            "absolute_difference": 1.056932319443149e-13,
+            "independent_reference_qlike": -6.638065397760931,
+            "passed": true,
+            "saved_production_qlike": -6.638065397760825
+          },
+          "garch11_training_bic_selected": {
+            "absolute_difference": 1.163513729807164e-13,
+            "independent_reference_qlike": -6.656429416189505,
+            "passed": true,
+            "saved_production_qlike": -6.656429416189389
+          },
+          "last_daily_variance_persistence": {
+            "absolute_difference": 1.8208083929494023e-09,
+            "independent_reference_qlike": 9413.153647218198,
+            "passed": true,
+            "saved_production_qlike": 9413.153647220019
+          },
+          "ridge": {
+            "absolute_difference": 1.2434497875801753e-14,
+            "independent_reference_qlike": -6.397021110848552,
+            "passed": true,
+            "saved_production_qlike": -6.397021110848565
+          },
+          "rolling_daily_variance": {
+            "absolute_difference": 1.234568003383174e-13,
+            "independent_reference_qlike": -6.566722117197318,
+            "passed": true,
+            "saved_production_qlike": -6.566722117197195
+          },
+          "training_mean_variance": {
+            "absolute_difference": 1.7053025658242404e-13,
+            "independent_reference_qlike": -6.455770641149608,
+            "passed": true,
+            "saved_production_qlike": -6.455770641149438
+          },
+          "training_median_variance": {
+            "absolute_difference": 2.5224267119483557e-13,
+            "independent_reference_qlike": -5.963479536892745,
+            "passed": true,
+            "saved_production_qlike": -5.963479536892493
+          }
+        },
+        "3": {
+          "ewma_daily_variance": {
+            "absolute_difference": 1.2789769243681803e-13,
+            "independent_reference_qlike": -6.816442831555362,
+            "passed": true,
+            "saved_production_qlike": -6.816442831555234
+          },
+          "garch11_training_bic_selected": {
+            "absolute_difference": 1.2168044349891716e-13,
+            "independent_reference_qlike": -6.84126784957447,
+            "passed": true,
+            "saved_production_qlike": -6.841267849574348
+          },
+          "last_daily_variance_persistence": {
+            "absolute_difference": 3.041122909053229e-11,
+            "independent_reference_qlike": 429.9445429822911,
+            "passed": true,
+            "saved_production_qlike": 429.94454298232154
+          },
+          "ridge": {
+            "absolute_difference": 4.263256414560601e-14,
+            "independent_reference_qlike": -6.68188656377634,
+            "passed": true,
+            "saved_production_qlike": -6.681886563776297
+          },
+          "rolling_daily_variance": {
+            "absolute_difference": 1.3944401189291966e-13,
+            "independent_reference_qlike": -6.767584247377724,
+            "passed": true,
+            "saved_production_qlike": -6.7675842473775845
+          },
+          "training_mean_variance": {
+            "absolute_difference": 1.2612133559741778e-13,
+            "independent_reference_qlike": -6.813657955820269,
+            "passed": true,
+            "saved_production_qlike": -6.813657955820143
+          },
+          "training_median_variance": {
+            "absolute_difference": 2.0250467969162855e-13,
+            "independent_reference_qlike": -6.593727933923113,
+            "passed": true,
+            "saved_production_qlike": -6.593727933922911
+          }
+        }
+      },
+      "ridge": {
+        "absolute_difference": 2.220446049250313e-14,
+        "independent_reference_qlike": -6.579319984204741,
+        "passed": true,
+        "saved_production_qlike": -6.5793199842047185,
+        "tolerance": {
+          "atol": 1e-10,
+          "rtol": 1e-12
+        }
+      }
+    }
+  },
+  "input_snapshot_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+  "passed": true,
+  "target_units": "cumulative unannualized sum of squared close-to-close log returns"
+}

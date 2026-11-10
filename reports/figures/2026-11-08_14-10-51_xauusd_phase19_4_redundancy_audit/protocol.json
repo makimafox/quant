@@ -1,0 +1,111 @@
+{
+  "authorization_basis": "Owner-provided academic research and ML training/testing authorization recorded in EDA_MISSION.md; not independently authenticated vendor documentation.",
+  "budgets": {
+    "bootstrap_replicates_per_test": 5000,
+    "candidate_questions": 3,
+    "conditional_association_models": "Ridge(alpha=1.0) fixed; no tuning",
+    "conditional_forecast_hypotheses": 9,
+    "families_not_in_new_phase": []
+  },
+  "claims": "NOT VALIDATED / NOT FOR TRADING; owner-provided authorization; historical PIT unverified",
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "frozen_at": "2026-11-08T14:10:51.515991+07:00",
+  "frozen_phase19_3_reconstruction": {
+    "correlation_gate": "For each candidate, compute finite-pair absolute Pearson correlation against each of five parent columns separately on each of two inner-training subsets within the outer-training window. Per-evaluation statistic is max over 10 comparisons; for n>=3 and a zero-variance pair append 1.0; if no pair is evaluable default 1.0; pass is strict max < 0.95.",
+    "cutoff_target": "origin t; target sum of squared close log returns t+1..t+h; label endpoint t+h strictly before 2024-11-20 cutoff.",
+    "evaluation_identity": "3 G1 candidates \u00d7 2 families \u00d7 3 horizons (1,5,20) \u00d7 3 outer folds = 54 candidate-family-horizon-outer-fold records. Correlation is family-invariant but family remains part of identity.",
+    "fold_geometry": "Recreate with phase19_3_real_evolution.prepare and quant.models.evaluation.create_nested_evaluation using the fixed PostgreSQL snapshot; two chronological inner folds per outer training split; closed interval purge; no extra embargo.",
+    "generation_1_candidates": [
+      "downside_gap_sq",
+      "downside_gap_range",
+      "downside_body_range"
+    ],
+    "nonretroactivity": "Never alter the Phase 19.3 gate or reinterpret old non-scored outer candidate forecasts.",
+    "parent_features": [
+      "log_gap",
+      "log_body",
+      "log_range",
+      "squared_return",
+      "realized_variance_5"
+    ]
+  },
+  "git_head": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+  "historical_protocol_fingerprints": {
+    "evaluation_code_sha256": "72f6151bcc8e5cb8e3b96fe5a22a96d8ffa491ec03e175ceefbd2707ab73d890",
+    "feature_builder_code_sha256": "0ff99d594e82bc7e18fbad876aff4647a1b69f43b3792936b869e5c849617b91",
+    "phase19_2_code_sha256": "2224519d58da23ec0afaa0504628d385572de583430f4f694f4df5cd191b1d5e",
+    "phase19_2_protocol_sha256": "f8681eab3cb69bc13220799dd018b975bca5cc21084cb5fc95c78b5c4989eb3e",
+    "phase19_3_code_sha256": "94255898866b79cb4ae87b880dc2c79aa3260b5f27120d1bb1e42f5774110a00",
+    "phase19_3_fold_evolution_sha256": "8dc57477aed8357433cd210a7bcddebaeba87e5757304071ac1e9b19d630011e",
+    "phase19_3_gate_ledger_sha256": "c0bd12945b8f37e627d0658d49bb6c0454ea2da559b35dd0d0910baf67b1f152",
+    "phase19_3_protocol_sha256": "dce450e15c3b7a637a06c2d21bb26da63d36b47848da915531325e43d46193bf"
+  },
+  "phase": "19.4",
+  "source": {
+    "canonical_rows_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+    "cutoff_exclusive": "2024-11-20T00:00:00Z",
+    "date_end": "2024-11-19",
+    "date_start": "2016-11-06",
+    "interval": "1d",
+    "prior_snapshot_metadata_sha256": "44d469a29ef7db7c423c03b4fb3126044e1a2811b2738bc1118c01b4eb55da97",
+    "provider_symbol": "OANDA:XAUUSD",
+    "read_policy": "explicit-column SELECT under REPEATABLE READ, READ ONLY; no writes; raw rows remain in memory",
+    "snapshot_rows": 2076,
+    "source_label": "tradingview",
+    "symbol": "XAUUSD",
+    "system": "existing PostgreSQL warehouse only",
+    "table": "market_prices"
+  },
+  "stage_1": {
+    "metrics": [
+      "per-pair Pearson r, valid n, missing counts, constant flags, exact equality, comparator ID, fold IDs",
+      "independent reconstructed max statistic and pass/fail compared with original ledger"
+    ],
+    "no_raw_rows_written": true,
+    "outputs": [
+      "gate_failure_matrix.csv",
+      "gate_pair_attribution.csv"
+    ]
+  },
+  "stage_2": {
+    "conditional_stage_trigger": "For at least one G1 candidate, median training residual variance fraction >=0.01 in at least two of three horizon groups, with eligible inner-train contexts n>=100. If triggered, run all three predeclared candidate questions; otherwise stop after Stage 2.",
+    "diagnostics": [
+      "pairwise finite-pair Pearson and Spearman with n/missingness",
+      "1%/99% training-quantile winsorized Pearson (explanation only)",
+      "complete-case Spearman rank clusters with abs(rho)>=0.95 link threshold",
+      "complete-case standardized design condition number and per-feature VIF; singular matrices reported explicitly",
+      "candidate residual variance fraction after fixed Ridge(alpha=1.0) projection on five parent features, imputer and scaler fit only to each inner training subset",
+      "rolling training-only 252-observation windows, 126-observation step when available; otherwise report insufficient window"
+    ],
+    "features": "Five Phase 19.2 parents plus the three Phase 19.3 G1 candidates.",
+    "no_selection": "All robustness transforms and cluster outputs explain the old gate only; none changes candidate eligibility or promotes a feature.",
+    "sample": "Only the exact two inner-training index sets inside each of the three outer training windows for horizons 1,5,20; no inner validation, outer evaluation, or post-cutoff observations enter feature geometry."
+  },
+  "stage_3_if_triggered": {
+    "association": "Descriptive cross-fitted correlation of candidate residual with target residual; target residualizer uses log(max(y,1e-12)) and is fit only on the same inner-train fold. Report fold-wise Pearson/Spearman, N and stability; do not interpret as independent validation.",
+    "controls": [
+      "software-only synthetic shuffled-label control; software-only future-OHLC perturbation invariance control",
+      "record whether empirical predictive comparison ran; no empirical control labels enter primary results"
+    ],
+    "forecast_tests": "At most 9 paired tests (3 candidates \u00d7 3 horizons), parent vs residualized augmentation. QLIKE row-loss delta augmented-minus-parent; 5,000 paired circular moving-block bootstrap replicates within each outer evaluation fold; block candidates per fold {h, ceil(n^(1/3)), max(h,ceil(n^(1/3))), min(n,2h)}; pool fold draws weighted by rows; report mean, median, 95% percentile familywise-adjusted interval (Bonferroni across 9), empirical two-sided sign p and Holm-adjusted p, plus 1%/5% worst-tail loss contribution.",
+    "interpretation": "Adaptive development diagnostics on previously inspected data; no feature promotion, model selection for deployment, sealed-holdout claim, or independent validation.",
+    "model": "Ridge only; parent panel versus parent panel plus one residualized G1 candidate. Inner alpha grid [0.01,0.1,1,10,100], pooled inner-validation QLIKE, lower alpha tie break.",
+    "questions": [
+      "downside_gap_sq",
+      "downside_gap_range",
+      "downside_body_range"
+    ],
+    "residualizer": "Ridge(alpha=1.0) predicting candidate from the five parents; median imputation and standardization fit only on the current inner-train fold, then reused for that fold validation; refit only on outer-train before outer evaluation.",
+    "targets": "Cumulative forward variance from real close observations at horizons [1,5,20]; target starts t+1; strict cutoff and matched origins/target endpoints."
+  },
+  "stage_4": "No new feature proposal unless diagnostic evidence identifies a specific distinct information gap; any Phase 19.5 proposal remains unexecuted and requires independent/prospective evaluation.",
+  "status": "FROZEN_BEFORE_PHASE19_4_DIAGNOSTICS",
+  "stop_conditions": [
+    "PROTOCOL_RECONSTRUCTION_INCOMPLETE",
+    "STOP_REDUNDANT_FEATURE_FAMILY when all candidates are near deterministic copies under frozen geometry and conditional stage is not triggered",
+    "CONDITIONAL_INFORMATION_INCONCLUSIVE when residual signal exists without stable conditional forecast evidence",
+    "PROPOSE_NEW_PROTOCOL_ONLY only for a distinctly motivated hypothesis",
+    "FIX_GATE_OR_ALIGNMENT_BUG only for verified implementation error"
+  ],
+  "version": "1.0.0"
+}

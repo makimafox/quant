@@ -1,0 +1,384 @@
+[
+  {
+    "feature": "return_lag_1",
+    "formula": "log(close[t-1]/close[t-2])",
+    "input_columns": [
+      "close"
+    ],
+    "window": "1 prior native return",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past return history; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "return_lag_1",
+      "status": "completed",
+      "train_rmse": 0.008506210277083258,
+      "validation_rmse": 0.008841501647154902,
+      "validation_improvement_vs_baseline": 5.516483783107873e-07,
+      "holdout_rmse": 0.015092348608370823
+    },
+    "stability_concerns": [
+      "single chronological split",
+      "nonstationarity and regime drift",
+      "unadjusted multiple comparisons"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "return_lag_2",
+    "formula": "log(close[t-2]/close[t-3])",
+    "input_columns": [
+      "close"
+    ],
+    "window": "2 prior native returns",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past return history; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "return_lag_2",
+      "status": "completed",
+      "train_rmse": 0.008504122369115623,
+      "validation_rmse": 0.008840960262378579,
+      "validation_improvement_vs_baseline": 1.0930331546341737e-06,
+      "holdout_rmse": 0.015103635017628915
+    },
+    "stability_concerns": [
+      "single chronological split",
+      "nonstationarity and regime drift",
+      "unadjusted multiple comparisons"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "return_lag_5",
+    "formula": "log(close[t-5]/close[t-6])",
+    "input_columns": [
+      "close"
+    ],
+    "window": "5 prior native returns",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past return history; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "return_lag_5",
+      "status": "completed",
+      "train_rmse": 0.008506138437603561,
+      "validation_rmse": 0.008842885824893,
+      "validation_improvement_vs_baseline": -8.3252935978613e-07,
+      "holdout_rmse": 0.015089734085081583
+    },
+    "stability_concerns": [
+      "single chronological split",
+      "nonstationarity and regime drift",
+      "unadjusted multiple comparisons"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "return_lag_20",
+    "formula": "log(close[t-20]/close[t-21])",
+    "input_columns": [
+      "close"
+    ],
+    "window": "20 prior native returns",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past return history; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "return_lag_20",
+      "status": "completed",
+      "train_rmse": 0.008504934940299153,
+      "validation_rmse": 0.008844966545569762,
+      "validation_improvement_vs_baseline": -2.9132500365489783e-06,
+      "holdout_rmse": 0.015078796457292399
+    },
+    "stability_concerns": [
+      "single chronological split",
+      "nonstationarity and regime drift",
+      "unadjusted multiple comparisons"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "momentum_5",
+    "formula": "sum of five log returns ending at t-1",
+    "input_columns": [
+      "close"
+    ],
+    "window": "5 native observations",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past-only; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "momentum_5",
+      "status": "completed",
+      "train_rmse": 0.008496606234887906,
+      "validation_rmse": 0.00887476624904052,
+      "validation_improvement_vs_baseline": -3.271295350730681e-05,
+      "holdout_rmse": 0.015074343235249437
+    },
+    "stability_concerns": [
+      "single chronological split",
+      "nonstationarity and regime drift",
+      "unadjusted multiple comparisons"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "momentum_20",
+    "formula": "sum of twenty log returns ending at t-1",
+    "input_columns": [
+      "close"
+    ],
+    "window": "20 native observations",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past-only; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "momentum_20",
+      "status": "completed",
+      "train_rmse": 0.008497859785295925,
+      "validation_rmse": 0.008832747161504891,
+      "validation_improvement_vs_baseline": 9.306134028322019e-06,
+      "holdout_rmse": 0.015091169164715236
+    },
+    "stability_concerns": [
+      "single chronological split",
+      "nonstationarity and regime drift",
+      "unadjusted multiple comparisons"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "momentum_60",
+    "formula": "sum of sixty log returns ending at t-1",
+    "input_columns": [
+      "close"
+    ],
+    "window": "60 native observations",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past-only; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "momentum_60",
+      "status": "completed",
+      "train_rmse": 0.008505232830111611,
+      "validation_rmse": 0.008837834859629287,
+      "validation_improvement_vs_baseline": 4.218435903926079e-06,
+      "holdout_rmse": 0.015095738401394079
+    },
+    "stability_concerns": [
+      "single chronological split",
+      "nonstationarity and regime drift",
+      "unadjusted multiple comparisons"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "volatility_5",
+    "formula": "sample standard deviation of prior five log returns",
+    "input_columns": [
+      "close"
+    ],
+    "window": "5 native observations",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past-only; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "volatility_5",
+      "status": "completed",
+      "train_rmse": 0.008506181237926147,
+      "validation_rmse": 0.008842315712210159,
+      "validation_improvement_vs_baseline": -2.624166769455566e-07,
+      "holdout_rmse": 0.01509301116254275
+    },
+    "stability_concerns": [
+      "single chronological split",
+      "nonstationarity and regime drift",
+      "unadjusted multiple comparisons"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "volatility_20",
+    "formula": "sample standard deviation of prior twenty log returns",
+    "input_columns": [
+      "close"
+    ],
+    "window": "20 native observations",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past-only; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "volatility_20",
+      "status": "completed",
+      "train_rmse": 0.00850568338293509,
+      "validation_rmse": 0.008840384552305701,
+      "validation_improvement_vs_baseline": 1.6687432275123287e-06,
+      "holdout_rmse": 0.015090225397695873
+    },
+    "stability_concerns": [
+      "single chronological split",
+      "nonstationarity and regime drift",
+      "unadjusted multiple comparisons"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "volatility_60",
+    "formula": "sample standard deviation of prior sixty log returns",
+    "input_columns": [
+      "close"
+    ],
+    "window": "60 native observations",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "past-only; actual bar availability unverified",
+    "rationale": "Prespecified univariate price-history hypothesis for descriptive screening.",
+    "oos_evidence": {
+      "feature": "volatility_60",
+      "status": "completed",
+      "train_rmse": 0.008506180430141497,
+      "validation_rmse": 0.00884245889249142,
+      "validation_improvement_vs_baseline": -4.055969582070218e-07,
+      "holdout_rmse": 0.015091932995798656
+    },
+    "stability_concerns": [
+      "single chronological split",
+      "nonstationarity and regime drift",
+      "unadjusted multiple comparisons"
+    ],
+    "caveat": "Candidate only; forecast availability, execution timing, turnover and profitability are not established.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "asset_return_DX_Y_NYB",
+    "formula": "latest DX-Y.NYB log return with source date strictly before origin",
+    "input_columns": [
+      "DX-Y.NYB.close"
+    ],
+    "window": "latest prior native return, maximum 3 calendar days old",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "source date strictly before gold date label; historical session finalization remains unverified",
+    "rationale": "Cross-market return hypotheses motivated by the descriptive same-label relationship; lagged candidate is separately screened.",
+    "oos_evidence": {
+      "feature": "asset_return_DX_Y_NYB",
+      "status": "completed",
+      "train_rmse": 0.008506136480457855,
+      "validation_rmse": 0.008842245116873383,
+      "validation_improvement_vs_baseline": -1.9182134016956787e-07,
+      "holdout_rmse": 0.015092875181827675
+    },
+    "stability_concerns": [
+      "calendar/session mismatch",
+      "historical availability unverified",
+      "single chronological split",
+      "multiple comparisons"
+    ],
+    "caveat": "Exploratory date-label alignment is not proof of point-in-time availability or profitability.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "asset_return_XAGUSD",
+    "formula": "latest XAGUSD log return with source date strictly before origin",
+    "input_columns": [
+      "XAGUSD.close"
+    ],
+    "window": "latest prior native return, maximum 3 calendar days old",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "source date strictly before gold date label; historical session finalization remains unverified",
+    "rationale": "Cross-market return hypotheses motivated by the descriptive same-label relationship; lagged candidate is separately screened.",
+    "oos_evidence": {
+      "feature": "asset_return_XAGUSD",
+      "status": "completed",
+      "train_rmse": 0.008501496851949222,
+      "validation_rmse": 0.008852095309364398,
+      "validation_improvement_vs_baseline": -1.0042013831184499e-05,
+      "holdout_rmse": 0.015141508234762228
+    },
+    "stability_concerns": [
+      "calendar/session mismatch",
+      "historical availability unverified",
+      "single chronological split",
+      "multiple comparisons"
+    ],
+    "caveat": "Exploratory date-label alignment is not proof of point-in-time availability or profitability.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "asset_return_GSPC",
+    "formula": "latest ^GSPC log return with source date strictly before origin",
+    "input_columns": [
+      "^GSPC.close"
+    ],
+    "window": "latest prior native return, maximum 3 calendar days old",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "source date strictly before gold date label; historical session finalization remains unverified",
+    "rationale": "Cross-market return hypotheses motivated by the descriptive same-label relationship; lagged candidate is separately screened.",
+    "oos_evidence": {
+      "feature": "asset_return_GSPC",
+      "status": "completed",
+      "train_rmse": 0.008506107406483002,
+      "validation_rmse": 0.008842165594615937,
+      "validation_improvement_vs_baseline": -1.1229908272389344e-07,
+      "holdout_rmse": 0.015096308258944717
+    },
+    "stability_concerns": [
+      "calendar/session mismatch",
+      "historical availability unverified",
+      "single chronological split",
+      "multiple comparisons"
+    ],
+    "caveat": "Exploratory date-label alignment is not proof of point-in-time availability or profitability.",
+    "decision": "exploratory_candidate_not_selected"
+  },
+  {
+    "feature": "asset_return_VIX",
+    "formula": "latest ^VIX log return with source date strictly before origin",
+    "input_columns": [
+      "^VIX.close"
+    ],
+    "window": "latest prior native return, maximum 3 calendar days old",
+    "target": "future_log_return_1",
+    "horizon_native_observations": 1,
+    "availability_lag": "source date strictly before gold date label; historical session finalization remains unverified",
+    "rationale": "Cross-market return hypotheses motivated by the descriptive same-label relationship; lagged candidate is separately screened.",
+    "oos_evidence": {
+      "feature": "asset_return_VIX",
+      "status": "completed",
+      "train_rmse": 0.0085061272986365,
+      "validation_rmse": 0.008842082042770155,
+      "validation_improvement_vs_baseline": -2.8747236941600862e-08,
+      "holdout_rmse": 0.015090632562053678
+    },
+    "stability_concerns": [
+      "calendar/session mismatch",
+      "historical availability unverified",
+      "single chronological split",
+      "multiple comparisons"
+    ],
+    "caveat": "Exploratory date-label alignment is not proof of point-in-time availability or profitability.",
+    "decision": "exploratory_candidate_not_selected"
+  }
+]

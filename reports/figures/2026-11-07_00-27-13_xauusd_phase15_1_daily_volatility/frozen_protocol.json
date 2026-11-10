@@ -1,0 +1,54 @@
+{
+  "baselines": [
+    "training_mean_variance",
+    "training_median_variance",
+    "last_daily_variance_persistence",
+    "rolling_daily_variance_20",
+    "ewma_daily_variance_decay_0.94"
+  ],
+  "candidate_hypotheses_scored": 0,
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "code_sha256": {
+    "phase15_1_real_baseline.py": "44696b674d05602e8ba6281ccd7b3b3fb72cecae96197c803c4794376eb57db7",
+    "volatility_baseline.py": "c3dd5075c1b04812c8d2606558a08c256fec6ad8f3effba6ff3e2bb96ae71522"
+  },
+  "cumulative_experiment_ledger_sha256": "3e415586f7645daa822cf4bd357f752f73f770ca971ca8cf3113262ff12fd21d",
+  "development_cutoff_exclusive_utc": "2024-11-20T00:00:00Z",
+  "features_scored": [],
+  "folds": {
+    "inner_folds_used_for_tuning": false,
+    "inner_per_outer": 2,
+    "outer": 3,
+    "type": "expanding chronological walk-forward"
+  },
+  "horizons_observations": [
+    1,
+    5,
+    20
+  ],
+  "input_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+  "input_source": "PostgreSQL data warehouse table market_prices, symbol XAUUSD",
+  "interpretation": "adaptive development baseline evidence only; not verified PIT, independent validation, or trading evidence",
+  "lag_policy": "baselines use daily return history through each origin; prior OHLC hypotheses are not rescored",
+  "metrics": [
+    "QLIKE",
+    "RMSE",
+    "MAE"
+  ],
+  "prediction_origin": "after fully completed bar at t; this is a modeling assumption, not a verified historical clock",
+  "purging": "remove training labels whose closed outcome interval intersects evaluation intervals",
+  "source_basis_claim": "USER_CLAIMED_NONPROFIT_ACADEMIC_RESEARCH_EXCEPTION",
+  "source_basis_status": "user assertion; not independently adjudicated legal advice",
+  "source_metadata": "TradingView-labeled OANDA:XAUUSD daily bars; source/session availability unauthenticated",
+  "status": "FROZEN_BEFORE_SCORING",
+  "target": "sum of next h squared close-to-close log returns; cumulative, not annualized",
+  "uncertainty": {
+    "block_length": "max(horizon, ceil(n_validation^(1/3)))",
+    "interpretation": "descriptive intervals only; no selection or confirmatory claim",
+    "method": "paired circular moving-block bootstrap within each outer fold; combine fold draws with validation-row weights",
+    "multiplicity_adjusted": false,
+    "replicates_per_fold": 1000,
+    "seed": 151
+  },
+  "warehouse_query_filter": "trade_date < 2024-11-20T00:00:00Z (exclusive)"
+}

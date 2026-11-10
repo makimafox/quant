@@ -1,0 +1,54 @@
+{
+  "code_audit": "Phase19.2 defines feature builders, nested fold helpers, inner candidate selection and outer-fit primitive; current run() is metadata-only and has no authorized empirical outer-loop orchestrator.",
+  "implementation_discrepancies": [
+    {
+      "issue": "The frozen protocol describes the Phase 19.1 15-feature panel as the parent, while Phase 19.2 exposes a five-feature PARENT_FEATURES constant and no wrapper that assembles the promised full panel or runs outer folds.",
+      "resolution": "Recorded as unresolved execution-path discrepancy; no feature/model scoring while source rights are blocked."
+    },
+    {
+      "issue": "The frozen Phase 19.2 JSON does not specify numeric epsilon; the code uses 1e-12.",
+      "resolution": "Record 1e-12 in this no-score protocol before any future scoring; no feature formula changed."
+    },
+    {
+      "issue": "The model-family exact-tie precedence is implicit in Ridge-first iteration order.",
+      "resolution": "Make Ridge-before-ElasticNet precedence explicit before any future scoring."
+    },
+    {
+      "issue": "The source-gate test does not inject alternative permission state, and the mocked warehouse loader is not reached on the blocked branch.",
+      "resolution": "Static call-path audit and repeated blocked dry runs were used; no authorization-positive path is claimed."
+    },
+    {
+      "issue": "The authorization record gate verifies declared scope and evidence hash but does not interpret the permission document.",
+      "resolution": "Human source-rights review is required; a machine gate record alone is not a legal permission determination."
+    }
+  ],
+  "no_empirical_io": "Static call-path and dynamic blocked runs show no warehouse/local-market loading in Phase19.2 run().",
+  "repeated_blocked_runs": [
+    {
+      "empirical_scores": 0,
+      "observations_loaded": false,
+      "run": "reports/figures/2026-11-08_12-59-14_phase19_2_evolution",
+      "status": "EMPIRICAL_TUNING_BLOCKED_SOURCE_USE"
+    },
+    {
+      "empirical_scores": 0,
+      "observations_loaded": false,
+      "run": "reports/figures/2026-11-08_12-59-26_phase19_2_evolution",
+      "status": "EMPIRICAL_TUNING_BLOCKED_SOURCE_USE"
+    }
+  ],
+  "reproducibility": "Two metadata-only Phase19.2 runs were byte-identical across all six artifact payloads; each run manifest verified. Canonical SHA-256 of the sorted-key reserialized artifact maps: 88590cf01c5af3cda8f766d9bc996845defa33696192408df138e23e59e62497.",
+  "stage0": "PASS_WITH_DISCREPANCIES_RECORDED",
+  "stage1": "BLOCKED_SOURCE_RIGHTS",
+  "synthetic_adversarial_checks": {
+    "empirical_access": false,
+    "input_contract": "Candidate builder rejected shuffled dates, duplicate date labels, and incoherent OHLC on generated in-memory bars.",
+    "purging": "Synthetic horizon-5 nested evaluation yielded 3 outer and 6 inner folds; all train/evaluation label interval pairs were disjoint."
+  },
+  "test_audit": {
+    "focused_command": "PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests/eda -p 'test_phase19_2_evolution.py' -v",
+    "focused_result": "9 passed (subagent audit)",
+    "full_suite": "not run; broad discovery can invoke local raw-data cleaning/integration paths and safety of every indirect test/subprocess was not substantiated",
+    "source_gate_test_limitation": "existing focused test does not inject alternative permission state into run(); mocked loader is unreachable on current blocked branch"
+  }
+}

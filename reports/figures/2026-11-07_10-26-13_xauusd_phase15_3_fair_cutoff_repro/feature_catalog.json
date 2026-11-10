@@ -1,0 +1,25 @@
+{
+  "fixed_panel": {
+    "abs_return": "abs(r[t])",
+    "ewma_variance_094": "EWMA(r[i]^2, lambda=.94), initialized at first finite r^2 and updated through i=t",
+    "garman_klass_variance": "0.5*log(H[t]/L[t])^2-(2*log(2)-1)*log(C[t]/O[t])^2",
+    "log_body": "log(C[t]/O[t])",
+    "log_gap": "log(O[t]/C[t-1])",
+    "log_range": "log(H[t]/L[t])",
+    "parkinson_variance": "log(H[t]/L[t])^2/(4*log(2))",
+    "realized_variance_20": "mean(r[t-19:t]^2)",
+    "realized_variance_5": "mean(r[t-4:t]^2)",
+    "rogers_satchell_variance": "log(H[t]/C[t])*log(H[t]/O[t])+log(L[t]/C[t])*log(L[t]/O[t])",
+    "squared_return": "r[t]^2",
+    "volatility_of_variance_20": "population_std(r[t-19:t]^2)"
+  },
+  "har_panel": {
+    "daily_variance_1": "r[t]^2",
+    "daily_variance_mean_20": "mean(r[t-19:t]^2)",
+    "daily_variance_mean_5": "mean(r[t-4:t]^2)"
+  },
+  "preprocessing": "training-fold-only median imputation and standardization",
+  "shared_max_source_index": "origin_index t",
+  "source": "real XAUUSD warehouse OHLC/close rows",
+  "synthetic_empirical_rows": 0
+}

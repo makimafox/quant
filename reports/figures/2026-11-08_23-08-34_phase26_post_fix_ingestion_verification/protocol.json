@@ -1,0 +1,39 @@
+{
+  "checked_at_asia_bangkok": "2026-11-08T23:08:34.097750+07:00",
+  "checked_at_utc": "2026-11-08T16:08:34.097750+00:00",
+  "clean_pipeline_sha256": "c361f8d36527d954e72fd7f8c4b762e0df8c64fe74659f30a412a290e0b42ce6",
+  "clean_policy_version": "observation_date_eda_v8_source_windows_request_echoes",
+  "decision": "FIX_INGESTION_BUG_PENDING_VERIFICATION",
+  "decision_states": [
+    "POST_FIX_VERIFIED_CLOCKS_VERIFIED",
+    "POST_FIX_VERIFIED_CLOCKS_PENDING",
+    "FIX_INGESTION_BUG_PENDING_VERIFICATION",
+    "POST_FIX_REGRESSION_OR_INTEGRITY_FAILURE"
+  ],
+  "gates": {
+    "bar_completion_clock_verified": false,
+    "ledger_immutability_verified": true,
+    "market_session_calendar_verified": false,
+    "new_acquisition_after_fix": false,
+    "postfix_code_executed_in_actual_scheduled_run": false,
+    "provider_availability_verified": false,
+    "raw_clean_warehouse_lineage": false
+  },
+  "git_head": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+  "git_source_change_is_uncommitted": true,
+  "objective": "Determine whether Phase25 per-symbol cleaner fix reached new PostgreSQL observations; audit source clocks; no model/search/forecast/score.",
+  "phase": "26_post_fix_ingestion_verification",
+  "phase24_protocol_path": "reports/figures/2026-11-08_20-42-44_phase24_multiasset_forward/protocol_v1.json",
+  "phase24_protocol_sha256": "cb947a61f8d37c347e92721ddb12fd62a80301417e87943e3a5ba94004a72351",
+  "read_only_policy": {
+    "DAG_triggered": false,
+    "database_writes": false,
+    "forecast_commits": false,
+    "model_training_or_search": false,
+    "postgres_transaction": "REPEATABLE READ, READ ONLY",
+    "providers_called": false,
+    "target_labels_read": false
+  },
+  "test_protocol": "Run focused Phase25 ingestion/loader/forward suites, full unittest suite, compileall, supported CLI help, git diff --check, then verify artifact manifest hashes and sizes.",
+  "warehouse_query_sha256": "90e7357b55e3ee5c760c1fffc701fa2b772ffa9afa7864ba50bc07e4594015e4"
+}

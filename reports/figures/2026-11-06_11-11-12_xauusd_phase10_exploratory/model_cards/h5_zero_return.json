@@ -1,0 +1,136 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "dataset_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+  "feature_registry_version": "1.4.0",
+  "fold_metrics": [
+    {
+      "directional_accuracy": 0.0,
+      "fold": 1,
+      "mae": 0.012997076396583068,
+      "n": 580,
+      "regime_metrics": {
+        "feature": "volatility_regime_ratio_20_60",
+        "groups": {
+          "high_volatility": {
+            "zero_return": {
+              "directional_accuracy": 0.0,
+              "mae": 0.014825821364501252,
+              "n": 247,
+              "rmse": 0.023508128416825334
+            }
+          },
+          "missing_regime": {
+            "zero_return": {
+              "directional_accuracy": null,
+              "mae": null,
+              "n": 0,
+              "rmse": null
+            }
+          },
+          "other": {
+            "zero_return": {
+              "directional_accuracy": 0.0,
+              "mae": 0.011640619918877989,
+              "n": 333,
+              "rmse": 0.015366615228792303
+            }
+          }
+        },
+        "status": "COMPLETED",
+        "threshold_quantile": 0.75,
+        "training_only_threshold": 1.047583201431257
+      },
+      "rmse": 0.019259228539616747
+    },
+    {
+      "directional_accuracy": 0.0,
+      "fold": 2,
+      "mae": 0.01587307110676862,
+      "n": 579,
+      "regime_metrics": {
+        "feature": "volatility_regime_ratio_20_60",
+        "groups": {
+          "high_volatility": {
+            "zero_return": {
+              "directional_accuracy": 0.0,
+              "mae": 0.01554110231219115,
+              "n": 128,
+              "rmse": 0.0212015093955548
+            }
+          },
+          "missing_regime": {
+            "zero_return": {
+              "directional_accuracy": null,
+              "mae": null,
+              "n": 0,
+              "rmse": null
+            }
+          },
+          "other": {
+            "zero_return": {
+              "directional_accuracy": 0.0,
+              "mae": 0.015967288414320543,
+              "n": 451,
+              "rmse": 0.020419894098116342
+            }
+          }
+        },
+        "status": "COMPLETED",
+        "threshold_quantile": 0.75,
+        "training_only_threshold": 1.1017336983870982
+      },
+      "rmse": 0.020595240571406197
+    },
+    {
+      "directional_accuracy": 0.0,
+      "fold": 3,
+      "mae": 0.015368821777015344,
+      "n": 579,
+      "regime_metrics": {
+        "feature": "volatility_regime_ratio_20_60",
+        "groups": {
+          "high_volatility": {
+            "zero_return": {
+              "directional_accuracy": 0.0,
+              "mae": 0.017121576832321225,
+              "n": 159,
+              "rmse": 0.021778449030342758
+            }
+          },
+          "missing_regime": {
+            "zero_return": {
+              "directional_accuracy": null,
+              "mae": null,
+              "n": 0,
+              "rmse": null
+            }
+          },
+          "other": {
+            "zero_return": {
+              "directional_accuracy": 0.0,
+              "mae": 0.014705278791792403,
+              "n": 420,
+              "rmse": 0.01914036679121508
+            }
+          }
+        },
+        "status": "COMPLETED",
+        "threshold_quantile": 0.75,
+        "training_only_threshold": 1.0942563773119751
+      },
+      "rmse": 0.019899677707336035
+    }
+  ],
+  "horizon": 5,
+  "limitations": [
+    "Prior full-history screening makes all scores adaptive/exploratory.",
+    "Folds are development-only; the inspected 504-row tail is excluded by evaluation protocol.",
+    "Moving-block intervals and diagnostic iid p-values are not validation evidence.",
+    "No PIT authentication, prospective holdout, trading rule, or profitability claim."
+  ],
+  "model": "zero_return",
+  "protocol_sha256": "d2d7a97880993b63364eabdcf595c220f16967e591d659cb100f0f87d54ecef5",
+  "schema_version": "1.0.0",
+  "status": "ADAPTIVE_EXPLORATORY",
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

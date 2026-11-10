@@ -1,0 +1,20 @@
+{
+  "classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+  "execution_call_path": [
+    "registry.py::register -> DRAFT",
+    "registry.py::transition(FROZEN), record_review(PASS), transition(APPROVED_FOR_SEPARATE_EXECUTION)",
+    "synthetic.py::replay_synthetic_fixture verifies plan identity and calls _validate_fixture",
+    "synthetic.py::_validate_fixture checks supplied prediction rows, key/value fingerprints and score support",
+    "registry.py::transition(RUNNING) -> score supplied target/prediction rows -> write artifacts -> manifest -> COMPLETED"
+  ],
+  "causal_builder": "causal.py::validate_synthetic_snapshot and construct_synthetic_causal_arrays are separate from replay_synthetic_fixture; repository search found no call from the registered execution path or packaged example.",
+  "ridge_adapter": "synthetic.py::fit_synthetic_ridge_fixture is separately callable and has no registry, approval, raw-clock, source-fingerprint or plan-fold binding.",
+  "verified_negative_cases": [
+    {"case":"direct supplied-score run without approval", "source":"tests/eda/test_phase35_experiments.py::test_real_source_or_fingerprint_mismatch_stops_before_output plus registry approval checks", "result":"non-approved state fails before scoring; no causal raw fixture is accepted by this route"},
+    {"case":"frozen fixture fingerprint/key/value mismatch", "source":"test_duplicate_and_missing_keys_stop_before_numerical_outputs and test_real_source_or_fingerprint_mismatch_stops_before_output", "result":"STOPPED before results directory; no fitted model path in this runner"},
+    {"case":"post-approval future feature / altered fold / causal contract", "result":"NOT EXECUTED through approved registry runner: runner accepts supplied forecasts and never calls causal.py"}
+  ],
+  "fit_calls_on_invalid_causal_input": "NOT PROVEN: integrated path does not exist; cannot claim zero fit/score calls across required causal adversarial set.",
+  "decision": "FAIL_BLOCKING",
+  "remediation": "Add one approved execution API that revalidates raw snapshot and frozen feature/target/fold contracts before target construction, fit, or score. Gate every public fitting/scoring entrypoint through it or narrow those entrypoints so they cannot produce run evidence. Add spies for all invalid causal cases."
+}

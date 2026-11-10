@@ -1,0 +1,60 @@
+{
+  "baselines": [
+    "training mean variance",
+    "training median variance",
+    "last daily variance x h",
+    "trailing-20 daily variance mean x h",
+    "EWMA daily variance x h (decay=0.94)"
+  ],
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "code_sha256": {
+    "phase15_1_synthetic.py": "82e858d9265286af1ffdf2c93991971e3fb607b35b99bd89134e1bc6d63b9625",
+    "volatility_baseline.py": "c3dd5075c1b04812c8d2606558a08c256fec6ad8f3effba6ff3e2bb96ae71522"
+  },
+  "cumulative_experiment_ledger_sha256": "ea98389f6e069a337a93ab64ef90b3ada4733517256e2389c88aca738628dd96",
+  "horizons_observations": [
+    1,
+    5,
+    20
+  ],
+  "inner_folds_per_outer": 2,
+  "lag_sensitivity_bars": [
+    1,
+    2,
+    3
+  ],
+  "lag_sensitivity_method": "Synthetic Parkinson feature future-mutation check at 1/2/3 completed-bar delays; not an availability proof.",
+  "non_goals": [
+    "No real market data",
+    "No candidate feature scoring",
+    "No trading or PIT claim"
+  ],
+  "outer_folds": 3,
+  "primary_loss": "QLIKE = mean(log(max(forecast, 1e-12)) + actual/max(forecast, 1e-12))",
+  "purging": "nested chronological folds purge overlapping closed outcome intervals",
+  "rows": 1400,
+  "secondary_losses": [
+    "RMSE",
+    "MAE"
+  ],
+  "seed": 151,
+  "session_budget": {
+    "max_generations": 3,
+    "max_model_bootstrap_cpu_minutes": 30,
+    "max_new_feature_definitions": 12,
+    "max_new_model_families": 2,
+    "max_target_families": 2
+  },
+  "source_rights_decision": "BLOCKED_SOURCE_RIGHTS for local TradingView-labeled XAUUSD snapshot; source rights artifact records rationale",
+  "status": "FROZEN_BEFORE_SYNTHETIC_SCORING",
+  "synthetic_input_sha256": "00d6f8059bd37505ccf58677bb63996e96c2e849655c6e16f95264fd528bdbd5",
+  "synthetic_work_accounting": {
+    "baselines_only": true,
+    "candidate_generations": 0,
+    "new_candidate_features_scored": 0,
+    "new_model_families": 0,
+    "target_families": 1
+  },
+  "target": "forward cumulative squared close-to-close log returns",
+  "target_units": "cumulative squared log returns; not annualized"
+}

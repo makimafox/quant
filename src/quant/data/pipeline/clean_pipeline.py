@@ -38,7 +38,8 @@ TREASURY_MAX_AGE_DAYS = 3
 MARKET_MAX_AGE_DAYS = 3
 DFF_MAX_AGE_DAYS = 3
 FEATURE_STATUS = "exploratory_observation_date_aligned_not_pit"
-CLEAN_POLICY_VERSION = "observation_date_eda_v6_compact_macro_and_wide_10y"
+CLEAN_POLICY_VERSION = "observation_date_eda_v8_source_windows_request_echoes"
+REQUEST_ECHO_PREFIX = "REQUEST_ECHO:"
 AUDIT_COLUMNS = (
     "trade_date", "failed_columns", "mechanism", "source_series", "source_state",
     "used_obs_date", "age_or_period_lag", "rule_id", "detail",
@@ -60,6 +61,34 @@ def _wide_columns():
     for feature in LOW_FREQUENCY.values():
         columns.append(f"{feature}_skipped_null_period")
     return tuple(columns)
+
+
+def _market_source_windows(market, *, years=10):
+    """Keep each market source's own recent window instead of anchoring to gold.
+
+    The derived wide feature table is intentionally gold-session aligned. The
+    source-level market table must preserve each instrument's own latest rows.
+    """
+    windows = {}
+    frames = []
+    for symbol, frame in market.groupby("symbol", sort=True):
+        end = str(frame["trade_date"].max())
+        start = (pd.Timestamp(end) - pd.DateOffset(years=years)).strftime("%Y-%m-%d")
+        selected = frame.loc[frame["trade_date"].between(start, end)].copy()
+        if selected.empty:
+            raise ValueError(f"{symbol}: no market observations in its {years}-year source window")
+        windows[str(symbol)] = {
+            "window_start": start,
+            "window_end": end,
+            "rows": int(len(selected)),
+            "latest_source_label": end,
+        }
+        frames.append(selected)
+    if not frames:
+        raise ValueError("market source window input is empty")
+    result = pd.concat(frames, ignore_index=True).sort_values(
+        ["symbol", "trade_date"], kind="stable").reset_index(drop=True)
+    return result, windows
 
 
 WIDE_COLUMNS = _wide_columns()
@@ -145,6 +174,38 @@ class CleanDataPipeline:
                                    "low", "close", "adj_close", "volume", "ingested_at"),
                                   "date", symbol, "tradingview" if symbol in ("XAUUSD", "XAGUSD") else "yfinance")
             df["trade_date"] = pd.to_datetime(df["date"], errors="coerce").dt.strftime("%Y-%m-%d")
+            # Optional provider metadata is preserved when available. Legacy snapshots
+            # remain readable and explicitly record absent values as not_supplied.
+            for metadata_column in ("provider_timestamp_raw", "provider_symbol",
+                                    "source_exchange", "source_interval"):
+                if metadata_column not in df.columns:
+                    df[metadata_column] = "not_supplied"
+                else:
+                    df[metadata_column] = df[metadata_column].fillna("not_supplied").astype(str)
+                    df.loc[df[metadata_column].str.strip().eq(""), metadata_column] = "not_supplied"
+            if df["source"].iloc[0] == "yfinance":
+                request_fields = ("requested_symbol", "requested_interval")
+                if all(column in df.columns for column in request_fields):
+                    requests = {}
+                    for column in request_fields:
+                        values = df[column].astype(str).str.strip()
+                        unique = set(values)
+                        if len(unique) != 1 or not next(iter(unique)):
+                            raise ValueError(f"{filename}: conflicting or empty {column} request echo")
+                        requests[column] = next(iter(unique))
+                    if requests["requested_symbol"] != symbol:
+                        raise ValueError(f"{filename}: requested symbol does not match canonical market key")
+                    if requests["requested_interval"].casefold() in {
+                            "not_supplied", "not supplied", "unknown", "none", "null"}:
+                        raise ValueError(f"{filename}: requested interval is missing")
+                    for column in ("provider_symbol", "source_interval"):
+                        current = df[column].astype(str).str.strip()
+                        allowed = {"", "not_supplied", "not supplied", "unknown", "none", "null"}
+                        if not current.str.casefold().isin(allowed).all():
+                            raise ValueError(
+                                f"{filename}: unverified yfinance {column} must remain a request echo")
+                    df["provider_symbol"] = REQUEST_ECHO_PREFIX + requests["requested_symbol"]
+                    df["source_interval"] = REQUEST_ECHO_PREFIX + requests["requested_interval"]
             timestamp = pd.to_datetime(df["timestamp_utc"], utc=True, errors="coerce")
             if timestamp.isna().any():
                 raise ValueError(f"{filename}: invalid UTC session-label timestamp")
@@ -170,7 +231,8 @@ class CleanDataPipeline:
                 ["missing", "invalid_negative", zero_status], default="observed")
             cols = ["trade_date", "symbol", "open", "high", "low", "close",
                     "adj_close", "volume", "price_status", "ohlc_valid", "volume_status",
-                    "source", "source_timestamp_th", "ingested_at"]
+                    "source", "source_timestamp_th", "ingested_at", "provider_timestamp_raw",
+                    "provider_symbol", "source_exchange", "source_interval"]
             frames.append(df[cols])
         result = pd.concat(frames, ignore_index=True).sort_values(
             ["symbol", "trade_date"]).reset_index(drop=True)
@@ -468,13 +530,21 @@ class CleanDataPipeline:
         if full["quant_features"]["trade_date"].min() > window_start:
             raise ValueError("No complete ten-year EDA lookback in this raw snapshot")
         date_columns = {
-            "market_prices": "trade_date", "macro_indicators": "obs_date",
+            "macro_indicators": "obs_date",
             "cot_positioning": "report_date", "quant_features": "trade_date",
         }
+        market_prices, market_windows = _market_source_windows(full["market_prices"])
         result = {
-            name: frame.loc[frame[date_columns[name]].between(
-                window_start, window_end)].reset_index(drop=True)
-            for name, frame in full.items()
+            "market_prices": market_prices,
+            "macro_indicators": full["macro_indicators"].loc[
+                full["macro_indicators"][date_columns["macro_indicators"]].between(
+                    window_start, window_end)].reset_index(drop=True),
+            "cot_positioning": full["cot_positioning"].loc[
+                full["cot_positioning"][date_columns["cot_positioning"]].between(
+                    window_start, window_end)].reset_index(drop=True),
+            "quant_features": full["quant_features"].loc[
+                full["quant_features"][date_columns["quant_features"]].between(
+                    window_start, window_end)].reset_index(drop=True),
         }
         # Descriptive review queue on native gold sessions, never an auto-replacement rule.
         gold = full["market_prices"].loc[
@@ -536,6 +606,7 @@ class CleanDataPipeline:
             "policy_version": CLEAN_POLICY_VERSION,
             "window_start": window_start,
             "window_end": window_end,
+            "market_windows_by_symbol": market_windows,
             "raw_snapshot_sha256": snapshot_hash,
             "raw_file_sha256": raw_hashes,
             "outputs": {name: {"rows": len(frame), "null_cells": int(frame.isna().sum().sum())}

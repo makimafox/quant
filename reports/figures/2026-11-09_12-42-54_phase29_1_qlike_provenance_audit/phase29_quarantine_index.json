@@ -1,0 +1,246 @@
+{
+  "downstream_blocks": [
+    "No C1 tail/shock attribution, C2 forecast magnitude/calibration, C3 fold heterogeneity, or C4 row numerical claims from these post-gate artifacts.",
+    "Do not use the Phase29 cross-asset matrix or future hypothesis registry as independent evidence; use pre-existing source artifacts directly for any separate historical context.",
+    "Do not erase or rewrite the prior run artifacts. Future audit outputs must use a fresh bundle with an explicit status-only stop path and no inference-bearing output files after failure."
+  ],
+  "independent_review_verdict": "FAIL; audit-trail certification refused.",
+  "phase29_terminal_decision": "INTEGRITY_OR_REPRODUCIBILITY_FAILURE",
+  "preservation": "All listed artifacts are hash-indexed and preserved; this index is a new Phase29.1 audit record.",
+  "quarantined_artifacts": [
+    {
+      "bytes": 2147,
+      "downstream_use": "BLOCKED",
+      "exists": true,
+      "mtime_interpretation": "Filesystem modification metadata only; not proof of creation time or actor.",
+      "mtime_ns": 1794202303351503086,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/score_reconciliation.json",
+      "reason": "Contains executor-reported stop and the known lower bound `>1e-12`; exact error was not persisted. It was written at the same post-pass timestamp as stubs and is not backed by a retained exception payload. Preserve as incident record only; do not treat as independently verified numerical result.",
+      "schema_version": "phase29_stopped_reconciliation_v1",
+      "sha256": "09ee52e842fa20b6a2e53703d0fe9bfe2d2b68c484758ae57e894ee7adc636e3",
+      "status": "INCIDENT_RECORD_UNVALIDATED",
+      "status_field": "STOPPED_AT_FIRST_RECONCILIATION_GATE"
+    },
+    {
+      "bytes": 879,
+      "downstream_use": "BLOCKED",
+      "exists": true,
+      "mtime_interpretation": "Filesystem modification metadata only; not proof of creation time or actor.",
+      "mtime_ns": 1794202303351596252,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/tail_sensitivity.json",
+      "reason": "All horizon n/attribution fields are null and status says NOT_ESTIMABLE_AFTER_FIRST_RECONCILIATION_FAILURE. Shape differs from the successful-run `tail_attribution()` result. Preserve for audit; block tail/shock inference.",
+      "schema_version": null,
+      "sha256": "6aa0bcf608292e320e4b07ed2cc844a908270699f252572f1e5a4c3de7d888d9",
+      "status": "STATUS_STUB_NOT_EMPIRICAL",
+      "status_field": "NOT_ESTIMABLE_AFTER_FIRST_RECONCILIATION_FAILURE"
+    },
+    {
+      "blank_metric_cells": 30,
+      "bytes": 470,
+      "csv_header": [
+        "horizon",
+        "status",
+        "reason",
+        "sum_delta",
+        "mean_delta",
+        "median_delta",
+        "sample_sd_delta",
+        "positive_count",
+        "negative_count",
+        "zero_count",
+        "top_absolute_shares",
+        "CR5",
+        "CR10"
+      ],
+      "data_rows": 3,
+      "downstream_use": "BLOCKED",
+      "exists": true,
+      "mtime_interpretation": "Filesystem modification metadata only; not proof of creation time or actor.",
+      "mtime_ns": 1794202303351727334,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/paired_loss_attribution_by_horizon.csv",
+      "reason": "Three horizon rows carry NOT_ESTIMABLE status and blank metric columns. This schema differs from successful-run script output. Block contribution/concentration claims.",
+      "sha256": "4affd48fa688b9cf79f36fe4167ed616939a87d68f2d50da6b7cd2627bc97b2f",
+      "status": "STATUS_STUB_NOT_EMPIRICAL"
+    },
+    {
+      "blank_metric_cells": 90,
+      "bytes": 741,
+      "csv_header": [
+        "horizon",
+        "outer_fold",
+        "status",
+        "matched_n",
+        "ridge_qlike",
+        "ewma_qlike",
+        "mean_delta",
+        "median_delta",
+        "sample_sd_delta",
+        "positive_count",
+        "negative_count",
+        "zero_count",
+        "leave_one_fold_out_pooled_mean"
+      ],
+      "data_rows": 9,
+      "downstream_use": "BLOCKED",
+      "exists": true,
+      "mtime_interpretation": "Filesystem modification metadata only; not proof of creation time or actor.",
+      "mtime_ns": 1794202303351783875,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/fold_horizon_diagnostics.csv",
+      "reason": "Nine horizon-fold rows carry NOT_ESTIMABLE status and blank metric columns. Successful-run fold output schema does not include this status field. Block fold/horizon claims.",
+      "sha256": "e7124f85a504e5e93fa757d6837dae765a4f3870426aa331bd62665258d466c4",
+      "status": "STATUS_STUB_NOT_EMPIRICAL"
+    },
+    {
+      "bytes": 1901,
+      "downstream_use": "BLOCKED",
+      "exists": true,
+      "mtime_interpretation": "Filesystem modification metadata only; not proof of creation time or actor.",
+      "mtime_ns": 1794202303351663668,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/numerical_audit.json",
+      "reason": "Contains hash assertions and unobserved/not-estimable labels, not row-level numerical checks; successful-run audit schema differs. Use only as a claimed status record, not proof of numeric identities.",
+      "schema_version": "phase29_numerical_audit_stopped_v1",
+      "sha256": "5e4c03b120dbc2efcaadb33bf0bc23d57b34f8f1feb066f32ba10c5795a400aa",
+      "status": "STATUS_STUB_NOT_EMPIRICAL",
+      "status_field": "PARTIAL_HASH_GATE_CONFIRMED_THEN_STOPPED"
+    },
+    {
+      "bytes": 22950,
+      "downstream_use": "BLOCKED",
+      "exists": true,
+      "mtime_interpretation": "Filesystem modification metadata only; not proof of creation time or actor.",
+      "mtime_ns": 1794202303422322927,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/tail_concentration.png",
+      "reason": "Image says tail concentration not estimable; no plot data. Block visual/empirical use.",
+      "sha256": "6990bb26e8a150098c18fdb9a847d47c36ea44c4d9310812673e375b821ef650",
+      "status": "STATUS_FIGURE_NOT_EMPIRICAL"
+    },
+    {
+      "bytes": 23953,
+      "downstream_use": "BLOCKED",
+      "exists": true,
+      "mtime_interpretation": "Filesystem modification metadata only; not proof of creation time or actor.",
+      "mtime_ns": 1794202303450674354,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/forecast_magnitude.png",
+      "reason": "Image says forecast magnitude not estimable; no plot data. Block visual/empirical use.",
+      "sha256": "9dae9ffdf59aa4b193cf4e133fa4e4437b19d667e4b312ac1cae5708d8a3921f",
+      "status": "STATUS_FIGURE_NOT_EMPIRICAL"
+    },
+    {
+      "bytes": 23604,
+      "downstream_use": "BLOCKED",
+      "exists": true,
+      "mtime_interpretation": "Filesystem modification metadata only; not proof of creation time or actor.",
+      "mtime_ns": 1794202303478567078,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/fold_effects.png",
+      "reason": "Image says fold diagnostics not estimable; no plot data. Block visual/empirical use.",
+      "sha256": "c3a4d727261cb1dd29ee71aa3e3ccfdfb188034a15420655203636fb320abe14",
+      "status": "STATUS_FIGURE_NOT_EMPIRICAL"
+    },
+    {
+      "bytes": 2251,
+      "downstream_use": "BLOCKED",
+      "exists": true,
+      "mtime_interpretation": "Filesystem modification metadata only; not proof of creation time or actor.",
+      "mtime_ns": 1794202413845996260,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/cross_asset_evidence_matrix.json",
+      "reason": "A post-gate summary derivative with Phase 28 summary and prior Phase 15 context. It is not a Phase 29 row-level analysis, but this generated summary was not independently reviewed as part of the stopped run. Cite source artifacts directly; do not rely on it for Phase 29 conclusions.",
+      "schema_version": "phase29_cross_asset_evidence_matrix_v1",
+      "sha256": "e5bf8256d6bfddf8fc33724a41f3f0fd611bcc08d933ed07cf4fcf917ae5409f",
+      "status": "POST_GATE_DERIVATIVE_UNVALIDATED",
+      "status_field": "INTEGRITY_OR_REPRODUCIBILITY_FAILURE"
+    },
+    {
+      "bytes": 1672,
+      "downstream_use": "BLOCKED",
+      "exists": true,
+      "mtime_interpretation": "Filesystem modification metadata only; not proof of creation time or actor.",
+      "mtime_ns": 1794202413846090676,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/cross_asset_evidence_matrix.md",
+      "reason": "Human-readable derivative of cross_asset_evidence_matrix.json, created after the stop and not independently validated. No pooled cross-asset inference is authorized.",
+      "sha256": "76b2218e84781ae7b84f8e5c9b23cd5a8c51492c61529caf7035e10598b2a96a",
+      "status": "POST_GATE_DERIVATIVE_UNVALIDATED"
+    },
+    {
+      "bytes": 2148,
+      "downstream_use": "BLOCKED",
+      "exists": true,
+      "mtime_interpretation": "Filesystem modification metadata only; not proof of creation time or actor.",
+      "mtime_ns": 1794202413846170175,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/future_hypothesis_registry.json",
+      "reason": "Post-stop planning artifact; hypotheses are not tested evidence. Do not treat as research findings or authorization.",
+      "schema_version": "phase29_future_hypothesis_registry_v1",
+      "sha256": "0a2d5e3c3fb352e682740a7eeea598d4beeddf12edb2605858eecd991c2fa85f",
+      "status": "POST_GATE_DERIVATIVE_UNVALIDATED",
+      "status_field": "INTEGRITY_OR_REPRODUCIBILITY_FAILURE"
+    }
+  ],
+  "retained_nonempirical_sources": [
+    {
+      "bytes": 13824,
+      "mtime_ns": 1794200781482495195,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/diagnostic_protocol.json",
+      "role": "Frozen Phase29 protocol; provenance control, not empirical result.",
+      "sha256": "0c6a1da01bd534e12d7f6cf436fb49e20a6faf0ce54581e87e14ab1976c53f4b"
+    },
+    {
+      "bytes": 44574,
+      "mtime_ns": 1794200687358178337,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/input_artifact_inventory.json",
+      "role": "Gate A inventory; hash/schema evidence only.",
+      "sha256": "802f4a7064d301519f77da0f05fff0225f9fb3dbbbef8d6793927840a98ad6d5"
+    },
+    {
+      "bytes": 33913,
+      "mtime_ns": 1794201576193482127,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/phase29_diagnostics.py",
+      "role": "Phase29 runner source; its run() invokes _reconcile() before writing results and does not catch the mismatch exception.",
+      "sha256": "3408e4b51ef6277483c67556276099b65048b378ce2717b23aadf999165082c7"
+    },
+    {
+      "bytes": 4800,
+      "mtime_ns": 1794202529537053742,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/independent_review.json",
+      "role": "Independent review verdict; FAIL and distrust finding retained.",
+      "sha256": "7997494eeb2d958d4240e1f1c5718b79775c7a67aaf85279f81c52d57785f0cd"
+    },
+    {
+      "bytes": 4577,
+      "mtime_ns": 1794202619953647003,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/manifest.json",
+      "role": "Prior Phase29 manifest; hash manifest does not validate correctness or run chronology.",
+      "sha256": "0f1641cf27d11c99feddb495b25fcce86643df74d44ccc33f41f28d4e2d779dd"
+    },
+    {
+      "bytes": 22548,
+      "mtime_ns": 1794201124315484508,
+      "path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/phase15_3_context.json",
+      "role": "Pre-existing separate XAUUSD artifact summary; distinct asset context only.",
+      "sha256": "9abba0fe87c1c06bd2c69760c1ad6e1ffa208ead225a7dfaac0f0566300c25ec"
+    },
+    {
+      "bytes": 5181,
+      "mtime_ns": 1794202589770202313,
+      "path": "EDA/Final_Report/Phase29_Cross_Asset_Baseline_Failure_Attribution.md",
+      "role": "Prior Phase29 summary; historical status/decision record, not an independently validated empirical result.",
+      "sha256": "aa5268e0a61e73cec3540ea1f2a5879ddf26ef3c4aa57ff1df6cec7bf496f91f"
+    }
+  ],
+  "run_control_flow": {
+    "forensic_assessment": "Observed artifact schemas/content are stop-status stubs rather than successful-run empirical outputs: numerical value cells are blank/null and the figures are text-only not-estimable cards; the stub schemas differ from the runner successful-path result schemas. Their mtimes cluster at 2026-11-09 12:31 local, but mtime is not creation-time evidence. Together with runner control flow, this indicates the files were finalized outside the successful run path after the reconciliation exception; exact author/process chronology is not established by filesystem metadata alone. Their existence remains an audit-trail inconsistency because they are materialized at paths reserved for post-gate products, so they are quarantined and must not be interpreted.",
+    "observed_control_flow": "run() reads the frozen CSV and calls _reconcile() before C1-C3, numerical audit, cross-asset addendum, and downstream output writes. _reconcile() raises immediately when recomputed Ridge row QLIKE error exceeds 1e-12. There is no try/finally or exception-swallowing around this sequence.",
+    "output_write_sites": [
+      "score_reconciliation.json",
+      "tail_sensitivity.json",
+      "fold_horizon_diagnostics.csv",
+      "numerical_audit.json",
+      "paired_loss_attribution_by_horizon.csv",
+      "tail_concentration.png",
+      "forecast_magnitude.png",
+      "fold_effects.png"
+    ],
+    "source_path": "reports/figures/2026-11-09_11-54-44_phase29_baseline_failure_attribution/phase29_diagnostics.py",
+    "source_sha256": "3408e4b51ef6277483c67556276099b65048b378ce2717b23aadf999165082c7"
+  },
+  "schema_version": "phase29_1_quarantine_index_v1",
+  "scope": "Metadata and status-content review only; no Phase28 paired forecast or loss rows read. No files modified or deleted."
+}

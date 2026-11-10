@@ -1,0 +1,136 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "dataset_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+  "feature_registry_version": "1.4.0",
+  "fold_metrics": [
+    {
+      "directional_accuracy": 0.5689655172413793,
+      "fold": 1,
+      "mae": 0.012868670549023685,
+      "n": 580,
+      "regime_metrics": {
+        "feature": "volatility_regime_ratio_20_60",
+        "groups": {
+          "high_volatility": {
+            "historical_mean": {
+              "directional_accuracy": 0.6072874493927125,
+              "mae": 0.01457836546188743,
+              "n": 247,
+              "rmse": 0.023348974650509766
+            }
+          },
+          "missing_regime": {
+            "historical_mean": {
+              "directional_accuracy": null,
+              "mae": null,
+              "n": 0,
+              "rmse": null
+            }
+          },
+          "other": {
+            "historical_mean": {
+              "directional_accuracy": 0.5405405405405406,
+              "mae": 0.011600518466509136,
+              "n": 333,
+              "rmse": 0.015285778138847109
+            }
+          }
+        },
+        "status": "COMPLETED",
+        "threshold_quantile": 0.75,
+        "training_only_threshold": 1.047583201431257
+      },
+      "rmse": 0.01913947220690228
+    },
+    {
+      "directional_accuracy": 0.5578583765112263,
+      "fold": 2,
+      "mae": 0.015734141868848965,
+      "n": 579,
+      "regime_metrics": {
+        "feature": "volatility_regime_ratio_20_60",
+        "groups": {
+          "high_volatility": {
+            "historical_mean": {
+              "directional_accuracy": 0.5234375,
+              "mae": 0.015552192989390815,
+              "n": 128,
+              "rmse": 0.021491697068461338
+            }
+          },
+          "missing_regime": {
+            "historical_mean": {
+              "directional_accuracy": null,
+              "mae": null,
+              "n": 0,
+              "rmse": null
+            }
+          },
+          "other": {
+            "historical_mean": {
+              "directional_accuracy": 0.5676274944567627,
+              "mae": 0.015785781462131984,
+              "n": 451,
+              "rmse": 0.02044683233479587
+            }
+          }
+        },
+        "status": "COMPLETED",
+        "threshold_quantile": 0.75,
+        "training_only_threshold": 1.1017336983870982
+      },
+      "rmse": 0.020682366776382303
+    },
+    {
+      "directional_accuracy": 0.5509499136442142,
+      "fold": 3,
+      "mae": 0.015275714292596129,
+      "n": 579,
+      "regime_metrics": {
+        "feature": "volatility_regime_ratio_20_60",
+        "groups": {
+          "high_volatility": {
+            "historical_mean": {
+              "directional_accuracy": 0.610062893081761,
+              "mae": 0.01686438791386562,
+              "n": 159,
+              "rmse": 0.021480888788724638
+            }
+          },
+          "missing_regime": {
+            "historical_mean": {
+              "directional_accuracy": null,
+              "mae": null,
+              "n": 0,
+              "rmse": null
+            }
+          },
+          "other": {
+            "historical_mean": {
+              "directional_accuracy": 0.5285714285714286,
+              "mae": 0.014674287850258394,
+              "n": 420,
+              "rmse": 0.019006623276049912
+            }
+          }
+        },
+        "status": "COMPLETED",
+        "threshold_quantile": 0.75,
+        "training_only_threshold": 1.0942563773119751
+      },
+      "rmse": 0.019717034122731635
+    }
+  ],
+  "horizon": 5,
+  "limitations": [
+    "Prior full-history screening makes all scores adaptive/exploratory.",
+    "Folds are development-only; the inspected 504-row tail is excluded by evaluation protocol.",
+    "Moving-block intervals and diagnostic iid p-values are not validation evidence.",
+    "No PIT authentication, prospective holdout, trading rule, or profitability claim."
+  ],
+  "model": "historical_mean",
+  "protocol_sha256": "d2d7a97880993b63364eabdcf595c220f16967e591d659cb100f0f87d54ecef5",
+  "schema_version": "1.0.0",
+  "status": "ADAPTIVE_EXPLORATORY",
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

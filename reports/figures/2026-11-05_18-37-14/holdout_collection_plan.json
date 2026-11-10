@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "status": "BLOCKED_NO_AUTHENTICATED_UNTOUCHED_BATCH",
+  "development_cutoff": "2026-11-03T00:00:00+00:00",
+  "development_input_sha256": "8c215d9307fbc6b07960008143d1dbe6a0c231337e2c2190bffe17dbe5990713",
+  "asset": "XAUUSD",
+  "minimum_labeled_external_rows_per_feature": 10,
+  "minimum_development_rows_per_feature": 30,
+  "horizon_native_observations": 5,
+  "minimum_contiguous_external_observations_for_ten_labels": 15,
+  "minimum_observation_rule": "At least ten external origin rows must each have a nonmissing target through t+h; with a contiguous native grid this requires 10+h observations. Recheck actual eligible rows after collection.",
+  "source_requirements": [
+    "Continue the same XAUUSD provider, feed, instrument identifier, and native observation interval as development; record provider symbol/venue and units.",
+    "Retain original provider payload and timestamps; separately record bar close/completion, available_at, ingested_at, completeness, and revision identifiers with timezone offsets.",
+    "Do not substitute another feed or infer availability/finalization from the date label or snapshot ingestion time."
+  ],
+  "governance_protocol": [
+    "Before collection, freeze and hash this development input, code, horizon, candidate catalog, and scoring configuration.",
+    "Collect only observations strictly later than the recorded development cutoff; preserve the raw append-only capture and its hash.",
+    "Keep the holdout access restricted; do not inspect outcomes, tune candidates, or rerun scoring during collection.",
+    "When sufficient completed observations and source evidence exist, score once with --holdout-input; report skipped rows/features and do not use results to select or reorder features."
+  ],
+  "current_gate": "BLOCKED",
+  "blocking_evidence": "Checked-in XAUUSD files end at cleaned 2026-11-03 and raw 2026-11-04; the raw file has only one observation after the cleaned cutoff, fewer than the scorer's ten labeled external rows, and source completion/availability and untouched governance are unverified."
+}

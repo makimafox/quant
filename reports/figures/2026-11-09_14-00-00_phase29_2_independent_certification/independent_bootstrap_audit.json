@@ -1,0 +1,95 @@
+{
+  "contract": {
+    "bootstrap": "10000 circular moving-block resamples independently within outer folds, seed 2701, block length min(n,max(h,ceil(n^(1/3)))); fold means weighted by matched origin count",
+    "co_primary_horizons": [
+      1,
+      5,
+      20
+    ],
+    "one_sided_upper_percentile": 98.333333,
+    "paired_delta": "Ridge QLIKE minus EWMA QLIKE"
+  },
+  "implementation": "independently authored scalar block reconstruction; NumPy default_rng used only for seeded integer start stream",
+  "limitations": [
+    "The hash-verified producer source and recorded NumPy 2.3.5 runtime specify the seeded generator and sampling order used by the historical run; independently replayed numerical values match. The protocol JSON alone omits RNG algorithm and quantile interpolation, so portability independent of the preserved source/runtime is not specified.",
+    "Environment recorded by producer specifies NumPy 2.3.5 but not platform/BLAS; bootstrap uses no BLAS."
+  ],
+  "protocol_only_portable_rng_contract": "UNDERSPECIFIED",
+  "replay_status": "EXACT_SOURCE_REPLAY_MATCH",
+  "results": {
+    "1": {
+      "block_lengths": [
+        8,
+        8,
+        8
+      ],
+      "bootstrap_mean": 4.592900577797478,
+      "mean_abs_error": 0.0,
+      "n_by_fold": [
+        423,
+        424,
+        399
+      ],
+      "one_sided_bonferroni_upper": 5.55409230759547,
+      "point_mean": 4.5913132729688995,
+      "quantile_method": "linear (R-7), explicit interpolation",
+      "replicates": 10000,
+      "rng": "numpy.random.default_rng; NumPy 2.3.5 environment",
+      "sampling_order": "horizon 1,5,20; within horizon fold 1,2,3; start array generated fold-by-fold",
+      "saved_mean": 4.592900577797478,
+      "saved_upper": 5.55409230759547,
+      "seed": 2701,
+      "upper_abs_error": 0.0
+    },
+    "20": {
+      "block_lengths": [
+        20,
+        20,
+        20
+      ],
+      "bootstrap_mean": 0.29983283750582684,
+      "mean_abs_error": 0.0,
+      "n_by_fold": [
+        420,
+        421,
+        396
+      ],
+      "one_sided_bonferroni_upper": 0.5329297046829354,
+      "point_mean": 0.30092118400417744,
+      "quantile_method": "linear (R-7), explicit interpolation",
+      "replicates": 10000,
+      "rng": "numpy.random.default_rng; NumPy 2.3.5 environment",
+      "sampling_order": "horizon 1,5,20; within horizon fold 1,2,3; start array generated fold-by-fold",
+      "saved_mean": 0.29983283750582684,
+      "saved_upper": 0.5329297046829354,
+      "seed": 2701,
+      "upper_abs_error": 0.0
+    },
+    "5": {
+      "block_lengths": [
+        8,
+        8,
+        8
+      ],
+      "bootstrap_mean": 0.6114542562327206,
+      "mean_abs_error": 1.1102230246251565e-16,
+      "n_by_fold": [
+        422,
+        423,
+        399
+      ],
+      "one_sided_bonferroni_upper": 0.8569665322416231,
+      "point_mean": 0.6109157690897665,
+      "quantile_method": "linear (R-7), explicit interpolation",
+      "replicates": 10000,
+      "rng": "numpy.random.default_rng; NumPy 2.3.5 environment",
+      "sampling_order": "horizon 1,5,20; within horizon fold 1,2,3; start array generated fold-by-fold",
+      "saved_mean": 0.6114542562327205,
+      "saved_upper": 0.856966532241623,
+      "seed": 2701,
+      "upper_abs_error": 1.1102230246251565e-16
+    }
+  },
+  "source_runtime_certification": "PASS",
+  "status": "SOURCE_RUNTIME_EXACT_REPLAY_MATCH"
+}

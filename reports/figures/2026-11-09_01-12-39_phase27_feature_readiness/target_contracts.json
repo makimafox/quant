@@ -1,0 +1,169 @@
+{
+  "schema_version": "phase27-target-contracts-v1",
+  "classification": "specification_only; no labels materialized or queried in Phase27",
+  "source_relation": "PostgreSQL public.market_prices",
+  "source_key_order": [
+    "symbol",
+    "trade_date ascending"
+  ],
+  "source_value": "close",
+  "global_contract": {
+    "observation_order": "Unique native observed rows sorted by trade_date. Horizon h counts subsequent rows for the same asset, not calendar days. Gaps remain as observed; do not infer missing sessions or fill prices.",
+    "return_formula": "r_i = log(C_i / C_(i-1))",
+    "forward_return_formula": "R_(t,h) = sum(j=1..h, r_(t+j))",
+    "realized_variance_formula": "RV_(t,h) = sum(j=1..h, r_(t+j)^2)",
+    "candidate_horizons_native_observations": [
+      1,
+      5,
+      20
+    ],
+    "eligibility": "Require unique ordered keys and positive finite close values for all returns in the interval; no imputation, clipping, or silent row deletion. An incomplete future interval has no target and remains unavailable.",
+    "maturity": "At least h subsequent eligible observations must have arrived after the frozen origin. Source prefix must remain unchanged; no row-level target or target value is accessed during Phase27.",
+    "protected_label_policy": "These formulas define a future protocol only. Phase27 performs no target SQL, target computation, target materialization, QLIKE calculation, or protected ledger maturity/scoring.",
+    "variance_units": "Cumulative, unannualized squared log returns over h native observations; dimensionless return-squared units. This is not annualized variance or volatility.",
+    "qlike_semantics": {
+      "formula": "L(y,f) = y/max(f,1e-12) + log(max(f,1e-12))",
+      "forecast_domain": "f must be positive and finite; fixed floor 1e-12",
+      "target_domain": "y must be finite and nonnegative",
+      "comparison_rule": "Only compare forecasts on exactly matched asset, horizon, origin, target interval, and sample. QLIKE levels can be negative under this omitted target-only-constant convention.",
+      "phase27_status": "DOCUMENTED_NOT_COMPUTED"
+    },
+    "ordering_or_gap_policy": "A next observation means next stored native row, even when trade_date spacing is multiple calendar days. Session completeness is unknown; do not convert date gaps into missing-bar labels."
+  },
+  "assets": [
+    {
+      "symbol": "XAUUSD",
+      "target_candidates": [
+        "forward_log_return",
+        "forward_cumulative_realized_variance"
+      ],
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "contract_status": "MATHEMATICALLY_SPECIFIABLE; EXPLORATORY_TARGET_HISTORY_EXISTS; REUSED_DEVELOPMENT_SAMPLE",
+      "interpretation": "Spot-metal price-path log return and own-series cumulative variance; this is not independently validated and does not change Phase15.3 cutoff/results.",
+      "historical_target_evidence": [
+        "Phase15.3",
+        "Phase21 XAU EWMA protocol",
+        "Phase23 aggregate target-feasibility audit"
+      ],
+      "source_clock_status": "UNVERIFIED"
+    },
+    {
+      "symbol": "XAGUSD",
+      "target_candidates": [
+        "forward_log_return",
+        "forward_cumulative_realized_variance"
+      ],
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "contract_status": "MATHEMATICALLY_SPECIFIABLE; EXPLORATORY_TARGET_HISTORY_EXISTS; PREDICTIVE_USE_QUARANTINED",
+      "interpretation": "Own-series price-path target only; preserve 2026-01-29 extreme exactly as stored. No outlier exclusion or repair is part of this contract.",
+      "quarantine_reason": "XAGUSD_UNRESOLVED_SOURCE_ANOMALY_2026-01-29",
+      "source_clock_status": "UNVERIFIED"
+    },
+    {
+      "symbol": "^GSPC",
+      "target_candidates": [
+        "forward_log_return",
+        "forward_cumulative_realized_variance"
+      ],
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "contract_status": "MATHEMATICALLY_SPECIFIABLE; EXPLORATORY_TARGET_FEASIBILITY_ONLY",
+      "interpretation": "Own equity-index level return/variance; h counts source observations, not exchange sessions asserted from calendar labels.",
+      "source_clock_status": "UNVERIFIED_INTERVAL_PROVIDER_ID_SESSION_AND_TIMEZONE"
+    },
+    {
+      "symbol": "DX-Y.NYB",
+      "target_candidates": [
+        "forward_log_return",
+        "forward_cumulative_realized_variance"
+      ],
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "contract_status": "MATHEMATICALLY_SPECIFIABLE; EXPLORATORY_TARGET_FEASIBILITY_ONLY",
+      "interpretation": "Own dollar-index level return/variance, not a currency-pair return. No authenticated provider ticker/session/interval metadata.",
+      "source_clock_status": "UNVERIFIED_INTERVAL_PROVIDER_ID_SESSION_AND_TIMEZONE"
+    },
+    {
+      "symbol": "^VIX",
+      "target_candidates": [
+        "forward_log_return_or_point_change_requires_prior_choice",
+        "own_series_variation_only_if_separately_justified"
+      ],
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "contract_status": "TARGET_SEMANTICS_NOT_FROZEN; DESCRIPTIVE_ONLY_IN_PHASE23",
+      "interpretation": "VIX is an index level associated with implied volatility. VIX point changes or log returns describe movements in the index; its own squared-change target is not underlying realized variance and must not be treated as commensurate with asset RV without a separate rationale.",
+      "do_not_assume": "Do not use VIX level directly as realized variance; do not select point-change versus log-return target based on observed scores.",
+      "source_clock_status": "UNVERIFIED_INTERVAL_PROVIDER_ID_SESSION_AND_TIMEZONE"
+    }
+  ],
+  "non_market_series": [
+    {
+      "series": "CPIAUCSL",
+      "target": "NOT_APPLICABLE_AS_MARKET_CLOSE_RETURN",
+      "native_grid": "monthly observation period",
+      "reason": "release/vintage availability unknown"
+    },
+    {
+      "series": "DFF",
+      "target": "NOT_APPLICABLE_AS_MARKET_CLOSE_RETURN",
+      "native_grid": "daily-labeled rate observation",
+      "reason": "publication timing/vintage unavailable"
+    },
+    {
+      "series": "DFII10",
+      "target": "NOT_APPLICABLE_AS_MARKET_CLOSE_RETURN",
+      "native_grid": "business-day-like rate observations with source NULLs",
+      "reason": "release timing/vintage unavailable"
+    },
+    {
+      "series": "GOLD COT",
+      "target": "NOT_APPLICABLE_AS_MARKET_CLOSE_RETURN",
+      "native_grid": "weekly report-date positions",
+      "reason": "report date is not publication timestamp; no historical release/vintage evidence"
+    }
+  ],
+  "evidence": [
+    "EDA/Final_Report/Phase21_Forward_Forecast_Ledger.md",
+    "EDA/Final_Report/Phase24_Multi_Asset_Forward_Ledger.md",
+    "reports/figures/2026-11-08_19-52-01_phase23_comprehensive_multiasset_eda/target_feasibility.json",
+    "reports/figures/2026-11-08_18-42-00_xauusd_phase21_forward/protocol_v1.json",
+    "reports/figures/2026-11-08_21-17-16_phase24_multiasset_forward/verification_summary.json"
+  ],
+  "historical_only_target_contracts": [
+    {
+      "target_id": "future_high_risk_state_h5_XAUUSD",
+      "asset": "XAUUSD",
+      "status": "HISTORICALLY_TESTED; NOT A PHASE28 CANDIDATE",
+      "formula": "1[ future_RV5(t,5) > q75_past252(RV5 ending no later than t-1) ]",
+      "components": {
+        "past_rv5": "sqrt(sum(r[i]^2, i=t-4..t)); used only as a historical threshold input",
+        "threshold": "linear-interpolated 75th percentile of the previous 252 completed RV5 endpoints t-252..t-1",
+        "future_rv5": "sqrt(sum(r[i]^2, i=t+1..t+5))",
+        "label_end": "native observation t+5"
+      },
+      "units": "binary indicator; threshold uses root sum of squared log returns, not variance",
+      "maturity": "after five subsequent native observations are complete and available; actual availability clocks unknown",
+      "missingness": "past 252-RV5 threshold warmup and incomplete last five labels remain missing; never fill",
+      "historical_evidence": "src/quant/eda/phase15_risk_state.py; Phase15 risk-state research; Brier gain inconclusive, adjusted evidence did not pass",
+      "protected_label_policy": "specification/history only; not computed or queried in Phase27"
+    }
+  ]
+}

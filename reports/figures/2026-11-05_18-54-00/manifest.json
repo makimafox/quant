@@ -1,0 +1,1592 @@
+{
+  "run_id": "2026-11-05_18-54-00",
+  "started_at": "2026-11-05T18:54:00+00:00",
+  "timezone": "UTC",
+  "implementation": {
+    "package": "quant.eda",
+    "sha256": {
+      "src/quant/eda/__init__.py": "9e87eba2fd64afcf31e59b2c33d7ae6557637859250b9a5f5749ab3ea0b85aaa",
+      "src/quant/eda/cli.py": "3f607cc12502a3f2cfc215bcb15b5f5ade1f79b99ed5f4fc3ae7dc8255d4f070",
+      "src/quant/eda/pipeline.py": "ead718996e95f82bc96ccf8058bff5bc1e3d22b3fde213449cae25ddb9ff53e4",
+      "src/quant/eda/supplemental.py": "3f959d42b94a63123622ab192b2aaab2197e08ef68948ba7aafe5968d30b655e"
+    }
+  },
+  "upstream_data_implementation": {
+    "sha256": {
+      "src/quant/data/sources/base.py": "424dc18b451589c900501442358f50e40aeeb5c22b6265ce14f326e88de0ce5c",
+      "src/quant/data/sources/tradingview_fetch.py": "902ae49743b74b140919640beba8336e958675e90d03954a4bf51615ed31f888",
+      "src/quant/data/sources/yfinance_fetch.py": "5edeae40b571016c1ae754e1d75bf8a39f05abb535308b9aba2addc828653114",
+      "src/quant/data/sources/fred_fetch.py": "4ea8e51061aff1835ddca771028ac5850e9df72e662ec9154cda338200c5f56e",
+      "src/quant/data/sources/cftc_fetch.py": "7e72b16da07f014c214e0be06518f3403a7ad6570e27949446e89c47536cd9c5",
+      "src/quant/data/pipeline/clean_pipeline.py": "104a7ddb3189aeaee82b5a4f8fd0e6a00e51e064913e536e9bf75257172546dd",
+      "src/quant/data/pipeline/raw_ingestion.py": "fab6a03890937ec8f84eec741d04099a1de30040f5ba25a5e698ff7be77bd617"
+    },
+    "scope": "source connector and cleaned-input pipeline code fingerprints; does not authenticate provider data semantics"
+  },
+  "runtime_environment": {
+    "python": "3.13.9",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "statsmodels": "0.15.0"
+    }
+  },
+  "input": {
+    "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+    "sha256": "8c215d9307fbc6b07960008143d1dbe6a0c231337e2c2190bffe17dbe5990713",
+    "asset_column": "symbol",
+    "asset": "XAUUSD",
+    "date_column": "trade_date",
+    "value_column": "close",
+    "source_identifier": "XAUUSD"
+  },
+  "config": {
+    "input_path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+    "date_column": "trade_date",
+    "value_column": "close",
+    "asset_column": "symbol",
+    "asset": "XAUUSD",
+    "horizon": 20,
+    "rolling_window": 20,
+    "macro_input_path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+    "cot_input_path": "src/quant/data/cleaned/cleaned_cot_positioning.csv",
+    "holdout_input_path": null,
+    "fred_vintages_input_path": null
+  },
+  "quality": {
+    "rows": 2581,
+    "duplicate_timestamps": 0,
+    "out_of_order_transitions": 0,
+    "invalid_timestamps": 0,
+    "missing_values": 0,
+    "date_min": "2016-11-03T00:00:00+00:00",
+    "date_max": "2026-11-03T00:00:00+00:00",
+    "timezone_normalization": "timestamps parsed as UTC; date-only labels remain midnight UTC labels",
+    "source_fields": [
+      "trade_date",
+      "symbol",
+      "open",
+      "high",
+      "low",
+      "close",
+      "adj_close",
+      "volume",
+      "price_status",
+      "ohlc_valid",
+      "volume_status",
+      "source",
+      "source_timestamp_th",
+      "ingested_at"
+    ],
+    "missing_by_column": {
+      "trade_date": 0,
+      "symbol": 0,
+      "open": 0,
+      "high": 0,
+      "low": 0,
+      "close": 0,
+      "adj_close": 0,
+      "volume": 0,
+      "price_status": 0,
+      "ohlc_valid": 0,
+      "volume_status": 0,
+      "source": 0,
+      "source_timestamp_th": 0,
+      "ingested_at": 0
+    },
+    "source_identifiers": [
+      "tradingview"
+    ],
+    "observed_provider_metadata": {
+      "status": "not_supplied",
+      "fields": {},
+      "interpretation": "Provider metadata is preserved as supplied. Timestamp, symbol, exchange and interval semantics are not independently authenticated."
+    },
+    "ingestion_timing_audit": {
+      "status": "completed",
+      "source_timestamp_column": "source_timestamp_th",
+      "ingested_at_column": "ingested_at",
+      "paired_rows": 2581,
+      "invalid_timestamp_pairs": 0,
+      "unique_ingestion_timestamps": 1,
+      "ingestion_mode": "single_snapshot_timestamp",
+      "source_timestamp_after_ingestion_rows": 0,
+      "median_source_timestamp_age_at_ingestion_hours": 43864.32165907611,
+      "p95_source_timestamp_age_at_ingestion_hours": 83224.32165907611,
+      "interpretation": "Timestamp difference only. A single shared ingestion timestamp measures snapshot age, not feed latency; source field semantics, bar completion, and point-in-time availability are not authenticated."
+    },
+    "market_field_checks": {
+      "ohlc_columns_available": true,
+      "invalid_ohlc_rows": 0,
+      "negative_volume_rows": 0,
+      "zero_volume_rows": 0
+    },
+    "median_observation_interval_hours": 24.0,
+    "long_intervals_over_three_times_median": 21,
+    "calendar_note": "Long intervals are flagged descriptively; exchange/venue calendars are not inferred."
+  },
+  "return_statistics": {
+    "n_returns": 2580,
+    "mean": 0.0004399148829620086,
+    "std": 0.010156603845206358,
+    "skew": -0.5662179421837741,
+    "excess_kurtosis": 6.004527568236611,
+    "normaltest_p_value": 4.539677915761348e-99,
+    "quantiles": {
+      "0.01": -0.02970590431482256,
+      "0.05": -0.0159960828582427,
+      "0.5": 0.0007398079257378192,
+      "0.95": 0.016155338806077422,
+      "0.99": 0.02687466184927815
+    },
+    "squared_return_lag1_autocorrelation": 0.2081021845726705,
+    "iqr_outlier_flags": 122,
+    "iqr_outlier_fences": {
+      "lower": -0.019727732121796637,
+      "upper": 0.020910044497123303,
+      "policy": "descriptive 1.5*IQR; rows are flagged, never removed"
+    },
+    "return_mean_by_weekday": {
+      "Monday": 0.0004160397557370489,
+      "Sunday": 3.4044973961387975e-05,
+      "Thursday": 0.0006968438815172245,
+      "Tuesday": 0.0006328985020025053,
+      "Wednesday": 0.00042174653726161543
+    }
+  },
+  "stationarity_tests": {
+    "ADF": {
+      "statistic": -12.57377235539487,
+      "p_value": 1.9778441385947124e-23,
+      "null": "unit root"
+    },
+    "KPSS": {
+      "statistic": 0.20937635366753826,
+      "p_value": 0.1,
+      "null": "level stationarity"
+    },
+    "Ljung_Box_squared_returns": {
+      "5": {
+        "statistic": 579.249639951465,
+        "p_value": 6.150403947422497e-123
+      },
+      "10": {
+        "statistic": 743.0211217340175,
+        "p_value": 3.6255626092713456e-153
+      },
+      "20": {
+        "statistic": 880.477316324848,
+        "p_value": 1.119850795449074e-173
+      }
+    },
+    "ARCH_LM": {
+      "statistic": 363.7865218831166,
+      "p_value": 6.386402574610762e-65,
+      "lags": 20
+    }
+  },
+  "volatility_model": {
+    "status": "completed",
+    "model": "student_t GARCH(1,1) on demeaned native log returns",
+    "observations": 2580,
+    "mean_return": 0.0004399148829620086,
+    "distribution": "student_t",
+    "omega": 1.2784423829786277e-06,
+    "alpha_1": 0.058515683305415844,
+    "beta_1": 0.9303486103912453,
+    "persistence": 0.9888642936966612,
+    "unconditional_volatility": 0.01071474145088289,
+    "log_likelihood": 8537.151259662485,
+    "aic": -17064.30251932497,
+    "bic": -17035.02479593539,
+    "converged": true,
+    "degrees_of_freedom": 5.4032930811919755,
+    "models": {
+      "gaussian": {
+        "status": "completed",
+        "distribution": "gaussian",
+        "omega": 1.7546288033614748e-06,
+        "alpha_1": 0.0776846876888024,
+        "beta_1": 0.9062855109580065,
+        "persistence": 0.9839701986468089,
+        "unconditional_volatility": 0.010462333435643175,
+        "log_likelihood": 8464.727157644147,
+        "aic": -16921.454315288294,
+        "bic": -16898.032136576632,
+        "converged": true
+      },
+      "student_t": {
+        "status": "completed",
+        "distribution": "student_t",
+        "omega": 1.2784423829786277e-06,
+        "alpha_1": 0.058515683305415844,
+        "beta_1": 0.9303486103912453,
+        "persistence": 0.9888642936966612,
+        "unconditional_volatility": 0.01071474145088289,
+        "log_likelihood": 8537.151259662485,
+        "aic": -17064.30251932497,
+        "bic": -17035.02479593539,
+        "converged": true,
+        "degrees_of_freedom": 5.4032930811919755
+      }
+    },
+    "distribution_comparison": {
+      "criterion": "minimum in-sample BIC",
+      "selected_distribution": "student_t",
+      "interpretation": "descriptive in-sample comparison; not an out-of-sample distribution selection"
+    },
+    "limitations": [
+      "in-sample volatility diagnostic; not an out-of-sample forecast or candidate trading feature",
+      "distribution choice is in-sample; parameter uncertainty and robust standard errors are not reported",
+      "feed units and timestamp availability remain unverified"
+    ]
+  },
+  "cross_asset_analysis": {
+    "assets": [
+      "DX-Y.NYB",
+      "XAGUSD",
+      "XAUUSD",
+      "^GSPC",
+      "^VIX"
+    ],
+    "pairwise_same_label_correlations": [
+      {
+        "primary_asset": "XAUUSD",
+        "other_asset": "DX-Y.NYB",
+        "same_label_return_correlation": 0.05863561050810578,
+        "paired_observations": 1989,
+        "timing_status": "descriptive_same_date_label_only_availability_unverified"
+      },
+      {
+        "primary_asset": "XAUUSD",
+        "other_asset": "XAGUSD",
+        "same_label_return_correlation": 0.7835624678186679,
+        "paired_observations": 2580,
+        "timing_status": "descriptive_same_date_label_only_availability_unverified"
+      },
+      {
+        "primary_asset": "XAUUSD",
+        "other_asset": "^GSPC",
+        "same_label_return_correlation": 0.02844811510231733,
+        "paired_observations": 1987,
+        "timing_status": "descriptive_same_date_label_only_availability_unverified"
+      },
+      {
+        "primary_asset": "XAUUSD",
+        "other_asset": "^VIX",
+        "same_label_return_correlation": -0.02975864526111791,
+        "paired_observations": 1987,
+        "timing_status": "descriptive_same_date_label_only_availability_unverified"
+      }
+    ],
+    "interpretation": "Descriptive date-label alignment only; session clocks and historical availability are not authenticated."
+  },
+  "external_holdout_input": null,
+  "fred_vintages_input": null,
+  "supplemental_datasets": {
+    "macro": {
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "sha256": "890fd62f1588ce509a7a2a86b8215d13e379b15770fd974473b4f53ddbce8f56",
+      "schema_valid": true,
+      "rows": 6380,
+      "date_min": "2016-11-03",
+      "date_max": "2026-11-03",
+      "source_identifiers": [
+        "fred"
+      ]
+    },
+    "cot": {
+      "path": "src/quant/data/cleaned/cleaned_cot_positioning.csv",
+      "sha256": "b6a97d18c9294b283800e39b139e9575a4ddd1e987ca962327c0b9907cb74457",
+      "schema_valid": true,
+      "rows": 521,
+      "date_min": "2016-11-08",
+      "date_max": "2026-10-27",
+      "source_identifiers": [
+        "cftc"
+      ]
+    }
+  },
+  "blocked_feature_hypotheses": 5,
+  "generated_figures": [
+    "2026-11-05_18-54-00/close_series.png",
+    "2026-11-05_18-54-00/returns_distribution.png",
+    "2026-11-05_18-54-00/returns_qq.png",
+    "2026-11-05_18-54-00/rolling_volatility.png",
+    "2026-11-05_18-54-00/volatility_regimes.png",
+    "2026-11-05_18-54-00/acf_returns.png",
+    "2026-11-05_18-54-00/pacf_returns.png",
+    "2026-11-05_18-54-00/drawdown.png",
+    "2026-11-05_18-54-00/garch_conditional_volatility.png",
+    "2026-11-05_18-54-00/asset_return_correlation_heatmap.png",
+    "2026-11-05_18-54-00/rolling_cross_asset_correlations.png",
+    "2026-11-05_18-54-00/cot_gold_net_position_distribution.png",
+    "2026-11-05_18-54-00/macro_cpiaucsl_distribution.png",
+    "2026-11-05_18-54-00/macro_dff_distribution.png",
+    "2026-11-05_18-54-00/macro_dfii10_distribution.png"
+  ],
+  "skipped_analyses": [
+    {
+      "analysis": "macro_predictive_screen",
+      "reason": "native observations audited descriptively; point-in-time availability is not established"
+    },
+    {
+      "analysis": "cot_predictive_screen",
+      "reason": "native observations audited descriptively; point-in-time availability is not established"
+    },
+    {
+      "analysis": "cointegration_tests",
+      "reason": "no prespecified pair and integration-order analysis was requested"
+    },
+    {
+      "analysis": "formal_regime_model",
+      "reason": "no latent-state model was prespecified; the variance-break scan is descriptive only; see regime_diagnostics.json and break_diagnostics.json"
+    }
+  ],
+  "warnings": [
+    "Stationarity/volatility diagnostic warning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.",
+    "External feature availability and actual completed-bar times are unauthenticated; outputs are research-only.",
+    "Candidate feature ranking is exploratory and does not establish trading profitability."
+  ],
+  "artifacts": {
+    "candidate_features": "candidate_features.csv",
+    "return_outlier_flags": "return_outlier_flags.csv",
+    "feature_catalog": "feature_catalog.json",
+    "prioritized_shortlist": "prioritized_shortlist.json",
+    "evaluation": "evaluation.json",
+    "volatility_model": "volatility_model.json",
+    "regime_diagnostics": "regime_diagnostics.json",
+    "break_diagnostics": "break_diagnostics.json",
+    "development_fit_dataset": "development_fit_dataset.csv",
+    "seasonality_diagnostics": "seasonality_diagnostics.json",
+    "supplemental_eda": "supplemental_eda.json",
+    "fred_vintage_audit": "fred_vintage_audit.json",
+    "holdout_collection_plan": "holdout_collection_plan.json",
+    "blocked_feature_hypotheses": "blocked_feature_hypotheses.json",
+    "asset_return_correlations": "asset_return_correlations.csv",
+    "source_provenance_pit": "source_provenance_pit.json"
+  },
+  "development_fit_dataset": {
+    "path": "development_fit_dataset.csv",
+    "status": "completed",
+    "rows": 1897,
+    "features": [
+      "weekday_sin",
+      "weekday_cos",
+      "month_sin",
+      "month_cos",
+      "return_lag_1",
+      "return_lag_2",
+      "return_lag_5",
+      "return_lag_20",
+      "momentum_5",
+      "volatility_5",
+      "momentum_20",
+      "volatility_20",
+      "momentum_60",
+      "volatility_60",
+      "mean_reversion_z_20",
+      "high_volatility_regime",
+      "asset_return_DX_Y_NYB",
+      "relative_return_spread_DX_Y_NYB",
+      "asset_return_XAGUSD",
+      "relative_return_spread_XAGUSD",
+      "asset_return_GSPC",
+      "relative_return_spread_GSPC",
+      "asset_return_VIX",
+      "relative_return_spread_VIX",
+      "log_volume_lag_1"
+    ],
+    "target": "future_log_return_20",
+    "target_definition": "log(close[t+20] / close[t]); label interval (t, t+20] native observations",
+    "construction": "complete candidate-feature and target rows strictly before the diagnostic segment, with labels ending before the diagnostic label interval; external-boundary-crossing labels excluded",
+    "point_in_time_status": "unverified; source completion/availability and instrument provenance are not authenticated",
+    "reason": null
+  },
+  "source_provenance_pit": {
+    "overall_g1_source_provenance": "UNVERIFIED",
+    "overall_g2_point_in_time": "NO-GO"
+  },
+  "output_inventory": [
+    {
+      "path": "acf_returns.png",
+      "bytes": 28709,
+      "sha256": "b618a44bcc674ec6b4b66b16d7b17e9fe424c976bfbe3a44ec4685947cbf1b4e"
+    },
+    {
+      "path": "asset_return_correlation_heatmap.png",
+      "bytes": 42736,
+      "sha256": "623b83c10460ebee8ec0d322e9a770b5b772313a31cac5f3ab2ce13850c30381"
+    },
+    {
+      "path": "asset_return_correlations.csv",
+      "bytes": 473,
+      "sha256": "a3dea839fc43115bdc92bd88c0beb87003064a07458d6ebcb5834fc82bb2081e"
+    },
+    {
+      "path": "blocked_feature_hypotheses.json",
+      "bytes": 2370,
+      "sha256": "dc80833f7d9ab700382b4939e86ad5903ca9f8ed42e12923061f40f2823c3549"
+    },
+    {
+      "path": "break_diagnostics.json",
+      "bytes": 813,
+      "sha256": "c2f337059c94cb76966142930a79d188aeee477e7922afa0b04a6485c8e997e7"
+    },
+    {
+      "path": "candidate_features.csv",
+      "bytes": 1934522,
+      "sha256": "a6f2dfa9dc19be2794d2f926bf668f529ee6ea46abe59f67210e97f06684cca4"
+    },
+    {
+      "path": "close_series.png",
+      "bytes": 60594,
+      "sha256": "436e106cd100f0926405a1e2189f2a4322d49e180cf29036744eaedf0b965da5"
+    },
+    {
+      "path": "cot_gold_net_position_distribution.png",
+      "bytes": 27783,
+      "sha256": "bfc30dff16611e40bf0a08408b493c0420e3fc9c18b585bf59b77c5609d5744f"
+    },
+    {
+      "path": "development_fit_dataset.csv",
+      "bytes": 1179685,
+      "sha256": "130a60c88b06fafe1fbbf4d20ffc0c65e7b2d6eac2a92ff710f2546f22725aad"
+    },
+    {
+      "path": "drawdown.png",
+      "bytes": 103606,
+      "sha256": "161901c13b6f4c2024f497375e81ee6a5c3819e5b971007e73aa160f06e142fd"
+    },
+    {
+      "path": "evaluation.json",
+      "bytes": 972039,
+      "sha256": "ce9541d1eb264e1178c6e050acd1c68dfe89e853174944adb022201376f5fb2a"
+    },
+    {
+      "path": "feature_catalog.json",
+      "bytes": 398293,
+      "sha256": "439e570b740829ae2aa9e56cadb2767269a8bd69cdb35928c4b59a9561958b89"
+    },
+    {
+      "path": "fred_vintage_audit.json",
+      "bytes": 140,
+      "sha256": "6865a3b0be5650df298096d0f1d25b71d6c994d429fd94ea14792ecc5fb9cecc"
+    },
+    {
+      "path": "garch_conditional_volatility.png",
+      "bytes": 105497,
+      "sha256": "1e70f126901a622a27d044f178de5672ffc2e4f6c60d4f8a6a91230f0ea3a204"
+    },
+    {
+      "path": "holdout_collection_plan.json",
+      "bytes": 2038,
+      "sha256": "1c816c3917f9d0b05d574e8c0628e29272befaf394d9566d2dac5f6b558134a4"
+    },
+    {
+      "path": "macro_cpiaucsl_distribution.png",
+      "bytes": 26393,
+      "sha256": "3152164db14cd4094f2a8c4aef8c4d18bef51bfe5fa30a547d9004bb85286a78"
+    },
+    {
+      "path": "macro_dff_distribution.png",
+      "bytes": 24529,
+      "sha256": "0b91170bef6ba0cdd83ed04d6d9f3f7de2dde2621a164f4b99bfd22b24f0d4f4"
+    },
+    {
+      "path": "macro_dfii10_distribution.png",
+      "bytes": 25161,
+      "sha256": "bf38b25456c15807ea37a8195042491dc7af732a07e40acfe6fe90cd51937e71"
+    },
+    {
+      "path": "pacf_returns.png",
+      "bytes": 30239,
+      "sha256": "b1024a26735f2b1e722086b66735ccb685aa38dfc86b711d24d6ffaf69936d0d"
+    },
+    {
+      "path": "prioritized_shortlist.json",
+      "bytes": 40057,
+      "sha256": "9029c779743f28f5aa0e6a3a907ac95af282ca4c8a1e1b47edbd1d0bf5b39491"
+    },
+    {
+      "path": "regime_diagnostics.json",
+      "bytes": 1373,
+      "sha256": "031ea4f71d5e20bb1fabd84ac60c4d55ae45646a27f9a5e8008f6ea4fb35403e"
+    },
+    {
+      "path": "return_outlier_flags.csv",
+      "bytes": 138402,
+      "sha256": "3cfd006da425f7f2b33e05e1171113eff563fdec489ad831ff888cfbb4995039"
+    },
+    {
+      "path": "returns_distribution.png",
+      "bytes": 26794,
+      "sha256": "f52be20cbc34ffcf785bd6d69cee13fc744684c89d6165e3d0c47b4193ed80fb"
+    },
+    {
+      "path": "returns_qq.png",
+      "bytes": 53669,
+      "sha256": "75eb2d4de71660f3bd7d29168d9f40cc576f464c84652ab9da8e56a0943915d1"
+    },
+    {
+      "path": "rolling_cross_asset_correlations.png",
+      "bytes": 185264,
+      "sha256": "4768d97dc16762839156d8e8d1a0f2b5289886ee6e54c4d3534d558b3280e10d"
+    },
+    {
+      "path": "rolling_volatility.png",
+      "bytes": 94496,
+      "sha256": "05a2736405bcfb96caaefbc87ba5a29b2471e2de477ebaf731c8b3a10c71ab5c"
+    },
+    {
+      "path": "seasonality_diagnostics.json",
+      "bytes": 4425,
+      "sha256": "d8e914efbaa14b079a801b0ded2def27a1e8c83b1b298a0c969821f4cc574160"
+    },
+    {
+      "path": "source_provenance_pit.json",
+      "bytes": 28080,
+      "sha256": "b4e25e1666cd63dacb0272474808fbf6083017273f5ff66a68ab58def24379e1"
+    },
+    {
+      "path": "supplemental_eda.json",
+      "bytes": 8313,
+      "sha256": "e99c313850c9fb047c590b0a2e571486153672ba04f74f7b5f12db2b1b05d5aa"
+    },
+    {
+      "path": "volatility_model.json",
+      "bytes": 1986,
+      "sha256": "fa845987c8ebccf52a2dc39d4ebd979d29503c9e272366f3f6d70b453ecd5ccd"
+    },
+    {
+      "path": "volatility_regimes.png",
+      "bytes": 113958,
+      "sha256": "3e0bf92b712c7540ee0468094792fa2bb495ab64334cd4eb81e6b3c07068e202"
+    }
+  ],
+  "multi_horizon_suite": {
+    "suite_id": "8b5e2794a3b5b021",
+    "adjustment": "Holm-Bonferroni step-down",
+    "family_scope": "all current return-feature hypotheses across the explicitly declared horizons in this suite; each horizon has a separately constructed target, chronological folds, and label purge",
+    "horizons_native_observations": [
+      1,
+      5,
+      20
+    ],
+    "family_hypothesis_count": 75,
+    "reported_raw_p_value_count": 75,
+    "unavailable_p_values_counted_as_one": 0,
+    "limitations": [
+      "same-root prior declared suites are included in research_suite_history_adjustment; other roots, notebooks and manual hypotheses remain outside the family",
+      "horizons have different overlapping targets and remain exploratory; h>1 costs are not portfolio P&L"
+    ],
+    "hypotheses": [
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "momentum_20",
+        "status": "completed",
+        "raw_p_value": 0.6272343781242247,
+        "holm_adjustment_input_p_value": 0.6272343781242247,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "weekday_sin",
+        "status": "completed",
+        "raw_p_value": 0.42041868090432355,
+        "holm_adjustment_input_p_value": 0.42041868090432355,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "momentum_60",
+        "status": "completed",
+        "raw_p_value": 0.46868482721941473,
+        "holm_adjustment_input_p_value": 0.46868482721941473,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "volatility_20",
+        "status": "completed",
+        "raw_p_value": 0.8852280208313964,
+        "holm_adjustment_input_p_value": 0.8852280208313964,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "high_volatility_regime",
+        "status": "completed",
+        "raw_p_value": 0.721619158264845,
+        "holm_adjustment_input_p_value": 0.721619158264845,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "month_cos",
+        "status": "completed",
+        "raw_p_value": 0.9814928700461074,
+        "holm_adjustment_input_p_value": 0.9814928700461074,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "weekday_cos",
+        "status": "completed",
+        "raw_p_value": 0.9212340774906077,
+        "holm_adjustment_input_p_value": 0.9212340774906077,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "return_lag_1",
+        "status": "completed",
+        "raw_p_value": 0.9071845632213297,
+        "holm_adjustment_input_p_value": 0.9071845632213297,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "return_lag_2",
+        "status": "completed",
+        "raw_p_value": 0.9082729783272964,
+        "holm_adjustment_input_p_value": 0.9082729783272964,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "asset_return_GSPC",
+        "status": "completed",
+        "raw_p_value": 0.4697912512247533,
+        "holm_adjustment_input_p_value": 0.4697912512247533,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "volatility_60",
+        "status": "completed",
+        "raw_p_value": 0.3965691153294244,
+        "holm_adjustment_input_p_value": 0.3965691153294244,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "relative_return_spread_GSPC",
+        "status": "completed",
+        "raw_p_value": 0.776097107449706,
+        "holm_adjustment_input_p_value": 0.776097107449706,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "mean_reversion_z_20",
+        "status": "completed",
+        "raw_p_value": 0.5163905581459092,
+        "holm_adjustment_input_p_value": 0.5163905581459092,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "month_sin",
+        "status": "completed",
+        "raw_p_value": 0.6380795845350831,
+        "holm_adjustment_input_p_value": 0.6380795845350831,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "volatility_5",
+        "status": "completed",
+        "raw_p_value": 0.5170533421619843,
+        "holm_adjustment_input_p_value": 0.5170533421619843,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "relative_return_spread_VIX",
+        "status": "completed",
+        "raw_p_value": 0.14768361722465834,
+        "holm_adjustment_input_p_value": 0.14768361722465834,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "return_lag_20",
+        "status": "completed",
+        "raw_p_value": 0.42462704209603375,
+        "holm_adjustment_input_p_value": 0.42462704209603375,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "asset_return_VIX",
+        "status": "completed",
+        "raw_p_value": 0.1756922391141308,
+        "holm_adjustment_input_p_value": 0.1756922391141308,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "relative_return_spread_DX_Y_NYB",
+        "status": "completed",
+        "raw_p_value": 0.6906003772229984,
+        "holm_adjustment_input_p_value": 0.6906003772229984,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "asset_return_DX_Y_NYB",
+        "status": "completed",
+        "raw_p_value": 0.39724846043765394,
+        "holm_adjustment_input_p_value": 0.39724846043765394,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "return_lag_5",
+        "status": "completed",
+        "raw_p_value": 0.30917731748178723,
+        "holm_adjustment_input_p_value": 0.30917731748178723,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "relative_return_spread_XAGUSD",
+        "status": "completed",
+        "raw_p_value": 0.6305989096529185,
+        "holm_adjustment_input_p_value": 0.6305989096529185,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "asset_return_XAGUSD",
+        "status": "completed",
+        "raw_p_value": 0.18598297252948315,
+        "holm_adjustment_input_p_value": 0.18598297252948315,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "momentum_5",
+        "status": "completed",
+        "raw_p_value": 0.09708229308336909,
+        "holm_adjustment_input_p_value": 0.09708229308336909,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 1,
+        "target": "future_log_return_1",
+        "feature": "log_volume_lag_1",
+        "status": "completed",
+        "raw_p_value": 0.10409501232897332,
+        "holm_adjustment_input_p_value": 0.10409501232897332,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-56"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "momentum_60",
+        "status": "completed",
+        "raw_p_value": 0.335651200688433,
+        "holm_adjustment_input_p_value": 0.335651200688433,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "momentum_20",
+        "status": "completed",
+        "raw_p_value": 0.5670001189023743,
+        "holm_adjustment_input_p_value": 0.5670001189023743,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "return_lag_5",
+        "status": "completed",
+        "raw_p_value": 0.35661515373021013,
+        "holm_adjustment_input_p_value": 0.35661515373021013,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "month_cos",
+        "status": "completed",
+        "raw_p_value": 0.8544005704296673,
+        "holm_adjustment_input_p_value": 0.8544005704296673,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "return_lag_20",
+        "status": "completed",
+        "raw_p_value": 0.4057985994492056,
+        "holm_adjustment_input_p_value": 0.4057985994492056,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "volatility_20",
+        "status": "completed",
+        "raw_p_value": 0.9295149813251471,
+        "holm_adjustment_input_p_value": 0.9295149813251471,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "high_volatility_regime",
+        "status": "completed",
+        "raw_p_value": 0.9948639510400598,
+        "holm_adjustment_input_p_value": 0.9948639510400598,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "weekday_cos",
+        "status": "completed",
+        "raw_p_value": 0.6859517899573634,
+        "holm_adjustment_input_p_value": 0.6859517899573634,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "weekday_sin",
+        "status": "completed",
+        "raw_p_value": 0.707998276660925,
+        "holm_adjustment_input_p_value": 0.707998276660925,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "mean_reversion_z_20",
+        "status": "completed",
+        "raw_p_value": 0.9766341773392243,
+        "holm_adjustment_input_p_value": 0.9766341773392243,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "volatility_60",
+        "status": "completed",
+        "raw_p_value": 0.20109920375159496,
+        "holm_adjustment_input_p_value": 0.20109920375159496,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "asset_return_GSPC",
+        "status": "completed",
+        "raw_p_value": 0.5626674019988042,
+        "holm_adjustment_input_p_value": 0.5626674019988042,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "volatility_5",
+        "status": "completed",
+        "raw_p_value": 0.7847716552601067,
+        "holm_adjustment_input_p_value": 0.7847716552601067,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "month_sin",
+        "status": "completed",
+        "raw_p_value": 0.5972209588701161,
+        "holm_adjustment_input_p_value": 0.5972209588701161,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "relative_return_spread_GSPC",
+        "status": "completed",
+        "raw_p_value": 0.24554350058397756,
+        "holm_adjustment_input_p_value": 0.24554350058397756,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "relative_return_spread_VIX",
+        "status": "completed",
+        "raw_p_value": 0.2912796159191149,
+        "holm_adjustment_input_p_value": 0.2912796159191149,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "relative_return_spread_XAGUSD",
+        "status": "completed",
+        "raw_p_value": 0.3036742364913302,
+        "holm_adjustment_input_p_value": 0.3036742364913302,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "asset_return_VIX",
+        "status": "completed",
+        "raw_p_value": 0.24814380801768132,
+        "holm_adjustment_input_p_value": 0.24814380801768132,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "return_lag_1",
+        "status": "completed",
+        "raw_p_value": 0.11987115240420317,
+        "holm_adjustment_input_p_value": 0.11987115240420317,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "asset_return_XAGUSD",
+        "status": "completed",
+        "raw_p_value": 0.1313512264431242,
+        "holm_adjustment_input_p_value": 0.1313512264431242,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "asset_return_DX_Y_NYB",
+        "status": "completed",
+        "raw_p_value": 0.033214065607530055,
+        "holm_adjustment_input_p_value": 0.033214065607530055,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "relative_return_spread_DX_Y_NYB",
+        "status": "completed",
+        "raw_p_value": 0.04337095753489904,
+        "holm_adjustment_input_p_value": 0.04337095753489904,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "return_lag_2",
+        "status": "completed",
+        "raw_p_value": 0.018134695833327184,
+        "holm_adjustment_input_p_value": 0.018134695833327184,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "momentum_5",
+        "status": "completed",
+        "raw_p_value": 0.09018183761430097,
+        "holm_adjustment_input_p_value": 0.09018183761430097,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 5,
+        "target": "future_log_return_5",
+        "feature": "log_volume_lag_1",
+        "status": "completed",
+        "raw_p_value": 0.12418319852790373,
+        "holm_adjustment_input_p_value": 0.12418319852790373,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-53-58"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "momentum_5",
+        "status": "completed",
+        "raw_p_value": 0.7673333149903232,
+        "holm_adjustment_input_p_value": 0.7673333149903232,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "asset_return_XAGUSD",
+        "status": "completed",
+        "raw_p_value": 0.5883040103254255,
+        "holm_adjustment_input_p_value": 0.5883040103254255,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "return_lag_1",
+        "status": "completed",
+        "raw_p_value": 0.5608395801357194,
+        "holm_adjustment_input_p_value": 0.5608395801357194,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "return_lag_5",
+        "status": "completed",
+        "raw_p_value": 0.5487264851337889,
+        "holm_adjustment_input_p_value": 0.5487264851337889,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "volatility_20",
+        "status": "completed",
+        "raw_p_value": 0.7216431416307217,
+        "holm_adjustment_input_p_value": 0.7216431416307217,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "relative_return_spread_XAGUSD",
+        "status": "completed",
+        "raw_p_value": 0.7755187598692502,
+        "holm_adjustment_input_p_value": 0.7755187598692502,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "mean_reversion_z_20",
+        "status": "completed",
+        "raw_p_value": 0.9245973261141273,
+        "holm_adjustment_input_p_value": 0.9245973261141273,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "relative_return_spread_DX_Y_NYB",
+        "status": "completed",
+        "raw_p_value": 0.8468442374110867,
+        "holm_adjustment_input_p_value": 0.8468442374110867,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "weekday_sin",
+        "status": "completed",
+        "raw_p_value": 0.9966303992188675,
+        "holm_adjustment_input_p_value": 0.9966303992188675,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "weekday_cos",
+        "status": "completed",
+        "raw_p_value": 0.33266355470378617,
+        "holm_adjustment_input_p_value": 0.33266355470378617,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "asset_return_DX_Y_NYB",
+        "status": "completed",
+        "raw_p_value": 0.8550376377441442,
+        "holm_adjustment_input_p_value": 0.8550376377441442,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "return_lag_2",
+        "status": "completed",
+        "raw_p_value": 0.8315571477453141,
+        "holm_adjustment_input_p_value": 0.8315571477453141,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "month_sin",
+        "status": "completed",
+        "raw_p_value": 0.8803449480881395,
+        "holm_adjustment_input_p_value": 0.8803449480881395,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "high_volatility_regime",
+        "status": "completed",
+        "raw_p_value": 0.463661313808874,
+        "holm_adjustment_input_p_value": 0.463661313808874,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "volatility_5",
+        "status": "completed",
+        "raw_p_value": 0.4281852549115839,
+        "holm_adjustment_input_p_value": 0.4281852549115839,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "return_lag_20",
+        "status": "completed",
+        "raw_p_value": 0.5728705843858911,
+        "holm_adjustment_input_p_value": 0.5728705843858911,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "asset_return_GSPC",
+        "status": "completed",
+        "raw_p_value": 0.025731421161253293,
+        "holm_adjustment_input_p_value": 0.025731421161253293,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "relative_return_spread_VIX",
+        "status": "completed",
+        "raw_p_value": 0.004023829326012668,
+        "holm_adjustment_input_p_value": 0.004023829326012668,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 0.3017871994509501,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "asset_return_VIX",
+        "status": "completed",
+        "raw_p_value": 0.005998182025326567,
+        "holm_adjustment_input_p_value": 0.005998182025326567,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 0.4438654698741659,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "relative_return_spread_GSPC",
+        "status": "completed",
+        "raw_p_value": 0.1322638517342441,
+        "holm_adjustment_input_p_value": 0.1322638517342441,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "momentum_60",
+        "status": "completed",
+        "raw_p_value": 0.8052100636468018,
+        "holm_adjustment_input_p_value": 0.8052100636468018,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "volatility_60",
+        "status": "completed",
+        "raw_p_value": 0.46168742914818195,
+        "holm_adjustment_input_p_value": 0.46168742914818195,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "momentum_20",
+        "status": "completed",
+        "raw_p_value": 0.8113353250904941,
+        "holm_adjustment_input_p_value": 0.8113353250904941,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "month_cos",
+        "status": "completed",
+        "raw_p_value": 0.8752947386625199,
+        "holm_adjustment_input_p_value": 0.8752947386625199,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 1.0,
+        "run_id": "2026-11-05_18-54-00"
+      },
+      {
+        "horizon_native_observations": 20,
+        "target": "future_log_return_20",
+        "feature": "log_volume_lag_1",
+        "status": "completed",
+        "raw_p_value": 0.006678956142071163,
+        "holm_adjustment_input_p_value": 0.006678956142071163,
+        "holm_adjustment_input_status": "reported_p_value",
+        "validation_loss_p_value_holm": 0.4875637983711949,
+        "run_id": "2026-11-05_18-54-00"
+      }
+    ]
+  },
+  "persisted_suite_history_adjustment": {
+    "adjustment": "Holm-Bonferroni",
+    "family_scope": "current declared horizons plus distinct prior matching multi-horizon suites in this output_root",
+    "input_sha256": "8c215d9307fbc6b07960008143d1dbe6a0c231337e2c2190bffe17dbe5990713",
+    "matching_prior_suite_count": 18,
+    "matching_prior_hypothesis_count": 1350,
+    "current_hypothesis_count": 75,
+    "family_hypothesis_count": 1425,
+    "reported_raw_p_value_count": 1425,
+    "unavailable_p_values_counted_as_one": 0,
+    "prior_suites": [
+      {
+        "suite_id": "a41587f11390e9d6",
+        "manifest_sha256": "62e957f4d77ec6460c5e638ac3b0318b0fa14afc6c9581620d0728c784da8e74",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "8a6acc722bd85c56",
+        "manifest_sha256": "e49c00ae5713532870c9bd63947df217e729079a97a8ac4f923e7a13ca9094de",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "4038e1ad75c9859a",
+        "manifest_sha256": "4bcc8dc6bebd24d3a081367e92a8c67d2e65c5212d63a97850f3603045cc7087",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "6d329c5f03144650",
+        "manifest_sha256": "fc0ebaad5825377ed3955611fde99545570680d751c7840550a0bf30fffccb92",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "fb3957cf9df11809",
+        "manifest_sha256": "cd77dba75503a8cd7ad6605ece9a166e1b997a5ef770f8c11c41d0138a81badc",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "b1fc45b51c9e19cc",
+        "manifest_sha256": "c1d5ef2b0dc27983f62ec2cfa2da50f004b805b6ddb7a893220859cf60bd9c4b",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "59f6eb2d245a9948",
+        "manifest_sha256": "b41011daa576aa2c5f7205c9a0a7a3610f079142fa27c475fe0caff6e0f6c46b",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "0460d079437c4656",
+        "manifest_sha256": "4bbbde1000ccd6c676507cec927e741986bb0bf434d8e60569e895f8158baee6",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "6bf20bacee1c75bf",
+        "manifest_sha256": "57fad8a3597721e9e704164e117070aa752890248ef7423415e60c279bad6432",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "ac7852e55d2c897c",
+        "manifest_sha256": "995681c4b60539f265022ab2baef0dd5ef9738ccd7e7be4fd6e157c82b938f86",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "a82429ad29475245",
+        "manifest_sha256": "1b065442f76aeb1129bf399c2a3bcb6589d9813313df42a0b83feb794b8db40c",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "934c61f69628b811",
+        "manifest_sha256": "2fc80386fdfd0653229b0bac38913e56d5ebfd611a84d8f4b97886c8121fbc2a",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "6f49428718d66612",
+        "manifest_sha256": "11a42aaeee8804adc3d7027f16ae54e3d07fce61d92ccfba2c3296f3514a2af4",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "ab4dc1c1e2aebdfd",
+        "manifest_sha256": "7e05951ca403f2dbbfe0c8894707b57e281a9282d4351b5678d159f67467ff66",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "8b6b93772c1e6da5",
+        "manifest_sha256": "7a0c4403f4141c0efeba01b96a31dd5ad6bcdf76962a7f3d509cd8ba8d322397",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "6dbd43d71710c59a",
+        "manifest_sha256": "f98c136fbde9cf40a14a7ba0896d729f6bc0b02ea517f6b32350bcd3c6d62f94",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "9e3099ec9c0bcd55",
+        "manifest_sha256": "d2f1e6888b501cf00b2829ea1351be710ec0f09a0887cf2e36ed3626d192cb23",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      },
+      {
+        "suite_id": "0c842e6780bf0c1e",
+        "manifest_sha256": "522c2204ac39721ef74dacf616a30fa6df487253a27f7e7b2958130063107e37",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ]
+      }
+    ],
+    "limitations": [
+      "only completed matching suites under this output_root are discoverable; other roots, notebooks and manual hypotheses are outside this family",
+      "this correction does not remove adaptivity from repeated research or authenticate source availability"
+    ]
+  }
+}

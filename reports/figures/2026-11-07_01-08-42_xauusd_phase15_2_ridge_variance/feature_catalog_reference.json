@@ -1,0 +1,160 @@
+{
+  "baseline_run": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility",
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "feature_candidates_scored": 0,
+  "feature_count": 12,
+  "features": [
+    {
+      "availability": "shifted one completed observation; decision clock remains unauthenticated",
+      "formula_or_definition": "abs(log(C[t-1]/C[t-2]))",
+      "id": "abs_return_lag1",
+      "role": "descriptive engineering/causal alignment only; no predictive evaluation",
+      "source_fields": [
+        "close"
+      ]
+    },
+    {
+      "availability": "shifted one completed observation; decision clock remains unauthenticated",
+      "formula_or_definition": "log(C[t-1]/C[t-2])^2",
+      "id": "squared_return_lag1",
+      "role": "descriptive engineering/causal alignment only; no predictive evaluation",
+      "source_fields": [
+        "close"
+      ]
+    },
+    {
+      "availability": "shifted one completed observation; decision clock remains unauthenticated",
+      "formula_or_definition": "log(H/L)^2/(4 ln 2) at t-1",
+      "id": "parkinson_variance_lag1",
+      "role": "descriptive engineering/causal alignment only; no predictive evaluation",
+      "source_fields": [
+        "high",
+        "low"
+      ]
+    },
+    {
+      "availability": "shifted one completed observation; decision clock remains unauthenticated",
+      "formula_or_definition": "0.5 log(H/L)^2 - (2 ln 2 - 1) log(C/O)^2 at t-1",
+      "id": "garman_klass_variance_lag1",
+      "role": "descriptive engineering/causal alignment only; no predictive evaluation",
+      "source_fields": [
+        "open",
+        "high",
+        "low",
+        "close"
+      ]
+    },
+    {
+      "availability": "shifted one completed observation; decision clock remains unauthenticated",
+      "formula_or_definition": "log(H/C)log(H/O)+log(L/C)log(L/O) at t-1",
+      "id": "rogers_satchell_variance_lag1",
+      "role": "descriptive engineering/causal alignment only; no predictive evaluation",
+      "source_fields": [
+        "open",
+        "high",
+        "low",
+        "close"
+      ]
+    },
+    {
+      "availability": "shifted one completed observation; decision clock remains unauthenticated",
+      "formula_or_definition": "log(H/L) at t-1",
+      "id": "log_range_lag1",
+      "role": "descriptive engineering/causal alignment only; no predictive evaluation",
+      "source_fields": [
+        "high",
+        "low"
+      ]
+    },
+    {
+      "availability": "shifted one completed observation; decision clock remains unauthenticated",
+      "formula_or_definition": "log(C/O) at t-1",
+      "id": "log_body_lag1",
+      "role": "descriptive engineering/causal alignment only; no predictive evaluation",
+      "source_fields": [
+        "open",
+        "close"
+      ]
+    },
+    {
+      "availability": "shifted one completed observation; decision clock remains unauthenticated",
+      "formula_or_definition": "log(O[t-1]/C[t-2])",
+      "id": "log_gap_lag1",
+      "role": "descriptive engineering/causal alignment only; no predictive evaluation",
+      "source_fields": [
+        "open",
+        "close"
+      ]
+    },
+    {
+      "availability": "shifted one completed observation; decision clock remains unauthenticated",
+      "formula_or_definition": "mean of five prior squared close returns, ending t-1",
+      "id": "realized_variance_5_lag1",
+      "role": "descriptive engineering/causal alignment only; no predictive evaluation",
+      "source_fields": [
+        "close"
+      ]
+    },
+    {
+      "availability": "shifted one completed observation; decision clock remains unauthenticated",
+      "formula_or_definition": "mean of 20 prior squared close returns, ending t-1",
+      "id": "realized_variance_20_lag1",
+      "role": "descriptive engineering/causal alignment only; no predictive evaluation",
+      "source_fields": [
+        "close"
+      ]
+    },
+    {
+      "availability": "shifted one completed observation; decision clock remains unauthenticated",
+      "formula_or_definition": "population std of 20 prior squared close returns, ending t-1",
+      "id": "volatility_of_variance_20_lag1",
+      "role": "descriptive engineering/causal alignment only; no predictive evaluation",
+      "source_fields": [
+        "close"
+      ]
+    },
+    {
+      "availability": "shifted one completed observation; decision clock remains unauthenticated",
+      "formula_or_definition": "EWMA of squared close returns with fixed lambda=.94, through t-1",
+      "id": "ewma_variance_094_lag1",
+      "role": "descriptive engineering/causal alignment only; no predictive evaluation",
+      "source_fields": [
+        "close"
+      ]
+    }
+  ],
+  "historical_overlap_warning": "Several definitions overlap prior Phase 9-12 close/range searches; this catalog is not a novelty claim or a candidate-selection batch.",
+  "redundancy_pairs_abs_spearman_at_least_0_95": [
+    {
+      "feature_a": "abs_return_lag1",
+      "feature_b": "squared_return_lag1",
+      "spearman_rho": 1.0
+    },
+    {
+      "feature_a": "parkinson_variance_lag1",
+      "feature_b": "log_range_lag1",
+      "spearman_rho": 1.0
+    },
+    {
+      "feature_a": "garman_klass_variance_lag1",
+      "feature_b": "rogers_satchell_variance_lag1",
+      "spearman_rho": 0.9505564199149203
+    }
+  ],
+  "role": "fixed inputs for one multivariate Ridge comparison; no individual feature attribution or selection",
+  "source": "actual XAUUSD rows queried from PostgreSQL warehouse market_prices",
+  "warmup_missing_rows": {
+    "abs_return_lag1": 2,
+    "ewma_variance_094_lag1": 2,
+    "garman_klass_variance_lag1": 1,
+    "log_body_lag1": 1,
+    "log_gap_lag1": 2,
+    "log_range_lag1": 1,
+    "parkinson_variance_lag1": 1,
+    "realized_variance_20_lag1": 21,
+    "realized_variance_5_lag1": 6,
+    "rogers_satchell_variance_lag1": 1,
+    "squared_return_lag1": 2,
+    "volatility_of_variance_20_lag1": 21
+  }
+}

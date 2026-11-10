@@ -1,0 +1,138 @@
+{
+  "candidate_families": [
+    {
+      "baseline": "training-fold event prevalence and persistence classifier; Brier score/log loss with calibration check",
+      "candidate_target": "I(RV_{t+1:t+h} > Q_0.95(RV_h on training history)), h in {1,5,20}; threshold re-estimated from training history only; forecast origin after labeled close t; label endpoint t+h",
+      "falsifier": "no predeclared incremental calibrated proper-score improvement over prevalence/persistence after dependence-aware uncertainty and familywise correction; or event coverage too sparse/unstable",
+      "id": "future_tail_exceedance",
+      "known_limits": [
+        "Threshold-generated training prevalence does not guarantee validation event balance.",
+        "No independent event episodes or effective sample estimate exists.",
+        "Reuses adaptive XAUUSD history and overlaps Phase15 downside-share risk work."
+      ],
+      "mechanism": "Volatility clustering may make extreme future cumulative variance more likely after elevated/clustered recent variance. This is a hypothesis, not demonstrated causation.",
+      "novelty": "partly distinct estimand, but downside-share classification and tail analyses already exist; threshold choice and sample reuse remain adaptive",
+      "recommendation": "REJECT_FOR_NOW",
+      "sources": [
+        "EDA/Final_Report/Phase16_Research_Synthesis.md (risk-state and stylized facts)",
+        "reports/figures/2026-11-07_10-22-06_xauusd_phase15_3_fair_cutoff/fold_metrics.json",
+        "EDA/Final_Report/Phase17_New_Evidence_Readiness.md (Research-question assessment)"
+      ],
+      "units": "binary event"
+    },
+    {
+      "baseline": "training-history mean dispersion; predeclared EWMA/fourth-moment benchmark would require separate mathematical validation",
+      "candidate_target": "sqrt((1/h) * sum_{j=1..h}(r_{t+j}^2 - mean_{j=1..h}(r_{t+j}^2))^2), h in {5,20}; no h=1 dispersion target; origin after close t; endpoint t+h",
+      "falsifier": "no incremental proper-score improvement over fixed simple baseline with positive forecasts and dependence-aware intervals; high tail influence or instability across folds/regimes",
+      "id": "future_volatility_of_volatility",
+      "known_limits": [
+        "The comparable non-overlap geometry is at most floor(n/h): 414 for h=5, 102 for h=20, not an ESS estimate.",
+        "Within-window dispersion is noisy with short h and can be zero; positivity/score floor design must be frozen.",
+        "A past volatility-of-variance feature is in the Phase15.3 fixed panel; the target reformulation alone may not be enough novelty.",
+        "All observations are adaptively reused; no independent evaluation sample."
+      ],
+      "mechanism": "Recent instability in daily squared returns may forecast dispersion of squared returns over a future window. Plausible mechanism only.",
+      "novelty": "future target differs from mean cumulative variance but overlaps prior rolling variance-of-variance feature and higher-moment/tail analyses; distinct incremental question is not established",
+      "recommendation": "DEFER; NOT APPROVED FOR PROTOCOL",
+      "sources": [
+        "reports/figures/2026-11-07_10-22-06_xauusd_phase15_3_fair_cutoff/feature_catalog.json (volatility_of_variance_20)",
+        "EDA/Final_Report/Phase16_Research_Synthesis.md (fixed panel/HAR comparison)",
+        "Phase20 target feasibility audit"
+      ],
+      "units": "squared log-return (return^2) scale"
+    },
+    {
+      "baseline": "training-fold prevalence and previous-state persistence; Brier/log score",
+      "candidate_target": "I(RV_{t+1:t+h} > Q_0.75(RV_h training history)); state transitions based only on past rolling RV; origin after close t; endpoint t+h",
+      "falsifier": "no stable calibrated incremental prediction versus prevalence/persistence with threshold fit within training folds",
+      "id": "regime_transition_persistence",
+      "known_limits": [
+        "Phase15.3 already reports training-only regime metrics.",
+        "Thresholded reuse of the current sample is adaptive; episode counts are not an independent ESS.",
+        "No untouched sample to confirm a proposed transition rule."
+      ],
+      "mechanism": "Volatility state persistence may condition the distribution of future variance. Plausible but already explored descriptively.",
+      "novelty": "duplicate of prior training-only regime slices and earlier proposed regime-aware evaluation",
+      "recommendation": "REJECT_AS_DUPLICATE_ON_CURRENT_SAMPLE",
+      "sources": [
+        "reports/figures/2026-11-07_10-22-06_xauusd_phase15_3_fair_cutoff/fold_metrics.json (training_only_regime_metrics)",
+        "docs/CODEX_QUANT_PHASE17_NEW_EVIDENCE_READINESS_GOAL.md",
+        "EDA/Final_Report/Phase17_New_Evidence_Readiness.md"
+      ],
+      "units": "binary state/event"
+    }
+  ],
+  "duplicate_or_ineligible_prior_families": [
+    {
+      "family": "gap/body/range OHLC interactions",
+      "source": "EDA/Final_Report/Phase19_6_Failure_Attribution.md",
+      "status": "closed by Phase19.6 negative continuation; do not resume"
+    },
+    {
+      "family": "generic lagged variance, rolling/multiscale/HAR, EWMA/GARCH persistence",
+      "source": "EDA/Final_Report/Phase16_Research_Synthesis.md",
+      "status": "already evaluated in Phase15.3 / related phases; window/alpha changes are not novelty"
+    },
+    {
+      "family": "XAUUSD-VIX, macro/COT source interactions",
+      "source": "EDA/Final_Report/Phase18_CoJump_Feature_Research.md",
+      "status": "prior pair-screened; PIT/release/session evidence remains insufficient"
+    },
+    {
+      "family": "intraday co-jump",
+      "source": "EDA/Final_Report/Phase18_CoJump_Feature_Research.md",
+      "status": "distinct mechanism but unavailable at date-grain warehouse; no daily proxy substitution"
+    }
+  ],
+  "evidence_vs_conjecture": {
+    "empirically_documented": [
+      "P19.6 prior-family negative result",
+      "Phase15.3 EWMA pooled ranking and uncertainty limits",
+      "date-grain market source and current inventory",
+      "adaptive prior XAUUSD exploration through 2026-11-04"
+    ],
+    "not_empirically_established": [
+      "a profitable/predictive new mechanism",
+      "tail event class balance under a frozen future split",
+      "independent episodes/ESS for proposed threshold targets",
+      "historical PIT/release clocks"
+    ]
+  },
+  "knowledge_sources": [
+    {
+      "finding_type": "descriptive prior EDA: heavy tails, squared-return dependence and changing rolling volatility; not a forecast improvement result",
+      "pages": [
+        13,
+        17,
+        18
+      ],
+      "path": "output/pdf/Complete_EDA_Compendium.pdf"
+    },
+    {
+      "finding_type": "saved literature/data synthesis",
+      "path": "EDA/Final_Report/Phase16_Research_Synthesis.md",
+      "section": "Stylized facts; Phase 15.3 fair-cutoff result; Phase 15 risk-state section"
+    },
+    {
+      "finding_type": "metadata/sample reuse audit",
+      "path": "EDA/Final_Report/Phase17_New_Evidence_Readiness.md",
+      "section": "Decision; Research-question assessment; Candidate source and period inventory"
+    },
+    {
+      "finding_type": "daily-grain source capability",
+      "path": "EDA/Final_Report/Phase18_CoJump_Feature_Research.md",
+      "section": "Decision; warehouse inventory and timing audit"
+    },
+    {
+      "finding_type": "prior-family failure attribution",
+      "path": "EDA/Final_Report/Phase19_6_Failure_Attribution.md",
+      "section": "Findings; Interpretation and limits"
+    },
+    {
+      "finding_type": "prior hypothesis and feature catalog",
+      "path": "EDA/Final_Report/Quant_Feature_Research_Catalog.md",
+      "section": "Candidate family table"
+    }
+  ],
+  "review_conclusion": "No candidate family meets both distinctness and evidence-governance requirements for a future experiment protocol on current evidence."
+}

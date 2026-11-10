@@ -1,0 +1,109 @@
+{
+  "deterministic_empirical_rerun": "not performed; frozen execution budget is one run",
+  "full_repository_tests": {
+    "command": "PYTHONPATH=src ./.venv/bin/python -W error::ResourceWarning -m unittest discover -s tests -q",
+    "elapsed_seconds": 62.115,
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 522,
+    "skipped": 1,
+    "total": 523
+  },
+  "gate_b": {
+    "database": "quant_warehouse",
+    "raw_value_logging": false,
+    "root_snapshot_id": "777:777:",
+    "root_transaction_time_utc": "2026-11-09 03:37:03.923722+00",
+    "status": "PASS",
+    "target_access_before_pass": false,
+    "transaction": "REPEATABLE READ, READ ONLY"
+  },
+  "gate_c": {
+    "features_constructed_after_gate_b": true,
+    "fit_before_gate_c_pass": false,
+    "independent_review": "PASS",
+    "status": "PASS",
+    "targets_constructed_after_gate_b": true
+  },
+  "gate_d": {
+    "empirical_fit_calls": 63,
+    "feature_search": false,
+    "inner_alpha_fits": 54,
+    "models": [
+      "Ridge",
+      "EWMA(0.94)"
+    ],
+    "outer_candidate_refits": 9,
+    "status": "EXECUTED_ONCE"
+  },
+  "gate_e": {
+    "candidate_supported_by_frozen_improvement_gate": false,
+    "independent_recomputation": "exact match",
+    "status": "PASS"
+  },
+  "gate_f": {
+    "empirical_rerun": "not performed; frozen run budget is one",
+    "focused_and_full_test_results": {
+      "phase28_1_contract": {
+        "failed": 0,
+        "passed": 10,
+        "skipped": 0
+      },
+      "phase28_2_synthetic": {
+        "failed": 0,
+        "passed": 4,
+        "skipped": 0
+      },
+      "repository": {
+        "failed": 0,
+        "passed": 522,
+        "skipped": 1,
+        "total": 523
+      }
+    },
+    "git_head_unchanged": true,
+    "independent_review_artifact": "gate_f_independent_review.json",
+    "independent_reviewer": "phase28_2_final_gate_f",
+    "phase21_ledger_sha256_matches_without_sqlite_open": true,
+    "phase24_ledger_absent": true,
+    "post_attestation_all_sizes_and_sha256_match": true,
+    "post_attestation_canonical_self_hash_match": true,
+    "post_attestation_manifest_entry_count": 26,
+    "python_compile_cli_help_and_git_diff_check": "PASS",
+    "report_and_shared_checkpoint_consistent": true,
+    "reviewed_pre_attestation_manifest_sha256": "04d88b6b2f970e773367e364e677c3e1cc0d8cac2725986f4011b4367d447e69",
+    "status": "PASS",
+    "tracked_diff_stat_unchanged": true,
+    "worktree_status_items": 437
+  },
+  "git_diff_check": {
+    "command": "git diff --check",
+    "passed": true
+  },
+  "model_run_count": 1,
+  "phase28_1_contract_tests": {
+    "command": "PYTHONPATH=src ./.venv/bin/python reports/figures/2026-11-09_09-55-25_phase28_1_protocol_reconciliation/test_protocol_contract.py -q",
+    "failed": 0,
+    "passed": 10,
+    "skipped": 0
+  },
+  "project_cli_help": {
+    "command": "PYTHONPATH=src ./.venv/bin/python -m quant.eda.forward_cli --help",
+    "lines": 19,
+    "passed": true,
+    "phase28_2_specific_cli": "none"
+  },
+  "python_compile": {
+    "files": [
+      "model_execution.py",
+      "test_model_execution_synthetic.py"
+    ],
+    "passed": true
+  },
+  "synthetic_execution_tests": {
+    "command": "PYTHONPATH=src ./.venv/bin/python reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/test_model_execution_synthetic.py -v",
+    "failed": 0,
+    "passed": 4,
+    "skipped": 0
+  }
+}

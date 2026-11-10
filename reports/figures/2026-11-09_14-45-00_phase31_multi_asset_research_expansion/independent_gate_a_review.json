@@ -1,0 +1,53 @@
+{
+  "additional_checks": [
+    "Do not infer fold leakage from Phase28.2 split certification to a new asset: each new protocol needs its own exact row key/date boundaries, purge/embargo and warmup check.",
+    "Phase29 post-gate outputs remain quarantined; Phase30 source index excluded them.",
+    "No evidence supports untouched holdout, authenticated PIT, or prospective readiness."
+  ],
+  "candidate_reviews": [
+    {
+      "candidate": "XAGUSD native variance / XAU-XAG",
+      "evidence": [
+        "EDA/Final_Report/Phase23_Comprehensive_MultiAsset_EDA.md:17-21,27-28",
+        "EDA/Final_Report/Phase27_Feature_Readiness.md:9-12",
+        "reports/figures/2026-11-08_19-52-01_phase23_comprehensive_multiasset_eda/xagusd_extreme_event.json"
+      ],
+      "reason": "Jan 29 2026 event unresolved; event sensitivity is not a correction and same-date association lacks clocks.",
+      "status": "BLOCKED"
+    },
+    {
+      "candidate": "strict-prior VIX to ^GSPC variance",
+      "evidence": [
+        "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/protocol.json",
+        "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/alignment_audit.json",
+        "reports/figures/2026-11-09_01-12-39_phase27_feature_readiness/timing_and_alignment_audit.json",
+        "EDA/Final_Report/Phase28_1_Protocol_Reconciliation.md:11-18"
+      ],
+      "reason": "provider/product units, market close/finalization/availability/revision clocks and strict-prior eligible counts missing; only asset-target pairing differs from prior XAU VIX research.",
+      "status": "BLOCKED"
+    },
+    {
+      "candidate": "DXY native cumulative variance",
+      "evidence": [
+        "reports/figures/2026-11-09_14-38-36_phase23_comprehensive_multiasset_eda/warehouse_inventory.json",
+        "reports/figures/2026-11-08_19-52-01_phase23_comprehensive_multiasset_eda/target_feasibility.json",
+        "EDA/Final_Report/Phase23_Comprehensive_MultiAsset_EDA.md:9-11,33-35"
+      ],
+      "reason": "distinct pairing is feasible only as explicitly assumed date-label exploratory design after exact source identity, timing, row-key, fold and purge contract; no full draft/reviewer PASS now.",
+      "status": "CONDITIONAL"
+    },
+    {
+      "candidate": "macro predictors and predictive COT",
+      "evidence": [
+        "reports/figures/2026-11-08_19-52-01_phase23_comprehensive_multiasset_eda/macro_cot_capability.json",
+        "reports/figures/2026-11-08_19-52-01_phase23_comprehensive_multiasset_eda/macro_cot_descriptive_summary.json",
+        "EDA/Final_Report/Phase23_Comprehensive_MultiAsset_EDA.md:29-31"
+      ],
+      "reason": "observation/report dates lack publication/release, timezone, revision/vintage and as-of evidence. Descriptive summaries remain valid within their stated scope.",
+      "status": "BLOCKED"
+    }
+  ],
+  "overall": "NO_PROTOCOL_PASS",
+  "reviewer_conclusion": "Use CONDITIONAL_PROTOCOLS_TIMING_OR_QUALITY_PENDING; do not create draft protocol JSON until source and timing evidence opens all gates and reviewer returns PASS.",
+  "reviewer_role": "Independent skeptical reviewer; did not draft protocols or query PostgreSQL"
+}

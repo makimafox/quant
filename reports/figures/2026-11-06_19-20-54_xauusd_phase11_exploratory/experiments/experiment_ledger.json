@@ -1,0 +1,3436 @@
+{
+  "candidate_attempts": [
+    {
+      "attempt_id": "attempt_001_evo_g1_normalized_momentum_bfcab62b2ef7",
+      "feature_id": "evo_g1_normalized_momentum_bfcab62b2ef7",
+      "generation": 1,
+      "interaction_family": null,
+      "operation": "normalized_momentum",
+      "parent_ids": [],
+      "reasons": [],
+      "specification": {
+        "complexity": 2,
+        "computation_cost_estimate": "O(n * lookback) for rolling windows; O(n) normalized momentum.",
+        "dependency_offsets": [
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "evaluation_permission": "UNVERIFIED_EXPLORATORY_REAL_ONLY; source availability assumed.",
+        "failure_modes": [
+          "Underlying provider bar completion and known_at are unauthenticated.",
+          "Near-zero denominators produce NaN; no forward fill is permitted."
+        ],
+        "feature_id": "evo_g1_normalized_momentum_bfcab62b2ef7",
+        "feature_type": "numeric",
+        "fill_policy": "preserve NaN warmup; no fill; invalid divisions are NaN",
+        "formula": "log(close_t / close_t-5) / sqrt(mean(r_i^2, i=t-19..t)); r_i=log(close_i/close_i-1)",
+        "generation": 1,
+        "horizon_applicability": [
+          1,
+          5,
+          20
+        ],
+        "known_at_rule": "maximum known_at of every transitive dependency; require <= decision_time",
+        "known_at_status": "ASSUMED",
+        "lag": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 20,
+        "minimum_observations": 21,
+        "name": "evo_g1_normalized_momentum_bfcab62b2ef7",
+        "operation": "normalized_momentum",
+        "parameters": {
+          "epsilon": 1e-12,
+          "momentum_horizon": 5,
+          "volatility_window": 20
+        },
+        "parent_ids": [],
+        "pit_status": "UNVERIFIED_SOURCE_AVAILABILITY",
+        "rationale": "Normalize directional return by trailing realized volatility; source: Phase11 H1 and docs/01_EDA_AND_STATISTICS.md W1-W3.",
+        "research_only": true,
+        "semantic_version": "0.1.0",
+        "source_columns": [
+          "close"
+        ],
+        "units": "dimensionless"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "attempt_id": "attempt_002_evo_g1_normalized_momentum_92eaa534691a",
+      "feature_id": "evo_g1_normalized_momentum_92eaa534691a",
+      "generation": 1,
+      "interaction_family": null,
+      "operation": "normalized_momentum",
+      "parent_ids": [],
+      "reasons": [],
+      "specification": {
+        "complexity": 2,
+        "computation_cost_estimate": "O(n * lookback) for rolling windows; O(n) normalized momentum.",
+        "dependency_offsets": [
+          -40,
+          -39,
+          -38,
+          -37,
+          -36,
+          -35,
+          -34,
+          -33,
+          -32,
+          -31,
+          -30,
+          -29,
+          -28,
+          -27,
+          -26,
+          -25,
+          -24,
+          -23,
+          -22,
+          -21,
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "evaluation_permission": "UNVERIFIED_EXPLORATORY_REAL_ONLY; source availability assumed.",
+        "failure_modes": [
+          "Underlying provider bar completion and known_at are unauthenticated.",
+          "Near-zero denominators produce NaN; no forward fill is permitted."
+        ],
+        "feature_id": "evo_g1_normalized_momentum_92eaa534691a",
+        "feature_type": "numeric",
+        "fill_policy": "preserve NaN warmup; no fill; invalid divisions are NaN",
+        "formula": "log(close_t / close_t-10) / sqrt(mean(r_i^2, i=t-39..t)); r_i=log(close_i/close_i-1)",
+        "generation": 1,
+        "horizon_applicability": [
+          1,
+          5,
+          20
+        ],
+        "known_at_rule": "maximum known_at of every transitive dependency; require <= decision_time",
+        "known_at_status": "ASSUMED",
+        "lag": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 40,
+        "minimum_observations": 41,
+        "name": "evo_g1_normalized_momentum_92eaa534691a",
+        "operation": "normalized_momentum",
+        "parameters": {
+          "epsilon": 1e-12,
+          "momentum_horizon": 10,
+          "volatility_window": 40
+        },
+        "parent_ids": [],
+        "pit_status": "UNVERIFIED_SOURCE_AVAILABILITY",
+        "rationale": "Normalize directional return by trailing realized volatility; source: Phase11 H1 and docs/01_EDA_AND_STATISTICS.md W1-W3.",
+        "research_only": true,
+        "semantic_version": "0.1.0",
+        "source_columns": [
+          "close"
+        ],
+        "units": "dimensionless"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "attempt_id": "attempt_003_evo_g1_normalized_momentum_76e143d640ba",
+      "feature_id": "evo_g1_normalized_momentum_76e143d640ba",
+      "generation": 1,
+      "interaction_family": null,
+      "operation": "normalized_momentum",
+      "parent_ids": [],
+      "reasons": [],
+      "specification": {
+        "complexity": 2,
+        "computation_cost_estimate": "O(n * lookback) for rolling windows; O(n) normalized momentum.",
+        "dependency_offsets": [
+          -60,
+          -59,
+          -58,
+          -57,
+          -56,
+          -55,
+          -54,
+          -53,
+          -52,
+          -51,
+          -50,
+          -49,
+          -48,
+          -47,
+          -46,
+          -45,
+          -44,
+          -43,
+          -42,
+          -41,
+          -40,
+          -39,
+          -38,
+          -37,
+          -36,
+          -35,
+          -34,
+          -33,
+          -32,
+          -31,
+          -30,
+          -29,
+          -28,
+          -27,
+          -26,
+          -25,
+          -24,
+          -23,
+          -22,
+          -21,
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "evaluation_permission": "UNVERIFIED_EXPLORATORY_REAL_ONLY; source availability assumed.",
+        "failure_modes": [
+          "Underlying provider bar completion and known_at are unauthenticated.",
+          "Near-zero denominators produce NaN; no forward fill is permitted."
+        ],
+        "feature_id": "evo_g1_normalized_momentum_76e143d640ba",
+        "feature_type": "numeric",
+        "fill_policy": "preserve NaN warmup; no fill; invalid divisions are NaN",
+        "formula": "log(close_t / close_t-20) / sqrt(mean(r_i^2, i=t-59..t)); r_i=log(close_i/close_i-1)",
+        "generation": 1,
+        "horizon_applicability": [
+          1,
+          5,
+          20
+        ],
+        "known_at_rule": "maximum known_at of every transitive dependency; require <= decision_time",
+        "known_at_status": "ASSUMED",
+        "lag": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 60,
+        "minimum_observations": 61,
+        "name": "evo_g1_normalized_momentum_76e143d640ba",
+        "operation": "normalized_momentum",
+        "parameters": {
+          "epsilon": 1e-12,
+          "momentum_horizon": 20,
+          "volatility_window": 60
+        },
+        "parent_ids": [],
+        "pit_status": "UNVERIFIED_SOURCE_AVAILABILITY",
+        "rationale": "Normalize directional return by trailing realized volatility; source: Phase11 H1 and docs/01_EDA_AND_STATISTICS.md W1-W3.",
+        "research_only": true,
+        "semantic_version": "0.1.0",
+        "source_columns": [
+          "close"
+        ],
+        "units": "dimensionless"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "attempt_id": "attempt_004_evo_g1_robust_shock_db8e7eec3491",
+      "feature_id": "evo_g1_robust_shock_db8e7eec3491",
+      "generation": 1,
+      "interaction_family": null,
+      "operation": "robust_shock",
+      "parent_ids": [
+        "log_return_1"
+      ],
+      "reasons": [],
+      "specification": {
+        "complexity": 3,
+        "computation_cost_estimate": "O(n * lookback) for rolling windows; O(n) normalized momentum.",
+        "dependency_offsets": [
+          -21,
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "evaluation_permission": "UNVERIFIED_EXPLORATORY_REAL_ONLY; source availability assumed.",
+        "failure_modes": [
+          "Underlying provider bar completion and known_at are unauthenticated.",
+          "Near-zero denominators produce NaN; no forward fill is permitted."
+        ],
+        "feature_id": "evo_g1_robust_shock_db8e7eec3491",
+        "feature_type": "numeric",
+        "fill_policy": "preserve NaN warmup; no fill; invalid divisions are NaN",
+        "formula": "(r_t - median(r[t-20:t])) / (1.4826 * MAD(r[t-20:t]))",
+        "generation": 1,
+        "horizon_applicability": [
+          1,
+          5,
+          20
+        ],
+        "known_at_rule": "maximum known_at of every transitive dependency; require <= decision_time",
+        "known_at_status": "ASSUMED",
+        "lag": 0,
+        "lineage": [
+          "log_return_1",
+          "close"
+        ],
+        "lookback": 21,
+        "minimum_observations": 22,
+        "name": "evo_g1_robust_shock_db8e7eec3491",
+        "operation": "robust_shock",
+        "parameters": {
+          "window": 20
+        },
+        "parent_ids": [
+          "log_return_1"
+        ],
+        "pit_status": "UNVERIFIED_SOURCE_AVAILABILITY",
+        "rationale": "Compare the current return with prior-window median/MAD to reduce scale sensitivity without winsorizing labels; source: Compendium pp.13-18.",
+        "research_only": true,
+        "semantic_version": "0.1.0",
+        "source_columns": [
+          "close"
+        ],
+        "units": "dimensionless"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "attempt_id": "attempt_005_evo_g1_robust_shock_1b51f8d59431",
+      "feature_id": "evo_g1_robust_shock_1b51f8d59431",
+      "generation": 1,
+      "interaction_family": null,
+      "operation": "robust_shock",
+      "parent_ids": [
+        "log_return_1"
+      ],
+      "reasons": [],
+      "specification": {
+        "complexity": 3,
+        "computation_cost_estimate": "O(n * lookback) for rolling windows; O(n) normalized momentum.",
+        "dependency_offsets": [
+          -41,
+          -40,
+          -39,
+          -38,
+          -37,
+          -36,
+          -35,
+          -34,
+          -33,
+          -32,
+          -31,
+          -30,
+          -29,
+          -28,
+          -27,
+          -26,
+          -25,
+          -24,
+          -23,
+          -22,
+          -21,
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "evaluation_permission": "UNVERIFIED_EXPLORATORY_REAL_ONLY; source availability assumed.",
+        "failure_modes": [
+          "Underlying provider bar completion and known_at are unauthenticated.",
+          "Near-zero denominators produce NaN; no forward fill is permitted."
+        ],
+        "feature_id": "evo_g1_robust_shock_1b51f8d59431",
+        "feature_type": "numeric",
+        "fill_policy": "preserve NaN warmup; no fill; invalid divisions are NaN",
+        "formula": "(r_t - median(r[t-40:t])) / (1.4826 * MAD(r[t-40:t]))",
+        "generation": 1,
+        "horizon_applicability": [
+          1,
+          5,
+          20
+        ],
+        "known_at_rule": "maximum known_at of every transitive dependency; require <= decision_time",
+        "known_at_status": "ASSUMED",
+        "lag": 0,
+        "lineage": [
+          "log_return_1",
+          "close"
+        ],
+        "lookback": 41,
+        "minimum_observations": 42,
+        "name": "evo_g1_robust_shock_1b51f8d59431",
+        "operation": "robust_shock",
+        "parameters": {
+          "window": 40
+        },
+        "parent_ids": [
+          "log_return_1"
+        ],
+        "pit_status": "UNVERIFIED_SOURCE_AVAILABILITY",
+        "rationale": "Compare the current return with prior-window median/MAD to reduce scale sensitivity without winsorizing labels; source: Compendium pp.13-18.",
+        "research_only": true,
+        "semantic_version": "0.1.0",
+        "source_columns": [
+          "close"
+        ],
+        "units": "dimensionless"
+      },
+      "status": "PROPOSED"
+    },
+    {
+      "attempt_id": "attempt_006_evo_g1_robust_shock_3e6653e38458",
+      "feature_id": "evo_g1_robust_shock_3e6653e38458",
+      "generation": 1,
+      "interaction_family": null,
+      "operation": "robust_shock",
+      "parent_ids": [
+        "log_return_1"
+      ],
+      "reasons": [],
+      "specification": {
+        "complexity": 3,
+        "computation_cost_estimate": "O(n * lookback) for rolling windows; O(n) normalized momentum.",
+        "dependency_offsets": [
+          -61,
+          -60,
+          -59,
+          -58,
+          -57,
+          -56,
+          -55,
+          -54,
+          -53,
+          -52,
+          -51,
+          -50,
+          -49,
+          -48,
+          -47,
+          -46,
+          -45,
+          -44,
+          -43,
+          -42,
+          -41,
+          -40,
+          -39,
+          -38,
+          -37,
+          -36,
+          -35,
+          -34,
+          -33,
+          -32,
+          -31,
+          -30,
+          -29,
+          -28,
+          -27,
+          -26,
+          -25,
+          -24,
+          -23,
+          -22,
+          -21,
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "evaluation_permission": "UNVERIFIED_EXPLORATORY_REAL_ONLY; source availability assumed.",
+        "failure_modes": [
+          "Underlying provider bar completion and known_at are unauthenticated.",
+          "Near-zero denominators produce NaN; no forward fill is permitted."
+        ],
+        "feature_id": "evo_g1_robust_shock_3e6653e38458",
+        "feature_type": "numeric",
+        "fill_policy": "preserve NaN warmup; no fill; invalid divisions are NaN",
+        "formula": "(r_t - median(r[t-60:t])) / (1.4826 * MAD(r[t-60:t]))",
+        "generation": 1,
+        "horizon_applicability": [
+          1,
+          5,
+          20
+        ],
+        "known_at_rule": "maximum known_at of every transitive dependency; require <= decision_time",
+        "known_at_status": "ASSUMED",
+        "lag": 0,
+        "lineage": [
+          "log_return_1",
+          "close"
+        ],
+        "lookback": 61,
+        "minimum_observations": 62,
+        "name": "evo_g1_robust_shock_3e6653e38458",
+        "operation": "robust_shock",
+        "parameters": {
+          "window": 60
+        },
+        "parent_ids": [
+          "log_return_1"
+        ],
+        "pit_status": "UNVERIFIED_SOURCE_AVAILABILITY",
+        "rationale": "Compare the current return with prior-window median/MAD to reduce scale sensitivity without winsorizing labels; source: Compendium pp.13-18.",
+        "research_only": true,
+        "semantic_version": "0.1.0",
+        "source_columns": [
+          "close"
+        ],
+        "units": "dimensionless"
+      },
+      "status": "PROPOSED"
+    }
+  ],
+  "candidate_horizon_trials": [
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_normalized_momentum_bfcab62b2ef7",
+      "horizon": 1,
+      "hypothesis_id": "candidate:evo_g1_normalized_momentum_bfcab62b2ef7:h1",
+      "result": {
+        "decision": "REJECTED",
+        "fold_metrics": [],
+        "holm_adjusted_p": 1.0,
+        "p_value": 1.0,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5298342541436464,
+            "mae": 0.006384705511662247,
+            "n": 1810,
+            "rmse": 0.008789994637297507
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4950276243093923,
+            "mae": 0.006711107342528813,
+            "n": 1810,
+            "rmse": 0.00908818036669329
+          },
+          "persistence": {
+            "directional_accuracy": 0.47513812154696133,
+            "mae": 0.009417048309413995,
+            "n": 1810,
+            "rmse": 0.01232859723236095
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.006394086920326003,
+            "n": 1810,
+            "rmse": 0.008797334663548456
+          }
+        },
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.06766883432771809,
+              "downside_semivolatility_20": -0.3335403499255848,
+              "drawdown_20": 0.6666654025501666,
+              "log_return_1": 0.4859018066424692,
+              "log_return_5": 0.9946369551593356,
+              "momentum_20": 0.44316090031436584,
+              "realized_volatility_20": 0.030007387605478334,
+              "return_autocorrelation_1_60": 0.058159723592523305,
+              "return_excess_kurtosis_60": 0.11096688991066891,
+              "return_skew_60": -0.09091615363883972,
+              "return_zscore_20": 0.37777094601553435,
+              "sma_gap_20": 0.7479751734342974,
+              "variance_ratio_5_60": 0.03462032100899194,
+              "volatility_regime_ratio_20_60": 0.0522447405889595
+            },
+            "max_abs_correlation": 0.9946369551593356,
+            "max_abs_correlation_feature": "log_return_5",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.11059243297920765,
+              "downside_semivolatility_20": -0.37529522692559797,
+              "drawdown_20": 0.6744258439354477,
+              "log_return_1": 0.4399827709797581,
+              "log_return_5": 0.943783805247857,
+              "momentum_20": 0.5341210601841234,
+              "realized_volatility_20": -0.03661555434510828,
+              "return_autocorrelation_1_60": 0.0946058962382353,
+              "return_excess_kurtosis_60": -0.005225643097129061,
+              "return_skew_60": 0.14093395380627396,
+              "return_zscore_20": 0.34810506017572745,
+              "sma_gap_20": 0.7611518349587618,
+              "variance_ratio_5_60": 0.10672832121495487,
+              "volatility_regime_ratio_20_60": 0.04528308852320659
+            },
+            "max_abs_correlation": 0.943783805247857,
+            "max_abs_correlation_feature": "log_return_5",
+            "redundant": false
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.05274739843743868,
+              "downside_semivolatility_20": -0.2845942077578434,
+              "drawdown_20": 0.6112420737134233,
+              "log_return_1": 0.41723478698105376,
+              "log_return_5": 0.9331829501381664,
+              "momentum_20": 0.5059157335442457,
+              "realized_volatility_20": -0.055822492089595235,
+              "return_autocorrelation_1_60": 0.03756637202305125,
+              "return_excess_kurtosis_60": -0.08810068602271967,
+              "return_skew_60": 0.1590376762059686,
+              "return_zscore_20": 0.3462213523321745,
+              "sma_gap_20": 0.7465708909149371,
+              "variance_ratio_5_60": 0.06311701982197457,
+              "volatility_regime_ratio_20_60": 0.0008254489327982216
+            },
+            "max_abs_correlation": 0.9331829501381664,
+            "max_abs_correlation_feature": "log_return_5",
+            "redundant": false
+          }
+        ],
+        "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+      },
+      "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_normalized_momentum_92eaa534691a",
+      "horizon": 1,
+      "hypothesis_id": "candidate:evo_g1_normalized_momentum_92eaa534691a:h1",
+      "result": {
+        "block_length": 13,
+        "candidate_gates": {
+          "at_least_1pct_better_than_parent_ridge": false,
+          "at_least_1pct_better_than_strongest_frozen_comparator": false,
+          "holm_adjusted_p_below_0_05": false,
+          "paired_block_interval_excludes_zero_vs_parent_and_best_baseline": false,
+          "positive_loss_improvement_in_at_least_2_of_3_folds": false
+        },
+        "candidate_metrics": {
+          "directional_accuracy": 0.5082872928176796,
+          "mae": 0.006711158930446391,
+          "n": 1810,
+          "rmse": 0.009097212356459414
+        },
+        "comparisons": {
+          "historical_mean": {
+            "block_length": 13,
+            "lower_95": -0.00042354354821922356,
+            "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+            "positive_values_favor_candidate": true,
+            "replicates": 1000,
+            "seed": 16819,
+            "status": "COMPLETED",
+            "two_sided_p": 0.000999000999000999,
+            "upper_95": -0.0001976930989058371
+          },
+          "parent_ridge": {
+            "block_length": 13,
+            "lower_95": -5.872694894764434e-05,
+            "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+            "positive_values_favor_candidate": true,
+            "replicates": 1000,
+            "seed": 16821,
+            "status": "COMPLETED",
+            "two_sided_p": 0.752,
+            "upper_95": 4.357599163161559e-05
+          },
+          "persistence": {
+            "block_length": 13,
+            "lower_95": 0.0028558575877080036,
+            "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+            "positive_values_favor_candidate": true,
+            "replicates": 1000,
+            "seed": 16820,
+            "status": "COMPLETED",
+            "two_sided_p": 0.000999000999000999,
+            "upper_95": 0.003644244825580906
+          },
+          "zero_return": {
+            "block_length": 13,
+            "lower_95": -0.00042823166692081,
+            "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+            "positive_values_favor_candidate": true,
+            "replicates": 1000,
+            "seed": 16818,
+            "status": "COMPLETED",
+            "two_sided_p": 0.000999000999000999,
+            "upper_95": -0.00018782455169347707
+          }
+        },
+        "decision": "INCONCLUSIVE",
+        "fold_metrics": [
+          {
+            "candidate": {
+              "directional_accuracy": 0.5182119205298014,
+              "mae": 0.005875761635508972,
+              "n": 604,
+              "rmse": 0.007991211964288293
+            },
+            "feature_coverage": 1.0,
+            "feature_ic": {
+              "interpretation": "descriptive development-fold statistic; no inferential claim",
+              "n": 604,
+              "pearson_ic": -0.022103623151832036,
+              "rank_ic": -0.022511546040799232
+            },
+            "fold": 1,
+            "n": 604,
+            "parent_ridge": {
+              "directional_accuracy": 0.5132450331125827,
+              "mae": 0.005893705828397217,
+              "n": 604,
+              "rmse": 0.008003607794585322
+            },
+            "selected_alpha": 10.0
+          },
+          {
+            "candidate": {
+              "directional_accuracy": 0.4892205638474295,
+              "mae": 0.007447672049180491,
+              "n": 603,
+              "rmse": 0.01019470360435786
+            },
+            "feature_coverage": 1.0,
+            "feature_ic": {
+              "interpretation": "descriptive development-fold statistic; no inferential claim",
+              "n": 603,
+              "pearson_ic": -0.03218325483196198,
+              "rank_ic": -0.004865279989351607
+            },
+            "fold": 2,
+            "n": 603,
+            "parent_ridge": {
+              "directional_accuracy": 0.46102819237147596,
+              "mae": 0.007434759564170773,
+              "n": 603,
+              "rmse": 0.010168558513776764
+            },
+            "selected_alpha": 10.0
+          },
+          {
+            "candidate": {
+              "directional_accuracy": 0.5174129353233831,
+              "mae": 0.0068114285084655245,
+              "n": 603,
+              "rmse": 0.008973166146639839
+            },
+            "feature_coverage": 1.0,
+            "feature_ic": {
+              "interpretation": "descriptive development-fold statistic; no inferential claim",
+              "n": 603,
+              "pearson_ic": -0.0029900919466289214,
+              "rank_ic": -0.01188629031472415
+            },
+            "fold": 3,
+            "n": 603,
+            "parent_ridge": {
+              "directional_accuracy": 0.5107794361525705,
+              "mae": 0.006806212193084999,
+              "n": 603,
+              "rmse": 0.008964289649525206
+            },
+            "selected_alpha": 10.0
+          }
+        ],
+        "holm_adjusted_p": 1.0,
+        "holm_family_pending": true,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5298342541436464,
+            "mae": 0.006384705511662247,
+            "n": 1810,
+            "rmse": 0.008789994637297507
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4950276243093923,
+            "mae": 0.006711107342528813,
+            "n": 1810,
+            "rmse": 0.00908818036669329
+          },
+          "persistence": {
+            "directional_accuracy": 0.47513812154696133,
+            "mae": 0.009417048309413995,
+            "n": 1810,
+            "rmse": 0.01232859723236095
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.006394086920326003,
+            "n": 1810,
+            "rmse": 0.008797334663548456
+          }
+        },
+        "pooled_metrics": {
+          "candidate": {
+            "directional_accuracy": 0.5082872928176796,
+            "mae": 0.006711158930446391,
+            "n": 1810,
+            "rmse": 0.009097212356459414
+          },
+          "historical_mean": {
+            "directional_accuracy": 0.5298342541436464,
+            "mae": 0.006384705511662247,
+            "n": 1810,
+            "rmse": 0.008789994637297507
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4950276243093923,
+            "mae": 0.006711107342528813,
+            "n": 1810,
+            "rmse": 0.00908818036669329
+          },
+          "persistence": {
+            "directional_accuracy": 0.47513812154696133,
+            "mae": 0.009417048309413995,
+            "n": 1810,
+            "rmse": 0.01232859723236095
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.006394086920326003,
+            "n": 1810,
+            "rmse": 0.008797334663548456
+          }
+        },
+        "raw_p_value": 0.752,
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.019064118250122712,
+              "downside_semivolatility_20": -0.4612194101861659,
+              "drawdown_20": 0.8729353481174701,
+              "log_return_1": 0.2716683562553221,
+              "log_return_5": 0.735489605833274,
+              "momentum_20": 0.6413412658065735,
+              "realized_volatility_20": 0.07845528872075548,
+              "return_autocorrelation_1_60": 0.00923793341909651,
+              "return_excess_kurtosis_60": 0.16807463539251133,
+              "return_skew_60": -0.18572939774930167,
+              "return_zscore_20": 0.11142465871542688,
+              "sma_gap_20": 0.9292682868741996,
+              "variance_ratio_5_60": -0.005567915874787288,
+              "volatility_regime_ratio_20_60": 0.08142799140431053
+            },
+            "max_abs_correlation": 0.9292682868741996,
+            "max_abs_correlation_feature": "sma_gap_20",
+            "redundant": false
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.06926166152297647,
+              "downside_semivolatility_20": -0.41878403315206497,
+              "drawdown_20": 0.7525407356366451,
+              "log_return_1": 0.29653840805450454,
+              "log_return_5": 0.6623483643804554,
+              "momentum_20": 0.7016625824788166,
+              "realized_volatility_20": 0.03642982443031854,
+              "return_autocorrelation_1_60": 0.16251727238182098,
+              "return_excess_kurtosis_60": 0.020909824128571144,
+              "return_skew_60": 0.18028718124786725,
+              "return_zscore_20": 0.153730264686857,
+              "sma_gap_20": 0.891316714500611,
+              "variance_ratio_5_60": 0.15407328201747034,
+              "volatility_regime_ratio_20_60": 0.11515729962150546
+            },
+            "max_abs_correlation": 0.891316714500611,
+            "max_abs_correlation_feature": "sma_gap_20",
+            "redundant": false
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.0692907529202558,
+              "downside_semivolatility_20": -0.37483347147047985,
+              "drawdown_20": 0.7127016433762863,
+              "log_return_1": 0.2874300526720624,
+              "log_return_5": 0.6381195796815475,
+              "momentum_20": 0.686667482666454,
+              "realized_volatility_20": -0.0675190917155947,
+              "return_autocorrelation_1_60": 0.057906367795599,
+              "return_excess_kurtosis_60": -0.09842794588091293,
+              "return_skew_60": 0.20608421379389513,
+              "return_zscore_20": 0.1615257960525042,
+              "sma_gap_20": 0.880102754200007,
+              "variance_ratio_5_60": 0.09573108891239042,
+              "volatility_regime_ratio_20_60": 0.023907204064843916
+            },
+            "max_abs_correlation": 0.880102754200007,
+            "max_abs_correlation_feature": "sma_gap_20",
+            "redundant": false
+          }
+        ],
+        "status": "SCORED",
+        "strongest_simple_baseline": "historical_mean"
+      },
+      "status": "SCORED"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_normalized_momentum_76e143d640ba",
+      "horizon": 1,
+      "hypothesis_id": "candidate:evo_g1_normalized_momentum_76e143d640ba:h1",
+      "result": {
+        "decision": "REJECTED",
+        "fold_metrics": [],
+        "holm_adjusted_p": 1.0,
+        "p_value": 1.0,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5298342541436464,
+            "mae": 0.006384705511662247,
+            "n": 1810,
+            "rmse": 0.008789994637297507
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4950276243093923,
+            "mae": 0.006711107342528813,
+            "n": 1810,
+            "rmse": 0.00908818036669329
+          },
+          "persistence": {
+            "directional_accuracy": 0.47513812154696133,
+            "mae": 0.009417048309413995,
+            "n": 1810,
+            "rmse": 0.01232859723236095
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.006394086920326003,
+            "n": 1810,
+            "rmse": 0.008797334663548456
+          }
+        },
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.20067809125076563,
+              "downside_semivolatility_20": -0.8643164945767937,
+              "drawdown_20": 0.8068450067691452,
+              "log_return_1": 0.17011261599462865,
+              "log_return_5": 0.43072226820018866,
+              "momentum_20": 0.9986936164775494,
+              "realized_volatility_20": -0.09444949431273364,
+              "return_autocorrelation_1_60": 0.023826080131974386,
+              "return_excess_kurtosis_60": 0.19007330996622118,
+              "return_skew_60": -0.30987507832946065,
+              "return_zscore_20": -0.0649329917932827,
+              "sma_gap_20": 0.8160270234110738,
+              "variance_ratio_5_60": -0.11524799233364515,
+              "volatility_regime_ratio_20_60": 0.004760755740568013
+            },
+            "max_abs_correlation": 0.9986936164775494,
+            "max_abs_correlation_feature": "momentum_20",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.023634569209516433,
+              "downside_semivolatility_20": -0.5039670912944592,
+              "drawdown_20": 0.7133136579229116,
+              "log_return_1": 0.23703454150452,
+              "log_return_5": 0.5157571624893865,
+              "momentum_20": 0.9827753373202375,
+              "realized_volatility_20": 0.15230719587963215,
+              "return_autocorrelation_1_60": 0.2035713731316865,
+              "return_excess_kurtosis_60": 0.017161328961143064,
+              "return_skew_60": 0.24772703497392312,
+              "return_zscore_20": 0.027798052738573376,
+              "sma_gap_20": 0.8411608063548822,
+              "variance_ratio_5_60": 0.18406917940877018,
+              "volatility_regime_ratio_20_60": 0.21066438133197635
+            },
+            "max_abs_correlation": 0.9827753373202375,
+            "max_abs_correlation_feature": "momentum_20",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.07299702472202972,
+              "downside_semivolatility_20": -0.45546049907586555,
+              "drawdown_20": 0.6809025725238894,
+              "log_return_1": 0.21144550763338504,
+              "log_return_5": 0.48661697366286943,
+              "momentum_20": 0.9608893944719322,
+              "realized_volatility_20": -0.03601982344407276,
+              "return_autocorrelation_1_60": 0.05365304724085169,
+              "return_excess_kurtosis_60": -0.08695948359143753,
+              "return_skew_60": 0.23745721339417564,
+              "return_zscore_20": 0.024188654555433068,
+              "sma_gap_20": 0.8265643160238553,
+              "variance_ratio_5_60": 0.07836868461192617,
+              "volatility_regime_ratio_20_60": 0.07266281224381876
+            },
+            "max_abs_correlation": 0.9608893944719322,
+            "max_abs_correlation_feature": "momentum_20",
+            "redundant": true
+          }
+        ],
+        "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+      },
+      "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_robust_shock_db8e7eec3491",
+      "horizon": 1,
+      "hypothesis_id": "candidate:evo_g1_robust_shock_db8e7eec3491:h1",
+      "result": {
+        "decision": "REJECTED",
+        "fold_metrics": [],
+        "holm_adjusted_p": 1.0,
+        "p_value": 1.0,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5298342541436464,
+            "mae": 0.006384705511662247,
+            "n": 1810,
+            "rmse": 0.008789994637297507
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4950276243093923,
+            "mae": 0.006711107342528813,
+            "n": 1810,
+            "rmse": 0.00908818036669329
+          },
+          "persistence": {
+            "directional_accuracy": 0.47513812154696133,
+            "mae": 0.009417048309413995,
+            "n": 1810,
+            "rmse": 0.01232859723236095
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.006394086920326003,
+            "n": 1810,
+            "rmse": 0.008797334663548456
+          }
+        },
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.042626586809186115,
+              "downside_semivolatility_20": -0.012207117668261401,
+              "drawdown_20": 0.15886239661501544,
+              "log_return_1": 0.9481725187565264,
+              "log_return_5": 0.3902616757121971,
+              "momentum_20": 0.005473452093219032,
+              "realized_volatility_20": 0.02200888383197144,
+              "return_autocorrelation_1_60": -0.010185714961644577,
+              "return_excess_kurtosis_60": 0.0382789038020454,
+              "return_skew_60": 0.047043273808037356,
+              "return_zscore_20": 0.9628704291823611,
+              "sma_gap_20": 0.20245240765577885,
+              "variance_ratio_5_60": 0.016635595485127778,
+              "volatility_regime_ratio_20_60": 0.05009141942023533
+            },
+            "max_abs_correlation": 0.9628704291823611,
+            "max_abs_correlation_feature": "return_zscore_20",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.07893480259253957,
+              "downside_semivolatility_20": -0.15260736564405808,
+              "drawdown_20": 0.2839437961636517,
+              "log_return_1": 0.9324663842685941,
+              "log_return_5": 0.3765298383042675,
+              "momentum_20": 0.11537788655861661,
+              "realized_volatility_20": -0.07190483472999323,
+              "return_autocorrelation_1_60": -0.005205173023719688,
+              "return_excess_kurtosis_60": -0.0008004970585158831,
+              "return_skew_60": 0.07563556883423692,
+              "return_zscore_20": 0.9601417790456258,
+              "sma_gap_20": 0.2845559777942344,
+              "variance_ratio_5_60": -0.0020528263177424636,
+              "volatility_regime_ratio_20_60": -0.026825794513629247
+            },
+            "max_abs_correlation": 0.9601417790456258,
+            "max_abs_correlation_feature": "return_zscore_20",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.031044902019594273,
+              "downside_semivolatility_20": -0.09415532658154079,
+              "drawdown_20": 0.23917851059589548,
+              "log_return_1": 0.9163043692791425,
+              "log_return_5": 0.36025987145929356,
+              "momentum_20": 0.0905301929828302,
+              "realized_volatility_20": -0.04108159346614876,
+              "return_autocorrelation_1_60": 0.00571488217594798,
+              "return_excess_kurtosis_60": -0.04337030961535986,
+              "return_skew_60": 0.07416130732273776,
+              "return_zscore_20": 0.9565747318367729,
+              "sma_gap_20": 0.2692969308031188,
+              "variance_ratio_5_60": 0.02157791485107982,
+              "volatility_regime_ratio_20_60": -0.011063331717133099
+            },
+            "max_abs_correlation": 0.9565747318367729,
+            "max_abs_correlation_feature": "return_zscore_20",
+            "redundant": true
+          }
+        ],
+        "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+      },
+      "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_robust_shock_1b51f8d59431",
+      "horizon": 1,
+      "hypothesis_id": "candidate:evo_g1_robust_shock_1b51f8d59431:h1",
+      "result": {
+        "decision": "REJECTED",
+        "fold_metrics": [],
+        "holm_adjusted_p": 1.0,
+        "p_value": 1.0,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5298342541436464,
+            "mae": 0.006384705511662247,
+            "n": 1810,
+            "rmse": 0.008789994637297507
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4950276243093923,
+            "mae": 0.006711107342528813,
+            "n": 1810,
+            "rmse": 0.00908818036669329
+          },
+          "persistence": {
+            "directional_accuracy": 0.47513812154696133,
+            "mae": 0.009417048309413995,
+            "n": 1810,
+            "rmse": 0.01232859723236095
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.006394086920326003,
+            "n": 1810,
+            "rmse": 0.008797334663548456
+          }
+        },
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.07355246494531649,
+              "downside_semivolatility_20": -0.1119127947776973,
+              "drawdown_20": 0.2571453901411866,
+              "log_return_1": 0.9684656547265152,
+              "log_return_5": 0.4477306968768013,
+              "momentum_20": 0.11181374001316319,
+              "realized_volatility_20": -0.0323262025855075,
+              "return_autocorrelation_1_60": -0.03544880036422681,
+              "return_excess_kurtosis_60": 0.1182694180564362,
+              "return_skew_60": 0.07758657345130236,
+              "return_zscore_20": 0.9512783288860487,
+              "sma_gap_20": 0.29664245855917704,
+              "variance_ratio_5_60": 0.025478514526101136,
+              "volatility_regime_ratio_20_60": 0.011437908411912796
+            },
+            "max_abs_correlation": 0.9684656547265152,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.1017526855496041,
+              "downside_semivolatility_20": -0.22707230215038346,
+              "drawdown_20": 0.36383448029911475,
+              "log_return_1": 0.9666045799283112,
+              "log_return_5": 0.4358666093715406,
+              "momentum_20": 0.2010781125277323,
+              "realized_volatility_20": -0.09837881293231905,
+              "return_autocorrelation_1_60": -0.024575173428727632,
+              "return_excess_kurtosis_60": 0.0014607380998207914,
+              "return_skew_60": 0.10950643992945336,
+              "return_zscore_20": 0.9405927085853263,
+              "sma_gap_20": 0.36261986947719976,
+              "variance_ratio_5_60": -0.00364820951289538,
+              "volatility_regime_ratio_20_60": -0.037741040698405344
+            },
+            "max_abs_correlation": 0.9666045799283112,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.034357195910984004,
+              "downside_semivolatility_20": -0.14829334209178285,
+              "drawdown_20": 0.3071126806068093,
+              "log_return_1": 0.9547039577601789,
+              "log_return_5": 0.40034961165859717,
+              "momentum_20": 0.1615642782983206,
+              "realized_volatility_20": -0.06792096387467213,
+              "return_autocorrelation_1_60": 0.0016551897541879422,
+              "return_excess_kurtosis_60": -0.05677768481935412,
+              "return_skew_60": 0.09922054902395908,
+              "return_zscore_20": 0.9367110849714717,
+              "sma_gap_20": 0.3304372203740645,
+              "variance_ratio_5_60": 0.026228004892824675,
+              "volatility_regime_ratio_20_60": -0.040050106876974606
+            },
+            "max_abs_correlation": 0.9547039577601789,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          }
+        ],
+        "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+      },
+      "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_robust_shock_3e6653e38458",
+      "horizon": 1,
+      "hypothesis_id": "candidate:evo_g1_robust_shock_3e6653e38458:h1",
+      "result": {
+        "decision": "REJECTED",
+        "fold_metrics": [],
+        "holm_adjusted_p": 1.0,
+        "p_value": 1.0,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5298342541436464,
+            "mae": 0.006384705511662247,
+            "n": 1810,
+            "rmse": 0.008789994637297507
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4950276243093923,
+            "mae": 0.006711107342528813,
+            "n": 1810,
+            "rmse": 0.00908818036669329
+          },
+          "persistence": {
+            "directional_accuracy": 0.47513812154696133,
+            "mae": 0.009417048309413995,
+            "n": 1810,
+            "rmse": 0.01232859723236095
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.006394086920326003,
+            "n": 1810,
+            "rmse": 0.008797334663548456
+          }
+        },
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.08908858414382632,
+              "downside_semivolatility_20": -0.12873521583017694,
+              "drawdown_20": 0.30100524209610974,
+              "log_return_1": 0.9862556801043147,
+              "log_return_5": 0.4809491903452028,
+              "momentum_20": 0.14476335880375898,
+              "realized_volatility_20": -0.02941159623027553,
+              "return_autocorrelation_1_60": 0.004293301529930948,
+              "return_excess_kurtosis_60": 0.12372792319657995,
+              "return_skew_60": 0.016534304661005177,
+              "return_zscore_20": 0.9598607116699317,
+              "sma_gap_20": 0.3385554618378338,
+              "variance_ratio_5_60": 0.03467277761314046,
+              "volatility_regime_ratio_20_60": 0.010467942903019587
+            },
+            "max_abs_correlation": 0.9862556801043147,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.10410020436514224,
+              "downside_semivolatility_20": -0.2306447608154362,
+              "drawdown_20": 0.3849008892726952,
+              "log_return_1": 0.9766019659372245,
+              "log_return_5": 0.44690194464703886,
+              "momentum_20": 0.21685095432404966,
+              "realized_volatility_20": -0.0968189830838718,
+              "return_autocorrelation_1_60": -0.017453500670551597,
+              "return_excess_kurtosis_60": -0.0030784818785193303,
+              "return_skew_60": 0.10212352496554375,
+              "return_zscore_20": 0.936437433295506,
+              "sma_gap_20": 0.37898479263935303,
+              "variance_ratio_5_60": -0.004164010658613921,
+              "volatility_regime_ratio_20_60": -0.03318569450910006
+            },
+            "max_abs_correlation": 0.9766019659372245,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.029120932070524776,
+              "downside_semivolatility_20": -0.13874719520517556,
+              "drawdown_20": 0.3158392258504373,
+              "log_return_1": 0.9677762305943798,
+              "log_return_5": 0.414364724918022,
+              "momentum_20": 0.17150664342892127,
+              "realized_volatility_20": -0.05336900262368087,
+              "return_autocorrelation_1_60": 0.007182805014201143,
+              "return_excess_kurtosis_60": -0.06276187050149448,
+              "return_skew_60": 0.1037284801599162,
+              "return_zscore_20": 0.9311958657924408,
+              "sma_gap_20": 0.34471892385050873,
+              "variance_ratio_5_60": 0.020907638797089297,
+              "volatility_regime_ratio_20_60": -0.02245176107980114
+            },
+            "max_abs_correlation": 0.9677762305943798,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          }
+        ],
+        "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+      },
+      "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_normalized_momentum_bfcab62b2ef7",
+      "horizon": 5,
+      "hypothesis_id": "candidate:evo_g1_normalized_momentum_bfcab62b2ef7:h5",
+      "result": {
+        "decision": "REJECTED",
+        "fold_metrics": [],
+        "holm_adjusted_p": 1.0,
+        "p_value": 1.0,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5592635212888377,
+            "mae": 0.014625164347474365,
+            "n": 1738,
+            "rmse": 0.0198560894300962
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.5149597238204833,
+            "mae": 0.019760009857776383,
+            "n": 1738,
+            "rmse": 0.028056998521983678
+          },
+          "persistence": {
+            "directional_accuracy": 0.5,
+            "mae": 0.036057801824648565,
+            "n": 1738,
+            "rmse": 0.04900925011142726
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.01474531662239879,
+            "n": 1738,
+            "rmse": 0.019925142614529122
+          }
+        },
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.14118198415541508,
+              "downside_semivolatility_20": -0.3560936826325102,
+              "drawdown_20": 0.6595422898979685,
+              "log_return_1": 0.4902322286118873,
+              "log_return_5": 0.9947258063149168,
+              "momentum_20": 0.4418258353747918,
+              "realized_volatility_20": -0.060990355589094464,
+              "return_autocorrelation_1_60": -0.0006448153158633377,
+              "return_excess_kurtosis_60": 0.0867049639970823,
+              "return_skew_60": -0.134978020619871,
+              "return_zscore_20": 0.38395160194825523,
+              "sma_gap_20": 0.7574940060227467,
+              "variance_ratio_5_60": 0.05884422697136467,
+              "volatility_regime_ratio_20_60": 0.018283457550432355
+            },
+            "max_abs_correlation": 0.9947258063149168,
+            "max_abs_correlation_feature": "log_return_5",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.01774881090650024,
+              "downside_semivolatility_20": -0.22241669979737447,
+              "drawdown_20": 0.6344952062103341,
+              "log_return_1": 0.4189416474354037,
+              "log_return_5": 0.907903503633851,
+              "momentum_20": 0.4933065720787789,
+              "realized_volatility_20": 0.02873130914947881,
+              "return_autocorrelation_1_60": 0.10520042027541764,
+              "return_excess_kurtosis_60": 0.005839614099080546,
+              "return_skew_60": 0.1447602281349737,
+              "return_zscore_20": 0.34638948154078647,
+              "sma_gap_20": 0.730184271616725,
+              "variance_ratio_5_60": 0.10974828267571056,
+              "volatility_regime_ratio_20_60": 0.06648166920918419
+            },
+            "max_abs_correlation": 0.907903503633851,
+            "max_abs_correlation_feature": "log_return_5",
+            "redundant": false
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.05367803827380224,
+              "downside_semivolatility_20": -0.28145809220071133,
+              "drawdown_20": 0.6070802673909192,
+              "log_return_1": 0.41818964518390433,
+              "log_return_5": 0.9337306967594087,
+              "momentum_20": 0.49898842017363015,
+              "realized_volatility_20": -0.05469207849718963,
+              "return_autocorrelation_1_60": 0.036547252503178765,
+              "return_excess_kurtosis_60": -0.08787906861570999,
+              "return_skew_60": 0.15422824284304382,
+              "return_zscore_20": 0.3474965313885304,
+              "sma_gap_20": 0.7456077209946579,
+              "variance_ratio_5_60": 0.05918701840907379,
+              "volatility_regime_ratio_20_60": -0.0004376486296350177
+            },
+            "max_abs_correlation": 0.9337306967594087,
+            "max_abs_correlation_feature": "log_return_5",
+            "redundant": false
+          }
+        ],
+        "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+      },
+      "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_normalized_momentum_92eaa534691a",
+      "horizon": 5,
+      "hypothesis_id": "candidate:evo_g1_normalized_momentum_92eaa534691a:h5",
+      "result": {
+        "block_length": 13,
+        "candidate_gates": {
+          "at_least_1pct_better_than_parent_ridge": false,
+          "at_least_1pct_better_than_strongest_frozen_comparator": false,
+          "holm_adjusted_p_below_0_05": false,
+          "paired_block_interval_excludes_zero_vs_parent_and_best_baseline": false,
+          "positive_loss_improvement_in_at_least_2_of_3_folds": true
+        },
+        "candidate_metrics": {
+          "directional_accuracy": 0.5253164556962026,
+          "mae": 0.019705143707132958,
+          "n": 1738,
+          "rmse": 0.02791561328395046
+        },
+        "comparisons": {
+          "historical_mean": {
+            "block_length": 13,
+            "lower_95": -0.012171240197409911,
+            "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+            "positive_values_favor_candidate": true,
+            "replicates": 1000,
+            "seed": 56819,
+            "status": "COMPLETED",
+            "two_sided_p": 0.000999000999000999,
+            "upper_95": -0.004134629721286147
+          },
+          "parent_ridge": {
+            "block_length": 13,
+            "lower_95": -0.0002948335025681691,
+            "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+            "positive_values_favor_candidate": true,
+            "replicates": 1000,
+            "seed": 56821,
+            "status": "COMPLETED",
+            "two_sided_p": 0.578,
+            "upper_95": 0.0005714836520059857
+          },
+          "persistence": {
+            "block_length": 13,
+            "lower_95": 0.016566408915512396,
+            "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+            "positive_values_favor_candidate": true,
+            "replicates": 1000,
+            "seed": 56820,
+            "status": "COMPLETED",
+            "two_sided_p": 0.000999000999000999,
+            "upper_95": 0.025566509156988573
+          },
+          "zero_return": {
+            "block_length": 13,
+            "lower_95": -0.012419863590246107,
+            "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+            "positive_values_favor_candidate": true,
+            "replicates": 1000,
+            "seed": 56818,
+            "status": "COMPLETED",
+            "two_sided_p": 0.000999000999000999,
+            "upper_95": -0.004053981413776948
+          }
+        },
+        "decision": "INCONCLUSIVE",
+        "fold_metrics": [
+          {
+            "candidate": {
+              "directional_accuracy": 0.47413793103448276,
+              "mae": 0.027996791277834925,
+              "n": 580,
+              "rmse": 0.03892436582862981
+            },
+            "feature_coverage": 1.0,
+            "feature_ic": {
+              "interpretation": "descriptive development-fold statistic; no inferential claim",
+              "n": 580,
+              "pearson_ic": -0.10201376392822727,
+              "rank_ic": -0.05604151720078713
+            },
+            "fold": 1,
+            "n": 580,
+            "parent_ridge": {
+              "directional_accuracy": 0.4672413793103448,
+              "mae": 0.028088737960769463,
+              "n": 580,
+              "rmse": 0.03918485416766059
+            },
+            "selected_alpha": 10.0
+          },
+          {
+            "candidate": {
+              "directional_accuracy": 0.5544041450777202,
+              "mae": 0.015665522197002166,
+              "n": 579,
+              "rmse": 0.020785255544243146
+            },
+            "feature_coverage": 1.0,
+            "feature_ic": {
+              "interpretation": "descriptive development-fold statistic; no inferential claim",
+              "n": 579,
+              "pearson_ic": 0.0015234366777698166,
+              "rank_ic": 0.019373515099846497
+            },
+            "fold": 2,
+            "n": 579,
+            "parent_ridge": {
+              "directional_accuracy": 0.5526770293609672,
+              "mae": 0.015678400803545593,
+              "n": 579,
+              "rmse": 0.02079422059627474
+            },
+            "selected_alpha": 10.0
+          },
+          {
+            "candidate": {
+              "directional_accuracy": 0.5474956822107081,
+              "mae": 0.015438797011724643,
+              "n": 579,
+              "rmse": 0.01973424529331914
+            },
+            "feature_coverage": 1.0,
+            "feature_ic": {
+              "interpretation": "descriptive development-fold statistic; no inferential claim",
+              "n": 579,
+              "pearson_ic": -0.021954081186017042,
+              "rank_ic": 0.00016432431363069567
+            },
+            "fold": 3,
+            "n": 579,
+            "parent_ridge": {
+              "directional_accuracy": 0.5250431778929189,
+              "mae": 0.015498506131806849,
+              "n": 579,
+              "rmse": 0.019810117726236028
+            },
+            "selected_alpha": 10.0
+          }
+        ],
+        "holm_adjusted_p": 1.0,
+        "holm_family_pending": true,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5592635212888377,
+            "mae": 0.014625164347474365,
+            "n": 1738,
+            "rmse": 0.0198560894300962
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.5149597238204833,
+            "mae": 0.019760009857776383,
+            "n": 1738,
+            "rmse": 0.028056998521983678
+          },
+          "persistence": {
+            "directional_accuracy": 0.5,
+            "mae": 0.036057801824648565,
+            "n": 1738,
+            "rmse": 0.04900925011142726
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.01474531662239879,
+            "n": 1738,
+            "rmse": 0.019925142614529122
+          }
+        },
+        "pooled_metrics": {
+          "candidate": {
+            "directional_accuracy": 0.5253164556962026,
+            "mae": 0.019705143707132958,
+            "n": 1738,
+            "rmse": 0.02791561328395046
+          },
+          "historical_mean": {
+            "directional_accuracy": 0.5592635212888377,
+            "mae": 0.014625164347474365,
+            "n": 1738,
+            "rmse": 0.0198560894300962
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.5149597238204833,
+            "mae": 0.019760009857776383,
+            "n": 1738,
+            "rmse": 0.028056998521983678
+          },
+          "persistence": {
+            "directional_accuracy": 0.5,
+            "mae": 0.036057801824648565,
+            "n": 1738,
+            "rmse": 0.04900925011142726
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.01474531662239879,
+            "n": 1738,
+            "rmse": 0.019925142614529122
+          }
+        },
+        "raw_p_value": 0.578,
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.11514142112675915,
+              "downside_semivolatility_20": -0.5211656763690727,
+              "drawdown_20": 0.8621926727955236,
+              "log_return_1": 0.29658710883310957,
+              "log_return_5": 0.747383621997624,
+              "momentum_20": 0.6535028340982323,
+              "realized_volatility_20": -0.06477408741981655,
+              "return_autocorrelation_1_60": -0.025632890235098706,
+              "return_excess_kurtosis_60": 0.13658982419548285,
+              "return_skew_60": -0.21797332488664542,
+              "return_zscore_20": 0.13927279184509084,
+              "sma_gap_20": 0.9352376591507355,
+              "variance_ratio_5_60": 0.0590416725876535,
+              "volatility_regime_ratio_20_60": 0.0018817401786620884
+            },
+            "max_abs_correlation": 0.9352376591507355,
+            "max_abs_correlation_feature": "sma_gap_20",
+            "redundant": false
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.010576039079981238,
+              "downside_semivolatility_20": -0.2841374756656208,
+              "drawdown_20": 0.7252920508166413,
+              "log_return_1": 0.2624022274469592,
+              "log_return_5": 0.6151140845820857,
+              "momentum_20": 0.6609337421752642,
+              "realized_volatility_20": 0.050028020779001814,
+              "return_autocorrelation_1_60": 0.15272458924294247,
+              "return_excess_kurtosis_60": 0.022481676976719926,
+              "return_skew_60": 0.1922301611205118,
+              "return_zscore_20": 0.14467019673385118,
+              "sma_gap_20": 0.8598076306705361,
+              "variance_ratio_5_60": 0.1484384090994313,
+              "volatility_regime_ratio_20_60": 0.10620140321315408
+            },
+            "max_abs_correlation": 0.8598076306705361,
+            "max_abs_correlation_feature": "sma_gap_20",
+            "redundant": false
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.07062085706241743,
+              "downside_semivolatility_20": -0.37369495536224917,
+              "drawdown_20": 0.7117408296917361,
+              "log_return_1": 0.28787279005211563,
+              "log_return_5": 0.6394175555062837,
+              "momentum_20": 0.6825168108514204,
+              "realized_volatility_20": -0.06699437129226098,
+              "return_autocorrelation_1_60": 0.05822445831177965,
+              "return_excess_kurtosis_60": -0.09744244861299232,
+              "return_skew_60": 0.2012744118385065,
+              "return_zscore_20": 0.1618556118609966,
+              "sma_gap_20": 0.8805845727126254,
+              "variance_ratio_5_60": 0.09385746256692139,
+              "volatility_regime_ratio_20_60": 0.02202028037915031
+            },
+            "max_abs_correlation": 0.8805845727126254,
+            "max_abs_correlation_feature": "sma_gap_20",
+            "redundant": false
+          }
+        ],
+        "status": "SCORED",
+        "strongest_simple_baseline": "historical_mean"
+      },
+      "status": "SCORED"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_normalized_momentum_76e143d640ba",
+      "horizon": 5,
+      "hypothesis_id": "candidate:evo_g1_normalized_momentum_76e143d640ba:h5",
+      "result": {
+        "decision": "REJECTED",
+        "fold_metrics": [],
+        "holm_adjusted_p": 1.0,
+        "p_value": 1.0,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5592635212888377,
+            "mae": 0.014625164347474365,
+            "n": 1738,
+            "rmse": 0.0198560894300962
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.5149597238204833,
+            "mae": 0.019760009857776383,
+            "n": 1738,
+            "rmse": 0.028056998521983678
+          },
+          "persistence": {
+            "directional_accuracy": 0.5,
+            "mae": 0.036057801824648565,
+            "n": 1738,
+            "rmse": 0.04900925011142726
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.01474531662239879,
+            "n": 1738,
+            "rmse": 0.019925142614529122
+          }
+        },
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.16331819788955992,
+              "downside_semivolatility_20": -0.8835489709450037,
+              "drawdown_20": 0.7865230312477639,
+              "log_return_1": 0.17028508144048354,
+              "log_return_5": 0.4309350148778692,
+              "momentum_20": 0.9982945320160345,
+              "realized_volatility_20": -0.16567713970653913,
+              "return_autocorrelation_1_60": -0.006715315787039807,
+              "return_excess_kurtosis_60": 0.14600896074551245,
+              "return_skew_60": -0.3303217971665723,
+              "return_zscore_20": -0.06693423542831696,
+              "sma_gap_20": 0.8190964166258414,
+              "variance_ratio_5_60": -0.012228535488942795,
+              "volatility_regime_ratio_20_60": -0.019659259076535776
+            },
+            "max_abs_correlation": 0.9982945320160345,
+            "max_abs_correlation_feature": "momentum_20",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": 0.01853353279066257,
+              "downside_semivolatility_20": -0.37455451212880553,
+              "drawdown_20": 0.6944346328731404,
+              "log_return_1": 0.202452085193343,
+              "log_return_5": 0.4768347189527097,
+              "momentum_20": 0.9486723627151936,
+              "realized_volatility_20": 0.10076483811693815,
+              "return_autocorrelation_1_60": 0.1898889939707035,
+              "return_excess_kurtosis_60": 0.008887299364190299,
+              "return_skew_60": 0.25199200789045706,
+              "return_zscore_20": 0.016004400656625048,
+              "sma_gap_20": 0.8111880324764269,
+              "variance_ratio_5_60": 0.1779978743146912,
+              "volatility_regime_ratio_20_60": 0.1612657758263955
+            },
+            "max_abs_correlation": 0.9486723627151936,
+            "max_abs_correlation_feature": "momentum_20",
+            "redundant": false
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.07336692720318962,
+              "downside_semivolatility_20": -0.4590961213357573,
+              "drawdown_20": 0.6844344128500951,
+              "log_return_1": 0.2075647690608941,
+              "log_return_5": 0.4798672826515327,
+              "momentum_20": 0.9614721017507639,
+              "realized_volatility_20": -0.03777985699626861,
+              "return_autocorrelation_1_60": 0.057918376105488355,
+              "return_excess_kurtosis_60": -0.0845648461518297,
+              "return_skew_60": 0.2386847525009634,
+              "return_zscore_20": 0.019354859616224213,
+              "sma_gap_20": 0.8239983360336315,
+              "variance_ratio_5_60": 0.08641174116759948,
+              "volatility_regime_ratio_20_60": 0.07195814787548525
+            },
+            "max_abs_correlation": 0.9614721017507639,
+            "max_abs_correlation_feature": "momentum_20",
+            "redundant": true
+          }
+        ],
+        "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+      },
+      "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_robust_shock_db8e7eec3491",
+      "horizon": 5,
+      "hypothesis_id": "candidate:evo_g1_robust_shock_db8e7eec3491:h5",
+      "result": {
+        "decision": "REJECTED",
+        "fold_metrics": [],
+        "holm_adjusted_p": 1.0,
+        "p_value": 1.0,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5592635212888377,
+            "mae": 0.014625164347474365,
+            "n": 1738,
+            "rmse": 0.0198560894300962
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.5149597238204833,
+            "mae": 0.019760009857776383,
+            "n": 1738,
+            "rmse": 0.028056998521983678
+          },
+          "persistence": {
+            "directional_accuracy": 0.5,
+            "mae": 0.036057801824648565,
+            "n": 1738,
+            "rmse": 0.04900925011142726
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.01474531662239879,
+            "n": 1738,
+            "rmse": 0.019925142614529122
+          }
+        },
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.06741504034732808,
+              "downside_semivolatility_20": -0.011882664282874723,
+              "drawdown_20": 0.16610942923145833,
+              "log_return_1": 0.9542212598938914,
+              "log_return_5": 0.3966820506259347,
+              "momentum_20": -0.0016658281324624655,
+              "realized_volatility_20": -0.01012588490616288,
+              "return_autocorrelation_1_60": -0.00010138421842777316,
+              "return_excess_kurtosis_60": 0.033235926509203664,
+              "return_skew_60": 0.02411712223258968,
+              "return_zscore_20": 0.9688209484061885,
+              "sma_gap_20": 0.20556887931382645,
+              "variance_ratio_5_60": 0.023182674483196705,
+              "volatility_regime_ratio_20_60": 0.029051382168127502
+            },
+            "max_abs_correlation": 0.9688209484061885,
+            "max_abs_correlation_feature": "return_zscore_20",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.00940278320441919,
+              "downside_semivolatility_20": -0.06447604414579738,
+              "drawdown_20": 0.2529057113705654,
+              "log_return_1": 0.9042929993578261,
+              "log_return_5": 0.3579725215010663,
+              "momentum_20": 0.08961766834936752,
+              "realized_volatility_20": -0.005083813489886341,
+              "return_autocorrelation_1_60": 0.014058267995851527,
+              "return_excess_kurtosis_60": 0.009001820961677162,
+              "return_skew_60": 0.07087003028465971,
+              "return_zscore_20": 0.9607461613164414,
+              "sma_gap_20": 0.2668210307995726,
+              "variance_ratio_5_60": 0.00752390673327758,
+              "volatility_regime_ratio_20_60": -0.0020070098171044858
+            },
+            "max_abs_correlation": 0.9607461613164414,
+            "max_abs_correlation_feature": "return_zscore_20",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.030795614123433953,
+              "downside_semivolatility_20": -0.08980186247865798,
+              "drawdown_20": 0.23204024829563938,
+              "log_return_1": 0.9165588912970406,
+              "log_return_5": 0.36212284480391477,
+              "momentum_20": 0.08416634166551047,
+              "realized_volatility_20": -0.039296808108558005,
+              "return_autocorrelation_1_60": 0.00332897182119116,
+              "return_excess_kurtosis_60": -0.04398384692018828,
+              "return_skew_60": 0.07099379010579226,
+              "return_zscore_20": 0.9567799427254099,
+              "sma_gap_20": 0.2668370421044846,
+              "variance_ratio_5_60": 0.016287574000520957,
+              "volatility_regime_ratio_20_60": -0.01099115875503919
+            },
+            "max_abs_correlation": 0.9567799427254099,
+            "max_abs_correlation_feature": "return_zscore_20",
+            "redundant": true
+          }
+        ],
+        "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+      },
+      "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_robust_shock_1b51f8d59431",
+      "horizon": 5,
+      "hypothesis_id": "candidate:evo_g1_robust_shock_1b51f8d59431:h5",
+      "result": {
+        "decision": "REJECTED",
+        "fold_metrics": [],
+        "holm_adjusted_p": 1.0,
+        "p_value": 1.0,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5592635212888377,
+            "mae": 0.014625164347474365,
+            "n": 1738,
+            "rmse": 0.0198560894300962
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.5149597238204833,
+            "mae": 0.019760009857776383,
+            "n": 1738,
+            "rmse": 0.028056998521983678
+          },
+          "persistence": {
+            "directional_accuracy": 0.5,
+            "mae": 0.036057801824648565,
+            "n": 1738,
+            "rmse": 0.04900925011142726
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.01474531662239879,
+            "n": 1738,
+            "rmse": 0.019925142614529122
+          }
+        },
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.09946405469453666,
+              "downside_semivolatility_20": -0.11978553305304997,
+              "drawdown_20": 0.2693742380888062,
+              "log_return_1": 0.972486742497307,
+              "log_return_5": 0.4565035818128996,
+              "momentum_20": 0.11503191730111303,
+              "realized_volatility_20": -0.0656185008579335,
+              "return_autocorrelation_1_60": -0.034832262820524,
+              "return_excess_kurtosis_60": 0.08472756494156035,
+              "return_skew_60": 0.02979858580954979,
+              "return_zscore_20": 0.9521071990070789,
+              "sma_gap_20": 0.3073730572792544,
+              "variance_ratio_5_60": 0.025586962474789015,
+              "volatility_regime_ratio_20_60": 0.0021356893818198627
+            },
+            "max_abs_correlation": 0.972486742497307,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.011284646342107454,
+              "downside_semivolatility_20": -0.10826239744525194,
+              "drawdown_20": 0.3209588008316705,
+              "log_return_1": 0.9480426661329167,
+              "log_return_5": 0.412470268257146,
+              "momentum_20": 0.16758893648625217,
+              "realized_volatility_20": -0.012197304282285118,
+              "return_autocorrelation_1_60": 0.00353022801212015,
+              "return_excess_kurtosis_60": 0.012158363685022914,
+              "return_skew_60": 0.10114944021196351,
+              "return_zscore_20": 0.9381944040568846,
+              "sma_gap_20": 0.33582651192959423,
+              "variance_ratio_5_60": 0.007807116090600991,
+              "volatility_regime_ratio_20_60": -0.009274507786312154
+            },
+            "max_abs_correlation": 0.9480426661329167,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": false
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.034506230466328024,
+              "downside_semivolatility_20": -0.14392881321889223,
+              "drawdown_20": 0.30090073678974555,
+              "log_return_1": 0.9547700561366044,
+              "log_return_5": 0.40286657740423754,
+              "momentum_20": 0.15530650776482777,
+              "realized_volatility_20": -0.0659935278684533,
+              "return_autocorrelation_1_60": -0.0004777776023899748,
+              "return_excess_kurtosis_60": -0.05713663940986171,
+              "return_skew_60": 0.09502118080869265,
+              "return_zscore_20": 0.9371702083527487,
+              "sma_gap_20": 0.32947527224132733,
+              "variance_ratio_5_60": 0.020721093600614065,
+              "volatility_regime_ratio_20_60": -0.0402455627533111
+            },
+            "max_abs_correlation": 0.9547700561366044,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          }
+        ],
+        "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+      },
+      "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_robust_shock_3e6653e38458",
+      "horizon": 5,
+      "hypothesis_id": "candidate:evo_g1_robust_shock_3e6653e38458:h5",
+      "result": {
+        "decision": "REJECTED",
+        "fold_metrics": [],
+        "holm_adjusted_p": 1.0,
+        "p_value": 1.0,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5592635212888377,
+            "mae": 0.014625164347474365,
+            "n": 1738,
+            "rmse": 0.0198560894300962
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.5149597238204833,
+            "mae": 0.019760009857776383,
+            "n": 1738,
+            "rmse": 0.028056998521983678
+          },
+          "persistence": {
+            "directional_accuracy": 0.5,
+            "mae": 0.036057801824648565,
+            "n": 1738,
+            "rmse": 0.04900925011142726
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.01474531662239879,
+            "n": 1738,
+            "rmse": 0.019925142614529122
+          }
+        },
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.10814012835237674,
+              "downside_semivolatility_20": -0.1344049137827199,
+              "drawdown_20": 0.3072299117749911,
+              "log_return_1": 0.9850860650058979,
+              "log_return_5": 0.4781580823575962,
+              "momentum_20": 0.14291487329459143,
+              "realized_volatility_20": -0.06183998663257627,
+              "return_autocorrelation_1_60": -0.007718620130670375,
+              "return_excess_kurtosis_60": 0.0895715281457932,
+              "return_skew_60": -0.018799898457632455,
+              "return_zscore_20": 0.9557330764788708,
+              "sma_gap_20": 0.3390227277577571,
+              "variance_ratio_5_60": 0.03262141614722438,
+              "volatility_regime_ratio_20_60": 0.0006221523932717753
+            },
+            "max_abs_correlation": 0.9850860650058979,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.0051668971909796515,
+              "downside_semivolatility_20": -0.09130061356253774,
+              "drawdown_20": 0.3318190980919832,
+              "log_return_1": 0.9716168537865388,
+              "log_return_5": 0.4261632947574361,
+              "momentum_20": 0.17376213675290714,
+              "realized_volatility_20": 0.004931807103064855,
+              "return_autocorrelation_1_60": 0.01524230530409313,
+              "return_excess_kurtosis_60": 0.011766092005566983,
+              "return_skew_60": 0.090199725444935,
+              "return_zscore_20": 0.9256750271444008,
+              "sma_gap_20": 0.3507215781805778,
+              "variance_ratio_5_60": 0.007723661046019988,
+              "volatility_regime_ratio_20_60": 0.008802450148835806
+            },
+            "max_abs_correlation": 0.9716168537865388,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.02919341390801204,
+              "downside_semivolatility_20": -0.13532698059871973,
+              "drawdown_20": 0.31018761459374183,
+              "log_return_1": 0.9679165844732428,
+              "log_return_5": 0.41605279513840154,
+              "momentum_20": 0.16613738147208518,
+              "realized_volatility_20": -0.051936348796720835,
+              "return_autocorrelation_1_60": 0.005518738625971855,
+              "return_excess_kurtosis_60": -0.0631054553397232,
+              "return_skew_60": 0.1007138795497717,
+              "return_zscore_20": 0.9316283954144536,
+              "sma_gap_20": 0.34326376989689805,
+              "variance_ratio_5_60": 0.01677586857418653,
+              "volatility_regime_ratio_20_60": -0.02250095217843707
+            },
+            "max_abs_correlation": 0.9679165844732428,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          }
+        ],
+        "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+      },
+      "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_normalized_momentum_bfcab62b2ef7",
+      "horizon": 20,
+      "hypothesis_id": "candidate:evo_g1_normalized_momentum_bfcab62b2ef7:h20",
+      "result": {
+        "decision": "REJECTED",
+        "fold_metrics": [],
+        "holm_adjusted_p": 1.0,
+        "p_value": 1.0,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5006321112515802,
+            "mae": 0.030593639568212785,
+            "n": 1582,
+            "rmse": 0.039295130977159996
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4829329962073325,
+            "mae": 0.045226897801845564,
+            "n": 1582,
+            "rmse": 0.061269040023621164
+          },
+          "persistence": {
+            "directional_accuracy": 0.47850821744627053,
+            "mae": 0.1367408390812921,
+            "n": 1582,
+            "rmse": 0.18593253011986524
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.030246879501848456,
+            "n": 1582,
+            "rmse": 0.03874812901956265
+          }
+        },
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.07250421333810299,
+              "downside_semivolatility_20": -0.3740825456895884,
+              "drawdown_20": 0.6595238408868205,
+              "log_return_1": 0.46391864689780266,
+              "log_return_5": 0.9923911043898521,
+              "momentum_20": 0.4974264955024412,
+              "realized_volatility_20": 0.06532038009316186,
+              "return_autocorrelation_1_60": 0.07383158447638649,
+              "return_excess_kurtosis_60": -0.13877715545990243,
+              "return_skew_60": 0.12073932846344894,
+              "return_zscore_20": 0.3565533596315668,
+              "sma_gap_20": 0.7627375926703,
+              "variance_ratio_5_60": 0.1831174246156347,
+              "volatility_regime_ratio_20_60": 0.050935158583980594
+            },
+            "max_abs_correlation": 0.9923911043898521,
+            "max_abs_correlation_feature": "log_return_5",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.0025207277652252815,
+              "downside_semivolatility_20": -0.24833021768245594,
+              "drawdown_20": 0.6318537723772116,
+              "log_return_1": 0.41247307414935663,
+              "log_return_5": 0.9108978634540985,
+              "momentum_20": 0.5065670282236682,
+              "realized_volatility_20": 0.006174544603304559,
+              "return_autocorrelation_1_60": 0.07925178132480025,
+              "return_excess_kurtosis_60": -0.06983049256608677,
+              "return_skew_60": 0.12846875048335127,
+              "return_zscore_20": 0.34681998313697215,
+              "sma_gap_20": 0.7406228038784327,
+              "variance_ratio_5_60": 0.08117266283213523,
+              "volatility_regime_ratio_20_60": 0.02099271031981584
+            },
+            "max_abs_correlation": 0.9108978634540985,
+            "max_abs_correlation_feature": "log_return_5",
+            "redundant": false
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.05035656774626809,
+              "downside_semivolatility_20": -0.2772258940529529,
+              "drawdown_20": 0.6081670148500211,
+              "log_return_1": 0.41933019391555143,
+              "log_return_5": 0.9344166874640115,
+              "momentum_20": 0.49600902371585814,
+              "realized_volatility_20": -0.05126955477668303,
+              "return_autocorrelation_1_60": 0.03724968769539949,
+              "return_excess_kurtosis_60": -0.08661631831554432,
+              "return_skew_60": 0.15631865616409693,
+              "return_zscore_20": 0.3487500513276291,
+              "sma_gap_20": 0.7455918639557538,
+              "variance_ratio_5_60": 0.0624007094427842,
+              "volatility_regime_ratio_20_60": 0.008062851317981809
+            },
+            "max_abs_correlation": 0.9344166874640115,
+            "max_abs_correlation_feature": "log_return_5",
+            "redundant": false
+          }
+        ],
+        "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+      },
+      "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_normalized_momentum_92eaa534691a",
+      "horizon": 20,
+      "hypothesis_id": "candidate:evo_g1_normalized_momentum_92eaa534691a:h20",
+      "result": {
+        "block_length": 20,
+        "candidate_gates": {
+          "at_least_1pct_better_than_parent_ridge": false,
+          "at_least_1pct_better_than_strongest_frozen_comparator": false,
+          "holm_adjusted_p_below_0_05": false,
+          "paired_block_interval_excludes_zero_vs_parent_and_best_baseline": false,
+          "positive_loss_improvement_in_at_least_2_of_3_folds": false
+        },
+        "candidate_metrics": {
+          "directional_accuracy": 0.4823008849557522,
+          "mae": 0.045319727786668124,
+          "n": 1582,
+          "rmse": 0.06134318260330774
+        },
+        "comparisons": {
+          "historical_mean": {
+            "block_length": 20,
+            "lower_95": -0.03145679753943905,
+            "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+            "positive_values_favor_candidate": true,
+            "replicates": 1000,
+            "seed": 206819,
+            "status": "COMPLETED",
+            "two_sided_p": 0.000999000999000999,
+            "upper_95": -0.012367470794326225
+          },
+          "parent_ridge": {
+            "block_length": 20,
+            "lower_95": -0.0001856612381241402,
+            "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+            "positive_values_favor_candidate": true,
+            "replicates": 1000,
+            "seed": 206821,
+            "status": "COMPLETED",
+            "two_sided_p": 0.198,
+            "upper_95": 4.241517416323883e-05
+          },
+          "persistence": {
+            "block_length": 20,
+            "lower_95": 0.110701239857238,
+            "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+            "positive_values_favor_candidate": true,
+            "replicates": 1000,
+            "seed": 206820,
+            "status": "COMPLETED",
+            "two_sided_p": 0.000999000999000999,
+            "upper_95": 0.13781986732696702
+          },
+          "zero_return": {
+            "block_length": 20,
+            "lower_95": -0.03112633532014947,
+            "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+            "positive_values_favor_candidate": true,
+            "replicates": 1000,
+            "seed": 206818,
+            "status": "COMPLETED",
+            "two_sided_p": 0.000999000999000999,
+            "upper_95": -0.013401187224945986
+          }
+        },
+        "decision": "INCONCLUSIVE",
+        "fold_metrics": [
+          {
+            "candidate": {
+              "directional_accuracy": 0.3712121212121212,
+              "mae": 0.07136327658639849,
+              "n": 528,
+              "rmse": 0.09045326759904553
+            },
+            "feature_coverage": 1.0,
+            "feature_ic": {
+              "interpretation": "descriptive development-fold statistic; no inferential claim",
+              "n": 528,
+              "pearson_ic": -0.12650684323802505,
+              "rank_ic": -0.025104814334250856
+            },
+            "fold": 1,
+            "n": 528,
+            "parent_ridge": {
+              "directional_accuracy": 0.375,
+              "mae": 0.0714137701351207,
+              "n": 528,
+              "rmse": 0.09051827448430382
+            },
+            "selected_alpha": 10.0
+          },
+          {
+            "candidate": {
+              "directional_accuracy": 0.4629981024667932,
+              "mae": 0.03335627999374156,
+              "n": 527,
+              "rmse": 0.040822024163407536
+            },
+            "feature_coverage": 1.0,
+            "feature_ic": {
+              "interpretation": "descriptive development-fold statistic; no inferential claim",
+              "n": 527,
+              "pearson_ic": -0.18204079810040671,
+              "rank_ic": -0.16502291404168018
+            },
+            "fold": 2,
+            "n": 527,
+            "parent_ridge": {
+              "directional_accuracy": 0.4573055028462998,
+              "mae": 0.033063855827573506,
+              "n": 527,
+              "rmse": 0.040470656529368584
+            },
+            "selected_alpha": 10.0
+          },
+          {
+            "candidate": {
+              "directional_accuracy": 0.6129032258064516,
+              "mae": 0.031190208281193094,
+              "n": 527,
+              "rmse": 0.03784629500323762
+            },
+            "feature_coverage": 1.0,
+            "feature_ic": {
+              "interpretation": "descriptive development-fold statistic; no inferential claim",
+              "n": 527,
+              "pearson_ic": -0.16235027234112526,
+              "rank_ic": -0.13723967949857377
+            },
+            "fold": 3,
+            "n": 527,
+            "parent_ridge": {
+              "directional_accuracy": 0.6166982922201139,
+              "mae": 0.031153376983007033,
+              "n": 527,
+              "rmse": 0.03770715228201077
+            },
+            "selected_alpha": 10.0
+          }
+        ],
+        "holm_adjusted_p": 1.0,
+        "holm_family_pending": true,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5006321112515802,
+            "mae": 0.030593639568212785,
+            "n": 1582,
+            "rmse": 0.039295130977159996
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4829329962073325,
+            "mae": 0.045226897801845564,
+            "n": 1582,
+            "rmse": 0.061269040023621164
+          },
+          "persistence": {
+            "directional_accuracy": 0.47850821744627053,
+            "mae": 0.1367408390812921,
+            "n": 1582,
+            "rmse": 0.18593253011986524
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.030246879501848456,
+            "n": 1582,
+            "rmse": 0.03874812901956265
+          }
+        },
+        "pooled_metrics": {
+          "candidate": {
+            "directional_accuracy": 0.4823008849557522,
+            "mae": 0.045319727786668124,
+            "n": 1582,
+            "rmse": 0.06134318260330774
+          },
+          "historical_mean": {
+            "directional_accuracy": 0.5006321112515802,
+            "mae": 0.030593639568212785,
+            "n": 1582,
+            "rmse": 0.039295130977159996
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4829329962073325,
+            "mae": 0.045226897801845564,
+            "n": 1582,
+            "rmse": 0.061269040023621164
+          },
+          "persistence": {
+            "directional_accuracy": 0.47850821744627053,
+            "mae": 0.1367408390812921,
+            "n": 1582,
+            "rmse": 0.18593253011986524
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.030246879501848456,
+            "n": 1582,
+            "rmse": 0.03874812901956265
+          }
+        },
+        "raw_p_value": 0.198,
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.009498325954247416,
+              "downside_semivolatility_20": -0.4990297110104475,
+              "drawdown_20": 0.8401073123808158,
+              "log_return_1": 0.29113593082697553,
+              "log_return_5": 0.7198148992442749,
+              "momentum_20": 0.6870758021291015,
+              "realized_volatility_20": 0.11812380676608453,
+              "return_autocorrelation_1_60": 0.08544005186781672,
+              "return_excess_kurtosis_60": -0.19530410394560346,
+              "return_skew_60": 0.13641954462551947,
+              "return_zscore_20": 0.1340008098367807,
+              "sma_gap_20": 0.9262692437906149,
+              "variance_ratio_5_60": 0.2188071119526994,
+              "volatility_regime_ratio_20_60": 0.048797523415528725
+            },
+            "max_abs_correlation": 0.9262692437906149,
+            "max_abs_correlation_feature": "sma_gap_20",
+            "redundant": false
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.0002997681914459314,
+              "downside_semivolatility_20": -0.3057457068815332,
+              "drawdown_20": 0.7068552831866187,
+              "log_return_1": 0.2785533677352724,
+              "log_return_5": 0.6295711345001866,
+              "momentum_20": 0.6779014074142662,
+              "realized_volatility_20": 0.030018202532848787,
+              "return_autocorrelation_1_60": 0.12963485432209365,
+              "return_excess_kurtosis_60": -0.05928869183958111,
+              "return_skew_60": 0.15605740444907312,
+              "return_zscore_20": 0.15581066056232376,
+              "sma_gap_20": 0.8734825327057183,
+              "variance_ratio_5_60": 0.1337017256607022,
+              "volatility_regime_ratio_20_60": 0.06872557906885955
+            },
+            "max_abs_correlation": 0.8734825327057183,
+            "max_abs_correlation_feature": "sma_gap_20",
+            "redundant": false
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.06675164813780182,
+              "downside_semivolatility_20": -0.3700236129659341,
+              "drawdown_20": 0.715140862927268,
+              "log_return_1": 0.28884608303643733,
+              "log_return_5": 0.6404739887823978,
+              "momentum_20": 0.6825197357278613,
+              "realized_volatility_20": -0.0626338647039085,
+              "return_autocorrelation_1_60": 0.05818545841695832,
+              "return_excess_kurtosis_60": -0.09540099445132628,
+              "return_skew_60": 0.20219692617186025,
+              "return_zscore_20": 0.16228240073510522,
+              "sma_gap_20": 0.88174287785009,
+              "variance_ratio_5_60": 0.09383681148725014,
+              "volatility_regime_ratio_20_60": 0.03057984527471014
+            },
+            "max_abs_correlation": 0.88174287785009,
+            "max_abs_correlation_feature": "sma_gap_20",
+            "redundant": false
+          }
+        ],
+        "status": "SCORED",
+        "strongest_simple_baseline": "zero_return"
+      },
+      "status": "SCORED"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_normalized_momentum_76e143d640ba",
+      "horizon": 20,
+      "hypothesis_id": "candidate:evo_g1_normalized_momentum_76e143d640ba:h20",
+      "result": {
+        "decision": "REJECTED",
+        "fold_metrics": [],
+        "holm_adjusted_p": 1.0,
+        "p_value": 1.0,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5006321112515802,
+            "mae": 0.030593639568212785,
+            "n": 1582,
+            "rmse": 0.039295130977159996
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4829329962073325,
+            "mae": 0.045226897801845564,
+            "n": 1582,
+            "rmse": 0.061269040023621164
+          },
+          "persistence": {
+            "directional_accuracy": 0.47850821744627053,
+            "mae": 0.1367408390812921,
+            "n": 1582,
+            "rmse": 0.18593253011986524
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.030246879501848456,
+            "n": 1582,
+            "rmse": 0.03874812901956265
+          }
+        },
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": 0.02382110235093936,
+              "downside_semivolatility_20": -0.788009748445992,
+              "drawdown_20": 0.7914871998286983,
+              "log_return_1": 0.20218378807721496,
+              "log_return_5": 0.4797654231206119,
+              "momentum_20": 0.9962660645391955,
+              "realized_volatility_20": 0.11730386551072966,
+              "return_autocorrelation_1_60": 0.1233023668087315,
+              "return_excess_kurtosis_60": -0.29764939823371406,
+              "return_skew_60": 0.1735236500294533,
+              "return_zscore_20": -0.02770156224826646,
+              "sma_gap_20": 0.8393294328408725,
+              "variance_ratio_5_60": 0.24362322385371618,
+              "volatility_regime_ratio_20_60": 0.026193514966151812
+            },
+            "max_abs_correlation": 0.9962660645391955,
+            "max_abs_correlation_feature": "momentum_20",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": 0.030820252333548195,
+              "downside_semivolatility_20": -0.32684903650727526,
+              "drawdown_20": 0.6395397795811799,
+              "log_return_1": 0.20604056914081995,
+              "log_return_5": 0.48458385975301405,
+              "momentum_20": 0.9505890069288014,
+              "realized_volatility_20": 0.1196109275434693,
+              "return_autocorrelation_1_60": 0.17233659246609284,
+              "return_excess_kurtosis_60": 0.035010572209725345,
+              "return_skew_60": 0.136381555061806,
+              "return_zscore_20": 0.023746641952285843,
+              "sma_gap_20": 0.8201236493893997,
+              "variance_ratio_5_60": 0.15551182090256846,
+              "volatility_regime_ratio_20_60": 0.15093397915814483
+            },
+            "max_abs_correlation": 0.9505890069288014,
+            "max_abs_correlation_feature": "momentum_20",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.07116362610749283,
+              "downside_semivolatility_20": -0.4580285021991365,
+              "drawdown_20": 0.6878304834950945,
+              "log_return_1": 0.2056396526535338,
+              "log_return_5": 0.47734634392242226,
+              "momentum_20": 0.9620521927301395,
+              "realized_volatility_20": -0.03476903503388166,
+              "return_autocorrelation_1_60": 0.055037471819390775,
+              "return_excess_kurtosis_60": -0.0815896373790818,
+              "return_skew_60": 0.23475702892167993,
+              "return_zscore_20": 0.01599157960589337,
+              "sma_gap_20": 0.8238352326367416,
+              "variance_ratio_5_60": 0.08097243885538889,
+              "volatility_regime_ratio_20_60": 0.07475576964494297
+            },
+            "max_abs_correlation": 0.9620521927301395,
+            "max_abs_correlation_feature": "momentum_20",
+            "redundant": true
+          }
+        ],
+        "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+      },
+      "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_robust_shock_db8e7eec3491",
+      "horizon": 20,
+      "hypothesis_id": "candidate:evo_g1_robust_shock_db8e7eec3491:h20",
+      "result": {
+        "decision": "REJECTED",
+        "fold_metrics": [],
+        "holm_adjusted_p": 1.0,
+        "p_value": 1.0,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5006321112515802,
+            "mae": 0.030593639568212785,
+            "n": 1582,
+            "rmse": 0.039295130977159996
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4829329962073325,
+            "mae": 0.045226897801845564,
+            "n": 1582,
+            "rmse": 0.061269040023621164
+          },
+          "persistence": {
+            "directional_accuracy": 0.47850821744627053,
+            "mae": 0.1367408390812921,
+            "n": 1582,
+            "rmse": 0.18593253011986524
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.030246879501848456,
+            "n": 1582,
+            "rmse": 0.03874812901956265
+          }
+        },
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.06277205511456116,
+              "downside_semivolatility_20": -0.03942750343033099,
+              "drawdown_20": 0.1826186679335568,
+              "log_return_1": 0.937910646632937,
+              "log_return_5": 0.3660887043569128,
+              "momentum_20": 0.03154452849322846,
+              "realized_volatility_20": 0.007786467519310601,
+              "return_autocorrelation_1_60": -0.005917622759404282,
+              "return_excess_kurtosis_60": 0.007081923302749321,
+              "return_skew_60": 0.04353637280774925,
+              "return_zscore_20": 0.9616978841113514,
+              "sma_gap_20": 0.21390607615005472,
+              "variance_ratio_5_60": 0.02608773433503015,
+              "volatility_regime_ratio_20_60": 0.037826057359630696
+            },
+            "max_abs_correlation": 0.9616978841113514,
+            "max_abs_correlation_feature": "return_zscore_20",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.02328231085475432,
+              "downside_semivolatility_20": -0.1008410414297144,
+              "drawdown_20": 0.2740331505337908,
+              "log_return_1": 0.9060891957268784,
+              "log_return_5": 0.3564246791156076,
+              "momentum_20": 0.08203881705653573,
+              "realized_volatility_20": -0.03968724926130566,
+              "return_autocorrelation_1_60": -0.014892577142963423,
+              "return_excess_kurtosis_60": -0.06043599755789823,
+              "return_skew_60": 0.08808963679545485,
+              "return_zscore_20": 0.9594361440571524,
+              "sma_gap_20": 0.2636067544544576,
+              "variance_ratio_5_60": -0.004790949758154487,
+              "volatility_regime_ratio_20_60": -0.025430729060509385
+            },
+            "max_abs_correlation": 0.9594361440571524,
+            "max_abs_correlation_feature": "return_zscore_20",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.030309222399490736,
+              "downside_semivolatility_20": -0.08836894838467338,
+              "drawdown_20": 0.2288206014146489,
+              "log_return_1": 0.9166584545062607,
+              "log_return_5": 0.362217248392294,
+              "momentum_20": 0.08033814006732345,
+              "realized_volatility_20": -0.0392662779285734,
+              "return_autocorrelation_1_60": 0.004910906376438923,
+              "return_excess_kurtosis_60": -0.044280184907412375,
+              "return_skew_60": 0.07202739569702071,
+              "return_zscore_20": 0.9563970308499747,
+              "sma_gap_20": 0.2639797791472892,
+              "variance_ratio_5_60": 0.01888147858579709,
+              "volatility_regime_ratio_20_60": -0.009862805020870443
+            },
+            "max_abs_correlation": 0.9563970308499747,
+            "max_abs_correlation_feature": "return_zscore_20",
+            "redundant": true
+          }
+        ],
+        "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+      },
+      "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_robust_shock_1b51f8d59431",
+      "horizon": 20,
+      "hypothesis_id": "candidate:evo_g1_robust_shock_1b51f8d59431:h20",
+      "result": {
+        "decision": "REJECTED",
+        "fold_metrics": [],
+        "holm_adjusted_p": 1.0,
+        "p_value": 1.0,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5006321112515802,
+            "mae": 0.030593639568212785,
+            "n": 1582,
+            "rmse": 0.039295130977159996
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4829329962073325,
+            "mae": 0.045226897801845564,
+            "n": 1582,
+            "rmse": 0.061269040023621164
+          },
+          "persistence": {
+            "directional_accuracy": 0.47850821744627053,
+            "mae": 0.1367408390812921,
+            "n": 1582,
+            "rmse": 0.18593253011986524
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.030246879501848456,
+            "n": 1582,
+            "rmse": 0.03874812901956265
+          }
+        },
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.05974720559722427,
+              "downside_semivolatility_20": -0.12935962899594308,
+              "drawdown_20": 0.27160101007543463,
+              "log_return_1": 0.96434719933888,
+              "log_return_5": 0.4183492995773836,
+              "momentum_20": 0.12910686233086177,
+              "realized_volatility_20": -0.021417697686742662,
+              "return_autocorrelation_1_60": -0.042790142195669255,
+              "return_excess_kurtosis_60": 0.01765572359007958,
+              "return_skew_60": 0.06277053480394312,
+              "return_zscore_20": 0.9550889300863763,
+              "sma_gap_20": 0.2992065761877612,
+              "variance_ratio_5_60": 0.020045440398175036,
+              "volatility_regime_ratio_20_60": 0.008877020063214848
+            },
+            "max_abs_correlation": 0.96434719933888,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.021560045707471307,
+              "downside_semivolatility_20": -0.1414334122613451,
+              "drawdown_20": 0.33728813652198686,
+              "log_return_1": 0.951162526925322,
+              "log_return_5": 0.4011046759204691,
+              "momentum_20": 0.154837776117657,
+              "realized_volatility_20": -0.04755327156961205,
+              "return_autocorrelation_1_60": -0.018253632524466004,
+              "return_excess_kurtosis_60": -0.06312555742523863,
+              "return_skew_60": 0.11809365423231034,
+              "return_zscore_20": 0.9283392691173246,
+              "sma_gap_20": 0.3274655250927058,
+              "variance_ratio_5_60": 0.004935950837424526,
+              "volatility_regime_ratio_20_60": -0.033162420215965216
+            },
+            "max_abs_correlation": 0.951162526925322,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.03419551448044115,
+              "downside_semivolatility_20": -0.14318315574847976,
+              "drawdown_20": 0.2981706681494363,
+              "log_return_1": 0.9546879723841377,
+              "log_return_5": 0.402396183981723,
+              "momentum_20": 0.1528903070112608,
+              "realized_volatility_20": -0.06590095811052589,
+              "return_autocorrelation_1_60": 0.0006830472352261642,
+              "return_excess_kurtosis_60": -0.0570711440900205,
+              "return_skew_60": 0.09509754194076138,
+              "return_zscore_20": 0.9366448754089314,
+              "sma_gap_20": 0.3270686373369959,
+              "variance_ratio_5_60": 0.022255903584493603,
+              "volatility_regime_ratio_20_60": -0.039522251478848774
+            },
+            "max_abs_correlation": 0.9546879723841377,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          }
+        ],
+        "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+      },
+      "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+    },
+    {
+      "coverage": 1.0,
+      "feature_id": "evo_g1_robust_shock_3e6653e38458",
+      "horizon": 20,
+      "hypothesis_id": "candidate:evo_g1_robust_shock_3e6653e38458:h20",
+      "result": {
+        "decision": "REJECTED",
+        "fold_metrics": [],
+        "holm_adjusted_p": 1.0,
+        "p_value": 1.0,
+        "parent_baselines": {
+          "historical_mean": {
+            "directional_accuracy": 0.5006321112515802,
+            "mae": 0.030593639568212785,
+            "n": 1582,
+            "rmse": 0.039295130977159996
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4829329962073325,
+            "mae": 0.045226897801845564,
+            "n": 1582,
+            "rmse": 0.061269040023621164
+          },
+          "persistence": {
+            "directional_accuracy": 0.47850821744627053,
+            "mae": 0.1367408390812921,
+            "n": 1582,
+            "rmse": 0.18593253011986524
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.030246879501848456,
+            "n": 1582,
+            "rmse": 0.03874812901956265
+          }
+        },
+        "redundancy_by_fold": [
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.06439069598813295,
+              "downside_semivolatility_20": -0.139955599839622,
+              "drawdown_20": 0.302375694856173,
+              "log_return_1": 0.9791094904278043,
+              "log_return_5": 0.4371603933699038,
+              "momentum_20": 0.15336114196936543,
+              "realized_volatility_20": -0.0211890816666861,
+              "return_autocorrelation_1_60": -0.027973955140389632,
+              "return_excess_kurtosis_60": 0.017956642417482214,
+              "return_skew_60": 0.04359525698839876,
+              "return_zscore_20": 0.9622145679473474,
+              "sma_gap_20": 0.32637620483038116,
+              "variance_ratio_5_60": 0.02528045796236303,
+              "volatility_regime_ratio_20_60": 0.003740512025117188
+            },
+            "max_abs_correlation": 0.9791094904278043,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.012409191880717296,
+              "downside_semivolatility_20": -0.12379797132452386,
+              "drawdown_20": 0.3452172074334138,
+              "log_return_1": 0.9685234400109076,
+              "log_return_5": 0.4133201226133429,
+              "momentum_20": 0.16080086319425574,
+              "realized_volatility_20": -0.029411480153749173,
+              "return_autocorrelation_1_60": -0.0042253854623441256,
+              "return_excess_kurtosis_60": -0.057409166320014686,
+              "return_skew_60": 0.10737303166859993,
+              "return_zscore_20": 0.918393242478745,
+              "sma_gap_20": 0.33986980632081043,
+              "variance_ratio_5_60": 0.007195462433404294,
+              "volatility_regime_ratio_20_60": -0.018803200776482232
+            },
+            "max_abs_correlation": 0.9685234400109076,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          },
+          {
+            "correlations": {
+              "absolute_return_q95_60": -0.028986313720011994,
+              "downside_semivolatility_20": -0.13457349671282898,
+              "drawdown_20": 0.3070727501228715,
+              "log_return_1": 0.9677199038334328,
+              "log_return_5": 0.4152591830215782,
+              "momentum_20": 0.16335660853580006,
+              "realized_volatility_20": -0.05194767781527546,
+              "return_autocorrelation_1_60": 0.006569634286387816,
+              "return_excess_kurtosis_60": -0.06312614733339061,
+              "return_skew_60": 0.10078193601265449,
+              "return_zscore_20": 0.9312459112299721,
+              "sma_gap_20": 0.34040075635376843,
+              "variance_ratio_5_60": 0.018328367553319718,
+              "volatility_regime_ratio_20_60": -0.021979626466355293
+            },
+            "max_abs_correlation": 0.9677199038334328,
+            "max_abs_correlation_feature": "log_return_1",
+            "redundant": true
+          }
+        ],
+        "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+      },
+      "status": "REJECTED_TRAIN_FOLD_REDUNDANCY"
+    }
+  ],
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "conditional_refit_trials": [
+    {
+      "available_fold_metrics": [
+        {
+          "alpha_frozen_from_parent": 10.0,
+          "evaluation_state_rows": 150,
+          "fold": 2,
+          "parent_ridge": {
+            "directional_accuracy": 0.4266666666666667,
+            "mae": 0.008761637734393705,
+            "n": 150,
+            "rmse": 0.012713168908087632
+          },
+          "state_ridge": {
+            "directional_accuracy": 0.4666666666666667,
+            "mae": 0.009669286573839739,
+            "n": 150,
+            "rmse": 0.013836909979215805
+          },
+          "training_state_rows": 201,
+          "training_threshold_q75": 1.096188372018319
+        },
+        {
+          "alpha_frozen_from_parent": 10.0,
+          "evaluation_state_rows": 161,
+          "fold": 3,
+          "parent_ridge": {
+            "directional_accuracy": 0.5652173913043478,
+            "mae": 0.00785326446225495,
+            "n": 161,
+            "rmse": 0.009930768813704515
+          },
+          "state_ridge": {
+            "directional_accuracy": 0.5590062111801242,
+            "mae": 0.007785450768946019,
+            "n": 161,
+            "rmse": 0.009862167351785885
+          },
+          "training_state_rows": 352,
+          "training_threshold_q75": 1.0963263669815357
+        }
+      ],
+      "available_rows": 311,
+      "decision": "INCONCLUSIVE",
+      "holm_adjusted_p": 1.0,
+      "horizon": 1,
+      "hypothesis_id": "regime_refit:high_volatility:h1",
+      "raw_p_value": 1.0,
+      "reason": [
+        "minimum_regime_sample_not_met"
+      ],
+      "state": "high_volatility",
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "classification": "ADAPTIVE_EXPLORATORY_DEVELOPMENT_ONLY",
+      "comparison": {
+        "block_length": 11,
+        "lower_95": -0.00014871710300915107,
+        "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+        "positive_values_favor_candidate": true,
+        "replicates": 1000,
+        "seed": 11818,
+        "status": "COMPLETED",
+        "two_sided_p": 0.852,
+        "upper_95": 0.00010214057879695883
+      },
+      "decision": "INCONCLUSIVE",
+      "fold_metrics": [
+        {
+          "alpha_frozen_from_parent": 10.0,
+          "evaluation_state_rows": 378,
+          "fold": 1,
+          "parent_ridge": {
+            "directional_accuracy": 0.5079365079365079,
+            "mae": 0.0055477169358397185,
+            "n": 378,
+            "rmse": 0.007290828297027753
+          },
+          "state_ridge": {
+            "directional_accuracy": 0.5079365079365079,
+            "mae": 0.005757177826761812,
+            "n": 378,
+            "rmse": 0.007542617049012575
+          },
+          "training_state_rows": 150,
+          "training_threshold_q75": 1.0554246201890458
+        },
+        {
+          "alpha_frozen_from_parent": 10.0,
+          "evaluation_state_rows": 453,
+          "fold": 2,
+          "parent_ridge": {
+            "directional_accuracy": 0.47240618101545256,
+            "mae": 0.0069953959316466224,
+            "n": 453,
+            "rmse": 0.009171682177090027
+          },
+          "state_ridge": {
+            "directional_accuracy": 0.4966887417218543,
+            "mae": 0.006787361435992527,
+            "n": 453,
+            "rmse": 0.009045552053873961
+          },
+          "training_state_rows": 603,
+          "training_threshold_q75": 1.096188372018319
+        },
+        {
+          "alpha_frozen_from_parent": 10.0,
+          "evaluation_state_rows": 442,
+          "fold": 3,
+          "parent_ridge": {
+            "directional_accuracy": 0.49095022624434387,
+            "mae": 0.0064248198506950405,
+            "n": 442,
+            "rmse": 0.008585255377296477
+          },
+          "state_ridge": {
+            "directional_accuracy": 0.504524886877828,
+            "mae": 0.006395237203617954,
+            "n": 442,
+            "rmse": 0.008574850705963867
+          },
+          "training_state_rows": 1055,
+          "training_threshold_q75": 1.0963263669815357
+        }
+      ],
+      "holm_adjusted_p": 1.0,
+      "horizon": 1,
+      "hypothesis_id": "regime_refit:other:h1",
+      "incremental_rmse_improvement": -1.3570461500141129e-05,
+      "n": 1273,
+      "parent_ridge": {
+        "directional_accuracy": 0.48939512961508247,
+        "mae": 0.006367416914996498,
+        "n": 1273,
+        "rmse": 0.008444523696135608
+      },
+      "positive_improvement_folds": 2,
+      "raw_p_value": 0.852,
+      "reason": [],
+      "state": "other",
+      "state_ridge": {
+        "directional_accuracy": 0.5027494108405341,
+        "mae": 0.006345312484697341,
+        "n": 1273,
+        "rmse": 0.00845809415763575
+      },
+      "status": "SCORED"
+    },
+    {
+      "available_fold_metrics": [
+        {
+          "alpha_frozen_from_parent": 10.0,
+          "evaluation_state_rows": 128,
+          "fold": 2,
+          "parent_ridge": {
+            "directional_accuracy": 0.59375,
+            "mae": 0.015038048584209164,
+            "n": 128,
+            "rmse": 0.02071406234908366
+          },
+          "state_ridge": {
+            "directional_accuracy": 0.5859375,
+            "mae": 0.0178035458096279,
+            "n": 128,
+            "rmse": 0.023293595210082462
+          },
+          "training_state_rows": 211,
+          "training_threshold_q75": 1.1017336983870982
+        },
+        {
+          "alpha_frozen_from_parent": 10.0,
+          "evaluation_state_rows": 159,
+          "fold": 3,
+          "parent_ridge": {
+            "directional_accuracy": 0.6163522012578616,
+            "mae": 0.01715505561441961,
+            "n": 159,
+            "rmse": 0.021392118530552822
+          },
+          "state_ridge": {
+            "directional_accuracy": 0.6540880503144654,
+            "mae": 0.01763746058016282,
+            "n": 159,
+            "rmse": 0.021891109369510636
+          },
+          "training_state_rows": 356,
+          "training_threshold_q75": 1.0942563773119751
+        }
+      ],
+      "available_rows": 287,
+      "decision": "INCONCLUSIVE",
+      "holm_adjusted_p": 1.0,
+      "horizon": 5,
+      "hypothesis_id": "regime_refit:high_volatility:h5",
+      "raw_p_value": 1.0,
+      "reason": [
+        "minimum_regime_sample_not_met"
+      ],
+      "state": "high_volatility",
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "classification": "ADAPTIVE_EXPLORATORY_DEVELOPMENT_ONLY",
+      "comparison": {
+        "block_length": 11,
+        "lower_95": -0.0017711736049337871,
+        "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+        "positive_values_favor_candidate": true,
+        "replicates": 1000,
+        "seed": 15818,
+        "status": "COMPLETED",
+        "two_sided_p": 0.000999000999000999,
+        "upper_95": -0.0006304624323632954
+      },
+      "decision": "INCONCLUSIVE",
+      "fold_metrics": [
+        {
+          "alpha_frozen_from_parent": 10.0,
+          "evaluation_state_rows": 333,
+          "fold": 1,
+          "parent_ridge": {
+            "directional_accuracy": 0.4954954954954955,
+            "mae": 0.024304727435936823,
+            "n": 333,
+            "rmse": 0.03094471442901554
+          },
+          "state_ridge": {
+            "directional_accuracy": 0.4954954954954955,
+            "mae": 0.026979886082701705,
+            "n": 333,
+            "rmse": 0.03408554887568212
+          },
+          "training_state_rows": 198,
+          "training_threshold_q75": 1.047583201431257
+        },
+        {
+          "alpha_frozen_from_parent": 10.0,
+          "evaluation_state_rows": 451,
+          "fold": 2,
+          "parent_ridge": {
+            "directional_accuracy": 0.541019955654102,
+            "mae": 0.01586014156646148,
+            "n": 451,
+            "rmse": 0.02081691437659936
+          },
+          "state_ridge": {
+            "directional_accuracy": 0.5343680709534369,
+            "mae": 0.01599409827334984,
+            "n": 451,
+            "rmse": 0.02089301718154474
+          },
+          "training_state_rows": 633,
+          "training_threshold_q75": 1.1017336983870982
+        },
+        {
+          "alpha_frozen_from_parent": 10.0,
+          "evaluation_state_rows": 420,
+          "fold": 3,
+          "parent_ridge": {
+            "directional_accuracy": 0.49047619047619045,
+            "mae": 0.014871383827674875,
+            "n": 420,
+            "rmse": 0.019177193029414268
+          },
+          "state_ridge": {
+            "directional_accuracy": 0.5190476190476191,
+            "mae": 0.014884309376250647,
+            "n": 420,
+            "rmse": 0.019057723612655095
+          },
+          "training_state_rows": 1067,
+          "training_threshold_q75": 1.0942563773119751
+        }
+      ],
+      "holm_adjusted_p": 0.023976023976023976,
+      "horizon": 5,
+      "hypothesis_id": "regime_refit:other:h5",
+      "incremental_rmse_improvement": -0.0011612677900949588,
+      "n": 1204,
+      "parent_ridge": {
+        "directional_accuracy": 0.510797342192691,
+        "mae": 0.01785081336400709,
+        "n": 1204,
+        "rmse": 0.02356816454168453
+      },
+      "positive_improvement_folds": 1,
+      "raw_p_value": 0.000999000999000999,
+      "reason": [],
+      "state": "other",
+      "state_ridge": {
+        "directional_accuracy": 0.5182724252491694,
+        "mae": 0.01864539063525392,
+        "n": 1204,
+        "rmse": 0.02472943233177949
+      },
+      "status": "SCORED"
+    },
+    {
+      "available_fold_metrics": [
+        {
+          "alpha_frozen_from_parent": 10.0,
+          "evaluation_state_rows": 110,
+          "fold": 2,
+          "parent_ridge": {
+            "directional_accuracy": 0.509090909090909,
+            "mae": 0.02756454811042055,
+            "n": 110,
+            "rmse": 0.035874687492594495
+          },
+          "state_ridge": {
+            "directional_accuracy": 0.6181818181818182,
+            "mae": 0.029154489027987448,
+            "n": 110,
+            "rmse": 0.03590945353503243
+          },
+          "training_state_rows": 230,
+          "training_threshold_q75": 1.1025217164367955
+        },
+        {
+          "alpha_frozen_from_parent": 10.0,
+          "evaluation_state_rows": 146,
+          "fold": 3,
+          "parent_ridge": {
+            "directional_accuracy": 0.7876712328767124,
+            "mae": 0.02434093548214432,
+            "n": 146,
+            "rmse": 0.031765625522386744
+          },
+          "state_ridge": {
+            "directional_accuracy": 0.7191780821917808,
+            "mae": 0.030028621430625065,
+            "n": 146,
+            "rmse": 0.039438499484458094
+          },
+          "training_state_rows": 362,
+          "training_threshold_q75": 1.0910235817309977
+        }
+      ],
+      "available_rows": 256,
+      "decision": "INCONCLUSIVE",
+      "holm_adjusted_p": 1.0,
+      "horizon": 20,
+      "hypothesis_id": "regime_refit:high_volatility:h20",
+      "raw_p_value": 1.0,
+      "reason": [
+        "minimum_regime_sample_not_met"
+      ],
+      "state": "high_volatility",
+      "status": "INCONCLUSIVE"
+    },
+    {
+      "classification": "ADAPTIVE_EXPLORATORY_DEVELOPMENT_ONLY",
+      "comparison": {
+        "block_length": 20,
+        "lower_95": -0.002914963049684315,
+        "method": "paired circular moving-block bootstrap, sampled within outer fold boundaries; exploratory",
+        "positive_values_favor_candidate": true,
+        "replicates": 1000,
+        "seed": 30818,
+        "status": "COMPLETED",
+        "two_sided_p": 0.728,
+        "upper_95": 0.0023952725742474377
+      },
+      "decision": "INCONCLUSIVE",
+      "fold_metrics": [
+        {
+          "alpha_frozen_from_parent": 10.0,
+          "evaluation_state_rows": 332,
+          "fold": 1,
+          "parent_ridge": {
+            "directional_accuracy": 0.35240963855421686,
+            "mae": 0.06311123661358868,
+            "n": 332,
+            "rmse": 0.07925201423881846
+          },
+          "state_ridge": {
+            "directional_accuracy": 0.3313253012048193,
+            "mae": 0.05892382949266014,
+            "n": 332,
+            "rmse": 0.07600072879889949
+          },
+          "training_state_rows": 292,
+          "training_threshold_q75": 1.0614352453264886
+        },
+        {
+          "alpha_frozen_from_parent": 10.0,
+          "evaluation_state_rows": 417,
+          "fold": 2,
+          "parent_ridge": {
+            "directional_accuracy": 0.44364508393285373,
+            "mae": 0.034514512539532326,
+            "n": 417,
+            "rmse": 0.04159846793032906
+          },
+          "state_ridge": {
+            "directional_accuracy": 0.3405275779376499,
+            "mae": 0.039071162299462434,
+            "n": 417,
+            "rmse": 0.04645156437922645
+          },
+          "training_state_rows": 688,
+          "training_threshold_q75": 1.1025217164367955
+        },
+        {
+          "alpha_frozen_from_parent": 10.0,
+          "evaluation_state_rows": 381,
+          "fold": 3,
+          "parent_ridge": {
+            "directional_accuracy": 0.5511811023622047,
+            "mae": 0.033763918870476736,
+            "n": 381,
+            "rmse": 0.039749280973417934
+          },
+          "state_ridge": {
+            "directional_accuracy": 0.5328083989501312,
+            "mae": 0.03436054087854355,
+            "n": 381,
+            "rmse": 0.04116834408969049
+          },
+          "training_state_rows": 1083,
+          "training_threshold_q75": 1.0910235817309977
+        }
+      ],
+      "holm_adjusted_p": 1.0,
+      "horizon": 20,
+      "hypothesis_id": "regime_refit:other:h20",
+      "incremental_rmse_improvement": -0.00043616656505066076,
+      "n": 1130,
+      "parent_ridge": {
+        "directional_accuracy": 0.45309734513274336,
+        "mae": 0.04266330564101598,
+        "n": 1130,
+        "rmse": 0.05492412421191804
+      },
+      "positive_improvement_folds": 1,
+      "raw_p_value": 0.728,
+      "reason": [],
+      "state": "other",
+      "state_ridge": {
+        "directional_accuracy": 0.4026548672566372,
+        "mae": 0.04331570986297707,
+        "n": 1130,
+        "rmse": 0.055360290776968704
+      },
+      "status": "SCORED"
+    }
+  ],
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

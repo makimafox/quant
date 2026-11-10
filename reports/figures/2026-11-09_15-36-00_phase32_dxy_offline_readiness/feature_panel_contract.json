@@ -1,0 +1,82 @@
+{
+  "excluded_inputs": [
+    "VIX",
+    "other assets",
+    "CPI",
+    "DFF",
+    "DFII10",
+    "COT",
+    "OHLC range/body/gap estimators",
+    "recursive EWMA as a feature",
+    "any target-derived future statistic"
+  ],
+  "feature_clock": "Strict-prior by one native observation; origin time itself is an assumed date-label ordering only.",
+  "features": [
+    {
+      "available_at_origin": "Assume the t\u22121 bar is complete before the t origin; actual completion/availability unknown.",
+      "feature_id": "squared_return_lag1",
+      "formula": "r[t\u22121]^2 = (ln(C[t\u22121]/C[t\u22122]))^2",
+      "identity_sha256": "82162d18b72cb07da1abf01039e19724fd88e6add4d689d736d21f26e13115b6",
+      "lookback_returns": 1,
+      "prior_lag_rows": 1,
+      "role": "prior one-row squared return shock",
+      "source_columns": [
+        "close"
+      ],
+      "warmup_first_valid_source_row_index": 2
+    },
+    {
+      "available_at_origin": "Assume all five prior native rows were complete before the t origin; actual availability unknown.",
+      "feature_id": "realized_variance_5_lag1",
+      "formula": "mean(r[i]^2 for i=t\u22125..t\u22121)",
+      "identity_sha256": "169901d7c14b4d7d2fba3d18b6589490ea4e6425ff80f14e242ae07b59f3bc7a",
+      "lookback_returns": 5,
+      "prior_lag_rows": 1,
+      "role": "short prior realized variance state",
+      "source_columns": [
+        "close"
+      ],
+      "warmup_first_valid_source_row_index": 6
+    },
+    {
+      "available_at_origin": "Assume all twenty prior native rows were complete before the t origin; actual availability unknown.",
+      "feature_id": "realized_variance_20_lag1",
+      "formula": "mean(r[i]^2 for i=t\u221220..t\u22121)",
+      "identity_sha256": "a24f6968fdd677a415b06218fd3d0d5627e5533d731ea38534583a7442df3f63",
+      "lookback_returns": 20,
+      "prior_lag_rows": 1,
+      "role": "longer prior realized variance state",
+      "source_columns": [
+        "close"
+      ],
+      "warmup_first_valid_source_row_index": 21
+    },
+    {
+      "available_at_origin": "Assume all twenty prior native rows were complete before the t origin; actual availability unknown.",
+      "feature_id": "volatility_of_variance_20_lag1",
+      "formula": "population_std(r[i]^2 for i=t\u221220..t\u22121; ddof=0)",
+      "identity_sha256": "4ead17df5598fb91d8814d3718b4cefda5274cf2c0727e346a482386270bbcfb",
+      "lookback_returns": 20,
+      "prior_lag_rows": 1,
+      "role": "dispersion of recent squared-return variance contributions",
+      "source_columns": [
+        "close"
+      ],
+      "warmup_first_valid_source_row_index": 21
+    }
+  ],
+  "implementation_pointer": "src/quant/eda/phase15_1_real_baseline.py:_engineer_real_features (close-only expressions); IDs are selected from its four lagged columns.",
+  "imputation": "None; after the fixed warmup, any missing or nonfinite feature is a fail-closed source/implementation issue; no row-specific fill.",
+  "leakage_guard": "Feature dependencies for origin t end at t\u22121. Mutating source rows after origin t must leave that origin feature vector unchanged. Feature panel stays fixed across horizons and folds.",
+  "normalization": "StandardScaler fit independently inside each training fold only; never fit on validation/test rows.",
+  "panel_id": "dxy_close_variance_panel_v1",
+  "phase32_empirical_feature_values_constructed": false,
+  "registry_note": "Feature registry v1.4.0 does not define these exact lagged IDs; the protocol pins IDs/formulas to the existing Phase15.1 builder rather than claiming registry membership.",
+  "schema_version": "phase32_feature_panel_v1",
+  "selection_policy": "All four predeclared features are taken as the smallest directly comparable close-only panel from the prior Phase15.1/Phase28 fixed panel. No Phase32 outcome-based selection or correlation screen was run. They are reused features, not new feature families.",
+  "source_fields": [
+    "close"
+  ],
+  "unique_feature_id_count": 4,
+  "warmup": "Full panel first complete at source row index 21 (22 closes); preserve earlier NaNs and drop those warmup rows once, identically for every horizon/model."
+}

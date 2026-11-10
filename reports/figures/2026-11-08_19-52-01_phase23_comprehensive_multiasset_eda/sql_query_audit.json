@@ -1,0 +1,114 @@
+{
+  "queries": [
+    {
+      "name": "snapshot_state",
+      "sha256": "7464cc06299d655640a567ba4e65e6186f0a928197a34f412a716f0648882d64",
+      "sql": "SELECT current_database() database_name,current_setting('transaction_isolation') isolation,current_setting('transaction_read_only') read_only,txid_current_snapshot()::text snapshot_id,transaction_timestamp() started_at"
+    },
+    {
+      "name": "relations",
+      "sha256": "c258f0e0a961bd544e82168f073e0002e0a1d73c59487c0183bdd86455e7a34e",
+      "sql": "SELECT table_schema,table_name,table_type FROM information_schema.tables WHERE table_schema='public' ORDER BY table_type,table_name"
+    },
+    {
+      "name": "columns",
+      "sha256": "084b9bebc2afcb661e344e6cdddc828ead2d3680de53f268fbff7372a0fdd288",
+      "sql": "SELECT table_name,ordinal_position,column_name,data_type,is_nullable,column_default FROM information_schema.columns WHERE table_schema='public' ORDER BY table_name,ordinal_position"
+    },
+    {
+      "name": "constraints",
+      "sha256": "006180d3fea74aa9dddb0d88a3559c3773472eb984b94955b73915e4da6ec29f",
+      "sql": "SELECT r.relname table_name,k.conname constraint_name,k.contype constraint_type,pg_get_constraintdef(k.oid) definition FROM pg_constraint k JOIN pg_class r ON r.oid=k.conrelid JOIN pg_namespace n ON n.oid=r.relnamespace WHERE n.nspname='public' ORDER BY r.relname,k.conname"
+    },
+    {
+      "name": "market_quality",
+      "sha256": "ca99bbfbdcd8a3b694dde6679db34f95d0760f5b9c92f1a26977d6f7fea271ae",
+      "sql": "SELECT symbol,count(*) rows,count(distinct trade_date) distinct_dates,min(trade_date) first_date,max(trade_date) last_date,count(*) FILTER(WHERE open IS NULL OR high IS NULL OR low IS NULL OR close IS NULL) null_ohlc,count(*) FILTER(WHERE adj_close IS NULL) null_adj_close,count(*) FILTER(WHERE volume IS NULL) null_volume,count(*) FILTER(WHERE ohlc_valid IS DISTINCT FROM TRUE) invalid_flag,count(*) FILTER(WHERE open::text IN('NaN','Infinity','-Infinity') OR high::text IN('NaN','Infinity','-Infinity') OR low::text IN('NaN','Infinity','-Infinity') OR close::text IN('NaN','Infinity','-Infinity')) nonfinite,count(*) FILTER(WHERE open<=0 OR high<=0 OR low<=0 OR close<=0) nonpositive,count(*) FILTER(WHERE high<GREATEST(open,close) OR low>LEAST(open,close) OR high<low) incoherent,array_agg(distinct source order by source) sources,array_agg(distinct provider_symbol order by provider_symbol) providers,array_agg(distinct source_interval order by source_interval) intervals,count(*) FILTER(WHERE source IS NULL OR provider_symbol IS NULL OR source_interval IS NULL OR source_timestamp_th IS NULL OR ingested_at IS NULL) missing_provenance FROM market_prices GROUP BY symbol ORDER BY symbol"
+    },
+    {
+      "name": "market_identity_groups",
+      "sha256": "08c51f239cdbc6f3e0fcbc6156fcd6811390e389152fdb46d96a25271357fce9",
+      "sql": "SELECT symbol,source,provider_symbol,source_interval,count(*) rows,min(trade_date) first_date,max(trade_date) last_date FROM market_prices GROUP BY symbol,source,provider_symbol,source_interval ORDER BY symbol,source,provider_symbol,source_interval"
+    },
+    {
+      "name": "market_pk_duplicate_check",
+      "sha256": "33f18d2854817037045c4c7fa9d02ab0352494406d9731f79153496563e34cc8",
+      "sql": "SELECT count(*) rows,count(distinct(symbol,trade_date)) unique_keys,count(*)-count(distinct(symbol,trade_date)) duplicate_keys FROM market_prices"
+    },
+    {
+      "name": "market_date_steps",
+      "sha256": "8da38b926f4073928df140dc95106444ca451393c76d4ba57fe79922f13a8f56",
+      "sql": "SELECT symbol,step_days,count(*) n FROM(SELECT symbol,trade_date-lag(trade_date) over(partition by symbol order by trade_date) step_days FROM market_prices) q WHERE step_days IS NOT NULL GROUP BY symbol,step_days ORDER BY symbol,step_days"
+    },
+    {
+      "name": "market_month_counts",
+      "sha256": "c6664e630d1fb3536c8d0e5e892c8e29548b3839f16a63797caeffcf162e6210",
+      "sql": "SELECT symbol,date_trunc('month',trade_date)::date month_start,count(*) n FROM market_prices GROUP BY symbol,month_start ORDER BY symbol,month_start"
+    },
+    {
+      "name": "macro_quality",
+      "sha256": "ada3fa2db213252fedb6bb230da983a06e62ba2dcdcfd767d7bf1faa27b538eb",
+      "sql": "SELECT series_id,count(*) rows,count(distinct obs_date) distinct_dates,min(obs_date) first_date,max(obs_date) last_date,count(*) FILTER(WHERE value IS NULL) null_values,count(*) FILTER(WHERE value_status='source_missing') source_missing,count(*) FILTER(WHERE value_status='observed') observed,array_agg(distinct source order by source) sources FROM macro_indicators GROUP BY series_id ORDER BY series_id"
+    },
+    {
+      "name": "macro_date_steps",
+      "sha256": "c42c6effd159804c09f03ba539841728affe6477972e198743dea0f7b3b81973",
+      "sql": "SELECT series_id,step_days,count(*) n FROM(SELECT series_id,obs_date-lag(obs_date) over(partition by series_id order by obs_date) step_days FROM macro_indicators)q WHERE step_days IS NOT NULL GROUP BY series_id,step_days ORDER BY series_id,step_days"
+    },
+    {
+      "name": "cot_quality",
+      "sha256": "07589350055bddf8dc631dcf630a63859acd3a25a2bd0c0eb566d9d2bf036cd4",
+      "sql": "SELECT commodity,count(*) rows,count(distinct report_date) distinct_dates,min(report_date) first_date,max(report_date) last_date,array_agg(distinct source order by source) sources,array_agg(distinct market_name order by market_name) markets,count(*) FILTER(WHERE open_interest IS NULL) null_oi,count(*) FILTER(WHERE net_speculative_position IS NULL) null_net,count(*) FILTER(WHERE noncomm_long IS NULL OR noncomm_short IS NULL OR noncomm_spread IS NULL OR comm_long IS NULL OR comm_short IS NULL OR reportable_long IS NULL OR reportable_short IS NULL OR nonreportable_long IS NULL OR nonreportable_short IS NULL) rows_other_null FROM cot_positioning GROUP BY commodity ORDER BY commodity"
+    },
+    {
+      "name": "cot_date_steps",
+      "sha256": "18b95443d4d723e5c16775d259037d9695c3157ce5bd5681f47ff1756205f6b2",
+      "sql": "SELECT commodity,step_days,count(*) n FROM(SELECT commodity,report_date-lag(report_date) over(partition by commodity order by report_date) step_days FROM cot_positioning)q WHERE step_days IS NOT NULL GROUP BY commodity,step_days ORDER BY commodity,step_days"
+    },
+    {
+      "name": "derived_feature_null_counts",
+      "sha256": "450148847e3877c569aa77e2adac231de3c399656e42866a048f292700420d10",
+      "sql": "SELECT count(*) rows,count(distinct trade_date) distinct_dates,min(trade_date) first_date,max(trade_date) last_date,count(*) FILTER(WHERE \"trade_date\" IS NULL) AS \"null_trade_date\", count(*) FILTER(WHERE \"gold_close\" IS NULL) AS \"null_gold_close\", count(*) FILTER(WHERE \"silver_close\" IS NULL) AS \"null_silver_close\", count(*) FILTER(WHERE \"sp500_close\" IS NULL) AS \"null_sp500_close\", count(*) FILTER(WHERE \"vix_close\" IS NULL) AS \"null_vix_close\", count(*) FILTER(WHERE \"dxy_close\" IS NULL) AS \"null_dxy_close\", count(*) FILTER(WHERE \"fed_funds_rate\" IS NULL) AS \"null_fed_funds_rate\", count(*) FILTER(WHERE \"real_yield_10y\" IS NULL) AS \"null_real_yield_10y\", count(*) FILTER(WHERE \"cpi\" IS NULL) AS \"null_cpi\", count(*) FILTER(WHERE \"gold_return_1d\" IS NULL) AS \"null_gold_return_1d\", count(*) FILTER(WHERE \"sp500_return_1d\" IS NULL) AS \"null_sp500_return_1d\", count(*) FILTER(WHERE \"gold_volume_status\" IS NULL) AS \"null_gold_volume_status\", count(*) FILTER(WHERE \"gold_ohlc_valid\" IS NULL) AS \"null_gold_ohlc_valid\", count(*) FILTER(WHERE \"market_availability_status\" IS NULL) AS \"null_market_availability_status\", count(*) FILTER(WHERE \"outlier_review_status\" IS NULL) AS \"null_outlier_review_status\", count(*) FILTER(WHERE \"feature_status\" IS NULL) AS \"null_feature_status\", count(*) FILTER(WHERE \"silver_close_obs_date\" IS NULL) AS \"null_silver_close_obs_date\", count(*) FILTER(WHERE \"silver_close_age_days\" IS NULL) AS \"null_silver_close_age_days\", count(*) FILTER(WHERE \"silver_close_is_carried\" IS NULL) AS \"null_silver_close_is_carried\", count(*) FILTER(WHERE \"silver_close_availability_status\" IS NULL) AS \"null_silver_close_availability_status\", count(*) FILTER(WHERE \"sp500_close_obs_date\" IS NULL) AS \"null_sp500_close_obs_date\", count(*) FILTER(WHERE \"sp500_close_age_days\" IS NULL) AS \"null_sp500_close_age_days\", count(*) FILTER(WHERE \"sp500_close_is_carried\" IS NULL) AS \"null_sp500_close_is_carried\", count(*) FILTER(WHERE \"sp500_close_availability_status\" IS NULL) AS \"null_sp500_close_availability_status\", count(*) FILTER(WHERE \"vix_close_obs_date\" IS NULL) AS \"null_vix_close_obs_date\", count(*) FILTER(WHERE \"vix_close_age_days\" IS NULL) AS \"null_vix_close_age_days\", count(*) FILTER(WHERE \"vix_close_is_carried\" IS NULL) AS \"null_vix_close_is_carried\", count(*) FILTER(WHERE \"vix_close_availability_status\" IS NULL) AS \"null_vix_close_availability_status\", count(*) FILTER(WHERE \"dxy_close_obs_date\" IS NULL) AS \"null_dxy_close_obs_date\", count(*) FILTER(WHERE \"dxy_close_age_days\" IS NULL) AS \"null_dxy_close_age_days\", count(*) FILTER(WHERE \"dxy_close_is_carried\" IS NULL) AS \"null_dxy_close_is_carried\", count(*) FILTER(WHERE \"dxy_close_availability_status\" IS NULL) AS \"null_dxy_close_availability_status\", count(*) FILTER(WHERE \"fed_funds_rate_obs_date\" IS NULL) AS \"null_fed_funds_rate_obs_date\", count(*) FILTER(WHERE \"fed_funds_rate_age_days\" IS NULL) AS \"null_fed_funds_rate_age_days\", count(*) FILTER(WHERE \"fed_funds_rate_is_carried\" IS NULL) AS \"null_fed_funds_rate_is_carried\", count(*) FILTER(WHERE \"fed_funds_rate_availability_status\" IS NULL) AS \"null_fed_funds_rate_availability_status\", count(*) FILTER(WHERE \"real_yield_10y_obs_date\" IS NULL) AS \"null_real_yield_10y_obs_date\", count(*) FILTER(WHERE \"real_yield_10y_age_days\" IS NULL) AS \"null_real_yield_10y_age_days\", count(*) FILTER(WHERE \"real_yield_10y_is_carried\" IS NULL) AS \"null_real_yield_10y_is_carried\", count(*) FILTER(WHERE \"real_yield_10y_availability_status\" IS NULL) AS \"null_real_yield_10y_availability_status\", count(*) FILTER(WHERE \"cpi_obs_date\" IS NULL) AS \"null_cpi_obs_date\", count(*) FILTER(WHERE \"cpi_age_days\" IS NULL) AS \"null_cpi_age_days\", count(*) FILTER(WHERE \"cpi_is_carried\" IS NULL) AS \"null_cpi_is_carried\", count(*) FILTER(WHERE \"cpi_availability_status\" IS NULL) AS \"null_cpi_availability_status\", count(*) FILTER(WHERE \"cpi_skipped_null_period\" IS NULL) AS \"null_cpi_skipped_null_period\" FROM quant_daily_features"
+    },
+    {
+      "name": "view_definitions",
+      "sha256": "6a0cd7f9155f8266b92aca4fb9ea0f1f149838564c596b1eb824ca5098e4a414",
+      "sql": "SELECT schemaname,viewname,definition FROM pg_views WHERE schemaname='public' ORDER BY viewname"
+    },
+    {
+      "name": "market_prices_ordered_content_hash",
+      "sha256": "99797c62742561aab62999a6416b6da9eb29bbf543f52a3c068701a0934ea11f",
+      "sql": "SELECT to_jsonb(r)::text FROM market_prices r ORDER BY symbol,trade_date"
+    },
+    {
+      "name": "macro_indicators_ordered_content_hash",
+      "sha256": "17f5d199969027d7f9fc715eb7cfd504134c7e3f5c25679ae70eda3e48efead7",
+      "sql": "SELECT to_jsonb(r)::text FROM macro_indicators r ORDER BY series_id,obs_date"
+    },
+    {
+      "name": "cot_positioning_ordered_content_hash",
+      "sha256": "f056ee06b66b48b6733f4d919eebef7772f103f1e99c52e06a31fdefa2886817",
+      "sql": "SELECT to_jsonb(r)::text FROM cot_positioning r ORDER BY commodity,report_date"
+    },
+    {
+      "name": "quant_daily_features_ordered_content_hash",
+      "sha256": "3dcff86b9deb04d4b2372c3e9e97412a996f6dbc4c3b455d6c1991285667c8e9",
+      "sql": "SELECT to_jsonb(r)::text FROM quant_daily_features r ORDER BY trade_date"
+    },
+    {
+      "name": "snapshot_state_end",
+      "sha256": "4a3bab54094ccfd664101c8940dc444eb86352e486a8dc334dd5c70f60aebe30",
+      "sql": "SELECT current_setting('transaction_read_only') read_only,current_setting('transaction_isolation') isolation,txid_current_snapshot()::text snapshot_id"
+    }
+  ],
+  "query_count": 20,
+  "raw_rows_persisted": false,
+  "read_only_statement": "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY",
+  "transaction": {
+    "database_name": "quant_warehouse",
+    "isolation": "repeatable read",
+    "read_only": "on",
+    "snapshot_id": "774:774:",
+    "started_at": "2026-11-08T12:58:48.320305+00:00"
+  }
+}

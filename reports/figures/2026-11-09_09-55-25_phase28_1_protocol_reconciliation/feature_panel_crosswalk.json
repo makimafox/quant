@@ -1,0 +1,162 @@
+{
+  "features": [
+    {
+      "availability_status": "assumed_after_close; historical PIT unverified",
+      "decision": "retain; explicit draft input, implementable under assumed after-close timing",
+      "draft_feature_id": "squared_return",
+      "dtype": "float64",
+      "feature_family": "return_magnitude_predictor",
+      "formula": "r[t]^2; r[t]=ln(C[t]/C[t-1])",
+      "information_lag": "0 rows; uses close through origin t",
+      "lineage": "Phase27 candidate; formula analogue in src/quant/eda/phase15_3_fair_cutoff.py; historical Phase15.3 source lineage XAUUSD",
+      "lookback_native_returns": 1,
+      "model_input": true,
+      "readiness_row_ids": [],
+      "readiness_row_selectors": [
+        {
+          "asset": "^GSPC",
+          "feature_family": "return_magnitude_predictor",
+          "horizon_native_observations": 1,
+          "target": "forward_cumulative_realized_variance"
+        },
+        {
+          "asset": "^GSPC",
+          "feature_family": "return_magnitude_predictor",
+          "horizon_native_observations": 5,
+          "target": "forward_cumulative_realized_variance"
+        },
+        {
+          "asset": "^GSPC",
+          "feature_family": "return_magnitude_predictor",
+          "horizon_native_observations": 20,
+          "target": "forward_cumulative_realized_variance"
+        }
+      ],
+      "source": "public.market_prices.close",
+      "symbols": [
+        "^GSPC"
+      ],
+      "units": "squared_log_return"
+    },
+    {
+      "availability_status": "assumed_after_close; historical PIT unverified",
+      "decision": "retain; explicit draft input, implementable under assumed after-close timing",
+      "draft_feature_id": "realized_variance_5",
+      "dtype": "float64",
+      "feature_family": "variance_state_or_har_summary",
+      "formula": "mean(r[i]^2, i=t-4..t)",
+      "information_lag": "0 rows; uses close through origin t",
+      "lineage": "Phase27 candidate; formula analogue in src/quant/eda/phase15_3_fair_cutoff.py; historical Phase15.3 source lineage XAUUSD",
+      "lookback_native_returns": 5,
+      "model_input": true,
+      "readiness_row_ids": [],
+      "readiness_row_selectors": [
+        {
+          "asset": "^GSPC",
+          "feature_family": "variance_state_or_har_summary",
+          "horizon_native_observations": 1,
+          "target": "forward_cumulative_realized_variance"
+        },
+        {
+          "asset": "^GSPC",
+          "feature_family": "variance_state_or_har_summary",
+          "horizon_native_observations": 5,
+          "target": "forward_cumulative_realized_variance"
+        },
+        {
+          "asset": "^GSPC",
+          "feature_family": "variance_state_or_har_summary",
+          "horizon_native_observations": 20,
+          "target": "forward_cumulative_realized_variance"
+        }
+      ],
+      "source": "public.market_prices.close",
+      "symbols": [
+        "^GSPC"
+      ],
+      "units": "mean_squared_log_return"
+    },
+    {
+      "availability_status": "assumed_after_close; historical PIT unverified",
+      "decision": "retain; explicit draft input, implementable under assumed after-close timing",
+      "draft_feature_id": "realized_variance_20",
+      "dtype": "float64",
+      "feature_family": "variance_state_or_har_summary",
+      "formula": "mean(r[i]^2, i=t-19..t)",
+      "information_lag": "0 rows; uses close through origin t",
+      "lineage": "Phase27 candidate; formula analogue in src/quant/eda/phase15_3_fair_cutoff.py; historical Phase15.3 source lineage XAUUSD",
+      "lookback_native_returns": 20,
+      "model_input": true,
+      "readiness_row_ids": [],
+      "readiness_row_selectors": [
+        {
+          "asset": "^GSPC",
+          "feature_family": "variance_state_or_har_summary",
+          "horizon_native_observations": 1,
+          "target": "forward_cumulative_realized_variance"
+        },
+        {
+          "asset": "^GSPC",
+          "feature_family": "variance_state_or_har_summary",
+          "horizon_native_observations": 5,
+          "target": "forward_cumulative_realized_variance"
+        },
+        {
+          "asset": "^GSPC",
+          "feature_family": "variance_state_or_har_summary",
+          "horizon_native_observations": 20,
+          "target": "forward_cumulative_realized_variance"
+        }
+      ],
+      "source": "public.market_prices.close",
+      "symbols": [
+        "^GSPC"
+      ],
+      "units": "mean_squared_log_return"
+    },
+    {
+      "availability_status": "assumed_after_close; historical PIT unverified",
+      "decision": "retain; explicit draft input, implementable under assumed after-close timing",
+      "draft_feature_id": "volatility_of_variance_20",
+      "dtype": "float64",
+      "feature_family": "variance_state_or_har_summary",
+      "formula": "population_std(r[i]^2, i=t-19..t)",
+      "information_lag": "0 rows; uses close through origin t",
+      "lineage": "Phase27 candidate; formula analogue in src/quant/eda/phase15_3_fair_cutoff.py; historical Phase15.3 source lineage XAUUSD",
+      "lookback_native_returns": 20,
+      "model_input": true,
+      "readiness_row_ids": [],
+      "readiness_row_selectors": [
+        {
+          "asset": "^GSPC",
+          "feature_family": "variance_state_or_har_summary",
+          "horizon_native_observations": 1,
+          "target": "forward_cumulative_realized_variance"
+        },
+        {
+          "asset": "^GSPC",
+          "feature_family": "variance_state_or_har_summary",
+          "horizon_native_observations": 5,
+          "target": "forward_cumulative_realized_variance"
+        },
+        {
+          "asset": "^GSPC",
+          "feature_family": "variance_state_or_har_summary",
+          "horizon_native_observations": 20,
+          "target": "forward_cumulative_realized_variance"
+        }
+      ],
+      "source": "public.market_prices.close",
+      "symbols": [
+        "^GSPC"
+      ],
+      "units": "dispersion_of_squared_log_returns"
+    }
+  ],
+  "horizons_native_observations": [
+    1,
+    5,
+    20
+  ],
+  "non_input_metadata": []
+}

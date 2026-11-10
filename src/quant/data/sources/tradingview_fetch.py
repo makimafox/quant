@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Optional
 import numpy as np
 import pandas as pd
+from dateutil.tz import tzlocal
 from tvDatafeed import Interval, TvDatafeed
 
 from quant.data.sources.base import BaseDataSource, RawDataResult
@@ -81,7 +82,19 @@ class TradingViewSource(BaseDataSource):
         # Normalize column names
         # TV columns: ['datetime', 'symbol', 'open', 'high', 'low', 'close', 'volume']
         df = df.rename(columns={"datetime": "timestamp"})
-        df["timestamp_utc"] = pd.to_datetime(df["timestamp"], utc=True)
+        # Keep provider-returned values before normalizing/overwriting local fields.
+        # These are provenance observations, not assertions about bar semantics.
+        df["provider_timestamp_raw"] = df["timestamp"].map(str)
+        df["provider_symbol"] = df["symbol"].map(str) if "symbol" in df.columns else ""
+        df["source_exchange"] = exchange
+        df["source_interval"] = interval
+        provider_times = pd.to_datetime(df["timestamp"], errors="raise")
+        if provider_times.dt.tz is None:
+            # tvDatafeed reconstructs Unix epochs with datetime.fromtimestamp(),
+            # which returns naive values in the process's local timezone.
+            # Localize before converting; utc=True would relabel wall time as UTC.
+            provider_times = provider_times.dt.tz_localize(tzlocal(), ambiguous="raise", nonexistent="raise")
+        df["timestamp_utc"] = provider_times.dt.tz_convert("UTC")
         df["date"] = df["timestamp_utc"].dt.strftime("%Y-%m-%d")
 
         # Spot has no dividends or stock splits; adj_close equals close
@@ -104,7 +117,8 @@ class TradingViewSource(BaseDataSource):
         cols = [
             "timestamp", "open", "high", "low", "close", "adj_close",
             "volume", "dividends", "stock_splits", "timestamp_utc",
-            "date", "symbol", "source", "ingested_at"
+            "date", "symbol", "source", "ingested_at", "provider_timestamp_raw",
+            "provider_symbol", "source_exchange", "source_interval"
         ]
         df = df[cols].sort_values("date").reset_index(drop=True)
 

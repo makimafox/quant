@@ -1,0 +1,3004 @@
+{
+  "schema": "phase17-candidate-source-inventory.v1",
+  "created_local": "2026-11-07 11:25:32 Asia/Bangkok",
+  "scope": "Metadata-only. No database queries, raw row parsing, feature/target/metric calculations, model fits, external fetches or holdout access.",
+  "sources": [
+    {
+      "id": "xauusd_daily_ohlc_existing",
+      "source_label": "TradingView / OANDA:XAUUSD (provider labels, not authenticated feed identity)",
+      "reference": "src/quant/data/cleaned/cleaned_market_prices.csv; PostgreSQL market_prices; Phase 15.3 snapshot SHA256 0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+      "grain": "daily OHLC observations",
+      "declared_coverage": [
+        {
+          "statement": "2,581 XAUUSD observations through 2026-11-04",
+          "source": "docs/CODEX_QUANT_EDA_PHASE3_GOAL.md and phase 4/9 goals",
+          "snapshot_identity": "UNKNOWN from summary alone"
+        },
+        {
+          "statement": "Phase 15.3 fixed snapshot: 2,076 observations, 2016-11-06 through 2024-11-19; exclusive cutoff 2024-11-20",
+          "source": "docs/CODEX_QUANT_PHASE15_3_FAIR_CUTOFF_VOLATILITY_GOAL.md and canonical/repro manifests"
+        }
+      ],
+      "access_history": "Phases 1-12 repeatedly inspected; Phase 15.1-15.3 used the 2016-2024 snapshot. Newer dates through 2026-11-04 were already in earlier exploratory history. Access history beyond the documented 2026-11-04 label: UNKNOWN.",
+      "overlap": "YES for known historic periods; exact per-run boundaries vary or are not present in goal summaries",
+      "source_feed_clock_revisions": "UNKNOWN / not authenticated; after-close completion is an assumption, not Verified PIT",
+      "academic_use": "UNKNOWN from local source metadata; user position is recorded elsewhere but not independent authorization",
+      "enough_new_h1_h5_h20_labels": "UNKNOWN; no demonstrably untouched extension established",
+      "eligibility": {
+        "descriptive": "historically used, with caveats and frozen snapshot",
+        "exploratory_development": "historically used; no new study justified on same inspected history",
+        "untouched_confirmatory": "NO on current evidence"
+      },
+      "manifest_refs": [
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/run_manifest.json",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/manifest.json",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/manifest.json"
+      ]
+    },
+    {
+      "id": "cross_market_daily",
+      "source_label": "TradingView XAGUSD; yfinance S&P 500, VIX and DXY labels",
+      "reference": "cleaned_market_prices.csv; warehouse market_prices",
+      "grain": "daily price observations; alignment/carry varies by symbol",
+      "declared_coverage": "Exact version-specific date coverage UNKNOWN in inspected metadata.",
+      "access_history": "Prior EDA and Phase 13 source-pair audit; Phase 14.1 tested XAUUSD/VIX under assumed alignment (18 configurations; 0/54 development gates passed).",
+      "overlap": "YES with prior research; exact per-symbol overlap UNKNOWN",
+      "source_feed_clock_revisions": "Source labels/timestamps/ingestion columns are documented; historical synchronized availability, revisions and feed authentication are UNKNOWN.",
+      "academic_use": "UNKNOWN from local metadata",
+      "enough_new_h1_h5_h20_labels": "UNKNOWN",
+      "eligibility": {
+        "descriptive": "possible only subject to source-use eligibility and clear qualification",
+        "exploratory_development": "no eligible verified pair identified in Phase 13/14.1",
+        "untouched_confirmatory": "NO"
+      },
+      "manifest_refs": [
+        "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/manifest.json",
+        "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/manifest.json"
+      ]
+    },
+    {
+      "id": "macro_fred",
+      "source_label": "FRED DFII10, DFF, CPIAUCSL",
+      "reference": "cleaned_macro_indicators.csv; warehouse macro_indicators",
+      "grain": "daily and monthly native observations",
+      "declared_coverage": "Snapshot-specific date range UNKNOWN in reviewed metadata; schema documents native observation dates.",
+      "access_history": "Earlier EDA/feature catalog and Phase 13/14 source readiness; retrospective same-reference CPI use identified as unsuitable for prediction.",
+      "overlap": "YES with prior descriptive/source-readiness work; exact row/date overlap UNKNOWN",
+      "source_feed_clock_revisions": "Observation date and ingestion metadata do not establish original publication time or historical vintage; required release/vintage history absent in Phase 13 evidence.",
+      "academic_use": "UNKNOWN from local metadata",
+      "enough_new_h1_h5_h20_labels": "UNKNOWN",
+      "eligibility": {
+        "descriptive": "possible after source-use terms are established",
+        "exploratory_development": "not for vintage-sensitive predictive claims without release/vintage data",
+        "untouched_confirmatory": "NO"
+      },
+      "manifest_refs": [
+        "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/manifest.json"
+      ]
+    },
+    {
+      "id": "cot_weekly",
+      "source_label": "CFTC GOLD_COT",
+      "reference": "cleaned_cot_positioning.csv; warehouse cot_positioning",
+      "grain": "weekly report-date observations",
+      "declared_coverage": "Snapshot-specific coverage UNKNOWN in reviewed metadata.",
+      "access_history": "Earlier EDA/source-pair readiness; Phase 13 found zero eligible pairs.",
+      "overlap": "YES with prior descriptive/readiness work; exact date overlap UNKNOWN",
+      "source_feed_clock_revisions": "Report date/ingestion time do not establish first public release, revision history, or point-in-time availability; UNKNOWN.",
+      "academic_use": "UNKNOWN from local metadata",
+      "enough_new_h1_h5_h20_labels": "UNKNOWN",
+      "eligibility": {
+        "descriptive": "possible after source-use terms are established",
+        "exploratory_development": "not for release-timed prediction without release/vintage history",
+        "untouched_confirmatory": "NO"
+      },
+      "manifest_refs": [
+        "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/manifest.json"
+      ]
+    },
+    {
+      "id": "derived_daily_features",
+      "source_label": "Project-derived multi-source wide features",
+      "reference": "quant_daily_features.csv; warehouse quant_daily_features",
+      "grain": "daily complete-case rows, derived from the above sources",
+      "declared_coverage": [
+        {
+          "rows": 2522,
+          "start": "2016-08-31",
+          "end": "2026-09-18",
+          "source": "src/quant/data/docs/data_sources.md and database_schema.md"
+        },
+        {
+          "rows": 2581,
+          "end": "2026-11-04",
+          "source": "Phase 3/4/9 goal summaries for XAUUSD, not asserted to be the same wide-table snapshot"
+        }
+      ],
+      "access_history": "Used across earlier EDA and feature evolution; not a new independent source.",
+      "overlap": "YES; population/snapshot mismatch is unresolved without row-level reconciliation (outside scope).",
+      "source_feed_clock_revisions": "Derived availability fields are explicitly unverified PIT; carried/as-of joins do not independently establish original publication/bar availability.",
+      "academic_use": "UNKNOWN from local metadata",
+      "enough_new_h1_h5_h20_labels": "UNKNOWN for any new untouched period",
+      "eligibility": {
+        "descriptive": "possible after freezing a version and preserving caveats",
+        "exploratory_development": "prior history only; no new study justified here",
+        "untouched_confirmatory": "NO"
+      },
+      "manifest_refs": [
+        "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/run_manifest.json",
+        "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/manifest.json",
+        "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/manifest.json"
+      ]
+    },
+    {
+      "id": "potential_post_2026_11_04_extension",
+      "source_label": "Potential future/local XAUUSD extension",
+      "reference": "Existing raw/cleaned file metadata only; no row dates read",
+      "grain": "daily, if collected",
+      "declared_coverage": "UNKNOWN; local file modification timestamp is not observation coverage.",
+      "access_history": "UNKNOWN after last documented inspected label 2026-11-04; no access ledger/sealed sample record found in reviewed materials.",
+      "overlap": "UNKNOWN; cannot call untouched.",
+      "source_feed_clock_revisions": "same unresolved market source metadata; prospective collection governance not documented here",
+      "academic_use": "UNKNOWN",
+      "enough_new_h1_h5_h20_labels": "UNKNOWN",
+      "eligibility": {
+        "descriptive": "not established from metadata alone",
+        "exploratory_development": "not established from metadata alone",
+        "untouched_confirmatory": "NO until access governance and coverage are documented"
+      },
+      "manifest_refs": [
+        "src/quant/data/docs/data_sources.md",
+        "docs/CODEX_QUANT_PHASE3_GOAL.md"
+      ]
+    }
+  ],
+  "local_dataset_file_metadata_and_checksums": [
+    {
+      "path": "src/quant/data/cleaned/cleaned_cot_positioning.csv",
+      "bytes": 82626,
+      "sha256": "a918299c65be25e3bf28940964f7f4119d822e3d44c13067b85e2bd23b62f629",
+      "role": "local dataset file; checksum/stat only, no row parsing or loading",
+      "file_metadata_only": true,
+      "modified_local": "2026-11-07T06:13:24+07:00"
+    },
+    {
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "bytes": 506665,
+      "sha256": "7b5b838754e6960b1cac5ddde3e43f8996cca6737f1cc8c37343602e115958de",
+      "role": "local dataset file; checksum/stat only, no row parsing or loading",
+      "file_metadata_only": true,
+      "modified_local": "2026-11-07T06:13:24+07:00"
+    },
+    {
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "bytes": 2965760,
+      "sha256": "10e7313909efe1c7b8ab2f84a831649ebd4b996232c6de2c87385ddb2fb08ecb",
+      "role": "local dataset file; checksum/stat only, no row parsing or loading",
+      "file_metadata_only": true,
+      "modified_local": "2026-11-07T06:13:24+07:00"
+    },
+    {
+      "path": "src/quant/data/cleaned/quant_daily_features.csv",
+      "bytes": 1114790,
+      "sha256": "98c17746b7129677fb04b256825ce86540836923761af253e90212b237f258c6",
+      "role": "local dataset file; checksum/stat only, no row parsing or loading",
+      "file_metadata_only": true,
+      "modified_local": "2026-11-07T06:13:24+07:00"
+    },
+    {
+      "path": "src/quant/data/raw/CPIAUCSL_raw.csv",
+      "bytes": 61512,
+      "sha256": "863976efeb88262e46a0258c8233d1f0e3e9435f9425a2b2fe919d28d8c29d97",
+      "role": "local dataset file; checksum/stat only, no row parsing or loading",
+      "file_metadata_only": true,
+      "modified_local": "2026-11-07T06:13:13+07:00"
+    },
+    {
+      "path": "src/quant/data/raw/DFF_raw.csv",
+      "bytes": 1528952,
+      "sha256": "8c35eccdbd4034472f25cb1dd17f5425f38ff53617ddddeae96916fa21ce362c",
+      "role": "local dataset file; checksum/stat only, no row parsing or loading",
+      "file_metadata_only": true,
+      "modified_local": "2026-11-07T06:13:13+07:00"
+    },
+    {
+      "path": "src/quant/data/raw/DFII10_raw.csv",
+      "bytes": 378860,
+      "sha256": "3d2f4a01965f8e7134d2f229090f6b7d6ac3ff4d18b9037b63a16630901fa560",
+      "role": "local dataset file; checksum/stat only, no row parsing or loading",
+      "file_metadata_only": true,
+      "modified_local": "2026-11-07T06:13:12+07:00"
+    },
+    {
+      "path": "src/quant/data/raw/DX-Y_NYB_raw.csv",
+      "bytes": 3012460,
+      "sha256": "05bce645bf6bd38c726e320fee797aaa0520d0d9371b897f885ef15c52e2521f",
+      "role": "local dataset file; checksum/stat only, no row parsing or loading",
+      "file_metadata_only": true,
+      "modified_local": "2026-11-07T06:13:11+07:00"
+    },
+    {
+      "path": "src/quant/data/raw/GOLD_COT_raw.csv",
+      "bytes": 100252,
+      "sha256": "b864cd25e63aa043796663d775dc94ab10d9cebdb79a70f61513fccb53139293",
+      "role": "local dataset file; checksum/stat only, no row parsing or loading",
+      "file_metadata_only": true,
+      "modified_local": "2026-11-07T06:13:20+07:00"
+    },
+    {
+      "path": "src/quant/data/raw/GSPC_raw.csv",
+      "bytes": 5343690,
+      "sha256": "f5e6a416d9e40b8779dea8717b020f9fc6099d3bebaf9e4b623c681e0d09e06b",
+      "role": "local dataset file; checksum/stat only, no row parsing or loading",
+      "file_metadata_only": true,
+      "modified_local": "2026-11-07T06:13:10+07:00"
+    },
+    {
+      "path": "src/quant/data/raw/VIX_raw.csv",
+      "bytes": 1955316,
+      "sha256": "f918b796975c51da0e634c12ee2eb27483c39ccb79775f7b14d468e16732540c",
+      "role": "local dataset file; checksum/stat only, no row parsing or loading",
+      "file_metadata_only": true,
+      "modified_local": "2026-11-07T06:13:10+07:00"
+    },
+    {
+      "path": "src/quant/data/raw/XAGUSD_raw.csv",
+      "bytes": 1039986,
+      "sha256": "21c02b46b7e65d9ae42be489a65f905653ff6f2bf78fb4d4c4e4df51aa1a95de",
+      "role": "local dataset file; checksum/stat only, no row parsing or loading",
+      "file_metadata_only": true,
+      "modified_local": "2026-11-07T06:13:09+07:00"
+    },
+    {
+      "path": "src/quant/data/raw/XAUUSD_raw.csv",
+      "bytes": 1050903,
+      "sha256": "ad35ec68da06e5de4c8014ceb40501374c055ecae4b233cabfcae1c205a46a87",
+      "role": "local dataset file; checksum/stat only, no row parsing or loading",
+      "file_metadata_only": true,
+      "modified_local": "2026-11-07T06:13:08+07:00"
+    }
+  ],
+  "verified_phase16_manifests": [
+    {
+      "manifest": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/run_manifest.json",
+      "manifest_sha256": "187f6d4a2ee594ffef2080df6bbad26c8acd2a0fb4549b5a476e6b13061bf830",
+      "verified_count": 30,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/availability_audit.json",
+          "bytes": 600,
+          "sha256": "01af3edea05e88e1ec1b92c0fd127fa4924e10d38270b70cb3461c9cd447c450"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/availability_audit.png",
+          "bytes": 53989,
+          "sha256": "d94e8b8f11426ea1faa49cd69cf82c0c428ab7d9d0e508695ebe2464a18f6009"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/X.csv",
+          "bytes": 730917,
+          "sha256": "a8cf414119de21b18e1d8c914d93b83f93828b99dc731614926dcb1511a06c3e",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T17:30:34+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/contract.json",
+          "bytes": 68160,
+          "sha256": "9868cb0f6541dd6124b2f04665c442a6bc44dc874c4cad7a9201b434166d5805"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/development_split.json",
+          "bytes": 97579,
+          "sha256": "889b0d03859645c18728dae10b121c58001275a664a8519a7cde8aef9360260d"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/manifest.json",
+          "bytes": 3539,
+          "sha256": "ce0d45685d663a3d339d1731d5b4a9ccbcc7fe4c351c3b63921ac466e2663393"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/metadata.csv",
+          "bytes": 916468,
+          "sha256": "09840860ad19ef825fb5f8e79ebf3c77327f6cd21ba7ad9d83e43987efeac15e",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T17:30:34+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/readiness.json",
+          "bytes": 487,
+          "sha256": "b774a4d4fb833f20892876a49cd7ad57294c08c08bf2e9f66fcc43bab13e0ff6"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/dataset/y.csv",
+          "bytes": 55921,
+          "sha256": "8203c90c5bc721669c60c05827ce9d901836a93cb8164077877e9e949fed4d44",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T17:30:34+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/error_distribution.png",
+          "bytes": 40260,
+          "sha256": "cc54a436ab6c702aded91b361ad11f9e3003226a47090734f7babddd2c43fad1"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/exploratory_summary.json",
+          "bytes": 3099,
+          "sha256": "e69ae20eda2eff9774800f345ca0b6165a7eaa5a3b4d2dd1f7a729276cb3adda"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/feature_diagnostics.png",
+          "bytes": 171090,
+          "sha256": "8406a787bdc4c525d5b8aba76d3cdf6536c0afaf03822822f7ec1b5f738e9bda"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/fold_stability.png",
+          "bytes": 38177,
+          "sha256": "faf039c6b9714d03d42b3b18915cc8b5db5eddf05223c04c4369b20662ca16d3"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/prediction_vs_realized.png",
+          "bytes": 138409,
+          "sha256": "6a50c25dc90d247e94102f36955862bd2cbb8272b2266678e678b8b1caa97aef"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/ridge_model/manifest.json",
+          "bytes": 1281,
+          "sha256": "e14a596ccaabc87fd08049b3811df126ffdd1cca43c7a1ca8f989c6c2eeb2854"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/ridge_model/metrics.json",
+          "bytes": 603,
+          "sha256": "153bc1e64b97929287bcaa7e82c018abf633fc97a62d1d5248d3afa00d397b8b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/ridge_model/model_artifact.json",
+          "bytes": 2516,
+          "sha256": "12a70f376b7ca3504398516dce5a08c5418f9d0e1780f954a2417c87a7f131af"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/ridge_model/model_card.json",
+          "bytes": 3600,
+          "sha256": "c8d36c7a0ed6b7d415ea9b3455a803f681c98a5257b7555c1a4614b62bc6296b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/ridge_model/predictions.csv",
+          "bytes": 42529,
+          "sha256": "96959c7b3ecb592f8441b6002e1dd5552329f350520826f741a7c10484c9390c",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T17:30:34+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/ridge_model/split_definitions.json",
+          "bytes": 97559,
+          "sha256": "0bbb7b9ce8eeead9ba5ec787cc30f8f2ed2a476ca455d464c3c0ce82f5a1eee4"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/ridge_model/walk_forward_metrics.json",
+          "bytes": 751,
+          "sha256": "d760b823ab8f29ba749222cc2f7f62b8112c9de8ffd056a936e151106b7ae3b8"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/ridge_model/walk_forward_predictions.csv",
+          "bytes": 62882,
+          "sha256": "c6b6a2077b2d18d40be5d4e10afacd677f195fc84accad3cec545805e163b57e",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T17:30:34+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/zero_model/manifest.json",
+          "bytes": 1281,
+          "sha256": "a97b08c14339aca1388a1831e292be25cd1a563bdd28ad455f9f7b33b89a46f4"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/zero_model/metrics.json",
+          "bytes": 587,
+          "sha256": "5c8eafe3ea0ff405861f5ec94df3d0fa0e27d17aa84153b83af6b4e7314193f4"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/zero_model/model_artifact.json",
+          "bytes": 1779,
+          "sha256": "1e5f0c374344ee8f0bda5225b59c9edd29f2ebd51568d59820b37c01c196997d"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/zero_model/model_card.json",
+          "bytes": 2847,
+          "sha256": "3020012b600a7a899735a55c28c94e1cea4152f1c613b2a18e351813402be49b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/zero_model/predictions.csv",
+          "bytes": 32039,
+          "sha256": "f2e3b8ca630473a9784a41e1b33d5426a4caabb95387577b8b2d12e131f19793",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T17:30:34+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/zero_model/split_definitions.json",
+          "bytes": 97559,
+          "sha256": "0bbb7b9ce8eeead9ba5ec787cc30f8f2ed2a476ca455d464c3c0ce82f5a1eee4"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/zero_model/walk_forward_metrics.json",
+          "bytes": 753,
+          "sha256": "01671c779447743e0aa09eeaa8ea2370b846887114fb3472d1195c8c2dde27db"
+        },
+        {
+          "path": "reports/figures/2026-11-06_10-30-34_xauusd_exploratory/zero_model/walk_forward_predictions.csv",
+          "bytes": 41986,
+          "sha256": "306d5b7a32a15dccbb05519c07a39cc9b7b6168b5b9fe9847d363d6c4c1416d1",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T17:30:34+07:00"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/manifest.json",
+      "manifest_sha256": "fad3de538b6f710bfdc2088ca15fe42c672b57eec562771f8e7382126be0f1cf",
+      "verified_count": 37,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/evaluation_protocol.json",
+          "bytes": 15284,
+          "sha256": "1921686f2f9c7523f2b5bd389a2573262d4f9334d97bd828adbc58b0c2b4805d"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/experiment_ledger.json",
+          "bytes": 91158,
+          "sha256": "e09cabb10c2982fc1bad8ec5d5e24dd4466154c8071ae2022364ab04702118e5"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json",
+          "bytes": 345333,
+          "sha256": "60effe8eb4e0adfde000d8f59248df0c51c983b265bd33926332ad5f5a52b0f7"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_report.csv",
+          "bytes": 59918,
+          "sha256": "c134a99a1c0377d93600025f86098d34a52ff710aff0bf090062de40012fbe86",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T18:41:38+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/folds.json",
+          "bytes": 456371,
+          "sha256": "ed2bf779178157a8763b54a3d104c2ec8b294f09ee65adf704f33fb826db4279"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h1_elastic_net.json",
+          "bytes": 10333,
+          "sha256": "b17e9bef3438b23eea691ea678114504212828201faeaa14c24ede9df420812d"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h1_hist_gradient_boosting.json",
+          "bytes": 10262,
+          "sha256": "c909ad875ce5fb5d74f58df13783053b29ca76988d65b99dfa79026c8f1f6936"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h1_historical_mean.json",
+          "bytes": 7473,
+          "sha256": "a006a0cfc1731ed5acfabbfa7321893247fbe6a03df4e84fefec29757817393a"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h1_persistence.json",
+          "bytes": 7450,
+          "sha256": "69f11fc39a8aa500993836cd48dbee32a53ecedaa2499056dc2fe338cf95afee"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h1_random_forest.json",
+          "bytes": 10157,
+          "sha256": "4fdc0f253fe2cb3f5ed65909a6ca08b694f69e93aff62d5fca1f6514dfb745f1"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h1_ridge.json",
+          "bytes": 17588,
+          "sha256": "80c7e6eb9eac645a558da552b8c80f38c1601ce2360c828b1a1549cb06bcf5a8"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h1_zero_return.json",
+          "bytes": 7288,
+          "sha256": "81e1f2d0ecc2cb075ecae204db554309b0265e3e711fbd613f3a6a6ae2ff38ec"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h20_elastic_net.json",
+          "bytes": 10435,
+          "sha256": "4aca75e0b68bdf383803086b5ecc3f495a06b7a52b40c315f3bf406a0f25cbe1"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h20_hist_gradient_boosting.json",
+          "bytes": 10237,
+          "sha256": "a798fccb36ea2a353ae6f2cc31545e55c520278ad6355be9a3142230d67b691c"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h20_historical_mean.json",
+          "bytes": 7474,
+          "sha256": "3e8413ecf436b0e34de77d6da8501005eafd212979e82c8dcc3ef4b2025a3fa7"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h20_persistence.json",
+          "bytes": 7439,
+          "sha256": "977a61d13e2aeddf18379aaa0b5cbd4d77a099f06237ae012d56e1ee548f7a8c"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h20_random_forest.json",
+          "bytes": 10161,
+          "sha256": "96113f964b5161c02c9f542b60752cca83e21087343630215742174636f21c59"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h20_ridge.json",
+          "bytes": 17489,
+          "sha256": "3e3cd93b9224e3b8f18e4b7b2a41ad79504bf71ab772216100e7ba3fd4cdc48b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h20_zero_return.json",
+          "bytes": 7282,
+          "sha256": "e7c7754cce3328b2f896749c51d409cfbd3196dc3ed088fe406af22bc7c5c0d9"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h5_elastic_net.json",
+          "bytes": 10424,
+          "sha256": "98a5685a8f751a57f4a4c9cb84d7e9043c4b16264a191cc7f944b9e5e3d56fe3"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h5_hist_gradient_boosting.json",
+          "bytes": 10253,
+          "sha256": "90e1f0672bfefa5b8141cb33dc5715cff85e09463b12804c207c78ebf067c07d"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h5_historical_mean.json",
+          "bytes": 7473,
+          "sha256": "95c4de09ded0340574c5d855790383f7aec2e44a787487c212db5254724cd72a"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h5_persistence.json",
+          "bytes": 7430,
+          "sha256": "ff27160e8a066fba22fcd40b39577f766f7dd79bad36bbca576f24381f9a0398"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h5_random_forest.json",
+          "bytes": 10137,
+          "sha256": "41b7fd100c288bf61fe9a609e046706b95e2c53b7d70e878914a307ae0af5cf8"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h5_ridge.json",
+          "bytes": 17525,
+          "sha256": "ea6597dad264886ee19ef9ad9be9f0ac9fdaf8c79b7f88db8a09e7c4719fea55"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_cards/h5_zero_return.json",
+          "bytes": 7283,
+          "sha256": "a2ec2170785bb08da5794ae1ee8b5a356efaef1f902d522454bd573234ebe715"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/model_metrics.json",
+          "bytes": 283410,
+          "sha256": "958f7e604caf9bc696d2328f3a19e3f5002ecf60cbe91caebf83c20080b60e6c"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/plots/baseline_deltas.png",
+          "bytes": 86431,
+          "sha256": "6ea836d9d5376e5bce3b51861b74a821714db955897b7251882b0dbc363cc4b2"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/plots/feature_redundancy.png",
+          "bytes": 72302,
+          "sha256": "a92f0527eb1f7b526260fbd4e73acebb64389fd0ce32fd622b2c218ed9f5ceb6"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/plots/fold_coverage.png",
+          "bytes": 36952,
+          "sha256": "42ee8983c8afe6820ef197f7254f04b2df7c871854132d034a6e9e8a705461bc"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/plots/fold_performance.png",
+          "bytes": 113491,
+          "sha256": "f3ff84772480e8ad667a06ad37d81a33230d59cf5d39add22fb571d538385f43"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/plots/ic_by_horizon.png",
+          "bytes": 58614,
+          "sha256": "e31dd1f87ef0c3cafbed999dff8b93b972db44da1a7fff2818272466e0efd31e"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/plots/rolling_target_scale.png",
+          "bytes": 115940,
+          "sha256": "6f1d55f36a6a25b093ea66120a5fb38a9bf2c4cdcaca0bde691b5cae0992cad8"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/plots/target_acf.png",
+          "bytes": 53358,
+          "sha256": "3c110e0d052e75a9938618cb66cbb97e798924479df8312a6b5b116ea0d07cfe"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/plots/target_distribution.png",
+          "bytes": 55495,
+          "sha256": "0efbf21f306c5b4db9b2ca4a34349b093d959bd9f6643a32e953a641ed9e9bbc"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/run_summary.json",
+          "bytes": 1463,
+          "sha256": "7e7082f743ea8aa69827185ec7a53df717546e3563032dfccaa6ac3d0e650a16"
+        },
+        {
+          "path": "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/target_diagnostics.json",
+          "bytes": 339524,
+          "sha256": "c3ce0f7cea48fa507e82378cc35efb66c127f7728e823c4374bf55fc1fe274af"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/manifest.json",
+      "manifest_sha256": "8d48eeb87888dffc2de0ec54e9b37b8099c05a4cacc0575400ffeeea13e29bc6",
+      "verified_count": 35,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/experiments/candidate_metrics.json",
+          "bytes": 96825,
+          "sha256": "08e12aec9e50cfeced92b589fe8af1ab9c5b18835333ca519fc457ed852dd5fb"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/experiments/experiment_ledger.json",
+          "bytes": 127161,
+          "sha256": "0ec63e29ca58003bb24e858463517cfacdef9883a705d6aba8078c1cbbecb96d"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/experiments/multiplicity_ledger.json",
+          "bytes": 7335,
+          "sha256": "1236fdb75ff8c99d84329fbb6f6f9cfcfb9f172c2b18f208f24b57c2339c1a4f"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/experiments/regime_metrics.json",
+          "bytes": 14312,
+          "sha256": "1615034dafeb3df87b48fd94337b1df8c9c07f54319cd60bc65b4d9119d92e93"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/features/candidate_catalog.json",
+          "bytes": 58570,
+          "sha256": "85bb88d2f1524a73940f4d7a94745e9c15dd84784ce1ddcfa56115de85b92aa0"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/features/candidate_diagnostics.json",
+          "bytes": 57985,
+          "sha256": "f0cb5031bc1ce497b21fcbc8e23f0ac3db0e23d79bf4794aaec2275e39e028e9"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/baseline_metrics.json",
+          "bytes": 2596,
+          "sha256": "5e3bc4a8805305e0d547e49074400341db2a44ada8160c4fd7efbf8dd7de6b2f"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_normalized_momentum_76e143d640ba_h1.json",
+          "bytes": 1086,
+          "sha256": "c391132b73575145e370ccf261b6778ecc80f237d18a25ecc8dc014bf1e6073f"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_normalized_momentum_76e143d640ba_h20.json",
+          "bytes": 1087,
+          "sha256": "df7ac7725b403fdff0d2e6287b42e7d317873e342304b7b05b5cc3583bf545dc"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_normalized_momentum_76e143d640ba_h5.json",
+          "bytes": 1086,
+          "sha256": "f6bbb93a0fb21e3a66a341e1634bdde3594b7d76b693bb85f330316d7b443caf"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_normalized_momentum_92eaa534691a_h1.json",
+          "bytes": 4258,
+          "sha256": "3be6208eac1219baa20b83dbe1d34cef570410344b2170df5af4b278f87cc5a9"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_normalized_momentum_92eaa534691a_h20.json",
+          "bytes": 4230,
+          "sha256": "46d96f2600756982597d58aeec937615d0943661edad96ff560e27b609792f36"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_normalized_momentum_92eaa534691a_h5.json",
+          "bytes": 4233,
+          "sha256": "73e0f75253a0ecf7a236d4b404db26b9c0960558c521f4df76768f541833b57f"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_normalized_momentum_bfcab62b2ef7_h1.json",
+          "bytes": 1086,
+          "sha256": "c34779058b90447477e4635516ad78fa21b71d86a3bc95ed021aa0214608072c"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_normalized_momentum_bfcab62b2ef7_h20.json",
+          "bytes": 1087,
+          "sha256": "e5a836392efbd1bd151fcfbf251517d10bc81bb547b4cf7185b0bb8a28a453cb"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_normalized_momentum_bfcab62b2ef7_h5.json",
+          "bytes": 1086,
+          "sha256": "29da4cf0009503b3abc46c56377e3ec6cbd8380addb09be7096caacbe7a90148"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_robust_shock_1b51f8d59431_h1.json",
+          "bytes": 1079,
+          "sha256": "c1f3051e8cebfe7b2f9e6136781cddabdf262956b2d11946250a643efd9368ba"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_robust_shock_1b51f8d59431_h20.json",
+          "bytes": 1080,
+          "sha256": "0d0633de0ed42061d0885fbba0dc35f264b58fce829a8e9daf34ef1c76a7399a"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_robust_shock_1b51f8d59431_h5.json",
+          "bytes": 1079,
+          "sha256": "c9072600c98f2d123b5411eedfd3b4254e3fcfe591dbb9322fc119c2acdd0b54"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_robust_shock_3e6653e38458_h1.json",
+          "bytes": 1079,
+          "sha256": "0c423ae4d3994c01d74c5dba5f72ec0d6f3998c52af6b3ff2e8b54e0dc83e715"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_robust_shock_3e6653e38458_h20.json",
+          "bytes": 1080,
+          "sha256": "330f11ec976382d95939e34b7d3f961bcb245de3a62eda5e5cc36bea52ff59bc"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_robust_shock_3e6653e38458_h5.json",
+          "bytes": 1079,
+          "sha256": "78187c355545cc6d5b92f2291ac659e8e127854efdb4d3fb80e314c7003cdee5"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_robust_shock_db8e7eec3491_h1.json",
+          "bytes": 1079,
+          "sha256": "1bf728425de742f99e712f3427b310dcfe5615ac3cfa1993984a4234eb6c999f"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_robust_shock_db8e7eec3491_h20.json",
+          "bytes": 1080,
+          "sha256": "2fccbbb5b199fc8da7194ca2c90a08a9f5433550799919a03e491491ab816143"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/candidates/evo_g1_robust_shock_db8e7eec3491_h5.json",
+          "bytes": 1079,
+          "sha256": "c075e909270ccb3e2cd707bda3b41dfa796a82a95c4493018e0550a6ad82ff36"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/conditional/regime_ridge_h1_high_volatility.json",
+          "bytes": 2299,
+          "sha256": "6995559f6aee8ad38b0348ab3c92918b452d61958aebb3325d19158b0b6516d0"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/conditional/regime_ridge_h1_other.json",
+          "bytes": 3677,
+          "sha256": "4d9cd4238e6940ca5dc8e5068227e71e8bbc83e8d02199686343ea28c4c67d60"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/conditional/regime_ridge_h20_high_volatility.json",
+          "bytes": 2300,
+          "sha256": "e514e19bba9dc8947fbbf68fa1c978aa34b842136023615d490fff1723c682fa"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/conditional/regime_ridge_h20_other.json",
+          "bytes": 3666,
+          "sha256": "328a4307ee9816b23a017acd9b0f36baf95f44c4280d15d8a9ca9c0e360f2ac2"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/conditional/regime_ridge_h5_high_volatility.json",
+          "bytes": 2276,
+          "sha256": "20c37f54324836c11b426de5688fa219061314b72e6edd9001aa283239eeb6cf"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/models/conditional/regime_ridge_h5_other.json",
+          "bytes": 3707,
+          "sha256": "63c97e9f0660b12674e195ed552ef89dfc352b149d163b922a40f5e07e6fb144"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/plots/candidate_rmse_delta.png",
+          "bytes": 44335,
+          "sha256": "e8748f2a1136d4c2a8fd72ebd476ad3e57ff289aaaf1753fc1abdf8faec134fc"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/plots/conditional_regime_delta.png",
+          "bytes": 28750,
+          "sha256": "29281527e02df136f6772360e6e559db37efba4808cd18689811b4a37e973678"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/protocol.json",
+          "bytes": 31947,
+          "sha256": "bb1a2a879bd42cf1c7f8093fe5528f53e93d9fed578a4eb4c3cfa67431fdcd80"
+        },
+        {
+          "path": "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/run_summary.json",
+          "bytes": 1315,
+          "sha256": "82370e8c26aca9cfcdb5463c5bd4a876e5315be4f5a2be4d37e7369f07a72c8d"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/manifest.json",
+      "manifest_sha256": "b7c8647dcf2fcc18364d66e5c935a9cf8da6dcd1ea94ed6c11392c4ad785c0e6",
+      "verified_count": 20,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/data_capability.json",
+          "bytes": 29185,
+          "sha256": "d0249e2eebd2a7cc2fdfd983a8cbb5f3a83eee18f07e6c52a2ad58248ec7c07d"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/experiment_ledger.jsonl",
+          "bytes": 64037,
+          "sha256": "566340101fdc341a4c5ca437b08ec72bd2eb7a76f8a16caa7a19c247e0f6f92b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/fallback_review.json",
+          "bytes": 31810,
+          "sha256": "029c52cd03991528c36b34a175ef36216ca8086e86204bbb264190bec4b058dd"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/feature_catalog.json",
+          "bytes": 38982,
+          "sha256": "6659fafb9b0ceb50490ff6a56572a488c935f36f23d8f5e602f662e0f9902e0f"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/folds.json",
+          "bytes": 405387,
+          "sha256": "8cc2c88aa9c6b9886823093c7515956434288dd4eb081e8d685f878c01da53e4"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/frozen_protocol.json",
+          "bytes": 11407,
+          "sha256": "bfddc584f829b16f40467c1b72ac79d9389ab6c5e8334ae7e3ef8ae09866f7df"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/model_importance_review.json",
+          "bytes": 6286,
+          "sha256": "5c738bc195ab6740a954d3c516da92113d12a435380accf781bb860abefc6008"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/model_metrics.json",
+          "bytes": 73920,
+          "sha256": "27a5cfb82ded8dca20dd7ebfb850a3cdc01e06b866c2a82ca43c449c193d0fc1"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/models/P12_H_RETURN_BODY_h1.json",
+          "bytes": 12995,
+          "sha256": "ef21e69e9a7677cd1af744950a1e0e2b781208abf07e9018a29e01a5a22146db"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/models/P12_H_RETURN_BODY_h20.json",
+          "bytes": 12937,
+          "sha256": "9e653dbdf2c82382874c1d6b5aa41c2ab595099bfc9bfc5a0a4a6888d3c39b32"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/models/P12_H_RETURN_BODY_h5.json",
+          "bytes": 12969,
+          "sha256": "5fc25afc9301a66f9c640ea498b383291b98ea6e7a990d1508e82a0ff7ccbc32"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/models/P12_H_VOL_RANGE_h1.json",
+          "bytes": 12096,
+          "sha256": "18a5068c44e46bb43f40862e9a2e3a177deeb68dea0eeb53bdbd34a4c6a993e1"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/models/P12_H_VOL_RANGE_h20.json",
+          "bytes": 8926,
+          "sha256": "fe4e091c9fb9d533616f748b74cdd3e06d4a6d137e1f8afa6ad3c94745add90a"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/models/P12_H_VOL_RANGE_h5.json",
+          "bytes": 8927,
+          "sha256": "019f2d2531a968a6b7667d4590e606ee1d614322f20f489ec3879567c2233118"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/plots/baseline_deltas.png",
+          "bytes": 33590,
+          "sha256": "89872876c8a411a721d95ddaea0fdefe96e430b31c0cff00ec91e403af2a285e"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/plots/evolution_trace.png",
+          "bytes": 19336,
+          "sha256": "bc94991b4aed4059af788a48d28b5a2d493085c47ae6c32905a248363ab8a5cd"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/plots/target_coverage.png",
+          "bytes": 32488,
+          "sha256": "e4f80aa272896219b321bc700dc993c597ea016457cf8fb214ccd1eb8df411d5"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/research_decisions.json",
+          "bytes": 16275,
+          "sha256": "c189fb4fe08fd2ad8333138d712a92881957032ab371fc267580c4c0e93dd044"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/run_summary.json",
+          "bytes": 761,
+          "sha256": "41f737258058226ac1bbe8beda5a78febf358454a27f81d811cfa9ed283bb533"
+        },
+        {
+          "path": "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/target_diagnostics.json",
+          "bytes": 8332,
+          "sha256": "8c6e9861d8932e483da12c2160f7a3bb83d98b78061bec7ee25be1ff9f2f14d3"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/manifest.json",
+      "manifest_sha256": "cdd12d8bbdf8751ed69ef10444794210c3c7d833f37fc265c2ab08894f56bf90",
+      "verified_count": 10,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/audit_summary.json",
+          "bytes": 1112,
+          "sha256": "31b5a6807679cfdb7d812a3bb699c9e2d2f1971f4ef38c2bd93a24570b9495d7"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/availability_matrix.json",
+          "bytes": 20272,
+          "sha256": "bce6a90ab6180a1bad79249779de14dbf6e06a1dddbc509c30c6e7937213ade8"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/evidence_contract.json",
+          "bytes": 1186,
+          "sha256": "5faa75daacc2d648de543f423f52a95df8f2fd79c734f8c892cb68a8283dd4ae"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/missing_evidence.json",
+          "bytes": 17014,
+          "sha256": "a5e1e1af604f0276cc1698ec478c60b037b5705e56e0ed92064bec046f63c6ad"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/pit_audit.json",
+          "bytes": 17933,
+          "sha256": "f0c9abbc1da81a3582e6c6592efca3ac628756e1ce9e8e0e5f3317905b63316b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/plots/source_availability_matrix.png",
+          "bytes": 88145,
+          "sha256": "a7bb1db76bc1eba70c4cd814ce7c2c9af3c0eb22a4ffecde9fa6ba2a29a3c84b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/quarantine_status.json",
+          "bytes": 287,
+          "sha256": "a120fc4438eadd22b5f94f18b1781a4201d280c692d0f39b897820f264c1a8f5"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/research_basis.json",
+          "bytes": 1258,
+          "sha256": "e82e9d2dc5ae2c596b84b842ef7df4bbc419f28a876668f8dc3e4884da777d1a"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/source_capability.json",
+          "bytes": 49860,
+          "sha256": "74f4c6571245a84369dba85cd182592161f131c31428df73c146003ea2ab2f76"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/source_reconciliation.json",
+          "bytes": 6709,
+          "sha256": "56676a1d6ece71a9ca977621c9b43d68e5f4a27ecc3d48bbc71d5092223e86b4"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/manifest.json",
+      "manifest_sha256": "e7bbb460d8b14a2d64d84fd1568225828ad584d64b6c81e31ca034490d1a670e",
+      "verified_count": 29,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/alignment_audit.csv",
+          "bytes": 1571833,
+          "sha256": "2d3dfaa41aa468c5237d961e8f9ef3152e6381d9e1caa17abb197e07408aafcf",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:49+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/alignment_audit.json",
+          "bytes": 1109,
+          "sha256": "3e3a91b28019128e87893fb24d854fc877992718702261f06c95882fb7d62e0e"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/baseline_comparison.csv",
+          "bytes": 116893,
+          "sha256": "5937a6ea5c10c1981db4ed0a7fba84d08fbd7977643b3f294cbd277be6226ef9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/coverage_matrix.csv",
+          "bytes": 296,
+          "sha256": "181288ba01e68a93e5789bc2afe237cf6c9d2efc99184d89190d3d49b843caa8",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:49+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/data_capability_matrix.csv",
+          "bytes": 2251,
+          "sha256": "ca4313342baf715022948f8e53ace1410078c1b4306d7a387478c86bf06759be",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:49+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/data_inventory.json",
+          "bytes": 68237,
+          "sha256": "f85dddf8086f9b842b21c6dd5e47c8ce55e5dc8c7c72d6bfc7a361929ef28680"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/development_gates.csv",
+          "bytes": 10462,
+          "sha256": "db010c658acb91cceedf9451f8556784ccfd18d2f327b10597d4cc32665abf99",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/experiment_ledger.json",
+          "bytes": 10221,
+          "sha256": "027969cce8992f9bad716f746353b6ece9409f6ea0bea374542ac8b564785ca0"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json",
+          "bytes": 15496,
+          "sha256": "55fc8b19535d2ec3a263490eefe2a84e6b33cfe61152406ca61d2960424e2d32"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_lineage.json",
+          "bytes": 15626,
+          "sha256": "2fd5909b99cdbb2f3f36ea779ec2d939a053c8f512db8db9bb037c5a54614aa0"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/fold_metrics.csv",
+          "bytes": 116893,
+          "sha256": "5937a6ea5c10c1981db4ed0a7fba84d08fbd7977643b3f294cbd277be6226ef9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/folds.csv",
+          "bytes": 1175,
+          "sha256": "fcd3d26ed53327443e3268e545476729d249c4d2cd36a5384c28569dfbf59223",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/knowledge_fallback.json",
+          "bytes": 730,
+          "sha256": "575d7fd3cf2d2a81e8e7fc95d1b05b9bbd8c7a90c780f1128bf2ea98f562b5e4"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/lag_sensitivity.csv",
+          "bytes": 37588,
+          "sha256": "1ab98583a9f8a05a3297056ca0fb01f5342415f52304afa4c923d38eb726b6c9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/model_cards/forward_log_return_h1.json",
+          "bytes": 61160,
+          "sha256": "9680e19e8e291b5ef53ce0aeb95a7fea8a18a5b4cd568a52252a174a9026f601"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/model_cards/forward_log_return_h20.json",
+          "bytes": 60953,
+          "sha256": "b662607667193854a867cc91f90e2ad2620e8ae6eac8c2fab7a99d8e664b37c7"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/model_cards/forward_log_return_h5.json",
+          "bytes": 60869,
+          "sha256": "edd67f0b1042fc33b043cc332b64aa28e7b1d889193bca8246c3cb644db13e89"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/model_cards/forward_realized_volatility_h1.json",
+          "bytes": 61193,
+          "sha256": "6e723e190d8923a85b8c4696fb31bc5e6db243e0d0c83b3e506f76749b39da1b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/model_cards/forward_realized_volatility_h20.json",
+          "bytes": 60820,
+          "sha256": "19a7ea14c464a50cea15b1f76f859a73b24ae0a597d0734a7c5e31d7cb7db423"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/model_cards/forward_realized_volatility_h5.json",
+          "bytes": 60786,
+          "sha256": "066b5d90a1467ac07cf2c8f45a0f406beb6d0c70fe4785f0332e196557aac3db"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/negative_control.csv",
+          "bytes": 6880,
+          "sha256": "16ac387d9620fdeabfd060d8b366378ee45f86f80b4879b1e343af99db8c19fd",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/paired_comparisons.csv",
+          "bytes": 86475,
+          "sha256": "6ed24d815dac9808e4fcaa4d343bb1c8a51caf1c0431a6cabb6bda249048e442",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/plots/alignment_missingness.png",
+          "bytes": 28679,
+          "sha256": "1d69f6aca21a95bb73d3802e99795d8718be52d15b448d0fa6ef182cd08850bf"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/plots/development_rmse.png",
+          "bytes": 85324,
+          "sha256": "5b9158d52ced3b4a22a5c5912620e5d3006bfa6ec35fe59b394e6eaef86d313e"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/plots/source_coverage.png",
+          "bytes": 25449,
+          "sha256": "524ed4ea14acc74b181134df2f899b4d3ff63fd2ac7bfdcf946c7c2eb93f6fbf"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/protocol.json",
+          "bytes": 4648,
+          "sha256": "2e598fec7f032c41890aa945d16eaee8b0e59ef2e24d4df85cc3d137ebbfd6f9"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/protocol.sha256",
+          "bytes": 80,
+          "sha256": "698fc36fb673326820d6c634bd979038910016cb13e00d5b28b0ed92783d5e3a"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/run_summary.json",
+          "bytes": 1157,
+          "sha256": "3525bc1ba12384a73f25a6e03a3e8586ec752cb3fb5c58955a0b4938136f3446"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/source_ablation.csv",
+          "bytes": 37588,
+          "sha256": "1ab98583a9f8a05a3297056ca0fb01f5342415f52304afa4c923d38eb726b6c9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/manifest.json",
+      "manifest_sha256": "479eaab0e7c31bcdf055a7bb575432506f662ba442c29b8f981c5e1e339b98a5",
+      "verified_count": 29,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/alignment_audit.csv",
+          "bytes": 1571833,
+          "sha256": "2d3dfaa41aa468c5237d961e8f9ef3152e6381d9e1caa17abb197e07408aafcf",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:26+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/alignment_audit.json",
+          "bytes": 1109,
+          "sha256": "3e3a91b28019128e87893fb24d854fc877992718702261f06c95882fb7d62e0e"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/baseline_comparison.csv",
+          "bytes": 116893,
+          "sha256": "5937a6ea5c10c1981db4ed0a7fba84d08fbd7977643b3f294cbd277be6226ef9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/coverage_matrix.csv",
+          "bytes": 296,
+          "sha256": "181288ba01e68a93e5789bc2afe237cf6c9d2efc99184d89190d3d49b843caa8",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:26+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/data_capability_matrix.csv",
+          "bytes": 2251,
+          "sha256": "ca4313342baf715022948f8e53ace1410078c1b4306d7a387478c86bf06759be",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:26+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/data_inventory.json",
+          "bytes": 68237,
+          "sha256": "0e48b54da52a643a764ec4858bfcd8f1e0ea607dda815b76ba1e2fce4052a37a"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/development_gates.csv",
+          "bytes": 10462,
+          "sha256": "db010c658acb91cceedf9451f8556784ccfd18d2f327b10597d4cc32665abf99",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/experiment_ledger.json",
+          "bytes": 10221,
+          "sha256": "027969cce8992f9bad716f746353b6ece9409f6ea0bea374542ac8b564785ca0"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/feature_catalog.json",
+          "bytes": 15496,
+          "sha256": "55fc8b19535d2ec3a263490eefe2a84e6b33cfe61152406ca61d2960424e2d32"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/feature_lineage.json",
+          "bytes": 15626,
+          "sha256": "2fd5909b99cdbb2f3f36ea779ec2d939a053c8f512db8db9bb037c5a54614aa0"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/fold_metrics.csv",
+          "bytes": 116893,
+          "sha256": "5937a6ea5c10c1981db4ed0a7fba84d08fbd7977643b3f294cbd277be6226ef9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/folds.csv",
+          "bytes": 1175,
+          "sha256": "fcd3d26ed53327443e3268e545476729d249c4d2cd36a5384c28569dfbf59223",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/knowledge_fallback.json",
+          "bytes": 730,
+          "sha256": "575d7fd3cf2d2a81e8e7fc95d1b05b9bbd8c7a90c780f1128bf2ea98f562b5e4"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/lag_sensitivity.csv",
+          "bytes": 37588,
+          "sha256": "1ab98583a9f8a05a3297056ca0fb01f5342415f52304afa4c923d38eb726b6c9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/model_cards/forward_log_return_h1.json",
+          "bytes": 61160,
+          "sha256": "9680e19e8e291b5ef53ce0aeb95a7fea8a18a5b4cd568a52252a174a9026f601"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/model_cards/forward_log_return_h20.json",
+          "bytes": 60953,
+          "sha256": "b662607667193854a867cc91f90e2ad2620e8ae6eac8c2fab7a99d8e664b37c7"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/model_cards/forward_log_return_h5.json",
+          "bytes": 60869,
+          "sha256": "edd67f0b1042fc33b043cc332b64aa28e7b1d889193bca8246c3cb644db13e89"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/model_cards/forward_realized_volatility_h1.json",
+          "bytes": 61193,
+          "sha256": "6e723e190d8923a85b8c4696fb31bc5e6db243e0d0c83b3e506f76749b39da1b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/model_cards/forward_realized_volatility_h20.json",
+          "bytes": 60820,
+          "sha256": "19a7ea14c464a50cea15b1f76f859a73b24ae0a597d0734a7c5e31d7cb7db423"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/model_cards/forward_realized_volatility_h5.json",
+          "bytes": 60786,
+          "sha256": "066b5d90a1467ac07cf2c8f45a0f406beb6d0c70fe4785f0332e196557aac3db"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/negative_control.csv",
+          "bytes": 6880,
+          "sha256": "16ac387d9620fdeabfd060d8b366378ee45f86f80b4879b1e343af99db8c19fd",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/paired_comparisons.csv",
+          "bytes": 86475,
+          "sha256": "6ed24d815dac9808e4fcaa4d343bb1c8a51caf1c0431a6cabb6bda249048e442",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/plots/alignment_missingness.png",
+          "bytes": 28679,
+          "sha256": "1d69f6aca21a95bb73d3802e99795d8718be52d15b448d0fa6ef182cd08850bf"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/plots/development_rmse.png",
+          "bytes": 85324,
+          "sha256": "5b9158d52ced3b4a22a5c5912620e5d3006bfa6ec35fe59b394e6eaef86d313e"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/plots/source_coverage.png",
+          "bytes": 25449,
+          "sha256": "524ed4ea14acc74b181134df2f899b4d3ff63fd2ac7bfdcf946c7c2eb93f6fbf"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/protocol.json",
+          "bytes": 4648,
+          "sha256": "2e598fec7f032c41890aa945d16eaee8b0e59ef2e24d4df85cc3d137ebbfd6f9"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/protocol.sha256",
+          "bytes": 80,
+          "sha256": "698fc36fb673326820d6c634bd979038910016cb13e00d5b28b0ed92783d5e3a"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/run_summary.json",
+          "bytes": 1157,
+          "sha256": "404ecb7373c0079b930bb4f4623cafd7a1f5bd6ddcf17cfdcfaa6dac995e1214"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/source_ablation.csv",
+          "bytes": 37588,
+          "sha256": "1ab98583a9f8a05a3297056ca0fb01f5342415f52304afa4c923d38eb726b6c9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/manifest.json",
+      "manifest_sha256": "2c6cf2605f89070a555314ca0b549e948a08ec126cb63bed85183093b6348ec8",
+      "verified_count": 15,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/calibration.json",
+          "bytes": 12265,
+          "sha256": "cc38a4f3bd64c0e13d546a1adce77c1e97736bbb14c0093d9900c7b36fe9b6c5"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/data_capability.json",
+          "bytes": 60993,
+          "sha256": "81c5d003985228a135ad9f2205ee296a55beac25d5418aeb4b9e104d1150135b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/experiment_ledger.json",
+          "bytes": 5580,
+          "sha256": "85f67fb69674d79f1605b6bb11918c70f2655bd3f7e568949569d15ef572f27d"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/feature_lineage.json",
+          "bytes": 607,
+          "sha256": "609fd60b6f5fe7704d67f213baec869f88f52338388905422c6ebaef91a35871"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/fold_metrics.json",
+          "bytes": 21788,
+          "sha256": "7a73b78006a8e0d49b3d28f6c77413d389900e0188294861393b2a43cbd0beb9"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/model_metrics.csv",
+          "bytes": 11838,
+          "sha256": "c79fe263b0829a01206f7ecea92e09e2958ff8e04781d2b1cc770d76c542487f",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:52:18+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/negative_controls.json",
+          "bytes": 11425,
+          "sha256": "b8e71afad86527a200687948c6980680c48700a1c22c02ad15e08c35a1fb1b5b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/paired_comparisons.json",
+          "bytes": 2533,
+          "sha256": "3d8a63223a5d36da560bb2486923d4ea97dfd41e1b105230eec0165207d75c4b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/parameter_selection.json",
+          "bytes": 2543,
+          "sha256": "96dc8724b42cf3a14893505256647cda59558ed615b8d7e88335132f6a0e5c53"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/plots/brier_scores.png",
+          "bytes": 28168,
+          "sha256": "53873f9a36acca77f08bd0367ab37a63864b67048eb7a4c7994cb186b59db801"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/plots/paired_brier.png",
+          "bytes": 34796,
+          "sha256": "9fe4ea2f1c2d58e8f35f230f9f6bf1e5e1ccb57cbd5bea4bf03fd50a0c1c7a5e"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/protocol.json",
+          "bytes": 6666,
+          "sha256": "3fb360eb3fdebf5f6d33bcb806c23f214eadb4db19f9804c39e26b780ec1b080"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/protocol.sha256",
+          "bytes": 80,
+          "sha256": "88f04b5997e20f61a8d7932afa272ffc6ce68ca197574b99a59143b244ba3897"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/run_summary.json",
+          "bytes": 696,
+          "sha256": "2aba2b411bd60ff6ff58bd7afc67fb1cd6703e4f3d0dc004f6054931f53299ca"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-52-13_phase15_risk_state/target_diagnostics.json",
+          "bytes": 750,
+          "sha256": "998ae3d598e70dff4ee4bc08b984ee3e65c83e4764cc524972f6404e0bd82db5"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/manifest.json",
+      "manifest_sha256": "87effecf6518853ba856bc5bd11f4fd6bb48318f31e80ca7ac422960dfc92d7a",
+      "verified_count": 37,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/calibration.json",
+          "bytes": 4620,
+          "sha256": "fe732a06ff070811ca5feec7a05dc676aee8e036c40980808ba3c9a6f5462225"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/data_audit.json",
+          "bytes": 984,
+          "sha256": "67746cd0c92ea2d6082b05f58a5ecaa9f7ce1903e1bb073dae37f7211c0fe04c"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/experiment_ledger.jsonl",
+          "bytes": 2892,
+          "sha256": "f27ac754937f35bace26a018186197d4795fa9856aa90b6fee91a708f89da6ca"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/feature_catalog.json",
+          "bytes": 5699,
+          "sha256": "cd792445990813f67fa33314b2bd5c5ba6863814dd356ff85f9a87deb7127af9"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/feature_redundancy.json",
+          "bytes": 636,
+          "sha256": "7fdaf3df6b4984ed50419dd1eb08fa794cb4085412f8185131718403c669ff68"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/figure_data.json",
+          "bytes": 1204,
+          "sha256": "994d3eee621954b05e9b213788e26dad704166e7fec4c2f5ad8f5aa4b5e887a3"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/fold_coverage.json",
+          "bytes": 1291,
+          "sha256": "8763a9796bab82395ebdc6e1c5478b5abdf8e242f12b19a66c2f13d671d36715"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/fold_metrics.json",
+          "bytes": 67849,
+          "sha256": "8c00a759df858e7852ac6104e480cb05d373b32e9f7437748cdee0491562394b"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/fold_predictions.csv",
+          "bytes": 1008981,
+          "sha256": "48282c67f3a9b437ad14ab30486f4b803328ee92e2cd6b35a953daa8353c14ec",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T00:33:44+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/frozen_protocol.json",
+          "bytes": 2987,
+          "sha256": "0593bf35541b796ade1b9f8e8a8463d2791eef23be07f3f3b367c9489bf11127"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/lag_sensitivity.json",
+          "bytes": 1183,
+          "sha256": "d38410291858805d797bf122b1efb06487f71ca6d8700f3d761c257c175fd7a2"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h1_ewma_daily_variance.json",
+          "bytes": 1419,
+          "sha256": "4e53c3c029b342f18c38b25714510e4a0e994c5bc4832a7e1cc4c5e808f0f83c"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h1_garch11_training_bic_selected.json",
+          "bytes": 1431,
+          "sha256": "454da97202b0f5f71fd2ab03fbe0481ad25a38fcef694ccbbdd800ab5347a5e6"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h1_last_daily_variance_persistence.json",
+          "bytes": 1431,
+          "sha256": "554732966b497d6890d03a72090b1e8a01174b559da4d764f17ae10b46b79dbf"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h1_rolling_daily_variance.json",
+          "bytes": 1420,
+          "sha256": "e3b1d9a4c992027b1170ca06857a7fae2dff08ca08e70a337ebbbeadc10d41f5"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h1_training_mean_variance.json",
+          "bytes": 1108,
+          "sha256": "9ae94219b76d0d85ad2b3428b759488c721a3cd8b7d86e0174ed87395a8327fd"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h1_training_median_variance.json",
+          "bytes": 1426,
+          "sha256": "ff1cfed2db4a32c951765389ae184c34882afc66ab7f3e6f6e7c395ee9d1c3ba"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h20_ewma_daily_variance.json",
+          "bytes": 1421,
+          "sha256": "544c822ac8c27164e565fc24fbffa08bbcdde138c6ec2d1ee84ee4f9eb6e7d30"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h20_garch11_training_bic_selected.json",
+          "bytes": 1436,
+          "sha256": "c6d78736c77ba42342aa00a92977a5b9e142e5f6ec46b8b8e8ff136028d0dcbf"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h20_last_daily_variance_persistence.json",
+          "bytes": 1426,
+          "sha256": "d846c2113e3ceddb1ba3e9d0223931c2399f923e8c758df11aa42f68dec0da15"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h20_rolling_daily_variance.json",
+          "bytes": 1425,
+          "sha256": "46b02aa573eefb917a44986ba98086a38547753874c59037554cf1220017d462"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h20_training_mean_variance.json",
+          "bytes": 1106,
+          "sha256": "7580b05f3901556b56b9f918c058f8d2ef1be7890e807cca335015030716ab31"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h20_training_median_variance.json",
+          "bytes": 1428,
+          "sha256": "07f1684379db054a3318611cf81c69b0943fb4a95225d24285775d5d96bc4026"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h5_ewma_daily_variance.json",
+          "bytes": 1424,
+          "sha256": "0995f5a0513cdedfee1426fe7a0a2871cfb4b75ed7cd099294253146e30647dd"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h5_garch11_training_bic_selected.json",
+          "bytes": 1432,
+          "sha256": "268c1476f77b37acba2faade09664636b3d86b18123bffe69755cf0849599e5b"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h5_last_daily_variance_persistence.json",
+          "bytes": 1426,
+          "sha256": "a2733db092d40a6501c53cf6725778dee50ed96f3072f74bfe793adf54f41cbf"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h5_rolling_daily_variance.json",
+          "bytes": 1429,
+          "sha256": "045235e684a614a06eaa6c109ceebd3c312e08b0f6bd624000c8d1425b9ec829"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h5_training_mean_variance.json",
+          "bytes": 1109,
+          "sha256": "8d9a6bfd93e4d79c55b8b0826828553830ee77fab99346e9ab3b93da47e90666"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/model_cards/h5_training_median_variance.json",
+          "bytes": 1430,
+          "sha256": "a574916e7edbfed962415d5cf40038243a77e2bdd0b89445b538244c50a2e604"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/plots/baseline_qlike.png",
+          "bytes": 73285,
+          "sha256": "21355dcb6622c5f452ef1d02c610860900d73367b0e3fd4ff134902e1d9e52b0"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/plots/feature_redundancy.png",
+          "bytes": 103480,
+          "sha256": "01178a5a889caf52ef9d5011970ad0a7749361e32d80721a9b136b73114046d6"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/plots/target_distributions.png",
+          "bytes": 56153,
+          "sha256": "968b6f0845bcac34feb5cad8b7b8f1a87c3eaaa95c45b62c0d97678e943b3397"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/plots/volatility_panel.png",
+          "bytes": 148104,
+          "sha256": "1bd0a6aef935d582c2d6e9feb9d4782af0f3408c7a80540565517c3d2891d7c9"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/real_feature_panel.csv",
+          "bytes": 544283,
+          "sha256": "0297f8927503bd84bc41f803ba45867d52dd10c074c9e37539785116430850ab",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T00:33:44+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/regime_metrics.json",
+          "bytes": 25997,
+          "sha256": "d5dac063a6e60da6e70b66fa4ac052efe180cb754982d57926854e0b2d5a9490"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/run_summary.json",
+          "bytes": 1351,
+          "sha256": "100f0f6d4a82c0ac26c899347aa1c76bd2252f558d8aeed41bc1b14c6c3d5c5f"
+        },
+        {
+          "path": "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/target_diagnostics.json",
+          "bytes": 3580,
+          "sha256": "b3d464c0e9cff926c4e544951f279c478d677f6744035d51555838291a1f720d"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-07_01-08-42_xauusd_phase15_2_ridge_variance/manifest.json",
+      "manifest_sha256": "d88a15e7f7483371e15eb327399bd04d5608e1d9e909fbb42c5b9f1a0c4a910f",
+      "verified_count": 8,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-07_01-08-42_xauusd_phase15_2_ridge_variance/data_audit.json",
+          "bytes": 645,
+          "sha256": "37bc641f8fa552dad480cbea706fbbc34c2b7c0a241055392f4ce6d6c4cbf89a"
+        },
+        {
+          "path": "reports/figures/2026-11-07_01-08-42_xauusd_phase15_2_ridge_variance/feature_catalog_reference.json",
+          "bytes": 5902,
+          "sha256": "f9cf1a9bf01830f25fc31ee7eafd5c3744e31df9a4a60c57ec83b0557e74de96"
+        },
+        {
+          "path": "reports/figures/2026-11-07_01-08-42_xauusd_phase15_2_ridge_variance/fold_predictions.csv",
+          "bytes": 1143240,
+          "sha256": "98519c5c38715b0fb3aecda48897e84e9570cb0fbed02a61fbc60094d22bce92",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T01:08:46+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_01-08-42_xauusd_phase15_2_ridge_variance/frozen_protocol.json",
+          "bytes": 2422,
+          "sha256": "6f1960dbe9130be193e3e4375265ddeeb929f76c9e3d81f99655d0ab8b3cc3c6"
+        },
+        {
+          "path": "reports/figures/2026-11-07_01-08-42_xauusd_phase15_2_ridge_variance/model_metrics.json",
+          "bytes": 275615,
+          "sha256": "55a7f4d9ec93c192844d90337567ebd72d9be8f83d7e32d3cf928aa923456cd6"
+        },
+        {
+          "path": "reports/figures/2026-11-07_01-08-42_xauusd_phase15_2_ridge_variance/pooled_comparison.csv",
+          "bytes": 1484,
+          "sha256": "fba3dcacf600805f80ba1cc9a3a5f7faa8cfac8c77070d6c18338cfeb36c76e9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T01:08:46+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_01-08-42_xauusd_phase15_2_ridge_variance/ridge_baseline_comparison.png",
+          "bytes": 180577,
+          "sha256": "220bb1e678488ddc2aefcde06c36c5e56d6deaddb73e68c3cc4db75952b61384"
+        },
+        {
+          "path": "reports/figures/2026-11-07_01-08-42_xauusd_phase15_2_ridge_variance/run_summary.json",
+          "bytes": 680,
+          "sha256": "49e9c38fbcd4aa350da2cf55ad71782800f2247b468380694692bcdeb4da3364"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/manifest.json",
+      "manifest_sha256": "98e2442075d2703b24bf453c9ca4d2ae33144e9cbe53dc66fb492ff83bc8bd11",
+      "verified_count": 19,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/alignment_audit.json",
+          "bytes": 330,
+          "sha256": "374e4efe8f71eddca4764a28597900bd791e5c02ae35f1b2bfcbd2a6f4780382"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/cumulative_loss_difference.png",
+          "bytes": 145930,
+          "sha256": "183a700168d3a83b92a2e5257f1d3464cd0047c38773e8ed1a1db733cdee52f4"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/cumulative_loss_differences.csv",
+          "bytes": 292141,
+          "sha256": "3707714788eabb03a19f4673f7f4155a7b6d5752c16edf25046e51bd448d3842",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T09:38:41+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/evaluation_source.py",
+          "bytes": 12738,
+          "sha256": "72f6151bcc8e5cb8e3b96fe5a22a96d8ffa491ec03e175ceefbd2707ab73d890"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/floor_sensitivity.csv",
+          "bytes": 1071,
+          "sha256": "6e9c1e9dbf571eba7898e4286451e2ca6893c34deb2e7b5f764624cfbec134fd",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T09:38:41+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/fold_boundary_audit.json",
+          "bytes": 5070,
+          "sha256": "b37c30674f2f0410f8de142f464d8a02f1be1a8ba5e85cacc9366cacd56c53fc"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/fold_coverage.csv",
+          "bytes": 416,
+          "sha256": "c120e3e539fcc427dc1248d4166cd062551ffbda1b31baf7c123b1b431b1073e",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T09:38:41+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/fold_coverage.png",
+          "bytes": 33188,
+          "sha256": "e4efd3436ba1e200f18ad3db9f7d9277eec1f1feb39814bd286c750c1758aef8"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/frozen_audit_protocol.json",
+          "bytes": 1405,
+          "sha256": "f0b7e92c6d16cb6a2ece17e03a88211b3e501ed33f8890d0502d25c1f7f87a11"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/paired_loss_distribution.png",
+          "bytes": 41101,
+          "sha256": "8f474db3ed0fa32ff43a1c3ff63cf1ef8d57c00a781eb39188ed47865c544a02"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/paired_loss_intervals.png",
+          "bytes": 45717,
+          "sha256": "c3806f2b37f887223aec605044c78e70e0479996fb24ad8a8973749f918cae40"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/paired_loss_metrics.json",
+          "bytes": 8817,
+          "sha256": "dd507db05d7e3444d4baa7c52e1b1d8e099a0ae81b719302c8552993a915b1d5"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/phase15_1_real_baseline_source.py",
+          "bytes": 38069,
+          "sha256": "d068a1e29e91fc8e52e11e1b85e414ecad973e488429ec0632c466f8e2f403bd"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/phase15_2_real_ridge_source_as_scored.py",
+          "bytes": 17706,
+          "sha256": "956591d85f05054070d1a1fd716318cbed966af60dcc91adb8ff82e7da0c0fe9"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/pipeline_source.py",
+          "bytes": 204611,
+          "sha256": "78f4b2459c06418254eecd09b0f061309abe48968b688ee9242cac9d8076130e"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/reference_vs_production.json",
+          "bytes": 19039,
+          "sha256": "6d5c97403e135f7ae10a8d21978001eae9e76233393aacb94e3d679a2b0a0f56"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/row_loss_differences.csv",
+          "bytes": 812185,
+          "sha256": "23d11de316262a0513be222cd8f824133783a96f595bb02c928fb56db6cfccea",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T09:38:41+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/run_summary.json",
+          "bytes": 1284,
+          "sha256": "1fdecc196f1214afff9af4d45d5fe83618c50854aeb4bd52ffb73168eda0a8f0"
+        },
+        {
+          "path": "reports/figures/2026-11-07_09-38-41_xauusd_phase15_2_audit/volatility_baseline_source.py",
+          "bytes": 5172,
+          "sha256": "c3dd5075c1b04812c8d2606558a08c256fec6ad8f3effba6ff3e2bb96ae71522"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/manifest.json",
+      "manifest_sha256": "54db79729c7cff151e7fd24c5566d5114b3f023a6c8b4130e2059d5dc5d567e4",
+      "verified_count": 36,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+          "bytes": 1065,
+          "sha256": "9f0492031865490aebc45d4038ea5745119ad063f52487428332d3648c9d0ce6"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/fingerprints.json",
+          "bytes": 1266,
+          "sha256": "ce21732bb072b734b72ef01581d7bc469ea416c90043e729a7e7f73a3cb2c40e"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/floor_sensitivity.csv",
+          "bytes": 8551,
+          "sha256": "b2a23b859e382494f338e45e9f186140155c563287c6cb973c88a27ce712e564",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:26:29+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/fold_coverage.png",
+          "bytes": 42840,
+          "sha256": "e9db9bdf9830941af4972c17d13bc6973a9ae75448f26bae7c43d9d8de09fa7d"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/fold_metrics.json",
+          "bytes": 28181,
+          "sha256": "23baa368686b8df1078cac23c16f745e1ebcd4e8389c9bd7bbb1b865377e9c35"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/fold_metrics_common.csv",
+          "bytes": 2881,
+          "sha256": "1d9af6ba8af0a77b43b712128dd43580b93870846f5415eb94be422f1ede17e1",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:26:29+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/forecast_bounds.csv",
+          "bytes": 1740,
+          "sha256": "dc76e9888db6c463ce29e45a259477e622110c98b82ad16d6fae31e5e4707bfd",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:26:29+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/forecast_vs_realized_segment.png",
+          "bytes": 406768,
+          "sha256": "cd5695a26479647582aaead3304d281aaf8ba06241455ce623c4ced46cf15624"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/h1_shock_sensitivity.csv",
+          "bytes": 1223,
+          "sha256": "6613f132d4b327de960eda770483f782b82dd75b2de0513305ec7c2a16904424",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:26:29+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/independent_audit.json",
+          "bytes": 4944,
+          "sha256": "fe42e03943ae017c71a3b4376cc132c3552582593363b08dc079491c867170a5"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/loss_tail_concentration.png",
+          "bytes": 82573,
+          "sha256": "41d916e5d6b05411cdbb05d1da4cc0eac5c6c7f1a4cb6afb36aca3d82e4d53f4"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/matched_predictions.csv",
+          "bytes": 3410726,
+          "sha256": "2053d9ff140ef30e9a9ca60330d2496bf7b5dafeee42539a0dd93ea9966651c0",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:26:29+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_cards/ewma_094_variance.json",
+          "bytes": 3103,
+          "sha256": "c38fee6c29550d5999b32205b56e109b5e5ca59a93cd9e8e1b210b5930136e86"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_cards/fixed_panel_ridge.json",
+          "bytes": 7441,
+          "sha256": "fa63e86b8d587a18240db8d70b6403e3cabbaa713ca2e436872cf1c756fd371a"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_cards/garch11_gaussian.json",
+          "bytes": 11360,
+          "sha256": "1c364e6c98de6801fd59b65203a5b34f9172b6bae1e84885686263cfd8ad0693"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_cards/har_daily_ridge.json",
+          "bytes": 7388,
+          "sha256": "50ea849cf900d18caf10140a13f5fc836b2514f8b40b197145bc817cb7d9e294"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_cards/last_daily_variance_persistence.json",
+          "bytes": 7253,
+          "sha256": "468c2671b4a234e4c0f127b0946c2241e440efaf8a2622d1f10892a390a11b6f"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_cards/rolling20_variance.json",
+          "bytes": 7240,
+          "sha256": "11cc84215a42233be0f99d80f4167421b0c6413137fd8f9bcaadfba44421887e"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_cards/training_mean_variance.json",
+          "bytes": 7262,
+          "sha256": "11f28fb4ac530587a64a54886017a95fe80512748770c056464992c2f02a5533"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_metrics.json",
+          "bytes": 48717,
+          "sha256": "80d4bd327d72b27fabd637680be5ea33e8e1bcd8391cac7da6038b20096b6542"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_qlike_by_horizon.png",
+          "bytes": 88365,
+          "sha256": "0d80f809ed8f2c5b44573d8e3f402270770c20f98b7bba07bf68ec44ab2b0056"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/paired_loss_by_fold.png",
+          "bytes": 129702,
+          "sha256": "45542b04591784916372ec4a2b61686209e50c958c743fa0f4358ca453c72280"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/paired_loss_intervals.json",
+          "bytes": 27313,
+          "sha256": "8856cbeb962d8cb9a85d14512d9830b9cbad8c118a26267ee20f9a205089fa46"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/paired_loss_intervals.png",
+          "bytes": 90874,
+          "sha256": "1f1a36b86e3374b8a697d84258734ed5cb4a32be5f0b6fdd838988a1623e1042"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/paired_loss_report.csv",
+          "bytes": 9282,
+          "sha256": "cc2c57a70e9ec48068e7e82ecbf984ea71e87ce931331cd44928e4cdcf77fba8",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:26:29+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/protocol.json",
+          "bytes": 10849,
+          "sha256": "789edd4ac04b3e769928692e34507bea1061f6bad17fc575aa2e77c81efff7eb"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/reproducibility_core.json",
+          "bytes": 3557,
+          "sha256": "a6fcd85d3923929d286658f6cceb17016c2861fd557dc84f0ebed436328d3cf9"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/row_losses.csv",
+          "bytes": 3410726,
+          "sha256": "2053d9ff140ef30e9a9ca60330d2496bf7b5dafeee42539a0dd93ea9966651c0",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:26:29+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/run_summary.json",
+          "bytes": 7349,
+          "sha256": "44814a3ad9b4bb8aa3e434e6130041345a3d5c58ddecafb6352c39d634aa0d20"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/source_snapshots/evaluation.py",
+          "bytes": 12738,
+          "sha256": "72f6151bcc8e5cb8e3b96fe5a22a96d8ffa491ec03e175ceefbd2707ab73d890"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/source_snapshots/phase15_1_real_baseline.py",
+          "bytes": 38069,
+          "sha256": "d068a1e29e91fc8e52e11e1b85e414ecad973e488429ec0632c466f8e2f403bd"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/source_snapshots/phase15_3_fair_cutoff.py",
+          "bytes": 57096,
+          "sha256": "e63ceaaf0fe453a6eaa8bfdab8c0ce3e1c3e8724ff3955bae23d44e18af56c2c"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/source_snapshots/phase15_3_independent_audit.py",
+          "bytes": 12441,
+          "sha256": "77c4c35898abd7bb71340db2c0d453390491bffbb1dead463909647ab152809d"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/source_snapshots/pipeline.py",
+          "bytes": 204611,
+          "sha256": "78f4b2459c06418254eecd09b0f061309abe48968b688ee9242cac9d8076130e"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/source_snapshots/target_research.py",
+          "bytes": 3963,
+          "sha256": "d86a2134d92aab8b63f571d7ee03f4fb30c71af1a9b4e273339959d073e8744b"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/source_snapshots/volatility_baseline.py",
+          "bytes": 5172,
+          "sha256": "c3dd5075c1b04812c8d2606558a08c256fec6ad8f3effba6ff3e2bb96ae71522"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/manifest.json",
+      "manifest_sha256": "54db79729c7cff151e7fd24c5566d5114b3f023a6c8b4130e2059d5dc5d567e4",
+      "verified_count": 36,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/feature_catalog.json",
+          "bytes": 1065,
+          "sha256": "9f0492031865490aebc45d4038ea5745119ad063f52487428332d3648c9d0ce6"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/fingerprints.json",
+          "bytes": 1266,
+          "sha256": "ce21732bb072b734b72ef01581d7bc469ea416c90043e729a7e7f73a3cb2c40e"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/floor_sensitivity.csv",
+          "bytes": 8551,
+          "sha256": "b2a23b859e382494f338e45e9f186140155c563287c6cb973c88a27ce712e564",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:27:17+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/fold_coverage.png",
+          "bytes": 42840,
+          "sha256": "e9db9bdf9830941af4972c17d13bc6973a9ae75448f26bae7c43d9d8de09fa7d"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/fold_metrics.json",
+          "bytes": 28181,
+          "sha256": "23baa368686b8df1078cac23c16f745e1ebcd4e8389c9bd7bbb1b865377e9c35"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/fold_metrics_common.csv",
+          "bytes": 2881,
+          "sha256": "1d9af6ba8af0a77b43b712128dd43580b93870846f5415eb94be422f1ede17e1",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:27:17+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/forecast_bounds.csv",
+          "bytes": 1740,
+          "sha256": "dc76e9888db6c463ce29e45a259477e622110c98b82ad16d6fae31e5e4707bfd",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:27:17+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/forecast_vs_realized_segment.png",
+          "bytes": 406768,
+          "sha256": "cd5695a26479647582aaead3304d281aaf8ba06241455ce623c4ced46cf15624"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/h1_shock_sensitivity.csv",
+          "bytes": 1223,
+          "sha256": "6613f132d4b327de960eda770483f782b82dd75b2de0513305ec7c2a16904424",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:27:17+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/independent_audit.json",
+          "bytes": 4944,
+          "sha256": "fe42e03943ae017c71a3b4376cc132c3552582593363b08dc079491c867170a5"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/loss_tail_concentration.png",
+          "bytes": 82573,
+          "sha256": "41d916e5d6b05411cdbb05d1da4cc0eac5c6c7f1a4cb6afb36aca3d82e4d53f4"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/matched_predictions.csv",
+          "bytes": 3410726,
+          "sha256": "2053d9ff140ef30e9a9ca60330d2496bf7b5dafeee42539a0dd93ea9966651c0",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:27:17+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_cards/ewma_094_variance.json",
+          "bytes": 3103,
+          "sha256": "c38fee6c29550d5999b32205b56e109b5e5ca59a93cd9e8e1b210b5930136e86"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_cards/fixed_panel_ridge.json",
+          "bytes": 7441,
+          "sha256": "fa63e86b8d587a18240db8d70b6403e3cabbaa713ca2e436872cf1c756fd371a"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_cards/garch11_gaussian.json",
+          "bytes": 11360,
+          "sha256": "1c364e6c98de6801fd59b65203a5b34f9172b6bae1e84885686263cfd8ad0693"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_cards/har_daily_ridge.json",
+          "bytes": 7388,
+          "sha256": "50ea849cf900d18caf10140a13f5fc836b2514f8b40b197145bc817cb7d9e294"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_cards/last_daily_variance_persistence.json",
+          "bytes": 7253,
+          "sha256": "468c2671b4a234e4c0f127b0946c2241e440efaf8a2622d1f10892a390a11b6f"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_cards/rolling20_variance.json",
+          "bytes": 7240,
+          "sha256": "11cc84215a42233be0f99d80f4167421b0c6413137fd8f9bcaadfba44421887e"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_cards/training_mean_variance.json",
+          "bytes": 7262,
+          "sha256": "11f28fb4ac530587a64a54886017a95fe80512748770c056464992c2f02a5533"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_metrics.json",
+          "bytes": 48717,
+          "sha256": "80d4bd327d72b27fabd637680be5ea33e8e1bcd8391cac7da6038b20096b6542"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_qlike_by_horizon.png",
+          "bytes": 88365,
+          "sha256": "0d80f809ed8f2c5b44573d8e3f402270770c20f98b7bba07bf68ec44ab2b0056"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/paired_loss_by_fold.png",
+          "bytes": 129702,
+          "sha256": "45542b04591784916372ec4a2b61686209e50c958c743fa0f4358ca453c72280"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/paired_loss_intervals.json",
+          "bytes": 27313,
+          "sha256": "8856cbeb962d8cb9a85d14512d9830b9cbad8c118a26267ee20f9a205089fa46"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/paired_loss_intervals.png",
+          "bytes": 90874,
+          "sha256": "1f1a36b86e3374b8a697d84258734ed5cb4a32be5f0b6fdd838988a1623e1042"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/paired_loss_report.csv",
+          "bytes": 9282,
+          "sha256": "cc2c57a70e9ec48068e7e82ecbf984ea71e87ce931331cd44928e4cdcf77fba8",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:27:17+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/protocol.json",
+          "bytes": 10849,
+          "sha256": "789edd4ac04b3e769928692e34507bea1061f6bad17fc575aa2e77c81efff7eb"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/reproducibility_core.json",
+          "bytes": 3557,
+          "sha256": "a6fcd85d3923929d286658f6cceb17016c2861fd557dc84f0ebed436328d3cf9"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/row_losses.csv",
+          "bytes": 3410726,
+          "sha256": "2053d9ff140ef30e9a9ca60330d2496bf7b5dafeee42539a0dd93ea9966651c0",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:27:17+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/run_summary.json",
+          "bytes": 7349,
+          "sha256": "44814a3ad9b4bb8aa3e434e6130041345a3d5c58ddecafb6352c39d634aa0d20"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/source_snapshots/evaluation.py",
+          "bytes": 12738,
+          "sha256": "72f6151bcc8e5cb8e3b96fe5a22a96d8ffa491ec03e175ceefbd2707ab73d890"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/source_snapshots/phase15_1_real_baseline.py",
+          "bytes": 38069,
+          "sha256": "d068a1e29e91fc8e52e11e1b85e414ecad973e488429ec0632c466f8e2f403bd"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/source_snapshots/phase15_3_fair_cutoff.py",
+          "bytes": 57096,
+          "sha256": "e63ceaaf0fe453a6eaa8bfdab8c0ce3e1c3e8724ff3955bae23d44e18af56c2c"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/source_snapshots/phase15_3_independent_audit.py",
+          "bytes": 12441,
+          "sha256": "77c4c35898abd7bb71340db2c0d453390491bffbb1dead463909647ab152809d"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/source_snapshots/pipeline.py",
+          "bytes": 204611,
+          "sha256": "78f4b2459c06418254eecd09b0f061309abe48968b688ee9242cac9d8076130e"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/source_snapshots/target_research.py",
+          "bytes": 3963,
+          "sha256": "d86a2134d92aab8b63f571d7ee03f4fb30c71af1a9b4e273339959d073e8744b"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/source_snapshots/volatility_baseline.py",
+          "bytes": 5172,
+          "sha256": "c3dd5075c1b04812c8d2606558a08c256fec6ad8f3effba6ff3e2bb96ae71522"
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "additional_metadata_manifest_checks": [
+    {
+      "manifest": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/manifest.json",
+      "manifest_sha256": "cdd12d8bbdf8751ed69ef10444794210c3c7d833f37fc265c2ab08894f56bf90",
+      "verified_count": 10,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/audit_summary.json",
+          "bytes": 1112,
+          "sha256": "31b5a6807679cfdb7d812a3bb699c9e2d2f1971f4ef38c2bd93a24570b9495d7"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/availability_matrix.json",
+          "bytes": 20272,
+          "sha256": "bce6a90ab6180a1bad79249779de14dbf6e06a1dddbc509c30c6e7937213ade8"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/evidence_contract.json",
+          "bytes": 1186,
+          "sha256": "5faa75daacc2d648de543f423f52a95df8f2fd79c734f8c892cb68a8283dd4ae"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/missing_evidence.json",
+          "bytes": 17014,
+          "sha256": "a5e1e1af604f0276cc1698ec478c60b037b5705e56e0ed92064bec046f63c6ad"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/pit_audit.json",
+          "bytes": 17933,
+          "sha256": "f0c9abbc1da81a3582e6c6592efca3ac628756e1ce9e8e0e5f3317905b63316b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/plots/source_availability_matrix.png",
+          "bytes": 88145,
+          "sha256": "a7bb1db76bc1eba70c4cd814ce7c2c9af3c0eb22a4ffecde9fa6ba2a29a3c84b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/quarantine_status.json",
+          "bytes": 287,
+          "sha256": "a120fc4438eadd22b5f94f18b1781a4201d280c692d0f39b897820f264c1a8f5"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/research_basis.json",
+          "bytes": 1258,
+          "sha256": "e82e9d2dc5ae2c596b84b842ef7df4bbc419f28a876668f8dc3e4884da777d1a"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/source_capability.json",
+          "bytes": 49860,
+          "sha256": "74f4c6571245a84369dba85cd182592161f131c31428df73c146003ea2ab2f76"
+        },
+        {
+          "path": "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/source_reconciliation.json",
+          "bytes": 6709,
+          "sha256": "56676a1d6ece71a9ca977621c9b43d68e5f4a27ecc3d48bbc71d5092223e86b4"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/manifest.json",
+      "manifest_sha256": "e7bbb460d8b14a2d64d84fd1568225828ad584d64b6c81e31ca034490d1a670e",
+      "verified_count": 29,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/alignment_audit.csv",
+          "bytes": 1571833,
+          "sha256": "2d3dfaa41aa468c5237d961e8f9ef3152e6381d9e1caa17abb197e07408aafcf",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:49+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/alignment_audit.json",
+          "bytes": 1109,
+          "sha256": "3e3a91b28019128e87893fb24d854fc877992718702261f06c95882fb7d62e0e"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/baseline_comparison.csv",
+          "bytes": 116893,
+          "sha256": "5937a6ea5c10c1981db4ed0a7fba84d08fbd7977643b3f294cbd277be6226ef9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/coverage_matrix.csv",
+          "bytes": 296,
+          "sha256": "181288ba01e68a93e5789bc2afe237cf6c9d2efc99184d89190d3d49b843caa8",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:49+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/data_capability_matrix.csv",
+          "bytes": 2251,
+          "sha256": "ca4313342baf715022948f8e53ace1410078c1b4306d7a387478c86bf06759be",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:49+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/data_inventory.json",
+          "bytes": 68237,
+          "sha256": "f85dddf8086f9b842b21c6dd5e47c8ce55e5dc8c7c72d6bfc7a361929ef28680"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/development_gates.csv",
+          "bytes": 10462,
+          "sha256": "db010c658acb91cceedf9451f8556784ccfd18d2f327b10597d4cc32665abf99",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/experiment_ledger.json",
+          "bytes": 10221,
+          "sha256": "027969cce8992f9bad716f746353b6ece9409f6ea0bea374542ac8b564785ca0"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json",
+          "bytes": 15496,
+          "sha256": "55fc8b19535d2ec3a263490eefe2a84e6b33cfe61152406ca61d2960424e2d32"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_lineage.json",
+          "bytes": 15626,
+          "sha256": "2fd5909b99cdbb2f3f36ea779ec2d939a053c8f512db8db9bb037c5a54614aa0"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/fold_metrics.csv",
+          "bytes": 116893,
+          "sha256": "5937a6ea5c10c1981db4ed0a7fba84d08fbd7977643b3f294cbd277be6226ef9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/folds.csv",
+          "bytes": 1175,
+          "sha256": "fcd3d26ed53327443e3268e545476729d249c4d2cd36a5384c28569dfbf59223",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/knowledge_fallback.json",
+          "bytes": 730,
+          "sha256": "575d7fd3cf2d2a81e8e7fc95d1b05b9bbd8c7a90c780f1128bf2ea98f562b5e4"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/lag_sensitivity.csv",
+          "bytes": 37588,
+          "sha256": "1ab98583a9f8a05a3297056ca0fb01f5342415f52304afa4c923d38eb726b6c9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/model_cards/forward_log_return_h1.json",
+          "bytes": 61160,
+          "sha256": "9680e19e8e291b5ef53ce0aeb95a7fea8a18a5b4cd568a52252a174a9026f601"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/model_cards/forward_log_return_h20.json",
+          "bytes": 60953,
+          "sha256": "b662607667193854a867cc91f90e2ad2620e8ae6eac8c2fab7a99d8e664b37c7"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/model_cards/forward_log_return_h5.json",
+          "bytes": 60869,
+          "sha256": "edd67f0b1042fc33b043cc332b64aa28e7b1d889193bca8246c3cb644db13e89"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/model_cards/forward_realized_volatility_h1.json",
+          "bytes": 61193,
+          "sha256": "6e723e190d8923a85b8c4696fb31bc5e6db243e0d0c83b3e506f76749b39da1b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/model_cards/forward_realized_volatility_h20.json",
+          "bytes": 60820,
+          "sha256": "19a7ea14c464a50cea15b1f76f859a73b24ae0a597d0734a7c5e31d7cb7db423"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/model_cards/forward_realized_volatility_h5.json",
+          "bytes": 60786,
+          "sha256": "066b5d90a1467ac07cf2c8f45a0f406beb6d0c70fe4785f0332e196557aac3db"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/negative_control.csv",
+          "bytes": 6880,
+          "sha256": "16ac387d9620fdeabfd060d8b366378ee45f86f80b4879b1e343af99db8c19fd",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/paired_comparisons.csv",
+          "bytes": 86475,
+          "sha256": "6ed24d815dac9808e4fcaa4d343bb1c8a51caf1c0431a6cabb6bda249048e442",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/plots/alignment_missingness.png",
+          "bytes": 28679,
+          "sha256": "1d69f6aca21a95bb73d3802e99795d8718be52d15b448d0fa6ef182cd08850bf"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/plots/development_rmse.png",
+          "bytes": 85324,
+          "sha256": "5b9158d52ced3b4a22a5c5912620e5d3006bfa6ec35fe59b394e6eaef86d313e"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/plots/source_coverage.png",
+          "bytes": 25449,
+          "sha256": "524ed4ea14acc74b181134df2f899b4d3ff63fd2ac7bfdcf946c7c2eb93f6fbf"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/protocol.json",
+          "bytes": 4648,
+          "sha256": "2e598fec7f032c41890aa945d16eaee8b0e59ef2e24d4df85cc3d137ebbfd6f9"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/protocol.sha256",
+          "bytes": 80,
+          "sha256": "698fc36fb673326820d6c634bd979038910016cb13e00d5b28b0ed92783d5e3a"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/run_summary.json",
+          "bytes": 1157,
+          "sha256": "3525bc1ba12384a73f25a6e03a3e8586ec752cb3fb5c58955a0b4938136f3446"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/source_ablation.csv",
+          "bytes": 37588,
+          "sha256": "1ab98583a9f8a05a3297056ca0fb01f5342415f52304afa4c923d38eb726b6c9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:18:57+07:00"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/manifest.json",
+      "manifest_sha256": "479eaab0e7c31bcdf055a7bb575432506f662ba442c29b8f981c5e1e339b98a5",
+      "verified_count": 29,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/alignment_audit.csv",
+          "bytes": 1571833,
+          "sha256": "2d3dfaa41aa468c5237d961e8f9ef3152e6381d9e1caa17abb197e07408aafcf",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:26+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/alignment_audit.json",
+          "bytes": 1109,
+          "sha256": "3e3a91b28019128e87893fb24d854fc877992718702261f06c95882fb7d62e0e"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/baseline_comparison.csv",
+          "bytes": 116893,
+          "sha256": "5937a6ea5c10c1981db4ed0a7fba84d08fbd7977643b3f294cbd277be6226ef9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/coverage_matrix.csv",
+          "bytes": 296,
+          "sha256": "181288ba01e68a93e5789bc2afe237cf6c9d2efc99184d89190d3d49b843caa8",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:26+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/data_capability_matrix.csv",
+          "bytes": 2251,
+          "sha256": "ca4313342baf715022948f8e53ace1410078c1b4306d7a387478c86bf06759be",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:26+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/data_inventory.json",
+          "bytes": 68237,
+          "sha256": "0e48b54da52a643a764ec4858bfcd8f1e0ea607dda815b76ba1e2fce4052a37a"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/development_gates.csv",
+          "bytes": 10462,
+          "sha256": "db010c658acb91cceedf9451f8556784ccfd18d2f327b10597d4cc32665abf99",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/experiment_ledger.json",
+          "bytes": 10221,
+          "sha256": "027969cce8992f9bad716f746353b6ece9409f6ea0bea374542ac8b564785ca0"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/feature_catalog.json",
+          "bytes": 15496,
+          "sha256": "55fc8b19535d2ec3a263490eefe2a84e6b33cfe61152406ca61d2960424e2d32"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/feature_lineage.json",
+          "bytes": 15626,
+          "sha256": "2fd5909b99cdbb2f3f36ea779ec2d939a053c8f512db8db9bb037c5a54614aa0"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/fold_metrics.csv",
+          "bytes": 116893,
+          "sha256": "5937a6ea5c10c1981db4ed0a7fba84d08fbd7977643b3f294cbd277be6226ef9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/folds.csv",
+          "bytes": 1175,
+          "sha256": "fcd3d26ed53327443e3268e545476729d249c4d2cd36a5384c28569dfbf59223",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/knowledge_fallback.json",
+          "bytes": 730,
+          "sha256": "575d7fd3cf2d2a81e8e7fc95d1b05b9bbd8c7a90c780f1128bf2ea98f562b5e4"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/lag_sensitivity.csv",
+          "bytes": 37588,
+          "sha256": "1ab98583a9f8a05a3297056ca0fb01f5342415f52304afa4c923d38eb726b6c9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/model_cards/forward_log_return_h1.json",
+          "bytes": 61160,
+          "sha256": "9680e19e8e291b5ef53ce0aeb95a7fea8a18a5b4cd568a52252a174a9026f601"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/model_cards/forward_log_return_h20.json",
+          "bytes": 60953,
+          "sha256": "b662607667193854a867cc91f90e2ad2620e8ae6eac8c2fab7a99d8e664b37c7"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/model_cards/forward_log_return_h5.json",
+          "bytes": 60869,
+          "sha256": "edd67f0b1042fc33b043cc332b64aa28e7b1d889193bca8246c3cb644db13e89"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/model_cards/forward_realized_volatility_h1.json",
+          "bytes": 61193,
+          "sha256": "6e723e190d8923a85b8c4696fb31bc5e6db243e0d0c83b3e506f76749b39da1b"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/model_cards/forward_realized_volatility_h20.json",
+          "bytes": 60820,
+          "sha256": "19a7ea14c464a50cea15b1f76f859a73b24ae0a597d0734a7c5e31d7cb7db423"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/model_cards/forward_realized_volatility_h5.json",
+          "bytes": 60786,
+          "sha256": "066b5d90a1467ac07cf2c8f45a0f406beb6d0c70fe4785f0332e196557aac3db"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/negative_control.csv",
+          "bytes": 6880,
+          "sha256": "16ac387d9620fdeabfd060d8b366378ee45f86f80b4879b1e343af99db8c19fd",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/paired_comparisons.csv",
+          "bytes": 86475,
+          "sha256": "6ed24d815dac9808e4fcaa4d343bb1c8a51caf1c0431a6cabb6bda249048e442",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/plots/alignment_missingness.png",
+          "bytes": 28679,
+          "sha256": "1d69f6aca21a95bb73d3802e99795d8718be52d15b448d0fa6ef182cd08850bf"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/plots/development_rmse.png",
+          "bytes": 85324,
+          "sha256": "5b9158d52ced3b4a22a5c5912620e5d3006bfa6ec35fe59b394e6eaef86d313e"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/plots/source_coverage.png",
+          "bytes": 25449,
+          "sha256": "524ed4ea14acc74b181134df2f899b4d3ff63fd2ac7bfdcf946c7c2eb93f6fbf"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/protocol.json",
+          "bytes": 4648,
+          "sha256": "2e598fec7f032c41890aa945d16eaee8b0e59ef2e24d4df85cc3d137ebbfd6f9"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/protocol.sha256",
+          "bytes": 80,
+          "sha256": "698fc36fb673326820d6c634bd979038910016cb13e00d5b28b0ed92783d5e3a"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/run_summary.json",
+          "bytes": 1157,
+          "sha256": "404ecb7373c0079b930bb4f4623cafd7a1f5bd6ddcf17cfdcfaa6dac995e1214"
+        },
+        {
+          "path": "reports/figures/2026-11-06_15-22-26_xauusd_phase14_1_multisource_exploratory/source_ablation.csv",
+          "bytes": 37588,
+          "sha256": "1ab98583a9f8a05a3297056ca0fb01f5342415f52304afa4c923d38eb726b6c9",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-06T22:22:33+07:00"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/manifest.json",
+      "manifest_sha256": "54db79729c7cff151e7fd24c5566d5114b3f023a6c8b4130e2059d5dc5d567e4",
+      "verified_count": 36,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+          "bytes": 1065,
+          "sha256": "9f0492031865490aebc45d4038ea5745119ad063f52487428332d3648c9d0ce6"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/fingerprints.json",
+          "bytes": 1266,
+          "sha256": "ce21732bb072b734b72ef01581d7bc469ea416c90043e729a7e7f73a3cb2c40e"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/floor_sensitivity.csv",
+          "bytes": 8551,
+          "sha256": "b2a23b859e382494f338e45e9f186140155c563287c6cb973c88a27ce712e564",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:26:29+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/fold_coverage.png",
+          "bytes": 42840,
+          "sha256": "e9db9bdf9830941af4972c17d13bc6973a9ae75448f26bae7c43d9d8de09fa7d"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/fold_metrics.json",
+          "bytes": 28181,
+          "sha256": "23baa368686b8df1078cac23c16f745e1ebcd4e8389c9bd7bbb1b865377e9c35"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/fold_metrics_common.csv",
+          "bytes": 2881,
+          "sha256": "1d9af6ba8af0a77b43b712128dd43580b93870846f5415eb94be422f1ede17e1",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:26:29+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/forecast_bounds.csv",
+          "bytes": 1740,
+          "sha256": "dc76e9888db6c463ce29e45a259477e622110c98b82ad16d6fae31e5e4707bfd",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:26:29+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/forecast_vs_realized_segment.png",
+          "bytes": 406768,
+          "sha256": "cd5695a26479647582aaead3304d281aaf8ba06241455ce623c4ced46cf15624"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/h1_shock_sensitivity.csv",
+          "bytes": 1223,
+          "sha256": "6613f132d4b327de960eda770483f782b82dd75b2de0513305ec7c2a16904424",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:26:29+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/independent_audit.json",
+          "bytes": 4944,
+          "sha256": "fe42e03943ae017c71a3b4376cc132c3552582593363b08dc079491c867170a5"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/loss_tail_concentration.png",
+          "bytes": 82573,
+          "sha256": "41d916e5d6b05411cdbb05d1da4cc0eac5c6c7f1a4cb6afb36aca3d82e4d53f4"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/matched_predictions.csv",
+          "bytes": 3410726,
+          "sha256": "2053d9ff140ef30e9a9ca60330d2496bf7b5dafeee42539a0dd93ea9966651c0",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:26:29+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_cards/ewma_094_variance.json",
+          "bytes": 3103,
+          "sha256": "c38fee6c29550d5999b32205b56e109b5e5ca59a93cd9e8e1b210b5930136e86"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_cards/fixed_panel_ridge.json",
+          "bytes": 7441,
+          "sha256": "fa63e86b8d587a18240db8d70b6403e3cabbaa713ca2e436872cf1c756fd371a"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_cards/garch11_gaussian.json",
+          "bytes": 11360,
+          "sha256": "1c364e6c98de6801fd59b65203a5b34f9172b6bae1e84885686263cfd8ad0693"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_cards/har_daily_ridge.json",
+          "bytes": 7388,
+          "sha256": "50ea849cf900d18caf10140a13f5fc836b2514f8b40b197145bc817cb7d9e294"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_cards/last_daily_variance_persistence.json",
+          "bytes": 7253,
+          "sha256": "468c2671b4a234e4c0f127b0946c2241e440efaf8a2622d1f10892a390a11b6f"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_cards/rolling20_variance.json",
+          "bytes": 7240,
+          "sha256": "11cc84215a42233be0f99d80f4167421b0c6413137fd8f9bcaadfba44421887e"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_cards/training_mean_variance.json",
+          "bytes": 7262,
+          "sha256": "11f28fb4ac530587a64a54886017a95fe80512748770c056464992c2f02a5533"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_metrics.json",
+          "bytes": 48717,
+          "sha256": "80d4bd327d72b27fabd637680be5ea33e8e1bcd8391cac7da6038b20096b6542"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/model_qlike_by_horizon.png",
+          "bytes": 88365,
+          "sha256": "0d80f809ed8f2c5b44573d8e3f402270770c20f98b7bba07bf68ec44ab2b0056"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/paired_loss_by_fold.png",
+          "bytes": 129702,
+          "sha256": "45542b04591784916372ec4a2b61686209e50c958c743fa0f4358ca453c72280"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/paired_loss_intervals.json",
+          "bytes": 27313,
+          "sha256": "8856cbeb962d8cb9a85d14512d9830b9cbad8c118a26267ee20f9a205089fa46"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/paired_loss_intervals.png",
+          "bytes": 90874,
+          "sha256": "1f1a36b86e3374b8a697d84258734ed5cb4a32be5f0b6fdd838988a1623e1042"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/paired_loss_report.csv",
+          "bytes": 9282,
+          "sha256": "cc2c57a70e9ec48068e7e82ecbf984ea71e87ce931331cd44928e4cdcf77fba8",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:26:29+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/protocol.json",
+          "bytes": 10849,
+          "sha256": "789edd4ac04b3e769928692e34507bea1061f6bad17fc575aa2e77c81efff7eb"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/reproducibility_core.json",
+          "bytes": 3557,
+          "sha256": "a6fcd85d3923929d286658f6cceb17016c2861fd557dc84f0ebed436328d3cf9"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/row_losses.csv",
+          "bytes": 3410726,
+          "sha256": "2053d9ff140ef30e9a9ca60330d2496bf7b5dafeee42539a0dd93ea9966651c0",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:26:29+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/run_summary.json",
+          "bytes": 7349,
+          "sha256": "44814a3ad9b4bb8aa3e434e6130041345a3d5c58ddecafb6352c39d634aa0d20"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/source_snapshots/evaluation.py",
+          "bytes": 12738,
+          "sha256": "72f6151bcc8e5cb8e3b96fe5a22a96d8ffa491ec03e175ceefbd2707ab73d890"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/source_snapshots/phase15_1_real_baseline.py",
+          "bytes": 38069,
+          "sha256": "d068a1e29e91fc8e52e11e1b85e414ecad973e488429ec0632c466f8e2f403bd"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/source_snapshots/phase15_3_fair_cutoff.py",
+          "bytes": 57096,
+          "sha256": "e63ceaaf0fe453a6eaa8bfdab8c0ce3e1c3e8724ff3955bae23d44e18af56c2c"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/source_snapshots/phase15_3_independent_audit.py",
+          "bytes": 12441,
+          "sha256": "77c4c35898abd7bb71340db2c0d453390491bffbb1dead463909647ab152809d"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/source_snapshots/pipeline.py",
+          "bytes": 204611,
+          "sha256": "78f4b2459c06418254eecd09b0f061309abe48968b688ee9242cac9d8076130e"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/source_snapshots/target_research.py",
+          "bytes": 3963,
+          "sha256": "d86a2134d92aab8b63f571d7ee03f4fb30c71af1a9b4e273339959d073e8744b"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/source_snapshots/volatility_baseline.py",
+          "bytes": 5172,
+          "sha256": "c3dd5075c1b04812c8d2606558a08c256fec6ad8f3effba6ff3e2bb96ae71522"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/manifest.json",
+      "manifest_sha256": "54db79729c7cff151e7fd24c5566d5114b3f023a6c8b4130e2059d5dc5d567e4",
+      "verified_count": 36,
+      "artifacts": [
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/feature_catalog.json",
+          "bytes": 1065,
+          "sha256": "9f0492031865490aebc45d4038ea5745119ad063f52487428332d3648c9d0ce6"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/fingerprints.json",
+          "bytes": 1266,
+          "sha256": "ce21732bb072b734b72ef01581d7bc469ea416c90043e729a7e7f73a3cb2c40e"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/floor_sensitivity.csv",
+          "bytes": 8551,
+          "sha256": "b2a23b859e382494f338e45e9f186140155c563287c6cb973c88a27ce712e564",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:27:17+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/fold_coverage.png",
+          "bytes": 42840,
+          "sha256": "e9db9bdf9830941af4972c17d13bc6973a9ae75448f26bae7c43d9d8de09fa7d"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/fold_metrics.json",
+          "bytes": 28181,
+          "sha256": "23baa368686b8df1078cac23c16f745e1ebcd4e8389c9bd7bbb1b865377e9c35"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/fold_metrics_common.csv",
+          "bytes": 2881,
+          "sha256": "1d9af6ba8af0a77b43b712128dd43580b93870846f5415eb94be422f1ede17e1",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:27:17+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/forecast_bounds.csv",
+          "bytes": 1740,
+          "sha256": "dc76e9888db6c463ce29e45a259477e622110c98b82ad16d6fae31e5e4707bfd",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:27:17+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/forecast_vs_realized_segment.png",
+          "bytes": 406768,
+          "sha256": "cd5695a26479647582aaead3304d281aaf8ba06241455ce623c4ced46cf15624"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/h1_shock_sensitivity.csv",
+          "bytes": 1223,
+          "sha256": "6613f132d4b327de960eda770483f782b82dd75b2de0513305ec7c2a16904424",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:27:17+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/independent_audit.json",
+          "bytes": 4944,
+          "sha256": "fe42e03943ae017c71a3b4376cc132c3552582593363b08dc079491c867170a5"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/loss_tail_concentration.png",
+          "bytes": 82573,
+          "sha256": "41d916e5d6b05411cdbb05d1da4cc0eac5c6c7f1a4cb6afb36aca3d82e4d53f4"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/matched_predictions.csv",
+          "bytes": 3410726,
+          "sha256": "2053d9ff140ef30e9a9ca60330d2496bf7b5dafeee42539a0dd93ea9966651c0",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:27:17+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_cards/ewma_094_variance.json",
+          "bytes": 3103,
+          "sha256": "c38fee6c29550d5999b32205b56e109b5e5ca59a93cd9e8e1b210b5930136e86"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_cards/fixed_panel_ridge.json",
+          "bytes": 7441,
+          "sha256": "fa63e86b8d587a18240db8d70b6403e3cabbaa713ca2e436872cf1c756fd371a"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_cards/garch11_gaussian.json",
+          "bytes": 11360,
+          "sha256": "1c364e6c98de6801fd59b65203a5b34f9172b6bae1e84885686263cfd8ad0693"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_cards/har_daily_ridge.json",
+          "bytes": 7388,
+          "sha256": "50ea849cf900d18caf10140a13f5fc836b2514f8b40b197145bc817cb7d9e294"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_cards/last_daily_variance_persistence.json",
+          "bytes": 7253,
+          "sha256": "468c2671b4a234e4c0f127b0946c2241e440efaf8a2622d1f10892a390a11b6f"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_cards/rolling20_variance.json",
+          "bytes": 7240,
+          "sha256": "11cc84215a42233be0f99d80f4167421b0c6413137fd8f9bcaadfba44421887e"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_cards/training_mean_variance.json",
+          "bytes": 7262,
+          "sha256": "11f28fb4ac530587a64a54886017a95fe80512748770c056464992c2f02a5533"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_metrics.json",
+          "bytes": 48717,
+          "sha256": "80d4bd327d72b27fabd637680be5ea33e8e1bcd8391cac7da6038b20096b6542"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/model_qlike_by_horizon.png",
+          "bytes": 88365,
+          "sha256": "0d80f809ed8f2c5b44573d8e3f402270770c20f98b7bba07bf68ec44ab2b0056"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/paired_loss_by_fold.png",
+          "bytes": 129702,
+          "sha256": "45542b04591784916372ec4a2b61686209e50c958c743fa0f4358ca453c72280"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/paired_loss_intervals.json",
+          "bytes": 27313,
+          "sha256": "8856cbeb962d8cb9a85d14512d9830b9cbad8c118a26267ee20f9a205089fa46"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/paired_loss_intervals.png",
+          "bytes": 90874,
+          "sha256": "1f1a36b86e3374b8a697d84258734ed5cb4a32be5f0b6fdd838988a1623e1042"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/paired_loss_report.csv",
+          "bytes": 9282,
+          "sha256": "cc2c57a70e9ec48068e7e82ecbf984ea71e87ce931331cd44928e4cdcf77fba8",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:27:17+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/protocol.json",
+          "bytes": 10849,
+          "sha256": "789edd4ac04b3e769928692e34507bea1061f6bad17fc575aa2e77c81efff7eb"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/reproducibility_core.json",
+          "bytes": 3557,
+          "sha256": "a6fcd85d3923929d286658f6cceb17016c2861fd557dc84f0ebed436328d3cf9"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/row_losses.csv",
+          "bytes": 3410726,
+          "sha256": "2053d9ff140ef30e9a9ca60330d2496bf7b5dafeee42539a0dd93ea9966651c0",
+          "file_metadata_only": true,
+          "modified_local": "2026-11-07T10:27:17+07:00"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/run_summary.json",
+          "bytes": 7349,
+          "sha256": "44814a3ad9b4bb8aa3e434e6130041345a3d5c58ddecafb6352c39d634aa0d20"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/source_snapshots/evaluation.py",
+          "bytes": 12738,
+          "sha256": "72f6151bcc8e5cb8e3b96fe5a22a96d8ffa491ec03e175ceefbd2707ab73d890"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/source_snapshots/phase15_1_real_baseline.py",
+          "bytes": 38069,
+          "sha256": "d068a1e29e91fc8e52e11e1b85e414ecad973e488429ec0632c466f8e2f403bd"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/source_snapshots/phase15_3_fair_cutoff.py",
+          "bytes": 57096,
+          "sha256": "e63ceaaf0fe453a6eaa8bfdab8c0ce3e1c3e8724ff3955bae23d44e18af56c2c"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/source_snapshots/phase15_3_independent_audit.py",
+          "bytes": 12441,
+          "sha256": "77c4c35898abd7bb71340db2c0d453390491bffbb1dead463909647ab152809d"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/source_snapshots/pipeline.py",
+          "bytes": 204611,
+          "sha256": "78f4b2459c06418254eecd09b0f061309abe48968b688ee9242cac9d8076130e"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/source_snapshots/target_research.py",
+          "bytes": 3963,
+          "sha256": "d86a2134d92aab8b63f571d7ee03f4fb30c71af1a9b4e273339959d073e8744b"
+        },
+        {
+          "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/source_snapshots/volatility_baseline.py",
+          "bytes": 5172,
+          "sha256": "c3dd5075c1b04812c8d2606558a08c256fec6ad8f3effba6ff3e2bb96ae71522"
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "phase16_inventory_reverification": {
+    "record_count": 365,
+    "matching_records": 365,
+    "intentionally_superseded_by_phase17_checkpoint": [
+      {
+        "path": "EDA_MISSION.md",
+        "prior_sha256": "2b910fd66ac49744866e9b93d5668afcebd1f2cfaeda5a09472ebaf23be75f47",
+        "current_sha256": "09ca549de5d2b611c1e916a3ad4e526e6df7a84f8dbcc19d05187017d5c730b6",
+        "reason": "Phase 17 completion checkpoint appended after Phase 16 inventory"
+      }
+    ]
+  }
+}

@@ -1,0 +1,469 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "decisions": [
+    {
+      "decision": "INCONCLUSIVE",
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizon": 1,
+      "hypothesis_id": "P12_H_RETURN_BODY",
+      "target": "forward_log_return"
+    },
+    {
+      "decision": "INCONCLUSIVE",
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizon": 1,
+      "hypothesis_id": "P12_H_VOL_RANGE",
+      "target": "forward_realized_volatility"
+    },
+    {
+      "decision": "INCONCLUSIVE",
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizon": 5,
+      "hypothesis_id": "P12_H_RETURN_BODY",
+      "target": "forward_log_return"
+    },
+    {
+      "decision": "REJECTED",
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizon": 5,
+      "hypothesis_id": "P12_H_VOL_RANGE",
+      "target": "forward_realized_volatility"
+    },
+    {
+      "decision": "INCONCLUSIVE",
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizon": 20,
+      "hypothesis_id": "P12_H_RETURN_BODY",
+      "target": "forward_log_return"
+    },
+    {
+      "decision": "REJECTED",
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizon": 20,
+      "hypothesis_id": "P12_H_VOL_RANGE",
+      "target": "forward_realized_volatility"
+    }
+  ],
+  "fallback": {
+    "decision": "STOP_NO_EVIDENCE",
+    "diagnosis": "Review target scale, overlap, OHLC timing and train-fold redundancy; neither provider labels nor date order authenticate availability.",
+    "knowledge_sources": [
+      "docs/01_EDA_AND_STATISTICS.md W1\u2013W3",
+      "output/pdf/Complete_EDA_Compendium.pdf pp. 9\u201318",
+      "EDA/Final_Report/Forecasting_Handover.md sections 4\u20136"
+    ],
+    "limitations": [
+      "source clocks, completion, license and revision history unverified",
+      "all folds were previously inspected development",
+      "overlap reduces effective sample size"
+    ],
+    "next_action": "Stop additional generations; obtain authentic same-feed timing and a new independent research question.",
+    "observed_trials": [
+      {
+        "decision": "INCONCLUSIVE",
+        "fold_feature_ic": [
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 604,
+            "pearson_ic": 0.025223547950813347,
+            "rank_ic": -0.0070061274820141526
+          },
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 603,
+            "pearson_ic": -0.039112610245735806,
+            "rank_ic": -0.049073295378731084
+          },
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 603,
+            "pearson_ic": -0.04176102580952042,
+            "rank_ic": -0.04531850001713069
+          }
+        ],
+        "horizon": 1,
+        "max_training_correlation": 0.46914963871535903,
+        "pooled_metrics": {
+          "candidate_ridge": {
+            "directional_accuracy": 0.4983425414364641,
+            "mae": 0.006725303154728874,
+            "n": 1810,
+            "rmse": 0.009094469286046871
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4950276243093923,
+            "mae": 0.006711107342528816,
+            "n": 1810,
+            "rmse": 0.009088180366693297
+          },
+          "persistence": {
+            "directional_accuracy": 0.47513812154696133,
+            "mae": 0.009417048309413999,
+            "n": 1810,
+            "rmse": 0.012328597232360954
+          },
+          "training_mean": {
+            "directional_accuracy": 0.5298342541436464,
+            "mae": 0.006384705511662247,
+            "n": 1810,
+            "rmse": 0.008789994637297514
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.006394086920326005,
+            "n": 1810,
+            "rmse": 0.008797334663548461
+          }
+        },
+        "reason": null,
+        "target": "forward_log_return"
+      },
+      {
+        "decision": "INCONCLUSIVE",
+        "fold_feature_ic": [
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 604,
+            "pearson_ic": 0.3250402007486707,
+            "rank_ic": 0.16545061894294058
+          },
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 603,
+            "pearson_ic": 0.18512627398327836,
+            "rank_ic": 0.07926430201854252
+          },
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 603,
+            "pearson_ic": 0.12050508844901343,
+            "rank_ic": 0.1337220522106197
+          }
+        ],
+        "horizon": 1,
+        "max_training_correlation": 0.9499095463075881,
+        "pooled_metrics": {
+          "candidate_ridge": {
+            "directional_accuracy": 1.0,
+            "mae": 0.004486410203139859,
+            "n": 1810,
+            "rmse": 0.006169164992873964
+          },
+          "historical_volatility": {
+            "directional_accuracy": 1.0,
+            "mae": 0.005906130990128975,
+            "n": 1810,
+            "rmse": 0.008331813254911013
+          },
+          "parent_ridge": {
+            "directional_accuracy": 1.0,
+            "mae": 0.004643997269587301,
+            "n": 1810,
+            "rmse": 0.006351626498264056
+          },
+          "training_mean": {
+            "directional_accuracy": 1.0,
+            "mae": 0.004210840559744607,
+            "n": 1810,
+            "rmse": 0.006109962420793495
+          }
+        },
+        "reason": null,
+        "target": "forward_realized_volatility"
+      },
+      {
+        "decision": "INCONCLUSIVE",
+        "fold_feature_ic": [
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 580,
+            "pearson_ic": -0.08367745704012411,
+            "rank_ic": -0.03685352707699017
+          },
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 579,
+            "pearson_ic": -0.05159513753514929,
+            "rank_ic": -0.03196281003231465
+          },
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 579,
+            "pearson_ic": 0.03469083164736801,
+            "rank_ic": 0.015426764090748077
+          }
+        ],
+        "horizon": 5,
+        "max_training_correlation": 0.47838992808694764,
+        "pooled_metrics": {
+          "candidate_ridge": {
+            "directional_accuracy": 0.5161104718066744,
+            "mae": 0.01972528825458743,
+            "n": 1738,
+            "rmse": 0.027959523711546384
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.5149597238204833,
+            "mae": 0.019760009857776373,
+            "n": 1738,
+            "rmse": 0.02805699852198366
+          },
+          "persistence": {
+            "directional_accuracy": 0.5,
+            "mae": 0.03605780182464856,
+            "n": 1738,
+            "rmse": 0.049009250111427254
+          },
+          "training_mean": {
+            "directional_accuracy": 0.5592635212888377,
+            "mae": 0.014625164347474377,
+            "n": 1738,
+            "rmse": 0.01985608943009621
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.014745316622398806,
+            "n": 1738,
+            "rmse": 0.019925142614529132
+          }
+        },
+        "reason": null,
+        "target": "forward_log_return"
+      },
+      {
+        "decision": "REJECTED",
+        "fold_feature_ic": [
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 580,
+            "pearson_ic": 0.6153820779663445,
+            "rank_ic": 0.4350631654466971
+          },
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 579,
+            "pearson_ic": 0.10971926150091918,
+            "rank_ic": 0.06264156589077319
+          },
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 579,
+            "pearson_ic": 0.20986517403050203,
+            "rank_ic": 0.2667562887434136
+          }
+        ],
+        "horizon": 5,
+        "max_training_correlation": 0.9653839809078745,
+        "pooled_metrics": {
+          "historical_volatility": {
+            "directional_accuracy": 1.0,
+            "mae": 0.007514047237178765,
+            "n": 1738,
+            "rmse": 0.010007417815818624
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.9781357882623706,
+            "mae": 0.00817815628456135,
+            "n": 1738,
+            "rmse": 0.012196603782336514
+          },
+          "training_mean": {
+            "directional_accuracy": 1.0,
+            "mae": 0.0064561790385788895,
+            "n": 1738,
+            "rmse": 0.009243487094605488
+          }
+        },
+        "reason": "training_fold_redundancy",
+        "target": "forward_realized_volatility"
+      },
+      {
+        "decision": "INCONCLUSIVE",
+        "fold_feature_ic": [
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 528,
+            "pearson_ic": -0.08682955493843561,
+            "rank_ic": -0.04596618484301737
+          },
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 527,
+            "pearson_ic": -0.07093970732939224,
+            "rank_ic": -0.0652304915811312
+          },
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 527,
+            "pearson_ic": -0.05457759131949535,
+            "rank_ic": -0.06342544098133886
+          }
+        ],
+        "horizon": 20,
+        "max_training_correlation": 0.4788485535897771,
+        "pooled_metrics": {
+          "candidate_ridge": {
+            "directional_accuracy": 0.4823008849557522,
+            "mae": 0.045180261094465254,
+            "n": 1582,
+            "rmse": 0.06116603941669349
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.4829329962073325,
+            "mae": 0.04522689780184559,
+            "n": 1582,
+            "rmse": 0.06126904002362122
+          },
+          "persistence": {
+            "directional_accuracy": 0.47850821744627053,
+            "mae": 0.13674083908129206,
+            "n": 1582,
+            "rmse": 0.18593253011986524
+          },
+          "training_mean": {
+            "directional_accuracy": 0.5006321112515802,
+            "mae": 0.030593639568212785,
+            "n": 1582,
+            "rmse": 0.03929513097716
+          },
+          "zero_return": {
+            "directional_accuracy": 0.0,
+            "mae": 0.030246879501848463,
+            "n": 1582,
+            "rmse": 0.03874812901956266
+          }
+        },
+        "reason": null,
+        "target": "forward_log_return"
+      },
+      {
+        "decision": "REJECTED",
+        "fold_feature_ic": [
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 528,
+            "pearson_ic": 0.40933025547067137,
+            "rank_ic": 0.5563770192065318
+          },
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 527,
+            "pearson_ic": 0.035277494830569515,
+            "rank_ic": 0.10707247619228775
+          },
+          {
+            "interpretation": "descriptive development-fold statistic; no inferential claim",
+            "n": 527,
+            "pearson_ic": 0.28382434032895465,
+            "rank_ic": 0.30832266394509816
+          }
+        ],
+        "horizon": 20,
+        "max_training_correlation": 0.9605073338246005,
+        "pooled_metrics": {
+          "historical_volatility": {
+            "directional_accuracy": 1.0,
+            "mae": 0.010799313306413722,
+            "n": 1582,
+            "rmse": 0.015220350019204132
+          },
+          "parent_ridge": {
+            "directional_accuracy": 0.9702907711757269,
+            "mae": 0.012602519388239763,
+            "n": 1582,
+            "rmse": 0.01967659151682569
+          },
+          "training_mean": {
+            "directional_accuracy": 1.0,
+            "mae": 0.010017031369144844,
+            "n": 1582,
+            "rmse": 0.01500290899632601
+          }
+        },
+        "reason": "training_fold_redundancy",
+        "target": "forward_realized_volatility"
+      }
+    ],
+    "source_audit": {
+      "gold_equal_prior_close_rows": 0,
+      "gold_ohlc": {
+        "missing_or_nonfinite": 0,
+        "nonpositive": 0,
+        "ordering_violations": 0,
+        "rows": 2581
+      },
+      "strict_pit_status": "PIT_BLOCKED"
+    },
+    "target_distribution_and_overlap": {
+      "forward_log_return_h1": {
+        "label_overlap_shared_increments": 0,
+        "mean": 0.00038027572069459695,
+        "median": 0.0005857100386696956,
+        "nominal_nonoverlap_count": 2011,
+        "q01": -0.02246740591242231,
+        "q99": 0.021306775244833532,
+        "std": 0.008566764980705577,
+        "valid_development_rows": 2011,
+        "warning": "nominal nonoverlap count is not a formal effective sample size; labels and source clocks are unverified"
+      },
+      "forward_log_return_h20": {
+        "label_overlap_shared_increments": 19,
+        "mean": 0.007751993111399861,
+        "median": 0.0050289835873504884,
+        "nominal_nonoverlap_count": 99,
+        "q01": -0.06862574445101782,
+        "q99": 0.09957302335064863,
+        "std": 0.03579666161195103,
+        "valid_development_rows": 1992,
+        "warning": "nominal nonoverlap count is not a formal effective sample size; labels and source clocks are unverified"
+      },
+      "forward_log_return_h5": {
+        "label_overlap_shared_increments": 4,
+        "mean": 0.001863520873322693,
+        "median": 0.002093507028560815,
+        "nominal_nonoverlap_count": 401,
+        "q01": -0.04711814192523949,
+        "q99": 0.053677216435913874,
+        "std": 0.01924652587761784,
+        "valid_development_rows": 2007,
+        "warning": "nominal nonoverlap count is not a formal effective sample size; labels and source clocks are unverified"
+      },
+      "forward_realized_volatility_h1": {
+        "label_overlap_shared_increments": 0,
+        "mean": 0.006247865929821176,
+        "median": 0.004611428006485063,
+        "nominal_nonoverlap_count": 2011,
+        "q01": 8.412593055062702e-05,
+        "q99": 0.027373806801453432,
+        "std": 0.00587187315225494,
+        "valid_development_rows": 2011,
+        "warning": "nominal nonoverlap count is not a formal effective sample size; labels and source clocks are unverified"
+      },
+      "forward_realized_volatility_h20": {
+        "label_overlap_shared_increments": 19,
+        "mean": 0.03609720215774533,
+        "median": 0.03383526112425435,
+        "nominal_nonoverlap_count": 99,
+        "q01": 0.018178678221496915,
+        "q99": 0.08596349999785376,
+        "std": 0.012716535622244472,
+        "valid_development_rows": 1992,
+        "warning": "nominal nonoverlap count is not a formal effective sample size; labels and source clocks are unverified"
+      },
+      "forward_realized_volatility_h5": {
+        "label_overlap_shared_increments": 4,
+        "mean": 0.017165642425265745,
+        "median": 0.015580337857000302,
+        "nominal_nonoverlap_count": 401,
+        "q01": 0.004956920492291373,
+        "q99": 0.04822187460773446,
+        "std": 0.008531038668572905,
+        "valid_development_rows": 2007,
+        "warning": "nominal nonoverlap count is not a formal effective sample size; labels and source clocks are unverified"
+      }
+    },
+    "triggered": true
+  },
+  "holm_family_size": 6,
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

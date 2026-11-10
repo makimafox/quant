@@ -1,0 +1,382 @@
+{
+  "feature_checksum_method": "SHA-256 row-major little-endian float64 matrix for source rows 20..N-1, ordered by frozen feature IDs; raw closes not serialized",
+  "feature_definitions": {
+    "realized_variance_20": "mean(r[i]^2,i=t-19..t)",
+    "realized_variance_5": "mean(r[i]^2,i=t-4..t)",
+    "squared_return": "r[t]^2",
+    "volatility_of_variance_20": "population_std(r[i]^2,i=t-19..t), ddof=0"
+  },
+  "feature_ids": [
+    "squared_return",
+    "realized_variance_5",
+    "realized_variance_20",
+    "volatility_of_variance_20"
+  ],
+  "feature_matrix_sha256": "c212d4a787b1e74d12eb8ed670374662a7a8a19160b0f9366cd4e90187655588",
+  "feature_values_last_origin": "2026-11-05",
+  "first_complete_origin": "2016-12-06",
+  "folds": [
+    {
+      "eligible_origins": 2492,
+      "feature_missingness_common_rows": 0,
+      "horizon": 1,
+      "nonfinite_rows_dropped": 0,
+      "outer_folds": [
+        {
+          "fold": 1,
+          "inner_folds": [
+            {
+              "purge_date_range": "2019-11-22",
+              "purge_origins": 1,
+              "train_date_range": "2016-12-06..2019-11-21",
+              "train_origins": 746,
+              "validation_date_range": "2019-11-25..2020-11-18",
+              "validation_origins": 249,
+              "validation_target_endpoint_dates": "2019-11-26..2020-11-19"
+            },
+            {
+              "purge_date_range": "2020-11-18",
+              "purge_origins": 1,
+              "train_date_range": "2016-12-06..2020-11-17",
+              "train_origins": 995,
+              "validation_date_range": "2020-11-19..2021-11-15",
+              "validation_origins": 249,
+              "validation_target_endpoint_dates": "2020-11-20..2021-11-16"
+            }
+          ],
+          "label_interval_rule": "closed [origin+1, origin+1] native rows",
+          "max_train_target_end_before_first_validation_target": true,
+          "purge_date_range": "2021-11-16",
+          "purge_origins": 1,
+          "train_date_range": "2016-12-06..2021-11-15",
+          "train_origins": 1245,
+          "validation_dates": "2021-11-17..2023-07-26",
+          "validation_origins": 423,
+          "validation_target_endpoint_dates": "2021-11-18..2023-07-27"
+        },
+        {
+          "fold": 2,
+          "inner_folds": [
+            {
+              "purge_date_range": "2020-11-24",
+              "purge_origins": 1,
+              "train_date_range": "2016-12-06..2020-11-23",
+              "train_origins": 999,
+              "validation_date_range": "2020-11-25..2022-03-24",
+              "validation_origins": 334,
+              "validation_target_endpoint_dates": "2020-11-27..2022-03-25"
+            },
+            {
+              "purge_date_range": "2022-03-24",
+              "purge_origins": 1,
+              "train_date_range": "2016-12-06..2022-03-23",
+              "train_origins": 1333,
+              "validation_date_range": "2022-03-25..2023-07-25",
+              "validation_origins": 334,
+              "validation_target_endpoint_dates": "2022-03-28..2023-07-26"
+            }
+          ],
+          "label_interval_rule": "closed [origin+1, origin+1] native rows",
+          "max_train_target_end_before_first_validation_target": true,
+          "purge_date_range": "2023-07-26",
+          "purge_origins": 1,
+          "train_date_range": "2016-12-06..2023-07-25",
+          "train_origins": 1668,
+          "validation_dates": "2023-07-27..2025-04-03",
+          "validation_origins": 424,
+          "validation_target_endpoint_dates": "2023-07-28..2025-04-04"
+        },
+        {
+          "fold": 3,
+          "inner_folds": [
+            {
+              "purge_date_range": "2021-11-30",
+              "purge_origins": 1,
+              "train_date_range": "2016-12-06..2021-11-29",
+              "train_origins": 1254,
+              "validation_date_range": "2021-12-01..2023-08-01",
+              "validation_origins": 418,
+              "validation_target_endpoint_dates": "2021-12-02..2023-08-02"
+            },
+            {
+              "purge_date_range": "2023-08-01",
+              "purge_origins": 1,
+              "train_date_range": "2016-12-06..2023-07-31",
+              "train_origins": 1672,
+              "validation_date_range": "2023-08-02..2025-04-02",
+              "validation_origins": 419,
+              "validation_target_endpoint_dates": "2023-08-03..2025-04-03"
+            }
+          ],
+          "label_interval_rule": "closed [origin+1, origin+1] native rows",
+          "max_train_target_end_before_first_validation_target": true,
+          "purge_date_range": "2025-04-03",
+          "purge_origins": 1,
+          "train_date_range": "2016-12-06..2025-04-02",
+          "train_origins": 2092,
+          "validation_dates": "2025-04-04..2026-11-04",
+          "validation_origins": 399,
+          "validation_target_endpoint_dates": "2025-04-07..2026-11-05"
+        }
+      ],
+      "outer_oof_origins": 1246,
+      "target_missingness_eligible_rows": 0,
+      "unmatured_tail_rows_excluded": 1,
+      "warmup_rows_dropped": 20
+    },
+    {
+      "eligible_origins": 2488,
+      "feature_missingness_common_rows": 0,
+      "horizon": 5,
+      "nonfinite_rows_dropped": 0,
+      "outer_folds": [
+        {
+          "fold": 1,
+          "inner_folds": [
+            {
+              "purge_date_range": "2019-11-12..2019-11-18",
+              "purge_origins": 5,
+              "train_date_range": "2016-12-06..2019-11-11",
+              "train_origins": 738,
+              "validation_date_range": "2019-11-19..2020-11-11",
+              "validation_origins": 248,
+              "validation_target_endpoint_dates": "2019-11-26..2020-11-18"
+            },
+            {
+              "purge_date_range": "2020-11-05..2020-11-11",
+              "purge_origins": 5,
+              "train_date_range": "2016-12-06..2020-11-04",
+              "train_origins": 986,
+              "validation_date_range": "2020-11-12..2021-11-05",
+              "validation_origins": 248,
+              "validation_target_endpoint_dates": "2020-11-19..2021-11-12"
+            }
+          ],
+          "label_interval_rule": "closed [origin+1, origin+5] native rows",
+          "max_train_target_end_before_first_validation_target": true,
+          "purge_date_range": "2021-11-08..2021-11-12",
+          "purge_origins": 5,
+          "train_date_range": "2016-12-06..2021-11-05",
+          "train_origins": 1239,
+          "validation_dates": "2021-11-15..2023-07-21",
+          "validation_origins": 422,
+          "validation_target_endpoint_dates": "2021-11-22..2023-07-28"
+        },
+        {
+          "fold": 2,
+          "inner_folds": [
+            {
+              "purge_date_range": "2020-11-12..2020-11-18",
+              "purge_origins": 5,
+              "train_date_range": "2016-12-06..2020-11-11",
+              "train_origins": 991,
+              "validation_date_range": "2020-11-19..2022-03-16",
+              "validation_origins": 332,
+              "validation_target_endpoint_dates": "2020-11-27..2022-03-23"
+            },
+            {
+              "purge_date_range": "2022-03-10..2022-03-16",
+              "purge_origins": 5,
+              "train_date_range": "2016-12-06..2022-03-09",
+              "train_origins": 1323,
+              "validation_date_range": "2022-03-17..2023-07-14",
+              "validation_origins": 333,
+              "validation_target_endpoint_dates": "2022-03-24..2023-07-21"
+            }
+          ],
+          "label_interval_rule": "closed [origin+1, origin+5] native rows",
+          "max_train_target_end_before_first_validation_target": true,
+          "purge_date_range": "2023-07-17..2023-07-21",
+          "purge_origins": 5,
+          "train_date_range": "2016-12-06..2023-07-14",
+          "train_origins": 1661,
+          "validation_dates": "2023-07-24..2025-03-28",
+          "validation_origins": 423,
+          "validation_target_endpoint_dates": "2023-07-31..2025-04-04"
+        },
+        {
+          "fold": 3,
+          "inner_folds": [
+            {
+              "purge_date_range": "2021-11-16..2021-11-22",
+              "purge_origins": 5,
+              "train_date_range": "2016-12-06..2021-11-15",
+              "train_origins": 1245,
+              "validation_date_range": "2021-11-23..2023-07-24",
+              "validation_origins": 417,
+              "validation_target_endpoint_dates": "2021-12-01..2023-07-31"
+            },
+            {
+              "purge_date_range": "2023-07-18..2023-07-24",
+              "purge_origins": 5,
+              "train_date_range": "2016-12-06..2023-07-17",
+              "train_origins": 1662,
+              "validation_date_range": "2023-07-25..2025-03-21",
+              "validation_origins": 417,
+              "validation_target_endpoint_dates": "2023-08-01..2025-03-28"
+            }
+          ],
+          "label_interval_rule": "closed [origin+1, origin+5] native rows",
+          "max_train_target_end_before_first_validation_target": true,
+          "purge_date_range": "2025-03-24..2025-03-28",
+          "purge_origins": 5,
+          "train_date_range": "2016-12-06..2025-03-21",
+          "train_origins": 2084,
+          "validation_dates": "2025-03-31..2026-10-29",
+          "validation_origins": 399,
+          "validation_target_endpoint_dates": "2025-04-07..2026-11-05"
+        }
+      ],
+      "outer_oof_origins": 1244,
+      "target_missingness_eligible_rows": 0,
+      "unmatured_tail_rows_excluded": 5,
+      "warmup_rows_dropped": 20
+    },
+    {
+      "eligible_origins": 2473,
+      "feature_missingness_common_rows": 0,
+      "horizon": 20,
+      "nonfinite_rows_dropped": 0,
+      "outer_folds": [
+        {
+          "fold": 1,
+          "inner_folds": [
+            {
+              "purge_date_range": "2019-10-02..2019-10-29",
+              "purge_origins": 20,
+              "train_date_range": "2016-12-06..2019-10-01",
+              "train_origins": 709,
+              "validation_date_range": "2019-10-30..2020-10-15",
+              "validation_origins": 243,
+              "validation_target_endpoint_dates": "2019-11-27..2020-11-12"
+            },
+            {
+              "purge_date_range": "2020-09-18..2020-10-15",
+              "purge_origins": 20,
+              "train_date_range": "2016-12-06..2020-09-17",
+              "train_origins": 952,
+              "validation_date_range": "2020-10-16..2021-10-05",
+              "validation_origins": 244,
+              "validation_target_endpoint_dates": "2020-11-13..2021-11-02"
+            }
+          ],
+          "label_interval_rule": "closed [origin+1, origin+20] native rows",
+          "max_train_target_end_before_first_validation_target": true,
+          "purge_date_range": "2021-10-06..2021-11-02",
+          "purge_origins": 20,
+          "train_date_range": "2016-12-06..2021-10-05",
+          "train_origins": 1216,
+          "validation_dates": "2021-11-03..2023-07-07",
+          "validation_origins": 420,
+          "validation_target_endpoint_dates": "2021-12-02..2023-08-04"
+        },
+        {
+          "fold": 2,
+          "inner_folds": [
+            {
+              "purge_date_range": "2020-10-01..2020-10-28",
+              "purge_origins": 20,
+              "train_date_range": "2016-12-06..2020-09-30",
+              "train_origins": 961,
+              "validation_date_range": "2020-10-29..2022-02-15",
+              "validation_origins": 327,
+              "validation_target_endpoint_dates": "2020-11-27..2022-03-16"
+            },
+            {
+              "purge_date_range": "2022-01-19..2022-02-15",
+              "purge_origins": 20,
+              "train_date_range": "2016-12-06..2022-01-18",
+              "train_origins": 1288,
+              "validation_date_range": "2022-02-16..2023-06-07",
+              "validation_origins": 328,
+              "validation_target_endpoint_dates": "2022-03-17..2023-07-07"
+            }
+          ],
+          "label_interval_rule": "closed [origin+1, origin+20] native rows",
+          "max_train_target_end_before_first_validation_target": true,
+          "purge_date_range": "2023-06-08..2023-07-07",
+          "purge_origins": 20,
+          "train_date_range": "2016-12-06..2023-06-07",
+          "train_origins": 1636,
+          "validation_dates": "2023-07-10..2025-03-12",
+          "validation_origins": 421,
+          "validation_target_endpoint_dates": "2023-08-07..2025-04-09"
+        },
+        {
+          "fold": 3,
+          "inner_folds": [
+            {
+              "purge_date_range": "2021-10-04..2021-10-29",
+              "purge_origins": 20,
+              "train_date_range": "2016-12-06..2021-10-01",
+              "train_origins": 1214,
+              "validation_date_range": "2021-11-01..2023-06-21",
+              "validation_origins": 411,
+              "validation_target_endpoint_dates": "2021-11-30..2023-07-20"
+            },
+            {
+              "purge_date_range": "2023-05-23..2023-06-21",
+              "purge_origins": 20,
+              "train_date_range": "2016-12-06..2023-05-22",
+              "train_origins": 1625,
+              "validation_date_range": "2023-06-22..2025-02-11",
+              "validation_origins": 412,
+              "validation_target_endpoint_dates": "2023-07-21..2025-03-12"
+            }
+          ],
+          "label_interval_rule": "closed [origin+1, origin+20] native rows",
+          "max_train_target_end_before_first_validation_target": true,
+          "purge_date_range": "2025-02-12..2025-03-12",
+          "purge_origins": 20,
+          "train_date_range": "2016-12-06..2025-02-11",
+          "train_origins": 2057,
+          "validation_dates": "2025-03-13..2026-10-08",
+          "validation_origins": 396,
+          "validation_target_endpoint_dates": "2025-04-10..2026-11-05"
+        }
+      ],
+      "outer_oof_origins": 1237,
+      "target_missingness_eligible_rows": 0,
+      "unmatured_tail_rows_excluded": 20,
+      "warmup_rows_dropped": 20
+    }
+  ],
+  "gate_b_source_sha256": "93a2d91775a388767b3d20f306cf9694ed5b2083c00b4bafb8036a226b963cd1",
+  "gate_status": "GATE_C_PASS",
+  "horizon_oof_origin_counts": {
+    "1": 1246,
+    "20": 1237,
+    "5": 1244
+  },
+  "independent_review": {
+    "feature_matrix_sha256": "c212d4a787b1e74d12eb8ed670374662a7a8a19160b0f9366cd4e90187655588",
+    "limitation": "independent verifier used separate RR/RO transaction; digest equality with root-held snapshot confirms same close bytes, not provider/PIT authentication",
+    "model_fits": 0,
+    "qlike_computations": 0,
+    "raw_rows_or_row_level_targets_persisted": false,
+    "reviewer": "independent agent phase28_2_gate_c_independent",
+    "snapshot_id": "777:777:",
+    "target_checksums_by_horizon": {
+      "1": "855267a13318b5428b19884e599e5eabec0e5e7f3fd922caa31e1b5f853a5d4e",
+      "20": "1fb0ebbc57650e7839e992a0522c8147b631080336d2dfdce4c26c8a2e1b60a2",
+      "5": "ca60ebb1c5ff71104b32e548b678e69b758f1b1f5bb48c1475a3fbc789637ec8"
+    },
+    "transaction": "REPEATABLE READ, READ ONLY",
+    "verdict": "GATE_C_PASS"
+  },
+  "model_fits": 0,
+  "protocol_sha256": "a6bdecf41d55ce99dbeb06a177936fd8c785b846269469743a8179fc53b447ef",
+  "qlike_computations": 0,
+  "raw_market_rows_persisted": false,
+  "row_count": 2513,
+  "row_level_targets_or_predictions_persisted": false,
+  "source_sha256": "a8a294ea0cccd4942edf79500d23733c0ac144a45e457859df357c1fd8ffc534",
+  "target_checksums_by_horizon": {
+    "1": "855267a13318b5428b19884e599e5eabec0e5e7f3fd922caa31e1b5f853a5d4e",
+    "20": "1fb0ebbc57650e7839e992a0522c8147b631080336d2dfdce4c26c8a2e1b60a2",
+    "5": "ca60ebb1c5ff71104b32e548b678e69b758f1b1f5bb48c1475a3fbc789637ec8"
+  },
+  "target_construction_after_gate_b_pass": true,
+  "target_formula": "sum(r[t+j]^2,j=1..h), h=1,5,20",
+  "warmup_native_returns": 20
+}

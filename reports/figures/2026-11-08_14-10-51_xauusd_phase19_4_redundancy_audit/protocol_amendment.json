@@ -1,0 +1,30 @@
+{
+  "base_protocol": "protocol.json",
+  "base_protocol_sha256": "5f26fe9849782fedbcef81e664183ff00d5a38acde56129dc39ad8e7d33ad765",
+  "frozen_at": "2026-11-08T14:15:39.240822+07:00",
+  "phase": "19.4",
+  "residualizer_scaling": {
+    "estimator": "Ridge(alpha=1.0) on standardized response and standardized parent predictors. Apply the fitted predictor and response transforms unchanged to validation/evaluation rows; residual is standardized candidate minus fitted prediction.",
+    "predictors": "For each fit, median-impute each of the five parent predictors using only fit rows; standardize predictors using only fit rows.",
+    "residual_variance_fraction": "On each inner-training context, 1 - in-sample Ridge R^2, equivalently var(residual)/var(standardized candidate); denominator uses eligible nonmissing response rows with ddof=0; unavailable for zero variance.",
+    "response": "Drop fit rows where candidate response is missing; standardize candidate response using only those fit rows (training mean and population standard deviation). If training response SD is zero, mark residualization unavailable for that fold; do not impute candidate responses."
+  },
+  "rolling_windows": "Within each exact inner-training index set, order rows chronologically; use full 252-observation windows starting at positions 0,126,252,... while start+252<=n. No partial windows; report window start/end labels; never include inner validation rows.",
+  "scope": "Clarify implementation details only; issued before any Phase 19.4 PostgreSQL diagnostic query/output and before conditional scores. No research question, budget, gate or threshold changed.",
+  "stage3_association": "Within each outer training window and each of its two inner folds, separately residualize candidate and log(max(target,1e-12)) against parents using the exact scaler/residualizer rule above fitted only on that inner-train subset. Compute Pearson/Spearman between the residuals on that inner validation subset, record finite-pair n and degenerate cases; descriptive only, no association p-values.",
+  "stage3_bootstrap": {
+    "ci": "The registered longest block length is the largest member of that union. Report the Bonferroni familywise percentile interval with tails 0.05/(2\u00d79).",
+    "draws": "For each candidate\u00d7horizon paired outer loss-delta sequence, make 5,000 circular moving-block resamples separately inside each of the three disjoint outer evaluation folds. Per-fold candidate block set is {h,ceil(n^(1/3)),max(h,ceil(n^(1/3))),min(n,2h)}; evaluate the sorted union of block lengths across folds, capping a requested length at each fold n. At each block length, pool the three fold mean draws weighted by fold row counts.",
+    "p_value": "Two-sided centered-bootstrap p for null mean delta=0: (1 + count(|draw - observed_mean_delta| >= |observed_mean_delta|))/(5000+1), using longest-block pooled draws. Apply Holm across the fixed 9 candidate\u00d7horizon tests.",
+    "tail": "Across concatenated disjoint outer-row deltas report mean, median, p95, p99; top-positive 1% and 5% contributions are sum of largest max(1,ceil(p*n)) positive deltas divided by sum of all positive deltas (null if denominator zero)."
+  },
+  "status": "FROZEN_BEFORE_PHASE19_4_DIAGNOSTICS",
+  "trigger_aggregation": {
+    "contexts": "For each candidate: 18 contexts = horizon(3) \u00d7 outer fold(3) \u00d7 inner train fold(2).",
+    "eligible": "A context is eligible only with >=100 complete candidate-response rows and nonzero response variance.",
+    "per_horizon": "For each candidate and horizon, compute median residual variance fraction across eligible contexts; horizon is eligible only with >=3 of 6 contexts.",
+    "trigger": "Candidate triggers only if its per-horizon median is >=0.01 for at least two eligible horizons. If any of the three candidates triggers, conduct Stage 3 for all three; if no candidate triggers, skip Stage 3."
+  },
+  "type": "PRE_SCORE_PROTOCOL_CLARIFICATION",
+  "version": "1.0.1"
+}

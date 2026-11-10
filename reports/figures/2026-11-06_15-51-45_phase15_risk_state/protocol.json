@@ -1,0 +1,240 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "code_sha256": {
+    "evaluation.py": "72f6151bcc8e5cb8e3b96fe5a22a96d8ffa491ec03e175ceefbd2707ab73d890",
+    "phase15_risk_state.py": "c52ad6b241408edd02d5d6e53e6084f17f0126e94b0dedab6f78af340c3e20e3"
+  },
+  "decision_time": "after origin close assumed complete; date labels are unverified chronology proxies",
+  "evaluation": {
+    "bootstrap": {
+      "block_length_per_fold": "max(5, ceil(n_fold^(1/3)))",
+      "circular_wrap": true,
+      "interval": "percentile [2.5%,97.5%]",
+      "method": "paired circular moving-block bootstrap independently inside each outer evaluation fold",
+      "p_value_floor": "1/1001",
+      "pooling": "concatenate fold resamples weighted by evaluation row count",
+      "replicates": 1000,
+      "two_sided_sign_p": "min(1, 2*min(P(delta<=0), P(delta>=0)))"
+    },
+    "eligibility": {
+      "failures": [],
+      "inner": [
+        {
+          "evaluation": [
+            {
+              "n": 90,
+              "negative": 64,
+              "positive": 26
+            },
+            {
+              "n": 89,
+              "negative": 89,
+              "positive": 0
+            }
+          ],
+          "outer_fold": 1,
+          "pooled_evaluation": {
+            "n": 179,
+            "negative": 153,
+            "positive": 26
+          },
+          "training": [
+            {
+              "n": 80,
+              "negative": 28,
+              "positive": 52
+            },
+            {
+              "n": 170,
+              "negative": 89,
+              "positive": 81
+            }
+          ]
+        },
+        {
+          "evaluation": [
+            {
+              "n": 750,
+              "negative": 601,
+              "positive": 149
+            },
+            {
+              "n": 750,
+              "negative": 589,
+              "positive": 161
+            }
+          ],
+          "outer_fold": 2,
+          "pooled_evaluation": {
+            "n": 1500,
+            "negative": 1190,
+            "positive": 310
+          },
+          "training": [
+            {
+              "n": 80,
+              "negative": 28,
+              "positive": 52
+            },
+            {
+              "n": 830,
+              "negative": 631,
+              "positive": 199
+            }
+          ]
+        },
+        {
+          "evaluation": [
+            {
+              "n": 1411,
+              "negative": 1108,
+              "positive": 303
+            },
+            {
+              "n": 1410,
+              "negative": 1078,
+              "positive": 332
+            }
+          ],
+          "outer_fold": 3,
+          "pooled_evaluation": {
+            "n": 2821,
+            "negative": 2186,
+            "positive": 635
+          },
+          "training": [
+            {
+              "n": 80,
+              "negative": 28,
+              "positive": 52
+            },
+            {
+              "n": 1491,
+              "negative": 1133,
+              "positive": 358
+            }
+          ]
+        }
+      ],
+      "outer": [
+        {
+          "evaluation": {
+            "n": 1321,
+            "negative": 1037,
+            "positive": 284
+          },
+          "fold": 1,
+          "passed": true,
+          "train": {
+            "n": 264,
+            "negative": 183,
+            "positive": 81
+          }
+        },
+        {
+          "evaluation": {
+            "n": 1321,
+            "negative": 993,
+            "positive": 328
+          },
+          "fold": 2,
+          "passed": true,
+          "train": {
+            "n": 1585,
+            "negative": 1220,
+            "positive": 365
+          }
+        },
+        {
+          "evaluation": {
+            "n": 1321,
+            "negative": 964,
+            "positive": 357
+          },
+          "fold": 3,
+          "passed": true,
+          "train": {
+            "n": 2906,
+            "negative": 2216,
+            "positive": 690
+          }
+        }
+      ],
+      "passed": true
+    },
+    "method": "Phase10 create_nested_evaluation; 3 expanding outer / 2 inner folds; h=5 closed interval purge",
+    "minimum_class_counts": {
+      "inner_train_each_class": 20,
+      "outer_eval_each_class": 25,
+      "outer_train_each_class": 25,
+      "pooled_inner_eval_each_class": 20
+    },
+    "multiplicity": "Holm over five paired tests",
+    "negative_control": {
+      "method": "permute outer-training labels only; reselect C by same inner pooled Brier; refit and score unchanged outer evaluation labels",
+      "replicates_per_fold_per_recipe": 10,
+      "seed": "run_seed + 10000*outer_fold + 100*recipe_id + replicate; recipe_id base=0, augmented=1; replicate starts at 1"
+    },
+    "paired_comparisons": [
+      "base_vs_majority",
+      "base_vs_persistence",
+      "augmented_vs_base",
+      "augmented_vs_majority",
+      "augmented_vs_persistence"
+    ],
+    "primary_metric": "Brier",
+    "secondary_metrics": [
+      "log_loss",
+      "PR-AUC",
+      "ROC-AUC",
+      "calibration"
+    ]
+  },
+  "exclusive_development_cutoff": "2024-11-20T00:00:00Z",
+  "features": {
+    "base": [
+      "log_rv5",
+      "log_rv20"
+    ],
+    "fit": "complete rows; scaler fit inside training fold",
+    "new": [
+      {
+        "formula": "sum(r_i^2 for r_i<0, i=t-19..t) / sum(r_i^2, i=t-19..t)",
+        "id": "downside_share20"
+      }
+    ]
+  },
+  "holdout": "No protected holdout read or scored; prior development data is adaptive.",
+  "input": {
+    "path": "src/quant/data/raw/XAUUSD_raw.csv",
+    "sha256": "6def59d1bead5c510ae12b548878c987c465d6a9a39f17372fb9e141360aee27"
+  },
+  "models": {
+    "baselines": [
+      "outer-training prevalence",
+      "risk-state persistence 1[RV5_t>q_t] clipped to [1e-6,1-1e-6]"
+    ],
+    "configuration_count": 8,
+    "logistic": "base and downside augmented; C in [0.1,1,10] selected by pooled Brier over two inner chronological folds; smaller C wins ties"
+  },
+  "protocol_id": "phase15_cycle1_risk_state_v1",
+  "runtime": {
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "python": "3.13.9"
+  },
+  "schema_version": "1.0.0",
+  "seed": 2718,
+  "source_policy": "XAUUSD raw only; no VIX/macro/COT/network/holdout",
+  "target": {
+    "family": "future_high_risk_state",
+    "future_rv5": "sqrt(sum(r[t+1]..r[t+5] squared))",
+    "horizon": 5,
+    "label": "1[future_RV5_t > q_t]",
+    "missingness": "preserve unavailable warmup/trailing rows",
+    "purge_interval": "closed [origin t, endpoint t+5]",
+    "rv5": "sqrt(sum(r[t-4]..r[t] squared))",
+    "threshold": "q75 of RV5 endpoints t-252..t-1; numpy.quantile(method=linear); rolling past-only"
+  },
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

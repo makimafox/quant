@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "attempt": 1,
+  "stage": "post-execution Gate E artifact serialization",
+  "failure_type": "KeyError",
+  "failure_message": "'mean_paired_delta'",
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/taechin_kittikraisak/Documents/GitHub/quant/reports/figures/2026-11-09_09-09-53_phase33_dxy_frozen_offline_execution/phase33_execute.py\", line 104, in <module>\n    if __name__=='__main__': main()\n  File \"/Users/taechin_kittikraisak/Documents/GitHub/quant/reports/figures/2026-11-09_09-09-53_phase33_dxy_frozen_offline_execution/phase33_execute.py\", line 101, in main\n        stats={'schema_version':1,'gate':'E','status':'GATE_E_PASS_PROVISIONAL_PENDING_INDEPENDENT_REVIEW','formula':'ln(max(f,1e-12))+y/max(f,1e-12)','floor':FLOOR,'pair_key':key,'paired_delta':'ridge_qlike-ewma_qlike','horizon_summaries':{h:{'matched_rows':v['matched_oof_origins'],'pooled_ridge_qlike':v['pooled_ridge_qlike'],'pooled_ewma_qlike':v['pooled_ewma_qlike'],'mean_paired_delta':v['mean_paired_delta'],'bootstrap_upper_bound':v['bootstrap']['upper_bound'],'bootstrap_quantile':v['bootstrap']['upper_quantile'],'gate_horizon_pass':v['gate_horizon_pass'],'folds':[{'fold':f['outer_fold'],'n':f['validation_origins'],'ridge_qlike':f['ridge_qlike'],'ewma_qlike':f['ewma_qlike'],'mean_delta':f['mean_paired_delta']} for f in v['folds']]} for h,v in horizon_results.items()},'joint_frozen_gate_pass':gate_pass,'decision_pending_independent_gate_f':True,'uncertainty_reproducibility':'Phase32 freezes block bootstrap method, seed, replication count, pooling and quantile level; Phase33 records one concrete RNG stream order and NumPy linear quantile realization. Independent Gate F must replay and report limits; no exact replicate certification unless verified.'}\nKeyError: 'mean_paired_delta'\n",
+  "executed_model_work_completed": true,
+  "fits_already_performed": 99,
+  "outputs_written_before_error": [
+    "paired_forecasts.csv",
+    "fold_metrics.csv",
+    "model_results.json",
+    "gate_d_execution.json"
+  ],
+  "gate_e_statistics_written": false,
+  "training_or_scoring_retry": false,
+  "source_script_sha256": "09708549dec4131cec56cd00816a849823f4a777c7a889bc63470f5233396146",
+  "preserved_script_copy_sha256": "09708549dec4131cec56cd00816a849823f4a777c7a889bc63470f5233396146",
+  "cause": "Statistics serializer referenced mean_paired_delta while saved fold rows use mean_paired_delta_ridge_minus_ewma. The model run and row scoring were completed once; this is a finalization-only defect.",
+  "source_line_101": "    stats={'schema_version':1,'gate':'E','status':'GATE_E_PASS_PROVISIONAL_PENDING_INDEPENDENT_REVIEW','formula':'ln(max(f,1e-12))+y/max(f,1e-12)','floor':FLOOR,'pair_key':key,'paired_delta':'ridge_qlike-ewma_qlike','horizon_summaries':{h:{'matched_rows':v['matched_oof_origins'],'pooled_ridge_qlike':v['pooled_ridge_qlike'],'pooled_ewma_qlike':v['pooled_ewma_qlike'],'mean_paired_delta':v['mean_paired_delta'],'bootstrap_upper_bound':v['bootstrap']['upper_bound'],'bootstrap_quantile':v['bootstrap']['upper_quantile'],'gate_horizon_pass':v['gate_horizon_pass'],'folds':[{'fold':f['outer_fold'],'n':f['validation_origins'],'ridge_qlike':f['ridge_qlike'],'ewma_qlike':f['ewma_qlike'],'mean_delta':f['mean_paired_delta']} for f in v['folds']]} for h,v in horizon_results.items()},'joint_frozen_gate_pass':gate_pass,'decision_pending_independent_gate_f':True,'uncertainty_reproducibility':'Phase32 freezes block bootstrap method, seed, replication count, pooling and quantile level; Phase33 records one concrete RNG stream order and NumPy linear quantile realization. Independent Gate F must replay and report limits; no exact replicate certification unless verified.'}"
+}

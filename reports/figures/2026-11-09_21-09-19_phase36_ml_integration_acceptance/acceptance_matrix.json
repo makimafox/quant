@@ -1,0 +1,345 @@
+{
+  "baseline": {
+    "baseline_capture_utc": "2026-11-09T14:09:19Z",
+    "critical_source_hashes": {
+      "contracts.py": "86d90a576ea5f07e03a325e4068361c7f77adb2ad922a3f2d89b7a10f6ccf75a",
+      "eda_mission.md": "749a8d05c7cbb7dd7742ace1209387d30dbe0e28b7afdac91b29666eed29d400",
+      "legacy_index.py": "448739a0d59111731d9407c21c85d002552ae20264da852a2fecac911a9f6b41",
+      "phase35_report.md": "78809aaaae7f355c1be47622c581ceb0df218458267d40ca74405eda5f3bdfaf",
+      "registry.py": "7baaa5ddb40e04db3ec14f8501f62caea3e24c154575d5bd759b9d1f31e70658",
+      "replay_audit.py": "e10dbcafe92590a25648c4fea389519ef72d011cd5587803ee7d8e8d8c0c405e",
+      "synthetic.py": "997843fca19895071c8114113dc5e817e26d1bc0a3d3f3f1563edce42cd246d1",
+      "test_phase35_experiments.py": "ed2c552e4fdc2e8dbe888372b3e45fe8f03d466e0d2fcba11f1c2f2f36b8983b"
+    },
+    "git_head": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+    "initial_porcelain_entries": 457
+  },
+  "created_before_test_execution": true,
+  "execution_note": "Full repository suite: 602 passed, 18 skipped, 41 warnings, 76 subtests. Focused acceptance added archive-to-review digest mismatch test. Causal full lifecycle, failure recovery, and independent numerical recalculation remain NOT_EXECUTED.",
+  "scenarios": [
+    {
+      "acceptance_assertion": "No registry entry or approval event exists after each invalid input",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "contract_registry_audit.json"
+      ],
+      "failure_code_or_state": "SCHEMA_INVALID / CONTRACT_INVALID; no plan directory",
+      "gate": "A",
+      "input": "synthetic plan JSON with unknown mandatory field, unsupported schema, invalid enum, malformed SHA",
+      "owner": "contract_registry",
+      "required_behavior": "Reject before registry write; preserve precise validation cause",
+      "scenario": "Schema/version/digest validation",
+      "scenario_id": "A01",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "Old digest and plan bytes verify after amendment; new digest differs only for changed protocol",
+      "evidence_path": "tests/eda/test_phase35_experiments.py::test_canonicalization_stable_for_key_order_and_timezone_equivalence; ::test_idempotent_registration_and_content_addressed_amendment",
+      "expected_artifacts": [
+        "contract_registry_audit.json"
+      ],
+      "failure_code_or_state": "CONTENT_IDENTITY_CONFLICT if same hash has different bytes",
+      "gate": "A",
+      "input": "Equivalent plan with reordered maps and equivalent UTC timestamp; then one frozen field changed",
+      "owner": "contract_registry",
+      "required_behavior": "Equivalent content hashes identically; amendment gets new hash and supersedes prior hash; old plan bytes unchanged",
+      "scenario": "Canonical identity and amendment",
+      "scenario_id": "A02",
+      "status": "PARTIAL_EXISTING_TEST_COVERAGE"
+    },
+    {
+      "acceptance_assertion": "No approval event can authorize changed or rejected plan; replan requires new hash",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "contract_registry_audit.json"
+      ],
+      "failure_code_or_state": "APPROVAL_REQUIRED / REVIEW_REJECTED / PLAN_IDENTITY",
+      "gate": "A",
+      "input": "Frozen plan; no review, author self-approval, missing reference, reviewer FAIL, altered nested plan",
+      "owner": "contract_registry",
+      "required_behavior": "Reject run/approval; review tied to exact hash; rejected review cannot later authorize same frozen plan",
+      "scenario": "Review/approval exact digest and rejection lockout",
+      "scenario_id": "A03",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "Trace proves registration\u2192review\u2192approval\u2192execution\u2192verified manifest\u2192archive, archive terminal",
+      "evidence_path": "tests/eda/test_phase35_experiments.py::test_archive_digest_must_match_post_run_review",
+      "expected_artifacts": [
+        "contract_registry_audit.json",
+        "synthetic_execution_replay.json"
+      ],
+      "failure_code_or_state": "ILLEGAL_TRANSITION",
+      "gate": "A",
+      "input": "DRAFT, FROZEN, approved, RUNNING, COMPLETED, archive operations",
+      "owner": "contract_registry",
+      "required_behavior": "Map requested lifecycle to existing states plus explicit archive behavior; duplicate archive rejected",
+      "scenario": "Lifecycle mapping and archive",
+      "scenario_id": "A04",
+      "status": "PARTIAL_EXISTING_TEST_COVERAGE"
+    },
+    {
+      "acceptance_assertion": "No implicit migration or import of real legacy/SQLite records",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "contract_registry_audit.json"
+      ],
+      "failure_code_or_state": "UNSUPPORTED_SCHEMA / UNKNOWN_PLAN",
+      "gate": "A",
+      "input": "Isolated synthetic registry copy and synthetic legacy records",
+      "owner": "contract_registry",
+      "required_behavior": "Hash lookup/list lookup works; unsupported schema is explicitly rejected; legacy index remains read-only and unchanged",
+      "scenario": "Registry lookup and legacy compatibility",
+      "scenario_id": "A05",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "Each perturbation hits its intended gate without recomputing frozen digest",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "causal_boundary_and_mutation_tests.json"
+      ],
+      "failure_code_or_state": "VALUE_FINGERPRINT / KEY_FINGERPRINT / ROW_COUNT / KEY_UNIQUENESS",
+      "gate": "B",
+      "input": "Synthetic fixture with fixed digest; mutate one value, reorder keys, delete row, duplicate key",
+      "owner": "causality",
+      "required_behavior": "Reject mutated input before target construction, fit, score, or result directory creation",
+      "scenario": "Frozen dataset mutation gates",
+      "scenario_id": "B01",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "Each mutation fails before target/feature evaluation or fitting",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "causal_boundary_and_mutation_tests.json"
+      ],
+      "failure_code_or_state": "FEATURE_CONTRACT / TARGET_CONTRACT / UNIT_MISMATCH",
+      "gate": "B",
+      "input": "Synthetic feature registry with formula, ID, lag, horizon, kind, units frozen",
+      "owner": "causality",
+      "required_behavior": "Reject feature swap/lag/formula/horizon/target-scale changes against frozen plan",
+      "scenario": "Feature and target contract mutations",
+      "scenario_id": "B02",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "Accepted folds have target_end(train) < first_validation_origin and purge>=h",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "causal_boundary_and_mutation_tests.json"
+      ],
+      "failure_code_or_state": "CLOCK_UNVERIFIED / FUTURE_FEATURE / LABEL_OVERLAP",
+      "gate": "B",
+      "input": "Synthetic timestamped rows; same date label with available_at after origin; h=2 target intervals at split boundary",
+      "owner": "causality",
+      "required_behavior": "Date-only ambiguity stays UNVERIFIED; post-origin features and overlapping label intervals fail",
+      "scenario": "Availability time and horizon purge",
+      "scenario_id": "B03",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "Training-fit statistics are invariant to test-only perturbation; leakage injection fails",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "causal_boundary_and_mutation_tests.json"
+      ],
+      "failure_code_or_state": "TRANSFORM_LEAKAGE",
+      "gate": "B",
+      "input": "Synthetic train/test regions, fixed split, perturb test values while holding train fixed",
+      "owner": "causality",
+      "required_behavior": "Scaler/transform statistics depend only on training fold; test features/targets never enter fit inputs",
+      "scenario": "Fold-local learned transforms",
+      "scenario_id": "B04",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "Both output score/key/summary digests match; both manifests pass; classification is SYNTHETIC_SOFTWARE_VALIDATION",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "synthetic_execution_replay.json"
+      ],
+      "failure_code_or_state": "PLAN_IDENTITY / RUN_IDENTITY",
+      "gate": "C",
+      "input": "Same immutable synthetic plan and fixed fixture, two isolated temp roots",
+      "owner": "execution",
+      "required_behavior": "Complete with deterministic plan/run identities and outputs; timestamps explicitly identified as variable metadata",
+      "scenario": "Two clean-store happy-path replays",
+      "scenario_id": "C01",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "Independent scalar scorer and production score agree per key within 1e-12; boundary expectations exact",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "synthetic_execution_replay.json"
+      ],
+      "failure_code_or_state": "TARGET_SUPPORT / PREDICTION_SUPPORT / NONFINITE_SCORE",
+      "gate": "C",
+      "input": "Zero target; sub-floor positive forecast; invalid sign/NaN/inf; extreme finite values; float64 roundtrip",
+      "owner": "execution",
+      "required_behavior": "Honor frozen QLIKE formula and floor/tolerance; invalid support fails; finite results serialize reproducibly",
+      "scenario": "QLIKE support, floor, extremes, serialization",
+      "scenario_id": "C02",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "Incident artifact is durable, exact and is not classified or aggregated as verified",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "synthetic_execution_replay.json"
+      ],
+      "failure_code_or_state": "REPLAY_DIVERGED",
+      "gate": "C",
+      "input": "Synthetic row with full model/horizon/fold/origin key and one perturbed score",
+      "owner": "execution",
+      "required_behavior": "Persist first mismatch key, saved/recomputed, abs/relative errors, tolerance, scorer/source/environment hashes before failing",
+      "scenario": "Injected row score divergence",
+      "scenario_id": "C03",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "All paired rows align by keys; summary values match independently without market data",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "synthetic_execution_replay.json"
+      ],
+      "failure_code_or_state": "KEY_MISMATCH / SUMMARY_MISMATCH",
+      "gate": "C",
+      "input": "Synthetic keyed Ridge/EWMA rows across at least two folds",
+      "owner": "execution",
+      "required_behavior": "Independent paired deltas and count-weighted summaries match row recomputation",
+      "scenario": "Paired/fold/pooled summaries",
+      "scenario_id": "C04",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "No interrupted attempt is COMPLETED/ARCHIVED or served as a metric result",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "fault_injection_results.json"
+      ],
+      "failure_code_or_state": "FAILED / RECOVERY_REQUIRED / QUARANTINED",
+      "gate": "D",
+      "input": "Isolated temp registry; injected failures before approval, after freeze, during fit, after results, between manifest verification and completion, during archive",
+      "owner": "reliability",
+      "required_behavior": "Restart resumes only safe states or records FAILED/QUARANTINED with exact reason; incomplete runs never become verified",
+      "scenario": "Crash cut points and fail-closed recovery",
+      "scenario_id": "D01",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "Every attempt is identifiable; completed rerun is idempotent; failed attempt retained",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "fault_injection_results.json"
+      ],
+      "failure_code_or_state": "DUPLICATE_ATTEMPT / IDEMPOTENT_REPLAY",
+      "gate": "D",
+      "input": "Repeat same synthetic request sequentially and concurrently; recover after failed attempt",
+      "owner": "reliability",
+      "required_behavior": "One canonical run identity or explicit attempt IDs; no silent duplicate scoring or overwriting",
+      "scenario": "Retries and attempt identity",
+      "scenario_id": "D02",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "No lost update, invalid chain or orphan approval; same outcome repeated",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "fault_injection_results.json"
+      ],
+      "failure_code_or_state": "REGISTRY_CONFLICT / LOCK_TIMEOUT / WRITE_FAILED",
+      "gate": "D",
+      "input": "Concurrent review/approval/transition writers; lock timeout; write/fsync/replace exception",
+      "owner": "reliability",
+      "required_behavior": "Single valid event chain; conflict is deterministic; locks release on caught exceptions; atomic artifacts survive failures",
+      "scenario": "Concurrent transitions, lock/write failures",
+      "scenario_id": "D03",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "PRODUCER_SCORE_ONLY and all noncompleted/blocked classes are excluded",
+      "evidence_path": "tests/eda/test_phase35_experiments.py::test_quarantine_and_placeholder_never_aggregate",
+      "expected_artifacts": [
+        "quarantine_governance_audit.json"
+      ],
+      "failure_code_or_state": "NOT_CERTIFIED / QUARANTINED",
+      "gate": "E",
+      "input": "Completed producer-only, unverified, failed, interrupted, quarantined and synthetic independently verified records",
+      "owner": "governance",
+      "required_behavior": "Only explicitly certified synthetic validation enters synthetic aggregate; no negative/uncertified run promoted",
+      "scenario": "Uncertified result promotion filter",
+      "scenario_id": "E01",
+      "status": "PARTIAL_EXISTING_TEST_COVERAGE"
+    },
+    {
+      "acceptance_assertion": "All 11 Phase29 outputs remain flagged; Phase 28/29/29.1/29.2/30/33/35 source metadata retained",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "quarantine_governance_audit.json"
+      ],
+      "failure_code_or_state": "QUARANTINED_SOURCE",
+      "gate": "E",
+      "input": "Phase29 quarantine metadata index plus synthetic status-only variants",
+      "owner": "governance",
+      "required_behavior": "Index/hash metadata only; no placeholder metrics are parsed or promoted; original decisions unchanged",
+      "scenario": "Historical quarantine preservation",
+      "scenario_id": "E02",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "Recomputed hashes verify; no HEAD-only source identity or timestamp inference",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "quarantine_governance_audit.json",
+        "run_manifest.json"
+      ],
+      "failure_code_or_state": "PROVENANCE_CHAIN_MISMATCH",
+      "gate": "E",
+      "input": "Synthetic fixture\u2192plan hash\u2192run ID/attempt\u2192score audit\u2192review\u2192manifest",
+      "owner": "governance",
+      "required_behavior": "Each link binds next by content digest and exact keys; report references only verified artifacts",
+      "scenario": "Chain of custody across bundle",
+      "scenario_id": "E03",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "Reviewer has no producer PASS dependency and records PASS/PASS_WITH_LIMITATIONS/FAIL with limits",
+      "evidence_path": null,
+      "expected_artifacts": [
+        "independent_review.json"
+      ],
+      "failure_code_or_state": "REVIEW_FAIL",
+      "gate": "F",
+      "input": "Preserved final small synthetic fixture, acceptance matrix, full evidence bundle",
+      "owner": "independent_reviewer",
+      "required_behavior": "Independent reviewer recomputes all fixture scores and challenges approval, mutation, concurrency, recovery, quarantine and manifest cases",
+      "scenario": "Independent skeptical acceptance",
+      "scenario_id": "F01",
+      "status": "NOT_EXECUTED"
+    },
+    {
+      "acceptance_assertion": "Commands exit 0 or exact failures are retained; skips/warnings and reasons documented",
+      "evidence_path": "test_summary.json",
+      "expected_artifacts": [
+        "test_summary.json"
+      ],
+      "failure_code_or_state": "TEST_FAILURE",
+      "gate": "Verification",
+      "input": "Phase36 matrix, focused modules, full repository suite, compileall, CLI help, diff check",
+      "owner": "chief",
+      "required_behavior": "Report actual results separately; never treat test count as subtest count",
+      "scenario": "Focused/full suite and repository integrity",
+      "scenario_id": "V01",
+      "status": "PASS_VERIFICATION_ONLY"
+    }
+  ],
+  "schema_version": "phase36_acceptance_matrix_v1",
+  "scope": {
+    "historical_phases_15_35": "read_only",
+    "market_rows_labels_and_ledgers": "forbidden",
+    "postgresql": "forbidden",
+    "synthetic_only": true
+  }
+}

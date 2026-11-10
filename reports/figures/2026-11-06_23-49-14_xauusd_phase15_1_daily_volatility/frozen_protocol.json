@@ -1,0 +1,44 @@
+{
+  "baselines": [
+    "training mean variance",
+    "training median variance",
+    "last daily variance x h",
+    "trailing-20 daily variance mean x h",
+    "EWMA daily variance x h (decay=0.94)"
+  ],
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "code_sha256": {
+    "phase15_1_synthetic.py": "47362a0d11887f9186e679cfee6be2619cec955b107b342c84d6c06e27fa6bc7",
+    "volatility_baseline.py": "c3dd5075c1b04812c8d2606558a08c256fec6ad8f3effba6ff3e2bb96ae71522"
+  },
+  "horizons_observations": [
+    1,
+    5,
+    20
+  ],
+  "inner_folds_per_outer": 2,
+  "lag_sensitivity_bars": [
+    1,
+    2,
+    3
+  ],
+  "lag_sensitivity_method": "Separately exercised by synthetic_engineering_checks.json using future-data mutation.",
+  "non_goals": [
+    "No real market data",
+    "No candidate feature scoring",
+    "No trading or PIT claim"
+  ],
+  "outer_folds": 3,
+  "primary_loss": "QLIKE = mean(log(max(forecast, 1e-12)) + actual/max(forecast, 1e-12))",
+  "purging": "nested chronological folds purge overlapping closed outcome intervals",
+  "rows": 1400,
+  "secondary_losses": [
+    "RMSE",
+    "MAE"
+  ],
+  "seed": 151,
+  "status": "FROZEN_BEFORE_SYNTHETIC_SCORING",
+  "synthetic_input_sha256": "00d6f8059bd37505ccf58677bb63996e96c2e849655c6e16f95264fd528bdbd5",
+  "target": "forward cumulative squared close-to-close log returns",
+  "target_units": "cumulative squared log returns; not annualized"
+}

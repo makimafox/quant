@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "overall_g1_source_provenance": "UNVERIFIED",
+  "overall_g2_point_in_time": "NO-GO",
+  "clock_field_meaning": "Unknown means the input does not establish the timestamp; no time is inferred.",
+  "assembly_contract": {
+    "function": "quant.eda.pipeline.pit_asof_join",
+    "required_observation_clocks": [
+      "event_time",
+      "available_at"
+    ],
+    "completion_gate": "optional input flag; when supplied, only explicit true rows pass",
+    "revision_key": "source key + event_time; latest available_at not later than decision_time wins",
+    "timezone_rule": "all populated clock values must carry explicit timezone offsets",
+    "source_evidence_warning": "The function enforces declared clock fields; it does not authenticate their source semantics."
+  },
+  "datasets": {
+    "market": {
+      "dataset": "market",
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "sha256": "8c215d9307fbc6b07960008143d1dbe6a0c231337e2c2190bffe17dbe5990713",
+      "rows": 2581,
+      "date_min": "2016-11-03T00:00:00+00:00",
+      "date_max": "2026-11-03T00:00:00+00:00",
+      "source_identifier": "XAUUSD",
+      "grain": "selected asset native observations",
+      "clocks": {
+        "event_or_reference_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "bar_open_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "bar_close_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "published_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "available_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "ingested_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "decision_time": {
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "source_status": "UNVERIFIED",
+      "revision_policy": "unknown; no source vintage or correction history supplied",
+      "session_timezone_and_bar_completion": "unknown; timestamp normalization does not authenticate session or finalization",
+      "descriptive_eligibility": "eligible for file-level and descriptive analysis",
+      "predictive_eligibility": "BLOCKED",
+      "blockers": [
+        "feed identity/venue not authenticated",
+        "bar close/finalization and per-record available_at are unknown",
+        "historical revisions are unknown"
+      ]
+    },
+    "macro": {
+      "dataset": "macro",
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "sha256": "890fd62f1588ce509a7a2a86b8215d13e379b15770fd974473b4f53ddbce8f56",
+      "rows": 6380,
+      "date_min": "2016-11-03",
+      "date_max": "2026-11-03",
+      "source_identifiers": [
+        "fred"
+      ],
+      "grain": "native observation/reference-date rows",
+      "clocks": {
+        "event_or_reference_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "bar_open_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "bar_close_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "published_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "available_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "ingested_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "decision_time": {
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "source_status": "PARTIAL",
+      "revision_policy": "unknown; current snapshot does not establish historical vintages",
+      "descriptive_eligibility": "eligible at native grain with date labels only",
+      "predictive_eligibility": "BLOCKED",
+      "blockers": [
+        "release/publication timestamps absent",
+        "historical vintages/revisions unavailable",
+        "reference/report date is not available_at"
+      ]
+    },
+    "cot": {
+      "dataset": "cot",
+      "path": "src/quant/data/cleaned/cleaned_cot_positioning.csv",
+      "sha256": "b6a97d18c9294b283800e39b139e9575a4ddd1e987ca962327c0b9907cb74457",
+      "rows": 521,
+      "date_min": "2016-11-08",
+      "date_max": "2026-10-27",
+      "source_identifiers": [
+        "cftc"
+      ],
+      "grain": "native weekly report-date rows",
+      "clocks": {
+        "event_or_reference_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "bar_open_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "bar_close_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "published_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "available_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "ingested_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "decision_time": {
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "source_status": "PARTIAL",
+      "revision_policy": "unknown; current snapshot does not establish historical vintages",
+      "descriptive_eligibility": "eligible at native grain with date labels only",
+      "predictive_eligibility": "BLOCKED",
+      "blockers": [
+        "per-report publication timestamps absent",
+        "historical vintages/revisions unavailable",
+        "report date is not available_at"
+      ]
+    },
+    "external_holdout": {
+      "dataset": "external_holdout",
+      "source_status": "NOT_SUPPLIED",
+      "clocks": {
+        "event_or_reference_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "bar_open_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "bar_close_time": {
+          "status": "unknown",
+          "value": null
+        },
+        "published_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "available_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "ingested_at": {
+          "status": "unknown",
+          "value": null
+        },
+        "decision_time": {
+          "status": "unknown",
+          "value": null
+        }
+      },
+      "predictive_eligibility": "BLOCKED",
+      "blockers": [
+        "no separate later-dated input supplied"
+      ]
+    }
+  }
+}

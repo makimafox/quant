@@ -1,0 +1,26 @@
+{
+  "scope": "row-level scores only; excludes pooled/fold summary comparisons",
+  "formula": "np.log(np.maximum(f, np.float64(1e-12))) + y / np.maximum(f, np.float64(1e-12))",
+  "arithmetic": "NumPy float64, CSV-parsed decimal values",
+  "n_row_score_comparisons": 7454,
+  "exact_float64_equal_count": 7454,
+  "non_exact_count": 0,
+  "max_absolute_error": 0.0,
+  "max_absolute_error_detail": {
+    "csv_line": 2,
+    "model": "ridge",
+    "recomputed": -6.850615726050032,
+    "saved": -6.850615726050032
+  },
+  "max_relative_error": 0.0,
+  "max_relative_error_detail": {
+    "csv_line": 2,
+    "model": "ridge",
+    "recomputed": -6.850615726050032,
+    "saved": -6.850615726050032
+  },
+  "phase32_tolerance": "None frozen for row-score equality.",
+  "auditor_chosen_rule": "abs(error) <= 1e-12 + 1e-12*abs(saved); this is an auditor-selected practical tolerance, not a Phase32 acceptance threshold.",
+  "audit_pass_under_chosen_rule": true,
+  "interpretation": "Exact equality is reported separately. Nonzero errors, if any, are bounded only by observed maxima here; whether they pass the practical numerical check is the auditor\u2019s judgment."
+}

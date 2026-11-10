@@ -1,0 +1,560 @@
+{
+  "access_history": {
+    "novel_period_claim": "not established; current warehouse has only one later calendar date and no access log proving untouched status",
+    "prior_documented_exploration": "XAUUSD through 2026-11-04 in earlier phases (Phase17 source-period audit); all phase20 work on the frozen subwindow is adaptive reuse",
+    "protected_holdout": "No sealed/access-logged real-data holdout documented in Phase17; no separate protected labels queried by Phase20",
+    "warehouse_aggregate_current_end": "2026-11-05"
+  },
+  "canonical_xau_window": {
+    "cutoff_exclusive": "2024-11-20",
+    "date_end": "2024-11-19",
+    "date_start": "2016-11-06",
+    "rows": 2076,
+    "snapshot_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+    "source": "PostgreSQL market_prices XAUUSD"
+  },
+  "classification": "DOCUMENTARY_DEDUP_SYNTHESIS_ONLY; not new empirical evidence",
+  "contamination_and_provenance": {
+    "classification": "all Phase9-20 predictive outcomes are adaptive-development evidence unless an independent access log proves otherwise; no such protected holdout is documented",
+    "forecast_holdout": "Phase21 forecasts are prospective ledger records, not historical feature tests; remain pending and must not be counted as matured or scored.",
+    "later_xau_history": "Phase17 documents prior exploration through 2026-11-04; Phase22 inventory max was 2026-11-05, but access history does not prove that final date untouched.",
+    "legacy_input_caveat": "Historical saved protocols for Phase11/12/14 and Phase15 risk-state reference local cleaned/raw CSV paths; source equivalence to current PostgreSQL snapshot is not inferred. Phase15.3 and Phase19.3–19.6 specifically document PostgreSQL read-only frozen snapshot.",
+    "xau_phase15_3_canonical": "2076 observations 2016-11-06..2024-11-19, exclusive cutoff 2024-11-20, frozen snapshot hash in master history index; Phase19.3-19.6 reused this exact window."
+  },
+  "decision": "NO_NEW_HYPOTHESIS_MEETS_PHASE23_BAR; no new protocol proposed or executed.",
+  "deduplicated_feature_families": [
+    {
+      "definitions": [
+        {
+          "formula": "log(close_t / close_{t-1})",
+          "id": "log_return_1"
+        },
+        {
+          "formula": "log(close_t / close_{t-5})",
+          "id": "log_return_5"
+        },
+        {
+          "formula": "close_t / close_{t-20} - 1",
+          "id": "momentum_20"
+        },
+        {
+          "formula": "close_t / mean(close[t-19:t]) - 1",
+          "id": "sma_gap_20"
+        },
+        {
+          "formula": "sqrt(sum(log_return_1^2, trailing 20))",
+          "id": "realized_volatility_20"
+        },
+        {
+          "formula": "sqrt(mean(min(log_return_1, 0)^2, trailing 20))",
+          "id": "downside_semivolatility_20"
+        },
+        {
+          "formula": "close_t / max(close[t-19:t]) - 1",
+          "id": "drawdown_20"
+        },
+        {
+          "formula": "sample_skew(log_return_1, trailing 60)",
+          "id": "return_skew_60"
+        },
+        {
+          "formula": "Fisher excess kurtosis(log_return_1, trailing 60)",
+          "id": "return_excess_kurtosis_60"
+        },
+        {
+          "formula": "quantile(abs(log_return_1), 0.95, trailing 60)",
+          "id": "absolute_return_q95_60"
+        },
+        {
+          "formula": "lag-1 autocorrelation of log_return_1 over trailing 60 returns [t-59:t]",
+          "id": "return_autocorrelation_1_60"
+        },
+        {
+          "formula": "var(sum(log_return_1 over 5), trailing 60) / (5 * var(log_return_1, trailing 60))",
+          "id": "variance_ratio_5_60"
+        },
+        {
+          "formula": "(log_return_1_t - trailing_mean_20) / trailing_std_20",
+          "id": "return_zscore_20"
+        },
+        {
+          "formula": "sqrt(mean(log_return_1^2, trailing 20)) / sqrt(mean(log_return_1^2, trailing 60))",
+          "id": "volatility_regime_ratio_20_60"
+        }
+      ],
+      "id": "close_return_momentum_and_distribution_features",
+      "outcome": "Phase9 fixed Ridge on the 504-row internal diagnostic segment had RMSE 0.0150777 vs zero-return 0.0150679 (slightly worse). Phase10 found no selected feature; no candidate beat the training-fold mean at every horizon under expanding purged folds and multiplicity controls.",
+      "phases": [
+        "9",
+        "10"
+      ],
+      "references": [
+        "docs/CODEX_QUANT_PHASE9_GOAL.md",
+        "docs/CODEX_QUANT_PHASE10_GOAL.md",
+        "EDA/Final_Report/Phase16_Research_Synthesis.md (Phase 9/10 summary table)",
+        "reports/figures/2026-11-06_11-41-00_xauusd_phase10_exploratory/feature_diagnostics.json",
+        "src/quant/eda/features/registry.py"
+      ],
+      "stop_reason": "No robust feature improvement; repeatedly inspected/adaptive development history, overlapping labels and no independent validation.",
+      "target": [
+        "forward close-to-close log return, horizons h=1/5/20; Phase9 internal diagnostic h=1"
+      ]
+    },
+    {
+      "definitions": [
+        {
+          "formula": "log(close_t / close_t-5) / sqrt(mean(r_i^2, i=t-19..t)); r_i=log(close_i/close_i-1)",
+          "id": "evo_g1_normalized_momentum_bfcab62b2ef7"
+        },
+        {
+          "formula": "log(close_t / close_t-10) / sqrt(mean(r_i^2, i=t-39..t)); r_i=log(close_i/close_i-1)",
+          "id": "evo_g1_normalized_momentum_92eaa534691a"
+        },
+        {
+          "formula": "log(close_t / close_t-20) / sqrt(mean(r_i^2, i=t-59..t)); r_i=log(close_i/close_i-1)",
+          "id": "evo_g1_normalized_momentum_76e143d640ba"
+        },
+        {
+          "formula": "(r_t - median(r[t-20:t])) / (1.4826 * MAD(r[t-20:t]))",
+          "id": "evo_g1_robust_shock_db8e7eec3491"
+        },
+        {
+          "formula": "(r_t - median(r[t-40:t])) / (1.4826 * MAD(r[t-40:t]))",
+          "id": "evo_g1_robust_shock_1b51f8d59431"
+        },
+        {
+          "formula": "(r_t - median(r[t-60:t])) / (1.4826 * MAD(r[t-60:t]))",
+          "id": "evo_g1_robust_shock_3e6653e38458"
+        }
+      ],
+      "id": "volatility_normalized_momentum_and_robust_shocks",
+      "outcome": "Six candidate definitions / 18 feature-horizon trials. Fifteen were rejected by the train-fold redundancy guard; the 10-observation momentum normalized by 40-observation RMS was the only scored candidate and was inconclusive at all three horizons. No feature selected. High-volatility conditional refits failed minimum fold-size eligibility; the h=5 other-state Ridge underperformed the shared Ridge.",
+      "phases": [
+        "11"
+      ],
+      "references": [
+        "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/protocol.json",
+        "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/features/candidate_catalog.json",
+        "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/experiments/candidate_metrics.json",
+        "reports/figures/2026-11-06_19-20-54_xauusd_phase11_exploratory/experiments/regime_metrics.json",
+        "EDA/Final_Report/Phase16_Research_Synthesis.md (Phase 11 summary)"
+      ],
+      "stop_reason": "Frozen redundancy and support gates; low fold support; no stable gain. G2/G3 were stopped.",
+      "target": [
+        "forward log return, horizons h=1/5/20"
+      ]
+    },
+    {
+      "definitions": [
+        {
+          "formula": "log(close[t-1] / open[t-1])",
+          "id": "evo_g1_lagged_ohlc_body_e893b4b4027e"
+        },
+        {
+          "formula": "sqrt(mean(log(high[i]/low[i])**2, i=t-20..t-1)/(4*ln(2)))",
+          "id": "evo_g1_lagged_parkinson_volatility_129068e79df8"
+        }
+      ],
+      "id": "lagged_ohlc_body_and_parkinson_range",
+      "outcome": "Six scored feature-horizon trials: lagged body was inconclusive at h=1/5/20; Parkinson h=1 was inconclusive and h=5/20 rejected for redundancy. No feature promoted; decision STOP_NO_EVIDENCE.",
+      "phases": [
+        "12"
+      ],
+      "references": [
+        "docs/CODEX_QUANT_PHASE12_LONG_HORIZON_EVOLUTION_GOAL.md",
+        "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/frozen_protocol.json",
+        "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/feature_catalog.json",
+        "reports/figures/2026-11-06_20-09-42_xauusd_phase12_exploratory/model_metrics.json",
+        "EDA/Final_Report/Phase16_Research_Synthesis.md (Phase 12 summary)"
+      ],
+      "stop_reason": "No compelling increment; redundancy at longer horizons. Phase12 realized-volatility target is on square-root variance scale and must not be conflated with Phase15 cumulative variance.",
+      "target": [
+        "forward log return h=1/5/20",
+        "forward realized volatility sqrt(sum of future squared close-log returns), h=1/5/20"
+      ]
+    },
+    {
+      "additional_transformations": "Candidate sources included XAUUSD with VIX, macro and COT; Phase13 generated no predictor. Phase14.1 definitions are three strict-prior VIX native return lags, XAU realized_volatility_20, and the three VIX-lag × RV20 products.",
+      "definitions": [
+        {
+          "formula": "source_log_return at strict-prior source-native lag 1",
+          "id": "vix_log_return_lag_1"
+        },
+        {
+          "formula": "source_log_return at strict-prior source-native lag 2",
+          "id": "vix_log_return_lag_2"
+        },
+        {
+          "formula": "source_log_return at strict-prior source-native lag 3",
+          "id": "vix_log_return_lag_3"
+        },
+        {
+          "formula": "sqrt(sum(log_return_1^2, trailing 20))",
+          "id": "realized_volatility_20"
+        },
+        {
+          "formula": "vix_log_return_lag_1 * realized_volatility_20",
+          "id": "evo_g1_interaction_product_3e5abbabeb46"
+        },
+        {
+          "formula": "vix_log_return_lag_2 * realized_volatility_20",
+          "id": "evo_g1_interaction_product_a479a4a475ae"
+        },
+        {
+          "formula": "vix_log_return_lag_3 * realized_volatility_20",
+          "id": "evo_g1_interaction_product_44d9159d2695"
+        }
+      ],
+      "id": "cross_source_vix_macro_cot_and_interactions",
+      "outcome": "Phase13 found 10 candidate source pairs and zero eligible comparisons. Phase14.1 passed 0/54 development gates and selected zero features under assumed daily alignment.",
+      "phases": [
+        "13",
+        "14.1"
+      ],
+      "references": [
+        "docs/CODEX_QUANT_PHASE13_VERIFIED_DATA_FOUNDATION_GOAL.md",
+        "docs/CODEX_QUANT_PHASE14_1_MULTI_SOURCE_EVOLUTION_GOAL.md",
+        "reports/figures/2026-11-06_14-15-11_xauusd_phase13_data_foundation/manifest.json",
+        "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/feature_catalog.json",
+        "reports/figures/2026-11-06_15-18-49_xauusd_phase14_1_multisource_exploratory/run_summary.json",
+        "EDA/Final_Report/Phase18_CoJump_Feature_Research.md"
+      ],
+      "stop_reason": "No verified common availability clock; session/source publication and release/vintage clocks unavailable; date prior and maximum-age rules were assumptions, not PIT evidence.",
+      "target": [
+        "XAUUSD forward return and volatility targets, h=1/5/20"
+      ]
+    },
+    {
+      "definitions": [
+        {
+          "formula": "sum(r_i^2 for r_i<0, i=t-19..t) / sum(r_i^2, i=t-19..t)",
+          "id": "downside_share20"
+        },
+        {
+          "formula": "log_rv5 and log_rv20",
+          "id": "base_features"
+        }
+      ],
+      "id": "downside_share_risk_state_classification",
+      "outcome": "Augmented logistic Brier gain vs base=0.000616; 95% moving-block interval [-0.000890,0.002064] crossed zero, Holm-adjusted p=1.0; gains in only 2/3 folds. No feature selected.",
+      "phases": [
+        "15 risk-state cycle"
+      ],
+      "provenance_caveat": "Saved protocol names local input src/quant/data/raw/XAUUSD_raw.csv (SHA 6def59d1…); do not imply PostgreSQL-only provenance for this historical experiment. Classed UNVERIFIED_EXPLORATORY_REAL.",
+      "references": [
+        "reports/figures/2026-11-06_15-52-49_phase15_risk_state/protocol.json",
+        "reports/figures/2026-11-06_15-52-49_phase15_risk_state/feature_lineage.json",
+        "reports/figures/2026-11-06_15-52-49_phase15_risk_state/run_summary.json",
+        "reports/figures/2026-11-06_15-52-49_phase15_risk_state/experiment_ledger.json",
+        "EDA/Final_Report/Phase16_Research_Synthesis.md (risk-state summary)"
+      ],
+      "stop_reason": "No reliable improvement under nested chronological validation. It is a binary next-five-risk target, separate from continuous return/variance targets.",
+      "target": [
+        "binary elevated future risk: 1[future_RV5_t > q_t], where future_RV5=sqrt(sum(r[t+1]..r[t+5] squared)), q_t=75th percentile of trailing 252 past-only RV5 endpoints"
+      ]
+    },
+    {
+      "baseline_models": [
+        "training mean variance",
+        "training median variance",
+        "last-observation persistence",
+        "rolling-20 variance",
+        "fixed EWMA(0.94)",
+        "training-only GARCH(1,1)",
+        "fixed-panel Ridge",
+        "daily HAR-style Ridge"
+      ],
+      "definitions": {
+        "fixed_panel": {
+          "abs_return": "abs(r[t])",
+          "ewma_variance_094": "EWMA(r[i]^2, lambda=.94), initialized at first finite r^2 and updated through i=t",
+          "garman_klass_variance": "0.5*log(H[t]/L[t])^2-(2*log(2)-1)*log(C[t]/O[t])^2",
+          "log_body": "log(C[t]/O[t])",
+          "log_gap": "log(O[t]/C[t-1])",
+          "log_range": "log(H[t]/L[t])",
+          "parkinson_variance": "log(H[t]/L[t])^2/(4*log(2))",
+          "realized_variance_20": "mean(r[t-19:t]^2)",
+          "realized_variance_5": "mean(r[t-4:t]^2)",
+          "rogers_satchell_variance": "log(H[t]/C[t])*log(H[t]/O[t])+log(L[t]/C[t])*log(L[t]/O[t])",
+          "squared_return": "r[t]^2",
+          "volatility_of_variance_20": "population_std(r[t-19:t]^2)"
+        },
+        "har_panel": {
+          "daily_variance_1": "r[t]^2",
+          "daily_variance_mean_20": "mean(r[t-19:t]^2)",
+          "daily_variance_mean_5": "mean(r[t-4:t]^2)"
+        },
+        "preprocessing": "training-fold-only median imputation and standardization",
+        "shared_max_source_index": "origin_index t",
+        "source": "real XAUUSD warehouse OHLC/close rows",
+        "synthetic_empirical_rows": 0
+      },
+      "id": "continuous_variance_estimators_and_har_panel",
+      "outcome": "Phase15.1: among classical baselines, EWMA(.94) lowest pooled QLIKE each horizon. Phase15.2 fixed 12-feature Ridge worse than EWMA, with information cutoff mismatch (Ridge features through t−1, EWMA through t). Phase15.3 repaired the common cutoff; seven matched configs, 5,322 OOS fold-horizon forecasts; EWMA pooled-best at h=1/5/20, while some familywise paired intervals cross zero. No individual feature selected; Phase15.3 was a fixed-panel model comparison.",
+      "phases": [
+        "15.1",
+        "15.2",
+        "15.3"
+      ],
+      "references": [
+        "reports/figures/2026-11-07_00-33-40_xauusd_phase15_1_daily_volatility/feature_catalog.json",
+        "reports/figures/2026-11-07_01-08-42_xauusd_phase15_2_ridge_variance/frozen_protocol.json",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/protocol.json",
+        "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/feature_catalog.json",
+        "EDA/Final_Report/Phase16_Research_Synthesis.md (Phase15.1-15.3 tables and fair-cutoff discussion)"
+      ],
+      "stop_reason": "EWMA advantage is development evidence, not universal superiority; no independent sample/PIT; unequal horizon scales; no new feature search justified.",
+      "target": [
+        "cumulative forward realized variance y[t,h]=sum(r[t+j]^2,j=1..h), h=1/5/20; Phase15.2 Ridge response log(y+epsilon), QLIKE scored on positive variance scale"
+      ]
+    },
+    {
+      "definitions": [
+        {
+          "formula": "max(-g_t,0)^2",
+          "generation": 1,
+          "id": "downside_gap_sq"
+        },
+        {
+          "formula": "max(-g_t,0)*q_t",
+          "generation": 1,
+          "id": "downside_gap_range"
+        },
+        {
+          "formula": "max(-b_t,0)*q_t",
+          "generation": 1,
+          "id": "downside_body_range"
+        },
+        {
+          "formula": "mean(downside_gap_sq[t-4:t])",
+          "generation": 2,
+          "id": "downside_gap_sq_mean5"
+        },
+        {
+          "formula": "mean(downside_gap_range[t-4:t])",
+          "generation": 2,
+          "id": "downside_gap_range_mean5"
+        },
+        {
+          "formula": "mean(downside_body_range[t-4:t])",
+          "generation": 2,
+          "id": "downside_body_range_mean5"
+        },
+        {
+          "formula": "sum(downside_gap_sq[t-4:t])/(sum(r^2[t-4:t])+epsilon)",
+          "generation": 3,
+          "id": "downside_gap_sq_share5"
+        },
+        {
+          "formula": "sum(downside_gap_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+          "generation": 3,
+          "id": "downside_gap_range_share5"
+        },
+        {
+          "formula": "sum(downside_body_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+          "generation": 3,
+          "id": "downside_body_range_share5"
+        }
+      ],
+      "id": "downside_gap_and_body_range_interactions",
+      "outcome": "Nine definitions existed in a capped 3-generation catalog; Phase19.3 evaluated only the three G1 families on the 2,076-row frozen XAU snapshot. Across 54 G1 identities: 30 comparable, 24 non-comparable due constant candidate/parent vectors, 0 selected. Of 30 comparable, none met the full continuation conjunction; mean-Qlike screens and familywise upper bounds failed. G2/G3, candidate outer scoring were not run. Phase19.6 attributes 24 non-comparable cases to constant vectors, not missingness/alignment.",
+      "phases": [
+        "19.2",
+        "19.3",
+        "19.4",
+        "19.5",
+        "19.6"
+      ],
+      "references": [
+        "reports/figures/2026-11-08_12-59-14_phase19_2_evolution/feature_catalog.json",
+        "reports/figures/2026-11-08_13-32-04_xauusd_phase19_3_real/protocol.json",
+        "reports/figures/2026-11-08_14-10-51_xauusd_phase19_4_redundancy_audit/protocol.json",
+        "reports/figures/2026-11-08_15-38-55_xauusd_phase19_5_gate_replay/protocol.json",
+        "reports/figures/2026-11-08_16-01-49_xauusd_phase19_6_failure_attribution/protocol.json",
+        "EDA/Final_Report/Phase19_2_Feature_Model_Evolution.md",
+        "EDA/Final_Report/Phase19_3_Real_Data_Feature_Evolution.md",
+        "EDA/Final_Report/Phase19_4_Feature_Redundancy_Audit.md",
+        "EDA/Final_Report/Phase19_5_Gate_Repair_Replay.md",
+        "EDA/Final_Report/Phase19_6_Failure_Attribution.md"
+      ],
+      "stop_reason": "Frozen selection gate failed; no threshold relaxation or continuation authorized. Preserve result as negative development diagnostics, not proof no gap effect exists.",
+      "targets": [
+        "cumulative forward realized variance, h=1/5/20"
+      ]
+    },
+    {
+      "definitions": [],
+      "id": "intraday_price_volatility_cojump",
+      "outcome": "Distinct hypothesis conceptually, but stopped before formula/protocol/empirical scoring because the warehouse is date grain, has no intraday event table, and no GVZ stream; interval/synchronization metadata are absent.",
+      "phases": [
+        "18"
+      ],
+      "references": [
+        "EDA/Final_Report/Phase18_CoJump_Feature_Research.md",
+        "reports/figures/2026-11-07_11-41-59_phase18_intraday_cojump/warehouse_schema_metadata.json",
+        "reports/figures/2026-11-07_11-41-59_phase18_intraday_cojump/warehouse_lineage_summary.json",
+        "reports/figures/2026-11-07_11-41-59_phase18_intraday_cojump/source_gate.json"
+      ],
+      "stop_reason": "Infeasible with current warehouse granularity and source timing; no result about predictive value.",
+      "target": [
+        "synchronized intraday event/co-jump target was not frozen or computed"
+      ]
+    }
+  ],
+  "future_candidates_not_yet_supported": [
+    {
+      "baseline": "asset-specific training mean, rolling variance and EWMA; do not transfer XAU EWMA ranking by assumption",
+      "classification": "asset-specific target candidate, not a new validated mechanism",
+      "data_requirements": [
+        "verified source/instrument/session semantics",
+        "observed data quality including unresolved event policy",
+        "clear forecast origin and label maturity",
+        "novelty/access history distinct from XAU development",
+        "effective sample/fold power evaluation"
+      ],
+      "falsification": "no incremental score over prespecified baselines across purged folds, unstable effects, or finding disappears under a prospectively justified data-quality sensitivity",
+      "id": "silver_native_variance",
+      "mechanism_to_specify": "Silver may have distinct market volatility dynamics, but current evidence does not isolate a structural mechanism; the 2026-01-29 extreme return is unresolved source-quality evidence, not a predictive hypothesis.",
+      "reason_not_protocol_ready": "Phase22 target feasibility was row-count/design-only; no target/fold feasibility or independent rationale was established.",
+      "target": "cumulative future squared close-log returns h=1/5/20, only after event-quality policy and native-session target contract are frozen"
+    },
+    {
+      "baseline": "equity-specific mean/rolling/EWMA fixed before fitting; no transfer of XAU rankings",
+      "classification": "asset-specific target candidate, not a new validated mechanism",
+      "data_requirements": [
+        "verified source/provider instrument and interval",
+        "exchange session/close/availability evidence",
+        "native-session gap/maturity policy",
+        "target/fold feasibility and access history"
+      ],
+      "falsification": "no improvement over frozen own-series baselines, insufficient purged fold support, or result fragile to session/calendar contract",
+      "id": "sp500_native_variance",
+      "mechanism_to_specify": "Equity-index variance follows a distinct venue calendar and market structure; no cross-asset feature mechanism is asserted.",
+      "reason_not_protocol_ready": "No asset-specific label/effective-sample analysis was completed; date-only source intervals unknown.",
+      "target": "cumulative future squared close-log returns h=1/5/20"
+    },
+    {
+      "baseline": "not specified because source feasibility gate failed",
+      "classification": "genuinely distinct concept but infeasible in current warehouse",
+      "data_requirements": [
+        "intraday synchronized asset and volatility stream",
+        "verified event and session clocks",
+        "sufficient continuous coverage",
+        "source lineage and governance"
+      ],
+      "falsification": "not reached",
+      "id": "intraday_coupling",
+      "mechanism_to_specify": "synchronized intraday price/volatility co-jump behavior",
+      "reason_not_protocol_ready": "Current warehouse is date-grain and contains no GVZ/intraday event table; Phase18 stopped before feature protocol.",
+      "target": "intraday event/co-jump definition would need a separate frozen design"
+    }
+  ],
+  "genuinely_distinct_hypotheses": [],
+  "later_phase_context": [
+    {
+      "finding": "No sufficiently distinct XAUUSD hypothesis remained on repeatedly inspected history; no model fit/search.",
+      "phase": "20",
+      "reference": "EDA/Final_Report/Phase20_Research_Reset.md",
+      "status": "STOP_NO_NEW_EVIDENCE"
+    },
+    {
+      "finding": "Forecast logging only; three XAUUSD EWMA(.94) forecasts at origin 2026-11-05 remain pending. No feature family or model comparison added.",
+      "phase": "21",
+      "reference": "EDA/Final_Report/Phase21_Forward_Forecast_Ledger.md",
+      "status": "FORWARD_LEDGER_READY_PENDING_NEW_OBSERVATIONS"
+    },
+    {
+      "finding": "Descriptive multi-asset EDA; silver own-variance and S&P variance were candidates for later review only. No new model fit/protocol. No date proves untouched due lack of access log.",
+      "phase": "22",
+      "reference": "reports/figures/2026-11-08_19-31-48_phase22_multi_asset/hypothesis_novelty_review.json",
+      "status": "STOP_NO_NEW_EVIDENCE"
+    }
+  ],
+  "limitations": [
+    "This is a documentary synthesis; no PostgreSQL observations accessed and no empirical metrics recomputed.",
+    "Row counts and asset reassignment alone do not establish novelty or power.",
+    "Historical procedures and data-source paths differ; do not pool scores across targets, units, cutoffs or folds.",
+    "No claim of verified PIT, independent predictive performance or trading usefulness."
+  ],
+  "sample_segments": [
+    {
+      "range": "2016-11-06..2024-11-19",
+      "rows": 2076,
+      "segment": "Phase15.3 / Phase19.3-19.6 canonical window",
+      "status": "reused adaptive development; frozen snapshot hash verified"
+    },
+    {
+      "range": "through 2026-11-04; exact full first date / access ledger unresolved",
+      "rows_reported": 2581,
+      "segment": "Earlier documented XAUUSD exploratory history",
+      "status": "Phase17 says later dates already within earlier explored history; do not treat as untouched"
+    },
+    {
+      "range": "through 2026-11-05",
+      "segment": "Current warehouse maximum date",
+      "status": "aggregate inventory only; no access history or untouched status; too small/unverified to establish independent sample"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "scope": "Deduplicate feature families, targets, transformations and stopping outcomes from Phases 9–20; preserve provenance and adaptive-sample caveats. Phases21–22 are included as history context, not as new feature experiments.",
+  "source_history_index": "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/research_history_index.json",
+  "target_transformations": [
+    {
+      "formula": "log(C[t+h]/C[t]) or the phase-specific forward close-to-close return definition",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "id": "forward_log_return",
+      "outcome": "No stable selected feature; individual phases use different folds, scopes and metrics, not comparable as one score.",
+      "phases": [
+        "9",
+        "10",
+        "11",
+        "12",
+        "14.1"
+      ]
+    },
+    {
+      "formula": "sqrt(sum(r[t+j]^2,j=1..h))",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "id": "forward_realized_volatility",
+      "outcome": "No selected OHLC-body/range feature; body inconclusive, longer Parkinson horizons rejected for redundancy.",
+      "phases": [
+        "12"
+      ]
+    },
+    {
+      "formula": "sum(r[t+j]^2,j=1..h)",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "id": "forward_cumulative_realized_variance",
+      "outcome": "Continuous positive variance target, QLIKE in Phase15; fixed EWMA pooled-best in matched Phase15.3 comparison; downside-interaction G1 did not pass continuation.",
+      "phases": [
+        "15.1",
+        "15.2",
+        "15.3",
+        "19.2-19.6"
+      ]
+    },
+    {
+      "formula": "1[future_RV5_t > q_t], with q_t based on past-only rolling 252 RV5 endpoints",
+      "horizons": [
+        5
+      ],
+      "id": "future_high_risk_state",
+      "outcome": "Downside_share20 gave inconclusive Brier increment; no feature selected.",
+      "phases": [
+        "15 risk-state cycle"
+      ]
+    }
+  ]
+}

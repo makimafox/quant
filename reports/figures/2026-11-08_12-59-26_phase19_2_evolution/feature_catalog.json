@@ -1,0 +1,142 @@
+{
+  "candidate_definitions": [
+    {
+      "failure_modes": [
+        "high redundancy with squared return or gap",
+        "date label may not match the completed-bar information time"
+      ],
+      "feature_id": "downside_gap_sq",
+      "formula": "max(-g_t,0)^2",
+      "generation": 1,
+      "hypothesis": "A negative overnight gap may add variance information beyond signed gap and total daily range.",
+      "lookback": 0,
+      "parents": [
+        "log_gap"
+      ]
+    },
+    {
+      "failure_modes": [
+        "interaction may be redundant with component features",
+        "gap and range source semantics are unauthenticated"
+      ],
+      "feature_id": "downside_gap_range",
+      "formula": "max(-g_t,0)*q_t",
+      "generation": 1,
+      "hypothesis": "A downside gap followed by a wide daily range may signal unresolved price discovery and higher forward variance.",
+      "lookback": 0,
+      "parents": [
+        "log_gap",
+        "log_range"
+      ]
+    },
+    {
+      "failure_modes": [
+        "daily OHLC does not identify intraday path",
+        "interaction may be redundant with body/range"
+      ],
+      "feature_id": "downside_body_range",
+      "formula": "max(-b_t,0)*q_t",
+      "generation": 1,
+      "hypothesis": "A bearish close-to-open body on a wide-range day may proxy asymmetric intraday repricing.",
+      "lookback": 0,
+      "parents": [
+        "log_body",
+        "log_range"
+      ]
+    },
+    {
+      "failure_modes": [
+        "overlap with trailing realized variance",
+        "short-window estimates are noisy"
+      ],
+      "feature_id": "downside_gap_sq_mean5",
+      "formula": "mean(downside_gap_sq[t-4:t])",
+      "generation": 2,
+      "hypothesis": "A short cluster of downside gaps may be more informative than one isolated gap.",
+      "lookback": 4,
+      "parents": [
+        "downside_gap_sq"
+      ]
+    },
+    {
+      "failure_modes": [
+        "high overlap with trailing range volatility",
+        "bar timing remains unauthenticated"
+      ],
+      "feature_id": "downside_gap_range_mean5",
+      "formula": "mean(downside_gap_range[t-4:t])",
+      "generation": 2,
+      "hypothesis": "Repeated downside-gap/wide-range observations may indicate persistent repricing risk.",
+      "lookback": 4,
+      "parents": [
+        "downside_gap_range"
+      ]
+    },
+    {
+      "failure_modes": [
+        "potential overlap with downside-share and realized-variance research",
+        "small samples after warmup"
+      ],
+      "feature_id": "downside_body_range_mean5",
+      "formula": "mean(downside_body_range[t-4:t])",
+      "generation": 2,
+      "hypothesis": "Repeated bearish wide-range bars may capture short-run downside asymmetry.",
+      "lookback": 4,
+      "parents": [
+        "downside_body_range"
+      ]
+    },
+    {
+      "failure_modes": [
+        "ratio instability at small denominators",
+        "partial overlap with prior downside-share study"
+      ],
+      "feature_id": "downside_gap_sq_share5",
+      "formula": "sum(downside_gap_sq[t-4:t])/(sum(r^2[t-4:t])+epsilon)",
+      "generation": 3,
+      "hypothesis": "The share of recent close-to-close variance associated with downside gaps may distinguish gap-led risk from total volatility.",
+      "lookback": 4,
+      "parents": [
+        "downside_gap_sq",
+        "squared_return"
+      ]
+    },
+    {
+      "failure_modes": [
+        "ratio instability",
+        "redundancy with existing range estimators"
+      ],
+      "feature_id": "downside_gap_range_share5",
+      "formula": "sum(downside_gap_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "generation": 3,
+      "hypothesis": "Normalize gap/range interaction by recent total range energy to measure composition rather than scale.",
+      "lookback": 4,
+      "parents": [
+        "downside_gap_range",
+        "log_range"
+      ]
+    },
+    {
+      "failure_modes": [
+        "ratio instability",
+        "daily bars do not reveal intraday ordering"
+      ],
+      "feature_id": "downside_body_range_share5",
+      "formula": "sum(downside_body_range[t-4:t])/(sum(q^2[t-4:t])+epsilon)",
+      "generation": 3,
+      "hypothesis": "Normalize bearish-body/range interaction by recent range energy to isolate directional composition.",
+      "lookback": 4,
+      "parents": [
+        "downside_body_range",
+        "log_range"
+      ]
+    }
+  ],
+  "parent_features": [
+    "log_gap",
+    "log_body",
+    "log_range",
+    "squared_return",
+    "realized_variance_5"
+  ]
+}

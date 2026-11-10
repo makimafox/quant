@@ -1,0 +1,31 @@
+{
+  "gate": "A",
+  "status": "GATE_A_PASS",
+  "condition": "Gate B exact source schema, labels, ordered keys and ordered close digest must match before any feature/target construction or fit.",
+  "protocol_bundle_digest_sha256": "06dc10aebe616b05de107130da9c3ded46e11d79f76598d958cc1adf1c4f38d2",
+  "protocol_lock_sha256": "7771f22463c1f0d4758ae62365ba3254f4cb624c8e3e9c156ea9f21aeed06903",
+  "independent_reviews": [
+    "p33_gate_a_protocol: PASS, hashes and protocol completeness; source revalidation still required",
+    "p33_fold_review: PASS static fold/time contract; empirical membership remains Gate C",
+    "p33_stats_review: PASS after reconciliation with Gate F bootstrap reproducibility clause"
+  ],
+  "manifest_results": [
+    {
+      "manifest": "reports/figures/2026-11-09_15-36-00_phase32_dxy_offline_readiness/protocol_bundle_manifest.json",
+      "entries": 22,
+      "bad_entries": [],
+      "result": "PASS"
+    },
+    {
+      "manifest": "reports/figures/2026-11-09_15-36-00_phase32_dxy_offline_readiness/deliverable_manifest.json",
+      "entries": 24,
+      "bad_entries": [],
+      "result": "PASS"
+    }
+  ],
+  "discrepancies": {
+    "frozen_contract_path_typo": "model_comparison_contract.json names quant.eda.offline_volatility_training and source_code.training src/quant/eda/offline_volatility_training.py; that module path does not exist. The contract source hash map pins src/quant/models/offline_volatility_training.py (SHA-256 91073fd32194d48ebf884fc0d74e9c2ddd6759ce0f9e77926321cd24ec440797), which contains select_and_fit_outer_fold. This content-hash mapping resolves the reference without changing method or frozen artifacts.",
+    "bootstrap_detail": "Phase32 freezes method, block formula, draws, generator, seed and quantile. It does not freeze RNG stream allocation/order or explicit quantile interpolation. Gate F will report exact bootstrap replay limits and will not claim exact replicates unless independently established. No Phase28.2 bootstrap implementation will be authority."
+  },
+  "empirical_actions_taken": false
+}

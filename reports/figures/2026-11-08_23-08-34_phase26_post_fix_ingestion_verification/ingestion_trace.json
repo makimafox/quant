@@ -1,0 +1,157 @@
+{
+  "audit_passes": [
+    {
+      "actual_observation": "Latest run ended 2026-11-07T23:12:31Z before source-file modifications on Nov 8 evening Bangkok; next run is 2026-11-08T23:00Z and future at check.",
+      "decision": "NO_POST_FIX_BATCH_EVIDENCE",
+      "expected_disconfirming_observation": "An Airflow run starting after the modified cleaner timestamp, paired with later raw mtime and newer warehouse native date.",
+      "hypothesis": "A scheduled run after the Phase25 source edits may already have propagated new observations.",
+      "pass": "0_baseline"
+    },
+    {
+      "actual_observation": "Each raw yfinance feed has Nov6; cleaned and warehouse stop Nov5; OHLC matches on shared rows and no duplicates. XAU/XAG raw, clean and warehouse end Nov5.",
+      "decision": "PRE_FIX_COMMON_CUTOFF_STILL_VISIBLE_IN_OUTPUTS; replayed rows are not new acquisitions",
+      "expected_disconfirming_observation": "All three source-window raw date sets match clean and warehouse sets through the raw max date.",
+      "hypothesis": "The three known raw Nov6 yfinance rows might already exist in cleaned and PostgreSQL data.",
+      "pass": "1_per_symbol_reconciliation"
+    },
+    {
+      "actual_observation": "All five feeds have unknown timing/calendar; ingested_at is fetcher time; no DB commit, source availability, revision-vintage or access history. Sunday is not an expected US exchange session; metal session expectation unauthenticated.",
+      "decision": "CLOCKS_UNVERIFIED; NO_ON_TIME_PIT_CLAIM",
+      "expected_disconfirming_observation": "Authenticated source completion, provider publication, timezone, session calendar, commit and access-history clocks exist in code/schema/logs.",
+      "hypothesis": "Observed date/ingested_at labels may be sufficient to prove completed-bar availability and current session expectations.",
+      "pass": "2_clock_and_calendar_followup"
+    }
+  ],
+  "checked_at_asia_bangkok": "2026-11-08T23:08:34.097750+07:00",
+  "checked_at_utc": "2026-11-08T16:08:34.097750+00:00",
+  "checked_git_head": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+  "code_under_test": {
+    "clean_policy_version": "observation_date_eda_v8_source_windows_request_echoes",
+    "execution_linked_to_latest_run": false,
+    "path": "src/quant/data/pipeline/clean_pipeline.py",
+    "reason": "latest successful scheduled run ended before the Phase25 modified code timestamps; no later run is present",
+    "sha256": "c361f8d36527d954e72fd7f8c4b762e0df8c64fe74659f30a412a290e0b42ce6"
+  },
+  "final_post_test_confirmation": {
+    "checked_at_utc": "2026-11-08T16:21:30Z",
+    "latest_scheduled_run_id": "scheduled__2026-11-07T23:00:00+00:00",
+    "latest_scheduled_state": "success",
+    "next_scheduled_run_after_utc": "2026-11-08T23:00:00+00:00",
+    "no_dag_triggered": true,
+    "post_fix_run_present": false
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Per-symbol cleaner repair has not propagated through a post-fix production batch.",
+      "status": "CONFIRMED_NO_POSTFIX_BATCH_EVIDENCE",
+      "support": "Latest success predates Phase25 source edits; local raw mtimes from that run; cleaned/warehouse dates remain Nov5 for all feeds."
+    },
+    {
+      "id": "H2",
+      "statement": "Three yfinance Nov6 source rows are currently present in local raw data but absent from cleaned output and PostgreSQL due the prior shared gold cutoff.",
+      "status": "CONFIRMED",
+      "support": "Per-symbol reconciliation shows Nov6 missing from clean/PG for ^GSPC,^VIX,DX-Y.NYB; source-specific replay from Phase25 showed +3 rows."
+    },
+    {
+      "id": "H3",
+      "statement": "No post-fix acquisition/warehouse lineage can be shown because next scheduled run is not yet due.",
+      "status": "CONFIRMED_CURRENT_STATE",
+      "support": "DAG next run time is future relative to audit; run list latest is prior success."
+    }
+  ],
+  "latest_run_task_logs": {
+    "clean_data": {
+      "contains_success": true,
+      "path": "logs/dag_id=quant_data_pipeline/run_id=scheduled__2026-11-07T23:00:00+00:00/task_id=clean_data/attempt=1.log",
+      "relevant_lines": [
+        "{\"timestamp\":\"2026-11-07T23:12:18.525153Z\",\"level\":\"info\",\"event\":\"market_prices: 12,706 rows, 0 null cells\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}"
+      ],
+      "sha256": "c5b7b1cd9bc99f7917f98f93c616f01fc5571202ed3634197ffc2268f6c037c5"
+    },
+    "ingest_raw": {
+      "contains_success": true,
+      "path": "logs/dag_id=quant_data_pipeline/run_id=scheduled__2026-11-07T23:00:00+00:00/task_id=ingest_raw/attempt=1.log",
+      "relevant_lines": [
+        "{\"timestamp\":\"2026-11-07T23:12:15.422745Z\",\"level\":\"info\",\"event\":\"[1/9] Fetching XAUUSD (Spot Gold Price (Target)) via tradingview...\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.422775Z\",\"level\":\"info\",\"event\":\"-> Success (attempt 1): 5,000 rows (2007-07-17 to 2026-11-05) [1026.3 KB in 0.71s]\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.422849Z\",\"level\":\"info\",\"event\":\"[2/9] Fetching XAGUSD (Spot Silver Price (Peer)) via tradingview...\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.422878Z\",\"level\":\"info\",\"event\":\"-> Success (attempt 1): 5,000 rows (2007-07-17 to 2026-11-05) [1015.6 KB in 0.61s]\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.422927Z\",\"level\":\"info\",\"event\":\"[3/9] Fetching ^GSPC (S&P 500 Index) via yfinance...\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.422959Z\",\"level\":\"info\",\"event\":\"-> Success (attempt 1): 24,831 rows (1927-12-30 to 2026-11-06) [5218.4 KB in 0.92s]\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.423006Z\",\"level\":\"info\",\"event\":\"[4/9] Fetching ^VIX (CBOE Volatility Index (VIX)) via yfinance...\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.423031Z\",\"level\":\"info\",\"event\":\"-> Success (attempt 1): 9,283 rows (1990-01-02 to 2026-11-06) [1909.5 KB in 0.31s]\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.423078Z\",\"level\":\"info\",\"event\":\"[5/9] Fetching DX-Y.NYB (U.S. Dollar Index) via yfinance...\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.423101Z\",\"level\":\"info\",\"event\":\"-> Success (attempt 1): 14,181 rows (1971-01-04 to 2026-11-06) [2941.9 KB in 0.41s]\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.423202Z\",\"level\":\"info\",\"event\":\"[6/9] Fetching DFII10 (10-Year Real Yield (TIPS)) via fred...\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.423232Z\",\"level\":\"info\",\"event\":\"-> Success (attempt 1): 6,221 rows (2003-01-02 to 2026-11-05) [370.0 KB in 0.52s]\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.423287Z\",\"level\":\"info\",\"event\":\"[7/9] Fetching DFF (Federal Funds Effective Rate) via fred...\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.423357Z\",\"level\":\"info\",\"event\":\"-> Success (attempt 1): 26,426 rows (1954-07-01 to 2026-11-05) [1493.1 KB in 0.58s]\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.423441Z\",\"level\":\"info\",\"event\":\"[8/9] Fetching CPIAUCSL (Consumer Price Index (CPI)) via fred...\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.423475Z\",\"level\":\"info\",\"event\":\"-> Success (attempt 1): 957 rows (1947-01-01 to 2026-09-01) [60.1 KB in 0.47s]\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.423553Z\",\"level\":\"info\",\"event\":\"[9/9] Fetching GOLD_COT (Gold COT Positioning & Open Interest) via cftc...\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:15.423596Z\",\"level\":\"info\",\"event\":\"-> Success (attempt 1): 618 rows (2015-01-06 to 2026-11-03) [97.9 KB in 7.50s]\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}"
+      ],
+      "sha256": "f53ef0bff7b3f516ba0994211150815f26be81e3572cd90af973dcbc86d7bbda"
+    },
+    "load_warehouse": {
+      "contains_success": true,
+      "path": "logs/dag_id=quant_data_pipeline/run_id=scheduled__2026-11-07T23:00:00+00:00/task_id=load_warehouse/attempt=1.log",
+      "relevant_lines": [
+        "{\"timestamp\":\"2026-11-07T23:12:30.655353Z\",\"level\":\"info\",\"event\":\"[Warehouse] market_prices: 12,706 rows, 0 null cells\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}",
+        "{\"timestamp\":\"2026-11-07T23:12:30.655470Z\",\"level\":\"info\",\"event\":\"[Warehouse] Four active tables published in one transaction.\",\"logger\":\"airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook\",\"filename\":\"subprocess.py\",\"lineno\":106}"
+      ],
+      "sha256": "53248c5c011261956ef4824c0aac2cc1d7125e409629611bc3faa16ead38b512"
+    }
+  },
+  "root_cause_replay_reference": "reports/figures/2026-11-08_22-53-28_phase25_ingestion_freshness/cleaner_replay.json",
+  "scheduler": {
+    "dag_details_command": "docker compose exec -T airflow-scheduler airflow dags details quant_data_pipeline -o json",
+    "dag_id": "quant_data_pipeline",
+    "is_paused": "False",
+    "last_parsed_time": "2026-11-08 16:08:26.752131+00:00",
+    "latest_run": {
+      "dag_id": "quant_data_pipeline",
+      "end_date": "2026-11-07T23:12:31.310666+00:00",
+      "logical_date": "2026-11-07T23:00:00+00:00",
+      "run_after": "2026-11-07T23:00:00+00:00",
+      "run_id": "scheduled__2026-11-07T23:00:00+00:00",
+      "start_date": "2026-11-07T23:11:59.252874+00:00",
+      "state": "success"
+    },
+    "max_active_runs": "1",
+    "next_dagrun_run_after_utc": "2026-11-08 23:00:00+00:00",
+    "no_trigger_or_schedule_mutation": true,
+    "recent_runs": [
+      {
+        "dag_id": "quant_data_pipeline",
+        "end_date": "2026-11-07T23:12:31.310666+00:00",
+        "logical_date": "2026-11-07T23:00:00+00:00",
+        "run_after": "2026-11-07T23:00:00+00:00",
+        "run_id": "scheduled__2026-11-07T23:00:00+00:00",
+        "start_date": "2026-11-07T23:11:59.252874+00:00",
+        "state": "success"
+      },
+      {
+        "dag_id": "quant_data_pipeline",
+        "end_date": "2026-11-06T23:13:37.658404+00:00",
+        "logical_date": "2026-11-06T23:00:00+00:00",
+        "run_after": "2026-11-06T23:00:00+00:00",
+        "run_id": "scheduled__2026-11-06T23:00:00+00:00",
+        "start_date": "2026-11-06T23:13:03.482469+00:00",
+        "state": "success"
+      },
+      {
+        "dag_id": "quant_data_pipeline",
+        "end_date": "2026-11-05T23:11:26.085182+00:00",
+        "logical_date": "2026-11-05T23:00:00+00:00",
+        "run_after": "2026-11-05T23:00:00+00:00",
+        "run_id": "scheduled__2026-11-05T23:00:00+00:00",
+        "start_date": "2026-11-05T23:10:57.679523+00:00",
+        "state": "success"
+      }
+    ],
+    "run_list_command": "docker compose exec -T airflow-scheduler airflow dags list-runs quant_data_pipeline --no-backfill -o json",
+    "timetable": "0 6 * * *"
+  }
+}

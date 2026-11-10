@@ -1,0 +1,105 @@
+{
+  "N_distinct_model_input_columns": 4,
+  "N_feature_definitions": 4,
+  "amendment": "A1",
+  "baseline": {
+    "decay": 0.94,
+    "h_step_forecast": "max(h*state_t,1e-12)",
+    "initialization": "first finite squared return",
+    "model": "EWMA"
+  },
+  "candidate": {
+    "alpha_grid": [
+      0.1,
+      1,
+      10
+    ],
+    "forecast_transform": "exponentiate and clip to [1e-12, exp(10)]",
+    "model": "Ridge",
+    "preprocessing": "standardization fitted within each training partition only; no imputation or winsorization",
+    "selection": "independent per horizon using pooled inner-fold QLIKE; smaller alpha exact tie",
+    "target_transform": "log(max(RV,1e-12))"
+  },
+  "common_origin_rule": "Candidate and baseline use the identical origin/target keys on common complete four-feature rows; do not impute, silently drop, or substitute rows.",
+  "continuation": "Continue only if each h has pooled paired mean delta <0 and one-sided Bonferroni upper bound <0. Otherwise stop this candidate.",
+  "execution_budget": {
+    "asset_count": 1,
+    "baseline_count": 1,
+    "candidate_family": "Ridge",
+    "execution_runs": 1,
+    "fallback_cutoffs_or_reruns": false,
+    "feature_search_or_selection": false,
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "model_families": 1,
+    "target_family_count": 1
+  },
+  "fold_contract": "fold_contract.json",
+  "horizons_native_observations": [
+    1,
+    5,
+    20
+  ],
+  "inference": {
+    "bootstrap": "10000 circular moving-block resamples independently within outer folds, seed 2701, block length min(n,max(h,ceil(n^(1/3)))); fold means weighted by matched origin count",
+    "co_primary_horizons": [
+      1,
+      5,
+      20
+    ],
+    "one_sided_upper_percentile": 98.333333,
+    "paired_delta": "Ridge QLIKE minus EWMA QLIKE"
+  },
+  "panel_feature_ids": [
+    "squared_return",
+    "realized_variance_5",
+    "realized_variance_20",
+    "volatility_of_variance_20"
+  ],
+  "phase28_1_prohibitions": [
+    "no target access/construction",
+    "no model fit or tuning",
+    "no QLIKE calculation",
+    "no forecast commitment",
+    "no protected holdout access",
+    "no PostgreSQL writes"
+  ],
+  "protocol_id": "phase28_gspc_variance_offline_v2",
+  "protocol_sha256": "a6bdecf41d55ce99dbeb06a177936fd8c785b846269469743a8179fc53b447ef",
+  "scope": "bounded offline exploratory study only",
+  "score": {
+    "formula": "log(max(f,1e-12))+y/max(f,1e-12)",
+    "name": "QLIKE",
+    "orientation": "lower is better; compare only matched origin/target keys within a horizon"
+  },
+  "source": {
+    "database": "quant_warehouse",
+    "date_key_sha256": "db306fe4d60067d9d00f85968c5cdee9c90dbb904728ad79a90159cd5eb43bf1",
+    "expected_rows": 2513,
+    "ordered_close_digest_contract": "source_fingerprint_contract.json::execution_input_digest_contract",
+    "required_before_any_feature_or_target": true,
+    "row_key": [
+      "symbol",
+      "trade_date"
+    ],
+    "schema_contract": "exact ordered field-by-field tuples in source_fingerprint_contract.json",
+    "symbol": "^GSPC",
+    "table": "public.market_prices"
+  },
+  "status": "FROZEN_PROTOCOL",
+  "stop_conditions": [
+    "source schema/key digest mismatch",
+    "nonpositive or nonfinite close",
+    "duplicate or non-increasing keys",
+    "fewer than 100 common target origins in a required validation block",
+    "nonfinite forecast or QLIKE",
+    "training target interval overlaps a validation target interval across the split boundary"
+  ],
+  "target": "RV[t,h]=sum(j=1..h, (ln(C[t+j]/C[t+j-1]))^2); cumulative unannualized realized variance over next h native rows",
+  "target_interval": "Closed future native-row interval [t+1,t+h]; purge any training label interval intersecting validation label interval at split boundary.",
+  "timing": "assumed after-close at t; historical PIT and bar completion clocks unverified",
+  "warmup_native_returns": 20
+}

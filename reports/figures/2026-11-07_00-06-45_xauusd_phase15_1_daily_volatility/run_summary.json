@@ -1,0 +1,41 @@
+{
+  "artifact_roles": {
+    "experiment_ledger.jsonl": "cumulative prior search registry plus current blocked decision",
+    "fold_metrics.json": "synthetic engineering-only metrics",
+    "fold_predictions.csv": "synthetic out-of-fold baseline predictions",
+    "plots/": "synthetic diagnostics",
+    "source_rights_audit.json or source_rights_gate.json": "reason real data were excluded",
+    "synthetic_input.csv": "generated test fixture"
+  },
+  "baseline_names": [
+    "training_mean_variance",
+    "training_median_variance",
+    "last_daily_variance_persistence",
+    "rolling_daily_variance",
+    "ewma_daily_variance"
+  ],
+  "classification": "SYNTHETIC_TEST_ONLY",
+  "cumulative_experiment_ledger": {
+    "current_status": "BLOCKED_SOURCE_RIGHTS",
+    "phase15_1_real_candidates_scored": 0,
+    "phase15_1_synthetic_baseline_checks": 15,
+    "prior_phase_records": 6,
+    "synthetic_checks_count_as_predictive_hypotheses": false
+  },
+  "horizons_observations": [
+    1,
+    5,
+    20
+  ],
+  "independently_validated": false,
+  "input_sha256": "00d6f8059bd37505ccf58677bb63996e96c2e849655c6e16f95264fd528bdbd5",
+  "protocol_sha256": "0551d342faa890cd1ad0a48b231e4fcd40ee3c45aa1dda2f01d468c89a7a03f0",
+  "real_data_scored": false,
+  "run_id": "2026-11-07_00-06-45_xauusd_phase15_1_daily_volatility",
+  "selected_features": [],
+  "status": "BLOCKED_SOURCE_RIGHTS",
+  "target_definition": "forward sum of squared close-to-close log returns; cumulative and not annualized",
+  "trading_ready": false,
+  "verified_pit": false,
+  "warning": "UNVERIFIED_EXPLORATORY_REAL; NOT INDEPENDENTLY VALIDATED; NOT FOR TRADING. This run contains synthetic engineering checks only."
+}

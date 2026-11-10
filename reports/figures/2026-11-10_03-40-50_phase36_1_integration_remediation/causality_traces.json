@@ -1,0 +1,117 @@
+{
+  "approved_ridge_call_path": [
+    "register content-addressed plan",
+    "freeze + distinct reviewer PASS + distinct approver",
+    "execute_approved_synthetic_ridge validates registered plan digest and current approved state",
+    "validate_synthetic_snapshot checks schema, ordered keys/values, timestamps, availability and source fingerprint",
+    "construct_synthetic_causal_arrays checks feature/target contract, exact outer timestamp boundaries, outer/inner label overlap, fold key digests, purge intervals and unsupported embargo",
+    "transition RUNNING",
+    "fit and QLIKE score validation rows",
+    "write raw fixture, trace, results and canonical run manifest",
+    "transition COMPLETED"
+  ],
+  "classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+  "code_locations": {
+    "causal_builder": "src/quant/eda/experiments/causal.py::construct_synthetic_causal_arrays",
+    "private_fit": "src/quant/eda/experiments/synthetic.py::_fit_fixed_synthetic_ridge",
+    "raw_snapshot_gate": "src/quant/eda/experiments/causal.py::validate_synthetic_snapshot",
+    "runner": "src/quant/eda/experiments/synthetic.py::execute_approved_synthetic_ridge"
+  },
+  "decision": "A1_PASS; A2_PASS_WITH_LIMITATIONS_AT_PUBLIC_API_BOUNDARY",
+  "digest_contracts": {
+    "fold_membership": "synthetic_causal_fold_membership_v1: SHA-256 of fold IDs with ordered raw train/purge/validation keys for outer and inner partitions",
+    "inner_split": "synthetic_causal_inner_split_v1: SHA-256 of horizon, purge count and ordered raw inner keys; optional contract digests are checked when present",
+    "outer_split": "synthetic_causal_outer_split_v1: SHA-256 of exact boundaries, purge/embargo counts and raw outer keys"
+  },
+  "executed_cases": [
+    {
+      "artifact": "e2e_causal_success_final/positive_execution_summary.json",
+      "case": "positive approved run",
+      "ewma_rows": 10,
+      "fit_calls": 1,
+      "paired_deltas": 10,
+      "registry_state": "COMPLETED",
+      "result": "PASS",
+      "ridge_rows": 10,
+      "validation_rows": 10
+    },
+    {
+      "case": "unapproved direct runner call",
+      "fit_calls": 0,
+      "result": "PASS_REJECTED",
+      "score_calls": 0
+    },
+    {
+      "case": "plan changed after approval",
+      "fit_calls": 0,
+      "result": "PASS_REJECTED",
+      "score_calls": 0
+    },
+    {
+      "case": "feature available after timestamp",
+      "fit_calls": 0,
+      "result": "PASS_REJECTED",
+      "score_calls": 0
+    },
+    {
+      "case": "fold timestamp boundary mismatch",
+      "fit_calls": 0,
+      "result": "PASS_REJECTED",
+      "score_calls": 0
+    },
+    {
+      "case": "purge/inner purge/key digest/embargo corruption",
+      "fit_calls": 0,
+      "result": "PASS_REJECTED",
+      "score_calls": 0
+    },
+    {
+      "case": "unapproved supplied-score replay",
+      "result": "PASS_REJECTED",
+      "score_calls": 0
+    },
+    {
+      "case": "duplicate split index",
+      "fit_calls": 0,
+      "result": "PASS_REJECTED",
+      "score_calls": 0
+    },
+    {
+      "case": "out-of-order split index",
+      "fit_calls": 0,
+      "result": "PASS_REJECTED",
+      "score_calls": 0
+    },
+    {
+      "case": "aggregate membership/outer/inner split digest mismatch",
+      "fit_calls": 0,
+      "result": "PASS_REJECTED",
+      "score_calls": 0
+    },
+    {
+      "artifact": "packaged_public_example/summary.json",
+      "case": "packaged public example path",
+      "ewma_rows": 10,
+      "fit_calls": 1,
+      "paired_deltas": 10,
+      "result": "PASS",
+      "ridge_rows": 10,
+      "validation_rows": 10
+    }
+  ],
+  "independent_replay_artifact": "independent_causal_replay.py/json; 10 Ridge/EWMA rows, max absolute error <=1e-12",
+  "limitations": [
+    "Python callers can deliberately import underscored helpers; API boundary is not capability security.",
+    "One-fold adapter rejects nonzero embargo.",
+    "Complete post-run independent review/archive lifecycle and full negative matrix remain incomplete."
+  ],
+  "public_api": {
+    "api_boundary_limit": "Python underscored helpers remain importable by deliberate direct module access; this is not capability security.",
+    "exported_execution_api": "execute_approved_synthetic_ridge only (synthetic.__all__)",
+    "packaged_example": "run_synthetic_example -> register -> review -> approve -> execute_approved_synthetic_ridge; preserved under packaged_public_example/",
+    "private_internal_helpers": [
+      " _fit_synthetic_ridge_fixture",
+      "_replay_synthetic_fixture"
+    ]
+  }
+}

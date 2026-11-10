@@ -1,0 +1,72 @@
+{
+  "date_spacing_summary": {
+    "gap_days_histogram": {
+      "1": 1653,
+      "2": 3,
+      "3": 400,
+      "4": 19
+    },
+    "interpretation": "calendar spacing only; no claim of missing trading session, closure, holiday, or data defect without an authenticated schedule",
+    "interval_count": 2075,
+    "max_gap_days": 4,
+    "median_gap_days": 1.0,
+    "min_gap_days": 1,
+    "p95_gap_days": 3.0,
+    "rows": 2076,
+    "status": "DESCRIPTIVE_ONLY"
+  },
+  "decision": "G1_DIAGNOSTICS_NEGATIVE",
+  "g2_g3_run": false,
+  "git_head": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+  "identity_counts": {
+    "COMPARABLE": 30,
+    "NOT_COMPARABLE": 24,
+    "REDUNDANT": 0,
+    "selected": 0,
+    "total": 54
+  },
+  "inner_loss_recomputations": 30,
+  "limitations": [
+    "Historical PIT and source event/availability clock remain unverified.",
+    "Inner-fold losses are development diagnostics, not outer predictive evidence.",
+    "No independent or untouched forward-sample validation was performed.",
+    "Any plausible economic mechanism is unproven by these diagnostics."
+  ],
+  "new_outer_candidate_scores": 0,
+  "per_origin_rows_persisted": false,
+  "phase19_5_historical_decision_preserved": "FIX_VALIDATED_G1_REPLAY_NEGATIVE",
+  "raw_rows_persisted": false,
+  "repeatability": {
+    "diagnostic_sha256": "8d50e8a2fd46b9108c64f2d308d21700b78b17683ea2eec038a0fbbbb2b9458d",
+    "identical": true,
+    "same_in_memory_snapshot": true
+  },
+  "source_snapshot_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+  "target_alignment_audit": {
+    "horizons": [
+      {
+        "development_origins_checked": 1449,
+        "formula": "sum squared close log-returns t+1..t+h",
+        "horizon": 1,
+        "outer_validation_origins_used": 0,
+        "status": "PASS"
+      },
+      {
+        "development_origins_checked": 1465,
+        "formula": "sum squared close log-returns t+1..t+h",
+        "horizon": 5,
+        "outer_validation_origins_used": 0,
+        "status": "PASS"
+      },
+      {
+        "development_origins_checked": 1487,
+        "formula": "sum squared close log-returns t+1..t+h",
+        "horizon": 20,
+        "outer_validation_origins_used": 0,
+        "status": "PASS"
+      }
+    ],
+    "outer_validation_labels_used": false,
+    "status": "PASS"
+  }
+}

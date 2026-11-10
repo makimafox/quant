@@ -1,0 +1,42 @@
+{
+  "forecast_performed": false,
+  "model": {
+    "daily_observation": "squared close-to-close log return r_i^2 where r_i=ln(C_i/C_{i-1})",
+    "decay_lambda": 0.94,
+    "fit_or_tune": false,
+    "forecast_by_horizon": "f_(t,h)=max(h*v_t, 1e-12), h in {1,5,20}; constant conditional daily variance expectation over next h observed bars",
+    "model_id": "ewma_lambda_0_94",
+    "origin_state": "update through origin t using r_t^2; no observation after t may enter forecast state",
+    "positive_variance_floor": 1e-12,
+    "recursive_update": "v_i=0.94*v_(i-1)+0.06*r_i^2",
+    "state_initialization": "first finite observed r_i^2 in the eligible chronological input history; Phase15.3 Python implementation uses pandas ewm(alpha=0.06, adjust=False, min_periods=1).",
+    "units": "cumulative unannualized squared log returns (variance); no annualization or conversion"
+  },
+  "protocol_id": "quant_phase21_prospective_ewma_forward_v1",
+  "protocol_sha256": "67771908b311bad1a0ab59d7afd1aab1d28517214039ef0fcf51abfff62270dd",
+  "protocol_version": "1.0.0",
+  "source": {
+    "interval": "1d",
+    "last_aggregate_seen_date_from_prior_audit": "2026-11-05",
+    "last_seen_date_is_not_an_authenticated_untouched_holdout": true,
+    "no_external_source_or_file_fallback": true,
+    "owner_authorization": "owner-provided academic research authorization; not independently verified provider evidence",
+    "provider_symbol": "OANDA:XAUUSD",
+    "source_identity_and_historical_pit": "UNVERIFIED",
+    "source_label": "tradingview",
+    "symbol": "XAUUSD",
+    "system": "PostgreSQL",
+    "table": "market_prices",
+    "warehouse_access": "read-only; transaction REPEATABLE READ, READ ONLY"
+  },
+  "source_read_performed": false,
+  "status": "READY_FOR_SOURCE_PREFLIGHT",
+  "unresolved_preflight_requirements": [
+    "Current PostgreSQL must be read at forecast execution to establish current source watermark and determine whether future target rows are already present; this protocol authoring step did not query it.",
+    "Warehouse may lack authenticated bar_completed_at/source-availability evidence. In that case record completion_status=ASSUMED_UNVERIFIED and make no confirmed-completion, PIT, or live-tradability claim.",
+    "PostgreSQL ingested_at, if present, is pipeline-ingestion evidence, not authenticated provider publication/availability time.",
+    "Current date labels and source tags do not authenticate feed identity, session calendar, completion, availability, revisions, or historical PIT.",
+    "Durable forecast-before-target ordering must be enforced by separate CLI operations and verified against database call order.",
+    "A protocol hash and local SQLite hash chain are integrity controls, not external trusted timestamping."
+  ]
+}

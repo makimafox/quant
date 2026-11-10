@@ -1,0 +1,1853 @@
+{
+  "derived_observation_level_eda_tables": [
+    {
+      "columns": [
+        "feature",
+        "scenario",
+        "source_reference_date",
+        "event_clock_proxy_utc",
+        "gold_label",
+        "gold_close_utc",
+        "change",
+        "actual_availability",
+        "provenance_status"
+      ],
+      "coverage": {},
+      "duplicate_key_columns": [],
+      "duplicate_key_rows": null,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "descriptive_only_or_assumption_bound",
+      "format": "csv",
+      "missing_by_column": {
+        "change": 220
+      },
+      "null_cells": 220,
+      "path": "EDA/Audit/Independent_Event_Assignments.csv",
+      "quality_stats": {},
+      "record_class": "derived_observation_table",
+      "rows": 18888,
+      "source_status": "derived_from_local_sources; not an independent feed"
+    },
+    {
+      "columns": [
+        "source_date",
+        "timestamp_utc",
+        "timestamp_new_york",
+        "timestamp_bangkok",
+        "utc_hour",
+        "new_york_hour",
+        "new_york_minute",
+        "source_weekday",
+        "matches_17_new_york",
+        "hypothetical_next_calendar_date",
+        "provenance_status"
+      ],
+      "coverage": {
+        "timestamp_utc": {
+          "maximum": "2026-11-03T22:00:00+00:00",
+          "minimum": "2007-07-15T21:00:00+00:00",
+          "semantics": "UTC timestamp label; bar event/completion meaning unverified"
+        }
+      },
+      "duplicate_key_columns": [],
+      "duplicate_key_rows": null,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "descriptive_only_or_assumption_bound",
+      "format": "csv",
+      "missing_by_column": {},
+      "null_cells": 0,
+      "path": "EDA/Data_Quality/Timestamp_Session_Audit.csv",
+      "quality_stats": {},
+      "record_class": "derived_observation_table",
+      "rows": 5000,
+      "source_status": "derived_from_local_sources; not an independent feed"
+    },
+    {
+      "columns": [
+        "report_date",
+        "reference_endpoint_proxy_utc",
+        "gold_close_utc",
+        "gold_log_return_pct",
+        "report_interval_days",
+        "feature",
+        "x",
+        "carried_forward",
+        "actual_release_utc",
+        "alignment",
+        "provenance_status"
+      ],
+      "coverage": {
+        "report_date": {
+          "maximum": "2026-10-27T00:00:00+00:00",
+          "minimum": "2016-11-08T00:00:00+00:00",
+          "semantics": "COT report reference date, not publication time"
+        }
+      },
+      "duplicate_key_columns": [
+        "report_date"
+      ],
+      "duplicate_key_rows": 1042,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "descriptive_only_or_assumption_bound",
+      "format": "csv",
+      "missing_by_column": {
+        "actual_release_utc": 1042,
+        "gold_log_return_pct": 2,
+        "report_interval_days": 2,
+        "x": 2
+      },
+      "null_cells": 1048,
+      "path": "EDA/Relationships/COT_Native_Weekly_Pairs.csv",
+      "quality_stats": {},
+      "record_class": "derived_observation_table",
+      "rows": 1042,
+      "source_status": "derived_from_local_sources; not an independent feed"
+    },
+    {
+      "columns": [
+        "period",
+        "gold_log_return_pct",
+        "x",
+        "cpi_reference_value",
+        "gold_endpoint_utc",
+        "carried_forward",
+        "alignment",
+        "frequency",
+        "actual_release_utc",
+        "provenance_status"
+      ],
+      "coverage": {},
+      "duplicate_key_columns": [],
+      "duplicate_key_rows": null,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "descriptive_only_or_assumption_bound",
+      "format": "csv",
+      "missing_by_column": {
+        "actual_release_utc": 120,
+        "cpi_reference_value": 3,
+        "gold_log_return_pct": 1,
+        "x": 5
+      },
+      "null_cells": 129,
+      "path": "EDA/Relationships/CPI_Native_Monthly_Pairs.csv",
+      "quality_stats": {},
+      "record_class": "derived_observation_table",
+      "rows": 120,
+      "source_status": "derived_from_local_sources; not an independent feed"
+    },
+    {
+      "columns": [
+        "source_label_date",
+        "gold_close_utc",
+        "gold_log_return_pct",
+        "x",
+        "native_event_count",
+        "missing_constituent_change_count",
+        "first_source_date",
+        "last_source_date",
+        "first_event_clock_proxy_utc",
+        "last_event_clock_proxy_utc",
+        "external_change_start_clock_proxy_utc",
+        "last_proxy_to_gold_close_hours",
+        "carried_forward",
+        "alignment",
+        "feature",
+        "provenance_status"
+      ],
+      "coverage": {},
+      "duplicate_key_columns": [],
+      "duplicate_key_rows": null,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "descriptive_only_or_assumption_bound",
+      "format": "csv",
+      "missing_by_column": {
+        "alignment": 210,
+        "carried_forward": 210,
+        "external_change_start_clock_proxy_utc": 210,
+        "first_event_clock_proxy_utc": 210,
+        "first_source_date": 210,
+        "gold_log_return_pct": 6,
+        "last_event_clock_proxy_utc": 210,
+        "last_proxy_to_gold_close_hours": 210,
+        "last_source_date": 210,
+        "missing_constituent_change_count": 210,
+        "native_event_count": 210,
+        "x": 405
+      },
+      "null_cells": 2511,
+      "path": "EDA/Relationships/Daily_Pair_Alignment_Audit.csv",
+      "quality_stats": {},
+      "record_class": "derived_observation_table",
+      "rows": 15486,
+      "source_status": "derived_from_local_sources; not an independent feed"
+    },
+    {
+      "columns": [
+        "source_label_date",
+        "gold_close_utc",
+        "gold_log_return_pct",
+        "silver",
+        "sp500",
+        "vix",
+        "dxy",
+        "real_yield",
+        "fed_funds",
+        "provenance_status"
+      ],
+      "coverage": {},
+      "duplicate_key_columns": [],
+      "duplicate_key_rows": null,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "descriptive_only_or_assumption_bound",
+      "format": "csv",
+      "missing_by_column": {
+        "dxy": 68,
+        "fed_funds": 1,
+        "gold_log_return_pct": 1,
+        "real_yield": 197,
+        "silver": 1,
+        "sp500": 70,
+        "vix": 68
+      },
+      "null_cells": 406,
+      "path": "EDA/Relationships/Native_Daily_Changes_Panel.csv",
+      "quality_stats": {},
+      "record_class": "derived_observation_table",
+      "rows": 2581,
+      "source_status": "derived_from_local_sources; not an independent feed"
+    },
+    {
+      "columns": [
+        "feature",
+        "source_date",
+        "previous_source_date",
+        "level",
+        "change",
+        "change_unit",
+        "event_clock_proxy_utc",
+        "previous_event_clock_proxy_utc",
+        "actual_historical_availability_utc",
+        "clock_is_proxy_not_verified_release",
+        "source_label_date",
+        "gold_close_utc",
+        "previous_gold_close_utc",
+        "gold_log_return_pct",
+        "inside_gold_interval",
+        "provenance_status"
+      ],
+      "coverage": {},
+      "duplicate_key_columns": [],
+      "duplicate_key_rows": null,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "descriptive_only_or_assumption_bound",
+      "format": "csv",
+      "missing_by_column": {
+        "actual_historical_availability_utc": 16376,
+        "change": 220,
+        "level": 110
+      },
+      "null_cells": 16706,
+      "path": "EDA/Relationships/Native_Event_Clock_Audit.csv",
+      "quality_stats": {},
+      "record_class": "derived_observation_table",
+      "rows": 16376,
+      "source_status": "derived_from_local_sources; not an independent feed"
+    },
+    {
+      "columns": [
+        "source_label_date",
+        "gold_close_utc",
+        "gold_log_return_pct",
+        "silver",
+        "sp500",
+        "vix",
+        "dxy",
+        "real_yield",
+        "fed_funds",
+        "provenance_status"
+      ],
+      "coverage": {},
+      "duplicate_key_columns": [],
+      "duplicate_key_rows": null,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "descriptive_only_or_assumption_bound",
+      "format": "csv",
+      "missing_by_column": {
+        "dxy": 515,
+        "fed_funds": 515,
+        "gold_log_return_pct": 1,
+        "real_yield": 609,
+        "silver": 515,
+        "sp500": 515,
+        "vix": 515
+      },
+      "null_cells": 3185,
+      "path": "EDA/Relationships/Wide_Source_Changes_Panel.csv",
+      "quality_stats": {},
+      "record_class": "derived_observation_table",
+      "rows": 2581,
+      "source_status": "derived_from_local_sources; not an independent feed"
+    },
+    {
+      "columns": [
+        "trade_date",
+        "symbol",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "price_status",
+        "ohlc_valid",
+        "volume_status",
+        "source",
+        "source_timestamp_th",
+        "ingested_at",
+        "timestamp_utc",
+        "raw_close",
+        "source_label_date",
+        "source_open_label_utc",
+        "source_open_label_new_york",
+        "derived_session_close_new_york",
+        "derived_session_close_utc",
+        "derived_session_close_bangkok",
+        "session_close_mapping_status",
+        "source_open_label_exception",
+        "elapsed_label_calendar_days",
+        "elapsed_derived_close_hours",
+        "elapsed_source_open_label_hours",
+        "label_to_derived_close_hours",
+        "previous_source_label",
+        "previous_derived_close_utc",
+        "price_change",
+        "simple_return",
+        "log_price",
+        "log_return",
+        "abs_log_return",
+        "interval_group",
+        "price_mean_20",
+        "price_std_20",
+        "log_return_mean_20",
+        "log_return_volatility_20",
+        "price_mean_60",
+        "price_std_60",
+        "log_return_mean_60",
+        "log_return_volatility_60",
+        "price_mean_252",
+        "price_std_252",
+        "log_return_mean_252",
+        "log_return_volatility_252",
+        "provenance_status"
+      ],
+      "coverage": {
+        "timestamp_utc": {
+          "maximum": "2026-11-02T22:00:00+00:00",
+          "minimum": "2016-11-02T21:00:00+00:00",
+          "semantics": "UTC timestamp label; bar event/completion meaning unverified"
+        },
+        "trade_date": {
+          "maximum": "2026-11-02T00:00:00+00:00",
+          "minimum": "2016-11-02T00:00:00+00:00",
+          "semantics": "cleaned source date/session label; not a known-at time"
+        }
+      },
+      "duplicate_key_columns": [
+        "symbol",
+        "trade_date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "descriptive_only_or_assumption_bound",
+      "format": "csv",
+      "missing_by_column": {
+        "abs_log_return": 1,
+        "elapsed_derived_close_hours": 1,
+        "elapsed_label_calendar_days": 1,
+        "elapsed_source_open_label_hours": 1,
+        "log_return": 1,
+        "log_return_mean_20": 20,
+        "log_return_mean_252": 252,
+        "log_return_mean_60": 60,
+        "log_return_volatility_20": 20,
+        "log_return_volatility_252": 252,
+        "log_return_volatility_60": 60,
+        "previous_derived_close_utc": 1,
+        "previous_source_label": 1,
+        "price_change": 1,
+        "price_mean_20": 19,
+        "price_mean_252": 251,
+        "price_mean_60": 59,
+        "price_std_20": 19,
+        "price_std_252": 251,
+        "price_std_60": 59,
+        "simple_return": 1
+      },
+      "null_cells": 1331,
+      "path": "EDA/Time_Series/Gold_Native_Sessions_And_Returns.csv",
+      "quality_stats": {
+        "ohlc_incoherent_rows": 0,
+        "ohlc_nonpositive_rows": 0
+      },
+      "record_class": "derived_observation_table",
+      "rows": 2581,
+      "source_status": "derived_from_local_sources; not an independent feed"
+    }
+  ],
+  "discovery": {
+    "additional_project_dataset_file_count": 1408,
+    "cache_files": [
+      "EDA/Data_Quality/.ipython/profile_default/startup/README",
+      "EDA/Data_Quality/.mplconfig/fontlist-v3.11.0.json",
+      "EDA/Final_Report/.ipython/profile_default/startup/README",
+      "EDA/Final_Report/Thai/.ipython/profile_default/startup/README",
+      "EDA/Relationships/.ipython/profile_default/startup/README",
+      "EDA/Relationships/.mplconfig/fontlist-v3.11.0.json",
+      "EDA/Time_Series/.ipython/profile_default/startup/README",
+      "EDA/Time_Series/.mplconfig/fontlist-v3.11.0.json",
+      "dags/__pycache__/example_spark_job.cpython-310.pyc",
+      "dags/__pycache__/example_spark_job.cpython-312.pyc",
+      "dags/__pycache__/example_spark_job.cpython-313.pyc",
+      "dags/__pycache__/quant_data_pipeline.cpython-311.pyc",
+      "dags/__pycache__/quant_data_pipeline.cpython-313.pyc",
+      "src/quant/__pycache__/__init__.cpython-311.pyc",
+      "src/quant/__pycache__/__init__.cpython-313.pyc",
+      "src/quant/backtesting/__pycache__/__init__.cpython-313.pyc",
+      "src/quant/data/__pycache__/__init__.cpython-311.pyc",
+      "src/quant/data/__pycache__/__init__.cpython-313.pyc",
+      "src/quant/data/__pycache__/load.cpython-313.pyc",
+      "src/quant/data/__pycache__/postgres_eda.cpython-313.pyc",
+      "src/quant/data/__pycache__/warehouse.cpython-311.pyc",
+      "src/quant/data/__pycache__/warehouse.cpython-313.pyc",
+      "src/quant/data/pipeline/__pycache__/__init__.cpython-311.pyc",
+      "src/quant/data/pipeline/__pycache__/__init__.cpython-313.pyc",
+      "src/quant/data/pipeline/__pycache__/clean_pipeline.cpython-311.pyc",
+      "src/quant/data/pipeline/__pycache__/clean_pipeline.cpython-313.pyc",
+      "src/quant/data/pipeline/__pycache__/db_loader.cpython-311.pyc",
+      "src/quant/data/pipeline/__pycache__/db_loader.cpython-313.pyc",
+      "src/quant/data/pipeline/__pycache__/raw_ingestion.cpython-311.pyc",
+      "src/quant/data/pipeline/__pycache__/raw_ingestion.cpython-313.pyc",
+      "src/quant/data/pipeline/__pycache__/spark_validate.cpython-313.pyc",
+      "src/quant/data/sources/__pycache__/__init__.cpython-311.pyc",
+      "src/quant/data/sources/__pycache__/__init__.cpython-313.pyc",
+      "src/quant/data/sources/__pycache__/base.cpython-311.pyc",
+      "src/quant/data/sources/__pycache__/base.cpython-313.pyc",
+      "src/quant/data/sources/__pycache__/cftc_fetch.cpython-311.pyc",
+      "src/quant/data/sources/__pycache__/cftc_fetch.cpython-313.pyc",
+      "src/quant/data/sources/__pycache__/fred_fetch.cpython-311.pyc",
+      "src/quant/data/sources/__pycache__/fred_fetch.cpython-313.pyc",
+      "src/quant/data/sources/__pycache__/tradingview_fetch.cpython-311.pyc",
+      "src/quant/data/sources/__pycache__/tradingview_fetch.cpython-313.pyc",
+      "src/quant/data/sources/__pycache__/yfinance_fetch.cpython-311.pyc",
+      "src/quant/data/sources/__pycache__/yfinance_fetch.cpython-313.pyc",
+      "src/quant/eda/__pycache__/__init__.cpython-313.pyc",
+      "src/quant/eda/__pycache__/cli.cpython-313.pyc",
+      "src/quant/eda/__pycache__/data_capability.cpython-313.pyc",
+      "src/quant/eda/__pycache__/demo.cpython-313.pyc",
+      "src/quant/eda/__pycache__/exploratory.cpython-313.pyc",
+      "src/quant/eda/__pycache__/exploratory_run.cpython-313.pyc",
+      "src/quant/eda/__pycache__/feature_diagnostics.cpython-313.pyc",
+      "src/quant/eda/__pycache__/feature_evolution.cpython-313.pyc",
+      "src/quant/eda/__pycache__/forward.cpython-313.pyc",
+      "src/quant/eda/__pycache__/model_diagnostics.cpython-313.pyc",
+      "src/quant/eda/__pycache__/multisource_alignment.cpython-313.pyc",
+      "src/quant/eda/__pycache__/multisource_features.cpython-313.pyc",
+      "src/quant/eda/__pycache__/multisource_inventory.cpython-313.pyc",
+      "src/quant/eda/__pycache__/phase10_run.cpython-313.pyc",
+      "src/quant/eda/__pycache__/phase11_run.cpython-313.pyc",
+      "src/quant/eda/__pycache__/phase12_run.cpython-313.pyc",
+      "src/quant/eda/__pycache__/phase13_run.cpython-313.pyc",
+      "src/quant/eda/__pycache__/phase14_multisource_run.cpython-313.pyc",
+      "src/quant/eda/__pycache__/pipeline.cpython-313.pyc",
+      "src/quant/eda/__pycache__/pipeline.cpython-314.pyc",
+      "src/quant/eda/__pycache__/pit_contract.cpython-313.pyc",
+      "src/quant/eda/__pycache__/pit_features.cpython-313.pyc",
+      "src/quant/eda/__pycache__/provenance_contract.cpython-313.pyc",
+      "src/quant/eda/__pycache__/provenance_contract.cpython-314.pyc",
+      "src/quant/eda/__pycache__/research_diagnostics.cpython-313.pyc",
+      "src/quant/eda/__pycache__/source_alignment.cpython-313.pyc",
+      "src/quant/eda/__pycache__/supplemental.cpython-313.pyc",
+      "src/quant/eda/__pycache__/target_diagnostics.cpython-313.pyc",
+      "src/quant/eda/__pycache__/target_research.cpython-313.pyc",
+      "src/quant/eda/acquisition/__pycache__/__init__.cpython-313.pyc",
+      "src/quant/eda/acquisition/__pycache__/contracts.cpython-313.pyc",
+      "src/quant/eda/acquisition/__pycache__/ledger.cpython-313.pyc",
+      "src/quant/eda/acquisition/__pycache__/sealed_collector.cpython-313.pyc",
+      "src/quant/eda/datasets/__pycache__/__init__.cpython-313.pyc",
+      "src/quant/eda/datasets/__pycache__/contract.cpython-313.pyc",
+      "src/quant/eda/datasets/__pycache__/pit_joins.cpython-313.pyc",
+      "src/quant/eda/datasets/__pycache__/readiness.cpython-313.pyc",
+      "src/quant/eda/features/__pycache__/__init__.cpython-313.pyc",
+      "src/quant/eda/features/__pycache__/readiness.cpython-313.pyc",
+      "src/quant/eda/features/__pycache__/registry.cpython-313.pyc",
+      "src/quant/eda/validation/__pycache__/__init__.cpython-313.pyc",
+      "src/quant/eda/validation/__pycache__/chronological.cpython-313.pyc",
+      "src/quant/eda/validation/__pycache__/screen_cli.cpython-313.pyc",
+      "src/quant/eda/validation/__pycache__/screening.cpython-313.pyc",
+      "src/quant/features/__pycache__/__init__.cpython-313.pyc",
+      "src/quant/models/__pycache__/__init__.cpython-313.pyc",
+      "src/quant/models/__pycache__/__main__.cpython-313.pyc",
+      "src/quant/models/__pycache__/attention_signal.cpython-313.pyc",
+      "src/quant/models/__pycache__/baseline.cpython-313.pyc",
+      "src/quant/models/__pycache__/benchmark.cpython-313.pyc",
+      "src/quant/models/__pycache__/cli.cpython-313.pyc",
+      "src/quant/models/__pycache__/common.cpython-313.pyc",
+      "src/quant/models/__pycache__/deep_signal.cpython-313.pyc",
+      "src/quant/models/__pycache__/evaluation.cpython-313.pyc",
+      "src/quant/models/__pycache__/features.cpython-313.pyc",
+      "src/quant/models/__pycache__/finite_difference.cpython-313.pyc",
+      "src/quant/models/__pycache__/hmm.cpython-313.pyc",
+      "src/quant/models/__pycache__/kernel.cpython-313.pyc",
+      "src/quant/models/__pycache__/linear.cpython-313.pyc",
+      "src/quant/models/__pycache__/monte_carlo.cpython-313.pyc",
+      "src/quant/models/__pycache__/nadaraya_watson.cpython-313.pyc",
+      "src/quant/utils/__pycache__/__init__.cpython-313.pyc",
+      "tests/__pycache__/__init__.cpython-313.pyc",
+      "tests/__pycache__/test_airflow_pipeline.cpython-313.pyc",
+      "tests/__pycache__/test_clean_pipeline.cpython-313.pyc",
+      "tests/__pycache__/test_fred_fetch.cpython-313.pyc",
+      "tests/__pycache__/test_package.cpython-313.pyc",
+      "tests/__pycache__/test_pipeline_compatibility.cpython-313.pyc",
+      "tests/__pycache__/test_spark_pipeline.cpython-313.pyc",
+      "tests/__pycache__/test_tradingview_fetch.cpython-313.pyc",
+      "tests/eda/__pycache__/__init__.cpython-313.pyc",
+      "tests/eda/__pycache__/test_acquisition_contracts.cpython-313.pyc",
+      "tests/eda/__pycache__/test_acquisition_ledger.cpython-313.pyc",
+      "tests/eda/__pycache__/test_chronological_validation.cpython-313.pyc",
+      "tests/eda/__pycache__/test_dataset_model.cpython-313.pyc",
+      "tests/eda/__pycache__/test_demo_lifecycle.cpython-313.pyc",
+      "tests/eda/__pycache__/test_exploratory_dataset.cpython-313.pyc",
+      "tests/eda/__pycache__/test_feature_diagnostics.cpython-313.pyc",
+      "tests/eda/__pycache__/test_feature_evolution.cpython-313.pyc",
+      "tests/eda/__pycache__/test_feature_readiness.cpython-313.pyc",
+      "tests/eda/__pycache__/test_feature_registry.cpython-313.pyc",
+      "tests/eda/__pycache__/test_feature_screening.cpython-313.pyc",
+      "tests/eda/__pycache__/test_forward.cpython-313.pyc",
+      "tests/eda/__pycache__/test_multisource_alignment.cpython-313.pyc",
+      "tests/eda/__pycache__/test_multisource_features.cpython-313-pytest-8.4.2.pyc",
+      "tests/eda/__pycache__/test_multisource_features.cpython-313.pyc",
+      "tests/eda/__pycache__/test_multisource_inventory.cpython-313-pytest-8.4.2.pyc",
+      "tests/eda/__pycache__/test_multisource_inventory.cpython-313.pyc",
+      "tests/eda/__pycache__/test_phase10_benchmark.cpython-313.pyc",
+      "tests/eda/__pycache__/test_phase10_evaluation.cpython-313.pyc",
+      "tests/eda/__pycache__/test_phase10_run.cpython-313.pyc",
+      "tests/eda/__pycache__/test_phase11_run.cpython-313.pyc",
+      "tests/eda/__pycache__/test_phase12_foundations.cpython-313.pyc",
+      "tests/eda/__pycache__/test_phase13_run.cpython-313.pyc",
+      "tests/eda/__pycache__/test_phase14_multisource_run.cpython-313-pytest-8.4.2.pyc",
+      "tests/eda/__pycache__/test_phase14_multisource_run.cpython-313.pyc",
+      "tests/eda/__pycache__/test_pipeline.cpython-313.pyc",
+      "tests/eda/__pycache__/test_pit_contract.cpython-313.pyc",
+      "tests/eda/__pycache__/test_pit_features.cpython-313.pyc",
+      "tests/eda/__pycache__/test_pit_joins.cpython-313.pyc",
+      "tests/eda/__pycache__/test_provenance_contract.cpython-313.pyc",
+      "tests/eda/__pycache__/test_reliability.cpython-313.pyc",
+      "tests/eda/__pycache__/test_sealed_collector.cpython-313.pyc",
+      "tests/eda/__pycache__/test_source_alignment.cpython-313.pyc",
+      "tests/eda/__pycache__/test_target_diagnostics.cpython-313.pyc"
+    ],
+    "database_files": [],
+    "ingestion_locations": [
+      "src/quant/data/pipeline/raw_ingestion.py",
+      "src/quant/data/sources/tradingview_fetch.py",
+      "src/quant/data/sources/yfinance_fetch.py",
+      "src/quant/data/sources/fred_fetch.py",
+      "src/quant/data/sources/cftc_fetch.py"
+    ],
+    "primary_data_root_present": true,
+    "reports_figures": {
+      "classification": "generated research artifacts; not independent source feeds",
+      "counts_by_format": {
+        "csv": 1272,
+        "jsonl": 2
+      },
+      "file_count": 1274,
+      "unique_content_hash_count": 118
+    }
+  },
+  "non_source_data_artifacts": [
+    {
+      "byte_size": 6300,
+      "columns": [
+        "obs_date",
+        "series_id",
+        "source_state",
+        "previous_obs_date",
+        "next_obs_date",
+        "age_days",
+        "gap_run"
+      ],
+      "coverage": {
+        "obs_date": {
+          "maximum": "2026-10-12T00:00:00+00:00",
+          "minimum": "2016-11-11T00:00:00+00:00",
+          "semantics": "economic observation/reference date, not publication time"
+        }
+      },
+      "data_type": "UNKNOWN",
+      "duplicate_key_columns": [
+        "series_id",
+        "obs_date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "present_but_excluded",
+      "format": "csv",
+      "frequency": "UNKNOWN",
+      "instrument_or_series": "CPIAUCSL;DFII10",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {},
+      "null_cells": 0,
+      "path": "src/quant/data/cleaned/quality/macro_source_missing.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "UNKNOWN",
+      "provider_source_labels": [
+        "UNKNOWN"
+      ],
+      "quality_stats": {},
+      "raw_cleaned_class": "quality_sidecar",
+      "record_class": "quality_sidecar",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 111,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "55352a6f6408d0aec3bccc522c3bb52256ccdf6f62b4c8c0249935f1cd50258e",
+      "timestamp_date_fields": {
+        "obs_date": "economic observation/reference date, not publication time"
+      },
+      "units_by_column": {
+        "age_days": "UNKNOWN",
+        "gap_run": "UNKNOWN",
+        "next_obs_date": "UNKNOWN",
+        "obs_date": "observation/reference date, not release date",
+        "previous_obs_date": "UNKNOWN",
+        "series_id": "UNKNOWN",
+        "source_state": "UNKNOWN"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    },
+    {
+      "byte_size": 20122,
+      "columns": [
+        "trade_date",
+        "symbol",
+        "feature",
+        "source_obs_date",
+        "age_days",
+        "source_state",
+        "rule_id"
+      ],
+      "coverage": {
+        "trade_date": {
+          "maximum": "2026-09-07T00:00:00+00:00",
+          "minimum": "2016-11-24T00:00:00+00:00",
+          "semantics": "cleaned source date/session label; not a known-at time"
+        }
+      },
+      "data_type": "UNKNOWN",
+      "duplicate_key_columns": [
+        "symbol",
+        "trade_date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "present_but_excluded",
+      "format": "csv",
+      "frequency": "UNKNOWN",
+      "instrument_or_series": "DX-Y.NYB;^GSPC;^VIX",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {},
+      "null_cells": 0,
+      "path": "src/quant/data/cleaned/quality/market_asof_uses.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "UNKNOWN",
+      "provider_source_labels": [
+        "UNKNOWN"
+      ],
+      "quality_stats": {},
+      "raw_cleaned_class": "quality_sidecar",
+      "record_class": "quality_sidecar",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 235,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "ef6319339bf20f02e4b2dced79a5f2a43f754bd4960190df93d12fd667d721f7",
+      "timestamp_date_fields": {
+        "trade_date": "cleaned source date/session label; not a known-at time"
+      },
+      "units_by_column": {
+        "age_days": "UNKNOWN",
+        "feature": "UNKNOWN",
+        "rule_id": "UNKNOWN",
+        "source_obs_date": "UNKNOWN",
+        "source_state": "UNKNOWN",
+        "symbol": "UNKNOWN",
+        "trade_date": "calendar date label"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    },
+    {
+      "byte_size": 71556,
+      "columns": [
+        "trade_date",
+        "failed_columns",
+        "mechanism",
+        "source_series",
+        "source_state",
+        "used_obs_date",
+        "age_or_period_lag",
+        "rule_id",
+        "detail"
+      ],
+      "coverage": {
+        "trade_date": {
+          "maximum": "2026-11-01T00:00:00+00:00",
+          "minimum": "2016-11-06T00:00:00+00:00",
+          "semantics": "cleaned source date/session label; not a known-at time"
+        }
+      },
+      "data_type": "UNKNOWN",
+      "duplicate_key_columns": [
+        "trade_date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "present_but_excluded",
+      "format": "csv",
+      "frequency": "UNKNOWN",
+      "instrument_or_series": "UNKNOWN",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {
+        "age_or_period_lag": 514,
+        "used_obs_date": 514
+      },
+      "null_cells": 1028,
+      "path": "src/quant/data/cleaned/quality/quant_daily_features_exclusions.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "UNKNOWN",
+      "provider_source_labels": [
+        "UNKNOWN"
+      ],
+      "quality_stats": {},
+      "raw_cleaned_class": "quality_sidecar",
+      "record_class": "quality_sidecar",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 514,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "1375e0878ea93406685d2c16c9208aff3a4062bfe59683730d2a1e09e8131542",
+      "timestamp_date_fields": {
+        "trade_date": "cleaned source date/session label; not a known-at time"
+      },
+      "units_by_column": {
+        "age_or_period_lag": "UNKNOWN",
+        "detail": "UNKNOWN",
+        "failed_columns": "UNKNOWN",
+        "mechanism": "UNKNOWN",
+        "rule_id": "UNKNOWN",
+        "source_series": "UNKNOWN",
+        "source_state": "UNKNOWN",
+        "trade_date": "calendar date label",
+        "used_obs_date": "UNKNOWN"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    },
+    {
+      "byte_size": 1118386,
+      "columns": [
+        "trade_date",
+        "gold_close",
+        "silver_close",
+        "sp500_close",
+        "vix_close",
+        "dxy_close",
+        "fed_funds_rate",
+        "real_yield_10y",
+        "cpi",
+        "gold_return_1d",
+        "sp500_return_1d",
+        "gold_volume_status",
+        "gold_ohlc_valid",
+        "market_availability_status",
+        "outlier_review_status",
+        "feature_status",
+        "silver_close_obs_date",
+        "silver_close_age_days",
+        "silver_close_is_carried",
+        "silver_close_availability_status",
+        "sp500_close_obs_date",
+        "sp500_close_age_days",
+        "sp500_close_is_carried",
+        "sp500_close_availability_status",
+        "vix_close_obs_date",
+        "vix_close_age_days",
+        "vix_close_is_carried",
+        "vix_close_availability_status",
+        "dxy_close_obs_date",
+        "dxy_close_age_days",
+        "dxy_close_is_carried",
+        "dxy_close_availability_status",
+        "fed_funds_rate_obs_date",
+        "fed_funds_rate_age_days",
+        "fed_funds_rate_is_carried",
+        "fed_funds_rate_availability_status",
+        "real_yield_10y_obs_date",
+        "real_yield_10y_age_days",
+        "real_yield_10y_is_carried",
+        "real_yield_10y_availability_status",
+        "cpi_obs_date",
+        "cpi_age_days",
+        "cpi_is_carried",
+        "cpi_availability_status",
+        "cpi_skipped_null_period"
+      ],
+      "coverage": {
+        "trade_date": {
+          "maximum": "2026-11-04T00:00:00+00:00",
+          "minimum": "2016-11-07T00:00:00+00:00",
+          "semantics": "cleaned source date/session label; not a known-at time"
+        }
+      },
+      "data_type": "UNKNOWN",
+      "duplicate_key_columns": [
+        "trade_date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "present_but_excluded_from_PIT; exploratory_only",
+      "format": "csv",
+      "frequency": "UNKNOWN",
+      "instrument_or_series": "UNKNOWN",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {},
+      "null_cells": 0,
+      "path": "src/quant/data/cleaned/quant_daily_features.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "UNKNOWN",
+      "provider_source_labels": [
+        "UNKNOWN"
+      ],
+      "quality_stats": {},
+      "raw_cleaned_class": "derived_features",
+      "record_class": "derived_observation_table",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 2067,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "90d48f0e95420f346ca8fd05fbff739cac4601f76fc784cadfc4d4745e4b90bd",
+      "timestamp_date_fields": {
+        "trade_date": "cleaned source date/session label; not a known-at time"
+      },
+      "units_by_column": {
+        "cpi": "UNKNOWN",
+        "cpi_age_days": "UNKNOWN",
+        "cpi_availability_status": "UNKNOWN",
+        "cpi_is_carried": "UNKNOWN",
+        "cpi_obs_date": "UNKNOWN",
+        "cpi_skipped_null_period": "UNKNOWN",
+        "dxy_close": "UNKNOWN",
+        "dxy_close_age_days": "UNKNOWN",
+        "dxy_close_availability_status": "UNKNOWN",
+        "dxy_close_is_carried": "UNKNOWN",
+        "dxy_close_obs_date": "UNKNOWN",
+        "feature_status": "UNKNOWN",
+        "fed_funds_rate": "UNKNOWN",
+        "fed_funds_rate_age_days": "UNKNOWN",
+        "fed_funds_rate_availability_status": "UNKNOWN",
+        "fed_funds_rate_is_carried": "UNKNOWN",
+        "fed_funds_rate_obs_date": "UNKNOWN",
+        "gold_close": "UNKNOWN",
+        "gold_ohlc_valid": "UNKNOWN",
+        "gold_return_1d": "UNKNOWN",
+        "gold_volume_status": "UNKNOWN",
+        "market_availability_status": "UNKNOWN",
+        "outlier_review_status": "UNKNOWN",
+        "real_yield_10y": "UNKNOWN",
+        "real_yield_10y_age_days": "UNKNOWN",
+        "real_yield_10y_availability_status": "UNKNOWN",
+        "real_yield_10y_is_carried": "UNKNOWN",
+        "real_yield_10y_obs_date": "UNKNOWN",
+        "silver_close": "UNKNOWN",
+        "silver_close_age_days": "UNKNOWN",
+        "silver_close_availability_status": "UNKNOWN",
+        "silver_close_is_carried": "UNKNOWN",
+        "silver_close_obs_date": "UNKNOWN",
+        "sp500_close": "UNKNOWN",
+        "sp500_close_age_days": "UNKNOWN",
+        "sp500_close_availability_status": "UNKNOWN",
+        "sp500_close_is_carried": "UNKNOWN",
+        "sp500_close_obs_date": "UNKNOWN",
+        "sp500_return_1d": "UNKNOWN",
+        "trade_date": "calendar date label",
+        "vix_close": "UNKNOWN",
+        "vix_close_age_days": "UNKNOWN",
+        "vix_close_availability_status": "UNKNOWN",
+        "vix_close_is_carried": "UNKNOWN",
+        "vix_close_obs_date": "UNKNOWN"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    }
+  ],
+  "primary_source_datasets": [
+    {
+      "byte_size": 82469,
+      "columns": [
+        "report_date",
+        "commodity",
+        "market_name",
+        "open_interest",
+        "net_speculative_position",
+        "noncomm_long",
+        "noncomm_short",
+        "noncomm_spread",
+        "comm_long",
+        "comm_short",
+        "reportable_long",
+        "reportable_short",
+        "nonreportable_long",
+        "nonreportable_short",
+        "source",
+        "ingested_at"
+      ],
+      "coverage": {
+        "report_date": {
+          "maximum": "2026-10-27T00:00:00+00:00",
+          "minimum": "2016-11-08T00:00:00+00:00",
+          "semantics": "COT report reference date, not publication time"
+        }
+      },
+      "data_type": "observation",
+      "duplicate_key_columns": [
+        "commodity",
+        "report_date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "eligible_under_explicit_exploratory_assumption",
+      "format": "csv",
+      "frequency": "weekly",
+      "instrument_or_series": "GOLD",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {},
+      "null_cells": 0,
+      "path": "src/quant/data/cleaned/cleaned_cot_positioning.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "cftc",
+      "provider_source_labels": [
+        "cftc"
+      ],
+      "quality_stats": {},
+      "raw_cleaned_class": "cleaned",
+      "record_class": "primary_source",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 521,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "d79e343edab1b7782f5cc5b8fae5a3cb394470c99282068a7f440eb7fccbc5f9",
+      "timestamp_date_fields": {
+        "ingested_at": "local fetch/ingestion time; not source availability time",
+        "report_date": "COT report reference date, not publication time"
+      },
+      "units_by_column": {
+        "comm_long": "UNKNOWN",
+        "comm_short": "UNKNOWN",
+        "commodity": "UNKNOWN",
+        "ingested_at": "UNKNOWN",
+        "market_name": "UNKNOWN",
+        "net_speculative_position": "UNKNOWN",
+        "noncomm_long": "UNKNOWN",
+        "noncomm_short": "UNKNOWN",
+        "noncomm_spread": "UNKNOWN",
+        "nonreportable_long": "UNKNOWN",
+        "nonreportable_short": "UNKNOWN",
+        "open_interest": "UNKNOWN",
+        "report_date": "COT report reference date",
+        "reportable_long": "UNKNOWN",
+        "reportable_short": "UNKNOWN",
+        "source": "UNKNOWN"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    },
+    {
+      "byte_size": 506666,
+      "columns": [
+        "obs_date",
+        "series_id",
+        "value",
+        "value_status",
+        "source",
+        "ingested_at",
+        "source_obs_date"
+      ],
+      "coverage": {
+        "obs_date": {
+          "maximum": "2026-11-04T00:00:00+00:00",
+          "minimum": "2016-11-04T00:00:00+00:00",
+          "semantics": "economic observation/reference date, not publication time"
+        }
+      },
+      "data_type": "observation",
+      "duplicate_key_columns": [
+        "series_id",
+        "obs_date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "eligible_under_explicit_exploratory_assumption",
+      "format": "csv",
+      "frequency": "daily+monthly",
+      "instrument_or_series": "CPIAUCSL;DFF;DFII10",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {
+        "value": 111
+      },
+      "null_cells": 111,
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "fred",
+      "provider_source_labels": [
+        "fred"
+      ],
+      "quality_stats": {},
+      "raw_cleaned_class": "cleaned",
+      "record_class": "primary_source",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 6380,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "c1d0925ea3c1ecc9f7a9785c2ea5da05d7fd0f5e5628703625e7736a09866644",
+      "timestamp_date_fields": {
+        "ingested_at": "local fetch/ingestion time; not source availability time",
+        "obs_date": "economic observation/reference date, not publication time"
+      },
+      "units_by_column": {
+        "ingested_at": "UNKNOWN",
+        "obs_date": "observation/reference date, not release date",
+        "series_id": "UNKNOWN",
+        "source": "UNKNOWN",
+        "source_obs_date": "UNKNOWN",
+        "value": "series-specific; see symbol",
+        "value_status": "UNKNOWN"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    },
+    {
+      "byte_size": 2964840,
+      "columns": [
+        "trade_date",
+        "symbol",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "price_status",
+        "ohlc_valid",
+        "volume_status",
+        "source",
+        "source_timestamp_th",
+        "ingested_at",
+        "provider_timestamp_raw",
+        "provider_symbol",
+        "source_exchange",
+        "source_interval"
+      ],
+      "coverage": {
+        "trade_date": {
+          "maximum": "2026-11-04T00:00:00+00:00",
+          "minimum": "2016-11-04T00:00:00+00:00",
+          "semantics": "cleaned source date/session label; not a known-at time"
+        }
+      },
+      "data_type": "OHLCV",
+      "duplicate_key_columns": [
+        "symbol",
+        "trade_date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "eligible_under_explicit_exploratory_assumption",
+      "format": "csv",
+      "frequency": "daily",
+      "instrument_or_series": "OANDA:XAGUSD;OANDA:XAUUSD;not_supplied",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {},
+      "null_cells": 0,
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "tradingview;yfinance",
+      "provider_source_labels": [
+        "tradingview",
+        "yfinance"
+      ],
+      "quality_stats": {
+        "ohlc_incoherent_rows": 0,
+        "ohlc_nonpositive_rows": 0
+      },
+      "raw_cleaned_class": "cleaned",
+      "record_class": "primary_source",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 12702,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+      "timestamp_date_fields": {
+        "ingested_at": "local fetch/ingestion time; not source availability time",
+        "provider_timestamp_raw": "provider timestamp string; bar/session semantics unverified",
+        "trade_date": "cleaned source date/session label; not a known-at time"
+      },
+      "units_by_column": {
+        "adj_close": "price (provider units; unverified)",
+        "close": "price (provider units; unverified)",
+        "high": "price (provider units; unverified)",
+        "ingested_at": "UNKNOWN",
+        "low": "price (provider units; unverified)",
+        "ohlc_valid": "UNKNOWN",
+        "open": "price (provider units; unverified)",
+        "price_status": "UNKNOWN",
+        "provider_symbol": "UNKNOWN",
+        "provider_timestamp_raw": "UNKNOWN",
+        "source": "UNKNOWN",
+        "source_exchange": "UNKNOWN",
+        "source_interval": "UNKNOWN",
+        "source_timestamp_th": "UNKNOWN",
+        "symbol": "UNKNOWN",
+        "trade_date": "calendar date label",
+        "volume": "provider volume (semantics unknown)",
+        "volume_status": "UNKNOWN"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    },
+    {
+      "byte_size": 61512,
+      "columns": [
+        "date",
+        "value",
+        "symbol",
+        "source",
+        "ingested_at"
+      ],
+      "coverage": {
+        "date": {
+          "maximum": "2026-09-01T00:00:00+00:00",
+          "minimum": "1947-01-01T00:00:00+00:00",
+          "semantics": "source date; semantics depend on provider/instrument"
+        }
+      },
+      "data_type": "observation",
+      "duplicate_key_columns": [
+        "symbol",
+        "date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "eligible_under_explicit_exploratory_assumption",
+      "format": "csv",
+      "frequency": "monthly",
+      "instrument_or_series": "CPIAUCSL",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {
+        "value": 1
+      },
+      "null_cells": 1,
+      "path": "src/quant/data/raw/CPIAUCSL_raw.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "fred",
+      "provider_source_labels": [
+        "fred"
+      ],
+      "quality_stats": {},
+      "raw_cleaned_class": "raw",
+      "record_class": "primary_source",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 957,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "dcd1fd7fb8049a0a5837aaee0e661c2ff70787bb91f59b8414ccde49e38f9453",
+      "timestamp_date_fields": {
+        "date": "source date; semantics depend on provider/instrument",
+        "ingested_at": "local fetch/ingestion time; not source availability time"
+      },
+      "units_by_column": {
+        "date": "UNKNOWN",
+        "ingested_at": "UNKNOWN",
+        "source": "UNKNOWN",
+        "symbol": "UNKNOWN",
+        "value": "series-specific; see symbol"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    },
+    {
+      "byte_size": 1528894,
+      "columns": [
+        "date",
+        "value",
+        "symbol",
+        "source",
+        "ingested_at"
+      ],
+      "coverage": {
+        "date": {
+          "maximum": "2026-11-04T00:00:00+00:00",
+          "minimum": "1954-07-01T00:00:00+00:00",
+          "semantics": "source date; semantics depend on provider/instrument"
+        }
+      },
+      "data_type": "observation",
+      "duplicate_key_columns": [
+        "symbol",
+        "date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "eligible_under_explicit_exploratory_assumption",
+      "format": "csv",
+      "frequency": "daily",
+      "instrument_or_series": "DFF",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {},
+      "null_cells": 0,
+      "path": "src/quant/data/raw/DFF_raw.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "fred",
+      "provider_source_labels": [
+        "fred"
+      ],
+      "quality_stats": {},
+      "raw_cleaned_class": "raw",
+      "record_class": "primary_source",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 26425,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "3b7cb7fa1ae3b42523b340abf2a38b311013058daf7ee0b9020c5b7d89a056bb",
+      "timestamp_date_fields": {
+        "date": "source date; semantics depend on provider/instrument",
+        "ingested_at": "local fetch/ingestion time; not source availability time"
+      },
+      "units_by_column": {
+        "date": "UNKNOWN",
+        "ingested_at": "UNKNOWN",
+        "source": "UNKNOWN",
+        "symbol": "UNKNOWN",
+        "value": "series-specific; see symbol"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    },
+    {
+      "byte_size": 378800,
+      "columns": [
+        "date",
+        "value",
+        "symbol",
+        "source",
+        "ingested_at"
+      ],
+      "coverage": {
+        "date": {
+          "maximum": "2026-11-04T00:00:00+00:00",
+          "minimum": "2003-01-02T00:00:00+00:00",
+          "semantics": "source date; semantics depend on provider/instrument"
+        }
+      },
+      "data_type": "observation",
+      "duplicate_key_columns": [
+        "symbol",
+        "date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "eligible_under_explicit_exploratory_assumption",
+      "format": "csv",
+      "frequency": "daily",
+      "instrument_or_series": "DFII10",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {
+        "value": 255
+      },
+      "null_cells": 255,
+      "path": "src/quant/data/raw/DFII10_raw.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "fred",
+      "provider_source_labels": [
+        "fred"
+      ],
+      "quality_stats": {},
+      "raw_cleaned_class": "raw",
+      "record_class": "primary_source",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 6220,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "4237e8c80b21e494f4f1a73892cf84df283a0710cc72c991840f20243f7057fe",
+      "timestamp_date_fields": {
+        "date": "source date; semantics depend on provider/instrument",
+        "ingested_at": "local fetch/ingestion time; not source availability time"
+      },
+      "units_by_column": {
+        "date": "UNKNOWN",
+        "ingested_at": "UNKNOWN",
+        "source": "UNKNOWN",
+        "symbol": "UNKNOWN",
+        "value": "series-specific; see symbol"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    },
+    {
+      "byte_size": 3012239,
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "dividends",
+        "stock_splits",
+        "timestamp_utc",
+        "date",
+        "symbol",
+        "source",
+        "ingested_at"
+      ],
+      "coverage": {
+        "date": {
+          "maximum": "2026-11-05T00:00:00+00:00",
+          "minimum": "1971-01-04T00:00:00+00:00",
+          "semantics": "source date; semantics depend on provider/instrument"
+        },
+        "timestamp_utc": {
+          "maximum": "2026-11-05T05:00:00+00:00",
+          "minimum": "1971-01-04T05:00:00+00:00",
+          "semantics": "UTC timestamp label; bar event/completion meaning unverified"
+        }
+      },
+      "data_type": "OHLCV",
+      "duplicate_key_columns": [
+        "symbol",
+        "date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "eligible_under_explicit_exploratory_assumption",
+      "format": "csv",
+      "frequency": "daily",
+      "instrument_or_series": "DX-Y.NYB",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {},
+      "null_cells": 0,
+      "path": "src/quant/data/raw/DX-Y_NYB_raw.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "yfinance",
+      "provider_source_labels": [
+        "yfinance"
+      ],
+      "quality_stats": {
+        "ohlc_incoherent_rows": 0,
+        "ohlc_nonpositive_rows": 0
+      },
+      "raw_cleaned_class": "raw",
+      "record_class": "primary_source",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 14180,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "1d52e7564c4c5e30d71d900d798825e0184a99867e6e0c2fa7df259dd5e69052",
+      "timestamp_date_fields": {
+        "date": "source date; semantics depend on provider/instrument",
+        "ingested_at": "local fetch/ingestion time; not source availability time",
+        "timestamp": "raw timestamp; timezone/bar meaning unverified",
+        "timestamp_utc": "UTC timestamp label; bar event/completion meaning unverified"
+      },
+      "units_by_column": {
+        "adj_close": "price (provider units; unverified)",
+        "close": "price (provider units; unverified)",
+        "date": "UNKNOWN",
+        "dividends": "UNKNOWN",
+        "high": "price (provider units; unverified)",
+        "ingested_at": "UNKNOWN",
+        "low": "price (provider units; unverified)",
+        "open": "price (provider units; unverified)",
+        "source": "UNKNOWN",
+        "stock_splits": "UNKNOWN",
+        "symbol": "UNKNOWN",
+        "timestamp": "UNKNOWN",
+        "timestamp_utc": "UNKNOWN",
+        "volume": "provider volume (semantics unknown)"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    },
+    {
+      "byte_size": 100091,
+      "columns": [
+        "date",
+        "market_name",
+        "open_interest",
+        "noncomm_long",
+        "noncomm_short",
+        "noncomm_spread",
+        "comm_long",
+        "comm_short",
+        "reportable_long",
+        "reportable_short",
+        "nonreportable_long",
+        "nonreportable_short",
+        "net_speculative_position",
+        "symbol",
+        "source",
+        "ingested_at"
+      ],
+      "coverage": {
+        "date": {
+          "maximum": "2026-10-27T00:00:00+00:00",
+          "minimum": "2015-01-06T00:00:00+00:00",
+          "semantics": "source date; semantics depend on provider/instrument"
+        }
+      },
+      "data_type": "observation",
+      "duplicate_key_columns": [
+        "symbol",
+        "date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "eligible_under_explicit_exploratory_assumption",
+      "format": "csv",
+      "frequency": "weekly",
+      "instrument_or_series": "GOLD_COT",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {},
+      "null_cells": 0,
+      "path": "src/quant/data/raw/GOLD_COT_raw.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "cftc",
+      "provider_source_labels": [
+        "cftc"
+      ],
+      "quality_stats": {},
+      "raw_cleaned_class": "raw",
+      "record_class": "primary_source",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 617,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "b0f2e691378bf9dbb2ea67e2664227987dfca216fbff2e7306263bbc1702e6bb",
+      "timestamp_date_fields": {
+        "date": "source date; semantics depend on provider/instrument",
+        "ingested_at": "local fetch/ingestion time; not source availability time"
+      },
+      "units_by_column": {
+        "comm_long": "UNKNOWN",
+        "comm_short": "UNKNOWN",
+        "date": "UNKNOWN",
+        "ingested_at": "UNKNOWN",
+        "market_name": "UNKNOWN",
+        "net_speculative_position": "UNKNOWN",
+        "noncomm_long": "UNKNOWN",
+        "noncomm_short": "UNKNOWN",
+        "noncomm_spread": "UNKNOWN",
+        "nonreportable_long": "UNKNOWN",
+        "nonreportable_short": "UNKNOWN",
+        "open_interest": "UNKNOWN",
+        "reportable_long": "UNKNOWN",
+        "reportable_short": "UNKNOWN",
+        "source": "UNKNOWN",
+        "symbol": "UNKNOWN"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    },
+    {
+      "byte_size": 5343477,
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "dividends",
+        "stock_splits",
+        "timestamp_utc",
+        "date",
+        "symbol",
+        "source",
+        "ingested_at"
+      ],
+      "coverage": {
+        "date": {
+          "maximum": "2026-11-05T00:00:00+00:00",
+          "minimum": "1927-12-30T00:00:00+00:00",
+          "semantics": "source date; semantics depend on provider/instrument"
+        },
+        "timestamp_utc": {
+          "maximum": "2026-11-05T05:00:00+00:00",
+          "minimum": "1927-12-30T05:00:00+00:00",
+          "semantics": "UTC timestamp label; bar event/completion meaning unverified"
+        }
+      },
+      "data_type": "OHLCV",
+      "duplicate_key_columns": [
+        "symbol",
+        "date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "eligible_under_explicit_exploratory_assumption",
+      "format": "csv",
+      "frequency": "daily",
+      "instrument_or_series": "^GSPC",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {},
+      "null_cells": 0,
+      "path": "src/quant/data/raw/GSPC_raw.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "yfinance",
+      "provider_source_labels": [
+        "yfinance"
+      ],
+      "quality_stats": {
+        "ohlc_incoherent_rows": 0,
+        "ohlc_nonpositive_rows": 0
+      },
+      "raw_cleaned_class": "raw",
+      "record_class": "primary_source",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 24830,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "2cc2a4f7b83ed4f4d38311e7ee70c1f66890c14a70f75e3401c4ddb82afc33ca",
+      "timestamp_date_fields": {
+        "date": "source date; semantics depend on provider/instrument",
+        "ingested_at": "local fetch/ingestion time; not source availability time",
+        "timestamp": "raw timestamp; timezone/bar meaning unverified",
+        "timestamp_utc": "UTC timestamp label; bar event/completion meaning unverified"
+      },
+      "units_by_column": {
+        "adj_close": "price (provider units; unverified)",
+        "close": "price (provider units; unverified)",
+        "date": "UNKNOWN",
+        "dividends": "UNKNOWN",
+        "high": "price (provider units; unverified)",
+        "ingested_at": "UNKNOWN",
+        "low": "price (provider units; unverified)",
+        "open": "price (provider units; unverified)",
+        "source": "UNKNOWN",
+        "stock_splits": "UNKNOWN",
+        "symbol": "UNKNOWN",
+        "timestamp": "UNKNOWN",
+        "timestamp_utc": "UNKNOWN",
+        "volume": "provider volume (semantics unknown)"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    },
+    {
+      "byte_size": 1954676,
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "dividends",
+        "stock_splits",
+        "timestamp_utc",
+        "date",
+        "symbol",
+        "source",
+        "ingested_at"
+      ],
+      "coverage": {
+        "date": {
+          "maximum": "2026-11-05T00:00:00+00:00",
+          "minimum": "1990-01-02T00:00:00+00:00",
+          "semantics": "source date; semantics depend on provider/instrument"
+        },
+        "timestamp_utc": {
+          "maximum": "2026-11-05T05:00:00+00:00",
+          "minimum": "1990-01-02T05:00:00+00:00",
+          "semantics": "UTC timestamp label; bar event/completion meaning unverified"
+        }
+      },
+      "data_type": "OHLCV",
+      "duplicate_key_columns": [
+        "symbol",
+        "date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "eligible_under_explicit_exploratory_assumption",
+      "format": "csv",
+      "frequency": "daily",
+      "instrument_or_series": "^VIX",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {},
+      "null_cells": 0,
+      "path": "src/quant/data/raw/VIX_raw.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "yfinance",
+      "provider_source_labels": [
+        "yfinance"
+      ],
+      "quality_stats": {
+        "ohlc_incoherent_rows": 0,
+        "ohlc_nonpositive_rows": 0
+      },
+      "raw_cleaned_class": "raw",
+      "record_class": "primary_source",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 9280,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "6c732327fe5eadaaad2f1388c41c181087fbb9618d3bedf3e17d7047cb6ca256",
+      "timestamp_date_fields": {
+        "date": "source date; semantics depend on provider/instrument",
+        "ingested_at": "local fetch/ingestion time; not source availability time",
+        "timestamp": "raw timestamp; timezone/bar meaning unverified",
+        "timestamp_utc": "UTC timestamp label; bar event/completion meaning unverified"
+      },
+      "units_by_column": {
+        "adj_close": "price (provider units; unverified)",
+        "close": "price (provider units; unverified)",
+        "date": "UNKNOWN",
+        "dividends": "UNKNOWN",
+        "high": "price (provider units; unverified)",
+        "ingested_at": "UNKNOWN",
+        "low": "price (provider units; unverified)",
+        "open": "price (provider units; unverified)",
+        "source": "UNKNOWN",
+        "stock_splits": "UNKNOWN",
+        "symbol": "UNKNOWN",
+        "timestamp": "UNKNOWN",
+        "timestamp_utc": "UNKNOWN",
+        "volume": "provider volume (semantics unknown)"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    },
+    {
+      "byte_size": 1039983,
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "dividends",
+        "stock_splits",
+        "timestamp_utc",
+        "date",
+        "symbol",
+        "source",
+        "ingested_at",
+        "provider_timestamp_raw",
+        "provider_symbol",
+        "source_exchange",
+        "source_interval"
+      ],
+      "coverage": {
+        "date": {
+          "maximum": "2026-11-05T00:00:00+00:00",
+          "minimum": "2007-07-17T00:00:00+00:00",
+          "semantics": "source date; semantics depend on provider/instrument"
+        },
+        "timestamp_utc": {
+          "maximum": "2026-11-05T22:00:00+00:00",
+          "minimum": "2007-07-17T21:00:00+00:00",
+          "semantics": "UTC timestamp label; bar event/completion meaning unverified"
+        }
+      },
+      "data_type": "OHLCV",
+      "duplicate_key_columns": [
+        "symbol",
+        "date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "eligible_under_explicit_exploratory_assumption",
+      "format": "csv",
+      "frequency": "daily",
+      "instrument_or_series": "OANDA:XAGUSD",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {},
+      "null_cells": 0,
+      "path": "src/quant/data/raw/XAGUSD_raw.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "tradingview",
+      "provider_source_labels": [
+        "tradingview"
+      ],
+      "quality_stats": {
+        "ohlc_incoherent_rows": 0,
+        "ohlc_nonpositive_rows": 0
+      },
+      "raw_cleaned_class": "raw",
+      "record_class": "primary_source",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 5000,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "38491efecd17a4e7c56f697f416ea6d49d13b5a49c1027b0071181a0c4e67083",
+      "timestamp_date_fields": {
+        "date": "source date; semantics depend on provider/instrument",
+        "ingested_at": "local fetch/ingestion time; not source availability time",
+        "provider_timestamp_raw": "provider timestamp string; bar/session semantics unverified",
+        "timestamp": "raw timestamp; timezone/bar meaning unverified",
+        "timestamp_utc": "UTC timestamp label; bar event/completion meaning unverified"
+      },
+      "units_by_column": {
+        "adj_close": "price (provider units; unverified)",
+        "close": "price (provider units; unverified)",
+        "date": "UNKNOWN",
+        "dividends": "UNKNOWN",
+        "high": "price (provider units; unverified)",
+        "ingested_at": "UNKNOWN",
+        "low": "price (provider units; unverified)",
+        "open": "price (provider units; unverified)",
+        "provider_symbol": "UNKNOWN",
+        "provider_timestamp_raw": "UNKNOWN",
+        "source": "UNKNOWN",
+        "source_exchange": "UNKNOWN",
+        "source_interval": "UNKNOWN",
+        "stock_splits": "UNKNOWN",
+        "symbol": "UNKNOWN",
+        "timestamp": "UNKNOWN",
+        "timestamp_utc": "UNKNOWN",
+        "volume": "provider volume (semantics unknown)"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    },
+    {
+      "byte_size": 1050902,
+      "columns": [
+        "timestamp",
+        "open",
+        "high",
+        "low",
+        "close",
+        "adj_close",
+        "volume",
+        "dividends",
+        "stock_splits",
+        "timestamp_utc",
+        "date",
+        "symbol",
+        "source",
+        "ingested_at",
+        "provider_timestamp_raw",
+        "provider_symbol",
+        "source_exchange",
+        "source_interval"
+      ],
+      "coverage": {
+        "date": {
+          "maximum": "2026-11-05T00:00:00+00:00",
+          "minimum": "2007-07-17T00:00:00+00:00",
+          "semantics": "source date; semantics depend on provider/instrument"
+        },
+        "timestamp_utc": {
+          "maximum": "2026-11-05T22:00:00+00:00",
+          "minimum": "2007-07-17T21:00:00+00:00",
+          "semantics": "UTC timestamp label; bar event/completion meaning unverified"
+        }
+      },
+      "data_type": "OHLCV",
+      "duplicate_key_columns": [
+        "symbol",
+        "date"
+      ],
+      "duplicate_key_rows": 0,
+      "duplicate_rows": 0,
+      "exploratory_eligibility": "eligible_under_explicit_exploratory_assumption",
+      "format": "csv",
+      "frequency": "daily",
+      "instrument_or_series": "OANDA:XAUUSD",
+      "license_caveat": "UNKNOWN; local files do not establish provider terms or redistribution rights.",
+      "missing_by_column": {},
+      "null_cells": 0,
+      "path": "src/quant/data/raw/XAUUSD_raw.csv",
+      "provenance_caveats": [
+        "Provider labels are file metadata, not independent authentication.",
+        "Observed ingestion time does not establish historical availability."
+      ],
+      "provider": "tradingview",
+      "provider_source_labels": [
+        "tradingview"
+      ],
+      "quality_stats": {
+        "ohlc_incoherent_rows": 0,
+        "ohlc_nonpositive_rows": 0
+      },
+      "raw_cleaned_class": "raw",
+      "record_class": "primary_source",
+      "revision_status": "UNKNOWN; revision/vintage history not contained in this file",
+      "rows": 5000,
+      "session_semantics": "UNKNOWN; source label is not authenticated session/close time",
+      "sha256": "6def59d1bead5c510ae12b548878c987c465d6a9a39f17372fb9e141360aee27",
+      "timestamp_date_fields": {
+        "date": "source date; semantics depend on provider/instrument",
+        "ingested_at": "local fetch/ingestion time; not source availability time",
+        "provider_timestamp_raw": "provider timestamp string; bar/session semantics unverified",
+        "timestamp": "raw timestamp; timezone/bar meaning unverified",
+        "timestamp_utc": "UTC timestamp label; bar event/completion meaning unverified"
+      },
+      "units_by_column": {
+        "adj_close": "price (provider units; unverified)",
+        "close": "price (provider units; unverified)",
+        "date": "UNKNOWN",
+        "dividends": "UNKNOWN",
+        "high": "price (provider units; unverified)",
+        "ingested_at": "UNKNOWN",
+        "low": "price (provider units; unverified)",
+        "open": "price (provider units; unverified)",
+        "provider_symbol": "UNKNOWN",
+        "provider_timestamp_raw": "UNKNOWN",
+        "source": "UNKNOWN",
+        "source_exchange": "UNKNOWN",
+        "source_interval": "UNKNOWN",
+        "stock_splits": "UNKNOWN",
+        "symbol": "UNKNOWN",
+        "timestamp": "UNKNOWN",
+        "timestamp_utc": "UNKNOWN",
+        "volume": "provider volume (semantics unknown)"
+      },
+      "update_cadence": "UNKNOWN from local snapshot"
+    }
+  ],
+  "schema_version": "1.0.0"
+}

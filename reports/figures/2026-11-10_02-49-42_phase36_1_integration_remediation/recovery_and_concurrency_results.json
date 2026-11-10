@@ -1,0 +1,11 @@
+{
+  "classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+  "restart": {"evidence":"fault_injection_results.json", "fresh_process_reopened_hash_chained_registry":true, "recovery":"NOT_IMPLEMENTED", "partial_result_promoted":false},
+  "concurrency": {
+    "existing_test":"test_concurrent_identical_registration_is_idempotent",
+    "existing_coverage":"threaded registration only; no independent-process execution/archive barrier",
+    "phase36_1_execution_archive_barrier":"NOT_EXECUTED",
+    "decision":"FAIL_BLOCKING"
+  },
+  "storage_observations": ["registry event append flushes/fsyncs file under O_EXCL lock", "lock has timeout but no stale-lock recovery", "run artifacts write directly into final run directory", "no attempt ID or durable restart protocol", "archive registry event does not move to immutable staged storage"]
+}

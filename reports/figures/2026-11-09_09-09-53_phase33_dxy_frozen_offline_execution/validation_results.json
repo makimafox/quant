@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "full_repository_tests": {
+    "command": "PYTHONPATH=.venv/lib/python3.13/site-packages:src /opt/homebrew/anaconda3/bin/pytest -q",
+    "exit_code": 0,
+    "summary": "572 passed, 18 skipped, 41 warnings in 54.12s",
+    "post_exit_output": "Py4J clientserver destructor emitted a non-fatal logging ValueError after pytest had exited successfully."
+  },
+  "cli_help": {
+    "quant.eda.cli": {
+      "command": "python -m quant.eda.cli --help",
+      "exit_code": 0
+    },
+    "quant.models.cli": {
+      "command": "python -m quant.models.cli --help",
+      "exit_code": 0
+    }
+  },
+  "compile": "PASS: python -m py_compile reports/figures/2026-11-09_09-09-53_phase33_dxy_frozen_offline_execution/*.py",
+  "json_parse": "PASS: every Phase33 .json file parsed after final independent review artifacts",
+  "git_diff_check": "PASS: git diff --check after final report and run artifacts",
+  "training_research_scope": "These tests are software validation; Phase33 empirical fitting is the single 99-fit execution documented in gate_d_execution.json.",
+  "phase32_manifest_recheck": {
+    "protocol_components": 22,
+    "deliverable_entries": 24,
+    "mismatches": 0
+  },
+  "worktree": {
+    "head": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+    "status_line_count": 452,
+    "tracked_source_changes_by_phase33": 0
+  }
+}

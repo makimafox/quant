@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0.0",
+  "classification": "DESIGN_FEASIBILITY_ONLY; no new targets calculated; no labels inspected by this workstream.",
+  "row_counts_are_not_effective_sample_sizes": true,
+  "data_capability_reference": "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/final_audit_03/warehouse_capability.json",
+  "assets": [
+    {
+      "asset": "XAUUSD",
+      "rows_reference": 2582,
+      "coverage_reference": "2016-11-06..2026-11-05",
+      "native_target_options": [
+        "cumulative future squared log-return variance h=1/5/20",
+        "future return"
+      ],
+      "feasibility": "Target is directly calculable from close path; repeated XAU history is adaptively inspected, no untouched access-logged holdout; target result labels must not be queried in Phase22 without separately frozen protocol.",
+      "limitations": [
+        "Daily date labels do not establish completed close timing.",
+        "Only 2076 rows to the 2024-11-20 frozen cutoff in historical Phase15.3; this asset is not new evidence."
+      ]
+    },
+    {
+      "asset": "XAGUSD",
+      "rows_reference": 2582,
+      "coverage_reference": "2016-11-06..2026-11-05",
+      "native_target_options": [
+        "cumulative future squared log-return variance h=1/5/20",
+        "future return"
+      ],
+      "feasibility": "Potentially calculable from close path; no saved asset-specific target counts or evaluation-power assessment found.",
+      "limitations": [
+        "TradingView-labeled daily source, identity/availability/session clocks unverified.",
+        "Calendar coverage count alone does not establish novelty, independence or power."
+      ]
+    },
+    {
+      "asset": "^GSPC",
+      "rows_reference": 2513,
+      "coverage_reference": "2016-11-07..2026-11-05",
+      "native_target_options": [
+        "equity-index future return",
+        "future realized variance from close returns",
+        "VIX level/change as descriptive variable only"
+      ],
+      "feasibility": "Close-derived equity targets potentially calculable; no saved asset-specific labels/counts or capability study.",
+      "limitations": [
+        "Daily source interval/close time/session not supplied.",
+        "Not automatically aligned with XAU or VIX on same date."
+      ]
+    },
+    {
+      "asset": "^VIX",
+      "rows_reference": 2515,
+      "coverage_reference": "2016-11-07..2026-11-05",
+      "native_target_options": [
+        "future change in VIX level, separately specified; descriptive volatility-index level/change"
+      ],
+      "feasibility": "Native level/change series available; do not treat as gold variance or a spot-price level. No target counts calculated.",
+      "limitations": [
+        "Source interval metadata absent; VIX methodology/close-time availability unknown."
+      ]
+    },
+    {
+      "asset": "DX-Y.NYB",
+      "rows_reference": 2514,
+      "coverage_reference": "2016-11-07..2026-11-05",
+      "native_target_options": [
+        "dollar-index future return/realized variance from level, if positive and semantic contract verified"
+      ],
+      "feasibility": "Potential close-derived targets, no new label counts or historical target feasibility study saved.",
+      "limitations": [
+        "Source interval, venue/session and level units/instrument identity need validation."
+      ]
+    },
+    {
+      "asset": "CPIAUCSL",
+      "rows_reference": 118,
+      "coverage_reference": "2016-12-01..2026-09-01; one missing value reported",
+      "native_target_options": [
+        "descriptive monthly inflation/level change; predictive only if vintage-aware releases are supplied"
+      ],
+      "feasibility": "Too sparse for daily target treatment; publication/vintage clocks absent.",
+      "limitations": [
+        "Do not join by observation date or forward-fill as available."
+      ]
+    },
+    {
+      "asset": "DFF",
+      "rows_reference": 3653,
+      "coverage_reference": "2016-11-05..2026-11-05",
+      "native_target_options": [
+        "descriptive policy-rate level/change"
+      ],
+      "feasibility": "Date-dense series but observation dates do not prove rate-publication availability or vintage.",
+      "limitations": [
+        "Not a market close price; no same-date predictor eligibility."
+      ]
+    },
+    {
+      "asset": "DFII10",
+      "rows_reference": 2609,
+      "coverage_reference": "2016-11-07..2026-11-05; 110 missing values reported",
+      "native_target_options": [
+        "descriptive real-yield level/change"
+      ],
+      "feasibility": "Potential daily descriptive series after explicit missingness handling; no availability/vintage clock.",
+      "limitations": [
+        "No silent forward-fill or same-date predictive joins."
+      ]
+    },
+    {
+      "asset": "GOLD COT",
+      "rows_reference": 522,
+      "coverage_reference": "2016-11-08..2026-11-03",
+      "native_target_options": [
+        "descriptive weekly position changes"
+      ],
+      "feasibility": "Weekly descriptive positioning only; not a daily known-at predictor without release/vintage history.",
+      "limitations": [
+        "Report date is not release date; repeated carry-forward would induce unverified availability."
+      ]
+    }
+  ],
+  "shared_limitations": [
+    "For horizons h=1/5/20, overlapping forward labels reduce independent information; do not substitute floor(n/h) for effective sample size.",
+    "No new model fitting or target construction was done.",
+    "Current aggregate coverage extends only one date beyond documented prior inspected period through 2026-11-04; access history does not establish the later date was untouched."
+  ],
+  "evidence_paths": [
+    "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/final_audit_03/warehouse_capability.json",
+    "reports/figures/2026-11-08_16-46-29_xauusd_phase20_research_reset/target_feasibility.json",
+    "EDA/Final_Report/Phase20_Research_Reset.md",
+    "EDA_MISSION.md"
+  ]
+}

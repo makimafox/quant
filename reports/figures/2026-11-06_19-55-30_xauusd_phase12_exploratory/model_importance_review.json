@@ -1,0 +1,196 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "input_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+  "note": "Refit only the already selected fold alpha on the original training rows; no validation scores or selection are recomputed.",
+  "protocol_sha256": "8e7aee65f61733dfebbbdd80cfa021af9557addbf53a4e3deebb57181ee8f5cd",
+  "status": "TRAINING_ONLY_DESCRIPTIVE",
+  "trials": [
+    {
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizon": 1,
+      "importance": {
+        "coefficient_range": [
+          -2.713403163168189e-05,
+          0.00036278763590702213
+        ],
+        "coefficient_signs": [
+          -1,
+          1,
+          1
+        ],
+        "folds": [
+          {
+            "absolute_rank_among_15_features": 15,
+            "alpha": 10.0,
+            "candidate_standardized_coefficient": -2.713403163168189e-05,
+            "fold": 1,
+            "training_rows": 200
+          },
+          {
+            "absolute_rank_among_15_features": 9,
+            "alpha": 10.0,
+            "candidate_standardized_coefficient": 0.00036278763590702213,
+            "fold": 2,
+            "training_rows": 804
+          },
+          {
+            "absolute_rank_among_15_features": 12,
+            "alpha": 10.0,
+            "candidate_standardized_coefficient": 0.00017007486245976375,
+            "fold": 3,
+            "training_rows": 1407
+          }
+        ],
+        "limitation": "Standardized coefficients are conditional on the full correlated feature matrix and are not causal importance.",
+        "same_nonzero_sign_in_all_folds": false,
+        "status": "TRAINING_ONLY_DESCRIPTIVE"
+      },
+      "target": "forward_log_return"
+    },
+    {
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizon": 1,
+      "importance": {
+        "coefficient_range": [
+          0.00031878187147486143,
+          0.0029897433893299975
+        ],
+        "coefficient_signs": [
+          1,
+          1,
+          1
+        ],
+        "folds": [
+          {
+            "absolute_rank_among_15_features": 8,
+            "alpha": 10.0,
+            "candidate_standardized_coefficient": 0.00031878187147486143,
+            "fold": 1,
+            "training_rows": 200
+          },
+          {
+            "absolute_rank_among_15_features": 1,
+            "alpha": 10.0,
+            "candidate_standardized_coefficient": 0.002066883330949717,
+            "fold": 2,
+            "training_rows": 804
+          },
+          {
+            "absolute_rank_among_15_features": 1,
+            "alpha": 10.0,
+            "candidate_standardized_coefficient": 0.0029897433893299975,
+            "fold": 3,
+            "training_rows": 1407
+          }
+        ],
+        "limitation": "Standardized coefficients are conditional on the full correlated feature matrix and are not causal importance.",
+        "same_nonzero_sign_in_all_folds": true,
+        "status": "TRAINING_ONLY_DESCRIPTIVE"
+      },
+      "target": "forward_realized_volatility"
+    },
+    {
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizon": 5,
+      "importance": {
+        "coefficient_range": [
+          0.00012451534494175656,
+          0.0007548273115173262
+        ],
+        "coefficient_signs": [
+          1,
+          1,
+          1
+        ],
+        "folds": [
+          {
+            "absolute_rank_among_15_features": 15,
+            "alpha": 10.0,
+            "candidate_standardized_coefficient": 0.0005318957025916419,
+            "fold": 1,
+            "training_rows": 264
+          },
+          {
+            "absolute_rank_among_15_features": 11,
+            "alpha": 10.0,
+            "candidate_standardized_coefficient": 0.0007548273115173262,
+            "fold": 2,
+            "training_rows": 844
+          },
+          {
+            "absolute_rank_among_15_features": 15,
+            "alpha": 10.0,
+            "candidate_standardized_coefficient": 0.00012451534494175656,
+            "fold": 3,
+            "training_rows": 1423
+          }
+        ],
+        "limitation": "Standardized coefficients are conditional on the full correlated feature matrix and are not causal importance.",
+        "same_nonzero_sign_in_all_folds": true,
+        "status": "TRAINING_ONLY_DESCRIPTIVE"
+      },
+      "target": "forward_log_return"
+    },
+    {
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizon": 5,
+      "importance": {
+        "reason": "candidate pruned before fitting",
+        "status": "NOT_EVALUATED"
+      },
+      "target": "forward_realized_volatility"
+    },
+    {
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizon": 20,
+      "importance": {
+        "coefficient_range": [
+          0.00024348674502279617,
+          0.0005616153077416437
+        ],
+        "coefficient_signs": [
+          1,
+          1,
+          1
+        ],
+        "folds": [
+          {
+            "absolute_rank_among_15_features": 14,
+            "alpha": 10.0,
+            "candidate_standardized_coefficient": 0.0005616153077416437,
+            "fold": 1,
+            "training_rows": 390
+          },
+          {
+            "absolute_rank_among_15_features": 15,
+            "alpha": 10.0,
+            "candidate_standardized_coefficient": 0.00036713710115105955,
+            "fold": 2,
+            "training_rows": 918
+          },
+          {
+            "absolute_rank_among_15_features": 15,
+            "alpha": 10.0,
+            "candidate_standardized_coefficient": 0.00024348674502279617,
+            "fold": 3,
+            "training_rows": 1445
+          }
+        ],
+        "limitation": "Standardized coefficients are conditional on the full correlated feature matrix and are not causal importance.",
+        "same_nonzero_sign_in_all_folds": true,
+        "status": "TRAINING_ONLY_DESCRIPTIVE"
+      },
+      "target": "forward_log_return"
+    },
+    {
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizon": 20,
+      "importance": {
+        "reason": "candidate pruned before fitting",
+        "status": "NOT_EVALUATED"
+      },
+      "target": "forward_realized_volatility"
+    }
+  ],
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

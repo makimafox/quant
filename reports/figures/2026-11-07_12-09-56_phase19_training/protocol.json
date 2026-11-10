@@ -1,0 +1,78 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "data_boundary": "existing project PostgreSQL warehouse only; no local file or external source fallback",
+  "development_label_cutoff_exclusive": "2024-11-20T00:00:00Z",
+  "families": {
+    "elasticnet": {
+      "alphas": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "l1_ratios": [
+        0.2,
+        0.5,
+        0.8
+      ]
+    },
+    "ridge": {
+      "alphas": [
+        0.01,
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ]
+    }
+  },
+  "feature_definitions_reused_from": "quant.eda.phase15_3_fair_cutoff.build_fair_cutoff_features",
+  "features": [
+    "abs_return",
+    "squared_return",
+    "parkinson_variance",
+    "garman_klass_variance",
+    "rogers_satchell_variance",
+    "log_range",
+    "log_body",
+    "log_gap",
+    "realized_variance_5",
+    "realized_variance_20",
+    "volatility_of_variance_20",
+    "ewma_variance_094",
+    "daily_variance_1",
+    "daily_variance_mean_5",
+    "daily_variance_mean_20"
+  ],
+  "folds": "existing nested expanding chronological evaluation; closed target intervals; purge overlap (at least h observations), zero extra embargo",
+  "horizons": [
+    1,
+    5,
+    20
+  ],
+  "information_cutoff": "completed observation t; features through t; target starts at t+1; assumed after-close only",
+  "no_score_artifacts": true,
+  "online_scope": "design only; no service, scheduler, or warehouse query",
+  "phase": 19,
+  "preprocessing": "median imputation and standardization fit on each training fold only; target is log(max(RV,1e-12)); forecast exp clipped to [1e-12, exp(10)]",
+  "primary_metric": "QLIKE; paired by (horizon, fold, origin, target_end), candidate minus fixed EWMA(0.94)",
+  "protocol_status": "FROZEN_BEFORE_ANY_EMPIRICAL_ACCESS",
+  "result_status": [
+    "NOT INDEPENDENTLY VALIDATED",
+    "NOT FOR TRADING"
+  ],
+  "secondary_metrics": [
+    "RMSE",
+    "MAE"
+  ],
+  "source_gate": {
+    "evidence": "EDA_MISSION.md records unresolved ML-use authorization; warehouse lineage has no permission fields",
+    "fit_or_tuning_performed": false,
+    "observations_loaded": false,
+    "permission_record_found": false,
+    "source": "PostgreSQL market_prices / XAUUSD / TradingView-labeled warehouse lineage",
+    "status": "EMPIRICAL_TUNING_BLOCKED_SOURCE_USE"
+  },
+  "target": "sum(r[t+j]^2, j=1..h), cumulative unannualized variance, native observations"
+}

@@ -1,0 +1,56 @@
+{
+  "status": "completed",
+  "model": "student_t GARCH(1,1) on demeaned native log returns",
+  "observations": 2580,
+  "mean_return": 0.0004399148829620086,
+  "distribution": "student_t",
+  "omega": 1.2784423829786277e-06,
+  "alpha_1": 0.058515683305415844,
+  "beta_1": 0.9303486103912453,
+  "persistence": 0.9888642936966612,
+  "unconditional_volatility": 0.01071474145088289,
+  "log_likelihood": 8537.151259662485,
+  "aic": -17064.30251932497,
+  "bic": -17035.02479593539,
+  "converged": true,
+  "degrees_of_freedom": 5.4032930811919755,
+  "models": {
+    "gaussian": {
+      "status": "completed",
+      "distribution": "gaussian",
+      "omega": 1.7546288033614748e-06,
+      "alpha_1": 0.0776846876888024,
+      "beta_1": 0.9062855109580065,
+      "persistence": 0.9839701986468089,
+      "unconditional_volatility": 0.010462333435643175,
+      "log_likelihood": 8464.727157644147,
+      "aic": -16921.454315288294,
+      "bic": -16898.032136576632,
+      "converged": true
+    },
+    "student_t": {
+      "status": "completed",
+      "distribution": "student_t",
+      "omega": 1.2784423829786277e-06,
+      "alpha_1": 0.058515683305415844,
+      "beta_1": 0.9303486103912453,
+      "persistence": 0.9888642936966612,
+      "unconditional_volatility": 0.01071474145088289,
+      "log_likelihood": 8537.151259662485,
+      "aic": -17064.30251932497,
+      "bic": -17035.02479593539,
+      "converged": true,
+      "degrees_of_freedom": 5.4032930811919755
+    }
+  },
+  "distribution_comparison": {
+    "criterion": "minimum in-sample BIC",
+    "selected_distribution": "student_t",
+    "interpretation": "descriptive in-sample comparison; not an out-of-sample distribution selection"
+  },
+  "limitations": [
+    "in-sample volatility diagnostic; not an out-of-sample forecast or candidate trading feature",
+    "distribution choice is in-sample; parameter uncertainty and robust standard errors are not reported",
+    "feed units and timestamp availability remain unverified"
+  ]
+}

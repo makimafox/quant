@@ -1,0 +1,787 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "data_alignment": {
+    "date_label_duplicates": 0,
+    "interpretation": "calendar-label gaps are not authenticated missing sessions",
+    "label_gap_days_counts": {
+      "1": 1653,
+      "2": 3,
+      "3": 400,
+      "4": 19
+    }
+  },
+  "decision": "STOP_NO_EVIDENCE",
+  "input_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+  "knowledge_review": [
+    "Compendium pp. 9\u201318 describes heavy tails and varying return scale; not source-clock evidence.",
+    "Forecasting_Handover sections 4\u20136 flags timing and cross-source alignment uncertainty.",
+    "Phase11 close-derived evolution had no selected feature; no materially new follow-up family emerged."
+  ],
+  "limitations": [
+    "date labels do not establish completed-bar/availability clocks",
+    "rolling and regime IC are descriptive and adaptive",
+    "no executable policy, transaction costs, or holdout performance has been evaluated"
+  ],
+  "next_action": "Stop generation search; authenticate the exact feed and availability before a new independent research question.",
+  "protocol_sha256": "8e7aee65f61733dfebbbdd80cfa021af9557addbf53a4e3deebb57181ee8f5cd",
+  "status": "TRAINING_ONLY_DESCRIPTIVE_FALLBACK",
+  "training_fold_diagnostics": [
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.5829145728643216,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 200,
+        "overlap_shared_increments": 0,
+        "rank_ic": 0.055106877671941806,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.20539038621839403,
+          "median": 0.042178382884134495,
+          "min": -0.09724923589886082,
+          "windows": 3
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": -0.03272697166482213,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.006325229639237994,
+          "mean": 0.00017712382074542177,
+          "q01": -0.01420360980586744,
+          "q99": 0.015768159296159667,
+          "second_half_std": 0.006158061122594648,
+          "signal_to_noise_proxy_abs_mean_over_std": 0.028445767493176292,
+          "skew": 0.02214143584966051,
+          "std": 0.006226719696978156
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": -0.16331332533013204,
+          "high_rows": 50,
+          "other_rank_ic": 0.11485488243921951,
+          "other_rows": 150,
+          "q75_threshold": 1.0554246201890458
+        },
+        "training_rows": 200
+      },
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizon": 1,
+      "outer_fold": 1,
+      "target": "forward_log_return"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.5454545454545454,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 804,
+        "overlap_shared_increments": 0,
+        "rank_ic": 0.01288361838618299,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.20539038621839403,
+          "median": 0.0015004167824395668,
+          "min": -0.26407335370936375,
+          "windows": 13
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.011947892553722177,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.006222135895469941,
+          "mean": 0.00022035226432095645,
+          "q01": -0.0177111689253496,
+          "q99": 0.018268613474572485,
+          "second_half_std": 0.007877282064668416,
+          "signal_to_noise_proxy_abs_mean_over_std": 0.031039701284647316,
+          "skew": -0.3052910509441734,
+          "std": 0.007099045905765397
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": -0.011241318161666914,
+          "high_rows": 201,
+          "other_rank_ic": 0.025417509928958536,
+          "other_rows": 603,
+          "q75_threshold": 1.096188372018319
+        },
+        "training_rows": 804
+      },
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizon": 1,
+      "outer_fold": 2,
+      "target": "forward_log_return"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.5433854907539118,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 1407,
+        "overlap_shared_increments": 0,
+        "rank_ic": -0.019152809436587915,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.20539038621839403,
+          "median": -0.013726035009724927,
+          "min": -0.3281467074187275,
+          "windows": 23
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.03223617158740548,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.006575347825533715,
+          "mean": 0.0002265572250145461,
+          "q01": -0.022659894452325524,
+          "q99": 0.02101684492215086,
+          "second_half_std": 0.009902492069612159,
+          "signal_to_noise_proxy_abs_mean_over_std": 0.026959923529481795,
+          "skew": -0.5254653512962254,
+          "std": 0.008403481737134616
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": -0.026231480197485862,
+          "high_rows": 352,
+          "other_rank_ic": -0.01550409715108403,
+          "other_rows": 1055,
+          "q75_threshold": 1.0963263669815357
+        },
+        "training_rows": 1407
+      },
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizon": 1,
+      "outer_fold": 3,
+      "target": "forward_log_return"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.0,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 200,
+        "overlap_shared_increments": 0,
+        "rank_ic": 0.06380259506487662,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.1909974993053626,
+          "median": 0.07763267574326202,
+          "min": -0.2430119477632676,
+          "windows": 3
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": -0.07336585739837734,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.003959275670129547,
+          "mean": 0.004953497827181197,
+          "q01": 0.0001303949669635962,
+          "q99": 0.017136454299378417,
+          "second_half_std": 0.0035706259011893883,
+          "signal_to_noise_proxy_abs_mean_over_std": 1.3171622505487588,
+          "skew": 1.1381226835286358,
+          "std": 0.0037607347349329673
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": 0.19951980792316923,
+          "high_rows": 50,
+          "other_rank_ic": 0.006220720920929819,
+          "other_rows": 150,
+          "q75_threshold": 1.0554246201890458
+        },
+        "training_rows": 200
+      },
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizon": 1,
+      "outer_fold": 1,
+      "target": "forward_realized_volatility"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.0,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 804,
+        "overlap_shared_increments": 0,
+        "rank_ic": 0.15046950684723703,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.27668796888024455,
+          "median": 0.0359544317866074,
+          "min": -0.2430119477632676,
+          "windows": 13
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.03146746093263711,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.003951128351884619,
+          "mean": 0.005211200108063973,
+          "q01": 4.2039451258899505e-05,
+          "q99": 0.02179494027887531,
+          "second_half_std": 0.005533390585972442,
+          "signal_to_noise_proxy_abs_mean_over_std": 1.0806446636659635,
+          "skew": 2.086166395101881,
+          "std": 0.004822306798226877
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": 0.17325550465494313,
+          "high_rows": 201,
+          "other_rank_ic": 0.13257134056456404,
+          "other_rows": 603,
+          "q75_threshold": 1.096188372018319
+        },
+        "training_rows": 804
+      },
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizon": 1,
+      "outer_fold": 2,
+      "target": "forward_realized_volatility"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.0,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 1407,
+        "overlap_shared_increments": 0,
+        "rank_ic": 0.19513673486817634,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.27668796888024455,
+          "median": -0.08146707418727425,
+          "min": -0.34281744929146996,
+          "windows": 23
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.07706736175629415,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.004278045772829137,
+          "mean": 0.006024021802636733,
+          "q01": 6.464709004225355e-05,
+          "q99": 0.026421629033449953,
+          "second_half_std": 0.006951789874404503,
+          "signal_to_noise_proxy_abs_mean_over_std": 1.0277563284969267,
+          "skew": 2.4511027004989017,
+          "std": 0.00586133272606236
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": 0.2581477776236982,
+          "high_rows": 352,
+          "other_rank_ic": 0.17268468859934905,
+          "other_rows": 1055,
+          "q75_threshold": 1.0963263669815357
+        },
+        "training_rows": 1407
+      },
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizon": 1,
+      "outer_fold": 3,
+      "target": "forward_realized_volatility"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.5703422053231939,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 52,
+        "overlap_shared_increments": 4,
+        "rank_ic": 0.06054692850015325,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.23673242567379832,
+          "median": 0.11397610447346487,
+          "min": -0.013114754098360657,
+          "windows": 4
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.8230819902968246,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.015527213030241524,
+          "mean": 0.0015840620753094377,
+          "q01": -0.029753024440374514,
+          "q99": 0.030121656540889934,
+          "second_half_std": 0.014405989004417695,
+          "signal_to_noise_proxy_abs_mean_over_std": 0.10596593125303627,
+          "skew": -0.13981438936656157,
+          "std": 0.014948786431431934
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": 0.014132136520196225,
+          "high_rows": 66,
+          "other_rank_ic": 0.06753580237752367,
+          "other_rows": 198,
+          "q75_threshold": 1.047583201431257
+        },
+        "training_rows": 264
+      },
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizon": 5,
+      "outer_fold": 1,
+      "target": "forward_log_return"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.5456702253855279,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 168,
+        "overlap_shared_increments": 4,
+        "rank_ic": -0.0019841761309852845,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.23673242567379832,
+          "median": -0.06101694915254238,
+          "min": -0.2158377327035288,
+          "windows": 14
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.8011867291881005,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.013756019413402612,
+          "mean": 0.0020392222704065247,
+          "q01": -0.0367884118788807,
+          "q99": 0.05466834227737092,
+          "second_half_std": 0.021023066524231988,
+          "signal_to_noise_proxy_abs_mean_over_std": 0.11379041832286138,
+          "skew": -0.12936995975746596,
+          "std": 0.017920861004487837
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": -0.021375557287208902,
+          "high_rows": 211,
+          "other_rank_ic": -0.0011717760144494594,
+          "other_rows": 633,
+          "q75_threshold": 1.1017336983870982
+        },
+        "training_rows": 844
+      },
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizon": 5,
+      "outer_fold": 2,
+      "target": "forward_log_return"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.5428973277074542,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 284,
+        "overlap_shared_increments": 4,
+        "rank_ic": -0.017652657529538478,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.23673242567379832,
+          "median": -0.06674076132258962,
+          "min": -0.24051125312586835,
+          "windows": 23
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.7900086101450009,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.01467024791404598,
+          "mean": 0.0012946979052402296,
+          "q01": -0.05026589228255686,
+          "q99": 0.05109212346548003,
+          "second_half_std": 0.022608023777356052,
+          "signal_to_noise_proxy_abs_mean_over_std": 0.06795136929899928,
+          "skew": -0.266042995690176,
+          "std": 0.01905330118578341
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": -0.03681361134420535,
+          "high_rows": 356,
+          "other_rank_ic": -0.013017778682994119,
+          "other_rows": 1067,
+          "q75_threshold": 1.0942563773119751
+        },
+        "training_rows": 1423
+      },
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizon": 5,
+      "outer_fold": 3,
+      "target": "forward_log_return"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.0,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 52,
+        "overlap_shared_increments": 4,
+        "rank_ic": 0.014642370327857089,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.1824395665462629,
+          "median": -0.30197277021394836,
+          "min": -0.3456515698805224,
+          "windows": 4
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.7160560041603887,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.004120871722314609,
+          "mean": 0.013448822058532919,
+          "q01": 0.006755614130867273,
+          "q99": 0.023627762471874935,
+          "second_half_std": 0.003387465781196711,
+          "signal_to_noise_proxy_abs_mean_over_std": 3.5688443027316517,
+          "skew": 0.40572753953241747,
+          "std": 0.003768396970481164
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": 0.40832898444838756,
+          "high_rows": 66,
+          "other_rank_ic": -0.039380876077047294,
+          "other_rows": 198,
+          "q75_threshold": 1.047583201431257
+        },
+        "training_rows": 264
+      },
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizon": 5,
+      "outer_fold": 1,
+      "target": "forward_realized_volatility"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.0,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 168,
+        "overlap_shared_increments": 4,
+        "rank_ic": 0.3483354339278769,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.4496804667963324,
+          "median": -0.06574048346762992,
+          "min": -0.3456515698805224,
+          "windows": 14
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.8999315786577461,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.004297950755067861,
+          "mean": 0.015036034865372503,
+          "q01": 0.004216827378090776,
+          "q99": 0.04992266313985544,
+          "second_half_std": 0.01020231365131061,
+          "signal_to_noise_proxy_abs_mean_over_std": 1.8631655552427175,
+          "skew": 2.4363953575722412,
+          "std": 0.008070155023563504
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": 0.5973940036535048,
+          "high_rows": 211,
+          "other_rank_ic": 0.22901216542617786,
+          "other_rows": 633,
+          "q75_threshold": 1.1017336983870982
+        },
+        "training_rows": 844
+      },
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizon": 5,
+      "outer_fold": 2,
+      "target": "forward_realized_volatility"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.0,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 284,
+        "overlap_shared_increments": 4,
+        "rank_ic": 0.3898949508782826,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.4496804667963324,
+          "median": -0.19038621839399836,
+          "min": -0.615337593776049,
+          "windows": 23
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.8759978239222903,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.005326657175921411,
+          "mean": 0.016600661774499995,
+          "q01": 0.004761322998790864,
+          "q99": 0.05218564260794611,
+          "second_half_std": 0.0104710101565265,
+          "signal_to_noise_proxy_abs_mean_over_std": 1.8929419308974222,
+          "skew": 1.9917122119370487,
+          "std": 0.008769768107270893
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": 0.4961887651088288,
+          "high_rows": 356,
+          "other_rank_ic": 0.343277125865492,
+          "other_rows": 1067,
+          "q75_threshold": 1.0942563773119751
+        },
+        "training_rows": 1423
+      },
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizon": 5,
+      "outer_fold": 3,
+      "target": "forward_realized_volatility"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.5681233933161953,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 19,
+        "overlap_shared_increments": 19,
+        "rank_ic": -0.005487822455718366,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.040344540150041686,
+          "median": -0.06257293692692414,
+          "min": -0.20727979994442905,
+          "windows": 6
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.9470827566560206,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.02796696766734383,
+          "mean": -0.0018169247425165558,
+          "q01": -0.04932392572458172,
+          "q99": 0.06085140388392252,
+          "second_half_std": 0.025756064089328498,
+          "signal_to_noise_proxy_abs_mean_over_std": 0.06632398299092526,
+          "skew": 0.4625559779233241,
+          "std": 0.02739468681736372
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": -0.11405236883881949,
+          "high_rows": 98,
+          "other_rank_ic": 0.022103085071669464,
+          "other_rows": 292,
+          "q75_threshold": 1.0614352453264886
+        },
+        "training_rows": 390
+      },
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizon": 20,
+      "outer_fold": 1,
+      "target": "forward_log_return"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.5398037077426391,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 45,
+        "overlap_shared_increments": 19,
+        "rank_ic": -0.012493417405337734,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.08130036121144764,
+          "median": -0.042067240900250075,
+          "min": -0.2886357321478189,
+          "windows": 15
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.9395067011026524,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.02625968040737372,
+          "mean": 0.009768344009486304,
+          "q01": -0.05087050001929265,
+          "q99": 0.11539558500795684,
+          "second_half_std": 0.036815421374010615,
+          "signal_to_noise_proxy_abs_mean_over_std": 0.29162660435082094,
+          "skew": 0.6767836490131538,
+          "std": 0.03349606607816612
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": -0.09653490614189303,
+          "high_rows": 230,
+          "other_rank_ic": 0.023953867172087064,
+          "other_rows": 688,
+          "q75_threshold": 1.1025217164367955
+        },
+        "training_rows": 918
+      },
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizon": 20,
+      "outer_fold": 2,
+      "target": "forward_log_return"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.5408587257617729,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 72,
+        "overlap_shared_increments": 19,
+        "rank_ic": -0.026471353847143865,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.08130036121144764,
+          "median": -0.060044456793553774,
+          "min": -0.2886357321478189,
+          "windows": 24
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.9395547081187895,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.028364235893329644,
+          "mean": 0.004213470631302711,
+          "q01": -0.07230461122486463,
+          "q99": 0.10485802331631394,
+          "second_half_std": 0.04070867183769808,
+          "signal_to_noise_proxy_abs_mean_over_std": 0.12011270863260944,
+          "skew": 0.37000527732896016,
+          "std": 0.03507930742108662
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": -0.09959790095469906,
+          "high_rows": 362,
+          "other_rank_ic": 0.0011528519389627564,
+          "other_rows": 1083,
+          "q75_threshold": 1.0910235817309977
+        },
+        "training_rows": 1445
+      },
+      "feature_id": "evo_g1_lagged_ohlc_body_e893b4b4027e",
+      "horizon": 20,
+      "outer_fold": 3,
+      "target": "forward_log_return"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.0,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 19,
+        "overlap_shared_increments": 19,
+        "rank_ic": 0.17041481585627175,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": -0.007891080855793276,
+          "median": -0.23684356765768277,
+          "min": -0.6026118366212837,
+          "windows": 6
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.9167941865178402,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.0033386277065877903,
+          "mean": 0.02739935065339653,
+          "q01": 0.020442494161122763,
+          "q99": 0.03682474431300761,
+          "second_half_std": 0.00460753386756252,
+          "signal_to_noise_proxy_abs_mean_over_std": 6.768695418460443,
+          "skew": -0.05004335559994892,
+          "std": 0.004047951482448088
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": 0.04228908058068588,
+          "high_rows": 98,
+          "other_rank_ic": 0.20496757896076268,
+          "other_rows": 292,
+          "q75_threshold": 1.0614352453264886
+        },
+        "training_rows": 390
+      },
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizon": 20,
+      "outer_fold": 1,
+      "target": "forward_realized_volatility"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.0,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 45,
+        "overlap_shared_increments": 19,
+        "rank_ic": 0.46081466584756653,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.7517643789941651,
+          "median": -0.21922756321200335,
+          "min": -0.6026118366212837,
+          "windows": 15
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.986666762180459,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.004318759220769351,
+          "mean": 0.032970009138628194,
+          "q01": 0.01842326048484395,
+          "q99": 0.09390686462460224,
+          "second_half_std": 0.019117340404445814,
+          "signal_to_noise_proxy_abs_mean_over_std": 2.209156638765234,
+          "skew": 2.5288295835137604,
+          "std": 0.014924251436084746
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": 0.546542919772462,
+          "high_rows": 230,
+          "other_rank_ic": 0.3833419091490221,
+          "other_rows": 688,
+          "q75_threshold": 1.1025217164367955
+        },
+        "training_rows": 918
+      },
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizon": 20,
+      "outer_fold": 2,
+      "target": "forward_realized_volatility"
+    },
+    {
+      "diagnostics": {
+        "feature_missing_rows": 0,
+        "feature_sign_change_rate": 0.0,
+        "interaction_stability": "NOT_EVALUATED: no interaction feature was preregistered in G1",
+        "nominal_nonoverlap_count": 72,
+        "overlap_shared_increments": 19,
+        "rank_ic": 0.5724340399539615,
+        "rolling_rank_ic_60_nonoverlapping": {
+          "max": 0.7517643789941651,
+          "median": -0.29355376493470414,
+          "min": -0.7096971380939151,
+          "windows": 24
+        },
+        "sign_change_interpretation": "feature-state change diagnostic only; no trading policy or turnover is inferred",
+        "target": {
+          "acf1": 0.9819159980237498,
+          "drift_interpretation": "half-window scale comparison is descriptive, not a formal break test",
+          "first_half_std": 0.006663107230382281,
+          "mean": 0.03514994580211633,
+          "q01": 0.019178579384836348,
+          "q99": 0.08708109548109569,
+          "second_half_std": 0.015057149896706168,
+          "signal_to_noise_proxy_abs_mean_over_std": 2.6336964490596544,
+          "skew": 2.0781149759195103,
+          "std": 0.013346240343934246
+        },
+        "training_only_regime": {
+          "feature": "volatility_regime_ratio_20_60",
+          "high_rank_ic": 0.4808790147454024,
+          "high_rows": 362,
+          "other_rank_ic": 0.5937641510915188,
+          "other_rows": 1083,
+          "q75_threshold": 1.0910235817309977
+        },
+        "training_rows": 1445
+      },
+      "feature_id": "evo_g1_lagged_parkinson_volatility_129068e79df8",
+      "horizon": 20,
+      "outer_fold": 3,
+      "target": "forward_realized_volatility"
+    }
+  ],
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

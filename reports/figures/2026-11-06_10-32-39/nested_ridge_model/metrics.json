@@ -1,0 +1,188 @@
+{
+  "directional_accuracy": 0.5233644859813084,
+  "directional_accuracy_moving_block_bootstrap_95pct": [
+    0.411214953271028,
+    0.6074766355140186
+  ],
+  "directional_prevalence_baseline": 0.5327102803738317,
+  "evaluation_start_row": 428,
+  "hac_mse_improvement_sensitivity": {
+    "lag_rule": "unique of 0, target-overlap span minus one, round(n^(1/3)), and ceil(sqrt(n)); capped at n-1",
+    "limitation": "Newey-West Bartlett HAC normal approximation is a sensitivity check, not validated finite-sample inference or a model-selection gate.",
+    "quantity": "training-mean baseline squared error minus model squared error; positive favors model",
+    "scenarios": [
+      {
+        "hac_max_lag_observations": 0,
+        "mean_mse_improvement": -1.1369735053567728e-06,
+        "normal_approximation_95pct_interval": [
+          -5.021754888704293e-06,
+          2.747807877990747e-06
+        ],
+        "standard_error": 1.9820677389942775e-06
+      },
+      {
+        "hac_max_lag_observations": 5,
+        "mean_mse_improvement": -1.1369735053567728e-06,
+        "normal_approximation_95pct_interval": [
+          -5.752843038800819e-06,
+          3.4788960280872726e-06
+        ],
+        "standard_error": 2.355078751371676e-06
+      },
+      {
+        "hac_max_lag_observations": 11,
+        "mean_mse_improvement": -1.1369735053567728e-06,
+        "normal_approximation_95pct_interval": [
+          -6.2493041381007326e-06,
+          3.9753571273871865e-06
+        ],
+        "standard_error": 2.608379885074099e-06
+      }
+    ],
+    "status": "illustrative_hac_sensitivity"
+  },
+  "mae": 0.007896160279783165,
+  "mae_moving_block_bootstrap_95pct": [
+    0.0067868432001446976,
+    0.009436098889048254
+  ],
+  "model": "ridge",
+  "rmse": 0.010090933873672115,
+  "rmse_moving_block_bootstrap_95pct": [
+    0.008879729839297199,
+    0.011674305250997037
+  ],
+  "rows_evaluation": 107,
+  "rows_purged_for_label_overlap": 1,
+  "rows_train": 427,
+  "spearman_ic": 0.008924547894747155,
+  "spearman_ic_block_bootstrap_95pct": [
+    -0.2017167790581036,
+    0.19276514918190757
+  ],
+  "training_end_row_exclusive": 427,
+  "training_start_row": 0,
+  "uncertainty_block_length_sensitivity": {
+    "candidate_rule": "unique of overlap minimum, max(overlap minimum, round(n^(1/3))), max(base, ceil(sqrt(n))), and max(base, 2*base); lengths >= n omitted",
+    "interpretation": "Intervals are shown across block lengths; this sensitivity does not validate coverage or select a preferred inference method.",
+    "minimum_block_length_from_target_overlap": 1,
+    "scenarios": [
+      {
+        "block_length_observations": 1,
+        "intervals_95pct": {
+          "directional_accuracy": [
+            0.42990654205607476,
+            0.6261682242990654
+          ],
+          "mae": [
+            0.006684739597283006,
+            0.009076243104626885
+          ],
+          "rmse": [
+            0.008735719599292431,
+            0.011380587590819575
+          ],
+          "spearman_ic": [
+            -0.1856180106915499,
+            0.2076205349953468
+          ]
+        }
+      },
+      {
+        "block_length_observations": 5,
+        "intervals_95pct": {
+          "directional_accuracy": [
+            0.411214953271028,
+            0.6074766355140186
+          ],
+          "mae": [
+            0.0067868432001446976,
+            0.009436098889048254
+          ],
+          "rmse": [
+            0.008879729839297199,
+            0.011674305250997037
+          ],
+          "spearman_ic": [
+            -0.2017167790581036,
+            0.19276514918190757
+          ]
+        }
+      },
+      {
+        "block_length_observations": 10,
+        "intervals_95pct": {
+          "directional_accuracy": [
+            0.38317757009345793,
+            0.6123831775700932
+          ],
+          "mae": [
+            0.006799132393633266,
+            0.009325932343357067
+          ],
+          "rmse": [
+            0.008791454405117227,
+            0.011553988541180933
+          ],
+          "spearman_ic": [
+            -0.23607835701904956,
+            0.17391552266718666
+          ]
+        }
+      },
+      {
+        "block_length_observations": 11,
+        "intervals_95pct": {
+          "directional_accuracy": [
+            0.3689252336448598,
+            0.6261682242990654
+          ],
+          "mae": [
+            0.006649055712867917,
+            0.009541965075215904
+          ],
+          "rmse": [
+            0.008737754851706551,
+            0.011772039897853937
+          ],
+          "spearman_ic": [
+            -0.2576525473552402,
+            0.15735079760357057
+          ]
+        }
+      }
+    ],
+    "status": "illustrative_sensitivity"
+  },
+  "uncertainty_method": {
+    "block_length_observations": 5,
+    "limitation": "Illustrative dependence-aware uncertainty only; small-sample percentile bounds are not validated OOS inference.",
+    "method": "non-circular moving-block percentile bootstrap",
+    "minimum_block_length_from_target_overlap": 1,
+    "requested_replicates": 500,
+    "scope": "evaluation segment only",
+    "seed": 2718
+  },
+  "volatility_regime_metrics": {
+    "interpretation": "Exploratory conditional diagnostics; the threshold is refit independently inside each training segment.",
+    "state_rule": "high_volatility when validation feature exceeds its training-segment 75th percentile",
+    "states": {
+      "high_volatility": {
+        "improvement_vs_training_mean_baseline": -6.497884007372959e-05,
+        "model_rmse": 0.009912171763202632,
+        "training_mean_baseline_rmse": 0.009847192923128903,
+        "validation_rows": 31
+      },
+      "low_or_normal": {
+        "improvement_vs_training_mean_baseline": -5.31267571831015e-05,
+        "model_rmse": 0.010162947179532745,
+        "training_mean_baseline_rmse": 0.010109820422349643,
+        "validation_rows": 76
+      }
+    },
+    "status": "completed",
+    "threshold_feature": "volatility_regime_ratio_20_60",
+    "threshold_quantile": 0.75,
+    "threshold_value_from_training_only": 1.071640066311613
+  }
+}

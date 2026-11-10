@@ -1,0 +1,17 @@
+{
+  "bug": "evaluate_candidate_inner encoded constant or insufficient Pearson pairs as 1.0 and defaulted no-comparison cases to 1.0. Undefined correlation was therefore treated as observed perfect correlation.",
+  "classification": "SOFTWARE_CORRECTION; NO EMPIRICAL RERUN",
+  "correction": "Only finite Pearson correlations from nonconstant pairs contribute to max_abs_train_correlation. Pair counts and constant/insufficient pair counts are emitted separately. With no valid pairs, status is NOT_COMPARABLE and the generation selector fails closed.",
+  "decision": "FIX_GATE_OR_ALIGNMENT_BUG",
+  "empirical_stage3_rerun": "none",
+  "historical_phase19_3_result": "Preserved exactly: 0/54 passed under its frozen implementation. No retrospective recomputation and no outer predictive claims.",
+  "postrun_current_source_sha256": {
+    "src/quant/eda/phase19_2_feature_evolution.py": "cda73551bea57d51dbdb657726778e8adda82793b8f1abf91d9ddb119ba87248",
+    "src/quant/eda/phase19_4_conditional.py": "d4b87058683d3a70f776b752eb1aa3d3e4e9eea8c4de7211c71d4355992d009d",
+    "src/quant/eda/phase19_4_redundancy.py": "7783a7f526632ccd996b6daa29754d8881efc1e19762e1c7549b85a5e3bbc8b7"
+  },
+  "regression_tests": [
+    "test_constant_pairs_are_not_encoded_as_perfect_correlation",
+    "test_constant_parent_is_excluded_when_other_pairs_are_comparable"
+  ]
+}

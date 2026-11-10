@@ -1,0 +1,62 @@
+{
+  "protocol_id": "quant_phase23_comprehensive_multiasset_eda_v1",
+  "version": "1.0.0",
+  "status": "DECLARED_DURING_PASS1_AFTER_TASK_DISPATCH",
+  "protocol_timing_limit": "Initial read-only workstream tasks were dispatched before this complete diagnostic protocol was written. Computation-start timestamps are not independently established yet; do not represent any result already computed as confirmatory or as protocol-frozen-before-query. This protocol governs only work started after this artifact was created, and all Phase23 summaries remain descriptive/exploratory.",
+  "timestamp_convention": "run-directory timestamp in Asia/Bangkok; capture/query clocks in UTC; date-only source labels remain date-only",
+  "scope": {
+    "source": "PostgreSQL warehouse only",
+    "transaction": "REPEATABLE READ, READ ONLY",
+    "assets": ["XAUUSD", "XAGUSD", "^GSPC", "^VIX", "DX-Y.NYB", "CPIAUCSL", "DFF", "DFII10", "GOLD COT"],
+    "excluded": ["external/provider data pulls", "local CSV empirical inputs", "model fit/tune", "feature selection", "forecast commitments", "protected holdout labels"]
+  },
+  "descriptive_measurements": {
+    "market_price": "level; observed native row counts and date spacing",
+    "return_series": "simple close percent change and natural log close ratio on each asset's own chronologically sorted observations where closes are positive",
+    "robustness": "full sample and separately labeled leave-one-return-out sensitivity only for the previously reported XAGUSD approximately -30.5% close-log-change event; never delete or overwrite a source row",
+    "distribution": "n, mean, median, sample standard deviation, MAD, min/max, p01/p05/p25/p75/p95/p99, skew and excess kurtosis",
+    "dependence": "ACF at fixed lags 1/5/20 for returns, absolute returns, and squared returns; no inferential p-values",
+    "rolling": "20- and 60-native-observation rolling standard deviation; 126-paired-observation descriptive rolling correlations",
+    "subperiods": ["2016-01-01/2019-12-31", "2020-01-01/2022-12-31", "2023-01-01/2026-12-31"],
+    "seasonality": "weekday and calendar-month aggregates with observation counts; descriptive only",
+    "overlap": "exact date-label intersection and left/right unmatched counts, plus pairwise correlations on complete same-date log changes only; no fill",
+    "lag_sensitivity": "prior 1/2/3 native source-observation returns, max date-label age 4 calendar days, explicitly ASSUMED_AVAILABILITY and non-predictive diagnostic",
+    "targets": "descriptive feasibility only: forward log return and cumulative future sum of squared close-log returns at h=1/5/20 native observations; count eligible origin/endpoints, missing/nonfinite/zero/negative share, overlapping-label geometry; no training or model comparison",
+    "xagusd_forensics": "the event is selected by the prior Phase22 aggregate finding (minimum log close change near -0.305); inspect adjacent bars, simple/log return, gold/silver ratio, previous-close/current-open gap, intrabar range and next bar; compare summaries with/without only this return as sensitivity"
+  },
+  "macro_cot_policy": "native observation-period/report-date descriptive summaries only; no release/vintage assertions, no same-date or forward-filled predictive joins",
+  "pass1_macro_cot_descriptives_pending": {
+    "status": "FROZEN_BEFORE_QUERY",
+    "metrics": "For CPIAUCSL, DFF and DFII10 report finite n/nulls and level mean/median/sample-SD/min/max/p05/p95. Report one-step native-record changes only where both adjacent rows are observed; for CPI also require consecutive monthly calendar observations before percentage/log change, otherwise count as skipped and do not bridge the missing month. For COT GOLD report the same level summaries for all numeric position fields and consecutive-row absolute differences with row count; do not assume exactly seven days between reports.",
+    "units": "Use code/schema semantics only (CPI index, rates in percent, COT contract counts); if not supported by current schema/code, mark units unverified.",
+    "limits": "No release-date/vintage/session claims, no carry-forward, no inferential tests, no cross-source join, no target/prediction use. Aggregates only; no per-observation values persisted."
+  },
+  "forecast_ledger_policy": "Phase21 SQLite is opened read-only only; verify hashes/counts/status; do not append events, commit forecasts, mature, or score",
+  "multiplicity_and_adaptivity": "all cross-series, lag, seasonality, and subperiod outputs are descriptive screens; no significance claims or feature selection; no extension beyond declared lags/windows/subperiods",
+  "determinism": "no random sampling, no stochastic fit, fixed sort/rounding/quantile definitions; plots generated from same observed snapshot and protocol; same-data reproduction compares table and semantic hashes",
+  "iteration_budget": {
+    "pass1": "all Q1-Q10, bounded listed summaries",
+    "follow_up_cycles_max": 2,
+    "rule": "any follow-up question and calculation must be added here and to EDA_MISSION before querying/computing; stop when unavailable metadata or adaptive search would be required"
+  },
+  "follow_up_cycles": [
+    {
+      "id": "FU1_Q3_event_index_integrity_repair",
+      "status": "PREDECLARED_BEFORE_RECOMPUTATION",
+      "reason": "Adversarial agent disclosed a first-pass bug: numpy.argmin over a log-return vector with leading NaN selected index 0 / the first observation, so initial event artifacts do not describe the extreme event.",
+      "calculation": "Within sorted unique positive XAGUSD closes, compute r_t=ln(close_t/close_(t-1)) only for finite consecutive pairs; mask nonfinite values before argmin; independently verify selected timestamp and return using adjacent closes. Compare close simple return, previous-close/current-open gap, intrabar range, next native bar, and XAU/XAG ratio on exact dates where both series exist. Calculate fixed descriptive summaries with event included vs excluding only its return, and exact-date XAU/XAG same-date correlation with and without only the event pair. Independently reconstruct the XAU/XAG pairwise return intersection/count from native market_prices and diagnose why the pre-protocol EDA artifact reported n=1,988 despite Phase22's n=2,581; do not select a narrower window. No outlier removal from source, target search, fitting, or threshold selection.",
+      "output": "Preserve failed files with `_invalid_initial_attempt` suffix and record their hashes/reason; corrected artifacts use required canonical names and are labeled exploratory.",
+      "stop_rule": "If event adjacency, date ordering, OHLC, or independently recomputed formula disagree, mark event unresolved and do not extend sensitivity analysis.",
+      "remaining_follow_up_cycles": 1
+    },
+    {
+      "id": "FU2_Q3_XAG_event_target_contribution_sensitivity",
+      "status": "PREDECLARED_BEFORE_CALCULATION",
+      "reason": "The verified XAG return has large influence on sample skew/kurtosis, so target-feasibility sensitivity is needed to answer Phase23 Q3; no predictive statistic or model score will be evaluated.",
+      "calculation": "From sorted native XAG closes, compute finite return r_t=ln(C_t/C_(t-1)); for each eligible origin and h in {1,5,20}, calculate y_h=sum(r_(t+j)^2,j=1..h). Recalculate only a labeled sensitivity y_h_minus_event that replaces the single verified 2026-01-29 event return by zero in any forward target window containing it, without deleting/reindexing a source row or origin. Per horizon report eligible origins, number of affected windows, mean/median/p95/p99/max, zero/positive counts, top-1%-target-sum share, full-minus-sensitivity difference. No model fit, threshold, scoring, ranking, inference or selection.",
+      "output": "xagusd_target_outlier_sensitivity.json and .csv; no per-origin targets or raw closes persisted.",
+      "stop_rule": "Verify target alignment on dates and h counts against target_feasibility.json; stop if count/origin convention differs. This is the last permitted diagnostic follow-up.",
+      "remaining_follow_up_cycles": 0
+    }
+  ]
+}

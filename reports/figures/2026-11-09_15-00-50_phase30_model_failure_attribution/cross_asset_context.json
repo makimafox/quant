@@ -1,0 +1,48 @@
+{
+  "evidence": {
+    "independent_audit": {
+      "classification": "UNVERIFIED_EXPLORATORY_REAL",
+      "dataset_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+      "max_row_qlike_abs_error": 9.899958968162537e-07,
+      "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/independent_audit.json",
+      "sha256": "fe42e03943ae017c71a3b4376cc132c3552582593363b08dc079491c867170a5",
+      "status": "PASS"
+    },
+    "manifest_entries": 36,
+    "manifest_failures": [],
+    "manifest_sha256": "54db79729c7cff151e7fd24c5566d5114b3f023a6c8b4130e2059d5dc5d567e4",
+    "manifest_verified_entries": 36,
+    "paired_loss_report": {
+      "bytes": 9282,
+      "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/paired_loss_report.csv",
+      "sha256": "cc2c57a70e9ec48068e7e82ecbf984ea71e87ce931331cd44928e4cdcf77fba8"
+    },
+    "run_dir": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro"
+  },
+  "interpretation": "Saved XAUUSD summaries show positive Ridge-minus-EWMA mean loss at h=1,5,20; the h=1 median is negative while the mean is large positive and 46.69% of Ridge losses exceed EWMA, consistent with a tail-sensitive mean in that XAU sample. The h=5/h=20 means are also positive but small relative to h=1. This is context only: XAUUSD and ^GSPC differ in asset, sample window, source/provenance, features, model suite, and historical protocol. Phase15.3 is classified UNVERIFIED_EXPLORATORY_REAL, and its independent row QLIKE replay max absolute error is 9.899958968162537e-07. No cross-source pooled scores or common market mechanism are inferred.",
+  "observed_xauusd_fixed_panel_ridge_minus_ewma_by_horizon": {
+    "1": {
+      "fold_mean_deltas": "[1.4758546235584875, 48.110802849033, 2.805236473986225]",
+      "fraction_candidate_loss_greater": "0.46691568836712916",
+      "mean_delta": "17.47178680903793",
+      "median_delta": "-0.21358669419897414",
+      "n_common_rows": "1874"
+    },
+    "20": {
+      "fold_mean_deltas": "[0.9410666979443956, 0.09751009547475835, -0.011082801886809353]",
+      "fraction_candidate_loss_greater": "0.54434993924665853",
+      "mean_delta": "0.342712809327548",
+      "median_delta": "0.010882697816375408",
+      "n_common_rows": "1646"
+    },
+    "5": {
+      "fold_mean_deltas": "[1.032836172983287, 0.17156585342939382, 0.12717915501546267]",
+      "fraction_candidate_loss_greater": "0.51331853496115432",
+      "mean_delta": "0.44403613256564861",
+      "median_delta": "0.0039350093200378744",
+      "n_common_rows": "1802"
+    }
+  },
+  "scope": "Historical XAUUSD pattern context only; no pooling with Phase28.2 ^GSPC QLIKE or cross-asset inference.",
+  "status": "NOT_COMPARABLE"
+}

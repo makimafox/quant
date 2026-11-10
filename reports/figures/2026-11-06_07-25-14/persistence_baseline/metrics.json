@@ -1,0 +1,153 @@
+{
+  "directional_accuracy": 0.48598130841121495,
+  "directional_accuracy_moving_block_bootstrap_95pct": [
+    0.3925233644859813,
+    0.5607476635514018
+  ],
+  "directional_prevalence_baseline": 0.5327102803738317,
+  "evaluation_start_row": 428,
+  "mae": 0.011470424503579366,
+  "mae_moving_block_bootstrap_95pct": [
+    0.009667170718821286,
+    0.01384182078916968
+  ],
+  "model": "persistence",
+  "rmse": 0.014569098962937184,
+  "rmse_moving_block_bootstrap_95pct": [
+    0.01214264424169397,
+    0.01723849802992973
+  ],
+  "rows_evaluation": 107,
+  "rows_purged_for_label_overlap": 1,
+  "rows_train": 427,
+  "spearman_ic": -0.03440506279511746,
+  "spearman_ic_block_bootstrap_95pct": [
+    -0.21286508751106126,
+    0.12727600892089927
+  ],
+  "training_end_row_exclusive": 427,
+  "training_start_row": 0,
+  "uncertainty_block_length_sensitivity": {
+    "candidate_rule": "unique of overlap minimum, max(overlap minimum, round(n^(1/3))), max(base, ceil(sqrt(n))), and max(base, 2*base); lengths >= n omitted",
+    "interpretation": "Intervals are shown across block lengths; this sensitivity does not validate coverage or select a preferred inference method.",
+    "minimum_block_length_from_target_overlap": 1,
+    "scenarios": [
+      {
+        "block_length_observations": 1,
+        "intervals_95pct": {
+          "directional_accuracy": [
+            0.38317757009345793,
+            0.5794392523364486
+          ],
+          "mae": [
+            0.009916771418938517,
+            0.013309142080972773
+          ],
+          "rmse": [
+            0.012575615956452317,
+            0.01673805274158884
+          ],
+          "spearman_ic": [
+            -0.2370618458578648,
+            0.15107568411393102
+          ]
+        }
+      },
+      {
+        "block_length_observations": 5,
+        "intervals_95pct": {
+          "directional_accuracy": [
+            0.3925233644859813,
+            0.5607476635514018
+          ],
+          "mae": [
+            0.009667170718821286,
+            0.01384182078916968
+          ],
+          "rmse": [
+            0.01214264424169397,
+            0.01723849802992973
+          ],
+          "spearman_ic": [
+            -0.21286508751106126,
+            0.12727600892089927
+          ]
+        }
+      },
+      {
+        "block_length_observations": 10,
+        "intervals_95pct": {
+          "directional_accuracy": [
+            0.3925233644859813,
+            0.5607476635514018
+          ],
+          "mae": [
+            0.009946643863689866,
+            0.013859015037130681
+          ],
+          "rmse": [
+            0.01252264014695429,
+            0.016942180334656158
+          ],
+          "spearman_ic": [
+            -0.2183173963090132,
+            0.09995311667504733
+          ]
+        }
+      },
+      {
+        "block_length_observations": 11,
+        "intervals_95pct": {
+          "directional_accuracy": [
+            0.3925233644859813,
+            0.5607476635514018
+          ],
+          "mae": [
+            0.009903095938175293,
+            0.013980313251639643
+          ],
+          "rmse": [
+            0.012401888767611889,
+            0.017179735467967416
+          ],
+          "spearman_ic": [
+            -0.2034398707644161,
+            0.06896536577353236
+          ]
+        }
+      }
+    ],
+    "status": "illustrative_sensitivity"
+  },
+  "uncertainty_method": {
+    "block_length_observations": 5,
+    "limitation": "Illustrative dependence-aware uncertainty only; small-sample percentile bounds are not validated OOS inference.",
+    "method": "non-circular moving-block percentile bootstrap",
+    "minimum_block_length_from_target_overlap": 1,
+    "requested_replicates": 500,
+    "scope": "evaluation segment only",
+    "seed": 2718
+  },
+  "volatility_regime_metrics": {
+    "interpretation": "Exploratory conditional diagnostics; the threshold is refit independently inside each training segment.",
+    "state_rule": "high_volatility when validation feature exceeds its training-segment 75th percentile",
+    "states": {
+      "high_volatility": {
+        "improvement_vs_training_mean_baseline": -0.005377029879891202,
+        "model_rmse": 0.015224222803020104,
+        "training_mean_baseline_rmse": 0.009847192923128903,
+        "validation_rows": 31
+      },
+      "low_or_normal": {
+        "improvement_vs_training_mean_baseline": -0.004183437655597467,
+        "model_rmse": 0.01429325807794711,
+        "training_mean_baseline_rmse": 0.010109820422349643,
+        "validation_rows": 76
+      }
+    },
+    "status": "completed",
+    "threshold_feature": "volatility_regime_ratio_20_60",
+    "threshold_quantile": 0.75,
+    "threshold_value_from_training_only": 1.071640066311613
+  }
+}

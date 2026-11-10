@@ -1,0 +1,1840 @@
+{
+  "folds": {
+    "1": {
+      "eligible_origins": 2075,
+      "garch_status": "completed_all_folds",
+      "outer_folds": [
+        {
+          "fold": 1,
+          "garch_fit": {
+            "converged": true,
+            "distribution": "gaussian",
+            "fit_seconds": 0.04291166699840687,
+            "reason": null,
+            "status": "completed"
+          },
+          "inner_folds": 2,
+          "metrics": {
+            "ewma_daily_variance": {
+              "mae": 4.621768937286167e-05,
+              "qlike": -9.035497444740354,
+              "rmse": 7.490106007660673e-05
+            },
+            "garch11_training_bic_selected": {
+              "mae": 4.088129762198387e-05,
+              "qlike": -8.802887522741486,
+              "rmse": 7.78226703004707e-05
+            },
+            "last_daily_variance_persistence": {
+              "mae": 6.114544537589174e-05,
+              "qlike": 3762.872288532191,
+              "rmse": 0.00010592040275136545
+            },
+            "rolling_daily_variance": {
+              "mae": 4.649836866372157e-05,
+              "qlike": -8.962984434903719,
+              "rmse": 7.577543819988423e-05
+            },
+            "training_mean_variance": {
+              "mae": 4.781409787179536e-05,
+              "qlike": -9.039058647855114,
+              "rmse": 7.542609452584863e-05
+            },
+            "training_median_variance": {
+              "mae": 3.9162130251657586e-05,
+              "qlike": -8.330044790529486,
+              "rmse": 8.022302124062493e-05
+            }
+          },
+          "paired_qlike_bootstrap_vs_training_mean": {
+            "ewma_daily_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.05541722976495194,
+                0.05434979901540198
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.003561203114760724,
+              "reference": "training_mean_variance"
+            },
+            "garch11_training_bic_selected": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.41879257940654063,
+                -0.09514340724021703
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.23617112511363017,
+              "reference": "training_mean_variance"
+            },
+            "last_daily_variance_persistence": {
+              "block_length": 9,
+              "interval_95pct": [
+                -10350.383611241032,
+                -299.79111814968377
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -3771.911347180046,
+              "reference": "training_mean_variance"
+            },
+            "rolling_daily_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.19344724933602797,
+                0.012091011995800231
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.07607421295139798,
+              "reference": "training_mean_variance"
+            },
+            "training_median_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.9802462549105516,
+                -0.4499721926314493
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.7090138573256282,
+              "reference": "training_mean_variance"
+            }
+          },
+          "purged_train_rows": 1,
+          "train_rows": 200,
+          "training_only_regime_metrics": {
+            "lower_three_quartiles": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 3.913250858878412e-05,
+                  "qlike": -9.13001732366343,
+                  "rmse": 6.528400260825162e-05
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 3.635969205184049e-05,
+                  "qlike": -9.095255848727234,
+                  "rmse": 6.565470391121707e-05
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 5.043992041198731e-05,
+                  "qlike": 4523.055015082472,
+                  "rmse": 8.558779025061034e-05
+                },
+                "rolling_daily_variance": {
+                  "mae": 3.869158202902215e-05,
+                  "qlike": -9.044422539046101,
+                  "rmse": 6.579757764251935e-05
+                },
+                "training_mean_variance": {
+                  "mae": 4.451090097419656e-05,
+                  "qlike": -9.160501257865796,
+                  "rmse": 6.527855588780861e-05
+                },
+                "training_median_variance": {
+                  "mae": 3.418806802872348e-05,
+                  "qlike": -8.680458660969114,
+                  "rmse": 6.83044791346838e-05
+                }
+              },
+              "training_only_threshold_trailing20_variance": 4.965406486387038e-05,
+              "validation_rows": 463
+            },
+            "upper_quartile": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 6.64673109964907e-05,
+                  "qlike": -8.765357296954035,
+                  "rmse": 9.727931780524927e-05
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 5.380415798603561e-05,
+                  "qlike": -7.967291628103206,
+                  "rmse": 0.00010509989135825739
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 9.174210005668035e-05,
+                  "qlike": 1590.2512861076193,
+                  "rmse": 0.0001494920904730885
+                },
+                "rolling_daily_variance": {
+                  "mae": 6.881035762585631e-05,
+                  "qlike": -8.7302323224474,
+                  "rmse": 9.888958863524835e-05
+                },
+                "training_mean_variance": {
+                  "mae": 5.725471616554992e-05,
+                  "qlike": -8.691972669861627,
+                  "rmse": 9.884229957503604e-05
+                },
+                "training_median_variance": {
+                  "mae": 5.337812290115445e-05,
+                  "qlike": -7.328553296618701,
+                  "rmse": 0.00010721519392230556
+                }
+              },
+              "training_only_threshold_trailing20_variance": 4.965406486387038e-05,
+              "validation_rows": 162
+            }
+          },
+          "validation_rows": 625
+        },
+        {
+          "fold": 2,
+          "garch_fit": {
+            "converged": true,
+            "distribution": "student_t",
+            "fit_seconds": 0.0358588340022834,
+            "reason": null,
+            "status": "completed"
+          },
+          "inner_folds": 2,
+          "metrics": {
+            "ewma_daily_variance": {
+              "mae": 0.00012037223649384348,
+              "qlike": -8.187068927548662,
+              "rmse": 0.0002476260686831674
+            },
+            "garch11_training_bic_selected": {
+              "mae": 0.00010614333262473359,
+              "qlike": -8.127737768317997,
+              "rmse": 0.00024908325012542096
+            },
+            "last_daily_variance_persistence": {
+              "mae": 0.00014916808571945687,
+              "qlike": 2030.269412558952,
+              "rmse": 0.0003406714516410404
+            },
+            "rolling_daily_variance": {
+              "mae": 0.00012165231450824721,
+              "qlike": -8.137853663089004,
+              "rmse": 0.0002498607527284846
+            },
+            "training_mean_variance": {
+              "mae": 9.80682706821614e-05,
+              "qlike": -7.657428859679011,
+              "rmse": 0.00025697830177916475
+            },
+            "training_median_variance": {
+              "mae": 9.762322987588619e-05,
+              "qlike": -4.075238244794098,
+              "rmse": 0.0002654427466334328
+            }
+          },
+          "paired_qlike_bootstrap_vs_training_mean": {
+            "ewma_daily_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                0.1989864863606392,
+                0.9245166509087184
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.5296400678696522,
+              "reference": "training_mean_variance"
+            },
+            "garch11_training_bic_selected": {
+              "block_length": 9,
+              "interval_95pct": [
+                0.2069760757364533,
+                0.8038883815655884
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.4703089086389862,
+              "reference": "training_mean_variance"
+            },
+            "last_daily_variance_persistence": {
+              "block_length": 9,
+              "interval_95pct": [
+                -5206.138701988868,
+                -238.36034881609731
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -2037.926841418631,
+              "reference": "training_mean_variance"
+            },
+            "rolling_daily_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                0.14469412226207473,
+                0.9380450433546967
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.4804248034099924,
+              "reference": "training_mean_variance"
+            },
+            "training_median_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                -4.817028136012413,
+                -2.5348775680474573
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -3.582190614884913,
+              "reference": "training_mean_variance"
+            }
+          },
+          "purged_train_rows": 1,
+          "train_rows": 825,
+          "training_only_regime_metrics": {
+            "lower_three_quartiles": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 7.573143675335359e-05,
+                  "qlike": -8.243358364957505,
+                  "rmse": 0.00013905880245472364
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 7.640132552259556e-05,
+                  "qlike": -8.234221583837359,
+                  "rmse": 0.00013995467169299137
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 8.320918110419387e-05,
+                  "qlike": 1270.4616764378463,
+                  "rmse": 0.00014589645784527207
+                },
+                "rolling_daily_variance": {
+                  "mae": 7.506172018915521e-05,
+                  "qlike": -8.053880826726946,
+                  "rmse": 0.00014186638507283108
+                },
+                "training_mean_variance": {
+                  "mae": 7.695529123964358e-05,
+                  "qlike": -8.140762042187808,
+                  "rmse": 0.00014163107586921678
+                },
+                "training_median_variance": {
+                  "mae": 7.63794482409323e-05,
+                  "qlike": -5.512279931966668,
+                  "rmse": 0.00015239339212824864
+                }
+              },
+              "training_only_threshold_trailing20_variance": 5.040759809476378e-05,
+              "validation_rows": 122
+            },
+            "upper_quartile": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 0.00013119962728577142,
+                  "qlike": -8.173416221059838,
+                  "rmse": 0.00026739674217573996
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 0.00011335709975487444,
+                  "qlike": -8.101910679862009,
+                  "rmse": 0.00026896047991547845
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 0.00016516607053667775,
+                  "qlike": 2214.556775991904,
+                  "rmse": 0.00037288511388975444
+                },
+                "rolling_daily_variance": {
+                  "mae": 0.0001329526177029375,
+                  "qlike": -8.158220832146997,
+                  "rmse": 0.000269612846125061
+                },
+                "training_mean_variance": {
+                  "mae": 0.00010318911261454149,
+                  "qlike": -7.540198942649044,
+                  "rmse": 0.00027783032072809714
+                },
+                "training_median_variance": {
+                  "mae": 0.00010277579719092471,
+                  "qlike": -3.7266913544659586,
+                  "rmse": 0.00028621097172897714
+                }
+              },
+              "training_only_threshold_trailing20_variance": 5.040759809476378e-05,
+              "validation_rows": 503
+            }
+          },
+          "validation_rows": 625
+        },
+        {
+          "fold": 3,
+          "garch_fit": {
+            "converged": true,
+            "distribution": "student_t",
+            "fit_seconds": 0.060038957992219366,
+            "reason": null,
+            "status": "completed"
+          },
+          "inner_folds": 2,
+          "metrics": {
+            "ewma_daily_variance": {
+              "mae": 8.559925641835158e-05,
+              "qlike": -8.439240734830642,
+              "rmse": 0.00014538662485799104
+            },
+            "garch11_training_bic_selected": {
+              "mae": 8.405815735885267e-05,
+              "qlike": -8.457637421220467,
+              "rmse": 0.00014450934356430558
+            },
+            "last_daily_variance_persistence": {
+              "mae": 0.00011173498852659398,
+              "qlike": 313.36468166050497,
+              "rmse": 0.0002054864629877135
+            },
+            "rolling_daily_variance": {
+              "mae": 8.663296312661643e-05,
+              "qlike": -8.40202162853719,
+              "rmse": 0.0001471194813530926
+            },
+            "training_mean_variance": {
+              "mae": 8.192980065228982e-05,
+              "qlike": -8.429181614870918,
+              "rmse": 0.00014520344579728773
+            },
+            "training_median_variance": {
+              "mae": 7.213454367042945e-05,
+              "qlike": -6.724990741220563,
+              "rmse": 0.00015698981892470044
+            }
+          },
+          "paired_qlike_bootstrap_vs_training_mean": {
+            "ewma_daily_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.05659175643500654,
+                0.07411738804776495
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.010059119959721502,
+              "reference": "training_mean_variance"
+            },
+            "garch11_training_bic_selected": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.013479859157341439,
+                0.07019939687750854
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.028455806349546923,
+              "reference": "training_mean_variance"
+            },
+            "last_daily_variance_persistence": {
+              "block_length": 9,
+              "interval_95pct": [
+                -811.8023432940346,
+                -55.13695380827163
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -321.7938632753759,
+              "reference": "training_mean_variance"
+            },
+            "rolling_daily_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.10360309559396835,
+                0.051671944814902775
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.02715998633373059,
+              "reference": "training_mean_variance"
+            },
+            "training_median_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                -2.1893611502458605,
+                -1.2288795700383914
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -1.704190873650357,
+              "reference": "training_mean_variance"
+            }
+          },
+          "purged_train_rows": 1,
+          "train_rows": 1450,
+          "training_only_regime_metrics": {
+            "lower_three_quartiles": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 6.722995263234097e-05,
+                  "qlike": -8.603153799670077,
+                  "rmse": 0.000127329040649729
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 6.920210330082928e-05,
+                  "qlike": -8.626397084167902,
+                  "rmse": 0.00012705120637490573
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 7.735429061863798e-05,
+                  "qlike": 58.40838197701541,
+                  "rmse": 0.0001408494422983113
+                },
+                "rolling_daily_variance": {
+                  "mae": 6.567601251302232e-05,
+                  "qlike": -8.554374733070848,
+                  "rmse": 0.0001281024972735967
+                },
+                "training_mean_variance": {
+                  "mae": 7.475131095135393e-05,
+                  "qlike": -8.59847675213743,
+                  "rmse": 0.00012788937390324981
+                },
+                "training_median_variance": {
+                  "mae": 6.136139718219331e-05,
+                  "qlike": -7.342477326126199,
+                  "rmse": 0.00013674919747953113
+                }
+              },
+              "training_only_threshold_trailing20_variance": 7.669585754820908e-05,
+              "validation_rows": 342
+            },
+            "upper_quartile": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 0.00010787692271202401,
+                  "qlike": -8.240452549812602,
+                  "rmse": 0.0001646500563556213
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 0.00010207507398241296,
+                  "qlike": -8.252971447007619,
+                  "rmse": 0.00016319498348914318
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 0.00015343072854262575,
+                  "qlike": 622.5670025532477,
+                  "rmse": 0.00026338908867072695
+                },
+                "rolling_daily_variance": {
+                  "mae": 0.0001120488394026774,
+                  "qlike": -8.217252969847433,
+                  "rmse": 0.00016730698676092735
+                },
+                "training_mean_variance": {
+                  "mae": 9.063562858746737e-05,
+                  "qlike": -8.223866235632814,
+                  "rmse": 0.0001637633079378032
+                },
+                "training_median_variance": {
+                  "mae": 8.519984898594984e-05,
+                  "qlike": -5.976124031866921,
+                  "rmse": 0.0001784832065490353
+                }
+              },
+              "training_only_threshold_trailing20_variance": 7.669585754820908e-05,
+              "validation_rows": 282
+            }
+          },
+          "validation_rows": 624
+        }
+      ],
+      "paired_qlike_bootstrap_vs_training_mean": {
+        "ewma_daily_variance": {
+          "block_lengths_by_fold": [
+            9,
+            9,
+            9
+          ],
+          "fold_stratified_interval_95pct": [
+            0.06912599214843267,
+            0.3137503611558038
+          ],
+          "mean_qlike_advantage_reference_minus_candidate": 0.17880265812522594,
+          "reference": "training_mean_variance",
+          "replicates_per_fold": 1000
+        },
+        "garch11_training_bic_selected": {
+          "block_lengths_by_fold": [
+            9,
+            9,
+            9
+          ],
+          "fold_stratified_interval_95pct": [
+            -0.02005719864248735,
+            0.21523324811372224
+          ],
+          "mean_qlike_advantage_reference_minus_candidate": 0.08756272031241452,
+          "reference": "training_mean_variance",
+          "replicates_per_fold": 1000
+        },
+        "last_daily_variance_persistence": {
+          "block_lengths_by_fold": [
+            9,
+            9,
+            9
+          ],
+          "fold_stratified_interval_95pct": [
+            -4722.606378311707,
+            -466.7263532325204
+          ],
+          "mean_qlike_advantage_reference_minus_candidate": -2044.7962852497374,
+          "reference": "training_mean_variance",
+          "replicates_per_fold": 1000
+        },
+        "rolling_daily_variance": {
+          "block_lengths_by_fold": [
+            9,
+            9,
+            9
+          ],
+          "fold_stratified_interval_95pct": [
+            0.0070400620079121,
+            0.2831209127896972
+          ],
+          "mean_qlike_advantage_reference_minus_candidate": 0.12581178632037013,
+          "reference": "training_mean_variance",
+          "replicates_per_fold": 1000
+        },
+        "training_median_variance": {
+          "block_lengths_by_fold": [
+            9,
+            9,
+            9
+          ],
+          "fold_stratified_interval_95pct": [
+            -2.4118036885381864,
+            -1.6092699193443198
+          ],
+          "mean_qlike_advantage_reference_minus_candidate": -1.9986221452985116,
+          "reference": "training_mean_variance",
+          "replicates_per_fold": 1000
+        }
+      },
+      "pooled_metrics": {
+        "ewma_daily_variance": {
+          "mae": 8.406224102013985e-05,
+          "qlike": -8.55399690566433,
+          "rmse": 0.00017134688534740228
+        },
+        "garch11_training_bic_selected": {
+          "mae": 7.702384423485725e-05,
+          "qlike": -8.462756967851519,
+          "rmse": 0.0001722361127524066
+        },
+        "last_daily_variance_persistence": {
+          "mae": 0.00010734716636883006,
+          "qlike": 2036.4210910021982,
+          "rmse": 0.00023771391019460924
+        },
+        "rolling_daily_variance": {
+          "mae": 8.492697223772097e-05,
+          "qlike": -8.501006033859476,
+          "rmse": 0.00017304116383698407
+        },
+        "training_mean_variance": {
+          "mae": 7.593419207750898e-05,
+          "qlike": -8.375194247539104,
+          "rmse": 0.00017590409994355872
+        },
+        "training_median_variance": {
+          "mae": 6.963863678231741e-05,
+          "qlike": -6.376572102240592,
+          "rmse": 0.00018398923709561424
+        }
+      },
+      "target_units": "cumulative squared log returns; not annualized"
+    },
+    "20": {
+      "eligible_origins": 2056,
+      "garch_status": "completed_all_folds",
+      "outer_folds": [
+        {
+          "fold": 1,
+          "garch_fit": {
+            "converged": true,
+            "distribution": "gaussian",
+            "fit_seconds": 0.053352082992205396,
+            "reason": null,
+            "status": "completed"
+          },
+          "inner_folds": 2,
+          "metrics": {
+            "ewma_daily_variance": {
+              "mae": 0.0009654491633847586,
+              "qlike": -5.501352875298793,
+              "rmse": 0.0018114902307823982
+            },
+            "garch11_training_bic_selected": {
+              "mae": 0.0009383065230965995,
+              "qlike": -5.1221608698359535,
+              "rmse": 0.001969858185636922
+            },
+            "last_daily_variance_persistence": {
+              "mae": 0.0016301591648640221,
+              "qlike": 32258.37494248678,
+              "rmse": 0.00332059866407771
+            },
+            "rolling_daily_variance": {
+              "mae": 0.000982266556488738,
+              "qlike": -5.41210960906352,
+              "rmse": 0.0019366588498629593
+            },
+            "training_mean_variance": {
+              "mae": 0.0009196656651071544,
+              "qlike": -5.258075907520433,
+              "rmse": 0.0019289234666737406
+            },
+            "training_median_variance": {
+              "mae": 0.0009220993480731335,
+              "qlike": -5.222532708558337,
+              "rmse": 0.001940864707151411
+            }
+          },
+          "paired_qlike_bootstrap_vs_training_mean": {
+            "ewma_daily_variance": {
+              "block_length": 20,
+              "interval_95pct": [
+                -0.02841862027397427,
+                0.6719532760528174
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.24327696777836058,
+              "reference": "training_mean_variance"
+            },
+            "garch11_training_bic_selected": {
+              "block_length": 20,
+              "interval_95pct": [
+                -0.2565635674559424,
+                -0.039092783295112586
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.1359150376844789,
+              "reference": "training_mean_variance"
+            },
+            "last_daily_variance_persistence": {
+              "block_length": 20,
+              "interval_95pct": [
+                -89428.84923898536,
+                -1015.5555038028187
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -32263.633018394292,
+              "reference": "training_mean_variance"
+            },
+            "rolling_daily_variance": {
+              "block_length": 20,
+              "interval_95pct": [
+                -0.15892132723482824,
+                0.5960059499731212
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.15403370154308754,
+              "reference": "training_mean_variance"
+            },
+            "training_median_variance": {
+              "block_length": 20,
+              "interval_95pct": [
+                -0.06884664805695104,
+                -0.011209293147393745
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.03554319896209645,
+              "reference": "training_mean_variance"
+            }
+          },
+          "purged_train_rows": 20,
+          "train_rows": 390,
+          "training_only_regime_metrics": {
+            "lower_three_quartiles": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 0.0006241071369663005,
+                  "qlike": -5.685674012274976,
+                  "rmse": 0.001337589736749858
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 0.0006025887642338719,
+                  "qlike": -5.644062819151887,
+                  "rmse": 0.0013723246339597192
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 0.0010338526967804545,
+                  "qlike": 49294.65262266365,
+                  "rmse": 0.0016464318958352305
+                },
+                "rolling_daily_variance": {
+                  "mae": 0.000656859365855547,
+                  "qlike": -5.521821876327117,
+                  "rmse": 0.0013868450985294756
+                },
+                "training_mean_variance": {
+                  "mae": 0.0006087374672566439,
+                  "qlike": -5.712901762572358,
+                  "rmse": 0.0013427002296745954
+                },
+                "training_median_variance": {
+                  "mae": 0.0006021993932165238,
+                  "qlike": -5.69605316022588,
+                  "rmse": 0.0013508299274982663
+                }
+              },
+              "training_only_threshold_trailing20_variance": 4.8870848084378194e-05,
+              "validation_rows": 330
+            },
+            "upper_quartile": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 0.0014798001620975033,
+                  "qlike": -5.223608696293586,
+                  "rmse": 0.0023516471384729676
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 0.0014441825980952305,
+                  "qlike": -4.335733274976328,
+                  "rmse": 0.0026248084433206785
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 0.0025287031578666583,
+                  "qlike": 6587.27158879558,
+                  "rmse": 0.004853533574570787
+                },
+                "rolling_daily_variance": {
+                  "mae": 0.0014726061588127238,
+                  "qlike": -5.246789754282758,
+                  "rmse": 0.002550318719359515
+                },
+                "training_mean_variance": {
+                  "mae": 0.0013881876070736768,
+                  "qlike": -4.572721879359997,
+                  "rmse": 0.0025711349253758507
+                },
+                "training_median_variance": {
+                  "mae": 0.0014041403759392575,
+                  "qlike": -4.509008740292174,
+                  "rmse": 0.0025871954172278747
+                }
+              },
+              "training_only_threshold_trailing20_variance": 4.8870848084378194e-05,
+              "validation_rows": 219
+            }
+          },
+          "validation_rows": 549
+        },
+        {
+          "fold": 2,
+          "garch_fit": {
+            "converged": true,
+            "distribution": "student_t",
+            "fit_seconds": 0.029079667001497,
+            "reason": null,
+            "status": "completed"
+          },
+          "inner_folds": 2,
+          "metrics": {
+            "ewma_daily_variance": {
+              "mae": 0.000898140550691386,
+              "qlike": -5.3110615156058705,
+              "rmse": 0.001361039845706242
+            },
+            "garch11_training_bic_selected": {
+              "mae": 0.0007190310647820538,
+              "qlike": -5.316349778265903,
+              "rmse": 0.0011826826518871881
+            },
+            "last_daily_variance_persistence": {
+              "mae": 0.0020652860499353206,
+              "qlike": 13242.33371050437,
+              "rmse": 0.004462722687727581
+            },
+            "rolling_daily_variance": {
+              "mae": 0.0010321382775040284,
+              "qlike": -5.245380436061156,
+              "rmse": 0.0016035296914124276
+            },
+            "training_mean_variance": {
+              "mae": 0.000698138757938476,
+              "qlike": -5.279190938116164,
+              "rmse": 0.0012086112764393784
+            },
+            "training_median_variance": {
+              "mae": 0.0009451845224109465,
+              "qlike": -4.9827552835627875,
+              "rmse": 0.0014110241008324451
+            }
+          },
+          "paired_qlike_bootstrap_vs_training_mean": {
+            "ewma_daily_variance": {
+              "block_length": 20,
+              "interval_95pct": [
+                -0.03954933100321958,
+                0.11778264587092814
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.03187057748970751,
+              "reference": "training_mean_variance"
+            },
+            "garch11_training_bic_selected": {
+              "block_length": 20,
+              "interval_95pct": [
+                -0.009495541681926461,
+                0.0933539460998279
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.0371588401497393,
+              "reference": "training_mean_variance"
+            },
+            "last_daily_variance_persistence": {
+              "block_length": 20,
+              "interval_95pct": [
+                -38760.232023839475,
+                -212.21682374093095
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -13247.612901442488,
+              "reference": "training_mean_variance"
+            },
+            "rolling_daily_variance": {
+              "block_length": 20,
+              "interval_95pct": [
+                -0.1473153087788045,
+                0.0690994880934623
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.03381050205500725,
+              "reference": "training_mean_variance"
+            },
+            "training_median_variance": {
+              "block_length": 20,
+              "interval_95pct": [
+                -0.427264208840856,
+                -0.1903281613751798
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.29643565455337595,
+              "reference": "training_mean_variance"
+            }
+          },
+          "purged_train_rows": 20,
+          "train_rows": 939,
+          "training_only_regime_metrics": {
+            "lower_three_quartiles": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 0.0005818232563616716,
+                  "qlike": -5.339560019446659,
+                  "rmse": 0.0008503634478196002
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 0.0005798583225425479,
+                  "qlike": -5.359613005212733,
+                  "rmse": 0.000842851078112579
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 0.0013532756827732287,
+                  "qlike": 45718.69001776204,
+                  "rmse": 0.001733642431210342
+                },
+                "rolling_daily_variance": {
+                  "mae": 0.000692494794181117,
+                  "qlike": -5.1913932167338315,
+                  "rmse": 0.0009418734553342731
+                },
+                "training_mean_variance": {
+                  "mae": 0.0005340554056519856,
+                  "qlike": -5.408656236964149,
+                  "rmse": 0.0007781660674310372
+                },
+                "training_median_variance": {
+                  "mae": 0.0007706392709790305,
+                  "qlike": -5.170536094856705,
+                  "rmse": 0.0010140763778543394
+                }
+              },
+              "training_only_threshold_trailing20_variance": 5.7720027994685966e-05,
+              "validation_rows": 155
+            },
+            "upper_quartile": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 0.0010225800954150046,
+                  "qlike": -5.299850175262414,
+                  "rmse": 0.0015154872944713024
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 0.0007737817628711996,
+                  "qlike": -5.299329980862962,
+                  "rmse": 0.0012921037241247321
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 0.002345391651230052,
+                  "qlike": 466.10216830909246,
+                  "rmse": 0.005154459578451102
+                },
+                "rolling_daily_variance": {
+                  "mae": 0.001165754368658981,
+                  "qlike": -5.266619062953885,
+                  "rmse": 0.0017982953947864656
+                },
+                "training_mean_variance": {
+                  "mae": 0.0007626893153100649,
+                  "qlike": -5.2282591581125155,
+                  "rmse": 0.0013405884116182143
+                },
+                "training_median_variance": {
+                  "mae": 0.001013850801527563,
+                  "qlike": -4.908882121759342,
+                  "rmse": 0.0015393803376959408
+                }
+              },
+              "training_only_threshold_trailing20_variance": 5.7720027994685966e-05,
+              "validation_rows": 394
+            }
+          },
+          "validation_rows": 549
+        },
+        {
+          "fold": 3,
+          "garch_fit": {
+            "converged": true,
+            "distribution": "student_t",
+            "fit_seconds": 0.06081466699833982,
+            "reason": null,
+            "status": "completed"
+          },
+          "inner_folds": 2,
+          "metrics": {
+            "ewma_daily_variance": {
+              "mae": 0.0007240166712538151,
+              "qlike": -5.370447662420021,
+              "rmse": 0.0009333160859833922
+            },
+            "garch11_training_bic_selected": {
+              "mae": 0.0006462550970143535,
+              "qlike": -5.4360836473897125,
+              "rmse": 0.0008288444614937434
+            },
+            "last_daily_variance_persistence": {
+              "mae": 0.0017342353787063688,
+              "qlike": 264.74356190508246,
+              "rmse": 0.002926322283302888
+            },
+            "rolling_daily_variance": {
+              "mae": 0.0007671937359415219,
+              "qlike": -5.314954948851251,
+              "rmse": 0.0010102389758578896
+            },
+            "training_mean_variance": {
+              "mae": 0.000672537974141812,
+              "qlike": -5.426958019356366,
+              "rmse": 0.0008504454349586221
+            },
+            "training_median_variance": {
+              "mae": 0.0007719427960542026,
+              "qlike": -5.3138816070753885,
+              "rmse": 0.0010133963000068054
+            }
+          },
+          "paired_qlike_bootstrap_vs_training_mean": {
+            "ewma_daily_variance": {
+              "block_length": 20,
+              "interval_95pct": [
+                -0.18767879434804546,
+                0.03872062510895078
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.05651035693634609,
+              "reference": "training_mean_variance"
+            },
+            "garch11_training_bic_selected": {
+              "block_length": 20,
+              "interval_95pct": [
+                -0.03129909783319488,
+                0.04459209874273447
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.009125628033346737,
+              "reference": "training_mean_variance"
+            },
+            "last_daily_variance_persistence": {
+              "block_length": 20,
+              "interval_95pct": [
+                -532.3849402331258,
+                -88.18641279178608
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -270.17051992443885,
+              "reference": "training_mean_variance"
+            },
+            "rolling_daily_variance": {
+              "block_length": 20,
+              "interval_95pct": [
+                -0.2756458892229588,
+                0.015234543807531266
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.1120030705051157,
+              "reference": "training_mean_variance"
+            },
+            "training_median_variance": {
+              "block_length": 20,
+              "interval_95pct": [
+                -0.18465334456674837,
+                -0.04028141170355625
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.11307641228097778,
+              "reference": "training_mean_variance"
+            }
+          },
+          "purged_train_rows": 20,
+          "train_rows": 1488,
+          "training_only_regime_metrics": {
+            "lower_three_quartiles": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 0.0007143477428966122,
+                  "qlike": -5.419140461503755,
+                  "rmse": 0.0009751937196755536
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 0.0006925811462024239,
+                  "qlike": -5.524288330574682,
+                  "rmse": 0.0009149836095250443
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 0.00131890310815346,
+                  "qlike": 311.0430688557515,
+                  "rmse": 0.0017112520274841342
+                },
+                "rolling_daily_variance": {
+                  "mae": 0.0007117539355081181,
+                  "qlike": -5.330688091738401,
+                  "rmse": 0.0010001807687847768
+                },
+                "training_mean_variance": {
+                  "mae": 0.0007236490458978491,
+                  "qlike": -5.530929730483322,
+                  "rmse": 0.00090794373504464
+                },
+                "training_median_variance": {
+                  "mae": 0.0007305317288021193,
+                  "qlike": -5.457042150907106,
+                  "rmse": 0.0010086901241971144
+                }
+              },
+              "training_only_threshold_trailing20_variance": 7.734732437899788e-05,
+              "validation_rows": 296
+            },
+            "upper_quartile": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 0.000735373825197196,
+                  "qlike": -5.313252946035951,
+                  "rmse": 0.0008815895187642206
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 0.000591840372571223,
+                  "qlike": -5.332478146505781,
+                  "rmse": 0.0007145234836025667
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 0.00222208598221296,
+                  "qlike": 210.3600140582649,
+                  "rmse": 0.0038964375861873387
+                },
+                "rolling_daily_variance": {
+                  "mae": 0.0008323135015299645,
+                  "qlike": -5.296474749269518,
+                  "rmse": 0.0010219269520429064
+                },
+                "training_mean_variance": {
+                  "mae": 0.0006125027469998001,
+                  "qlike": -5.304832517397719,
+                  "rmse": 0.0007774959180196472
+                },
+                "training_median_variance": {
+                  "mae": 0.0008205843671122052,
+                  "qlike": -5.1457247778127355,
+                  "rmse": 0.0010188964276424363
+                }
+              },
+              "training_only_threshold_trailing20_variance": 7.734732437899788e-05,
+              "validation_rows": 252
+            }
+          },
+          "validation_rows": 548
+        }
+      ],
+      "paired_qlike_bootstrap_vs_training_mean": {
+        "ewma_daily_variance": {
+          "block_lengths_by_fold": [
+            20,
+            20,
+            20
+          ],
+          "fold_stratified_interval_95pct": [
+            -0.04124945211058389,
+            0.223864560387774
+          ],
+          "mean_qlike_advantage_reference_minus_candidate": 0.07295767117317845,
+          "reference": "training_mean_variance",
+          "replicates_per_fold": 1000
+        },
+        "garch11_training_bic_selected": {
+          "block_lengths_by_fold": [
+            20,
+            20,
+            20
+          ],
+          "fold_stratified_interval_95pct": [
+            -0.07571074210958018,
+            0.007256930200790416
+          ],
+          "mean_qlike_advantage_reference_minus_candidate": -0.02990055181306077,
+          "reference": "training_mean_variance",
+          "replicates_per_fold": 1000
+        },
+        "last_daily_variance_persistence": {
+          "block_lengths_by_fold": [
+            20,
+            20,
+            20
+          ],
+          "fold_stratified_interval_95pct": [
+            -37989.78048124144,
+            -1280.3537006422857
+          ],
+          "mean_qlike_advantage_reference_minus_candidate": -15269.579255716271,
+          "reference": "training_mean_variance",
+          "replicates_per_fold": 1000
+        },
+        "rolling_daily_variance": {
+          "block_lengths_by_fold": [
+            20,
+            20,
+            20
+          ],
+          "fold_stratified_interval_95pct": [
+            -0.12422366930684733,
+            0.15323698673829572
+          ],
+          "mean_qlike_advantage_reference_minus_candidate": 0.0028097532698376014,
+          "reference": "training_mean_variance",
+          "replicates_per_fold": 1000
+        },
+        "training_median_variance": {
+          "block_lengths_by_fold": [
+            20,
+            20,
+            20
+          ],
+          "fold_stratified_interval_95pct": [
+            -0.1971581002447996,
+            -0.10324455689418775
+          ],
+          "mean_qlike_advantage_reference_minus_candidate": -0.1483731862150487,
+          "reference": "training_mean_variance",
+          "replicates_per_fold": 1000
+        }
+      },
+      "pooled_metrics": {
+        "ewma_daily_variance": {
+          "mae": 0.0008626196165704097,
+          "qlike": -5.3943018345156935,
+          "rmse": 0.0014150460353953035
+        },
+        "garch11_training_bic_selected": {
+          "mae": 0.0007679381099084124,
+          "qlike": -5.291443611529455,
+          "rmse": 0.0014104887042826672
+        },
+        "last_daily_variance_persistence": {
+          "mae": 0.0018099394960242583,
+          "qlike": 15264.25791155293,
+          "rmse": 0.0036292342987858934
+        },
+        "rolling_daily_variance": {
+          "mae": 0.000927296732173744,
+          "qlike": -5.324153916612352,
+          "rmse": 0.0015647298470698324
+        },
+        "training_mean_variance": {
+          "mae": 0.0007635026962829673,
+          "qlike": -5.3213441633425145,
+          "rmse": 0.0014032122096585562
+        },
+        "training_median_variance": {
+          "mae": 0.000879807713932845,
+          "qlike": -5.172970977127467,
+          "rmse": 0.0015041240185633125
+        }
+      },
+      "target_units": "cumulative squared log returns; not annualized"
+    },
+    "5": {
+      "eligible_origins": 2071,
+      "garch_status": "completed_all_folds",
+      "outer_folds": [
+        {
+          "fold": 1,
+          "garch_fit": {
+            "converged": true,
+            "distribution": "gaussian",
+            "fit_seconds": 0.04244283300067764,
+            "reason": null,
+            "status": "completed"
+          },
+          "inner_folds": 2,
+          "metrics": {
+            "ewma_daily_variance": {
+              "mae": 0.00018521441313002984,
+              "qlike": -7.2769603734672295,
+              "rmse": 0.00037477548370879344
+            },
+            "garch11_training_bic_selected": {
+              "mae": 0.00020915985374785526,
+              "qlike": -6.593111378914938,
+              "rmse": 0.000504724182523867
+            },
+            "last_daily_variance_persistence": {
+              "mae": 0.000329843015740661,
+              "qlike": 13089.390586399868,
+              "rmse": 0.0006507949328488081
+            },
+            "rolling_daily_variance": {
+              "mae": 0.0001842031432495716,
+              "qlike": -7.241813347076558,
+              "rmse": 0.00035607517246696174
+            },
+            "training_mean_variance": {
+              "mae": 0.00021087752137955652,
+              "qlike": -7.071168933235593,
+              "rmse": 0.0004806139002164921
+            },
+            "training_median_variance": {
+              "mae": 0.00020457218595702778,
+              "qlike": -6.953906890332938,
+              "rmse": 0.000489795878944398
+            }
+          },
+          "paired_qlike_bootstrap_vs_training_mean": {
+            "ewma_daily_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                0.0001578632422480346,
+                0.5198084711578317
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.20579144023163662,
+              "reference": "training_mean_variance"
+            },
+            "garch11_training_bic_selected": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.9569457865481098,
+                -0.15716772544010676
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.4780575543206552,
+              "reference": "training_mean_variance"
+            },
+            "last_daily_variance_persistence": {
+              "block_length": 9,
+              "interval_95pct": [
+                -34142.51320756482,
+                -1189.2131704545402
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -13096.4617553331,
+              "reference": "training_mean_variance"
+            },
+            "rolling_daily_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.06536946084761178,
+                0.4796781561915825
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.17064441384096554,
+              "reference": "training_mean_variance"
+            },
+            "training_median_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.2372110760878473,
+                -0.026234380132393164
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.11726204290265602,
+              "reference": "training_mean_variance"
+            }
+          },
+          "purged_train_rows": 5,
+          "train_rows": 264,
+          "training_only_regime_metrics": {
+            "lower_three_quartiles": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 0.00011860460479563148,
+                  "qlike": -7.510191014092347,
+                  "rmse": 0.00016037601471968638
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 0.00011228010814889041,
+                  "qlike": -7.496644477151175,
+                  "rmse": 0.00016263586463193886
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 0.00020520170052616333,
+                  "qlike": 15760.328944707055,
+                  "rmse": 0.00030614465078387037
+                },
+                "rolling_daily_variance": {
+                  "mae": 0.0001191782507906689,
+                  "qlike": -7.453895712448488,
+                  "rmse": 0.00016326774899919256
+                },
+                "training_mean_variance": {
+                  "mae": 0.00012698213590265256,
+                  "qlike": -7.549594461371396,
+                  "rmse": 0.00015672267380533838
+                },
+                "training_median_variance": {
+                  "mae": 0.00011408946953514062,
+                  "qlike": -7.554559768097516,
+                  "rmse": 0.00015500378639117315
+                }
+              },
+              "training_only_threshold_trailing20_variance": 4.938207406175784e-05,
+              "validation_rows": 427
+            },
+            "upper_quartile": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 0.00034867641404260523,
+                  "qlike": -6.704607019749272,
+                  "rmse": 0.000649632148578056
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 0.0004469049765683034,
+                  "qlike": -4.375820384967394,
+                  "rmse": 0.0009027681424460034
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 0.0006357156685946299,
+                  "qlike": 6534.846454232236,
+                  "rmse": 0.0011103576599966539
+                },
+                "rolling_daily_variance": {
+                  "mae": 0.00034377572416883275,
+                  "qlike": -6.721358346997168,
+                  "rmse": 0.0006103430436834336
+                },
+                "training_mean_variance": {
+                  "mae": 0.00041675872596943,
+                  "qlike": -5.897101688902331,
+                  "rmse": 0.0008588178518791579
+                },
+                "training_median_variance": {
+                  "mae": 0.0004266188521187853,
+                  "qlike": -5.479890920186532,
+                  "rmse": 0.0008773023096921278
+                }
+              },
+              "training_only_threshold_trailing20_variance": 4.938207406175784e-05,
+              "validation_rows": 174
+            }
+          },
+          "validation_rows": 601
+        },
+        {
+          "fold": 2,
+          "garch_fit": {
+            "converged": true,
+            "distribution": "student_t",
+            "fit_seconds": 0.03192700000363402,
+            "reason": null,
+            "status": "completed"
+          },
+          "inner_folds": 2,
+          "metrics": {
+            "ewma_daily_variance": {
+              "mae": 0.00035860914320346007,
+              "qlike": -6.638065397760856,
+              "rmse": 0.0005615146502135786
+            },
+            "garch11_training_bic_selected": {
+              "mae": 0.0003057457144505639,
+              "qlike": -6.656429416189439,
+              "rmse": 0.0005233461520554837
+            },
+            "last_daily_variance_persistence": {
+              "mae": 0.0005831238305766074,
+              "qlike": 9413.153647220019,
+              "rmse": 0.0012414271096379942
+            },
+            "rolling_daily_variance": {
+              "mae": 0.0003834789386209288,
+              "qlike": -6.566722117197283,
+              "rmse": 0.0006091903239300971
+            },
+            "training_mean_variance": {
+              "mae": 0.0003019810509812186,
+              "qlike": -6.455770641149593,
+              "rmse": 0.0005640211731435085
+            },
+            "training_median_variance": {
+              "mae": 0.00032990661297312553,
+              "qlike": -5.963479536893218,
+              "rmse": 0.0005998973827559248
+            }
+          },
+          "paired_qlike_bootstrap_vs_training_mean": {
+            "ewma_daily_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                0.022378662098727884,
+                0.36778524745157243
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.18229475661126213,
+              "reference": "training_mean_variance"
+            },
+            "garch11_training_bic_selected": {
+              "block_length": 9,
+              "interval_95pct": [
+                0.06772547927631206,
+                0.3823690881545375
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.2006587750398445,
+              "reference": "training_mean_variance"
+            },
+            "last_daily_variance_persistence": {
+              "block_length": 9,
+              "interval_95pct": [
+                -27201.45237102366,
+                -252.42919382383909
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -9419.609417861171,
+              "reference": "training_mean_variance"
+            },
+            "rolling_daily_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.07169715395090306,
+                0.34700290470953
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.1109514760476914,
+              "reference": "training_mean_variance"
+            },
+            "training_median_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.6842643178598756,
+                -0.32709476800765075
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.49229110425637485,
+              "reference": "training_mean_variance"
+            }
+          },
+          "purged_train_rows": 5,
+          "train_rows": 865,
+          "training_only_regime_metrics": {
+            "lower_three_quartiles": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 0.0002703118874763356,
+                  "qlike": -6.543104667485194,
+                  "rmse": 0.0003687789581728622
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 0.0002676779799944023,
+                  "qlike": -6.589757560041003,
+                  "rmse": 0.0003651025998730902
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 0.000386996509573755,
+                  "qlike": 1171.3699852797226,
+                  "rmse": 0.0005100721367043855
+                },
+                "rolling_daily_variance": {
+                  "mae": 0.0002827969447103455,
+                  "qlike": -6.262446195069755,
+                  "rmse": 0.00039616275141820466
+                },
+                "training_mean_variance": {
+                  "mae": 0.00027105788751524766,
+                  "qlike": -6.586925745244321,
+                  "rmse": 0.000368018850543333
+                },
+                "training_median_variance": {
+                  "mae": 0.00030189288687004637,
+                  "qlike": -6.158677601850256,
+                  "rmse": 0.00041429883706708466
+                }
+              },
+              "training_only_threshold_trailing20_variance": 5.104142890245034e-05,
+              "validation_rows": 102
+            },
+            "upper_quartile": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 0.0003766578808470808,
+                  "qlike": -6.657476208358284,
+                  "rmse": 0.0005932532033952136
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 0.00031352709504080126,
+                  "qlike": -6.670057731474287,
+                  "rmse": 0.0005501175269901237
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 0.0006232139843687737,
+                  "qlike": 11097.846900762926,
+                  "rmse": 0.0013427517857889954
+                },
+                "rolling_daily_variance": {
+                  "mae": 0.0004040592259533525,
+                  "qlike": -6.628918798674254,
+                  "rmse": 0.000644120068874716
+                },
+                "training_mean_variance": {
+                  "mae": 0.0003083020182628399,
+                  "qlike": -6.428961381394759,
+                  "rmse": 0.0005962060862643495
+                },
+                "training_median_variance": {
+                  "mae": 0.00033563286560341424,
+                  "qlike": -5.923579331230657,
+                  "rmse": 0.0006311524578182174
+                }
+              },
+              "training_only_threshold_trailing20_variance": 5.104142890245034e-05,
+              "validation_rows": 499
+            }
+          },
+          "validation_rows": 601
+        },
+        {
+          "fold": 3,
+          "garch_fit": {
+            "converged": true,
+            "distribution": "student_t",
+            "fit_seconds": 0.05478920799214393,
+            "reason": null,
+            "status": "completed"
+          },
+          "inner_folds": 2,
+          "metrics": {
+            "ewma_daily_variance": {
+              "mae": 0.00023853804314952548,
+              "qlike": -6.816442831555268,
+              "rmse": 0.00035302760726324686
+            },
+            "garch11_training_bic_selected": {
+              "mae": 0.00023128375422577747,
+              "qlike": -6.841267849574363,
+              "rmse": 0.00034300935528392524
+            },
+            "last_daily_variance_persistence": {
+              "mae": 0.0004537075740256221,
+              "qlike": 429.9445429823215,
+              "rmse": 0.0007681441715873573
+            },
+            "rolling_daily_variance": {
+              "mae": 0.00025271895222436596,
+              "qlike": -6.767584247377646,
+              "rmse": 0.00037179524060013483
+            },
+            "training_mean_variance": {
+              "mae": 0.0002375837058338375,
+              "qlike": -6.813657955820182,
+              "rmse": 0.00035096902510382654
+            },
+            "training_median_variance": {
+              "mae": 0.00024503155714859825,
+              "qlike": -6.593727933923101,
+              "rmse": 0.0003925091990968634
+            }
+          },
+          "paired_qlike_bootstrap_vs_training_mean": {
+            "ewma_daily_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.06446893022271201,
+                0.06808385560935766
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.0027848757350862623,
+              "reference": "training_mean_variance"
+            },
+            "garch11_training_bic_selected": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.011968379423224953,
+                0.06555315278423096
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": 0.027609893754181058,
+              "reference": "training_mean_variance"
+            },
+            "last_daily_variance_persistence": {
+              "block_length": 9,
+              "interval_95pct": [
+                -924.1095125647859,
+                -102.13299468181332
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -436.75820093814156,
+              "reference": "training_mean_variance"
+            },
+            "rolling_daily_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.1315149904505465,
+                0.04267851167091023
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.046073708442536554,
+              "reference": "training_mean_variance"
+            },
+            "training_median_variance": {
+              "block_length": 9,
+              "interval_95pct": [
+                -0.33049639998584407,
+                -0.11358265081782506
+              ],
+              "mean_qlike_advantage_reference_minus_candidate": -0.21993002189708175,
+              "reference": "training_mean_variance"
+            }
+          },
+          "purged_train_rows": 5,
+          "train_rows": 1466,
+          "training_only_regime_metrics": {
+            "lower_three_quartiles": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 0.0002059927047500081,
+                  "qlike": -6.923071049612783,
+                  "rmse": 0.0003467402581170169
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 0.00021385866460759182,
+                  "qlike": -6.957194995607339,
+                  "rmse": 0.0003433388629265489
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 0.0003344417957917858,
+                  "qlike": 536.2772588674547,
+                  "rmse": 0.00048470181506547494
+                },
+                "rolling_daily_variance": {
+                  "mae": 0.000207657330629027,
+                  "qlike": -6.8594286929866275,
+                  "rmse": 0.00035592746951098204
+                },
+                "training_mean_variance": {
+                  "mae": 0.00023648972707050492,
+                  "qlike": -6.934137029300686,
+                  "rmse": 0.0003501867355821217
+                },
+                "training_median_variance": {
+                  "mae": 0.000220268500181251,
+                  "qlike": -6.787823151686122,
+                  "rmse": 0.00037714726513344
+                }
+              },
+              "training_only_threshold_trailing20_variance": 7.75260885736577e-05,
+              "validation_rows": 339
+            },
+            "upper_quartile": {
+              "metrics": {
+                "ewma_daily_variance": {
+                  "mae": 0.0002808095746339561,
+                  "qlike": -6.6779487092506775,
+                  "rmse": 0.00036103050389016763
+                },
+                "garch11_training_bic_selected": {
+                  "mae": 0.0002539163418907771,
+                  "qlike": -6.690695809324636,
+                  "rmse": 0.000342580900933528
+                },
+                "last_daily_variance_persistence": {
+                  "mae": 0.000608615998628191,
+                  "qlike": 291.83423384415954,
+                  "rmse": 0.0010253193652850789
+                },
+                "rolling_daily_variance": {
+                  "mae": 0.00031124726533095557,
+                  "qlike": -6.648292036414255,
+                  "rmse": 0.0003914459946478861
+                },
+                "training_mean_variance": {
+                  "mae": 0.00023900462077931548,
+                  "qlike": -6.657173641989181,
+                  "rmse": 0.00035198250661191483
+                },
+                "training_median_variance": {
+                  "mae": 0.0002771950679222791,
+                  "qlike": -6.3416272487826255,
+                  "rmse": 0.00041160699284465134
+                }
+              },
+              "training_only_threshold_trailing20_variance": 7.75260885736577e-05,
+              "validation_rows": 261
+            }
+          },
+          "validation_rows": 600
+        }
+      ],
+      "paired_qlike_bootstrap_vs_training_mean": {
+        "ewma_daily_variance": {
+          "block_lengths_by_fold": [
+            9,
+            9,
+            9
+          ],
+          "fold_stratified_interval_95pct": [
+            0.031176656018785293,
+            0.24861669605930517
+          ],
+          "mean_qlike_advantage_reference_minus_candidate": 0.13036111528503547,
+          "reference": "training_mean_variance",
+          "replicates_per_fold": 1000
+        },
+        "garch11_training_bic_selected": {
+          "block_lengths_by_fold": [
+            9,
+            9,
+            9
+          ],
+          "fold_stratified_interval_95pct": [
+            -0.2483775233605274,
+            0.03985130442803776
+          ],
+          "mean_qlike_advantage_reference_minus_candidate": -0.08332448950902252,
+          "reference": "training_mean_variance",
+          "replicates_per_fold": 1000
+        },
+        "last_daily_variance_persistence": {
+          "block_lengths_by_fold": [
+            9,
+            9,
+            9
+          ],
+          "fold_stratified_interval_95pct": [
+            -16860.167512318185,
+            -1058.6384956073634
+          ],
+          "mean_qlike_advantage_reference_minus_candidate": -7654.946556965951,
+          "reference": "training_mean_variance",
+          "replicates_per_fold": 1000
+        },
+        "rolling_daily_variance": {
+          "block_lengths_by_fold": [
+            9,
+            9,
+            9
+          ],
+          "fold_stratified_interval_95pct": [
+            -0.026706163910691652,
+            0.20326786508548714
+          ],
+          "mean_qlike_advantage_reference_minus_candidate": 0.07857652872228683,
+          "reference": "training_mean_variance",
+          "replicates_per_fold": 1000
+        },
+        "training_median_variance": {
+          "block_lengths_by_fold": [
+            9,
+            9,
+            9
+          ],
+          "fold_stratified_interval_95pct": [
+            -0.36323124290954995,
+            -0.19757089289032664
+          ],
+          "mean_qlike_advantage_reference_minus_candidate": -0.27652577945661855,
+          "reference": "training_mean_variance",
+          "replicates_per_fold": 1000
+        }
+      },
+      "pooled_metrics": {
+        "ewma_daily_variance": {
+          "mae": 0.00026079954675146656,
+          "qlike": -6.9105417244402,
+          "rmse": 0.0004398857620946078
+        },
+        "garch11_training_bic_selected": {
+          "mae": 0.0002487394556174897,
+          "qlike": -6.696856119646142,
+          "rmse": 0.00046420393923699943
+        },
+        "last_daily_variance_persistence": {
+          "mae": 0.00045555916706551146,
+          "qlike": 7648.166376356795,
+          "rmse": 0.0009228860850514531
+        },
+        "rolling_daily_variance": {
+          "mae": 0.00027347852527124876,
+          "qlike": -6.8587571378774514,
+          "rmse": 0.00046052758341761784
+        },
+        "training_mean_variance": {
+          "mae": 0.00025015439816266835,
+          "qlike": -6.780180609155164,
+          "rmse": 0.0004734472409159491
+        },
+        "training_median_variance": {
+          "mae": 0.00025984500135748116,
+          "qlike": -6.5036548296985455,
+          "rmse": 0.0005013322890565133
+        }
+      },
+      "target_units": "cumulative squared log returns; not annualized"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "attempt": 1,
+  "stage": "Gate C contract validation only; no model/fit/QLIKE",
+  "status": "FAILED_VALIDATOR_IMPLEMENTATION_DEFECT",
+  "gate_c_status": "GATE_C_FAIL",
+  "failure_reasons": [
+    "h1 outer1 inner minimum support",
+    "h1 outer2 inner minimum support",
+    "h1 outer3 inner minimum support",
+    "h20 outer1 inner minimum support",
+    "h20 outer2 inner minimum support",
+    "h20 outer3 inner minimum support",
+    "h5 outer1 inner minimum support",
+    "h5 outer2 inner minimum support",
+    "h5 outer3 inner minimum support"
+  ],
+  "root_cause": "Inner support check applied len() to a split dictionary rather than reading split[\"n\"], causing false failures for all inner folds. Phase32 expected fold ranges/counts had matched.",
+  "empirical_outcomes": false,
+  "model_fit_count": 0,
+  "qlike_count": 0,
+  "preserved_artifacts": {
+    "gate_c_prepare_attempt1_failed.py": "227d5d67a0a9f13ecc05e9afd2b7dc26f0fe7d52764501e2af26612d9690780d",
+    "gate_c_causal_contract_attempt1_failed.json": "446056e9765731421e9a65d703b2df15245eb06539f47f0e82af7fa809ff68cf",
+    "gate_c_fold_membership_attempt1_failed.json": "96f08af6d15b306828d9c86bc3cfe6b4266f48eb900cb0a5c2a1e60e5acecb79"
+  },
+  "retry_basis": "Narrow deterministic validation-code correction; same frozen source contract, formulas, boundaries and thresholds; not an adaptive empirical retry. All outputs from attempt 1 retained."
+}

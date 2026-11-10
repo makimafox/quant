@@ -1,0 +1,107 @@
+{
+  "clock_field_summary": {
+    "ingested_at": {
+      "distinct": 1,
+      "historical_availability_evidence": false,
+      "value": "2026-11-07T23:12:04.431432+00:00",
+      "varchar_nonnull": 2514
+    },
+    "source_timestamp_th": {
+      "ISO8601_parseable": 2514,
+      "authenticated_close_or_availability_clock": false,
+      "date_prefix_matches_trade_date": 2514,
+      "distinct": 2514,
+      "timezone_offset": "+0700",
+      "varchar_nonnull": 2514
+    }
+  },
+  "date_range": [
+    "2016-11-07",
+    "2026-11-05"
+  ],
+  "interpretation": "Structural/data-contract checks pass for the observed rows. Provider/product, price basis beyond close=adj_close, interval, session, completion and availability remain unverified.",
+  "key_quality": {
+    "duplicate_symbol_trade_date_keys": 0,
+    "primary_key": [
+      "symbol",
+      "trade_date"
+    ],
+    "strictly_increasing_trade_date_rows": true
+  },
+  "n": 2514,
+  "null_counts": {
+    "adj_close": 0,
+    "close": 0,
+    "high": 0,
+    "ingested_at": 0,
+    "low": 0,
+    "ohlc_valid": 0,
+    "open": 0,
+    "price_status": 0,
+    "provider_symbol": 0,
+    "provider_timestamp_raw": 0,
+    "source": 0,
+    "source_exchange": 0,
+    "source_interval": 0,
+    "source_timestamp_th": 0,
+    "symbol": 0,
+    "trade_date": 0,
+    "volume": 0,
+    "volume_status": 0
+  },
+  "numeric_quality": {
+    "OHLC_incoherent_rows": 0,
+    "adj_close_equality_interpretation": "observed equality only; does not authenticate provider adjustment policy",
+    "adj_close_equals_close_rows": 2514,
+    "adj_close_max_absolute_difference": 0.0,
+    "adj_close_mean_absolute_difference": 0.0,
+    "close_max": 114.11000061035156,
+    "close_min": 88.58999633789062,
+    "negative_volume_rows": 0,
+    "nonfinite_ohlc_or_adj_close_rows": 0,
+    "nonpositive_ohlc_or_adj_close_rows": 0
+  },
+  "observed_adjacent_calendar_day_spacings": {
+    "1": 1966,
+    "2": 26,
+    "3": 452,
+    "4": 69,
+    "interpretation": "date-label gaps only; not a missing-market-session diagnosis"
+  },
+  "observed_adjacent_close_simple_return_range": {
+    "interpretation": "computed from adjacent stored close values; not a performance result; calendar return dates intentionally not asserted",
+    "maximum": 0.016524508239780338,
+    "minimum": -0.0211669281111606
+  },
+  "schema_version": "phase32_source_quality_v1",
+  "snapshot_id": "777:777:",
+  "source": "PostgreSQL public.market_prices, DX-Y.NYB",
+  "source_labels": {
+    "ohlc_valid_false": 0,
+    "ohlc_valid_true": 2514,
+    "price_status": {
+      "observed": 2514
+    },
+    "provider_symbol": {
+      "not_supplied": 2514
+    },
+    "provider_timestamp_raw": {
+      "not_supplied": 2514
+    },
+    "source": {
+      "yfinance": 2514
+    },
+    "source_exchange": {
+      "not_supplied": 2514
+    },
+    "source_interval": {
+      "not_supplied": 2514
+    },
+    "symbol": {
+      "DX-Y.NYB": 2514
+    },
+    "volume_status": {
+      "not_applicable": 2514
+    }
+  }
+}

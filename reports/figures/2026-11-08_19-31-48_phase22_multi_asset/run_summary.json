@@ -1,0 +1,47 @@
+{
+  "captured_at_local": "2026-11-08 Asia/Bangkok; PostgreSQL queries used repeatable-read read-only transactions",
+  "decision": "STOP_NO_NEW_EVIDENCE",
+  "empirical_source": "PostgreSQL only",
+  "limitations": [
+    "source identity/rights not independently authenticated",
+    "date-only fields do not prove historical availability or bar completion",
+    "exchange/OTC calendars and macro/COT release/vintages unavailable",
+    "novelty of latest date cannot be established without access log",
+    "no multi-asset forecast implementation or protocol freeze"
+  ],
+  "new_feature_search_or_model_fit": false,
+  "new_targets_calculated": false,
+  "phase": "22 multi-asset EDA, target discovery, controlled forecast readiness",
+  "phase21_existing_records": "3 prospective XAUUSD forecasts, all pending; no outcome scored",
+  "protected_holdout_labels_accessed": false,
+  "raw_rows_persisted": false,
+  "real_forecast_commitments_this_phase": 0,
+  "report": "EDA/Final_Report/Phase22_Multi_Asset_Research.md",
+  "repository_head": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+  "shared_checkpoint": "EDA_MISSION.md",
+  "source_code_digest": "reports/figures/2026-11-08_19-31-48_phase22_multi_asset/source_code_digest.json",
+  "test_result": {
+    "command": "PYTHONPATH=src ./.venv/bin/python -W error::ResourceWarning -m unittest discover -s tests -q",
+    "failed": 0,
+    "passed": 451,
+    "skipped": 1
+  },
+  "verification": {
+    "cli_help": {
+      "eda": "PYTHONPATH=src ./.venv/bin/python -m quant.eda.cli --help passed without DB access",
+      "forward": "PYTHONPATH=src ./.venv/bin/python -m quant.eda.forward_cli --help passed without DB access"
+    },
+    "figures_visually_inspected": 3,
+    "git_diff_check": "passed",
+    "manifest_generation": "first attempt corrected for relative/absolute path handling; generated manifest now independently verified",
+    "py_compile": "passed for forward/alignment modules",
+    "same_seed_reproduction": "not applicable; descriptive summaries use deterministic calculations and no fitted/stochastic model"
+  },
+  "warehouse_relation_counts": {
+    "cot_positioning": 522,
+    "macro_indicators": 6380,
+    "market_prices": 12706,
+    "quant_daily_features": 2068,
+    "view_gold_eda_daily": 2068
+  }
+}

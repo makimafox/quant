@@ -1,0 +1,22 @@
+{
+  "schema_version": "phase36_1_acceptance_matrix_v1",
+  "frozen_before_new_tests": true,
+  "scope": {
+    "synthetic_only": true,
+    "postgresql_market_macro_cot_protected_labels_providers_airflow_ledgers": "prohibited",
+    "phase21_phase24_ledgers": "do_not_open_or_modify",
+    "phase15_35_evidence": "read_only",
+    "no_empirical_execution_authorization": true
+  },
+  "scenarios": [
+    {"id":"A1","gate":"A","precondition":"Approved frozen synthetic plan and raw fixture","action":"Exercise supported run entrypoint with altered fingerprint, future availability, invalid fold, altered contract, duplicate/out-of-order identity, and unapproved state","expected":"Every invalid input is durably rejected before fit or score; fit_calls=0 and score_calls=0","evidence":"causality_traces.json","status":"FAIL_BLOCKING_CAUSAL_VALIDATOR_NOT_WIRED"},
+    {"id":"A2","gate":"A","precondition":"Approved plan","action":"Call all exported execution paths directly, including supplied-score and Ridge adapter paths","expected":"No approval or causal-gate bypass","evidence":"causality_traces.json","status":"FAIL_BLOCKING_ALTERNATE_ENTRYPOINTS"},
+    {"id":"B1","gate":"B","precondition":"Run directory with canonical manifest and reviewer digest","action":"Review actual directory, then edit, remove, add, size-change, path-traverse, symlink, stale-manifest and swapped-directory tamper cases","expected":"Digest is derived from current directory bytes and every tamper is rejected","evidence":"manifest_integrity_tests.json","status":"PARTIAL_PASS_REQUIRED_CASES_NOT_ALL_EXECUTED"},
+    {"id":"B2","gate":"B","precondition":"Reviewed verified directory","action":"Change directory between review and archive; repeat archive","expected":"Archive is bound to the verified directory identity and bytes; drift is rejected; duplicate archive is rejected","evidence":"manifest_integrity_tests.json","status":"FAIL_BLOCKING_TOCTOU_WINDOW"},
+    {"id":"C1","gate":"C","precondition":"Synthetic fixture rows with explicit keys and positive targets/predictions","action":"Independent reviewer computes all keyed Ridge/EWMA QLIKE rows and paired means from raw rows; perturb one score","expected":"All keys/counts match within frozen 1e-12 tolerance; perturbation identifies exact key and fails","evidence":"independent_replay.json","status":"PASS_SUPPLIED_FORECASTS_ONLY"},
+    {"id":"D1","gate":"D","precondition":"Isolated temporary registry/run roots","action":"Inject process-boundary failures at registration, approval, prefit, partial result, persisted result, staged archive, and concurrent attempts; reopen in fresh process","expected":"Durable state is consistent; no partial/duplicate result or archive is promoted; retry semantics are explicit","evidence":"fault_injection_results.json and recovery_and_concurrency_results.json","status":"FAIL_BLOCKING_PARTIAL_RUN_STRANDED; OTHER_CUTS_UNEXECUTED"},
+    {"id":"E1","gate":"E","precondition":"Synthetic approved plan and fixture","action":"Run full public lifecycle including negative authorization, causal, score mismatch, disk drift, repeated archive, interruption and concurrency branches","expected":"Valid path has complete evidence; every invalid path is rejected/quarantined; no forbidden result is promoted","evidence":"causality_traces.json and manifest_integrity_tests.json","status":"FAIL_BLOCKING_END_TO_END_CAUSAL_PATH_MISSING"},
+    {"id":"F1","gate":"F","precondition":"Frozen matrix, source diff and executed bundle","action":"Independent skeptical source/evidence audit","expected":"PASS/PASS_WITH_LIMITATIONS only when every mandatory A-E proof exists; otherwise BLOCKED with exact scenario IDs","evidence":"reviewer_verdict.md","status":"FAIL_BLOCKED_MANDATORY_GATES_A_B2_D_E"},
+    {"id":"V1","gate":"Verification","precondition":"Scoped source changes and evidence bundle","action":"Focused tests, full suite when practical, compile, relevant CLI help, diff check and independent artifact hash/size audit","expected":"Exact results recorded; no claim based on test counts alone","evidence":"test_summary.json and run_manifest.json","status":"PARTIAL_FULL_SUITE_SPARK_SETUP_ERRORS"}
+  ]
+}

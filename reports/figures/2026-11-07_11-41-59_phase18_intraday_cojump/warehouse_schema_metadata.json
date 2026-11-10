@@ -1,0 +1,346 @@
+{
+  "schema": "phase18-warehouse-schema-metadata.v1",
+  "warehouse_access": "PASS",
+  "access_layer": "quant.data.warehouse.get_engine + SQLAlchemy Inspector",
+  "scope": "Public table, column, type, and primary-key metadata only; no observation values queried.",
+  "schema_name": "public",
+  "table_names": [
+    "cot_positioning",
+    "macro_indicators",
+    "market_prices",
+    "quant_daily_features"
+  ],
+  "market_prices": {
+    "columns": [
+      {
+        "name": "trade_date",
+        "type": "DATE",
+        "nullable": false
+      },
+      {
+        "name": "symbol",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "open",
+        "type": "DOUBLE PRECISION",
+        "nullable": false
+      },
+      {
+        "name": "high",
+        "type": "DOUBLE PRECISION",
+        "nullable": false
+      },
+      {
+        "name": "low",
+        "type": "DOUBLE PRECISION",
+        "nullable": false
+      },
+      {
+        "name": "close",
+        "type": "DOUBLE PRECISION",
+        "nullable": false
+      },
+      {
+        "name": "adj_close",
+        "type": "DOUBLE PRECISION",
+        "nullable": false
+      },
+      {
+        "name": "volume",
+        "type": "BIGINT",
+        "nullable": false
+      },
+      {
+        "name": "price_status",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "ohlc_valid",
+        "type": "BOOLEAN",
+        "nullable": false
+      },
+      {
+        "name": "volume_status",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "source",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "source_timestamp_th",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "ingested_at",
+        "type": "VARCHAR(128)",
+        "nullable": false
+      },
+      {
+        "name": "provider_timestamp_raw",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "provider_symbol",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "source_exchange",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "source_interval",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      }
+    ],
+    "primary_key": [
+      "symbol",
+      "trade_date"
+    ]
+  },
+  "quant_daily_features": {
+    "columns": [
+      {
+        "name": "trade_date",
+        "type": "DATE",
+        "nullable": false
+      },
+      {
+        "name": "gold_close",
+        "type": "DOUBLE PRECISION",
+        "nullable": false
+      },
+      {
+        "name": "silver_close",
+        "type": "DOUBLE PRECISION",
+        "nullable": false
+      },
+      {
+        "name": "sp500_close",
+        "type": "DOUBLE PRECISION",
+        "nullable": false
+      },
+      {
+        "name": "vix_close",
+        "type": "DOUBLE PRECISION",
+        "nullable": false
+      },
+      {
+        "name": "dxy_close",
+        "type": "DOUBLE PRECISION",
+        "nullable": false
+      },
+      {
+        "name": "fed_funds_rate",
+        "type": "DOUBLE PRECISION",
+        "nullable": false
+      },
+      {
+        "name": "real_yield_10y",
+        "type": "DOUBLE PRECISION",
+        "nullable": false
+      },
+      {
+        "name": "cpi",
+        "type": "DOUBLE PRECISION",
+        "nullable": false
+      },
+      {
+        "name": "gold_return_1d",
+        "type": "DOUBLE PRECISION",
+        "nullable": false
+      },
+      {
+        "name": "sp500_return_1d",
+        "type": "DOUBLE PRECISION",
+        "nullable": false
+      },
+      {
+        "name": "gold_volume_status",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "gold_ohlc_valid",
+        "type": "BOOLEAN",
+        "nullable": false
+      },
+      {
+        "name": "market_availability_status",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "outlier_review_status",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "feature_status",
+        "type": "VARCHAR(128)",
+        "nullable": false
+      },
+      {
+        "name": "silver_close_obs_date",
+        "type": "DATE",
+        "nullable": false
+      },
+      {
+        "name": "silver_close_age_days",
+        "type": "BIGINT",
+        "nullable": false
+      },
+      {
+        "name": "silver_close_is_carried",
+        "type": "BOOLEAN",
+        "nullable": false
+      },
+      {
+        "name": "silver_close_availability_status",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "sp500_close_obs_date",
+        "type": "DATE",
+        "nullable": false
+      },
+      {
+        "name": "sp500_close_age_days",
+        "type": "BIGINT",
+        "nullable": false
+      },
+      {
+        "name": "sp500_close_is_carried",
+        "type": "BOOLEAN",
+        "nullable": false
+      },
+      {
+        "name": "sp500_close_availability_status",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "vix_close_obs_date",
+        "type": "DATE",
+        "nullable": false
+      },
+      {
+        "name": "vix_close_age_days",
+        "type": "BIGINT",
+        "nullable": false
+      },
+      {
+        "name": "vix_close_is_carried",
+        "type": "BOOLEAN",
+        "nullable": false
+      },
+      {
+        "name": "vix_close_availability_status",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "dxy_close_obs_date",
+        "type": "DATE",
+        "nullable": false
+      },
+      {
+        "name": "dxy_close_age_days",
+        "type": "BIGINT",
+        "nullable": false
+      },
+      {
+        "name": "dxy_close_is_carried",
+        "type": "BOOLEAN",
+        "nullable": false
+      },
+      {
+        "name": "dxy_close_availability_status",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "fed_funds_rate_obs_date",
+        "type": "DATE",
+        "nullable": false
+      },
+      {
+        "name": "fed_funds_rate_age_days",
+        "type": "BIGINT",
+        "nullable": false
+      },
+      {
+        "name": "fed_funds_rate_is_carried",
+        "type": "BOOLEAN",
+        "nullable": false
+      },
+      {
+        "name": "fed_funds_rate_availability_status",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "real_yield_10y_obs_date",
+        "type": "DATE",
+        "nullable": false
+      },
+      {
+        "name": "real_yield_10y_age_days",
+        "type": "BIGINT",
+        "nullable": false
+      },
+      {
+        "name": "real_yield_10y_is_carried",
+        "type": "BOOLEAN",
+        "nullable": false
+      },
+      {
+        "name": "real_yield_10y_availability_status",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "cpi_obs_date",
+        "type": "DATE",
+        "nullable": false
+      },
+      {
+        "name": "cpi_age_days",
+        "type": "BIGINT",
+        "nullable": false
+      },
+      {
+        "name": "cpi_is_carried",
+        "type": "BOOLEAN",
+        "nullable": false
+      },
+      {
+        "name": "cpi_availability_status",
+        "type": "VARCHAR(64)",
+        "nullable": false
+      },
+      {
+        "name": "cpi_skipped_null_period",
+        "type": "BOOLEAN",
+        "nullable": false
+      }
+    ],
+    "primary_key": [
+      "trade_date"
+    ]
+  },
+  "permission_or_license_columns": [],
+  "version_or_revision_columns": [],
+  "permission_or_license_metadata_present": false
+}

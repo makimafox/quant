@@ -1,0 +1,35 @@
+{
+  "cot_inventory": "Aggregate by commodity/source, row count/date range/core-null count",
+  "descriptive_returns": "Daily log-return distribution and lag-one autocorrelation of squared daily log returns; calendar-year SD and absolute-return p95 only; no formal structural-break tests or adaptive subgroup claims.",
+  "descriptive_targets": {
+    "formula": "sum((log(C[i]/C[i-1]))^2 for i=t+1..t+h)",
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "include_origin_and_label_end_strictly_before_cutoff": true,
+    "summary": "finite counts, quantiles, mean/std, skew/excess kurtosis, positivity/zeros, top 5 percent absolute concentration, target-sum top 1 percent share; no per-origin data retained"
+  },
+  "effective_sample_size": "No inferential ESS estimate. Report naive eligible labels and floor(n/h) nonoverlapping-origin geometry only, label explicitly as not ESS.",
+  "error_rules": [
+    "Snapshot mismatch stops before target interpretation.",
+    "Unexpected schema/source/date/quality change stops with discrepancy only.",
+    "No row-level source values in artifacts."
+  ],
+  "frozen_before_root_phase20_warehouse_query": true,
+  "macro_inventory": "Aggregate by series/source, row count/date range/value-null count",
+  "market_inventory": "Aggregate by symbol/source/source_interval; n, date bounds, distinct dates, null OHLC, invalid flag, nonpositive, incoherent; yearly counts by symbol/source",
+  "no_go_on_hypothesis": "Do not select target based on summary ranks; no model fits, feature scoring, candidate ranking, thresholds, or future protocol generation unless distinctness and evidence feasibility survive prior-history review.",
+  "outputs": "aggregate JSON and descriptive-only figures; never raw warehouse rows, labels, per-origin predictions or losses",
+  "prior_reuse_note": "All observations are adaptive-development observations; this audit cannot establish an untouched evaluation period.",
+  "source": "PostgreSQL only; SQLAlchemy existing warehouse connector; explicit REPEATABLE READ READ ONLY transaction",
+  "version": "phase20_descriptive_capability_audit_v1.0.0",
+  "wide_feature_inventory": "Aggregate row count/date range/gold_close-null/invalid gold OHLC",
+  "xau_window": {
+    "cutoff_exclusive": "2024-11-20",
+    "expected_rows": 2076,
+    "expected_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+    "start_inclusive": "2016-11-06"
+  }
+}

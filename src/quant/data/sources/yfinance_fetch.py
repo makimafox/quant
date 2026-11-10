@@ -77,6 +77,9 @@ class YFinanceSource(BaseDataSource):
 
         # Ensure timestamp is ISO string / UTC converted
         if "timestamp" in df.columns:
+            # Preserve the provider's returned index label. This timestamp is
+            # provenance only; it does not authenticate bar completion.
+            df["provider_timestamp_raw"] = df["timestamp"].map(str)
             df["timestamp_utc"] = pd.to_datetime(df["timestamp"], utc=True)
             df["date"] = df["timestamp_utc"].dt.strftime("%Y-%m-%d")
 
@@ -84,6 +87,11 @@ class YFinanceSource(BaseDataSource):
         df["symbol"] = symbol
         df["source"] = self.source_name
         df["ingested_at"] = now_utc
+        # These are request echoes. Keep them out of the frozen warehouse
+        # provider-identity fields until an observed provider identity contract
+        # is established for this feed.
+        df["requested_symbol"] = symbol
+        df["requested_interval"] = interval
 
         total_rows = len(df)
         min_date = str(df["date"].min()) if "date" in df.columns else None

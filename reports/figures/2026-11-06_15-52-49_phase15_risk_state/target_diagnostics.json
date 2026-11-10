@@ -1,0 +1,26 @@
+{
+  "class_counts": {
+    "n": 4232,
+    "negative": 3182,
+    "positive": 1050
+  },
+  "eligible_rows": 4232,
+  "label_endpoint": "observation t+5",
+  "missing_rows_preserved": true,
+  "target": {
+    "family": "future_high_risk_state",
+    "future_rv5": "sqrt(sum(r[t+1]..r[t+5] squared))",
+    "horizon": 5,
+    "label": "1[future_RV5_t > q_t]",
+    "missingness": "preserve unavailable warmup/trailing rows",
+    "purge_interval": "closed [origin t, endpoint t+5]",
+    "rv5": "sqrt(sum(r[t-4]..r[t] squared))",
+    "threshold": "q75 of RV5 endpoints t-252..t-1; numpy.quantile(method=linear); rolling past-only"
+  },
+  "threshold": {
+    "first_nonmissing_index": 257,
+    "past_only_shift_rows": 1,
+    "quantile": 0.75,
+    "window": 252
+  }
+}

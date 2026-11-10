@@ -1,0 +1,122 @@
+{
+  "all_keyed_scores_match": true,
+  "classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+  "limitations": [
+    "Checks supplied predictions and scores only; does not independently refit Ridge.",
+    "Synthetic software arithmetic is not empirical evidence."
+  ],
+  "mean_paired_delta": 0.09531007207210977,
+  "method": "IEEE-754 binary64; row score math.log(prediction)+target/prediction; no floor branch is reached because all predictions exceed 1e-12; source order is fixture order then model_id lexical order; paired join by (forecast_origin,horizon); math.fsum aggregate in row order; no target-only constant; no uncertainty inference.",
+  "model_means": {
+    "candidate_fixture": -2.240851235691354,
+    "ewma_fixture": -2.336161307763464
+  },
+  "one_row_perturbation": {
+    "absolute_error": 0.009999999999999787,
+    "actual": -2.1367440500933697,
+    "detected": true,
+    "expected": -2.1467440500933694,
+    "key": [
+      "fixture-001",
+      1,
+      "candidate_fixture"
+    ],
+    "threshold": 1e-12
+  },
+  "paired_candidate_minus_ewma": [
+    0.048988223460621594,
+    -0.0018564486857899354,
+    0.23879844144149764
+  ],
+  "row_count": 6,
+  "rows": [
+    {
+      "absolute_error": 0.0,
+      "key": [
+        "fixture-001",
+        1,
+        "candidate_fixture"
+      ],
+      "prediction": 0.06,
+      "recomputed_qlike": -2.1467440500933694,
+      "relative_error": 0.0,
+      "saved_qlike": -2.1467440500933694,
+      "target": 0.04,
+      "threshold": 1e-12
+    },
+    {
+      "absolute_error": 0.0,
+      "key": [
+        "fixture-001",
+        1,
+        "ewma_fixture"
+      ],
+      "prediction": 0.05,
+      "recomputed_qlike": -2.195732273553991,
+      "relative_error": 0.0,
+      "saved_qlike": -2.195732273553991,
+      "target": 0.04,
+      "threshold": 1e-12
+    },
+    {
+      "absolute_error": 0.0,
+      "key": [
+        "fixture-002",
+        1,
+        "candidate_fixture"
+      ],
+      "prediction": 0.1,
+      "recomputed_qlike": -1.4025850929940455,
+      "relative_error": 0.0,
+      "saved_qlike": -1.4025850929940455,
+      "target": 0.09,
+      "threshold": 1e-12
+    },
+    {
+      "absolute_error": 0.0,
+      "key": [
+        "fixture-002",
+        1,
+        "ewma_fixture"
+      ],
+      "prediction": 0.08,
+      "recomputed_qlike": -1.4007286443082556,
+      "relative_error": 0.0,
+      "saved_qlike": -1.4007286443082556,
+      "target": 0.09,
+      "threshold": 1e-12
+    },
+    {
+      "absolute_error": 0.0,
+      "key": [
+        "fixture-003",
+        1,
+        "candidate_fixture"
+      ],
+      "prediction": 0.03,
+      "recomputed_qlike": -3.1732245639866483,
+      "relative_error": 0.0,
+      "saved_qlike": -3.1732245639866483,
+      "target": 0.01,
+      "threshold": 1e-12
+    },
+    {
+      "absolute_error": 0.0,
+      "key": [
+        "fixture-003",
+        1,
+        "ewma_fixture"
+      ],
+      "prediction": 0.02,
+      "recomputed_qlike": -3.412023005428146,
+      "relative_error": 0.0,
+      "saved_qlike": -3.412023005428146,
+      "target": 0.01,
+      "threshold": 1e-12
+    }
+  ],
+  "saved_score_source": "reports/figures/2026-11-09_10-52-09_phase35_ml_research_infrastructure/synthetic_example/runs/922c8becb796a778fe3e0fdbea6a0b7060069d3ee348c034c1793d1bbf3c8d9c/row_scores.json",
+  "source_fixture": "reports/figures/2026-11-09_10-52-09_phase35_ml_research_infrastructure/synthetic_example/runs/922c8becb796a778fe3e0fdbea6a0b7060069d3ee348c034c1793d1bbf3c8d9c/fixture.json",
+  "tolerance": 1e-12,
+  "unique_key_count": 6
+}

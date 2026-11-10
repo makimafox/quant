@@ -1,0 +1,178 @@
+{
+  "cause_assessment": {
+    "conclusion": "No cause established. Retain UNRESOLVED_SOURCE_OUTLIER. Source/session/timestamp anomaly is not proven or ruled out.",
+    "evidence": "Event/neighbor OHLC checked; source/provider labels are observed but unauthenticated; no independent vendor/revision/session or news evidence queried."
+  },
+  "classification": "DESCRIPTIVE_EXPLORATORY_ONLY; UNRESOLVED_SOURCE_OUTLIER",
+  "event": {
+    "current_open_to_close_log_move": -0.318289909846,
+    "current_open_to_close_simple_move": -0.272608120224,
+    "event_log_return": -0.305053654294,
+    "event_ohlc_inequalities_pass": true,
+    "event_ohlc_valid_flag": true,
+    "event_simple_return": -0.262916174382,
+    "event_trade_date": "2026-01-29",
+    "finite_xagusd_return_count": 2581,
+    "following_native_close_log_return": -0.071541311994,
+    "following_native_close_simple_return": -0.069042182924,
+    "intrabar_high_low_log_range": 0.480232732106,
+    "intrabar_range_over_previous_close": 0.391008699542,
+    "log_simple_identity_abs_error": 0.0,
+    "neighbor_source_timestamp_dates": [
+      "2026-01-28",
+      "2026-01-29",
+      "2026-02-01"
+    ],
+    "neighbor_source_timestamp_hours_utc": [
+      22,
+      22,
+      22
+    ],
+    "neighbor_trade_date_labels": [
+      "2026-01-28",
+      "2026-01-29",
+      "2026-02-01"
+    ],
+    "next_native_bar_date": "2026-02-01",
+    "previous_close_to_current_open_log_gap": 0.013236255551,
+    "previous_close_to_current_open_simple_gap": 0.013324242559,
+    "previous_event_next_ohlc_checks_all_pass": true,
+    "previous_native_bar_date": "2026-01-28",
+    "provider_symbol_label": "OANDA:XAGUSD",
+    "selection_rule": "minimum finite close-to-close log return among native sorted XAGUSD rows after dropping/masking the leading nonfinite first difference",
+    "source_interval_label": "1d",
+    "source_label": "tradingview",
+    "source_timestamp_date_matches_trade_date_count": 3,
+    "source_timestamp_parseable": true,
+    "timestamp_caveat": "Stored source timestamp is a label, not authenticated bar-completion or historical-availability evidence."
+  },
+  "follow_up_id": "FU1_Q3_event_index_integrity_repair",
+  "full_intersection_reconstruction": {
+    "common_native_dates": 2582,
+    "complete_same_date_log_return_pairs_n": 2581,
+    "pairs_after_excluding_event_return_only_n": 2580,
+    "pairwise_corr_excluding_event_only": 0.77661674036,
+    "pairwise_corr_with_event": 0.783427442908,
+    "phase22_corr_reproduced": true,
+    "phase22_note": "Full native exact-date intersection over finite source-native close-to-close log returns. No range selection, fill, or prior-date carry.",
+    "phase22_pair_n_reproduced": true,
+    "return_count_consistency_check": {
+      "independently_requeried_in_separate_repeatable_read_only_transaction": true,
+      "result": "PASS",
+      "xagusd_finite_close_log_returns": 2581,
+      "xagusd_native_rows": 2582,
+      "xauusd_finite_close_log_returns": 2581,
+      "xauusd_native_rows": 2582
+    },
+    "same_date_return_pair_count_check": "2581 finite XAGUSD/XAUUSD return pairs; <= each per-asset finite return count.",
+    "xag_only_dates": 0,
+    "xagusd_native_dates": 2582,
+    "xagusd_returns_n": 2581,
+    "xau_only_dates": 0,
+    "xauusd_native_dates": 2582,
+    "xauusd_returns_n": 2581
+  },
+  "limitations": [
+    "Descriptive and exploratory, not confirmatory or predictive.",
+    "No source observation modified; exclusion result is sensitivity only.",
+    "Same-date XAU/XAG closes are not proven synchronized.",
+    "Source identity, bar completion, revisions, session clock, publication time and PIT are unverified.",
+    "XAU/XAG ratios are close-level descriptive ratios and instrument units are not independently authenticated."
+  ],
+  "protocol_id": "quant_phase23_comprehensive_multiasset_eda_v1",
+  "query_scope": "All XAUUSD and XAGUSD OHLC/provenance observations held in memory; only aggregates and derived diagnostics persisted. No raw rows/price bars persisted.",
+  "same_date_ratio": {
+    "event_date_gold_silver_level_ratio": 57.465972519765,
+    "event_date_ratio_change_vs_prior_common_date": 0.236750129374,
+    "following_common_date_gold_silver_level_ratio": 58.772376678448,
+    "missing_xau_dates_for_adjacent_xag_bars": [],
+    "native_common_dates_for_three_neighbor_bars": true,
+    "prior_common_date_gold_silver_level_ratio": 46.465305444384,
+    "ratio_is_descriptive_calendar_date_only": true
+  },
+  "sensitivity": {
+    "correlation_exclusion_delta": -0.006810702548,
+    "difference_exclude_minus_full": {
+      "count_abs_gt_10pct": -1,
+      "ewma_lambda_0_94_final_variance": -2.4587e-08,
+      "excess_kurtosis": -15.788395701181,
+      "mad": -5.808525e-06,
+      "mad_sigma_1_4826": -8.611719e-06,
+      "max": 0.0,
+      "mean": 0.00011839536,
+      "median": 3.744964e-06,
+      "min": 0.087294943134,
+      "n": -1,
+      "p01": 0.000796356108,
+      "p05": 0.000184743931,
+      "p25": 1.820243e-06,
+      "p75": 1.754711e-06,
+      "p95": 3.210902e-06,
+      "p99": 3.59484e-07,
+      "sd_sample": -0.000884074943,
+      "skew": 1.104341369595
+    },
+    "excluded_return_date": "2026-01-29",
+    "exclusion_semantics": "Remove only the event close-to-close return from aggregate calculations; retain all warehouse rows unchanged and retain all other returns. No winsorizing/replacement.",
+    "full_returns_with_event": {
+      "count_abs_gt_10pct": 5,
+      "ewma_lambda_0_94_final_variance": 0.000781185722,
+      "excess_kurtosis": 26.606969150452,
+      "mad": 0.00892938301,
+      "mad_sigma_1_4826": 0.01323870325,
+      "max": 0.098819643381,
+      "mean": 0.000406375252,
+      "median": 0.000575404106,
+      "min": -0.305053654294,
+      "n": 2581,
+      "p01": -0.060435298525,
+      "p05": -0.029638956274,
+      "p25": -0.008100109792,
+      "p75": 0.009699813,
+      "p95": 0.030018694681,
+      "p99": 0.059840767451,
+      "sd_sample": 0.020816483893,
+      "skew": -1.967254468251
+    },
+    "single_event_return_exclusion_sensitivity_only": {
+      "count_abs_gt_10pct": 4,
+      "ewma_lambda_0_94_final_variance": 0.000781161135,
+      "excess_kurtosis": 10.818573449272,
+      "mad": 0.008923574485,
+      "mad_sigma_1_4826": 0.013230091532,
+      "max": 0.098819643381,
+      "mean": 0.000524770613,
+      "median": 0.00057914907,
+      "min": -0.217758711161,
+      "n": 2580,
+      "p01": -0.059638942417,
+      "p05": -0.029454212342,
+      "p25": -0.00809828955,
+      "p75": 0.00970156771,
+      "p95": 0.030021905583,
+      "p99": 0.059841126935,
+      "sd_sample": 0.01993240895,
+      "skew": -0.862913098656
+    }
+  },
+  "snapshot": {
+    "input_snapshot_sha256": "d4078171b8464af49bb9f5debc3ca482a8ff02c42864298e2a8fd71376a46004",
+    "native_frequency_label": "1d for XAGUSD/XAUUSD (observed metadata; session/close time unverified)",
+    "rows_total": 5164,
+    "symbols": [
+      "XAGUSD",
+      "XAUUSD"
+    ],
+    "xagusd_date_range": [
+      "2016-11-06",
+      "2026-11-05"
+    ],
+    "xagusd_rows": 2582,
+    "xauusd_date_range": [
+      "2016-11-06",
+      "2026-11-05"
+    ],
+    "xauusd_rows": 2582
+  },
+  "source": "PostgreSQL public.market_prices; REPEATABLE READ, READ ONLY"
+}

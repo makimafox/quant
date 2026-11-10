@@ -1,0 +1,74 @@
+{
+  "audit_time_utc": "2026-11-09T06:36:06Z",
+  "status": "LEDGER_BYTES_UNCHANGED",
+  "logical_integrity_status": "NOT_REVALIDATED_IN_THIS_AUDIT",
+  "original_database_opened": false,
+  "original_database_modified": false,
+  "forensic_copy_made": false,
+  "forensic_copy_reason": "The scope was metadata-only unless a complete stable snapshot could be established. No process held the main file at the lsof observation, and the WAL was zero bytes, but the persistent SHM sidecar and lack of an authenticated snapshot procedure prevent proving a consistent SQLite snapshot. No copy or logical inspection was attempted.",
+  "anchor": {
+    "sha256": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72",
+    "size_bytes": 98304,
+    "source": "Phase25 ledger_anchor_audit.json; reiterated by Phase28.2 and Phase29.1 reports"
+  },
+  "current_observations": [
+    {
+      "sha256": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72",
+      "size_bytes": 98304,
+      "mtime_utc": "2026-11-08T12:12:05Z",
+      "ctime_utc": "2026-11-08T12:12:05Z",
+      "inode": 57554099,
+      "device": 16777233,
+      "mode": "-rw-r--r--",
+      "symlink_target": null,
+      "stable_repeat_hash": true
+    },
+    {
+      "sha256": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72",
+      "size_bytes": 98304,
+      "mtime_utc": "2026-11-08T12:12:05Z",
+      "ctime_utc": "2026-11-08T12:12:05Z",
+      "inode": 57554099,
+      "device": 16777233,
+      "mode": "-rw-r--r--",
+      "symlink_target": null,
+      "stable_repeat_hash": true
+    }
+  ],
+  "sidecars": [
+    {
+      "path": "reports/figures/2026-11-08_18-42-00_xauusd_phase21_forward/forecast_ledger.sqlite-wal",
+      "exists": true,
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mtime_utc": "2026-11-08T12:32:48Z",
+      "inode": 57560014
+    },
+    {
+      "path": "reports/figures/2026-11-08_18-42-00_xauusd_phase21_forward/forecast_ledger.sqlite-shm",
+      "exists": true,
+      "size_bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "mtime_utc": "2026-11-08T16:16:05Z",
+      "inode": 57560015
+    },
+    {
+      "path": "reports/figures/2026-11-08_18-42-00_xauusd_phase21_forward/forecast_ledger.sqlite-journal",
+      "exists": false
+    }
+  ],
+  "writer_check": {
+    "tool": "lsof on exact main database path",
+    "result": "no open file descriptors listed; exit 1",
+    "limitation": "Point-in-time process observation only; does not prove no writer existed before or after the check."
+  },
+  "chain_head_anchor": "289edc7321db52a1bea2c53cfc97596ab27bc807f21d07ee82e70218547cfa63",
+  "chain_head_validation": "not performed; no SQLite access",
+  "prior_conflicting_hash_observation": {
+    "sha256": "e5e3d9185bb3932742b02b13ad69b9d85448a0adac28c60f358bb093bf2478ef",
+    "source": "EDA_MISSION.md:1210",
+    "reproduced": false,
+    "cause": "unknown"
+  },
+  "conclusion": "The two current byte hashes match the authenticated saved hash anchor. This supports byte-level unchanged status for the observed file state only. Logical ledger integrity, event contents, and the cause of the prior unreproduced hash observation remain unverified."
+}

@@ -1,0 +1,119 @@
+{
+  "additional_checks": {
+    "compileall": "PASS",
+    "git_diff_check": "PASS",
+    "quant_eda_cli_help": "PASS",
+    "quant_models_cli_help": "PASS"
+  },
+  "decision": "ML_RESEARCH_INFRASTRUCTURE_READY_FOR_SYNTHETIC_USE",
+  "final_report": {
+    "bytes": 17554,
+    "path": "EDA/Final_Report/Phase35_ML_Research_Infrastructure.md",
+    "sha256": "78809aaaae7f355c1be47622c581ceb0df218458267d40ca74405eda5f3bdfaf"
+  },
+  "focused_tests": {
+    "command": "PYTHONPATH=src .venv/bin/python -m pytest -q tests/eda/test_phase35_experiments.py",
+    "duration_seconds": 1.28,
+    "exit_code": 0,
+    "passed": 29,
+    "subtests_passed": 7
+  },
+  "full_repository_tests": {
+    "command": "PYTHONPATH=src .venv/bin/python -m pytest -q",
+    "duration_seconds": 94.66,
+    "exit_code": 0,
+    "failed": 0,
+    "passed": 601,
+    "skip_reason": "The 18 skipped cases are the existing CleanPipelineContractTests class; its setUpClass disables raw-provider integration tests until source-use rights are evidenced (tests/test_clean_pipeline.py:20-27).",
+    "skipped": 18,
+    "subtests_passed": 76,
+    "warnings": 41
+  },
+  "git": {
+    "current_status_entries": 457,
+    "entry_status_count_recorded_in_phase35_entry": 454,
+    "head": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+    "status_is_clean": false
+  },
+  "independent_review": {
+    "limitations": [
+      "local reviewer identity is not cryptographically authenticated",
+      "no real-data provenance or empirical-performance certification"
+    ],
+    "reviewer": "/root/p35_independent_skeptical_review",
+    "source_digest_check": "PASS",
+    "standalone_score_rows_matched": 6,
+    "verdict": "PASS_WITH_LIMITATIONS"
+  },
+  "legacy_index": {
+    "all_quarantine_hashes_match_saved_index": true,
+    "phase29_quarantine_entries": 11,
+    "selected_entries": 25,
+    "source_mutation": "NONE"
+  },
+  "phase34_decision_retained": "NO_DISTINCT_MODEL_HYPOTHESIS_SUPPORTED",
+  "preservation": {
+    "airflow_or_scheduler_access": "NONE",
+    "historical_artifacts_modified": "NONE",
+    "historical_model_fit_or_scoring": "NONE",
+    "phase21_24_ledger_access": "NONE",
+    "postgresql_access": "NONE",
+    "protected_label_access": "NONE"
+  },
+  "schema_version": "phase35_verification_results_v1",
+  "scope": "Phase35 engineering verification only; no empirical data execution",
+  "synthetic_run": {
+    "all_source_hashes_match": true,
+    "file_verification": [
+      {
+        "bytes": 440,
+        "matches": true,
+        "path": "fixture.json",
+        "sha256": "4b5e52518fc5e68663884feb3bb3ae01562786517039f7221098e0d34c3dc652"
+      },
+      {
+        "bytes": 5365,
+        "matches": true,
+        "path": "plan.json",
+        "sha256": "22caf9fc2160ce9ed0cdb78208906feefecfa8b78d4769aa893c0c522a70b58a"
+      },
+      {
+        "bytes": 498,
+        "matches": true,
+        "path": "results.json",
+        "sha256": "d08a9d7130d25ec99d065513ed7272244474607a2b3a690aceb46e0a01349246"
+      },
+      {
+        "bytes": 854,
+        "matches": true,
+        "path": "row_scores.json",
+        "sha256": "ec89d94ff5a548a6d88abc733b9bd65640e10aa4d143683a0973a7e67e129e37"
+      },
+      {
+        "bytes": 1338,
+        "matches": true,
+        "path": "run_event.json",
+        "sha256": "20e8791bc37637dc2c65c0816ce2d4a1636458a0a53ac265a8cbf85fb6e60b8c"
+      },
+      {
+        "bytes": 2152,
+        "matches": true,
+        "path": "run_record.json",
+        "sha256": "cebaba99128a995377b181ae83c51fb5815bed21719a3e35f38e452a5b51a0ec"
+      }
+    ],
+    "plan_sha256": "45aba16bb4a51e376126a20ce9c14ac2ebfeeb271d914926fd352aa0695dc2f3",
+    "ridge_fit_demo_fit_calls": 6,
+    "row_scores": 6,
+    "run_id": "922c8becb796a778fe3e0fdbea6a0b7060069d3ee348c034c1793d1bbf3c8d9c",
+    "run_manifest_actual_files": 6,
+    "run_manifest_matches": true,
+    "run_manifest_verified_files": 6,
+    "source_hash_matches": {
+      "/Users/taechin_kittikraisak/Documents/GitHub/quant/src/quant/eda/experiments/contracts.py": true,
+      "/Users/taechin_kittikraisak/Documents/GitHub/quant/src/quant/eda/experiments/registry.py": true,
+      "/Users/taechin_kittikraisak/Documents/GitHub/quant/src/quant/eda/experiments/synthetic.py": true,
+      "/Users/taechin_kittikraisak/Documents/GitHub/quant/src/quant/models/offline_volatility_training.py": true
+    }
+  }
+}

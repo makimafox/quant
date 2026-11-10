@@ -1,0 +1,32 @@
+{
+  "classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+  "cuts": [
+    {
+      "cut": "after plan write before registration event",
+      "observed": "fresh register recovers DRAFT"
+    },
+    {
+      "cut": "after approval before validation",
+      "observed": "approval persists; retry executes once"
+    },
+    {
+      "cut": "after causal validation before fit",
+      "observed": "fresh process sees RUNNING; explicit recovery QUARANTINED"
+    },
+    {
+      "cut": "during partial results write",
+      "observed": "RUNNING quarantined; partial result not promoted"
+    },
+    {
+      "cut": "results and manifest persisted before COMPLETED event",
+      "observed": "RUNNING quarantined; partial result not promoted"
+    },
+    {
+      "cut": "archive copy promoted before ARCHIVED event",
+      "observed": "verified copy reused; retry commits one ARCHIVED event"
+    }
+  ],
+  "limitation": "partial physical files remain in run root under QUARANTINED registry state; retry requires a new plan digest",
+  "policy": "INTERRUPTED_ATTEMPT_POLICY=QUARANTINE_NEW_PLAN_REQUIRED",
+  "result": "PASS_WITH_LIMITATIONS"
+}

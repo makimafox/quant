@@ -1,0 +1,13 @@
+{
+  "amendment": "A3",
+  "change": "Restrict both XAU date keys and joined market/macro/COT observation dates to [2016-11-06, 2024-11-20). Counts remain calendar-date matches only.",
+  "created_before_rerun": "2026-11-08T16:58:20.123560+07:00",
+  "interpretation_limit": "No session or historical availability inference. No target, candidate, model, threshold, or decision change.",
+  "issue": "Initial calendar-date intersection query used all XAU dates in the warehouse, not only the frozen study window.",
+  "parent_amendment_A2_sha256": "2ad65bd12c9f1d7d063b23807d6b4bdb668c282d7a28fdfbdea3d980431eab7b",
+  "parent_contract_sha256": "db74fcf0e1e852112bd6cade94ae7742ee214f7a949c1d42d7bad80e67d468ba",
+  "phase": "20",
+  "rerun_policy": "Keep earlier runs as traceable superseded outputs. Execute amended scope twice in fresh output directories and compare stable summaries/figures.",
+  "runner_path": "src/quant/eda/phase20_research_reset.py",
+  "runner_sha256": "67e0096fdfb0c0f662bdef2b3164249663009bce55af841350c88f5928da53ba"
+}

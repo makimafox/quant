@@ -1,0 +1,23 @@
+{
+  "archive_change": "ARCHIVED transition now requires the archive manifest digest to equal the most recent passing RUN_REVIEW manifest digest; regression test proves mismatch rejection, matching digest acceptance, and duplicate archive rejection.",
+  "evidence": [
+    "tests/eda/test_phase35_experiments.py::Phase35ContractTests",
+    "tests/eda/test_phase35_experiments.py::Phase35RegistryTests"
+  ],
+  "existing_suite": "30 passed; 7 subtests passed",
+  "known_gaps": [
+    "No schema migration/backward-compatibility execution",
+    "Archive review manifest digest is not cross-checked against a verified run directory",
+    "Event-chain verifier does not validate all role-separation/archive actor constraints",
+    "Mutable nested contract dictionaries remain possible",
+    "No phase36 acceptance coverage for all state transitions"
+  ],
+  "observed_changes": [
+    "Added ARCHIVED terminal state and manifest-reference archive guard",
+    "Added post-run review event",
+    "Disallowed multiple frozen-plan reviews; FAIL auto-stops",
+    "Added verified plan listing"
+  ],
+  "remaining_archive_limitation": "record_run_review accepts a caller-supplied hash and does not itself verify it against the published run directory manifest.",
+  "status": "PARTIAL_BLOCKED"
+}

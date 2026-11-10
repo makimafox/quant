@@ -1,0 +1,100 @@
+{
+  "input_sha256": "01f401cf7895f7f2eb39acd029ccb40712ef8bd28caa97dc281ebc09804ae298",
+  "lag_sensitivity": [
+    {
+      "formula": "log(high/low)^2/(4*ln(2)) at source row t-lag",
+      "future_mutation_rows_checked": 141,
+      "lag_completed_bars": 1,
+      "origin_rows_checked": 239,
+      "passed": true
+    },
+    {
+      "formula": "log(high/low)^2/(4*ln(2)) at source row t-lag",
+      "future_mutation_rows_checked": 142,
+      "lag_completed_bars": 2,
+      "origin_rows_checked": 238,
+      "passed": true
+    },
+    {
+      "formula": "log(high/low)^2/(4*ln(2)) at source row t-lag",
+      "future_mutation_rows_checked": 143,
+      "lag_completed_bars": 3,
+      "origin_rows_checked": 237,
+      "passed": true
+    }
+  ],
+  "market_data_scoring": false,
+  "model_fitting": false,
+  "phase15_1_synthetic_runner": "reports/figures/2026-11-06_23-49-42_xauusd_phase15_1_daily_volatility/",
+  "purge_check": {
+    "assertion": "all training label_end values precede first validation origin",
+    "folds_per_horizon": 2,
+    "horizons_observations": [
+      1,
+      5,
+      20
+    ],
+    "passed": true
+  },
+  "repository_test_status": {
+    "final_guarded_suite": "324 tests run in 48.182s: 323 passed, 1 raw-provider integration test class skipped due source-rights uncertainty.",
+    "safety_changes": [
+      "Phase10 repeatability test now uses synthetic fixture",
+      "raw-provider integration test class is skipped by default pending source rights",
+      "timing-schema test uses synthetic headers"
+    ],
+    "superseded_runs": "Earlier post-terms full-suite runs invoked the legacy Phase10 model test on the TradingView-labeled cleaned CSV and the raw-provider cleaning integration setup. Those were unintended; outputs were temporary and are not Phase15.1 evidence."
+  },
+  "reproducible_code_tests": [
+    "tests/eda/test_phase15_1_synthetic.py: exact target alignment and Parkinson delays 1/2/3 under future-data mutation",
+    "tests/eda/test_volatility_baseline.py: fold-local variance baselines and QLIKE stability"
+  ],
+  "result": "ENGINEERING_CHECKS_PASSED; NOT MARKET EVIDENCE; NOT PIT VERIFICATION",
+  "rows": 240,
+  "seed": 151,
+  "source_classification": "SYNTHETIC_TEST_ONLY",
+  "target_alignment": [
+    {
+      "endpoint_matches_t_plus_h": true,
+      "horizon_observations": 1,
+      "passed": true,
+      "target": "sqrt(sum_{j=1..h} log(close[t+j]/close[t+j-1])^2)",
+      "trailing_h_missing": true,
+      "units": "root sum squared log returns; not annualized"
+    },
+    {
+      "endpoint_matches_t_plus_h": true,
+      "horizon_observations": 5,
+      "passed": true,
+      "target": "sqrt(sum_{j=1..h} log(close[t+j]/close[t+j-1])^2)",
+      "trailing_h_missing": true,
+      "units": "root sum squared log returns; not annualized"
+    },
+    {
+      "endpoint_matches_t_plus_h": true,
+      "horizon_observations": 20,
+      "passed": true,
+      "target": "sqrt(sum_{j=1..h} log(close[t+j]/close[t+j-1])^2)",
+      "trailing_h_missing": true,
+      "units": "root sum squared log returns; not annualized"
+    }
+  ],
+  "variance_baseline_engineering": {
+    "baselines": [
+      "training_mean_variance",
+      "training_median_variance",
+      "last_daily_variance_persistence",
+      "rolling_daily_variance",
+      "ewma_daily_variance"
+    ],
+    "implemented_in": "src/quant/models/volatility_baseline.py",
+    "notes": "Synthetic unit tests cover horizon scaling, train-fold-only constants, EWMA initialization, positive forecast floor, zero-target QLIKE stability, input validation, and deterministic output.",
+    "primary_metric": "QLIKE",
+    "real_data_scoring": false,
+    "secondary_metrics": [
+      "RMSE",
+      "MAE"
+    ],
+    "unit_tests_passed": 4
+  }
+}

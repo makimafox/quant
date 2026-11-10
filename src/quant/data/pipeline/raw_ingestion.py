@@ -20,7 +20,9 @@ from pathlib import Path
 import sys
 import time
 from typing import Dict, List, Optional, Union
+from urllib.error import HTTPError as UrlHTTPError
 import pandas as pd
+import requests
 
 from quant.data.sources.base import BaseDataSource, RawDataResult
 from quant.data.sources.yfinance_fetch import YFinanceSource
@@ -48,6 +50,33 @@ CATALOG: List[Dict[str, str]] = [
     # --- CFTC (Futures Commitments of Traders) ---
     {"symbol": "GOLD_COT", "source": "cftc", "name": "Gold COT Positioning & Open Interest", "freq": "Weekly"},
 ]
+
+
+def _failure_classification(error: Exception) -> str:
+    """Classify known retryable transport failures without exposing error text."""
+    error_name = type(error).__name__.lower()
+    error_message = str(error).lower()
+    if "ratelimit" in error_name or "rate limit" in error_message or "too many requests" in error_message:
+        return "TRANSIENT"
+    if isinstance(error, (TimeoutError, ConnectionError, requests.Timeout,
+                          requests.ConnectionError)):
+        return "TRANSIENT"
+
+    response = getattr(error, "response", None)
+    status = getattr(error, "status_code", None) or getattr(response, "status_code", None)
+    if isinstance(error, UrlHTTPError):
+        status = error.code
+    if isinstance(status, int):
+        if status == 429 or 500 <= status <= 599:
+            return "TRANSIENT"
+        if 400 <= status <= 499:
+            return "PERMANENT"
+
+    if isinstance(error, (ValueError, TypeError, KeyError)):
+        return "PERMANENT"
+    if isinstance(error, PermissionError):
+        return "PERMANENT"
+    return "UNKNOWN"
 
 
 class RawIngestionPipeline:
@@ -135,6 +164,8 @@ class RawIngestionPipeline:
         Returns:
             List of result dicts summarizing status for each item.
         """
+        if max_retries < 1:
+            raise ValueError("max_retries must be at least 1")
         targets = CATALOG
         if source_filter:
             targets = [item for item in targets if item["source"].lower() == source_filter.lower()]
@@ -178,11 +209,11 @@ class RawIngestionPipeline:
                     "rows": 0,
                     "date_range": "N/A",
                     "file": "-",
+                    "failure_classification": "PERMANENT",
                 })
                 continue
 
             # Fetch with retry logic
-            last_err = None
             success = False
             for attempt in range(1, max_retries + 1):
                 start_t = time.time()
@@ -206,23 +237,29 @@ class RawIngestionPipeline:
                         "rows": raw_res.total_rows,
                         "date_range": f"{raw_res.start_date} to {raw_res.end_date}",
                         "file": str(csv_path.name),
+                        "failure_classification": None,
                     })
                     success = True
                     break
                 except Exception as e:
-                    last_err = e
-                    if attempt < max_retries:
-                        print(f"-> Attempt {attempt} failed ({e}), retrying in {retry_delay_seconds}s...")
-                        time.sleep(retry_delay_seconds)
+                    failure_classification = _failure_classification(e)
+                    if failure_classification == "TRANSIENT" and attempt < max_retries:
+                        retry_wait = min(retry_delay_seconds * (2 ** (attempt - 1)), 60.0)
+                        print(f"-> TRANSIENT failure on attempt {attempt}; retrying in {retry_wait}s...")
+                        time.sleep(retry_wait)
+                    elif failure_classification == "TRANSIENT":
+                        print(f"-> TRANSIENT failure after {attempt} attempts for {symbol}.")
                     else:
-                        print(f"-> FAILED after {max_retries} attempts for {symbol}: {e}")
+                        print(f"-> {failure_classification} failure on attempt {attempt} for {symbol}; stopping.")
+                        break
 
             if not success:
                 results.append({
                     "symbol": symbol,
                     "name": desc,
                     "source": src_name,
-                    "status": f"FAILED ({last_err})",
+                    "status": f"FAILED ({failure_classification})",
+                    "failure_classification": failure_classification,
                     "rows": 0,
                     "date_range": "N/A",
                     "file": "-",

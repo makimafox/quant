@@ -1,0 +1,44 @@
+{
+  "audit_time_utc": "2026-11-09T06:36:06Z",
+  "ledger_path": "reports/figures/2026-11-08_18-42-00_xauusd_phase21_forward/forecast_ledger.sqlite",
+  "method": "metadata and SHA-256 reads only; original SQLite was not opened",
+  "git_head": "9e5454c07abad349c7e9669c8c08474fc9e5a970",
+  "observations": [
+    {
+      "time_or_source": "Phase21 status bundle, reports/figures/2026-11-08_19-12-17_xauusd_phase21_forward/manifest.json; created_at_utc 2026-11-08T12:12:17.739500+00:00",
+      "recorded": "ledger path, chain head 289edc7321db52a1bea2c53cfc97596ab27bc807f21d07ee82e70218547cfa63, 3 events, 3 forecasts, 6 records; this manifest does not record a SQLite file hash",
+      "evidence_class": "saved status record"
+    },
+    {
+      "time_or_source": "Phase25 anchor audit, reports/figures/2026-11-08_23-02-12_phase25_ingestion_freshness/ledger_anchor_audit.json",
+      "recorded": "file-only check; expected and observed SHA-256 657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72; bytes_unchanged true; ledger_mutated false",
+      "evidence_class": "saved byte-check record"
+    },
+    {
+      "time_or_source": "Phase28.2 report, EDA/Final_Report/Phase28_2_GSPC_Variance_Execution.md:60",
+      "recorded": "SHA-256 657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72; report states hash-only and not opened",
+      "evidence_class": "saved report assertion"
+    },
+    {
+      "time_or_source": "Phase29.1 report, EDA/Final_Report/Phase29_1_QLIKE_Provenance_Audit.md:77",
+      "recorded": "file hash reported equal to anchor 657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72; report states hash-only and not opened",
+      "evidence_class": "saved report assertion"
+    },
+    {
+      "time_or_source": "Prior collection note, EDA_MISSION.md:1210",
+      "recorded": "one prior observation claimed SHA-256 e5e3d9185bb3932742b02b13ad69b9d85448a0adac28c60f358bb093bf2478ef at 98,304 bytes; no contemporaneous hash command log or timestamp is preserved",
+      "evidence_class": "unreproduced prior observation"
+    },
+    {
+      "time_or_source": "Phase29.2 observation 1, 2026-11-09, same repository path",
+      "recorded": "SHA-256 657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72; 98,304 bytes",
+      "evidence_class": "direct current observation"
+    },
+    {
+      "time_or_source": "Phase29.2 observation 2, approximately one second after observation 1",
+      "recorded": "SHA-256 657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72; 98,304 bytes",
+      "evidence_class": "direct repeated current observation"
+    }
+  ],
+  "interpretation": "Current repeated bytes match the saved anchor. The prior e5e3... value was not reproduced and its cause is unknown; do not infer tampering or explain it as transient based on available evidence."
+}

@@ -1,0 +1,74 @@
+{
+  "QLIKE_contract": {
+    "actual_support": "y finite and >=0; y=0 permitted.",
+    "formula": "L(y,f)=ln(max(f,1e-12)) + y/max(f,1e-12)",
+    "missing_nan_infinity": "Reject nonfinite y or f; preserve trailing missing labels by exclusion from eligible origins; no imputation.",
+    "numeric_precision": "IEEE-754 float64 for input values, target arithmetic, forecast arithmetic and np.log in referenced helper.",
+    "prediction_support": "f must be finite and strictly positive before floor; model forecast construction also clips in log space to [ln(1e-12),10].",
+    "serialization": "Source fingerprint close serialization is separately frozen; target/score values must not be serialized in Phase32.",
+    "target_only_constant": "The omitted \u2212ln(y)\u22121 term is common for models on the same positive target row; at y=0 it is undefined, so report this as the fixed forecast-dependent QLIKE component used for paired model comparison, never as a full proper loss value.",
+    "variance_floor": 1e-12
+  },
+  "QLIKE_source_code": "src/quant/models/offline_volatility_training.py:20-31",
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "decision_information_cutoff": "Forecast at origin row t uses only the predeclared features through row t\u22121. This is deliberately strict-prior relative to t; date labels do not prove when the data were available.",
+  "horizons": [
+    1,
+    5,
+    20
+  ],
+  "no_actual_phase32_target_or_QLIKE_values": true,
+  "ordered_observation_index": "t=0..N\u22121 after unique trade_date ascending; this is a native row-order assumption, not a verified session clock.",
+  "primary_question": "On the frozen date-labeled DX-Y.NYB development snapshot, does the fixed four-feature prior-close Ridge panel improve h=1/5/20 cumulative future realized variance forecasts relative to fixed EWMA(0.94), under exact purged chronological folds?",
+  "return_definition": "r[t]=ln(C[t]/C[t\u22121]) for t>=1; r[0] undefined.",
+  "schema_version": "phase32_target_contract_v1",
+  "single_estimand": "Ridge-minus-EWMA paired out-of-fold QLIKE difference for the same DXY origin, target end, horizon, and outer fold.",
+  "target_missingness": "Do not fill; origins with t+h>N\u22121 are ineligible. Keep target endpoints keyed by trade_date[t+h].",
+  "target_source_code": "src/quant/eda/target_research.py:18-21,42-93",
+  "target_support": "Y finite and nonnegative; exact zero is allowed. Any negative/nonfinite target at execution is a fail-closed data/implementation error.",
+  "targets": [
+    {
+      "eligible_origin_mapping": "source row indices 21 through N\u22121\u2212h inclusive; subject to schema/key/close and fixed panel checks",
+      "eligible_origins_arithmetic_count": 2492,
+      "first_return_increment": "r[t+1]",
+      "formula": "RV[t,h] = sum((ln(C[t+j]/C[t+j-1]))^2 for j=1..h)",
+      "horizon": 1,
+      "last_return_increment": "r[t+1]",
+      "origin_close": "C[t]",
+      "target_end_date": "trade_date[t+h]",
+      "target_end_source_row": "t+h",
+      "target_id": "dxy_forward_realized_variance_h1",
+      "target_values_constructed_in_phase32": false,
+      "units": "cumulative squared log returns (dimensionless variance), unannualized"
+    },
+    {
+      "eligible_origin_mapping": "source row indices 21 through N\u22121\u2212h inclusive; subject to schema/key/close and fixed panel checks",
+      "eligible_origins_arithmetic_count": 2488,
+      "first_return_increment": "r[t+1]",
+      "formula": "RV[t,h] = sum((ln(C[t+j]/C[t+j-1]))^2 for j=1..h)",
+      "horizon": 5,
+      "last_return_increment": "r[t+5]",
+      "origin_close": "C[t]",
+      "target_end_date": "trade_date[t+h]",
+      "target_end_source_row": "t+h",
+      "target_id": "dxy_forward_realized_variance_h5",
+      "target_values_constructed_in_phase32": false,
+      "units": "cumulative squared log returns (dimensionless variance), unannualized"
+    },
+    {
+      "eligible_origin_mapping": "source row indices 21 through N\u22121\u2212h inclusive; subject to schema/key/close and fixed panel checks",
+      "eligible_origins_arithmetic_count": 2473,
+      "first_return_increment": "r[t+1]",
+      "formula": "RV[t,h] = sum((ln(C[t+j]/C[t+j-1]))^2 for j=1..h)",
+      "horizon": 20,
+      "last_return_increment": "r[t+20]",
+      "origin_close": "C[t]",
+      "target_end_date": "trade_date[t+h]",
+      "target_end_source_row": "t+h",
+      "target_id": "dxy_forward_realized_variance_h20",
+      "target_values_constructed_in_phase32": false,
+      "units": "cumulative squared log returns (dimensionless variance), unannualized"
+    }
+  ],
+  "units_comparison": "Each h target is cumulative variance over h subsequent native observations. Units are consistent across models within a horizon; magnitudes are mechanically horizon-dependent and not compared as equal-scale outcomes across h."
+}

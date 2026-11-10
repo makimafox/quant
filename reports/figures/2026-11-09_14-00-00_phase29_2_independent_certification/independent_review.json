@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "reviewed_at_utc": "2026-11-09T06:38:00Z",
+  "reviewer_role": "separate skeptical reviewer; independently executed a second replay",
+  "independence": {
+    "did_not_import_track_a_module": true,
+    "did_not_import_phase28_producer_scorer_or_bootstrap": true,
+    "scoring_implementation": "separate scalar Python float loop using math.log and the frozen 1e-12 floor",
+    "bootstrap_implementation": "separate vectorized circular-index reconstruction; NumPy default_rng(2701) seeded stream",
+    "review_source_path": "reports/figures/2026-11-09_14-00-00_phase29_2_independent_certification/independent_reviewer_replay.py",
+    "review_source_sha256": "6a3d5c4cdca571150681b03ca03d340cc0166fe9f59d10a9d88989ddcdfd3c76",
+    "review_command": ".venv/bin/python reports/figures/2026-11-09_14-00-00_phase29_2_independent_certification/independent_reviewer_replay.py",
+    "review_exit_status": 0,
+    "runtime": {
+      "python": "3.13.9",
+      "numpy": "2.3.5",
+      "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O"
+    }
+  },
+  "track_a": {
+    "verdict": "QLIKE_EVIDENCE_CERTIFIED",
+    "inputs": {
+      "paired_forecasts_csv_sha256": "f0f1cba361517939d06fc14b58297e95bc037a2d7861c1808bb03c23d543ac07",
+      "fold_metrics_csv_sha256": "8cdf5747e1a020048e7187b965c572cf7b50dce9a4abfba41b6e7d8df24fb2fc",
+      "model_results_json_sha256": "02bd8e49790d00154d340d52d53aa051e3c7372548b311fcc3bd2ff2ad14eeef",
+      "frozen_protocol_json_sha256": "f8b09ef895df3caace5effd2621352c3111e4d5fc1efe0b35648aa6847f99c39",
+      "phase28_model_execution_py_sha256": "237cabe35efaefe36066325672e33988bebc87de968079d8d7c2278df74a1302"
+    },
+    "row_review": {
+      "paired_rows": 3727,
+      "unique_composite_keys": 3727,
+      "row_key": ["horizon", "outer_fold", "origin_date", "target_end_date"],
+      "ridge_scores_recomputed": 3727,
+      "ewma_scores_recomputed": 3727,
+      "total_model_scores_recomputed": 7454,
+      "ridge_max_absolute_error": 0.0,
+      "ewma_max_absolute_error": 0.0,
+      "paired_delta_rows_recomputed": 3727,
+      "paired_delta_max_absolute_error": 0.0,
+      "scores_over_frozen_1e-12_tolerance": 0,
+      "first_mismatch_key": null,
+      "all_targets_and_forecasts_finite_and_supported": true
+    },
+    "pooled_reconstruction": {
+      "weighting": "matched row-count weighting across outer folds",
+      "horizons": {
+        "1": {"n": 1246, "ridge_qlike": -3.6297896988144807, "ewma_qlike": -8.221102971783381, "ridge_minus_ewma": 4.5913132729688995, "saved_delta": 4.5913132729688995},
+        "5": {"n": 1244, "ridge_qlike": -5.985441053791538, "ewma_qlike": -6.5963568228813045, "ridge_minus_ewma": 0.6109157690897665, "saved_delta": 0.6109157690897665},
+        "20": {"n": 1237, "ridge_qlike": -4.838797308898996, "ewma_qlike": -5.139718492903174, "ridge_minus_ewma": 0.30092118400417744, "saved_delta": 0.30092118400417744}
+      },
+      "maximum_fold_summary_absolute_error": 1.7763568394002505e-15,
+      "maximum_pooled_summary_absolute_error": 1.7763568394002505e-15
+    },
+    "uncertainty_reconstruction": {
+      "status": "EXACT_SAVED_VALUE_REPRODUCTION_WITH_FROZEN_SOURCE_RUNTIME",
+      "replicates_per_horizon": 10000,
+      "seed": 2701,
+      "rng": "numpy.random.default_rng (PCG64 default for recorded NumPy 2.3.5)",
+      "sampling_order": "horizon 1, 5, 20; within each horizon folds 1, 2, 3",
+      "block_lengths_by_horizon": {"1": [8, 8, 8], "5": [8, 8, 8], "20": [20, 20, 20]},
+      "percentile": "linear/R-7 at 1 - 0.05/3 = 0.9833333333333333",
+      "horizons": {
+        "1": {"bootstrap_mean": 4.592900577797478, "saved_bootstrap_mean": 4.592900577797478, "upper_bound": 5.55409230759547, "saved_upper_bound": 5.55409230759547, "absolute_upper_error": 0.0},
+        "5": {"bootstrap_mean": 0.6114542562327205, "saved_bootstrap_mean": 0.6114542562327205, "upper_bound": 0.856966532241623, "saved_upper_bound": 0.856966532241623, "absolute_upper_error": 0.0},
+        "20": {"bootstrap_mean": 0.29983283750582684, "saved_bootstrap_mean": 0.29983283750582684, "upper_bound": 0.5329297046829354, "saved_upper_bound": 0.5329297046829354, "absolute_upper_error": 0.0}
+      },
+      "qualification": "Protocol JSON omits the RNG algorithm, but the hash-verified producer source and recorded NumPy version specify the seeded generator and sampling order used by the historical run. This certifies replay against those preserved implementation artifacts, not a portable RNG contract independent of that source/runtime."
+    },
+    "focused_tests": {
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest reports/figures/2026-11-09_14-00-00_phase29_2_independent_certification/test_independent_qlike_audit.py -v",
+      "result": "PASS",
+      "tests_run": 3,
+      "tests_passed": 3,
+      "tests_failed": 0,
+      "coverage": ["hand-calculated score cases", "invalid input rejection", "binary64 CSV round-trip"]
+    },
+    "limits": [
+      "No independent source-origin keyset was available; row-key uniqueness within the saved CSV does not establish completeness against the original market source.",
+      "Provider identity, point-in-time availability, bar completion, and historical holdout provenance remain unverified.",
+      "The Phase 29 historical mismatch remains unexplained; this replay certifies saved Phase 28.2 calculations and does not identify the earlier failing process state."
+    ]
+  },
+  "track_b": {
+    "verdict": "LEDGER_BYTES_UNCHANGED",
+    "review_method": "independently SHA-256 hashed the original ledger path; did not open SQLite",
+    "current_sha256": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72",
+    "historical_anchor_sha256": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72",
+    "size_bytes": 98304,
+    "current_hash_matches_anchor": true,
+    "phase29_2_two_observations_match": true,
+    "forensic_copy_made": false,
+    "original_sqlite_opened": false,
+    "logical_chain_revalidated": false,
+    "sidecar_note": "WAL is present but zero bytes; SHM is present (32768 bytes). No safe complete snapshot was established, so the ledger was not copied or opened.",
+    "unresolved_prior_observation": "EDA_MISSION.md records an earlier e5e3... hash that was not reproduced; no contemporaneous hash log or cause is preserved. Current observations match the saved anchor but do not explain that note.",
+    "review_limit": "Byte equality at the observed path does not independently verify SQLite integrity, event contents, chain links, or custody history."
+  },
+  "historical_phase29_failure": {
+    "verdict": "HISTORICAL_FAILURE_CAUSE_UNKNOWN",
+    "recovered_exception": "ValueError: row score mismatch (ridge)",
+    "threshold": 1e-12,
+    "failing_key_or_expected_actual_values_preserved": false,
+    "traceback_or_captured_stderr_preserved": false
+  },
+  "review_conclusion": "Track A passes the saved-row QLIKE, paired-difference, pooled-summary, and frozen-source bootstrap replay criteria. Track B matches its saved file-byte anchor at the observed path, but logical ledger integrity remains unverified. The original Phase 29 mismatch cause remains unknown. These track decisions are independent."
+}

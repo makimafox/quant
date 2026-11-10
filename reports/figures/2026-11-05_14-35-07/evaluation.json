@@ -1,0 +1,140 @@
+{
+  "status": "completed",
+  "target": "future_log_return_1",
+  "target_definition": "log(close[t+1] / close[t]); origin at close[t], label starts at next observation",
+  "split": {
+    "train_rows": 1459,
+    "validation_rows": 486,
+    "holdout_rows": 487,
+    "train_end": "2022-11-30T00:00:00+00:00",
+    "validation_end": "2024-11-19T00:00:00+00:00"
+  },
+  "purge_observations": 1,
+  "baseline": {
+    "type": "training mean return",
+    "validation_rmse": 0.008842053295533213,
+    "train_rmse": 0.008506218196817208,
+    "holdout_rmse": 0.0150935886635285
+  },
+  "ranking_basis": "validation RMSE improvement over training-mean baseline; holdout is not used for ranking",
+  "features": [
+    {
+      "feature": "momentum_20",
+      "status": "completed",
+      "train_rmse": 0.008497859785295925,
+      "validation_rmse": 0.008832747161504891,
+      "validation_improvement_vs_baseline": 9.306134028322019e-06,
+      "holdout_rmse": 0.015091169164715236
+    },
+    {
+      "feature": "momentum_60",
+      "status": "completed",
+      "train_rmse": 0.008505232830111611,
+      "validation_rmse": 0.008837834859629287,
+      "validation_improvement_vs_baseline": 4.218435903926079e-06,
+      "holdout_rmse": 0.015095738401394079
+    },
+    {
+      "feature": "volatility_20",
+      "status": "completed",
+      "train_rmse": 0.00850568338293509,
+      "validation_rmse": 0.008840384552305701,
+      "validation_improvement_vs_baseline": 1.6687432275123287e-06,
+      "holdout_rmse": 0.015090225397695873
+    },
+    {
+      "feature": "return_lag_2",
+      "status": "completed",
+      "train_rmse": 0.008504122369115623,
+      "validation_rmse": 0.008840960262378579,
+      "validation_improvement_vs_baseline": 1.0930331546341737e-06,
+      "holdout_rmse": 0.015103635017628915
+    },
+    {
+      "feature": "return_lag_1",
+      "status": "completed",
+      "train_rmse": 0.008506210277083258,
+      "validation_rmse": 0.008841501647154902,
+      "validation_improvement_vs_baseline": 5.516483783107873e-07,
+      "holdout_rmse": 0.015092348608370823
+    },
+    {
+      "feature": "asset_return_VIX",
+      "status": "completed",
+      "train_rmse": 0.0085061272986365,
+      "validation_rmse": 0.008842082042770155,
+      "validation_improvement_vs_baseline": -2.8747236941600862e-08,
+      "holdout_rmse": 0.015090632562053678
+    },
+    {
+      "feature": "asset_return_GSPC",
+      "status": "completed",
+      "train_rmse": 0.008506107406483002,
+      "validation_rmse": 0.008842165594615937,
+      "validation_improvement_vs_baseline": -1.1229908272389344e-07,
+      "holdout_rmse": 0.015096308258944717
+    },
+    {
+      "feature": "asset_return_DX_Y_NYB",
+      "status": "completed",
+      "train_rmse": 0.008506136480457855,
+      "validation_rmse": 0.008842245116873383,
+      "validation_improvement_vs_baseline": -1.9182134016956787e-07,
+      "holdout_rmse": 0.015092875181827675
+    },
+    {
+      "feature": "volatility_5",
+      "status": "completed",
+      "train_rmse": 0.008506181237926147,
+      "validation_rmse": 0.008842315712210159,
+      "validation_improvement_vs_baseline": -2.624166769455566e-07,
+      "holdout_rmse": 0.01509301116254275
+    },
+    {
+      "feature": "volatility_60",
+      "status": "completed",
+      "train_rmse": 0.008506180430141497,
+      "validation_rmse": 0.00884245889249142,
+      "validation_improvement_vs_baseline": -4.055969582070218e-07,
+      "holdout_rmse": 0.015091932995798656
+    },
+    {
+      "feature": "return_lag_5",
+      "status": "completed",
+      "train_rmse": 0.008506138437603561,
+      "validation_rmse": 0.008842885824893,
+      "validation_improvement_vs_baseline": -8.3252935978613e-07,
+      "holdout_rmse": 0.015089734085081583
+    },
+    {
+      "feature": "return_lag_20",
+      "status": "completed",
+      "train_rmse": 0.008504934940299153,
+      "validation_rmse": 0.008844966545569762,
+      "validation_improvement_vs_baseline": -2.9132500365489783e-06,
+      "holdout_rmse": 0.015078796457292399
+    },
+    {
+      "feature": "asset_return_XAGUSD",
+      "status": "completed",
+      "train_rmse": 0.008501496851949222,
+      "validation_rmse": 0.008852095309364398,
+      "validation_improvement_vs_baseline": -1.0042013831184499e-05,
+      "holdout_rmse": 0.015141508234762228
+    },
+    {
+      "feature": "momentum_5",
+      "status": "completed",
+      "train_rmse": 0.008496606234887906,
+      "validation_rmse": 0.00887476624904052,
+      "validation_improvement_vs_baseline": -3.271295350730681e-05,
+      "holdout_rmse": 0.015074343235249437
+    }
+  ],
+  "limitations": [
+    "single chronological split; no repeated tuning",
+    "no transaction costs or turnover model",
+    "predictive results are descriptive and not PIT-certified"
+  ],
+  "multiple_testing_note": "14 univariate hypotheses; rankings are exploratory and unadjusted for multiple comparisons"
+}

@@ -1,0 +1,1855 @@
+{
+  "contract_version": "1.6.0",
+  "development_split": {
+    "path": "development_split.json",
+    "schema_version": "1.0.0",
+    "sha256": "889b0d03859645c18728dae10b121c58001275a664a8519a7cde8aef9360260d"
+  },
+  "feature_columns": [
+    "log_return_1",
+    "log_return_5",
+    "momentum_20",
+    "sma_gap_20",
+    "realized_volatility_20",
+    "downside_semivolatility_20",
+    "drawdown_20",
+    "return_skew_60",
+    "return_excess_kurtosis_60",
+    "absolute_return_q95_60",
+    "return_autocorrelation_1_60",
+    "variance_ratio_5_60",
+    "return_zscore_20",
+    "volatility_regime_ratio_20_60"
+  ],
+  "feature_registry": {
+    "catalog": [
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -60,
+          -59,
+          -58,
+          -57,
+          -56,
+          -55,
+          -54,
+          -53,
+          -52,
+          -51,
+          -50,
+          -49,
+          -48,
+          -47,
+          -46,
+          -45,
+          -44,
+          -43,
+          -42,
+          -41,
+          -40,
+          -39,
+          -38,
+          -37,
+          -36,
+          -35,
+          -34,
+          -33,
+          -32,
+          -31,
+          -30,
+          -29,
+          -28,
+          -27,
+          -26,
+          -25,
+          -24,
+          -23,
+          -22,
+          -21,
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+        "eligible_for_predictive_screening": true,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "absolute_return_q95_60",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "quantile(abs(log_return_1), 0.95, trailing 60)",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 60,
+        "minimum_history": 61,
+        "parameter_grid": {
+          "lookback_rows": [
+            60
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "log return"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "COT release availability and historical revisions are not verified.",
+        "eligible_for_predictive_screening": false,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "cot_vintage_change",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "latest available COT vintage change as of decision_time",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "report_period",
+          "available_at",
+          "vintage_id",
+          "position"
+        ],
+        "lookback": 1,
+        "minimum_history": 2,
+        "parameter_grid": {
+          "lookback_rows": [
+            1
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "report_period",
+          "available_at",
+          "vintage_id",
+          "position"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Requires verified cross-asset alignment, calendars, and decision-time availability.",
+        "eligible_for_predictive_screening": false,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "cross_asset_return_spread",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "asset_A_return_t-1 - asset_B_return_t-1",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close_A",
+          "close_B",
+          "available_at_A",
+          "available_at_B"
+        ],
+        "lookback": 1,
+        "minimum_history": 2,
+        "parameter_grid": {
+          "lookback_rows": [
+            1
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close_A",
+          "close_B",
+          "available_at_A",
+          "available_at_B"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+        "eligible_for_predictive_screening": true,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "downside_semivolatility_20",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "sqrt(mean(min(log_return_1, 0)^2, trailing 20))",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 20,
+        "minimum_history": 21,
+        "parameter_grid": {
+          "lookback_rows": [
+            20
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "log return"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+        "eligible_for_predictive_screening": true,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "drawdown_20",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "close_t / max(close[t-19:t]) - 1",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 20,
+        "minimum_history": 20,
+        "parameter_grid": {
+          "lookback_rows": [
+            20
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.1",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Timestamp event semantics and expected trading sessions are not authenticated; reports elapsed time only, not a missing-bar/session gap.",
+        "eligible_for_predictive_screening": false,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "elapsed_calendar_days_since_prior_bar",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "(decision_time_t - decision_time_{t-1}) in calendar days",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "decision_time"
+        ],
+        "lookback": 1,
+        "minimum_history": 2,
+        "parameter_grid": {
+          "lookback_rows": [
+            1
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "decision_time"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "calendar days"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": null,
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Recursive EMA depends on all earlier closes; the fixed-window PIT auditor cannot certify its full state history.",
+        "eligible_for_predictive_screening": false,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "ema_gap_20",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "close_t / EMA_20(close)_t - 1",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 20,
+        "minimum_history": 21,
+        "parameter_grid": {
+          "lookback_rows": [
+            20
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": null,
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Recursive EWMA depends on all earlier returns; the fixed-window PIT auditor cannot certify its full state history.",
+        "eligible_for_predictive_screening": false,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "ewma_volatility_20",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "sqrt(EWMA(log_return_1^2, span=20, adjust=False))",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 20,
+        "minimum_history": 21,
+        "parameter_grid": {
+          "lookback_rows": [
+            20
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "log return"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+        "eligible_for_predictive_screening": true,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "log_return_1",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "log(close_t / close_{t-1})",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 1,
+        "minimum_history": 2,
+        "parameter_grid": {
+          "lag_rows": [
+            1
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "log return"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+        "eligible_for_predictive_screening": true,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "log_return_5",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "log(close_t / close_{t-5})",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 5,
+        "minimum_history": 6,
+        "parameter_grid": {
+          "lag_rows": [
+            5
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "log return"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Macro vintages, release clocks, and revision history are not verified.",
+        "eligible_for_predictive_screening": false,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "macro_release_value",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "latest first-release macro vintage available by decision_time",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "release_time",
+          "available_at",
+          "vintage_id",
+          "value"
+        ],
+        "lookback": 1,
+        "minimum_history": 2,
+        "parameter_grid": {
+          "lookback_rows": [
+            1
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "release_time",
+          "available_at",
+          "vintage_id",
+          "value"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+        "eligible_for_predictive_screening": true,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "momentum_20",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "close_t / close_{t-20} - 1",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 20,
+        "minimum_history": 21,
+        "parameter_grid": {
+          "lookback_rows": [
+            20
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Range feature requires authenticated OHLC semantics and bar availability.",
+        "eligible_for_predictive_screening": false,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "range_ratio",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "(high_t - low_t) / close_t",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "high",
+          "low",
+          "close"
+        ],
+        "lookback": 1,
+        "minimum_history": 1,
+        "parameter_grid": {
+          "lookback_rows": [
+            1
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "high",
+          "low",
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.1",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+        "eligible_for_predictive_screening": true,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "realized_volatility_20",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "sqrt(sum(log_return_1^2, trailing 20))",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 20,
+        "minimum_history": 21,
+        "parameter_grid": {
+          "lookback_rows": [
+            20
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "log return"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -60,
+          -59,
+          -58,
+          -57,
+          -56,
+          -55,
+          -54,
+          -53,
+          -52,
+          -51,
+          -50,
+          -49,
+          -48,
+          -47,
+          -46,
+          -45,
+          -44,
+          -43,
+          -42,
+          -41,
+          -40,
+          -39,
+          -38,
+          -37,
+          -36,
+          -35,
+          -34,
+          -33,
+          -32,
+          -31,
+          -30,
+          -29,
+          -28,
+          -27,
+          -26,
+          -25,
+          -24,
+          -23,
+          -22,
+          -21,
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+        "eligible_for_predictive_screening": true,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "return_autocorrelation_1_60",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "lag-1 autocorrelation of log_return_1 over trailing 60 returns [t-59:t]",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 60,
+        "minimum_history": 61,
+        "parameter_grid": {
+          "autocorrelation_lag_rows": [
+            1
+          ],
+          "window_rows": [
+            60
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.1",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -60,
+          -59,
+          -58,
+          -57,
+          -56,
+          -55,
+          -54,
+          -53,
+          -52,
+          -51,
+          -50,
+          -49,
+          -48,
+          -47,
+          -46,
+          -45,
+          -44,
+          -43,
+          -42,
+          -41,
+          -40,
+          -39,
+          -38,
+          -37,
+          -36,
+          -35,
+          -34,
+          -33,
+          -32,
+          -31,
+          -30,
+          -29,
+          -28,
+          -27,
+          -26,
+          -25,
+          -24,
+          -23,
+          -22,
+          -21,
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+        "eligible_for_predictive_screening": true,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "return_excess_kurtosis_60",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "Fisher excess kurtosis(log_return_1, trailing 60)",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 60,
+        "minimum_history": 61,
+        "parameter_grid": {
+          "lookback_rows": [
+            60
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -60,
+          -59,
+          -58,
+          -57,
+          -56,
+          -55,
+          -54,
+          -53,
+          -52,
+          -51,
+          -50,
+          -49,
+          -48,
+          -47,
+          -46,
+          -45,
+          -44,
+          -43,
+          -42,
+          -41,
+          -40,
+          -39,
+          -38,
+          -37,
+          -36,
+          -35,
+          -34,
+          -33,
+          -32,
+          -31,
+          -30,
+          -29,
+          -28,
+          -27,
+          -26,
+          -25,
+          -24,
+          -23,
+          -22,
+          -21,
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+        "eligible_for_predictive_screening": true,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "return_skew_60",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "sample_skew(log_return_1, trailing 60)",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 60,
+        "minimum_history": 61,
+        "parameter_grid": {
+          "lookback_rows": [
+            60
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+        "eligible_for_predictive_screening": true,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "return_zscore_20",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "(log_return_1_t - trailing_mean_20) / trailing_std_20",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 20,
+        "minimum_history": 21,
+        "parameter_grid": {
+          "lookback_rows": [
+            20
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+        "eligible_for_predictive_screening": true,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "sma_gap_20",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "close_t / mean(close[t-19:t]) - 1",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 20,
+        "minimum_history": 20,
+        "parameter_grid": {
+          "lookback_rows": [
+            20
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.1",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -64,
+          -63,
+          -62,
+          -61,
+          -60,
+          -59,
+          -58,
+          -57,
+          -56,
+          -55,
+          -54,
+          -53,
+          -52,
+          -51,
+          -50,
+          -49,
+          -48,
+          -47,
+          -46,
+          -45,
+          -44,
+          -43,
+          -42,
+          -41,
+          -40,
+          -39,
+          -38,
+          -37,
+          -36,
+          -35,
+          -34,
+          -33,
+          -32,
+          -31,
+          -30,
+          -29,
+          -28,
+          -27,
+          -26,
+          -25,
+          -24,
+          -23,
+          -22,
+          -21,
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+        "eligible_for_predictive_screening": true,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing.",
+          "Zero return variance makes the ratio undefined and is preserved as NaN."
+        ],
+        "feature_id": "variance_ratio_5_60",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "var(sum(log_return_1 over 5), trailing 60) / (5 * var(log_return_1, trailing 60))",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 64,
+        "minimum_history": 65,
+        "parameter_grid": {
+          "aggregation_rows": [
+            5
+          ],
+          "variance_window_rows": [
+            60
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          -60,
+          -59,
+          -58,
+          -57,
+          -56,
+          -55,
+          -54,
+          -53,
+          -52,
+          -51,
+          -50,
+          -49,
+          -48,
+          -47,
+          -46,
+          -45,
+          -44,
+          -43,
+          -42,
+          -41,
+          -40,
+          -39,
+          -38,
+          -37,
+          -36,
+          -35,
+          -34,
+          -33,
+          -32,
+          -31,
+          -30,
+          -29,
+          -28,
+          -27,
+          -26,
+          -25,
+          -24,
+          -23,
+          -22,
+          -21,
+          -20,
+          -19,
+          -18,
+          -17,
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Candidate only; requires independent source/PIT audit.",
+        "eligible_for_predictive_screening": true,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing.",
+          "Zero long-window volatility makes the ratio undefined and is preserved as NaN."
+        ],
+        "feature_id": "volatility_regime_ratio_20_60",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "sqrt(mean(log_return_1^2, trailing 20)) / sqrt(mean(log_return_1^2, trailing 60))",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "close"
+        ],
+        "lookback": 60,
+        "minimum_history": 61,
+        "parameter_grid": {
+          "long_window_rows": [
+            60
+          ],
+          "short_window_rows": [
+            20
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "close"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless volatility ratio"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Timestamp labels and trading sessions are not authenticated; descriptive only.",
+        "eligible_for_predictive_screening": false,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "weekday_cos",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "cos(2*pi*UTC-index-weekday/7)",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "decision_time"
+        ],
+        "lookback": 0,
+        "minimum_history": 1,
+        "parameter_grid": {
+          "lookback_rows": [
+            0
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "decision_time"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless"
+      },
+      {
+        "applicable_markets": [
+          "market data with verified bar semantics"
+        ],
+        "availability_assumption": "Required observations are assumed available after bar completion; this catalog carries no authenticated per-row available_at evidence.",
+        "availability_evidence": "No source evidence is attached by this registry; audit each dataset separately.",
+        "computation_time": "after all required input bars complete",
+        "decision_time_rule": "Explicit caller-supplied forecast origin for the row; never infer it from an observation-date label.",
+        "dependency_offsets": [
+          0
+        ],
+        "earliest_availability_rule": "max(available_at of every dependency); must be <= decision_time",
+        "eligibility_reason": "Timestamp labels and trading sessions are not authenticated; descriptive only.",
+        "eligible_for_predictive_screening": false,
+        "expected_failure_modes": [
+          "Missing or incomplete bars can make row-based windows span a different elapsed interval than intended.",
+          "Late publication, ingestion, or historical revision can make a value unavailable at decision_time.",
+          "Insufficient history yields warmup NaN values, which must remain missing."
+        ],
+        "feature_id": "weekday_sin",
+        "fill_policy": "preserve NaN warmup; no fill",
+        "formula": "sin(2*pi*UTC-index-weekday/7)",
+        "known_at_rule": "max(available_at) across every required observation in dependency_offsets, after the source bar is complete.",
+        "known_at_status": "ASSUMED",
+        "lag_offset": 0,
+        "lineage": [
+          "decision_time"
+        ],
+        "lookback": 0,
+        "minimum_history": 1,
+        "parameter_grid": {
+          "lookback_rows": [
+            0
+          ]
+        },
+        "pit_assumptions": [
+          "chronological rows",
+          "bar availability precedes decision time"
+        ],
+        "required_inputs": [
+          "decision_time"
+        ],
+        "sampling_frequency": "input row frequency",
+        "semantic_version": "1.0.0",
+        "transformation_fit_period": "none; trailing transform",
+        "units": "dimensionless"
+      }
+    ],
+    "catalog_sha256": "40fda40f207a2b335fdeb4f2a1256bcba44e6b9d55a5743979c83bdebf98eab3",
+    "feature_columns": [
+      "log_return_1",
+      "log_return_5",
+      "momentum_20",
+      "sma_gap_20",
+      "realized_volatility_20",
+      "downside_semivolatility_20",
+      "drawdown_20",
+      "return_skew_60",
+      "return_excess_kurtosis_60",
+      "absolute_return_q95_60",
+      "return_autocorrelation_1_60",
+      "variance_ratio_5_60",
+      "return_zscore_20",
+      "volatility_regime_ratio_20_60"
+    ],
+    "registered_feature_columns": [
+      "log_return_1",
+      "log_return_5",
+      "momentum_20",
+      "sma_gap_20",
+      "realized_volatility_20",
+      "downside_semivolatility_20",
+      "drawdown_20",
+      "return_skew_60",
+      "return_excess_kurtosis_60",
+      "absolute_return_q95_60",
+      "return_autocorrelation_1_60",
+      "variance_ratio_5_60",
+      "return_zscore_20",
+      "volatility_regime_ratio_20_60"
+    ],
+    "unregistered_feature_columns": [],
+    "version": "1.4.0"
+  },
+  "files": {
+    "X.csv": {
+      "bytes": 730917,
+      "sha256": "a8cf414119de21b18e1d8c914d93b83f93828b99dc731614926dcb1511a06c3e"
+    },
+    "metadata.csv": {
+      "bytes": 916468,
+      "sha256": "09840860ad19ef825fb5f8e79ebf3c77327f6cd21ba7ad9d83e43987efeac15e"
+    },
+    "y.csv": {
+      "bytes": 55921,
+      "sha256": "8203c90c5bc721669c60c05827ce9d901836a93cb8164077877e9e949fed4d44"
+    }
+  },
+  "metadata_columns": [
+    "instrument_id",
+    "source_id",
+    "observation_date",
+    "timing_status",
+    "feature_known_at_status",
+    "target_start_observation_label",
+    "target_end_observation_label",
+    "target_entry_price_convention",
+    "target_exit_price_convention",
+    "target_horizon_observations",
+    "run_id",
+    "config_version",
+    "missing__log_return_1",
+    "missing__log_return_5",
+    "missing__momentum_20",
+    "missing__sma_gap_20",
+    "missing__realized_volatility_20",
+    "missing__downside_semivolatility_20",
+    "missing__drawdown_20",
+    "missing__return_skew_60",
+    "missing__return_excess_kurtosis_60",
+    "missing__absolute_return_q95_60",
+    "missing__return_autocorrelation_1_60",
+    "missing__variance_ratio_5_60",
+    "missing__return_zscore_20",
+    "missing__volatility_regime_ratio_20_60"
+  ],
+  "missingness": {
+    "feature_order": [
+      "log_return_1",
+      "log_return_5",
+      "momentum_20",
+      "sma_gap_20",
+      "realized_volatility_20",
+      "downside_semivolatility_20",
+      "drawdown_20",
+      "return_skew_60",
+      "return_excess_kurtosis_60",
+      "absolute_return_q95_60",
+      "return_autocorrelation_1_60",
+      "variance_ratio_5_60",
+      "return_zscore_20",
+      "volatility_regime_ratio_20_60"
+    ],
+    "flag_columns": {
+      "absolute_return_q95_60": "missing__absolute_return_q95_60",
+      "downside_semivolatility_20": "missing__downside_semivolatility_20",
+      "drawdown_20": "missing__drawdown_20",
+      "log_return_1": "missing__log_return_1",
+      "log_return_5": "missing__log_return_5",
+      "momentum_20": "missing__momentum_20",
+      "realized_volatility_20": "missing__realized_volatility_20",
+      "return_autocorrelation_1_60": "missing__return_autocorrelation_1_60",
+      "return_excess_kurtosis_60": "missing__return_excess_kurtosis_60",
+      "return_skew_60": "missing__return_skew_60",
+      "return_zscore_20": "missing__return_zscore_20",
+      "sma_gap_20": "missing__sma_gap_20",
+      "variance_ratio_5_60": "missing__variance_ratio_5_60",
+      "volatility_regime_ratio_20_60": "missing__volatility_regime_ratio_20_60"
+    },
+    "missing_count_by_feature": {
+      "absolute_return_q95_60": 0,
+      "downside_semivolatility_20": 0,
+      "drawdown_20": 0,
+      "log_return_1": 0,
+      "log_return_5": 0,
+      "momentum_20": 0,
+      "realized_volatility_20": 0,
+      "return_autocorrelation_1_60": 0,
+      "return_excess_kurtosis_60": 0,
+      "return_skew_60": 0,
+      "return_zscore_20": 0,
+      "sma_gap_20": 0,
+      "variance_ratio_5_60": 0,
+      "volatility_regime_ratio_20_60": 0
+    },
+    "multi_asset_session_policy": "No automatic session alignment; cross-asset joins require per-feature availability and session evidence before validated use.",
+    "policy": "Preserve feature NaN values in X; add aligned 0/1 flags to metadata; never impute or forward-fill during export.",
+    "rows_with_any_missing_feature": 0,
+    "stale_observation_policy": "No age threshold is inferred; source- and market-specific stale-value limits require explicit evidence and upstream validation.",
+    "warmup_policy": "Export exactly the rows supplied; caller-side warmup exclusions must be recorded in provenance.processing_config."
+  },
+  "mode": "exploratory_unverified",
+  "provenance": {
+    "evidence": {
+      "evidence": {
+        "classification": "EXPLORATORY_UNVERIFIED_SOURCE_CLOCKS",
+        "instrument_label": "XAUUSD",
+        "source_file_sha256": "7d3963a521a8013ed2bce788638087fd6fa2a1d48042362ca84781963556695e",
+        "source_label": "tradingview"
+      },
+      "processing_config": {
+        "candidate_features": [
+          "log_return_1",
+          "log_return_5",
+          "momentum_20",
+          "sma_gap_20",
+          "realized_volatility_20",
+          "downside_semivolatility_20",
+          "drawdown_20",
+          "return_skew_60",
+          "return_excess_kurtosis_60",
+          "absolute_return_q95_60",
+          "return_autocorrelation_1_60",
+          "variance_ratio_5_60",
+          "return_zscore_20",
+          "volatility_regime_ratio_20_60"
+        ],
+        "config_version": "xauusd_exploratory_v1",
+        "excluded_clock_fields": [
+          "decision_time",
+          "feature_available_at",
+          "bar_completed_at",
+          "available_at"
+        ],
+        "exported_rows": 2516,
+        "feature_known_at_assumption": "features use current/prior observation closes, assumed available only after the origin close label; not authenticated",
+        "feature_registry_version": "1.4.0",
+        "input_rows_for_asset": 2581,
+        "observation_label_column": "trade_date; not asserted to be event close or decision time",
+        "run_id": "2026-11-06_10-30-34_xauusd_exploratory",
+        "source_pit_status": "BLOCKED",
+        "target_formula": "log(close[t+1] / close[t])",
+        "target_horizon_observations": 1,
+        "target_observation_interval": {
+          "cost_assumptions": "none; no trading or execution metrics computed",
+          "end": "future input close observation label at t+h (not asserted to be bar close availability)",
+          "entry_price_convention": "close[t]; source price basis and executability unverified",
+          "exit_price_convention": "close[t+1]; source price basis and executability unverified",
+          "start": "origin input close observation label (not asserted to be event or decision time)"
+        },
+        "target_unavailable_rows_excluded": 1,
+        "warmup_rows_excluded": 64
+      }
+    },
+    "limitation": "Provenance fields are descriptive metadata and do not authenticate a source or grant PIT eligibility.",
+    "schema_version": "1.0.0",
+    "status": "SUPPLIED_UNVERIFIED"
+  },
+  "readiness": {
+    "blockers": [
+      "unverified exploratory export is never PIT-trainable"
+    ],
+    "pit_verified": false,
+    "source_verified": false,
+    "status": "BLOCKED",
+    "trading_ready": false,
+    "untouched_holdout_verified": false
+  },
+  "readiness_evidence": {},
+  "research_classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "row_metadata_schema": {
+    "event_interval_semantics": "UNKNOWN; no event timestamps inferred from observation labels",
+    "exploratory_clock_status": "UNVERIFIED_OBSERVATION_LABEL",
+    "required_per_row": [
+      "instrument_id",
+      "source_id",
+      "observation_date",
+      "timing_status",
+      "target_horizon_observations",
+      "run_id",
+      "config_version"
+    ]
+  },
+  "rows": 2516,
+  "status": "EXPLORATORY_ONLY",
+  "target_column": "target",
+  "temporal_semantics": {
+    "feature_availability_status": "UNKNOWN",
+    "limitation": "Row order is used for exploratory splits; no source availability or decision-time claim is made.",
+    "observation_date_is_decision_time": false,
+    "predictive_eligibility": "BLOCKED_PIT",
+    "status": "UNVERIFIED"
+  },
+  "warning": "UNVERIFIED_EXPLORATORY_REAL / NOT VALIDATED / NOT FOR TRADING"
+}

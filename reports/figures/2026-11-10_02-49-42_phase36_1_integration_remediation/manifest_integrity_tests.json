@@ -1,0 +1,24 @@
+{
+  "classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+  "canonicalization": "schema_version=1.0.0; manifest excludes root manifest.json; sorted relative POSIX paths; each listed file records byte count and SHA-256; canonical compact UTF-8 JSON with sorted keys and final newline.",
+  "implemented": [
+    "review recomputes the digest of the actual on-disk manifest and verifies all current directory entries",
+    "review event binds the resolved run directory and device/inode identity",
+    "archive rechecks manifest bytes, content and directory identity under registry lock",
+    "rejects noncanonical manifest bytes, unsupported/excess manifest fields, invalid digest records, traversal/backslash paths, symlinked artifact paths, missing/extra/changed files"
+  ],
+  "executed_evidence": [
+    {"case":"successful manifest verification", "test":"tests/eda/test_phase35_experiments.py::test_manifest_tamper_missing_and_unexpected_behavior", "result":"PASS"},
+    {"case":"edited content after reviewer hash submission", "test":"test_run_review_binds_actual_directory_and_rechecks_before_archive", "result":"PASS; archive rejected and state remained COMPLETED"},
+    {"case":"stale reviewer digest", "test":"test_run_review_binds_actual_directory_and_rechecks_before_archive", "result":"PASS; review rejected against actual directory bytes"},
+    {"case":"noncanonical JSON and traversal path", "test":"test_manifest_rejects_noncanonical_bytes_and_unsafe_path_forms", "result":"PASS"},
+    {"case":"symlinked artifact escape and symlink root manifest", "test":"test_manifest_rejects_symlink_escape_and_symlink_manifest", "result":"PASS"},
+    {"case":"duplicate archive and digest mismatch", "test":"test_archive_digest_must_match_post_run_review", "result":"PASS; prior regression retained"}
+  ],
+  "blocking_limits": [
+    "No immutable staging or atomic directory promotion exists. A concurrent writer can still modify bytes after archive recheck and before/after state commit (TOCTOU).",
+    "No test exercised an adversarial concurrent file replacement at that exact boundary.",
+    "Swapped-directory identity case was not explicitly executed."
+  ],
+  "decision": "PARTIAL_FAIL_BLOCKING"
+}

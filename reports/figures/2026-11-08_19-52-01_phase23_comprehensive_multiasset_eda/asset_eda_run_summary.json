@@ -1,0 +1,47 @@
+{
+  "classification": "DESCRIPTIVE_ONLY",
+  "empirical_source": "PostgreSQL only",
+  "generated_at_utc": "2026-11-08T12:55:29.677768+00:00",
+  "limitations": [
+    "Source units/identity and daily-label close semantics are unverified.",
+    "Date gaps are not classified against exchange/OTC calendars.",
+    "ADF/KPSS can be sensitive to structural breaks and do not establish strict stationarity.",
+    "Weekday/month summaries are descriptive and no familywise inference is claimed.",
+    "Same-date correlations are not synchronized/PIT-ready."
+  ],
+  "method_summary": "Per-series close-to-close simple/log changes; descriptive robust quantiles, ACF, rolling SD, drawdown, fixed calendar partitions, weekday/month summaries, ADF/KPSS diagnostics, XAG leave-one-extreme-return-out sensitivity. No missing value filling.",
+  "no_models_or_feature_search": true,
+  "protocol_notes": {
+    "acf_lags": [
+      1,
+      5,
+      10,
+      20
+    ],
+    "ewma_sensitivity_lambda": 0.94,
+    "rolling_windows_observations": [
+      20,
+      60
+    ],
+    "silver_extreme_rule": "single minimum close-log-change observation identified from Phase22 summary context, remove only that one return update as sensitivity; preserve source",
+    "subperiods": [
+      "2016-2019",
+      "2020-2022",
+      "2023-2026"
+    ]
+  },
+  "query_scope": "market_prices requested for five symbols; no macro/COT or future targets read by this workstream",
+  "raw_rows_persisted": false,
+  "read_started_at_utc": "2026-11-08T12:55:29.587512+00:00",
+  "row_count_in_memory": 12706,
+  "run_id": "2026-11-08_19-52-01_phase23_comprehensive_multiasset_eda",
+  "sampling_uncertainty": "Seasonality means have approximate Newey-West/Bartlett 95% intervals with lag 5. Time series dependence and small groups limit finite-sample coverage; no multiplicity-adjusted inference.",
+  "symbols": [
+    "XAUUSD",
+    "XAGUSD",
+    "^GSPC",
+    "^VIX",
+    "DX-Y.NYB"
+  ],
+  "transaction": "PostgreSQL REPEATABLE READ, READ ONLY"
+}

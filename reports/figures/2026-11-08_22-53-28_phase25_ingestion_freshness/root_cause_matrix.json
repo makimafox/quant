@@ -1,0 +1,49 @@
+{
+  "diagnosis": "YFINANCE_CLEANER_COMMON_END_ANCHOR_CONFIRMED",
+  "findings": [
+    {
+      "cause": "Cleaner used latest XAUUSD trade_date as common market end, truncating yfinance feeds whose source rows extended one date further.",
+      "evidence": [
+        "src/quant/data/pipeline/clean_pipeline.py prior common-window logic",
+        "existing raw yfinance CSVs max 2026-11-06",
+        "PostgreSQL/clean outputs max 2026-11-05",
+        "isolated replay with source-specific windows retains three additional market rows"
+      ],
+      "status": "CONFIRMED"
+    },
+    {
+      "cause": "TradingView XAUUSD/XAGUSD latest label remains 2026-11-05; reason no later label is available is not evidenced.",
+      "evidence": [
+        "latest scheduled Airflow run succeeded on 2026-11-08 06:00 Asia/Bangkok",
+        "no connector error in captured logs",
+        "bar label/completion semantics unauthenticated"
+      ],
+      "status": "UNKNOWN"
+    },
+    {
+      "cause": "Scheduler outage explains stale data.",
+      "evidence": [
+        "Airflow components healthy",
+        "DAG unpaused and scheduled",
+        "latest 3 scheduled runs succeeded; 9/9 sources fetched"
+      ],
+      "status": "NOT_SUPPORTED"
+    },
+    {
+      "cause": "Sunday session explains lack of new source bars at check time.",
+      "evidence": [
+        "check 2026-11-08T15:53:28Z",
+        "US equity market closed; OANDA metals Sunday reopen not yet reached"
+      ],
+      "status": "EXPECTED_FOR_CURRENT_CHECK_ONLY"
+    },
+    {
+      "cause": "Source availability and database commit timestamps are missing.",
+      "evidence": [
+        "ingested_at reflects fetcher wall clock; no attempt history/DB commit time",
+        "all five clocks unknown; expected missing bars null"
+      ],
+      "status": "CONFIRMED_IMPLEMENTATION_GAP"
+    }
+  ]
+}

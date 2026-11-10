@@ -1,0 +1,151 @@
+{
+  "classification": "UNVERIFIED_EXPLORATORY_REAL",
+  "empirical_evidence": {
+    "forward_variance_label_counts": {
+      "1": 2075,
+      "20": 2056,
+      "5": 2071
+    },
+    "frozen_window": {
+      "calendar_gap_days_histogram": {
+        "1": 1653,
+        "2": 3,
+        "3": 400,
+        "4": 19
+      },
+      "calendar_gap_interpretation": "date spacing only; no missing-session inference without an authenticated schedule",
+      "date_end": "2024-11-19",
+      "date_start": "2016-11-06",
+      "distinct_dates": 2076,
+      "duplicate_date_count": 0,
+      "invalid_ohlc_flag_rows": 0,
+      "nonpositive_ohlc_rows": 0,
+      "null_ohlc_rows": 0,
+      "provider_symbols": [
+        "OANDA:XAUUSD"
+      ],
+      "rows": 2076,
+      "snapshot_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+      "source_intervals": [
+        "1d"
+      ],
+      "source_labels": [
+        "tradingview"
+      ]
+    },
+    "new_feature_fits": 0,
+    "nonoverlap_geometry_not_ess": {
+      "1": 2075,
+      "20": 102,
+      "5": 414
+    },
+    "protected_holdout_labels_accessed": false,
+    "repeatability": "Final amended audit runs final_audit_03 and final_audit_04 produced identical warehouse/target JSON and figure hashes.",
+    "target_fits": 0
+  },
+  "final_decision": "STOP_NO_NEW_EVIDENCE",
+  "historical_results_unchanged": true,
+  "limitations": [
+    "All known XAUUSD history is adaptively reused; no sealed or access-logged untouched holdout is documented.",
+    "After-close availability and historical PIT are unverified.",
+    "Calendar-date intersections do not establish synchronized session/release availability.",
+    "Daily data cannot test intraday co-jumps.",
+    "n/h nonoverlap geometry is not effective sample size or independent event count."
+  ],
+  "no_g2_g3": true,
+  "no_model_search": true,
+  "no_trading_claim": true,
+  "phase": "20",
+  "research_status": "ACADEMIC_RESEARCH_ACTIVE; NOT INDEPENDENTLY VALIDATED; NOT FOR TRADING",
+  "run_attempts": [
+    {
+      "path": "data_audit",
+      "reason": "plot requested p50 while summary key is median; preserved; no interpretation based on this attempt",
+      "status": "FAILED_AFTER_AGGREGATE_JSON_WRITE_DURING_FIGURE_RENDER"
+    },
+    {
+      "path": "data_audit_retry_01",
+      "reason": "before A2 intersection audit addition",
+      "status": "COMPLETED_SUPERSEDED"
+    },
+    {
+      "path": "data_audit_retry_02",
+      "reason": "before A2 intersection audit addition",
+      "status": "COMPLETED_SUPERSEDED_REPRODUCTION"
+    },
+    {
+      "path": "final_audit_01",
+      "reason": "pre-A3 overlap scope included whole XAU warehouse dates",
+      "status": "COMPLETED_SUPERSEDED"
+    },
+    {
+      "path": "final_audit_02",
+      "reason": "pre-A3 overlap scope included whole XAU warehouse dates",
+      "status": "COMPLETED_SUPERSEDED_REPRODUCTION"
+    },
+    {
+      "path": "final_audit_03",
+      "status": "CANONICAL_COMPLETED"
+    },
+    {
+      "path": "final_audit_04",
+      "status": "CANONICAL_REPRODUCIBILITY_RERUN"
+    }
+  ],
+  "stage_gates": {
+    "stage0_continuity_freeze": {
+      "adaptive_reuse_acknowledged": true,
+      "evidence": "stage0_evidence_freeze.json",
+      "historical_results_preserved": true,
+      "status": "PASS"
+    },
+    "stage1_readonly_warehouse_capability": {
+      "evidence": "warehouse_capability.json",
+      "raw_rows_persisted": false,
+      "snapshot_sha256": "0e3488d253902f3dde22d898d68abdef498277b3f01db46c9785388ee097d350",
+      "source": "PostgreSQL REPEATABLE READ READ ONLY",
+      "status": "PASS_WITH_TIMING_LIMITATIONS"
+    },
+    "stage2_target_feasibility": {
+      "candidate_scores": 0,
+      "coverage": [
+        "cumulative variance",
+        "relative/normalized variance",
+        "tail exceedance",
+        "regime state/transition",
+        "volatility-of-volatility",
+        "conditional shock magnitude",
+        "future close drawdown depth"
+      ],
+      "evidence": "target_feasibility.json",
+      "holdout_access": false,
+      "model_fits": 0,
+      "status": "DESCRIPTIVE_ONLY",
+      "target_types_individually_assessed": 7
+    },
+    "stage3_hypothesis_review": {
+      "distinct_families_considered": 3,
+      "evidence": "hypothesis_catalog.json",
+      "future_protocol_approved": false,
+      "independent_adversarial_review": "PASS; seven target cards, concrete prior formulas, manifest size/hash inventory, adaptive no-go rationale reviewed",
+      "status": "NO_SURVIVING_HYPOTHESIS"
+    },
+    "stage4_future_protocol": {
+      "next_experiment_protocol.json_created": false,
+      "status": "NOT_APPLICABLE_STOP_NO_NEW_EVIDENCE"
+    },
+    "stage5_verification": {
+      "full_suite_command": "PYTHONPATH=src ./.venv/bin/python -m unittest discover -s tests -v",
+      "full_suite_passed": 419,
+      "full_suite_skipped": 1,
+      "new_phase20_tests": 5,
+      "status": "PASS"
+    }
+  },
+  "theoretical_and_prior_evidence": {
+    "candidate_hypotheses": "hypothesis_catalog.json",
+    "compendium_evidence": "Heavy tails and squared-return dependence are descriptive literature/EDA findings, not proof of new predictive mechanism.",
+    "next_protocol": "none; no candidate passed novelty plus evidence-governance review",
+    "prior_experiments": "research_history_index.json"
+  }
+}
