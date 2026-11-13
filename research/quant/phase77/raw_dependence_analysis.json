@@ -1,0 +1,1632 @@
+{
+  "_metadata": {
+    "code_revision": "2c8aba2fe1d6b5accc4eb35b7aaf56c2fedf5afe",
+    "cohort_manifest_sha256": "dd79556f3f8091ee331b3eaceeb56568812b8a138c9a31b9c02ed8d2e4fb9468",
+    "database_source_mutated": false,
+    "generated_at_utc": "2026-11-13T08:13:49.994400+00:00",
+    "input_rows_persisted": false,
+    "methods": {
+      "lags_source_rows": [
+        1,
+        5,
+        20,
+        21,
+        40,
+        42
+      ],
+      "segments": "chronological halves per series",
+      "transforms": [
+        "close log return",
+        "absolute return",
+        "squared return",
+        "log(high/low)",
+        "(high-low)/close"
+      ]
+    },
+    "phase": 77,
+    "predictive_targets_or_models_used": false,
+    "protocol_path": "research/quant/phase77/research_protocol.json",
+    "protocol_sha256": "b322703e02977064fd532b3fddc82242fb2c3429305c55d4870b769704f5e7d4",
+    "research_classification": "HISTORICAL_DESCRIPTIVE_ONLY",
+    "verified_cohort": {
+      "fingerprint_matches_cohort_manifest": true,
+      "fingerprint_sha256": "fa84bb9e1c77d22d0e0048f1cfc9e9c126df25f5e2e44c3a385a81186851089c",
+      "row_count": 12706,
+      "snapshot_id": "787:787:",
+      "snapshot_started_at_utc": "2026-11-13T08:13:43.517745+00:00",
+      "transaction_read_only": true
+    }
+  },
+  "limitations": [
+    "Observation dates do not establish source publication or historical availability.",
+    "Lag counts source observations, not calendar time.",
+    "Descriptive dependence does not imply predictive value or uniquely separate market and measurement effects."
+  ],
+  "per_instrument": {
+    "DX-Y.NYB": {
+      "absolute_log_return": {
+        "acf": {
+          "1": {
+            "estimate": 0.1352711468536397,
+            "pairwise_n": 2512
+          },
+          "20": {
+            "estimate": 0.055581737811049615,
+            "pairwise_n": 2493
+          },
+          "21": {
+            "estimate": 0.08118148911148668,
+            "pairwise_n": 2492
+          },
+          "40": {
+            "estimate": 0.06165148387092466,
+            "pairwise_n": 2473
+          },
+          "42": {
+            "estimate": 0.06494672878673623,
+            "pairwise_n": 2471
+          },
+          "5": {
+            "estimate": 0.10811332384195996,
+            "pairwise_n": 2508
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.10235816892373885,
+              "pairwise_n": 1255
+            },
+            "observed": 1256,
+            "segment": "first_half",
+            "source_rows": 1257
+          },
+          {
+            "lag1": {
+              "estimate": 0.1440597717133709,
+              "pairwise_n": 1256
+            },
+            "observed": 1257,
+            "segment": "second_half",
+            "source_rows": 1257
+          }
+        ],
+        "mean": 0.0031059655553531676,
+        "missing": 1,
+        "observed": 2513,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 0.0,
+          "0.25": 0.001102155414562489,
+          "0.5": 0.0024436303684529648,
+          "0.75": 0.004397077957168705,
+          "0.99": 0.01195378198297772
+        },
+        "source_rows": 2514,
+        "std_ddof1": 0.002697651361467072
+      },
+      "close_scaled_range": {
+        "acf": {
+          "1": {
+            "estimate": 0.39936572403558307,
+            "pairwise_n": 2513
+          },
+          "20": {
+            "estimate": 0.24049033069451972,
+            "pairwise_n": 2494
+          },
+          "21": {
+            "estimate": 0.215837857778969,
+            "pairwise_n": 2493
+          },
+          "40": {
+            "estimate": 0.17967442774616513,
+            "pairwise_n": 2474
+          },
+          "42": {
+            "estimate": 0.2179325032090372,
+            "pairwise_n": 2472
+          },
+          "5": {
+            "estimate": 0.3340870130656541,
+            "pairwise_n": 2509
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.3954113098043448,
+              "pairwise_n": 1256
+            },
+            "observed": 1257,
+            "segment": "first_half",
+            "source_rows": 1257
+          },
+          {
+            "lag1": {
+              "estimate": 0.380025066024806,
+              "pairwise_n": 1256
+            },
+            "observed": 1257,
+            "segment": "second_half",
+            "source_rows": 1257
+          }
+        ],
+        "mean": 0.005941682942024942,
+        "missing": 0,
+        "observed": 2514,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 0.0020349721116135655,
+          "0.25": 0.004008426431336893,
+          "0.5": 0.005337000264514197,
+          "0.75": 0.007039917197247745,
+          "0.99": 0.01671826854911523
+        },
+        "source_rows": 2514,
+        "std_ddof1": 0.002945943500346351
+      },
+      "extreme_sensitivity_raw_log_return": {
+        "cutoffs_01_99": [
+          -0.010843767695416062,
+          0.009889575331505087
+        ],
+        "interpretation": "Sensitivity only; winsorization changes the estimand and is not a correction.",
+        "unmodified_lag1": {
+          "estimate": 0.016049432247546975,
+          "pairwise_n": 2512
+        },
+        "winsorized_lag1": {
+          "estimate": 0.007006947888304789,
+          "pairwise_n": 2512
+        }
+      },
+      "log_high_low_range": {
+        "acf": {
+          "1": {
+            "estimate": 0.39939796971446695,
+            "pairwise_n": 2513
+          },
+          "20": {
+            "estimate": 0.2403597790420801,
+            "pairwise_n": 2494
+          },
+          "21": {
+            "estimate": 0.21583745787400094,
+            "pairwise_n": 2493
+          },
+          "40": {
+            "estimate": 0.17979064175637885,
+            "pairwise_n": 2474
+          },
+          "42": {
+            "estimate": 0.21789857409269506,
+            "pairwise_n": 2472
+          },
+          "5": {
+            "estimate": 0.33441039325990507,
+            "pairwise_n": 2509
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.3955552469844378,
+              "pairwise_n": 1256
+            },
+            "observed": 1257,
+            "segment": "first_half",
+            "source_rows": 1257
+          },
+          {
+            "lag1": {
+              "estimate": 0.37998192210875065,
+              "pairwise_n": 1256
+            },
+            "observed": 1257,
+            "segment": "second_half",
+            "source_rows": 1257
+          }
+        ],
+        "mean": 0.005941943910929821,
+        "missing": 0,
+        "observed": 2514,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 0.0020346229536458765,
+          "0.25": 0.004005401677366927,
+          "0.5": 0.0053369943410935435,
+          "0.75": 0.007050252282572978,
+          "0.99": 0.016594129256824557
+        },
+        "source_rows": 2514,
+        "std_ddof1": 0.0029458984364045394
+      },
+      "log_return": {
+        "acf": {
+          "1": {
+            "estimate": 0.016049432247546975,
+            "pairwise_n": 2512
+          },
+          "20": {
+            "estimate": 0.0030527958838819616,
+            "pairwise_n": 2493
+          },
+          "21": {
+            "estimate": 0.045301181222360966,
+            "pairwise_n": 2492
+          },
+          "40": {
+            "estimate": 0.012014527349347468,
+            "pairwise_n": 2473
+          },
+          "42": {
+            "estimate": 0.01781297519129396,
+            "pairwise_n": 2471
+          },
+          "5": {
+            "estimate": 0.005927382670514097,
+            "pairwise_n": 2508
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.03496590549259953,
+              "pairwise_n": 1255
+            },
+            "observed": 1256,
+            "segment": "first_half",
+            "source_rows": 1257
+          },
+          {
+            "lag1": {
+              "estimate": 0.003035167492956085,
+              "pairwise_n": 1256
+            },
+            "observed": 1257,
+            "segment": "second_half",
+            "source_rows": 1257
+          }
+        ],
+        "mean": 1.5054227382351505e-05,
+        "missing": 1,
+        "observed": 2513,
+        "quantiles_01_25_50_75_99": {
+          "0.01": -0.010843767695416062,
+          "0.25": -0.0024516705804717986,
+          "0.5": 9.751997633067333e-05,
+          "0.75": 0.002405185238322005,
+          "0.99": 0.009889575331505087
+        },
+        "source_rows": 2514,
+        "std_ddof1": 0.004114360041865184
+      },
+      "squared_log_return": {
+        "acf": {
+          "1": {
+            "estimate": 0.22400237736588455,
+            "pairwise_n": 2512
+          },
+          "20": {
+            "estimate": 0.0859862187047571,
+            "pairwise_n": 2493
+          },
+          "21": {
+            "estimate": 0.10131411720858081,
+            "pairwise_n": 2492
+          },
+          "40": {
+            "estimate": 0.04665913002545294,
+            "pairwise_n": 2473
+          },
+          "42": {
+            "estimate": 0.07817108920562249,
+            "pairwise_n": 2471
+          },
+          "5": {
+            "estimate": 0.1991620240513767,
+            "pairwise_n": 2508
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.2678056887572559,
+              "pairwise_n": 1255
+            },
+            "observed": 1256,
+            "segment": "first_half",
+            "source_rows": 1257
+          },
+          {
+            "lag1": {
+              "estimate": 0.19555973698455686,
+              "pairwise_n": 1256
+            },
+            "observed": 1257,
+            "segment": "second_half",
+            "source_rows": 1257
+          }
+        ],
+        "mean": 1.6921449028445468e-05,
+        "missing": 1,
+        "observed": 2513,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 0.0,
+          "0.25": 1.214746557849412e-06,
+          "0.5": 5.971329377625572e-06,
+          "0.75": 1.933429456141891e-05,
+          "0.99": 0.00014289392765467248
+        },
+        "source_rows": 2514,
+        "std_ddof1": 3.215157079565107e-05
+      }
+    },
+    "XAGUSD": {
+      "absolute_log_return": {
+        "acf": {
+          "1": {
+            "estimate": 0.2152345906950344,
+            "pairwise_n": 2580
+          },
+          "20": {
+            "estimate": 0.1453906911365086,
+            "pairwise_n": 2561
+          },
+          "21": {
+            "estimate": 0.19345799473287453,
+            "pairwise_n": 2560
+          },
+          "40": {
+            "estimate": 0.13270483933164084,
+            "pairwise_n": 2541
+          },
+          "42": {
+            "estimate": 0.1354111469400657,
+            "pairwise_n": 2539
+          },
+          "5": {
+            "estimate": 0.23552849571111767,
+            "pairwise_n": 2576
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.2179367970554258,
+              "pairwise_n": 1289
+            },
+            "observed": 1290,
+            "segment": "first_half",
+            "source_rows": 1291
+          },
+          {
+            "lag1": {
+              "estimate": 0.1825349217515554,
+              "pairwise_n": 1290
+            },
+            "observed": 1291,
+            "segment": "second_half",
+            "source_rows": 1291
+          }
+        ],
+        "mean": 0.01344370723759096,
+        "missing": 1,
+        "observed": 2581,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 0.00017220930868422357,
+          "0.25": 0.003885986652529372,
+          "0.5": 0.009058201744346572,
+          "0.75": 0.017167803622365696,
+          "0.99": 0.07154566093164423
+        },
+        "source_rows": 2582,
+        "std_ddof1": 0.01589615961728466
+      },
+      "close_scaled_range": {
+        "acf": {
+          "1": {
+            "estimate": 0.5440215180268666,
+            "pairwise_n": 2581
+          },
+          "20": {
+            "estimate": 0.29853274164121324,
+            "pairwise_n": 2562
+          },
+          "21": {
+            "estimate": 0.32205627353865324,
+            "pairwise_n": 2561
+          },
+          "40": {
+            "estimate": 0.25414614628101334,
+            "pairwise_n": 2542
+          },
+          "42": {
+            "estimate": 0.2537142689504065,
+            "pairwise_n": 2540
+          },
+          "5": {
+            "estimate": 0.44259280044911176,
+            "pairwise_n": 2577
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.5308165253809449,
+              "pairwise_n": 1290
+            },
+            "observed": 1291,
+            "segment": "first_half",
+            "source_rows": 1291
+          },
+          {
+            "lag1": {
+              "estimate": 0.5190525294540322,
+              "pairwise_n": 1290
+            },
+            "observed": 1291,
+            "segment": "second_half",
+            "source_rows": 1291
+          }
+        ],
+        "mean": 0.02749441408157909,
+        "missing": 0,
+        "observed": 2582,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 0.00706594362009458,
+          "0.25": 0.01592585481169866,
+          "0.5": 0.02220380840917377,
+          "0.75": 0.03205986045768508,
+          "0.99": 0.10115514330993393
+        },
+        "source_rows": 2582,
+        "std_ddof1": 0.022079529896385685
+      },
+      "extreme_sensitivity_raw_log_return": {
+        "cutoffs_01_99": [
+          -0.06043529852473277,
+          0.05984076745089321
+        ],
+        "interpretation": "Sensitivity only; winsorization changes the estimand and is not a correction.",
+        "unmodified_lag1": {
+          "estimate": -0.0059766950283077925,
+          "pairwise_n": 2580
+        },
+        "winsorized_lag1": {
+          "estimate": -0.004922866070095067,
+          "pairwise_n": 2580
+        }
+      },
+      "log_high_low_range": {
+        "acf": {
+          "1": {
+            "estimate": 0.5622165600370468,
+            "pairwise_n": 2581
+          },
+          "20": {
+            "estimate": 0.31517617275343285,
+            "pairwise_n": 2562
+          },
+          "21": {
+            "estimate": 0.3360342188504935,
+            "pairwise_n": 2561
+          },
+          "40": {
+            "estimate": 0.26724800780066565,
+            "pairwise_n": 2542
+          },
+          "42": {
+            "estimate": 0.26869696870335813,
+            "pairwise_n": 2540
+          },
+          "5": {
+            "estimate": 0.46516194574889164,
+            "pairwise_n": 2577
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.5409966040650582,
+              "pairwise_n": 1290
+            },
+            "observed": 1291,
+            "segment": "first_half",
+            "source_rows": 1291
+          },
+          {
+            "lag1": {
+              "estimate": 0.540759699388639,
+              "pairwise_n": 1290
+            },
+            "observed": 1291,
+            "segment": "second_half",
+            "source_rows": 1291
+          }
+        ],
+        "mean": 0.027476117257351322,
+        "missing": 0,
+        "observed": 2582,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 0.007068548953857844,
+          "0.25": 0.01593252761895227,
+          "0.5": 0.022207270710632353,
+          "0.75": 0.0321397759683021,
+          "0.99": 0.09854045115220754
+        },
+        "source_rows": 2582,
+        "std_ddof1": 0.021439315491256796
+      },
+      "log_return": {
+        "acf": {
+          "1": {
+            "estimate": -0.0059766950283077925,
+            "pairwise_n": 2580
+          },
+          "20": {
+            "estimate": -0.022342214850113062,
+            "pairwise_n": 2561
+          },
+          "21": {
+            "estimate": 0.05249531637067331,
+            "pairwise_n": 2560
+          },
+          "40": {
+            "estimate": 0.00870329394806138,
+            "pairwise_n": 2541
+          },
+          "42": {
+            "estimate": -0.03599945772382669,
+            "pairwise_n": 2539
+          },
+          "5": {
+            "estimate": -0.02686370819887097,
+            "pairwise_n": 2576
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.02134657145507809,
+              "pairwise_n": 1289
+            },
+            "observed": 1290,
+            "segment": "first_half",
+            "source_rows": 1291
+          },
+          {
+            "lag1": {
+              "estimate": -0.01951973305422729,
+              "pairwise_n": 1290
+            },
+            "observed": 1291,
+            "segment": "second_half",
+            "source_rows": 1291
+          }
+        ],
+        "mean": 0.0004063752524529402,
+        "missing": 1,
+        "observed": 2581,
+        "quantiles_01_25_50_75_99": {
+          "0.01": -0.06043529852473277,
+          "0.25": -0.008100109792486876,
+          "0.5": 0.0005754041064758297,
+          "0.75": 0.00969981299963596,
+          "0.99": 0.05984076745089321
+        },
+        "source_rows": 2582,
+        "std_ddof1": 0.020816483892991795
+      },
+      "squared_log_return": {
+        "acf": {
+          "1": {
+            "estimate": 0.09929351947321294,
+            "pairwise_n": 2580
+          },
+          "20": {
+            "estimate": 0.040834596233727066,
+            "pairwise_n": 2561
+          },
+          "21": {
+            "estimate": 0.06472235980108015,
+            "pairwise_n": 2560
+          },
+          "40": {
+            "estimate": 0.025963802069047894,
+            "pairwise_n": 2541
+          },
+          "42": {
+            "estimate": 0.04320709834324622,
+            "pairwise_n": 2539
+          },
+          "5": {
+            "estimate": 0.15791503276033816,
+            "pairwise_n": 2576
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.15440958779007724,
+              "pairwise_n": 1289
+            },
+            "observed": 1290,
+            "segment": "first_half",
+            "source_rows": 1291
+          },
+          {
+            "lag1": {
+              "estimate": 0.08805044563249195,
+              "pairwise_n": 1290
+            },
+            "observed": 1291,
+            "segment": "second_half",
+            "source_rows": 1291
+          }
+        ],
+        "mean": 0.0004333232517723238,
+        "missing": 1,
+        "observed": 2581,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 2.966281286876408e-08,
+          "0.25": 1.5100892263636433e-05,
+          "0.5": 8.205101884128329e-05,
+          "0.75": 0.00029473348121611273,
+          "0.99": 0.005118781673798821
+        },
+        "source_rows": 2582,
+        "std_ddof1": 0.0023088629480046653
+      }
+    },
+    "XAUUSD": {
+      "absolute_log_return": {
+        "acf": {
+          "1": {
+            "estimate": 0.1541553209618878,
+            "pairwise_n": 2580
+          },
+          "20": {
+            "estimate": 0.1276088965867516,
+            "pairwise_n": 2561
+          },
+          "21": {
+            "estimate": 0.12910572286852215,
+            "pairwise_n": 2560
+          },
+          "40": {
+            "estimate": 0.09081593440757542,
+            "pairwise_n": 2541
+          },
+          "42": {
+            "estimate": 0.06636648853715674,
+            "pairwise_n": 2539
+          },
+          "5": {
+            "estimate": 0.17346027191285254,
+            "pairwise_n": 2576
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.060266218798681284,
+              "pairwise_n": 1289
+            },
+            "observed": 1290,
+            "segment": "first_half",
+            "source_rows": 1291
+          },
+          {
+            "lag1": {
+              "estimate": 0.16599938428861596,
+              "pairwise_n": 1290
+            },
+            "observed": 1291,
+            "segment": "second_half",
+            "source_rows": 1291
+          }
+        ],
+        "mean": 0.0071516073027692645,
+        "missing": 1,
+        "observed": 2581,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 8.222030246578527e-05,
+          "0.25": 0.0023595855225035933,
+          "0.5": 0.005124388365656429,
+          "0.75": 0.009312593042436923,
+          "0.99": 0.03430610546611593
+        },
+        "source_rows": 2582,
+        "std_ddof1": 0.007214175817004453
+      },
+      "close_scaled_range": {
+        "acf": {
+          "1": {
+            "estimate": 0.5485196640977428,
+            "pairwise_n": 2581
+          },
+          "20": {
+            "estimate": 0.25110688477724463,
+            "pairwise_n": 2562
+          },
+          "21": {
+            "estimate": 0.24689095920790238,
+            "pairwise_n": 2561
+          },
+          "40": {
+            "estimate": 0.20796505683000013,
+            "pairwise_n": 2542
+          },
+          "42": {
+            "estimate": 0.1833834729100659,
+            "pairwise_n": 2540
+          },
+          "5": {
+            "estimate": 0.39531453438322267,
+            "pairwise_n": 2577
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.44573667283393537,
+              "pairwise_n": 1290
+            },
+            "observed": 1291,
+            "segment": "first_half",
+            "source_rows": 1291
+          },
+          {
+            "lag1": {
+              "estimate": 0.5710438349803899,
+              "pairwise_n": 1290
+            },
+            "observed": 1291,
+            "segment": "second_half",
+            "source_rows": 1291
+          }
+        ],
+        "mean": 0.014337515380764025,
+        "missing": 0,
+        "observed": 2582,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 0.004348297055031696,
+          "0.25": 0.008813789080202654,
+          "0.5": 0.012110410569649153,
+          "0.75": 0.017108537204858266,
+          "0.99": 0.04965293241177861
+        },
+        "source_rows": 2582,
+        "std_ddof1": 0.009332675749666633
+      },
+      "extreme_sensitivity_raw_log_return": {
+        "cutoffs_01_99": [
+          -0.029692537645199656,
+          0.02686506977477894
+        ],
+        "interpretation": "Sensitivity only; winsorization changes the estimand and is not a correction.",
+        "unmodified_lag1": {
+          "estimate": 0.007529993591299133,
+          "pairwise_n": 2580
+        },
+        "winsorized_lag1": {
+          "estimate": -0.002663671506051208,
+          "pairwise_n": 2580
+        }
+      },
+      "log_high_low_range": {
+        "acf": {
+          "1": {
+            "estimate": 0.5507228092225392,
+            "pairwise_n": 2581
+          },
+          "20": {
+            "estimate": 0.2546122914516196,
+            "pairwise_n": 2562
+          },
+          "21": {
+            "estimate": 0.24878460575561875,
+            "pairwise_n": 2561
+          },
+          "40": {
+            "estimate": 0.2091401056304012,
+            "pairwise_n": 2542
+          },
+          "42": {
+            "estimate": 0.18534902983465487,
+            "pairwise_n": 2540
+          },
+          "5": {
+            "estimate": 0.3996030799030927,
+            "pairwise_n": 2577
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.44764648535070206,
+              "pairwise_n": 1290
+            },
+            "observed": 1291,
+            "segment": "first_half",
+            "source_rows": 1291
+          },
+          {
+            "lag1": {
+              "estimate": 0.5733664741461042,
+              "pairwise_n": 1290
+            },
+            "observed": 1291,
+            "segment": "second_half",
+            "source_rows": 1291
+          }
+        ],
+        "mean": 0.014337418956027964,
+        "missing": 0,
+        "observed": 2582,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 0.004348510641364329,
+          "0.25": 0.008819479802941113,
+          "0.5": 0.0121093774243312,
+          "0.75": 0.017126508555351923,
+          "0.99": 0.049713440973042256
+        },
+        "source_rows": 2582,
+        "std_ddof1": 0.00929201659632066
+      },
+      "log_return": {
+        "acf": {
+          "1": {
+            "estimate": 0.007529993591299133,
+            "pairwise_n": 2580
+          },
+          "20": {
+            "estimate": -0.045685871954021885,
+            "pairwise_n": 2561
+          },
+          "21": {
+            "estimate": 0.03564368440920927,
+            "pairwise_n": 2560
+          },
+          "40": {
+            "estimate": -0.007238970796295508,
+            "pairwise_n": 2541
+          },
+          "42": {
+            "estimate": -0.021934592521764933,
+            "pairwise_n": 2539
+          },
+          "5": {
+            "estimate": 0.001478167920211321,
+            "pairwise_n": 2576
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.04382496197390293,
+              "pairwise_n": 1289
+            },
+            "observed": 1290,
+            "segment": "first_half",
+            "source_rows": 1291
+          },
+          {
+            "lag1": {
+              "estimate": -0.011590385910396891,
+              "pairwise_n": 1290
+            },
+            "observed": 1291,
+            "segment": "second_half",
+            "source_rows": 1291
+          }
+        ],
+        "mean": 0.00044770511540315644,
+        "missing": 1,
+        "observed": 2581,
+        "quantiles_01_25_50_75_99": {
+          "0.01": -0.029692537645199656,
+          "0.25": -0.00447949145383042,
+          "0.5": 0.0007463761727484197,
+          "0.75": 0.005675913799542798,
+          "0.99": 0.02686506977477894
+        },
+        "source_rows": 2582,
+        "std_ddof1": 0.010149341161061627
+      },
+      "squared_log_return": {
+        "acf": {
+          "1": {
+            "estimate": 0.2075414249659189,
+            "pairwise_n": 2580
+          },
+          "20": {
+            "estimate": 0.0879630236645907,
+            "pairwise_n": 2561
+          },
+          "21": {
+            "estimate": 0.08007624454302463,
+            "pairwise_n": 2560
+          },
+          "40": {
+            "estimate": 0.06691503044066896,
+            "pairwise_n": 2541
+          },
+          "42": {
+            "estimate": 0.06536636257355563,
+            "pairwise_n": 2539
+          },
+          "5": {
+            "estimate": 0.13395899601655634,
+            "pairwise_n": 2576
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.08401848311164715,
+              "pairwise_n": 1289
+            },
+            "observed": 1290,
+            "segment": "first_half",
+            "source_rows": 1291
+          },
+          {
+            "lag1": {
+              "estimate": 0.22448995126793855,
+              "pairwise_n": 1290
+            },
+            "observed": 1291,
+            "segment": "second_half",
+            "source_rows": 1291
+          }
+        ],
+        "mean": 0.00010316965532535195,
+        "missing": 1,
+        "observed": 2581,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 6.766355178039489e-09,
+          "0.25": 5.567643838008556e-06,
+          "0.5": 2.6259356122074972e-05,
+          "0.75": 8.672438917404459e-05,
+          "0.99": 0.0011769164192614295
+        },
+        "source_rows": 2582,
+        "std_ddof1": 0.0002898035804586427
+      }
+    },
+    "^GSPC": {
+      "absolute_log_return": {
+        "acf": {
+          "1": {
+            "estimate": 0.37070505967150147,
+            "pairwise_n": 2511
+          },
+          "20": {
+            "estimate": 0.19378064227003813,
+            "pairwise_n": 2492
+          },
+          "21": {
+            "estimate": 0.13360713948110306,
+            "pairwise_n": 2491
+          },
+          "40": {
+            "estimate": 0.08844037216548842,
+            "pairwise_n": 2472
+          },
+          "42": {
+            "estimate": 0.08333406732749984,
+            "pairwise_n": 2470
+          },
+          "5": {
+            "estimate": 0.3350473370877843,
+            "pairwise_n": 2507
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.4961854191430468,
+              "pairwise_n": 1254
+            },
+            "observed": 1255,
+            "segment": "first_half",
+            "source_rows": 1256
+          },
+          {
+            "lag1": {
+              "estimate": 0.1558724682756871,
+              "pairwise_n": 1256
+            },
+            "observed": 1257,
+            "segment": "second_half",
+            "source_rows": 1257
+          }
+        ],
+        "mean": 0.007380518997970284,
+        "missing": 1,
+        "observed": 2512,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 7.220977857056887e-05,
+          "0.25": 0.0020144093955014597,
+          "0.5": 0.005026572201373369,
+          "0.75": 0.009684820271822936,
+          "0.99": 0.04104748278811442
+        },
+        "source_rows": 2513,
+        "std_ddof1": 0.00877420259490872
+      },
+      "close_scaled_range": {
+        "acf": {
+          "1": {
+            "estimate": 0.7144628840494798,
+            "pairwise_n": 2512
+          },
+          "20": {
+            "estimate": 0.25211215417423566,
+            "pairwise_n": 2493
+          },
+          "21": {
+            "estimate": 0.2467955551680619,
+            "pairwise_n": 2492
+          },
+          "40": {
+            "estimate": 0.1428617624949321,
+            "pairwise_n": 2473
+          },
+          "42": {
+            "estimate": 0.15192862286980685,
+            "pairwise_n": 2471
+          },
+          "5": {
+            "estimate": 0.5094981402651135,
+            "pairwise_n": 2508
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.7906702021623332,
+              "pairwise_n": 1255
+            },
+            "observed": 1256,
+            "segment": "first_half",
+            "source_rows": 1256
+          },
+          {
+            "lag1": {
+              "estimate": 0.5989503799393564,
+              "pairwise_n": 1256
+            },
+            "observed": 1257,
+            "segment": "second_half",
+            "source_rows": 1257
+          }
+        ],
+        "mean": 0.011048187271735541,
+        "missing": 0,
+        "observed": 2513,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 0.002475237034741307,
+          "0.25": 0.005783005085920704,
+          "0.5": 0.008722564366643312,
+          "0.75": 0.013391757444712065,
+          "0.99": 0.04289125428056207
+        },
+        "source_rows": 2513,
+        "std_ddof1": 0.008513787420115632
+      },
+      "extreme_sensitivity_raw_log_return": {
+        "cutoffs_01_99": [
+          -0.034014193478878275,
+          0.026225574301447403
+        ],
+        "interpretation": "Sensitivity only; winsorization changes the estimand and is not a correction.",
+        "unmodified_lag1": {
+          "estimate": -0.144400929714959,
+          "pairwise_n": 2511
+        },
+        "winsorized_lag1": {
+          "estimate": -0.053757916781125216,
+          "pairwise_n": 2511
+        }
+      },
+      "log_high_low_range": {
+        "acf": {
+          "1": {
+            "estimate": 0.7146193925209373,
+            "pairwise_n": 2512
+          },
+          "20": {
+            "estimate": 0.25239938639538345,
+            "pairwise_n": 2493
+          },
+          "21": {
+            "estimate": 0.2455737954126934,
+            "pairwise_n": 2492
+          },
+          "40": {
+            "estimate": 0.14235023028422383,
+            "pairwise_n": 2473
+          },
+          "42": {
+            "estimate": 0.15115740794813476,
+            "pairwise_n": 2471
+          },
+          "5": {
+            "estimate": 0.5090356995165386,
+            "pairwise_n": 2508
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.7928526985430266,
+              "pairwise_n": 1255
+            },
+            "observed": 1256,
+            "segment": "first_half",
+            "source_rows": 1256
+          },
+          {
+            "lag1": {
+              "estimate": 0.59702176005089,
+              "pairwise_n": 1256
+            },
+            "observed": 1257,
+            "segment": "second_half",
+            "source_rows": 1257
+          }
+        ],
+        "mean": 0.011050177035094921,
+        "missing": 0,
+        "observed": 2513,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 0.0024745140752284837,
+          "0.25": 0.005785305841173353,
+          "0.5": 0.008741781468416695,
+          "0.75": 0.013417941727880928,
+          "0.99": 0.04283056089953465
+        },
+        "source_rows": 2513,
+        "std_ddof1": 0.008524813119423614
+      },
+      "log_return": {
+        "acf": {
+          "1": {
+            "estimate": -0.144400929714959,
+            "pairwise_n": 2511
+          },
+          "20": {
+            "estimate": -0.014566449415608425,
+            "pairwise_n": 2492
+          },
+          "21": {
+            "estimate": 0.041482974996891304,
+            "pairwise_n": 2491
+          },
+          "40": {
+            "estimate": -0.007227963735719807,
+            "pairwise_n": 2472
+          },
+          "42": {
+            "estimate": 0.024715540878531943,
+            "pairwise_n": 2470
+          },
+          "5": {
+            "estimate": 0.052841080924352,
+            "pairwise_n": 2507
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": -0.24196121057389874,
+              "pairwise_n": 1254
+            },
+            "observed": 1255,
+            "segment": "first_half",
+            "source_rows": 1256
+          },
+          {
+            "lag1": {
+              "estimate": -0.02106343213078159,
+              "pairwise_n": 1256
+            },
+            "observed": 1257,
+            "segment": "second_half",
+            "source_rows": 1257
+          }
+        ],
+        "mean": 0.0004929826096458171,
+        "missing": 1,
+        "observed": 2512,
+        "quantiles_01_25_50_75_99": {
+          "0.01": -0.034014193478878275,
+          "0.25": -0.003767523399082595,
+          "0.5": 0.0008096485665625153,
+          "0.75": 0.005879992738397011,
+          "0.99": 0.026225574301447403
+        },
+        "source_rows": 2513,
+        "std_ddof1": 0.011455883055838147
+      },
+      "squared_log_return": {
+        "acf": {
+          "1": {
+            "estimate": 0.45194260589163715,
+            "pairwise_n": 2511
+          },
+          "20": {
+            "estimate": 0.09436707219642723,
+            "pairwise_n": 2492
+          },
+          "21": {
+            "estimate": 0.04055530773365944,
+            "pairwise_n": 2491
+          },
+          "40": {
+            "estimate": 0.01529015890182166,
+            "pairwise_n": 2472
+          },
+          "42": {
+            "estimate": 0.015745692569166515,
+            "pairwise_n": 2470
+          },
+          "5": {
+            "estimate": 0.2918091584515542,
+            "pairwise_n": 2507
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.5101473692929206,
+              "pairwise_n": 1254
+            },
+            "observed": 1255,
+            "segment": "first_half",
+            "source_rows": 1256
+          },
+          {
+            "lag1": {
+              "estimate": 0.17493757793562767,
+              "pairwise_n": 1256
+            },
+            "observed": 1257,
+            "segment": "second_half",
+            "source_rows": 1257
+          }
+        ],
+        "mean": 0.00013142804431164504,
+        "missing": 1,
+        "observed": 2512,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 5.2142689840143e-09,
+          "0.25": 4.057845371127623e-06,
+          "0.5": 2.526645233606653e-05,
+          "0.75": 9.379601403929827e-05,
+          "0.99": 0.00168517673990905
+        },
+        "source_rows": 2513,
+        "std_ddof1": 0.0005635649297356607
+      }
+    },
+    "^VIX": {
+      "absolute_log_return": {
+        "acf": {
+          "1": {
+            "estimate": 0.21888719429884376,
+            "pairwise_n": 2513
+          },
+          "20": {
+            "estimate": 0.02404232798238026,
+            "pairwise_n": 2494
+          },
+          "21": {
+            "estimate": -0.0077589967855789515,
+            "pairwise_n": 2493
+          },
+          "40": {
+            "estimate": -0.0019398913161441007,
+            "pairwise_n": 2474
+          },
+          "42": {
+            "estimate": 0.02458653465231231,
+            "pairwise_n": 2472
+          },
+          "5": {
+            "estimate": 0.12047336424147151,
+            "pairwise_n": 2509
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.188351240231985,
+              "pairwise_n": 1255
+            },
+            "observed": 1256,
+            "segment": "first_half",
+            "source_rows": 1257
+          },
+          {
+            "lag1": {
+              "estimate": 0.2548072430298517,
+              "pairwise_n": 1257
+            },
+            "observed": 1258,
+            "segment": "second_half",
+            "source_rows": 1258
+          }
+        ],
+        "mean": 0.05537852289665664,
+        "missing": 1,
+        "observed": 2514,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 0.0007787447507852896,
+          "0.25": 0.018082968273983924,
+          "0.5": 0.03956562587349355,
+          "0.75": 0.07277465668412064,
+          "0.99": 0.2711001450272661
+        },
+        "source_rows": 2515,
+        "std_ddof1": 0.05838553387807077
+      },
+      "close_scaled_range": {
+        "acf": {
+          "1": {
+            "estimate": 0.5177642126248001,
+            "pairwise_n": 2514
+          },
+          "20": {
+            "estimate": 0.07567393796665385,
+            "pairwise_n": 2495
+          },
+          "21": {
+            "estimate": 0.050155439680082146,
+            "pairwise_n": 2494
+          },
+          "40": {
+            "estimate": 0.018368650344205466,
+            "pairwise_n": 2475
+          },
+          "42": {
+            "estimate": 0.027037928907374977,
+            "pairwise_n": 2473
+          },
+          "5": {
+            "estimate": 0.2037638025166178,
+            "pairwise_n": 2510
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.49844945946459385,
+              "pairwise_n": 1256
+            },
+            "observed": 1257,
+            "segment": "first_half",
+            "source_rows": 1257
+          },
+          {
+            "lag1": {
+              "estimate": 0.5264747184384446,
+              "pairwise_n": 1257
+            },
+            "observed": 1258,
+            "segment": "second_half",
+            "source_rows": 1258
+          }
+        ],
+        "mean": 0.10640659265327788,
+        "missing": 0,
+        "observed": 2515,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 0.02761745914694838,
+          "0.25": 0.06292785168396489,
+          "0.5": 0.08974366028163348,
+          "0.75": 0.12842929492691463,
+          "0.99": 0.37658629309069347
+        },
+        "source_rows": 2515,
+        "std_ddof1": 0.07056964974925971
+      },
+      "extreme_sensitivity_raw_log_return": {
+        "cutoffs_01_99": [
+          -0.18395769524324337,
+          0.2504235971967313
+        ],
+        "interpretation": "Sensitivity only; winsorization changes the estimand and is not a correction.",
+        "unmodified_lag1": {
+          "estimate": -0.09087018505720479,
+          "pairwise_n": 2513
+        },
+        "winsorized_lag1": {
+          "estimate": -0.08449904187376278,
+          "pairwise_n": 2513
+        }
+      },
+      "log_high_low_range": {
+        "acf": {
+          "1": {
+            "estimate": 0.5095725602914476,
+            "pairwise_n": 2514
+          },
+          "20": {
+            "estimate": 0.07777392314395982,
+            "pairwise_n": 2495
+          },
+          "21": {
+            "estimate": 0.04998224011562222,
+            "pairwise_n": 2494
+          },
+          "40": {
+            "estimate": 0.019724611376507925,
+            "pairwise_n": 2475
+          },
+          "42": {
+            "estimate": 0.030752727456847616,
+            "pairwise_n": 2473
+          },
+          "5": {
+            "estimate": 0.20027948820057265,
+            "pairwise_n": 2510
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.49697289038732667,
+              "pairwise_n": 1256
+            },
+            "observed": 1257,
+            "segment": "first_half",
+            "source_rows": 1257
+          },
+          {
+            "lag1": {
+              "estimate": 0.511456705026137,
+              "pairwise_n": 1257
+            },
+            "observed": 1258,
+            "segment": "second_half",
+            "source_rows": 1258
+          }
+        ],
+        "mean": 0.10555308022008884,
+        "missing": 0,
+        "observed": 2515,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 0.02736357104438235,
+          "0.25": 0.06238314674454548,
+          "0.5": 0.08808334743959702,
+          "0.75": 0.1252892917844452,
+          "0.99": 0.38198696026062473
+        },
+        "source_rows": 2515,
+        "std_ddof1": 0.07116671891412052
+      },
+      "log_return": {
+        "acf": {
+          "1": {
+            "estimate": -0.09087018505720479,
+            "pairwise_n": 2513
+          },
+          "20": {
+            "estimate": -0.007960898074466101,
+            "pairwise_n": 2494
+          },
+          "21": {
+            "estimate": 0.030081895758013143,
+            "pairwise_n": 2493
+          },
+          "40": {
+            "estimate": 0.006322883916991374,
+            "pairwise_n": 2474
+          },
+          "42": {
+            "estimate": 0.03927704398635511,
+            "pairwise_n": 2472
+          },
+          "5": {
+            "estimate": 0.009505467638168825,
+            "pairwise_n": 2509
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": -0.09049804976802538,
+              "pairwise_n": 1255
+            },
+            "observed": 1256,
+            "segment": "first_half",
+            "source_rows": 1257
+          },
+          {
+            "lag1": {
+              "estimate": -0.09118150820667999,
+              "pairwise_n": 1257
+            },
+            "observed": 1258,
+            "segment": "second_half",
+            "source_rows": 1258
+          }
+        ],
+        "mean": 0.00016290947730571528,
+        "missing": 1,
+        "observed": 2514,
+        "quantiles_01_25_50_75_99": {
+          "0.01": -0.18395769524324337,
+          "0.25": -0.04281964561004015,
+          "0.5": -0.006924788733506659,
+          "0.75": 0.034503692232400685,
+          "0.99": 0.2504235971967313
+        },
+        "source_rows": 2515,
+        "std_ddof1": 0.08047884927605593
+      },
+      "squared_log_return": {
+        "acf": {
+          "1": {
+            "estimate": 0.17448631300667858,
+            "pairwise_n": 2513
+          },
+          "20": {
+            "estimate": 0.026116577689024794,
+            "pairwise_n": 2494
+          },
+          "21": {
+            "estimate": -0.012195930236299368,
+            "pairwise_n": 2493
+          },
+          "40": {
+            "estimate": -0.01072995350336117,
+            "pairwise_n": 2474
+          },
+          "42": {
+            "estimate": 0.009042159891216978,
+            "pairwise_n": 2472
+          },
+          "5": {
+            "estimate": 0.06721040578986051,
+            "pairwise_n": 2509
+          }
+        },
+        "chronological_halves": [
+          {
+            "lag1": {
+              "estimate": 0.1367512818945493,
+              "pairwise_n": 1255
+            },
+            "observed": 1256,
+            "segment": "first_half",
+            "source_rows": 1257
+          },
+          {
+            "lag1": {
+              "estimate": 0.23558381636038653,
+              "pairwise_n": 1257
+            },
+            "observed": 1258,
+            "segment": "second_half",
+            "source_rows": 1258
+          }
+        ],
+        "mean": 0.006474295409563705,
+        "missing": 1,
+        "observed": 2514,
+        "quantiles_01_25_50_75_99": {
+          "0.01": 6.064569601850238e-07,
+          "0.25": 0.00032699396413138457,
+          "0.5": 0.001565438763050762,
+          "0.75": 0.005296150733558511,
+          "0.99": 0.0734971139940751
+        },
+        "source_rows": 2515,
+        "std_ddof1": 0.021147634232742598
+      }
+    }
+  }
+}

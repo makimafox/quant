@@ -1,0 +1,2986 @@
+{
+  "schema_version": 1,
+  "phase": 76,
+  "generated_at_utc": "2026-11-13T07:49:22.772335+00:00",
+  "figures": [
+    {
+      "figure_id": "phase76_rolling_window_overlap",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:23:55.514559+00:00",
+      "source_paths": [],
+      "source_sha256": {},
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v2.png",
+          "sha256": "618ac6aa0b4b9a3b92a616fcfdfc730e3288dea0489d6b4db70e55527e86a4f2"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v2.svg",
+          "sha256": "c4ccc85057499e604f855e67e4356bd2bed22f9ff0a8b450c68827c6e2ce0411"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v2.pdf",
+          "sha256": "d2875ee018693d975e0979f034bf35359b1ec5622f92b2f954f4a851bd5cec1a"
+        }
+      ],
+      "dataset_instrument_scope": "Conceptual W=20 window geometry",
+      "configuration": {
+        "window_length": 20,
+        "shared_inputs": 19
+      },
+      "figure_type": "PROTOCOL",
+      "sample_size": null,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "90f0957604b6ca9033293ff4bbd616e46bb3704ac19ab1076cd3e22011b1c713"
+      },
+      "interpretation": "Adjacent W=20 windows share W\u22121 observations by construction.",
+      "limitations": "Protocol diagram; no empirical data shown.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v10.png"
+    },
+    {
+      "figure_id": "phase76_overlap_vs_nonoverlap_acf",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:23:55.688473+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v2.png",
+          "sha256": "faba0ea210a7910e570fa5221c50e58ab04c6bd9fd3618535d02b11328b76cfc"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v2.svg",
+          "sha256": "ebea0d32235ad5277bf4a5e41022b311b53f0b92efcc8833ec8a5b0d04a1905b"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v2.pdf",
+          "sha256": "40dbcf23c92b73f4349c6081cd93b668bd26ba645447157e03d25ab3447fd2f5"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20 within 5 instruments",
+      "configuration": {
+        "overlap_lags_source_rows": [
+          1,
+          5,
+          20,
+          40
+        ],
+        "nonoverlap_offsets": 20,
+        "nonoverlap_spacing_rows": 20
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5,
+        "offsets_per_instrument": 20
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "90f0957604b6ca9033293ff4bbd616e46bb3704ac19ab1076cd3e22011b1c713"
+      },
+      "interpretation": "Lag-1 persistence is very high; offset-selected disjoint rolling windows show lower but remaining association in these series. Lag horizons and sample sizes differ.",
+      "limitations": "The MA(20) line is a conceptual reference for equal-weight means of IID inputs only; not a volatility benchmark. Disjoint windows do not imply independent observations.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v10.png"
+    },
+    {
+      "figure_id": "phase76_volatility_persistence_comparison",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:23:55.805993+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v2.png",
+          "sha256": "66b3d3700448a81f5c39fbcfa07259256b3fdaa5db0179fa7bac55083c5bbf69"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v2.svg",
+          "sha256": "0f68379946bef209e898020cc6b4ec71694f2077f97590365f41a0cec4bd9b66"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v2.pdf",
+          "sha256": "bcf32564d6f10ee11cb1c47032d80733f6252d6f96fc5953ecdabc28ebf98432"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20, instrument-level",
+      "configuration": {
+        "lags_source_rows": [
+          1,
+          20
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "90f0957604b6ca9033293ff4bbd616e46bb3704ac19ab1076cd3e22011b1c713"
+      },
+      "interpretation": "Stored-row persistence is high at lag one, with material heterogeneity at lag 20.",
+      "limitations": "Five instruments in this snapshot; row lag is trading-row spacing, not calendar time. No universal market inference.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v10.png"
+    },
+    {
+      "figure_id": "phase76_feature_level_vs_change",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:24:06.872450+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v2.png",
+          "sha256": "467db1a9aab5b7914048eee8655eab2b0dd2ba3548c579d1bd596295c30cc4d7"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v2.svg",
+          "sha256": "ea366de09624ece982169a41bbacbae406c0e3b700b9af67bb26f3531408dff3"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v2.pdf",
+          "sha256": "b800ffcdbfbef5ce221ea270017cefce7ee5683fbb7036e15a770ac6f02552bf"
+        }
+      ],
+      "dataset_instrument_scope": "Market instrument XAGUSD",
+      "configuration": {
+        "feature": "realized_volatility_20@1.0.0",
+        "difference": "f[t]-f[t-1] on adjacent finite source rows"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "source_rows": 2582,
+        "finite_levels": 2562,
+        "finite_changes": 2561
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "90f0957604b6ca9033293ff4bbd616e46bb3704ac19ab1076cd3e22011b1c713"
+      },
+      "interpretation": "First differences emphasize changing feature values while retaining original timestamp alignment.",
+      "limitations": "Descriptive transformation only; no predictive interpretation. Missing values and adjacent gaps remain unbridged.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v10.png"
+    },
+    {
+      "figure_id": "phase76_dependence_uncertainty",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:24:07.140833+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty.png",
+          "sha256": "ad20637513f84ff0b8d9c119d82ada8c04f9652d34da0b2f4d352c4c0b208d1d"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty.svg",
+          "sha256": "570ea6ecbd04b6430e39f2f4458b6423ecc865f1f0452ca84bda233a60fe6752"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty.pdf",
+          "sha256": "c63999f7e35813aaed0594fb1c15306925f4020bb0ba7408f9c9a14fe89f311d"
+        }
+      ],
+      "dataset_instrument_scope": "Selected within-instrument/series lag-1 ACFs",
+      "configuration": {
+        "method": "circular moving-block bootstrap",
+        "replicates": 300,
+        "block_lengths": [
+          20,
+          40,
+          80
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": 27,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "90f0957604b6ca9033293ff4bbd616e46bb3704ac19ab1076cd3e22011b1c713"
+      },
+      "interpretation": "Bootstrap intervals vary with block length, making dependence assumptions consequential.",
+      "limitations": "Intervals rely on local-stationarity/mixing approximations, do not remove rolling overlap, and are not significance tests.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v9.png"
+    },
+    {
+      "figure_id": "phase76_feature_innovation_redundancy",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:24:08.387313+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy.png",
+          "sha256": "502b1df6166d2703ca01a883b55524a97e1def8732bf39a69492ba41ae9dd6bb"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy.svg",
+          "sha256": "866d0776df348e0a1241577cf1f504a33d74fceecb75b9ad90fd6ce49fb40b6f"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy.pdf",
+          "sha256": "6b5ef7dbe779df5ff9630c321fc1a1fbe3eaa9d9ded329e39c6634ec3057b988"
+        }
+      ],
+      "dataset_instrument_scope": "Market rolling feature family; median across 5 instruments",
+      "configuration": {
+        "association": "pairwise-complete within-instrument Spearman",
+        "transformation": "first difference; adjacent finite source rows only"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "features": 5,
+        "instruments": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "90f0957604b6ca9033293ff4bbd616e46bb3704ac19ab1076cd3e22011b1c713"
+      },
+      "interpretation": "Descriptive redundancy patterns change after differencing; transformed columns remain related representations of the same observed series.",
+      "limitations": "Correlation summaries are not conditional independence or predictive complementarity.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v9.png"
+    },
+    {
+      "figure_id": "phase76_research_findings_summary",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:24:08.657426+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/quant/phase76/overlap_analysis.json",
+        "research/quant/phase76/feature_innovation.json",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "research/quant/phase76/overlap_analysis.json": "6bbdb954bf49c68349dc358145b8a7efbe2b51882076769b892b5dc94e4ac427",
+        "research/quant/phase76/feature_innovation.json": "b0d0fe8cd4750acab84b50648d4b27a8d36f76a8ca8777a4676e49496b33ad82",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary.png",
+          "sha256": "98c62548e64238c2bbb7d8652ac3b6ebecedf7c538eb25689afbcd8266f9fbbc"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary.svg",
+          "sha256": "6e7e160617fb6f8da1e20df2d06f07646644c76dec1c8afbdb6c43f493bd44cd"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary.pdf",
+          "sha256": "5468ea4a32fbfaa4020af0b108c3dd65dc54103537296fe9c06b231b14b6c426"
+        }
+      ],
+      "dataset_instrument_scope": "Existing authorized matrices; no cross-source pooling",
+      "configuration": {
+        "summary": "registered diagnostics and worker outputs"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_rows": 12706,
+        "macro_rows": 6380,
+        "cot_rows": 522
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "90f0957604b6ca9033293ff4bbd616e46bb3704ac19ab1076cd3e22011b1c713"
+      },
+      "interpretation": "Observed persistence remains after disjoint-window subsampling, while overlap and underlying process persistence cannot be uniquely decomposed from stored features alone.",
+      "limitations": "Descriptive only; source availability/PIT and provider terms remain unverified; no predictive validation.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v9.png"
+    },
+    {
+      "figure_id": "phase76_rolling_window_overlap",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:24:58.796893+00:00",
+      "source_paths": [],
+      "source_sha256": {},
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v3.png",
+          "sha256": "618ac6aa0b4b9a3b92a616fcfdfc730e3288dea0489d6b4db70e55527e86a4f2"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v3.svg",
+          "sha256": "637f5091c1e59f2957d45bbbdac0c130ff88e74a13b40eae72f1e33fd09ea021"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v3.pdf",
+          "sha256": "67d2e58aaa7a5cab180b5b21ca131e061b24e1b767d44b7d696679340995ccf1"
+        }
+      ],
+      "dataset_instrument_scope": "Conceptual W=20 window geometry",
+      "configuration": {
+        "window_length": 20,
+        "shared_inputs": 19
+      },
+      "figure_type": "PROTOCOL",
+      "sample_size": null,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "e3deec63ebe937a67c9f07c76075fbcdb09eb391545604c16aa8bcff1408916c"
+      },
+      "interpretation": "Adjacent W=20 windows share W\u22121 observations by construction.",
+      "limitations": "Protocol diagram; no empirical data shown.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v10.png"
+    },
+    {
+      "figure_id": "phase76_overlap_vs_nonoverlap_acf",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:24:58.965994+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v3.png",
+          "sha256": "faba0ea210a7910e570fa5221c50e58ab04c6bd9fd3618535d02b11328b76cfc"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v3.svg",
+          "sha256": "1f4090590a9c7adbf0a4b1dc5bc9cd31ea55f7ec40f1a5d87a7bef3baa8f878a"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v3.pdf",
+          "sha256": "7d16c9fb1e4628824999b2f84b937dfd81fa81f2bac7c0f003c9cef755c72b02"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20 within 5 instruments",
+      "configuration": {
+        "overlap_lags_source_rows": [
+          1,
+          5,
+          20,
+          40
+        ],
+        "nonoverlap_offsets": 20,
+        "nonoverlap_spacing_rows": 20
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5,
+        "offsets_per_instrument": 20
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "e3deec63ebe937a67c9f07c76075fbcdb09eb391545604c16aa8bcff1408916c"
+      },
+      "interpretation": "Lag-1 persistence is very high; offset-selected disjoint rolling windows show lower but remaining association in these series. Lag horizons and sample sizes differ.",
+      "limitations": "The MA(20) line is a conceptual reference for equal-weight means of IID inputs only; not a volatility benchmark. Disjoint windows do not imply independent observations.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v10.png"
+    },
+    {
+      "figure_id": "phase76_volatility_persistence_comparison",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:24:59.083491+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v3.png",
+          "sha256": "66b3d3700448a81f5c39fbcfa07259256b3fdaa5db0179fa7bac55083c5bbf69"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v3.svg",
+          "sha256": "e1b78e044b1975a7f3b38e2698c55956d8ab318e094d58664d4451f3df12aae3"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v3.pdf",
+          "sha256": "e44cce4e716287aba70fc78392d2c37581e6d82b8d6691d89dc0d83a1423382b"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20, instrument-level",
+      "configuration": {
+        "lags_source_rows": [
+          1,
+          20
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "e3deec63ebe937a67c9f07c76075fbcdb09eb391545604c16aa8bcff1408916c"
+      },
+      "interpretation": "Stored-row persistence is high at lag one, with material heterogeneity at lag 20.",
+      "limitations": "Five instruments in this snapshot; row lag is trading-row spacing, not calendar time. No universal market inference.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v10.png"
+    },
+    {
+      "figure_id": "phase76_feature_level_vs_change",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:25:09.231706+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v3.png",
+          "sha256": "467db1a9aab5b7914048eee8655eab2b0dd2ba3548c579d1bd596295c30cc4d7"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v3.svg",
+          "sha256": "2f5248514626bb701119395797e171053a7c865545a56ef7248553595a5e2f45"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v3.pdf",
+          "sha256": "9aaf033b9d5d6bfc0f354eaa37768c43b99952d165208f3a848332e1ca26bdeb"
+        }
+      ],
+      "dataset_instrument_scope": "Market instrument XAGUSD",
+      "configuration": {
+        "feature": "realized_volatility_20@1.0.0",
+        "difference": "f[t]-f[t-1] on adjacent finite source rows"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "source_rows": 2582,
+        "finite_levels": 2562,
+        "finite_changes": 2561
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "e3deec63ebe937a67c9f07c76075fbcdb09eb391545604c16aa8bcff1408916c"
+      },
+      "interpretation": "First differences emphasize changing feature values while retaining original timestamp alignment.",
+      "limitations": "Descriptive transformation only; no predictive interpretation. Missing values and adjacent gaps remain unbridged.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v10.png"
+    },
+    {
+      "figure_id": "phase76_dependence_uncertainty",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:25:09.550306+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v2.png",
+          "sha256": "958c4ee2af8a12fa6c22b567caf016f9921d9328ec646e982d6ec05b71fb77b9"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v2.svg",
+          "sha256": "7da900cce85eb5abaf5ef0c1c2c530893a8a9c81c0fdd56386aa1362b129fc9f"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v2.pdf",
+          "sha256": "b00d36736a02f6dbb88d76d8f4e1d8b063015dc67c02ad0b7ffcc7766b3cc4fc"
+        }
+      ],
+      "dataset_instrument_scope": "Selected within-instrument/series lag-1 ACFs",
+      "configuration": {
+        "method": "circular moving-block bootstrap",
+        "replicates": 300,
+        "block_lengths": [
+          20,
+          40,
+          80
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": 27,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "e3deec63ebe937a67c9f07c76075fbcdb09eb391545604c16aa8bcff1408916c"
+      },
+      "interpretation": "Bootstrap intervals vary with block length, making dependence assumptions consequential.",
+      "limitations": "Intervals rely on local-stationarity/mixing approximations, do not remove rolling overlap, and are not significance tests.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v9.png"
+    },
+    {
+      "figure_id": "phase76_feature_innovation_redundancy",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:25:10.855161+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v2.png",
+          "sha256": "502b1df6166d2703ca01a883b55524a97e1def8732bf39a69492ba41ae9dd6bb"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v2.svg",
+          "sha256": "64de6afc085285671c1f156eead91cc8814465dada94a2f714cc4ec80d4cc043"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v2.pdf",
+          "sha256": "53143536fcdae1fa2f696ab60c7f587f9a23cce782aa7af368eeb004567d7b6a"
+        }
+      ],
+      "dataset_instrument_scope": "Market rolling feature family; median across 5 instruments",
+      "configuration": {
+        "association": "pairwise-complete within-instrument Spearman",
+        "transformation": "first difference; adjacent finite source rows only"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "features": 5,
+        "instruments": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "e3deec63ebe937a67c9f07c76075fbcdb09eb391545604c16aa8bcff1408916c"
+      },
+      "interpretation": "Descriptive redundancy patterns change after differencing; transformed columns remain related representations of the same observed series.",
+      "limitations": "Correlation summaries are not conditional independence or predictive complementarity.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v9.png"
+    },
+    {
+      "figure_id": "phase76_research_findings_summary",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:25:11.128998+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/quant/phase76/overlap_analysis.json",
+        "research/quant/phase76/feature_innovation.json",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "research/quant/phase76/overlap_analysis.json": "6bbdb954bf49c68349dc358145b8a7efbe2b51882076769b892b5dc94e4ac427",
+        "research/quant/phase76/feature_innovation.json": "b0d0fe8cd4750acab84b50648d4b27a8d36f76a8ca8777a4676e49496b33ad82",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v2.png",
+          "sha256": "22dbfda7d62b7aa8c962cce9678f7c979d6d3d6b6cba1bcaf8adee32a2b001a1"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v2.svg",
+          "sha256": "a3818d59873dfe93b4fd7c2b7dfd306b3fc4cc5d6a5ffe3a82eadf2be7132ba9"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v2.pdf",
+          "sha256": "90f749673bcaa22fe3af986aea6321ea48e9d116783dcd41c18ea7b8f270d793"
+        }
+      ],
+      "dataset_instrument_scope": "Existing authorized matrices; no cross-source pooling",
+      "configuration": {
+        "summary": "registered diagnostics and worker outputs"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_rows": 12706,
+        "macro_rows": 6380,
+        "cot_rows": 522
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "e3deec63ebe937a67c9f07c76075fbcdb09eb391545604c16aa8bcff1408916c"
+      },
+      "interpretation": "Observed persistence remains after disjoint-window subsampling, while overlap and underlying process persistence cannot be uniquely decomposed from stored features alone.",
+      "limitations": "Descriptive only; source availability/PIT and provider terms remain unverified; no predictive validation.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v9.png"
+    },
+    {
+      "figure_id": "phase76_rolling_window_overlap",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:27:41.305465+00:00",
+      "source_paths": [],
+      "source_sha256": {},
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v4.png",
+          "sha256": "618ac6aa0b4b9a3b92a616fcfdfc730e3288dea0489d6b4db70e55527e86a4f2"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v4.svg",
+          "sha256": "2246e502e1590608595b666377293666275a6f6d2b8de9dcdd1845010f68173e"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v4.pdf",
+          "sha256": "c0be30cbdfa36b3068f28bde2a9d495b30bef928a3d114c4cabc557a082fd5a1"
+        }
+      ],
+      "dataset_instrument_scope": "Conceptual W=20 window geometry",
+      "configuration": {
+        "window_length": 20,
+        "shared_inputs": 19
+      },
+      "figure_type": "PROTOCOL",
+      "sample_size": null,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "7231fb68ba4043f8fa6ec26ab1177dd18d3272968ebebe67bf925666de73ff3f"
+      },
+      "interpretation": "Adjacent W=20 windows share W\u22121 observations by construction.",
+      "limitations": "Protocol diagram; no empirical data shown.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v10.png"
+    },
+    {
+      "figure_id": "phase76_overlap_vs_nonoverlap_acf",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:27:41.480541+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v4.png",
+          "sha256": "faba0ea210a7910e570fa5221c50e58ab04c6bd9fd3618535d02b11328b76cfc"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v4.svg",
+          "sha256": "62d709d49771c867078be865e1d3bb2b0c44b9f675ed5a2a5dc7be602d01921b"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v4.pdf",
+          "sha256": "0be7d0d4adf2019d531dd8ba989be7a078e55b39233c2cc68e7c16fa14eee73b"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20 within 5 instruments",
+      "configuration": {
+        "overlap_lags_source_rows": [
+          1,
+          5,
+          20,
+          40
+        ],
+        "nonoverlap_offsets": 20,
+        "nonoverlap_spacing_rows": 20
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5,
+        "offsets_per_instrument": 20
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "7231fb68ba4043f8fa6ec26ab1177dd18d3272968ebebe67bf925666de73ff3f"
+      },
+      "interpretation": "Lag-1 persistence is very high; offset-selected disjoint rolling windows show lower but remaining association in these series. Lag horizons and sample sizes differ.",
+      "limitations": "The MA(20) line is a conceptual reference for equal-weight means of IID inputs only; not a volatility benchmark. Disjoint windows do not imply independent observations.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v10.png"
+    },
+    {
+      "figure_id": "phase76_volatility_persistence_comparison",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:27:41.601302+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v4.png",
+          "sha256": "66b3d3700448a81f5c39fbcfa07259256b3fdaa5db0179fa7bac55083c5bbf69"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v4.svg",
+          "sha256": "86e69b22678523919fa33d9cda7dba449b679f6fb83e48f87f5f77dbb74c2db1"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v4.pdf",
+          "sha256": "44b7437415d44213e8dabacbf31584f1a11a6340cad674a1b11b52955277f51e"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20, instrument-level",
+      "configuration": {
+        "lags_source_rows": [
+          1,
+          20
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "7231fb68ba4043f8fa6ec26ab1177dd18d3272968ebebe67bf925666de73ff3f"
+      },
+      "interpretation": "Stored-row persistence is high at lag one, with material heterogeneity at lag 20.",
+      "limitations": "Five instruments in this snapshot; row lag is trading-row spacing, not calendar time. No universal market inference.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v10.png"
+    },
+    {
+      "figure_id": "phase76_feature_level_vs_change",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:27:51.684284+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v4.png",
+          "sha256": "467db1a9aab5b7914048eee8655eab2b0dd2ba3548c579d1bd596295c30cc4d7"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v4.svg",
+          "sha256": "8d375c57bfa5d691818ef89f5cadd48ad518335f865fe23ffa58ddbe4698e694"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v4.pdf",
+          "sha256": "5a52e978728876b311e903aad85e2cb1940ebdc2de4c9cc97baceb5afdc3deda"
+        }
+      ],
+      "dataset_instrument_scope": "Market instrument XAGUSD",
+      "configuration": {
+        "feature": "realized_volatility_20@1.0.0",
+        "difference": "f[t]-f[t-1] on adjacent finite source rows"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "source_rows": 2582,
+        "finite_levels": 2562,
+        "finite_changes": 2561
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "7231fb68ba4043f8fa6ec26ab1177dd18d3272968ebebe67bf925666de73ff3f"
+      },
+      "interpretation": "First differences emphasize changing feature values while retaining original timestamp alignment.",
+      "limitations": "Descriptive transformation only; no predictive interpretation. Missing values and adjacent gaps remain unbridged.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v10.png"
+    },
+    {
+      "figure_id": "phase76_dependence_uncertainty",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:27:51.993435+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v3.png",
+          "sha256": "958c4ee2af8a12fa6c22b567caf016f9921d9328ec646e982d6ec05b71fb77b9"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v3.svg",
+          "sha256": "fffe4925ff33762cd3e328b8b42b9ca01e1bca63b9d20230670612de36ba3811"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v3.pdf",
+          "sha256": "f4b66f8d8c4bffd1b15ab169c2f9ee58b672c6ef605c502420a23766ca4c33f4"
+        }
+      ],
+      "dataset_instrument_scope": "Selected within-instrument/series lag-1 ACFs",
+      "configuration": {
+        "method": "circular moving-block bootstrap",
+        "replicates": 300,
+        "block_lengths": [
+          20,
+          40,
+          80
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": 27,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "7231fb68ba4043f8fa6ec26ab1177dd18d3272968ebebe67bf925666de73ff3f"
+      },
+      "interpretation": "Bootstrap intervals vary with block length, making dependence assumptions consequential.",
+      "limitations": "Intervals rely on local-stationarity/mixing approximations, do not remove rolling overlap, and are not significance tests.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v9.png"
+    },
+    {
+      "figure_id": "phase76_feature_innovation_redundancy",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:27:53.152371+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v3.png",
+          "sha256": "502b1df6166d2703ca01a883b55524a97e1def8732bf39a69492ba41ae9dd6bb"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v3.svg",
+          "sha256": "987e2f1e0f733a161e004fdb3579ca915a3f955c7287ec823db070e27717374c"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v3.pdf",
+          "sha256": "c03c256a0fce126048348fcf0674d07b3036b084094b20be97c5644f6e99076b"
+        }
+      ],
+      "dataset_instrument_scope": "Market rolling feature family; median across 5 instruments",
+      "configuration": {
+        "association": "pairwise-complete within-instrument Spearman",
+        "transformation": "first difference; adjacent finite source rows only"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "features": 5,
+        "instruments": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "7231fb68ba4043f8fa6ec26ab1177dd18d3272968ebebe67bf925666de73ff3f"
+      },
+      "interpretation": "Descriptive redundancy patterns change after differencing; transformed columns remain related representations of the same observed series.",
+      "limitations": "Correlation summaries are not conditional independence or predictive complementarity.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v9.png"
+    },
+    {
+      "figure_id": "phase76_research_findings_summary",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:27:53.395662+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/quant/phase76/overlap_analysis.json",
+        "research/quant/phase76/feature_innovation.json",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "research/quant/phase76/overlap_analysis.json": "6bbdb954bf49c68349dc358145b8a7efbe2b51882076769b892b5dc94e4ac427",
+        "research/quant/phase76/feature_innovation.json": "b0d0fe8cd4750acab84b50648d4b27a8d36f76a8ca8777a4676e49496b33ad82",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v3.png",
+          "sha256": "22dbfda7d62b7aa8c962cce9678f7c979d6d3d6b6cba1bcaf8adee32a2b001a1"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v3.svg",
+          "sha256": "0bf6921cfbce6d78dcb0b2d38773cad5f457b326668cde12902dfa8de57946df"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v3.pdf",
+          "sha256": "2cdb440e1c817272c866b0b55fc7a2d2d4684168fb6c3cb08da415ffdad51b20"
+        }
+      ],
+      "dataset_instrument_scope": "Existing authorized matrices; no cross-source pooling",
+      "configuration": {
+        "summary": "registered diagnostics and worker outputs"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_rows": 12706,
+        "macro_rows": 6380,
+        "cot_rows": 522
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "7231fb68ba4043f8fa6ec26ab1177dd18d3272968ebebe67bf925666de73ff3f"
+      },
+      "interpretation": "Observed persistence remains after disjoint-window subsampling, while overlap and underlying process persistence cannot be uniquely decomposed from stored features alone.",
+      "limitations": "Descriptive only; source availability/PIT and provider terms remain unverified; no predictive validation.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v9.png"
+    },
+    {
+      "figure_id": "phase76_rolling_window_overlap",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:36:58.534778+00:00",
+      "source_paths": [],
+      "source_sha256": {},
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v5.png",
+          "sha256": "f03eb9f8b7de334729fe012809323881b5d9323036db811fde67db8f5333d9e0"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v5.svg",
+          "sha256": "40b79b703d6c5f55e9569a56a89f80226124ea35aabdfa3e49de388142408768"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v5.pdf",
+          "sha256": "cf36d7696c25e5d966a8d29867c79b86c0aceeceb3348f1cfdaf3f4d03237aeb"
+        }
+      ],
+      "dataset_instrument_scope": "Conceptual 20-return window geometry",
+      "configuration": {
+        "return_window_length": 20,
+        "shared_return_inputs": 19,
+        "raw_close_rows_required": 21,
+        "shared_close_rows_adjacent": 20
+      },
+      "figure_type": "PROTOCOL",
+      "sample_size": null,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "cbbfa861a79b5509ff881b2ed27ff9db00fc4827378c504735416f7618b1998a"
+      },
+      "interpretation": "A 20-return feature requires 21 close observations; consecutive outputs share 19 returns and 20 close levels.",
+      "limitations": "Protocol diagram only; does not represent empirical observations or imply a volatility ACF benchmark.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v10.png"
+    },
+    {
+      "figure_id": "phase76_overlap_vs_nonoverlap_acf",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:36:58.737153+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v5.png",
+          "sha256": "73575012f69393daa6ca18f2533e4741953fbcf2a4fbe0946c8f2d94f916a6b2"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v5.svg",
+          "sha256": "5917cffd783f0351509ce9356abbd62bbd8efd7df7068faa92c75e21742e904d"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v5.pdf",
+          "sha256": "835d8af1276d049977d026e9671ddaa0685b0c2c61572beafc2cd58454352421"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20 within 5 instruments",
+      "configuration": {
+        "overlap_lags_source_rows": [
+          1,
+          5,
+          20,
+          21,
+          40,
+          42
+        ],
+        "nonoverlap_offsets": 21,
+        "nonoverlap_spacing_source_rows": 21,
+        "lag1_uncertainty": "Envelope across 95% block-bootstrap intervals at block sizes 20,40,80"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5,
+        "offsets_per_instrument": 21,
+        "overlap_pair_count_lag1": [
+          2492,
+          2561
+        ],
+        "overlap_pair_count_lag21": [
+          2472,
+          2541
+        ],
+        "disjoint_offset_pair_count_range": [
+          117,
+          121
+        ]
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "cbbfa861a79b5509ff881b2ed27ff9db00fc4827378c504735416f7618b1998a"
+      },
+      "interpretation": "Lag-1 persistence is very high; offset-selected windows with no shared close rows retain association. The lag-21 full-sequence estimate is shown at the matching elapsed source-row distance.",
+      "limitations": "Offset samples have about 21 times lower coverage and differing alignment; disjoint source windows are not asserted independent. The whisker is a block-length envelope, not one fixed interval. The MA(20) reference applies only to the IID equal-weight rolling-mean case.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v10.png"
+    },
+    {
+      "figure_id": "phase76_volatility_persistence_comparison",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:36:58.862807+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v5.png",
+          "sha256": "8141645dac80a929b481a44d2d21b3daf186c8841dd7851fc169a6cb62f5c518"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v5.svg",
+          "sha256": "4ad651dc3a7a7bf19b112384d68b821bacd5c6e39a91ce6c34501eea0571098b"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v5.pdf",
+          "sha256": "40681a05d0b6f5ffdbdea400ce8131a07c21845c7a0b0efd6b9b14b755e1660e"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20, instrument-level",
+      "configuration": {
+        "lags_source_rows": [
+          1,
+          21
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "cbbfa861a79b5509ff881b2ed27ff9db00fc4827378c504735416f7618b1998a"
+      },
+      "interpretation": "Stored-row persistence is high at lag one, with material heterogeneity at lag 21.",
+      "limitations": "Five instruments in this snapshot; row lag is trading-row spacing, not calendar time. No universal market inference.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v10.png"
+    },
+    {
+      "figure_id": "phase76_feature_level_vs_change",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:37:09.228654+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v5.png",
+          "sha256": "467db1a9aab5b7914048eee8655eab2b0dd2ba3548c579d1bd596295c30cc4d7"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v5.svg",
+          "sha256": "8faac594cbbe19c77effbb3ffd4080ac8fcdc2924d547829d1cfa71693544a43"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v5.pdf",
+          "sha256": "df9293d3862798a5edba58a546abfa300bfc86b65f8b15f3fa75a2098716ba02"
+        }
+      ],
+      "dataset_instrument_scope": "Market instrument XAGUSD",
+      "configuration": {
+        "feature": "realized_volatility_20@1.0.0",
+        "difference": "f[t]-f[t-1] on adjacent finite source rows"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "source_rows": 2582,
+        "finite_levels": 2562,
+        "finite_changes": 2561
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "cbbfa861a79b5509ff881b2ed27ff9db00fc4827378c504735416f7618b1998a"
+      },
+      "interpretation": "First differences emphasize changing feature values while retaining original timestamp alignment.",
+      "limitations": "Descriptive transformation only; no predictive interpretation. Missing values and adjacent gaps remain unbridged.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v10.png"
+    },
+    {
+      "figure_id": "phase76_dependence_uncertainty",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:37:09.548521+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v4.png",
+          "sha256": "958c4ee2af8a12fa6c22b567caf016f9921d9328ec646e982d6ec05b71fb77b9"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v4.svg",
+          "sha256": "481ae7c5c9abe15bbb1d7d2766631ffdc757cd687f16c53874a8df472e395e8c"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v4.pdf",
+          "sha256": "6e59e9e85d6531923ff3ba50262960518d0f99fcf5fa46258030dd2ede3fa45f"
+        }
+      ],
+      "dataset_instrument_scope": "Selected within-instrument/series lag-1 ACFs",
+      "configuration": {
+        "method": "circular moving-block bootstrap",
+        "replicates": 300,
+        "block_lengths": [
+          20,
+          40,
+          80
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": 27,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "cbbfa861a79b5509ff881b2ed27ff9db00fc4827378c504735416f7618b1998a"
+      },
+      "interpretation": "Bootstrap intervals vary with block length, making dependence assumptions consequential.",
+      "limitations": "Intervals rely on local-stationarity/mixing approximations, do not remove rolling overlap, and are not significance tests.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v9.png"
+    },
+    {
+      "figure_id": "phase76_feature_innovation_redundancy",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:37:10.678239+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v4.png",
+          "sha256": "886df9f674a1049e8f2711e5cb5dfcf9a8ff04002afbe69b4de8f146493a2bdf"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v4.svg",
+          "sha256": "5d27b661625ebd94e4093308fa7f52a4767204f7f6412d3bb22f8a90a0995e4c"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v4.pdf",
+          "sha256": "7671b91599116a30fe1a568d87fd84eae1ce0da26a04a3a92dc43135dce536fa"
+        }
+      ],
+      "dataset_instrument_scope": "Market rolling feature family; median across 5 instruments",
+      "configuration": {
+        "association": "pairwise-complete within-instrument Spearman",
+        "transformation": "first difference; adjacent finite source rows only"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "features": 5,
+        "instruments": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "cbbfa861a79b5509ff881b2ed27ff9db00fc4827378c504735416f7618b1998a"
+      },
+      "interpretation": "Descriptive redundancy patterns change after differencing; transformed columns remain related representations of the same observed series.",
+      "limitations": "Correlation summaries are not conditional independence or predictive complementarity.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v9.png"
+    },
+    {
+      "figure_id": "phase76_research_findings_summary",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:37:10.925442+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/quant/phase76/overlap_analysis.json",
+        "research/quant/phase76/feature_innovation.json",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "research/quant/phase76/overlap_analysis.json": "42297387132bb53355e89227cc5f7a457b6536bf6b8207d59a242c8d41ac7ee0",
+        "research/quant/phase76/feature_innovation.json": "b0d0fe8cd4750acab84b50648d4b27a8d36f76a8ca8777a4676e49496b33ad82",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v4.png",
+          "sha256": "3f265eae5f52c096e05a19e029e7415c220e0299799e7f561a003ecdb35a3622"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v4.svg",
+          "sha256": "ab131996f386bc1ad5dbf28266ec421c975dc7f701f45105b52c6d0dace8443e"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v4.pdf",
+          "sha256": "302ed81357c5a73c2bfe5202327646d50a0149f0ae1b863952597b74438bc26c"
+        }
+      ],
+      "dataset_instrument_scope": "Existing authorized matrices; no cross-source pooling",
+      "configuration": {
+        "summary": "registered diagnostics and worker outputs"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_rows": 12706,
+        "macro_rows": 6380,
+        "cot_rows": 522
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "cbbfa861a79b5509ff881b2ed27ff9db00fc4827378c504735416f7618b1998a"
+      },
+      "interpretation": "Observed persistence remains after disjoint-window subsampling, while overlap and underlying process persistence cannot be uniquely decomposed from stored features alone.",
+      "limitations": "Descriptive only; source availability/PIT and provider terms remain unverified; no predictive validation.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v9.png"
+    },
+    {
+      "figure_id": "phase76_rolling_window_overlap",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:37:47.658143+00:00",
+      "source_paths": [],
+      "source_sha256": {},
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v6.png",
+          "sha256": "f03eb9f8b7de334729fe012809323881b5d9323036db811fde67db8f5333d9e0"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v6.svg",
+          "sha256": "c36d49ec8ea7819718b1ab1eb740e095f79663a4c989a981943b06989022f4af"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v6.pdf",
+          "sha256": "e2e30eb4a1e15392d1dba3b814ddd407eae5436ccdf2b0a8cb35aa8141576380"
+        }
+      ],
+      "dataset_instrument_scope": "Conceptual 20-return window geometry",
+      "configuration": {
+        "return_window_length": 20,
+        "shared_return_inputs": 19,
+        "raw_close_rows_required": 21,
+        "shared_close_rows_adjacent": 20
+      },
+      "figure_type": "PROTOCOL",
+      "sample_size": null,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "855a0dc837b235a37125c28ff8476ad8a643ed619bf9a522a1c330a0936d67f5"
+      },
+      "interpretation": "A 20-return feature requires 21 close observations; consecutive outputs share 19 returns and 20 close levels.",
+      "limitations": "Protocol diagram only; does not represent empirical observations or imply a volatility ACF benchmark.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v10.png"
+    },
+    {
+      "figure_id": "phase76_overlap_vs_nonoverlap_acf",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:37:47.894030+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/quant/phase76/overlap_analysis.json",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/quant/phase76/overlap_analysis.json": "42297387132bb53355e89227cc5f7a457b6536bf6b8207d59a242c8d41ac7ee0",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v6.png",
+          "sha256": "59ddcdaf404a3b025512f117de5e5d3822e59c261b9410afaa02c71e547cbe6f"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v6.svg",
+          "sha256": "97dc71f74d6c84ab78d1534c1087911f4e2f7b0585329a83406f061aa70ea848"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v6.pdf",
+          "sha256": "7b14230ba1877d02a975aaa76fdad7590c5b29a0333ccd459cf13502d882612c"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20 within 5 instruments",
+      "configuration": {
+        "overlap_lags_source_rows": [
+          1,
+          5,
+          20,
+          21,
+          40,
+          42
+        ],
+        "nonoverlap_offsets": 21,
+        "nonoverlap_spacing_source_rows": 21,
+        "lag1_uncertainty": "Envelope across 95% block-bootstrap intervals at block sizes 20,40,80"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5,
+        "offsets_per_instrument": 21,
+        "overlap_pair_count_lag1": [
+          2492,
+          2561
+        ],
+        "overlap_pair_count_lag21": [
+          2472,
+          2541
+        ],
+        "disjoint_offset_pair_count_range": [
+          117,
+          121
+        ]
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "855a0dc837b235a37125c28ff8476ad8a643ed619bf9a522a1c330a0936d67f5"
+      },
+      "interpretation": "Lag-1 persistence is very high; offset-selected windows with no shared close rows retain association. The lag-21 full-sequence estimate is shown at the matching elapsed source-row distance.",
+      "limitations": "Offset samples have about 21 times lower coverage and differing alignment; disjoint source windows are not asserted independent. The whisker is a block-length envelope, not one fixed interval. The MA(20) reference applies only to the IID equal-weight rolling-mean case.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v10.png"
+    },
+    {
+      "figure_id": "phase76_volatility_persistence_comparison",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:37:48.017694+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/quant/phase76/overlap_analysis.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/quant/phase76/overlap_analysis.json": "42297387132bb53355e89227cc5f7a457b6536bf6b8207d59a242c8d41ac7ee0"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v6.png",
+          "sha256": "8141645dac80a929b481a44d2d21b3daf186c8841dd7851fc169a6cb62f5c518"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v6.svg",
+          "sha256": "0425534ce54b3b33029c8c00618cf124db72514d77c825e3660ad8d7d0cc98b3"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v6.pdf",
+          "sha256": "1865b65d7af16e400861cc6d9008985585a48a2a22982149c526a9234c4bdca3"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20, instrument-level",
+      "configuration": {
+        "lags_source_rows": [
+          1,
+          21
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "855a0dc837b235a37125c28ff8476ad8a643ed619bf9a522a1c330a0936d67f5"
+      },
+      "interpretation": "Stored-row persistence is high at lag one, with material heterogeneity at lag 21.",
+      "limitations": "Five instruments in this snapshot; row lag is trading-row spacing, not calendar time. No universal market inference.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v10.png"
+    },
+    {
+      "figure_id": "phase76_feature_level_vs_change",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:37:58.229852+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v6.png",
+          "sha256": "467db1a9aab5b7914048eee8655eab2b0dd2ba3548c579d1bd596295c30cc4d7"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v6.svg",
+          "sha256": "2d03f2ec76b001d1dba5d51302bb80580f51baae139ec0f99c0aea9bff578d96"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v6.pdf",
+          "sha256": "57292fa2316d09f02c8d165e49a8e51c8b1aa588d7f57bfba367308d63248aa1"
+        }
+      ],
+      "dataset_instrument_scope": "Market instrument XAGUSD",
+      "configuration": {
+        "feature": "realized_volatility_20@1.0.0",
+        "difference": "f[t]-f[t-1] on adjacent finite source rows"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "source_rows": 2582,
+        "finite_levels": 2562,
+        "finite_changes": 2561
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "855a0dc837b235a37125c28ff8476ad8a643ed619bf9a522a1c330a0936d67f5"
+      },
+      "interpretation": "First differences emphasize changing feature values while retaining original timestamp alignment.",
+      "limitations": "Descriptive transformation only; no predictive interpretation. Missing values and adjacent gaps remain unbridged.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v10.png"
+    },
+    {
+      "figure_id": "phase76_dependence_uncertainty",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:37:58.550777+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v5.png",
+          "sha256": "958c4ee2af8a12fa6c22b567caf016f9921d9328ec646e982d6ec05b71fb77b9"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v5.svg",
+          "sha256": "3cf1955c54630ac04a57330ad2cd6278b8ef878d2684e04d4c0891dbc08a184d"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v5.pdf",
+          "sha256": "d27574c66767a446db199a356bd9bf66ab4a18fe43ee7d95dcdce3e81f949809"
+        }
+      ],
+      "dataset_instrument_scope": "Selected within-instrument/series lag-1 ACFs",
+      "configuration": {
+        "method": "circular moving-block bootstrap",
+        "replicates": 300,
+        "block_lengths": [
+          20,
+          40,
+          80
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": 27,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "855a0dc837b235a37125c28ff8476ad8a643ed619bf9a522a1c330a0936d67f5"
+      },
+      "interpretation": "Bootstrap intervals vary with block length, making dependence assumptions consequential.",
+      "limitations": "Intervals rely on local-stationarity/mixing approximations, do not remove rolling overlap, and are not significance tests.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v9.png"
+    },
+    {
+      "figure_id": "phase76_feature_innovation_redundancy",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:37:59.672527+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v5.png",
+          "sha256": "886df9f674a1049e8f2711e5cb5dfcf9a8ff04002afbe69b4de8f146493a2bdf"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v5.svg",
+          "sha256": "dc03be9f8c880234f4a971166791b69cde5307d3742fac12c0b7c9af4f67b896"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v5.pdf",
+          "sha256": "c387c37b2f1f2ea20ff7ef9b1eba36ebf0eb3d7d67e41ca360abea30584ba94d"
+        }
+      ],
+      "dataset_instrument_scope": "Market rolling feature family; median across 5 instruments",
+      "configuration": {
+        "association": "pairwise-complete within-instrument Spearman",
+        "transformation": "first difference; adjacent finite source rows only"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "features": 5,
+        "instruments": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "855a0dc837b235a37125c28ff8476ad8a643ed619bf9a522a1c330a0936d67f5"
+      },
+      "interpretation": "Descriptive redundancy patterns change after differencing; transformed columns remain related representations of the same observed series.",
+      "limitations": "Correlation summaries are not conditional independence or predictive complementarity.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v9.png"
+    },
+    {
+      "figure_id": "phase76_research_findings_summary",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:37:59.918976+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/quant/phase76/overlap_analysis.json",
+        "research/quant/phase76/feature_innovation.json",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "research/quant/phase76/overlap_analysis.json": "42297387132bb53355e89227cc5f7a457b6536bf6b8207d59a242c8d41ac7ee0",
+        "research/quant/phase76/feature_innovation.json": "b0d0fe8cd4750acab84b50648d4b27a8d36f76a8ca8777a4676e49496b33ad82",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v5.png",
+          "sha256": "3f265eae5f52c096e05a19e029e7415c220e0299799e7f561a003ecdb35a3622"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v5.svg",
+          "sha256": "c4e3d7619621f59386fa34f751ce4fa244c8b730860f6b7b041c5c8618788506"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v5.pdf",
+          "sha256": "1f9e330168a1a59526f94b5aac57f645597fd214e7086d769eeccc7fe328bd0b"
+        }
+      ],
+      "dataset_instrument_scope": "Existing authorized matrices; no cross-source pooling",
+      "configuration": {
+        "summary": "registered diagnostics and worker outputs"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_rows": 12706,
+        "macro_rows": 6380,
+        "cot_rows": 522
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "855a0dc837b235a37125c28ff8476ad8a643ed619bf9a522a1c330a0936d67f5"
+      },
+      "interpretation": "Observed persistence remains after disjoint-window subsampling, while overlap and underlying process persistence cannot be uniquely decomposed from stored features alone.",
+      "limitations": "Descriptive only; source availability/PIT and provider terms remain unverified; no predictive validation.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v9.png"
+    },
+    {
+      "figure_id": "phase76_rolling_window_overlap",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:39:44.827519+00:00",
+      "source_paths": [],
+      "source_sha256": {},
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v7.png",
+          "sha256": "f03eb9f8b7de334729fe012809323881b5d9323036db811fde67db8f5333d9e0"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v7.svg",
+          "sha256": "ba23bd7d931296e9e7b45990395b562b2c1e4b01dc01259d9ace339468af838a"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v7.pdf",
+          "sha256": "a1283f47556858720ce3a1c92486203bed89dc654fdf439ad581912427081bd6"
+        }
+      ],
+      "dataset_instrument_scope": "Conceptual 20-return window geometry",
+      "configuration": {
+        "return_window_length": 20,
+        "shared_return_inputs": 19,
+        "raw_close_rows_required": 21,
+        "shared_close_rows_adjacent": 20
+      },
+      "figure_type": "PROTOCOL",
+      "sample_size": null,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "855a0dc837b235a37125c28ff8476ad8a643ed619bf9a522a1c330a0936d67f5"
+      },
+      "interpretation": "A 20-return feature requires 21 close observations; consecutive outputs share 19 returns and 20 close levels.",
+      "limitations": "Protocol diagram only; does not represent empirical observations or imply a volatility ACF benchmark.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v10.png"
+    },
+    {
+      "figure_id": "phase76_overlap_vs_nonoverlap_acf",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:39:45.068569+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/quant/phase76/overlap_analysis.json",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/quant/phase76/overlap_analysis.json": "0099e5926e050f5958e1cf899854c4d04c276d223a8ae1d86d29168afbd90363",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v7.png",
+          "sha256": "59ddcdaf404a3b025512f117de5e5d3822e59c261b9410afaa02c71e547cbe6f"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v7.svg",
+          "sha256": "e7f755bedaf0ee86bef201b190c5ebee838b4632a24d635ef9e6af221a5f1415"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v7.pdf",
+          "sha256": "2926a30373d552f5898fb4d3bed606f011fd944fc25fe02842af6ac96bd2ba88"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20 within 5 instruments",
+      "configuration": {
+        "overlap_lags_source_rows": [
+          1,
+          5,
+          20,
+          21,
+          40,
+          42
+        ],
+        "nonoverlap_offsets": 21,
+        "nonoverlap_spacing_source_rows": 21,
+        "lag1_uncertainty": "Envelope across 95% block-bootstrap intervals at block sizes 20,40,80"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5,
+        "offsets_per_instrument": 21,
+        "overlap_pair_count_lag1": [
+          2492,
+          2561
+        ],
+        "overlap_pair_count_lag21": [
+          2472,
+          2541
+        ],
+        "disjoint_offset_pair_count_range": [
+          117,
+          121
+        ]
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "855a0dc837b235a37125c28ff8476ad8a643ed619bf9a522a1c330a0936d67f5"
+      },
+      "interpretation": "Lag-1 persistence is very high; offset-selected windows with no shared close rows retain association. The lag-21 full-sequence estimate is shown at the matching elapsed source-row distance.",
+      "limitations": "Offset samples have about 21 times lower coverage and differing alignment; disjoint source windows are not asserted independent. The whisker is a block-length envelope, not one fixed interval. The MA(20) reference applies only to the IID equal-weight rolling-mean case.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v10.png"
+    },
+    {
+      "figure_id": "phase76_volatility_persistence_comparison",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:39:45.218749+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/quant/phase76/overlap_analysis.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/quant/phase76/overlap_analysis.json": "0099e5926e050f5958e1cf899854c4d04c276d223a8ae1d86d29168afbd90363"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v7.png",
+          "sha256": "8141645dac80a929b481a44d2d21b3daf186c8841dd7851fc169a6cb62f5c518"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v7.svg",
+          "sha256": "5d09d72991d9b8d98ecd7857dceb188b433dc6241c8e64567c6ddb9fd87c3c03"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v7.pdf",
+          "sha256": "512e716ef7c61b59127dffbdc71673dfd45251361c0c7c931a3384400a4baa88"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20, instrument-level",
+      "configuration": {
+        "lags_source_rows": [
+          1,
+          21
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "855a0dc837b235a37125c28ff8476ad8a643ed619bf9a522a1c330a0936d67f5"
+      },
+      "interpretation": "Stored-row persistence is high at lag one, with material heterogeneity at lag 21.",
+      "limitations": "Five instruments in this snapshot; row lag is trading-row spacing, not calendar time. No universal market inference.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v10.png"
+    },
+    {
+      "figure_id": "phase76_feature_level_vs_change",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:39:55.360286+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v7.png",
+          "sha256": "467db1a9aab5b7914048eee8655eab2b0dd2ba3548c579d1bd596295c30cc4d7"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v7.svg",
+          "sha256": "c250e1c4e5b5a7bc6dcf35b95065e9ebb8004ee11aa3533889868b95ee3b4753"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v7.pdf",
+          "sha256": "6c11ea4135f1dfac666898b624de1f101972242903c889a436a46f989ce3f221"
+        }
+      ],
+      "dataset_instrument_scope": "Market instrument XAGUSD",
+      "configuration": {
+        "feature": "realized_volatility_20@1.0.0",
+        "difference": "f[t]-f[t-1] on adjacent finite source rows"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "source_rows": 2582,
+        "finite_levels": 2562,
+        "finite_changes": 2561
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "855a0dc837b235a37125c28ff8476ad8a643ed619bf9a522a1c330a0936d67f5"
+      },
+      "interpretation": "First differences emphasize changing feature values while retaining original timestamp alignment.",
+      "limitations": "Descriptive transformation only; no predictive interpretation. Missing values and adjacent gaps remain unbridged.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v10.png"
+    },
+    {
+      "figure_id": "phase76_dependence_uncertainty",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:39:55.659840+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v6.png",
+          "sha256": "958c4ee2af8a12fa6c22b567caf016f9921d9328ec646e982d6ec05b71fb77b9"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v6.svg",
+          "sha256": "83d40b30dfaa8a61ed4dc5dcfe99222851c5660b9ac646c33b4cbf3688a1649b"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v6.pdf",
+          "sha256": "8bbd612494a7b1d04a1bfb4103c7529745297d34ba9f1db4cd990d0535a6c389"
+        }
+      ],
+      "dataset_instrument_scope": "Selected within-instrument/series lag-1 ACFs",
+      "configuration": {
+        "method": "circular moving-block bootstrap",
+        "replicates": 300,
+        "block_lengths": [
+          20,
+          40,
+          80
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": 27,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "855a0dc837b235a37125c28ff8476ad8a643ed619bf9a522a1c330a0936d67f5"
+      },
+      "interpretation": "Bootstrap intervals vary with block length, making dependence assumptions consequential.",
+      "limitations": "Intervals rely on local-stationarity/mixing approximations, do not remove rolling overlap, and are not significance tests.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v9.png"
+    },
+    {
+      "figure_id": "phase76_feature_innovation_redundancy",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:39:56.763992+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v6.png",
+          "sha256": "886df9f674a1049e8f2711e5cb5dfcf9a8ff04002afbe69b4de8f146493a2bdf"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v6.svg",
+          "sha256": "8c083db85dac54659b47c44a04d1b36a38f79fb6d887a8b3aea7fe252143e5d3"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v6.pdf",
+          "sha256": "d7a74e1b3517f5cb83f046647ddc169020f8023d98c19de3e38c04f2d5ed67fa"
+        }
+      ],
+      "dataset_instrument_scope": "Market rolling feature family; median across 5 instruments",
+      "configuration": {
+        "association": "pairwise-complete within-instrument Spearman",
+        "transformation": "first difference; adjacent finite source rows only"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "features": 5,
+        "instruments": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "855a0dc837b235a37125c28ff8476ad8a643ed619bf9a522a1c330a0936d67f5"
+      },
+      "interpretation": "Descriptive redundancy patterns change after differencing; transformed columns remain related representations of the same observed series.",
+      "limitations": "Correlation summaries are not conditional independence or predictive complementarity.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v9.png"
+    },
+    {
+      "figure_id": "phase76_research_findings_summary",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:39:57.003823+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/quant/phase76/overlap_analysis.json",
+        "research/quant/phase76/feature_innovation.json",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "research/quant/phase76/overlap_analysis.json": "0099e5926e050f5958e1cf899854c4d04c276d223a8ae1d86d29168afbd90363",
+        "research/quant/phase76/feature_innovation.json": "b0d0fe8cd4750acab84b50648d4b27a8d36f76a8ca8777a4676e49496b33ad82",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v6.png",
+          "sha256": "3f265eae5f52c096e05a19e029e7415c220e0299799e7f561a003ecdb35a3622"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v6.svg",
+          "sha256": "aedb2bb99b50b3bb42f802a367fb7df757e49ee3ef9ba2687e7138fb2c36dcd8"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v6.pdf",
+          "sha256": "9d243d891dc4caaf39d583e28ab9b1d0086941b37483d703a1894ce83af960e5"
+        }
+      ],
+      "dataset_instrument_scope": "Existing authorized matrices; no cross-source pooling",
+      "configuration": {
+        "summary": "registered diagnostics and worker outputs"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_rows": 12706,
+        "macro_rows": 6380,
+        "cot_rows": 522
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "855a0dc837b235a37125c28ff8476ad8a643ed619bf9a522a1c330a0936d67f5"
+      },
+      "interpretation": "Observed persistence remains after disjoint-window subsampling, while overlap and underlying process persistence cannot be uniquely decomposed from stored features alone.",
+      "limitations": "Descriptive only; source availability/PIT and provider terms remain unverified; no predictive validation.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v9.png"
+    },
+    {
+      "figure_id": "phase76_rolling_window_overlap",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:40:33.897679+00:00",
+      "source_paths": [],
+      "source_sha256": {},
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v8.png",
+          "sha256": "f03eb9f8b7de334729fe012809323881b5d9323036db811fde67db8f5333d9e0"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v8.svg",
+          "sha256": "44916645481797808776fb1e8a1bb257817da05c0b8a07299f2005a30a3ca545"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v8.pdf",
+          "sha256": "7528f70d1dff8b34fff6f64bf355af7d9efd0cfc860d19f40944741a033dc41b"
+        }
+      ],
+      "dataset_instrument_scope": "Conceptual 20-return window geometry",
+      "configuration": {
+        "return_window_length": 20,
+        "shared_return_inputs": 19,
+        "raw_close_rows_required": 21,
+        "shared_close_rows_adjacent": 20
+      },
+      "figure_type": "PROTOCOL",
+      "sample_size": null,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "9998169dab9e00ef64c7d22f7c2cb013d670dac775b539f86119b583269812c5"
+      },
+      "interpretation": "A 20-return feature requires 21 close observations; consecutive outputs share 19 returns and 20 close levels.",
+      "limitations": "Protocol diagram only; does not represent empirical observations or imply a volatility ACF benchmark.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v10.png"
+    },
+    {
+      "figure_id": "phase76_overlap_vs_nonoverlap_acf",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:40:34.094388+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/quant/phase76/overlap_analysis.json",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/quant/phase76/overlap_analysis.json": "0099e5926e050f5958e1cf899854c4d04c276d223a8ae1d86d29168afbd90363",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v8.png",
+          "sha256": "c7c04e6511561ba22f897f32bf0cb568370d65ae1d9c2a1eccb0c6c85e500c61"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v8.svg",
+          "sha256": "b4f4852b2c1c32c7e864e459214a7efa2761dd63b25768523d48c809b91856d6"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v8.pdf",
+          "sha256": "c5db29caba9c42d92528bdf64a1d4e050655d07a5e3d055f0c350d9ce75bfb96"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20 within 5 instruments",
+      "configuration": {
+        "overlap_lags_source_rows": [
+          1,
+          5,
+          20,
+          21,
+          40,
+          42
+        ],
+        "nonoverlap_offsets": 21,
+        "nonoverlap_spacing_source_rows": 21,
+        "lag1_uncertainty": "Envelope across 95% block-bootstrap intervals at block sizes 20,40,80"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5,
+        "offsets_per_instrument": 21,
+        "overlap_pair_count_lag1": [
+          2492,
+          2561
+        ],
+        "overlap_pair_count_lag21": [
+          2472,
+          2541
+        ],
+        "disjoint_offset_pair_count_range": [
+          117,
+          121
+        ]
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "9998169dab9e00ef64c7d22f7c2cb013d670dac775b539f86119b583269812c5"
+      },
+      "interpretation": "Lag-1 persistence is very high; offset-selected windows with no shared close rows retain association. The lag-21 full-sequence estimate is shown at the matching elapsed source-row distance.",
+      "limitations": "Offset samples have about 21 times lower coverage and differing alignment; disjoint source windows are not asserted independent. The whisker is a block-length envelope, not one fixed interval. The MA(20) reference applies only to the IID equal-weight rolling-mean case.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v10.png"
+    },
+    {
+      "figure_id": "phase76_volatility_persistence_comparison",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:40:34.216850+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/quant/phase76/overlap_analysis.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/quant/phase76/overlap_analysis.json": "0099e5926e050f5958e1cf899854c4d04c276d223a8ae1d86d29168afbd90363"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v8.png",
+          "sha256": "8141645dac80a929b481a44d2d21b3daf186c8841dd7851fc169a6cb62f5c518"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v8.svg",
+          "sha256": "c24eede404fa6175421ec8badbd251c62b2efb3268665e5619b68dc01ba93ef5"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v8.pdf",
+          "sha256": "0fa745cb32332238d57ca6dccfda7382c336c3e75ad7e31fb11a3f930286d368"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20, instrument-level",
+      "configuration": {
+        "lags_source_rows": [
+          1,
+          21
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "9998169dab9e00ef64c7d22f7c2cb013d670dac775b539f86119b583269812c5"
+      },
+      "interpretation": "Stored-row persistence is high at lag one, with material heterogeneity at lag 21.",
+      "limitations": "Five instruments in this snapshot; row lag is trading-row spacing, not calendar time. No universal market inference.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v10.png"
+    },
+    {
+      "figure_id": "phase76_feature_level_vs_change",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:40:44.324108+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v8.png",
+          "sha256": "467db1a9aab5b7914048eee8655eab2b0dd2ba3548c579d1bd596295c30cc4d7"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v8.svg",
+          "sha256": "c7219a2106fce09fe2e320ced7f9f9a771b8fca967b68a8289f2080344dfc0f9"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v8.pdf",
+          "sha256": "688bd73394fd1e959c91b29e59490d7d722bfd3dbdcaac7b483071b2fddf84da"
+        }
+      ],
+      "dataset_instrument_scope": "Market instrument XAGUSD",
+      "configuration": {
+        "feature": "realized_volatility_20@1.0.0",
+        "difference": "f[t]-f[t-1] on adjacent finite source rows"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "source_rows": 2582,
+        "finite_levels": 2562,
+        "finite_changes": 2561
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "9998169dab9e00ef64c7d22f7c2cb013d670dac775b539f86119b583269812c5"
+      },
+      "interpretation": "First differences emphasize changing feature values while retaining original timestamp alignment.",
+      "limitations": "Descriptive transformation only; no predictive interpretation. Missing values and adjacent gaps remain unbridged.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v10.png"
+    },
+    {
+      "figure_id": "phase76_dependence_uncertainty",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:40:44.637587+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v7.png",
+          "sha256": "958c4ee2af8a12fa6c22b567caf016f9921d9328ec646e982d6ec05b71fb77b9"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v7.svg",
+          "sha256": "61c7571e9b980fd2b7d83a60c468c2c228da75f3d9361e74cfb2aca500d2fab2"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v7.pdf",
+          "sha256": "acb7c61f446983db39ec8a29df3335e1682ba13532e6908e3a5e4957cf69b3af"
+        }
+      ],
+      "dataset_instrument_scope": "Selected within-instrument/series lag-1 ACFs",
+      "configuration": {
+        "method": "circular moving-block bootstrap",
+        "replicates": 300,
+        "block_lengths": [
+          20,
+          40,
+          80
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": 27,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "9998169dab9e00ef64c7d22f7c2cb013d670dac775b539f86119b583269812c5"
+      },
+      "interpretation": "Bootstrap intervals vary with block length, making dependence assumptions consequential.",
+      "limitations": "Intervals rely on local-stationarity/mixing approximations, do not remove rolling overlap, and are not significance tests.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v9.png"
+    },
+    {
+      "figure_id": "phase76_feature_innovation_redundancy",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:40:45.813971+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v7.png",
+          "sha256": "886df9f674a1049e8f2711e5cb5dfcf9a8ff04002afbe69b4de8f146493a2bdf"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v7.svg",
+          "sha256": "c0fa39d4aab3466829b89667afac03cb8b66ed5c726ea0676ff48442c976e562"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v7.pdf",
+          "sha256": "4eaa7276f9ebaaa2c0ba5d8b05c9d6ced335d93085199fa769e8548a8d61b6e5"
+        }
+      ],
+      "dataset_instrument_scope": "Market rolling feature family; median across 5 instruments",
+      "configuration": {
+        "association": "pairwise-complete within-instrument Spearman",
+        "transformation": "first difference; adjacent finite source rows only"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "features": 5,
+        "instruments": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "9998169dab9e00ef64c7d22f7c2cb013d670dac775b539f86119b583269812c5"
+      },
+      "interpretation": "Descriptive redundancy patterns change after differencing; transformed columns remain related representations of the same observed series.",
+      "limitations": "Correlation summaries are not conditional independence or predictive complementarity.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v9.png"
+    },
+    {
+      "figure_id": "phase76_research_findings_summary",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:40:46.060568+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/quant/phase76/overlap_analysis.json",
+        "research/quant/phase76/feature_innovation.json",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "research/quant/phase76/overlap_analysis.json": "0099e5926e050f5958e1cf899854c4d04c276d223a8ae1d86d29168afbd90363",
+        "research/quant/phase76/feature_innovation.json": "b0d0fe8cd4750acab84b50648d4b27a8d36f76a8ca8777a4676e49496b33ad82",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v7.png",
+          "sha256": "3f265eae5f52c096e05a19e029e7415c220e0299799e7f561a003ecdb35a3622"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v7.svg",
+          "sha256": "66178f79520701237cddd7b6a7a2da9070d34c3d19c3011f84e7530ff445c8f4"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v7.pdf",
+          "sha256": "baecf38931c73caa96193ccfcbe96767759aa211ddd8e744db518f8718b62727"
+        }
+      ],
+      "dataset_instrument_scope": "Existing authorized matrices; no cross-source pooling",
+      "configuration": {
+        "summary": "registered diagnostics and worker outputs"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_rows": 12706,
+        "macro_rows": 6380,
+        "cot_rows": 522
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "9998169dab9e00ef64c7d22f7c2cb013d670dac775b539f86119b583269812c5"
+      },
+      "interpretation": "Observed persistence remains after disjoint-window subsampling, while overlap and underlying process persistence cannot be uniquely decomposed from stored features alone.",
+      "limitations": "Descriptive only; source availability/PIT and provider terms remain unverified; no predictive validation.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v9.png"
+    },
+    {
+      "figure_id": "phase76_rolling_window_overlap",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:41:24.082580+00:00",
+      "source_paths": [],
+      "source_sha256": {},
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v9.png",
+          "sha256": "f03eb9f8b7de334729fe012809323881b5d9323036db811fde67db8f5333d9e0"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v9.svg",
+          "sha256": "ef617e7a2a65b1cc440fff983c75d613e1130d04974b3861285e04a82e891fb0"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v9.pdf",
+          "sha256": "61c68468976399ff3c238cfaacdea9bdd56c64b102165362c13f6c786381158a"
+        }
+      ],
+      "dataset_instrument_scope": "Conceptual 20-return window geometry",
+      "configuration": {
+        "return_window_length": 20,
+        "shared_return_inputs": 19,
+        "raw_close_rows_required": 21,
+        "shared_close_rows_adjacent": 20
+      },
+      "figure_type": "PROTOCOL",
+      "sample_size": null,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e"
+      },
+      "interpretation": "A 20-return feature requires 21 close observations; consecutive outputs share 19 returns and 20 close levels.",
+      "limitations": "Protocol diagram only; does not represent empirical observations or imply a volatility ACF benchmark.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v10.png"
+    },
+    {
+      "figure_id": "phase76_overlap_vs_nonoverlap_acf",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:41:24.275498+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/quant/phase76/overlap_analysis.json",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/quant/phase76/overlap_analysis.json": "0099e5926e050f5958e1cf899854c4d04c276d223a8ae1d86d29168afbd90363",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v9.png",
+          "sha256": "1d821f19f94ce5428cd2eceedbd909ccdc4f9b4900c165e9541e8302498ea02f"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v9.svg",
+          "sha256": "c35544821e2fbaae394bb3d3ec16b0ea62d84186fe7b711f8cab364b5a1b16f0"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v9.pdf",
+          "sha256": "6a54e091c970b02b64c395dd0cff2c4ec4ac300d2680dce181e8f495af22d1e8"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20 within 5 instruments",
+      "configuration": {
+        "overlap_lags_source_rows": [
+          1,
+          5,
+          20,
+          21,
+          40,
+          42
+        ],
+        "nonoverlap_offsets": 21,
+        "nonoverlap_spacing_source_rows": 21,
+        "lag1_uncertainty": "Envelope across 95% block-bootstrap intervals at block sizes 20,40,80"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5,
+        "offsets_per_instrument": 21,
+        "overlap_pair_count_lag1": [
+          2492,
+          2561
+        ],
+        "overlap_pair_count_lag21": [
+          2472,
+          2541
+        ],
+        "disjoint_offset_pair_count_range": [
+          117,
+          121
+        ]
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e"
+      },
+      "interpretation": "Lag-1 persistence is very high; offset-selected windows with no shared close rows retain association. The lag-21 full-sequence estimate is shown at the matching elapsed source-row distance.",
+      "limitations": "Offset samples have about 21 times lower coverage and differing alignment; disjoint source windows are not asserted independent. The whisker is a block-length envelope, not one fixed interval. The MA(20) reference applies only to the IID equal-weight rolling-mean case.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v10.png"
+    },
+    {
+      "figure_id": "phase76_volatility_persistence_comparison",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:41:24.401353+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/quant/phase76/overlap_analysis.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/quant/phase76/overlap_analysis.json": "0099e5926e050f5958e1cf899854c4d04c276d223a8ae1d86d29168afbd90363"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v9.png",
+          "sha256": "8141645dac80a929b481a44d2d21b3daf186c8841dd7851fc169a6cb62f5c518"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v9.svg",
+          "sha256": "0a6ef29363f0b26945b0dea6c1386a4554d9009fdbdb1a2e5089943c0e21b5bb"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v9.pdf",
+          "sha256": "d4a022bd6c731cb89ca161c84e52d74642387469819ffa3b8cdddf19ec1f339b"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20, instrument-level",
+      "configuration": {
+        "lags_source_rows": [
+          1,
+          21
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e"
+      },
+      "interpretation": "Stored-row persistence is high at lag one, with material heterogeneity at lag 21.",
+      "limitations": "Five instruments in this snapshot; row lag is trading-row spacing, not calendar time. No universal market inference.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v10.png"
+    },
+    {
+      "figure_id": "phase76_feature_level_vs_change",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:41:34.356125+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v9.png",
+          "sha256": "467db1a9aab5b7914048eee8655eab2b0dd2ba3548c579d1bd596295c30cc4d7"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v9.svg",
+          "sha256": "bf9b4e122f33e868f45339f8b8b38526a0a45dfc8d369ac24f63a6a0950686fc"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v9.pdf",
+          "sha256": "e3e8263f5a5c3e26cecbd2a349ae26fe479f04c1c98bb5055c4a4996ecd36742"
+        }
+      ],
+      "dataset_instrument_scope": "Market instrument XAGUSD",
+      "configuration": {
+        "feature": "realized_volatility_20@1.0.0",
+        "difference": "f[t]-f[t-1] on adjacent finite source rows"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "source_rows": 2582,
+        "finite_levels": 2562,
+        "finite_changes": 2561
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e"
+      },
+      "interpretation": "First differences emphasize changing feature values while retaining original timestamp alignment.",
+      "limitations": "Descriptive transformation only; no predictive interpretation. Missing values and adjacent gaps remain unbridged.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v10.png"
+    },
+    {
+      "figure_id": "phase76_dependence_uncertainty",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:41:34.658472+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v8.png",
+          "sha256": "958c4ee2af8a12fa6c22b567caf016f9921d9328ec646e982d6ec05b71fb77b9"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v8.svg",
+          "sha256": "e96a046b7eacc6241beb186dc760fb643bd6f484ea4f7f868451e5f094af7db6"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v8.pdf",
+          "sha256": "a5011e53d25d1fe1e0ed475c2c76279c0ed897b6870f037291a765655748f4e3"
+        }
+      ],
+      "dataset_instrument_scope": "Selected within-instrument/series lag-1 ACFs",
+      "configuration": {
+        "method": "circular moving-block bootstrap",
+        "replicates": 300,
+        "block_lengths": [
+          20,
+          40,
+          80
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": 27,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e"
+      },
+      "interpretation": "Bootstrap intervals vary with block length, making dependence assumptions consequential.",
+      "limitations": "Intervals rely on local-stationarity/mixing approximations, do not remove rolling overlap, and are not significance tests.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v9.png"
+    },
+    {
+      "figure_id": "phase76_feature_innovation_redundancy",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:41:35.776630+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v8.png",
+          "sha256": "886df9f674a1049e8f2711e5cb5dfcf9a8ff04002afbe69b4de8f146493a2bdf"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v8.svg",
+          "sha256": "46a55c1eebe5f6b2da6d3a5ac7059a1a842df277b9604c0ad2e7c1d5db6ff42b"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v8.pdf",
+          "sha256": "97776d26fcfdc3191bb496b65d6b6b7fc5cdb1d436bfdcd96458397d67f92095"
+        }
+      ],
+      "dataset_instrument_scope": "Market rolling feature family; median across 5 instruments",
+      "configuration": {
+        "association": "pairwise-complete within-instrument Spearman",
+        "transformation": "first difference; adjacent finite source rows only"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "features": 5,
+        "instruments": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e"
+      },
+      "interpretation": "Descriptive redundancy patterns change after differencing; transformed columns remain related representations of the same observed series.",
+      "limitations": "Correlation summaries are not conditional independence or predictive complementarity.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v9.png"
+    },
+    {
+      "figure_id": "phase76_research_findings_summary",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:41:36.017578+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/quant/phase76/overlap_analysis.json",
+        "research/quant/phase76/feature_innovation.json",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "research/quant/phase76/overlap_analysis.json": "0099e5926e050f5958e1cf899854c4d04c276d223a8ae1d86d29168afbd90363",
+        "research/quant/phase76/feature_innovation.json": "b0d0fe8cd4750acab84b50648d4b27a8d36f76a8ca8777a4676e49496b33ad82",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v8.png",
+          "sha256": "3f265eae5f52c096e05a19e029e7415c220e0299799e7f561a003ecdb35a3622"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v8.svg",
+          "sha256": "e5d15b08f96c053df66fe9964cc9591342ac4a7aba7ca01fb79ae2667d29075b"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v8.pdf",
+          "sha256": "e7d883e3e23d072f54554a15ba684b270ae4be70c7881b66829d5edd5ed5554c"
+        }
+      ],
+      "dataset_instrument_scope": "Existing authorized matrices; no cross-source pooling",
+      "configuration": {
+        "summary": "registered diagnostics and worker outputs"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_rows": 12706,
+        "macro_rows": 6380,
+        "cot_rows": 522
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e"
+      },
+      "interpretation": "Observed persistence remains after disjoint-window subsampling, while overlap and underlying process persistence cannot be uniquely decomposed from stored features alone.",
+      "limitations": "Descriptive only; source availability/PIT and provider terms remain unverified; no predictive validation.",
+      "superseded_by": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v9.png"
+    },
+    {
+      "figure_id": "phase76_rolling_window_overlap",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:49:10.156678+00:00",
+      "source_paths": [],
+      "source_sha256": {},
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v10.png",
+          "sha256": "f03eb9f8b7de334729fe012809323881b5d9323036db811fde67db8f5333d9e0"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v10.svg",
+          "sha256": "9d0a025e5e06aabfc2bb63c877bac1d90d5408d7efd634d0fd2b9f0446d7651f"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_rolling_window_overlap_v10.pdf",
+          "sha256": "94c93bcb77740c95efdbc6d61b4eb0d26c5f02ebaf28a318b08150980a050528"
+        }
+      ],
+      "dataset_instrument_scope": "Conceptual 20-return window geometry",
+      "configuration": {
+        "return_window_length": 20,
+        "shared_return_inputs": 19,
+        "raw_close_rows_required": 21,
+        "shared_close_rows_adjacent": 20
+      },
+      "figure_type": "PROTOCOL",
+      "sample_size": null,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e"
+      },
+      "interpretation": "A 20-return feature requires 21 close observations; consecutive outputs share 19 returns and 20 close levels.",
+      "limitations": "Protocol diagram only; does not represent empirical observations or imply a volatility ACF benchmark.",
+      "superseded_by": null
+    },
+    {
+      "figure_id": "phase76_overlap_vs_nonoverlap_acf",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:49:10.354816+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/quant/phase76/overlap_analysis.json",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/quant/phase76/overlap_analysis.json": "3b4a5314f22cd584c4bfaf3891a8a77b1dc3f36a2c3230dc196c0e32481db98f",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v10.png",
+          "sha256": "1d821f19f94ce5428cd2eceedbd909ccdc4f9b4900c165e9541e8302498ea02f"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v10.svg",
+          "sha256": "9178a8f336b9e30931dbe71790f00f052ff488d11c99137052afc34e7c340950"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v10.pdf",
+          "sha256": "16cebdaf0fc9a213f0ea0d3536eeeca158b36f7b6ff98975c818fa72951970d3"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20 within 5 instruments",
+      "configuration": {
+        "overlap_lags_source_rows": [
+          1,
+          5,
+          20,
+          21,
+          40,
+          42
+        ],
+        "nonoverlap_offsets": 21,
+        "nonoverlap_spacing_source_rows": 21,
+        "lag1_uncertainty": "Envelope across 95% block-bootstrap intervals at block sizes 20,40,80"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5,
+        "offsets_per_instrument": 21,
+        "overlap_pair_count_lag1": [
+          2492,
+          2561
+        ],
+        "overlap_pair_count_lag21": [
+          2472,
+          2541
+        ],
+        "disjoint_offset_pair_count_range": [
+          117,
+          121
+        ]
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e"
+      },
+      "interpretation": "Lag-1 persistence is very high; offset-selected windows with no shared close rows retain association. The lag-21 full-sequence estimate is shown at the matching elapsed source-row distance.",
+      "limitations": "Offset samples have about 21 times lower coverage and differing alignment; disjoint source windows are not asserted independent. The whisker is a block-length envelope, not one fixed interval. The MA(20) reference applies only to the IID equal-weight rolling-mean case.",
+      "superseded_by": null
+    },
+    {
+      "figure_id": "phase76_volatility_persistence_comparison",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:49:10.477633+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/quant/phase76/overlap_analysis.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/quant/phase76/overlap_analysis.json": "3b4a5314f22cd584c4bfaf3891a8a77b1dc3f36a2c3230dc196c0e32481db98f"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v10.png",
+          "sha256": "8141645dac80a929b481a44d2d21b3daf186c8841dd7851fc169a6cb62f5c518"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v10.svg",
+          "sha256": "8bf29373a9feb86498e6a9a9a86e7426e9c2388bec130a5e2741514f3b32080a"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_volatility_persistence_comparison_v10.pdf",
+          "sha256": "751d99d8777a240414df77615fe8260b4f341c2d2bce736ad55b08827823edeb"
+        }
+      ],
+      "dataset_instrument_scope": "Market realized_volatility_20, instrument-level",
+      "configuration": {
+        "lags_source_rows": [
+          1,
+          21
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "instrument_results": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e"
+      },
+      "interpretation": "Stored-row persistence is high at lag one, with material heterogeneity at lag 21.",
+      "limitations": "Five instruments in this snapshot; row lag is trading-row spacing, not calendar time. No universal market inference.",
+      "superseded_by": null
+    },
+    {
+      "figure_id": "phase76_feature_level_vs_change",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:49:20.997462+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v10.png",
+          "sha256": "467db1a9aab5b7914048eee8655eab2b0dd2ba3548c579d1bd596295c30cc4d7"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v10.svg",
+          "sha256": "422da9cb448007f881a24374e25c57cf5f3f80ca468c559e58305bb9d70d44d2"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_level_vs_change_v10.pdf",
+          "sha256": "b00b6007de501efed1819a46922c9dbdf188f67fa06ba2fdebc752346bda8971"
+        }
+      ],
+      "dataset_instrument_scope": "Market instrument XAGUSD",
+      "configuration": {
+        "feature": "realized_volatility_20@1.0.0",
+        "difference": "f[t]-f[t-1] on adjacent finite source rows"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "source_rows": 2582,
+        "finite_levels": 2562,
+        "finite_changes": 2561
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e"
+      },
+      "interpretation": "First differences emphasize changing feature values while retaining original timestamp alignment.",
+      "limitations": "Descriptive transformation only; no predictive interpretation. Missing values and adjacent gaps remain unbridged.",
+      "superseded_by": null
+    },
+    {
+      "figure_id": "phase76_dependence_uncertainty",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:49:21.324981+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v9.png",
+          "sha256": "958c4ee2af8a12fa6c22b567caf016f9921d9328ec646e982d6ec05b71fb77b9"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v9.svg",
+          "sha256": "bce5db2dab12be4e62521379dfcb305d1cd838cf8ad0beeca86387752588dc55"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v9.pdf",
+          "sha256": "ea08ebf853b8f9989c2d220b0e15af893d94296016155aff18d4a0f2d8a0487a"
+        }
+      ],
+      "dataset_instrument_scope": "Selected within-instrument/series lag-1 ACFs",
+      "configuration": {
+        "method": "circular moving-block bootstrap",
+        "replicates": 300,
+        "block_lengths": [
+          20,
+          40,
+          80
+        ]
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": 27,
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e"
+      },
+      "interpretation": "Bootstrap intervals vary with block length, making dependence assumptions consequential.",
+      "limitations": "Intervals rely on local-stationarity/mixing approximations, do not remove rolling overlap, and are not significance tests.",
+      "superseded_by": null
+    },
+    {
+      "figure_id": "phase76_feature_innovation_redundancy",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:49:22.513096+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v9.png",
+          "sha256": "886df9f674a1049e8f2711e5cb5dfcf9a8ff04002afbe69b4de8f146493a2bdf"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v9.svg",
+          "sha256": "35183442916a359b51fb2827e8a82c73df19518ee8104f80a025a5c10abc0e86"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_feature_innovation_redundancy_v9.pdf",
+          "sha256": "4c538ffd82952d83e649243af011f4c6f4872725e7c1a62590234026e7b853f5"
+        }
+      ],
+      "dataset_instrument_scope": "Market rolling feature family; median across 5 instruments",
+      "configuration": {
+        "association": "pairwise-complete within-instrument Spearman",
+        "transformation": "first difference; adjacent finite source rows only"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "features": 5,
+        "instruments": 5
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e"
+      },
+      "interpretation": "Descriptive redundancy patterns change after differencing; transformed columns remain related representations of the same observed series.",
+      "limitations": "Correlation summaries are not conditional independence or predictive complementarity.",
+      "superseded_by": null
+    },
+    {
+      "figure_id": "phase76_research_findings_summary",
+      "phase": 76,
+      "generated_at_utc": "2026-11-13T07:49:22.763625+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/quant/phase76/overlap_analysis.json",
+        "research/quant/phase76/feature_innovation.json",
+        "research/quant/phase76/dependence_validation.json"
+      ],
+      "source_sha256": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "research/quant/phase76/overlap_analysis.json": "3b4a5314f22cd584c4bfaf3891a8a77b1dc3f36a2c3230dc196c0e32481db98f",
+        "research/quant/phase76/feature_innovation.json": "b0d0fe8cd4750acab84b50648d4b27a8d36f76a8ca8777a4676e49496b33ad82",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v9.png",
+          "sha256": "3f265eae5f52c096e05a19e029e7415c220e0299799e7f561a003ecdb35a3622"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v9.svg",
+          "sha256": "f606b6bb95a9a4d989c1bf1abb0adde99ada0bfea2a4085137583e5d9991d5a3"
+        },
+        {
+          "path": "reports/figures/phase76/2026-11-13_phase76_research_findings_summary_v9.pdf",
+          "sha256": "c036cdf13723960abeed465b5e7139301f47404c16ca5885d10c17007999fbd6"
+        }
+      ],
+      "dataset_instrument_scope": "Existing authorized matrices; no cross-source pooling",
+      "configuration": {
+        "summary": "registered diagnostics and worker outputs"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_rows": 12706,
+        "macro_rows": 6380,
+        "cot_rows": 522
+      },
+      "code_revision": {
+        "path": "research/quant/phase76/generate_figures.py",
+        "sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e"
+      },
+      "interpretation": "Observed persistence remains after disjoint-window subsampling, while overlap and underlying process persistence cannot be uniquely decomposed from stored features alone.",
+      "limitations": "Descriptive only; source availability/PIT and provider terms remain unverified; no predictive validation.",
+      "superseded_by": null
+    }
+  ]
+}

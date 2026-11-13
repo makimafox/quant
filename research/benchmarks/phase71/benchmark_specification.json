@@ -1,0 +1,136 @@
+{
+  "candidate_protocols": [
+    {
+      "candidate_metrics": [
+        "mae",
+        "rmse",
+        "mae_vs_zero_return_baseline"
+      ],
+      "dataset_id": "public.market_prices",
+      "eligibility_note": "Requires verified bar decision-time availability, positive-close semantics, and target-generation authorization.",
+      "family": "RETURN_FORECASTING",
+      "horizons_native_rows": [
+        1,
+        5,
+        20
+      ],
+      "naive_baseline": "zero_return",
+      "protocol_id": "market_forward_log_return",
+      "statistical_baseline": "expanding_mean_of_training_targets",
+      "target_definition": "log(close[t+h] / close[t]) using observed positive closes within the same instrument",
+      "target_kind": "CONTINUOUS"
+    },
+    {
+      "candidate_metrics": [
+        "mae",
+        "rmse",
+        "qlike"
+      ],
+      "dataset_id": "public.market_prices",
+      "eligibility_note": "Candidate target only; no volatility labels are computed by this package.",
+      "family": "VOLATILITY_FORECASTING",
+      "horizons_native_rows": [
+        5,
+        20
+      ],
+      "naive_baseline": "last_training_window_realized_volatility",
+      "protocol_id": "market_forward_realized_volatility",
+      "statistical_baseline": "expanding_mean_of_training_targets",
+      "target_definition": "sqrt(sum of squared one-row close log returns over the next h native observations within the same instrument)",
+      "target_kind": "CONTINUOUS_NONNEGATIVE"
+    },
+    {
+      "candidate_metrics": [
+        "balanced_accuracy",
+        "log_loss",
+        "brier_score"
+      ],
+      "dataset_id": "public.market_prices",
+      "eligibility_note": "Do not construct until zero-label policy and authorization are verified.",
+      "family": "DIRECTIONAL_CLASSIFICATION",
+      "horizons_native_rows": [
+        1,
+        5,
+        20
+      ],
+      "naive_baseline": "training_majority_class",
+      "protocol_id": "market_forward_direction",
+      "statistical_baseline": "training_class_frequency_probabilities",
+      "target_definition": "sign(log(close[t+h] / close[t])); zero-return label handling must be preregistered",
+      "target_kind": "CLASSIFICATION_WITH_UNRESOLVED_ZERO_POLICY"
+    },
+    {
+      "candidate_metrics": [
+        "balanced_accuracy",
+        "log_loss"
+      ],
+      "dataset_id": "public.market_prices",
+      "eligibility_note": "Proposed derived target; thresholds and labels must never use validation or test observations.",
+      "family": "REGIME_RELATED",
+      "horizons_native_rows": [
+        20
+      ],
+      "naive_baseline": "training_majority_class",
+      "protocol_id": "market_volatility_regime_description",
+      "statistical_baseline": "training_class_frequency_probabilities",
+      "target_definition": "Future rolling volatility quantile regime; quantile thresholds fit on training data only",
+      "target_kind": "CLASSIFICATION"
+    }
+  ],
+  "engineering_status": "BENCHMARK_ENGINEERING_VERIFIED",
+  "evaluation_completed": false,
+  "evaluation_design": {
+    "embargo_rows": "Total boundary exclusion is max(target_horizon, embargo); purge horizon rows before the boundary and place only any embargo excess after it.",
+    "feature_cutoff": "Every feature value must be available by its decision-time cutoff; observation date alone is insufficient.",
+    "grouping": "Split independently within each instrument; never shuffle observations.",
+    "preprocessing": "Fit imputation, scaling, feature selection, and learned transforms on training rows only; apply frozen transforms to validation/test.",
+    "purge_rows": "At least target horizon rows before each later interval, to remove overlapping forward targets.",
+    "split_fractions": {
+      "test": 0.2,
+      "train": 0.6,
+      "validation": 0.2
+    },
+    "split_policy": "EXPANDING_CHRONOLOGICAL_TRAIN_VALIDATION_TEST",
+    "test_integrity": "Test interval must have documented exposure history and must not be described as sealed if previously exposed."
+  },
+  "evaluation_statuses": {
+    "BENCHMARK_ENGINEERING_VERIFIED": true,
+    "BENCHMARK_SPECIFIED": true,
+    "PREDICTIVE_EVALUATION_COMPLETED": false,
+    "PREDICTIVE_EVALUATION_ELIGIBLE": false
+  },
+  "leakage_checks": [
+    "single dataset and instrument per matrix",
+    "feature availability no later than decision time",
+    "target interval strictly after feature decision time",
+    "purge overlapping target intervals at split boundaries",
+    "fit all learned preprocessing on training rows only",
+    "no target-derived columns in feature inputs",
+    "record prior exposure of validation/test intervals"
+  ],
+  "limitations": [
+    "Protocol definitions are proposals, not predictive findings or execution authorization.",
+    "Current Phase 70 matrices do not have verified historical source availability clocks.",
+    "The bundled owner attestation does not independently establish vendor terms or predictive-use rights.",
+    "Previously exposed intervals cannot be represented as unexposed holdouts."
+  ],
+  "predictive_evaluation_status": "PREDICTIVE_EVALUATION_NOT_ELIGIBLE",
+  "reproducibility": {
+    "record_all_preprocessing_fit_scope": true,
+    "record_feature_registry_and_selection_hashes": true,
+    "record_protocol_and_code_revision": true,
+    "record_random_seed_and_library_versions": true,
+    "record_source_snapshot_and_hashes": true,
+    "record_split_boundaries_and_purge_embargo": true,
+    "record_target_spec_without_claiming_target_execution": true
+  },
+  "research_phase": "phase71",
+  "schema_version": 1,
+  "scope": {
+    "historical_feature_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+    "join_policy": "WITHIN_SOURCE_AND_INSTRUMENT_ONLY",
+    "model_fitting": "NOT_PERFORMED",
+    "target_generation": "NOT_PERFORMED"
+  },
+  "status": "BENCHMARK_SPECIFIED"
+}

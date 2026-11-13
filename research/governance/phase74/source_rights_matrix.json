@@ -1,0 +1,263 @@
+{
+  "assessment_basis": "Repository-local evidence; this is not legal advice or independent verification of external terms. Owner attestation is recorded only for its expressly scoped internal use.",
+  "authorization_evidence": {
+    "artifact": "research/features/data_use_authorization.json",
+    "authority_type": "Owner-provided attestation, not independently verified against provider/vendor terms.",
+    "authorized_datasets": [
+      "public.market_prices",
+      "public.macro_indicators",
+      "public.cot_positioning"
+    ],
+    "authorized_internal_purposes": [
+      "feature_engineering",
+      "descriptive_statistics",
+      "reproducibility_analysis"
+    ],
+    "interpretive_rule": "No operation is authorized by implication. Source/vendor terms remain UNVERIFIED even when internal owner-attested scope is AUTHORIZED.",
+    "not_granted_or_not_established": [
+      "predictive target construction",
+      "exploratory ML",
+      "model training",
+      "model evaluation",
+      "publication or export"
+    ]
+  },
+  "conflict_handling": "Phase 73 records an owner statement in EDA_MISSION.md that broadly mentions ML, while the authorization registry limits registered purposes and phase 72/73 gates remain blocked. The broader statement is not elevated to operation-scoped authorization.",
+  "datasets": [
+    {
+      "dataset_id": "public.market_prices",
+      "evidence_refs": [
+        "src/quant/data/sources/tradingview_fetch.py",
+        "src/quant/data/sources/yfinance_fetch.py",
+        "src/quant/data/pipeline/raw_ingestion.py",
+        "src/quant/data/docs/data_sources.md",
+        "research/features/dataset_inventory.json",
+        "research/features/data_use_authorization.json",
+        "research/eligibility/phase73/rights_target_eligibility.json",
+        "docs/source_use/README.md"
+      ],
+      "observations": [
+        {
+          "collection_mechanism": "Repository adapter calls tvDatafeed TvDatafeed.get_hist for symbol/exchange/interval; this verifies implemented retrieval mechanism, not the undocumented mechanism used for every historical row.",
+          "instrument": "XAUUSD",
+          "provider_symbol": "OANDA:XAUUSD",
+          "source_id": "TradingView"
+        },
+        {
+          "collection_mechanism": "Same TradingView/tvDatafeed adapter.",
+          "instrument": "XAGUSD",
+          "provider_symbol": "OANDA:XAGUSD",
+          "source_id": "TradingView"
+        },
+        {
+          "collection_mechanism": "Repository adapter calls yfinance.Ticker.history; exact upstream provider identity is not retained.",
+          "instrument": "^GSPC",
+          "provider_symbol": "not supplied in warehouse inventory",
+          "source_id": "yfinance"
+        },
+        {
+          "collection_mechanism": "Repository adapter calls yfinance.Ticker.history; exact upstream provider identity is not retained.",
+          "instrument": "^VIX",
+          "provider_symbol": "not supplied in warehouse inventory",
+          "source_id": "yfinance"
+        },
+        {
+          "collection_mechanism": "Repository adapter calls yfinance.Ticker.history; exact upstream provider identity is not retained.",
+          "instrument": "DX-Y.NYB",
+          "provider_symbol": "not supplied in warehouse inventory",
+          "source_id": "yfinance"
+        }
+      ],
+      "pit_evidence": "UNKNOWN",
+      "rights": {
+        "authorization_interpretation": "AUTHORIZED denotes only the explicit owner-attested internal academic-research scope for existing warehouse observations. It is not independent verification of source/vendor terms and grants no unstated operation.",
+        "internal_owner_attested_scope": {
+          "descriptive_research": "AUTHORIZED",
+          "feature_engineering": "AUTHORIZED",
+          "reproducibility_analysis": "AUTHORIZED"
+        },
+        "source_or_vendor_terms": {
+          "descriptive_research": "UNVERIFIED",
+          "evaluation": "UNVERIFIED",
+          "exploratory_ml": "UNVERIFIED",
+          "feature_engineering": "UNVERIFIED",
+          "publication_or_export": "UNVERIFIED",
+          "target_construction": "UNVERIFIED",
+          "training": "UNVERIFIED"
+        }
+      },
+      "source_attribution_status": "PARTIAL: source field and adapter/config labels identify TradingView/tvDatafeed for OANDA XAUUSD/XAGUSD and yfinance for the remaining symbols; exact upstream provider identity for yfinance symbols is absent.",
+      "source_terms_or_license": "UNVERIFIED; no applicable terms/license or source-specific permission grant is recorded in the inspected repository evidence.",
+      "special_restrictions": [
+        "TradingView-labeled OANDA:XAUUSD model training/testing is RESTRICTED by the local source-use gate pending written, reviewer-approved, hash-bound authorization. This is a local operational gate, not a finding about vendor legal terms."
+      ]
+    },
+    {
+      "dataset_id": "public.macro_indicators",
+      "evidence_refs": [
+        "src/quant/data/sources/fred_fetch.py",
+        "src/quant/data/pipeline/raw_ingestion.py",
+        "src/quant/data/docs/data_sources.md",
+        "research/features/dataset_inventory.json",
+        "research/features/data_use_authorization.json",
+        "research/eligibility/phase73/rights_target_eligibility.json"
+      ],
+      "observations": [
+        {
+          "collection_mechanism": "Repository adapter requests FRED graph CSV endpoint for a series ID.",
+          "instrument": "CPIAUCSL",
+          "source_id": "FRED"
+        },
+        {
+          "collection_mechanism": "Repository adapter requests FRED graph CSV endpoint for a series ID.",
+          "instrument": "DFF",
+          "source_id": "FRED"
+        },
+        {
+          "collection_mechanism": "Repository adapter requests FRED graph CSV endpoint for a series ID.",
+          "instrument": "DFII10",
+          "source_id": "FRED"
+        }
+      ],
+      "pit_evidence": "UNKNOWN",
+      "rights": {
+        "authorization_interpretation": "AUTHORIZED denotes only the explicit owner-attested internal academic-research scope for existing warehouse observations. It is not independent verification of source/vendor terms and grants no unstated operation.",
+        "internal_owner_attested_scope": {
+          "descriptive_research": "AUTHORIZED",
+          "feature_engineering": "AUTHORIZED",
+          "reproducibility_analysis": "AUTHORIZED"
+        },
+        "source_or_vendor_terms": {
+          "descriptive_research": "UNVERIFIED",
+          "evaluation": "UNVERIFIED",
+          "exploratory_ml": "UNVERIFIED",
+          "feature_engineering": "UNVERIFIED",
+          "publication_or_export": "UNVERIFIED",
+          "target_construction": "UNVERIFIED",
+          "training": "UNVERIFIED"
+        }
+      },
+      "source_attribution_status": "PARTIAL: rows and adapter identify FRED series, but no source terms evidence or historical release/vintage clock is recorded.",
+      "source_terms_or_license": "UNVERIFIED; public accessibility or FRED label is not treated as permission.",
+      "special_restrictions": []
+    },
+    {
+      "dataset_id": "public.cot_positioning",
+      "evidence_refs": [
+        "src/quant/data/sources/cftc_fetch.py",
+        "src/quant/data/pipeline/raw_ingestion.py",
+        "src/quant/data/docs/data_sources.md",
+        "research/features/dataset_inventory.json",
+        "research/features/data_use_authorization.json",
+        "research/eligibility/phase73/rights_target_eligibility.json"
+      ],
+      "observations": [
+        {
+          "collection_mechanism": "Repository adapter fetches the CFTC-labeled COT series using its configured request path; exact documented CFTC dataset/program identity and applicable terms are not evidenced in this assessment.",
+          "instrument": "GOLD",
+          "source_id": "CFTC-labeled"
+        }
+      ],
+      "pit_evidence": "UNKNOWN",
+      "rights": {
+        "authorization_interpretation": "AUTHORIZED denotes only the explicit owner-attested internal academic-research scope for existing warehouse observations. It is not independent verification of source/vendor terms and grants no unstated operation.",
+        "internal_owner_attested_scope": {
+          "descriptive_research": "AUTHORIZED",
+          "feature_engineering": "AUTHORIZED",
+          "reproducibility_analysis": "AUTHORIZED"
+        },
+        "source_or_vendor_terms": {
+          "descriptive_research": "UNVERIFIED",
+          "evaluation": "UNVERIFIED",
+          "exploratory_ml": "UNVERIFIED",
+          "feature_engineering": "UNVERIFIED",
+          "publication_or_export": "UNVERIFIED",
+          "target_construction": "UNVERIFIED",
+          "training": "UNVERIFIED"
+        }
+      },
+      "source_attribution_status": "PARTIAL: warehouse source label and adapter attribute records to CFTC, but exact source dataset/program, source terms, publication clock, and revisions are not verified.",
+      "source_terms_or_license": "UNVERIFIED; public accessibility or CFTC label is not treated as permission.",
+      "special_restrictions": []
+    },
+    {
+      "dataset_id": "public.quant_daily_features",
+      "evidence_refs": [
+        "research/eligibility/phase73/dataset_eligibility_matrix.json",
+        "research/eligibility/phase73/pit_evidence.json",
+        "research/data/snapshot_manifest.json",
+        "research/eligibility/phase73/rights_target_eligibility.json"
+      ],
+      "observations": [
+        {
+          "collection_mechanism": "Internal derived table; dependencies include multiple source datasets.",
+          "instrument": "Gold-session aligned derived features",
+          "source_id": "Derived from market, FRED, and CFTC-labeled tables"
+        }
+      ],
+      "pit_evidence": "UNKNOWN",
+      "rights": {
+        "descriptive_research": "UNVERIFIED",
+        "evaluation": "UNVERIFIED",
+        "exploratory_ml": "UNVERIFIED",
+        "feature_engineering": "UNVERIFIED",
+        "publication_or_export": "UNVERIFIED",
+        "target_construction": "UNVERIFIED",
+        "training": "UNVERIFIED"
+      },
+      "source_attribution_status": "PARTIAL: derived table and source dependencies are documented, but dependency-level PIT clocks and dataset-specific rights evidence are absent.",
+      "source_terms_or_license": "UNVERIFIED for each dependency and for output/redistribution.",
+      "special_restrictions": [
+        "Must inherit the strictest applicable dependency operation restriction; no cross-source permission is inferred."
+      ]
+    },
+    {
+      "dataset_id": "public.view_gold_eda_daily",
+      "evidence_refs": [
+        "research/features/dataset_inventory.json",
+        "research/eligibility/phase73/dataset_eligibility_matrix.json",
+        "research/eligibility/phase73/pit_evidence.json"
+      ],
+      "inherits_from": "public.quant_daily_features",
+      "observations": [
+        {
+          "collection_mechanism": "View over the derived table; not an independent source or observation set.",
+          "instrument": "Gold-session aligned derived view",
+          "source_id": "Derived PostgreSQL view over public.quant_daily_features"
+        }
+      ],
+      "pit_evidence": "UNKNOWN",
+      "rights": {
+        "descriptive_research": "UNVERIFIED",
+        "evaluation": "UNVERIFIED",
+        "exploratory_ml": "UNVERIFIED",
+        "feature_engineering": "UNVERIFIED",
+        "publication_or_export": "UNVERIFIED",
+        "target_construction": "UNVERIFIED",
+        "training": "UNVERIFIED"
+      },
+      "source_attribution_status": "PARTIAL: inherits incomplete source attribution and restrictions from public.quant_daily_features; this is a duplicate derived view.",
+      "source_terms_or_license": "UNVERIFIED; no view-specific or dependency-level terms/permission evidence is recorded.",
+      "special_restrictions": [
+        "Not an independent dataset. Inherit the strictest rights/PIT restriction from public.quant_daily_features and all underlying source dependencies."
+      ]
+    }
+  ],
+  "derived_dataset_rule": "public.quant_daily_features and public.view_gold_eda_daily inherit operation restrictions from all source dependencies; dataset-specific source rights and PIT remain UNVERIFIED/UNKNOWN.",
+  "generated_at_utc": "2026-11-13T05:20:27Z",
+  "phase": 74,
+  "pit_status_vocabulary": [
+    "VERIFIED",
+    "PARTIAL",
+    "UNKNOWN",
+    "CONTRADICTED"
+  ],
+  "schema_version": 1,
+  "status_vocabulary": [
+    "AUTHORIZED",
+    "UNVERIFIED",
+    "RESTRICTED",
+    "PROHIBITED",
+    "NOT_APPLICABLE"
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "phase": 75,
+  "artifact": "feature_complementarity",
+  "generated_utc": "2026-11-13",
+  "scope": "Descriptive, within-source assessment of redundancy and complementarity from existing diagnostics; no target construction, cross-source join, or model fitting.",
+  "evidence_inputs": {
+    "research/features/quality/redundancy_analysis.json": "5b11ea84b35ba3151e61a0e401de97a713785fc744e435f30beccc1c5ffc6dc3",
+    "research/features/quality/robustness_analysis.json": "ccf1d2b08e25c1a57093400f39479e671a87bd0fcdc131535e4d05918e9d5f3d",
+    "research/features/quality/temporal_stability.json": "2a0941766cf33c918278f40063b1e6517ed31c066a977cb50ce44b1b1d45773c",
+    "research/features/hypotheses.json": "b709615ccef4c1ffb242171ee72062213f46fad9663a001386c167f084f47fb5",
+    "research/eligibility/phase73/dataset_eligibility_matrix.json": "935e45d553d2da81a1961c43c753f8ba75300cfcc7679cfc7a872d53a48afbff",
+    "research/eligibility/phase73/rights_target_eligibility.json": "bf4ab283cae975e99fc66f1b67f03a4c8487830b48d8be2b4767436e867128ae",
+    "research/eligibility/phase73/evaluation_integrity.json": "4800ba676e5edd7c30759ea92bf9f15a4ea7a83f997a8923ab0aaea4b081df6c",
+    "research/governance/phase74/source_rights_matrix.json": "20c2a290efc1eff27c326d1671cf3f68db6801405137f4cb55931167d214eb57"
+  },
+  "method": {
+    "primary": "Reused Phase 69/70 pairwise-complete Pearson and Spearman correlations, coverage/variance diagnostics, and chronological stability summaries. No new hypothesis was selected after looking at response variables; no response variables were accessed.",
+    "sample_unit": "Feature-matrix rows within dataset and instrument, with source-native temporal spacing retained.",
+    "limitations": [
+      "Correlations are descriptive and in-sample; serial dependence means nominal row count is not an independent sample size.",
+      "Pairwise association does not prove conditional independence, causal mechanism, or predictive complementarity.",
+      "Pairwise complete samples vary by pair; macro series have distinct native cadence and substantial missingness for 20-observation rolling features.",
+      "No multiple-testing correction or inferential confidence intervals are represented.",
+      "Market bars alone do not establish true market microstructure."
+    ]
+  },
+  "findings": [
+    {
+      "finding_id": "F75-COMP-01",
+      "claim": "Market volatility estimators form a highly redundant descriptive cluster across all inspected instruments.",
+      "evidence": "Existing within-instrument diagnostics report Pearson r 0.898\u20130.997 and Spearman rho 0.806\u20130.995 across realized_volatility_20, parkinson_volatility_20, and garman_klass_volatility_20; for XAUUSD, Parkinson vs Garman\u2013Klass r=0.995 (n=2,563), realized vs Parkinson r=0.962 (n=2,562).",
+      "interpretation": "These estimators summarize related range/return dispersion on these matrices. This does not establish interchangeable use under other sampling schemes or predictive equivalence.",
+      "source": "research/features/quality/redundancy_analysis.json"
+    },
+    {
+      "finding_id": "F75-COMP-02",
+      "claim": "Candle body fraction and close location value are strongly overlapping representations.",
+      "evidence": "Across market instruments, Pearson r is approximately 0.834\u20130.862 and Spearman rho 0.817\u20130.858; XAUUSD n=2,582, r=0.858, rho=0.858.",
+      "interpretation": "Substantial descriptive overlap is consistent with their shared OHLC inputs and closely related within-candle position geometry; no evidence here establishes one feature as superior.",
+      "source": "research/features/quality/redundancy_analysis.json"
+    },
+    {
+      "finding_id": "F75-COMP-03",
+      "claim": "Range autocorrelation is associated with rolling volatility estimators but remains a distinct descriptive axis.",
+      "evidence": "For XAUUSD, log_range_autocorrelation_1_20 correlations with Parkinson, Garman\u2013Klass, and realized volatility are respectively r=0.446, 0.457, and 0.396 (n=2,562); corresponding rank correlations are 0.326, 0.335, 0.281.",
+      "interpretation": "This is compatible with shared volatility clustering structure plus non-identical measurements. It is not predictive complementarity evidence.",
+      "source": "research/features/quality/redundancy_analysis.json"
+    },
+    {
+      "finding_id": "F75-COMP-04",
+      "claim": "Macro acceleration overlaps native change moderately-to-strongly for daily rate series and CPI, while directional balance/dispersion largely measure different contemporaneous shapes.",
+      "evidence": "macro_change_acceleration vs macro_native_change: DFF r=0.711/rho=0.672 (n=3,651), DFII10 r=0.692/rho=0.653 (n=2,277), CPIAUCSL r=0.498/rho=0.488 (n=113). DFF acceleration vs directional balance and 20-row volatility have r=0.005 and 0.002 (n=3,633).",
+      "interpretation": "Acceleration is mathematically derived from successive native changes, so this overlap is expected. The low pairwise correlations suggest different contemporaneous summaries, not proven information gain. Daily macro rows are irregular/held observations and are not independent release events.",
+      "source": "research/features/quality/redundancy_analysis.json"
+    },
+    {
+      "finding_id": "F75-COMP-05",
+      "claim": "COT level-share and spread-composition measures overlap moderately; week-to-week net-position change is weakly associated with either.",
+      "evidence": "GOLD rows=522; net position share vs noncommercial spread share r=-0.360/rho=-0.410 (n=522); net position change vs net share r=0.119/rho=0.137 (n=521); change vs spread share r=-0.032/rho=-0.042 (n=521).",
+      "interpretation": "The three transforms represent level, composition, and adjacent-report change with limited pairwise redundancy in this sample. COT release timing is not established; this remains row-time descriptive evidence.",
+      "source": "research/features/quality/redundancy_analysis.json"
+    },
+    {
+      "finding_id": "F75-COMP-06",
+      "claim": "Existing feature family novelty is not established by current registry evidence.",
+      "evidence": "research/features/hypotheses.json labels engineered market, macro, and COT features HISTORICAL_DESCRIPTIVE_ONLY and generally marks NOVELTY_NOT_ESTABLISHED for newly added descriptors; several others are explicitly reused implementations.",
+      "interpretation": "No new feature is justified solely by the available pairwise analyses. Prefer characterizing conditional/temporal behavior of current features before expanding the registry.",
+      "source": "research/features/hypotheses.json"
+    }
+  ],
+  "untested_descriptive_hypotheses": [
+    {
+      "id": "P75-D1",
+      "mechanism": "The relationship between candle body fraction and close location value may vary with absolute candle range or volatility state because both are normalized by range while their common denominator can amplify small-range observations.",
+      "required_observations": "Same-source OHLC feature rows; existing matrix has rows and range-derived descriptors.",
+      "analysis": "Within each instrument, define range strata using instrument-specific empirical quantiles of same-row log(high/low); report joint distributions, rank correlation, and sample counts for body fraction and close location value by stratum. Preserve zero/invalid range as missing; no target.",
+      "null_interpretation": "Association is stable across strata; common-input redundancy is not state dependent.",
+      "alternative_interpretation": "Association or marginal distributions change materially across range strata, consistent with state-dependent measurement geometry.",
+      "caveat": "Exploratory strata create multiple comparisons; report all instrument/stratum counts and avoid inferential or predictive claims."
+    },
+    {
+      "id": "P75-D2",
+      "mechanism": "Rolling market volatility estimators may differ most during range/close-return divergence, despite high overall correlation.",
+      "required_observations": "Same-instrument market feature rows and source OHLC lineage.",
+      "analysis": "Describe paired differences among standardized same-instrument realized, Parkinson, and Garman\u2013Klass estimates by quantiles of absolute open-to-prior-close change and candle range; use chronological blocks and report stability.",
+      "null_interpretation": "Relative differences are stable or small across conditions.",
+      "alternative_interpretation": "Estimator disagreement is concentrated in identifiable OHLC conditions.",
+      "caveat": "OHLC estimators rely on bar construction assumptions; bars do not reveal intrabar path."
+    },
+    {
+      "id": "P75-D3",
+      "mechanism": "COT net-position changes and position shares may display different persistence across high/low absolute net-position-share states.",
+      "required_observations": "GOLD COT rows ordered by source-native report date.",
+      "analysis": "Within-source, compute descriptive lag-1/lag-4 rank dependence and transition summaries for change and share, stratifying on contemporaneous net-position-share quantiles; explicitly retain irregular report intervals and do not align to market returns.",
+      "null_interpretation": "Persistence summaries do not differ materially across strata.",
+      "alternative_interpretation": "State-specific persistence is visible in report-row time.",
+      "caveat": "No release/publication timing assurance; findings cannot support contemporaneous market availability."
+    },
+    {
+      "id": "P75-D4",
+      "mechanism": "Macro native-change acceleration may be characterized differently across sign and dispersion regimes without cross-series joining.",
+      "required_observations": "Separate native series per instrument, ordered rows and existing same-series features.",
+      "analysis": "For each macro series independently, summarize acceleration distributions conditional on sign of native change and within-series rolling-dispersion quantiles; exclude missing values pairwise and state valid n.",
+      "null_interpretation": "Conditional distributions are similar within sampling uncertainty/descriptive resolution.",
+      "alternative_interpretation": "Acceleration distributions vary across same-series states.",
+      "caveat": "This is descriptive; CPI release cadence differs from daily rate series, and no point-in-time release availability is inferred."
+    }
+  ],
+  "predictive_operation_gate": {
+    "decision": "BLOCKED; no targets/models/scores produced.",
+    "basis": [
+      "Phase 73 dataset eligibility records historical predictive research BLOCKED_EVIDENCE, historical PIT BLOCKED, target construction UNVERIFIED, predictive-use rights UNVERIFIED, and evaluation integrity FAIL.",
+      "Phase 73 evaluation-integrity assessment states NO_VERIFIED_UNEXPOSED_HISTORICAL_HOLDOUT.",
+      "Phase 74 owner-attested internal scope authorizes descriptive statistics, feature engineering, and reproducibility only; vendor/source terms remain unverified and predictive target construction/training/evaluation are not granted."
+    ],
+    "references": [
+      "research/eligibility/phase73/dataset_eligibility_matrix.json",
+      "research/eligibility/phase73/rights_target_eligibility.json",
+      "research/eligibility/phase73/evaluation_integrity.json",
+      "research/governance/phase74/source_rights_matrix.json"
+    ]
+  },
+  "decision": "NO_NEW_FEATURE_JUSTIFIED_FROM_COMPLEMENTARITY_DIAGNOSTICS; CONTINUE_WITHIN_SOURCE_DESCRIPTIVE_CONDITIONAL_ANALYSIS",
+  "reproducibility": {
+    "code_revision": "not recorded in source diagnostics; current repository revision should be attached by Phase 75 integrator",
+    "input_hashes_sha256": {
+      "research/features/quality/redundancy_analysis.json": "5b11ea84b35ba3151e61a0e401de97a713785fc744e435f30beccc1c5ffc6dc3",
+      "research/features/quality/robustness_analysis.json": "ccf1d2b08e25c1a57093400f39479e671a87bd0fcdc131535e4d05918e9d5f3d",
+      "research/features/quality/temporal_stability.json": "2a0941766cf33c918278f40063b1e6517ed31c066a977cb50ce44b1b1d45773c",
+      "research/features/hypotheses.json": "b709615ccef4c1ffb242171ee72062213f46fad9663a001386c167f084f47fb5",
+      "research/eligibility/phase73/dataset_eligibility_matrix.json": "935e45d553d2da81a1961c43c753f8ba75300cfcc7679cfc7a872d53a48afbff",
+      "research/eligibility/phase73/rights_target_eligibility.json": "bf4ab283cae975e99fc66f1b67f03a4c8487830b48d8be2b4767436e867128ae",
+      "research/eligibility/phase73/evaluation_integrity.json": "4800ba676e5edd7c30759ea92bf9f15a4ea7a83f997a8923ab0aaea4b081df6c",
+      "research/governance/phase74/source_rights_matrix.json": "20c2a290efc1eff27c326d1671cf3f68db6801405137f4cb55931167d214eb57"
+    },
+    "reused_analysis_code_hashes": {
+      "diagnostics.py": "c88cad40c5a09ff28b82f97bc860e7ed1d2ac83cebe13da35417d07ae40c126c",
+      "research.py": "6efb41911e859f2cd291647a660782aabe2fa4b4dfd52e593017fdfdb4a20416"
+    }
+  }
+}

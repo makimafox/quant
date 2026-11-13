@@ -1,0 +1,325 @@
+{
+  "agent": "C_COT_AND_CROSS_ASSET_FEATURES",
+  "candidate_count": 19,
+  "candidates": [
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cot",
+      "feature_id": "cot_commercial_net_share",
+      "formula": "(commercial_long-commercial_short)/open_interest",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cot",
+      "feature_id": "cot_noncommercial_net_share",
+      "formula": "(noncommercial_long-noncommercial_short)/open_interest",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cot",
+      "feature_id": "cot_nonreportable_net_share",
+      "formula": "(nonreportable_long-nonreportable_short)/open_interest",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cot",
+      "feature_id": "cot_noncommercial_spread_share",
+      "formula": "noncommercial_spread/open_interest",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cot",
+      "feature_id": "cot_spec_minus_commercial_share",
+      "formula": "cot_noncommercial_net_share-cot_commercial_net_share",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cot",
+      "feature_id": "cot_commercial_net_share_change_4reports",
+      "formula": "share_t-share_(t-4)",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cot",
+      "feature_id": "cot_noncommercial_net_share_change_4reports",
+      "formula": "share_t-share_(t-4)",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cot",
+      "feature_id": "cot_noncommercial_share_acceleration_4reports",
+      "formula": "delta4_t-delta4_(t-4)",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cot",
+      "feature_id": "cot_nonreportable_net_share_change_4reports",
+      "formula": "share_t-share_(t-4)",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cot",
+      "feature_id": "cot_noncommercial_share_robust_z_prior52",
+      "formula": "(share_t-median(share_(t-52:t-1)))/(1.4826*MAD_prior52)",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cot",
+      "feature_id": "cot_commercial_share_robust_z_prior52",
+      "formula": "(share_t-median(share_(t-52:t-1)))/(1.4826*MAD_prior52)",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cot",
+      "feature_id": "cot_stored_vs_recomputed_spec_share",
+      "formula": "stored_net_speculative_position/OI - (noncommercial_long-noncommercial_short)/OI",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cross_asset",
+      "feature_id": "xau_minus_xag_log_return",
+      "formula": "log_return_XAUUSD_t-log_return_XAGUSD_t",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cross_asset",
+      "feature_id": "xau_minus_xag_cumulative_log_return_5",
+      "formula": "log(XAU_t/XAU_(t-5))-log(XAG_t/XAG_(t-5))",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cross_asset",
+      "feature_id": "xau_minus_xag_cumulative_log_return_20",
+      "formula": "log(XAU_t/XAU_(t-20))-log(XAG_t/XAG_(t-20))",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cross_asset",
+      "feature_id": "xau_xag_return_correlation_20",
+      "formula": "rolling_corr(log_return_XAU,log_return_XAG,20 common returns)",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cross_asset",
+      "feature_id": "xau_xag_return_correlation_60",
+      "formula": "rolling_corr(log_return_XAU,log_return_XAG,60 common returns)",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cross_asset",
+      "feature_id": "xau_minus_xag_volatility_20",
+      "formula": "rolling_std(log_return_XAU,20)-rolling_std(log_return_XAG,20)",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    },
+    {
+      "availability_status": "DESCRIPTIVE_ONLY_TIMING_UNVERIFIED",
+      "family": "cross_asset",
+      "feature_id": "xau_xag_relative_price_log_ratio",
+      "formula": "log(XAUUSD_close/XAGUSD_close)",
+      "predictive_eligible": false,
+      "snapshot_id": "787:787:"
+    }
+  ],
+  "code_sha256": {
+    "build_candidates.py": "52391978af6b5f657c244f27c9b69661c9812ae2026694171642868a816c7fc9",
+    "candidates.py": "afa991d43051a78b0a4b7f13232773e3c716c76c93ae7ca173a4ab902850768c",
+    "test_candidates.py": "54fe16de6bef709d4c71cdfa9856b9b1b7ea6871c741eee0043d304e1288b582"
+  },
+  "excluded_features": [
+    "No COT-market merged vector because COT release time is unknown.",
+    "No data from derived feature table/view because they lack independent model-use authorization and duplicate source-derived features."
+  ],
+  "generated_at_utc": "2026-11-13T11:51:27.979347+00:00",
+  "limitations": [
+    "Feature engineering and descriptive quality only; owner attestation does not authorize model fitting or scoring.",
+    "COT availability unknown; report_date is not release/publication/first-availability time.",
+    "Market decision times and synchronized cross-asset availability unknown.",
+    "No targets, model scores, predictions, feature importance, or winner were generated."
+  ],
+  "outputs": {
+    "cot_feature_matrix.csv": {
+      "rows": 522,
+      "sha256": "552fcb44cf8cfbdf5dc6edc20da5dfaae4fd84bee85ce812dd18644e83441271"
+    },
+    "cross_asset_feature_matrix.csv": {
+      "rows": 2582,
+      "sha256": "e733034389d20458032300ecbd53b1d8e2062e4bf00dbc452efe8d5b7e2f9973"
+    }
+  },
+  "phase": 84,
+  "quality": {
+    "cot": {
+      "cot_commercial_net_share": {
+        "max": 0.05559555768581825,
+        "min": -0.6572379731875582,
+        "missing": 0,
+        "nonmissing": 522
+      },
+      "cot_commercial_net_share_change_4reports": {
+        "max": 0.27677839161416395,
+        "min": -0.2593555902123572,
+        "missing": 4,
+        "nonmissing": 518
+      },
+      "cot_commercial_share_robust_z_prior52": {
+        "max": 6.002837188348035,
+        "min": -3.7954950063758752,
+        "missing": 52,
+        "nonmissing": 470
+      },
+      "cot_noncommercial_net_share": {
+        "max": 0.5767307073491472,
+        "min": -0.08205213077615835,
+        "missing": 0,
+        "nonmissing": 522
+      },
+      "cot_noncommercial_net_share_change_4reports": {
+        "max": 0.26861415762205887,
+        "min": -0.2771791364275621,
+        "missing": 4,
+        "nonmissing": 518
+      },
+      "cot_noncommercial_share_acceleration_4reports": {
+        "max": 0.4823712453763759,
+        "min": -0.38973752809878326,
+        "missing": 8,
+        "nonmissing": 514
+      },
+      "cot_noncommercial_share_robust_z_prior52": {
+        "max": 3.854357806954924,
+        "min": -5.698227640084747,
+        "missing": 52,
+        "nonmissing": 470
+      },
+      "cot_noncommercial_spread_share": {
+        "max": 0.24835086468176146,
+        "min": 0.05734856109098762,
+        "missing": 0,
+        "nonmissing": 522
+      },
+      "cot_nonreportable_net_share": {
+        "max": 0.10642773149604995,
+        "min": 0.014736281435075393,
+        "missing": 0,
+        "nonmissing": 522
+      },
+      "cot_nonreportable_net_share_change_4reports": {
+        "max": 0.04269396534097358,
+        "min": -0.052435316054350534,
+        "missing": 4,
+        "nonmissing": 518
+      },
+      "cot_spec_minus_commercial_share": {
+        "max": 1.2218961250779867,
+        "min": -0.13764768846197661,
+        "missing": 0,
+        "nonmissing": 522
+      },
+      "cot_stored_vs_recomputed_spec_share": {
+        "max": 0.0,
+        "min": 0.0,
+        "missing": 0,
+        "nonmissing": 522
+      }
+    },
+    "cross_asset": {
+      "xau_minus_xag_cumulative_log_return_20": {
+        "max": 0.34936714434917326,
+        "min": -0.30957332608115773,
+        "missing": 20,
+        "nonmissing": 2562
+      },
+      "xau_minus_xag_cumulative_log_return_5": {
+        "max": 0.37185939596180284,
+        "min": -0.15493987201253645,
+        "missing": 5,
+        "nonmissing": 2577
+      },
+      "xau_minus_xag_log_return": {
+        "max": 0.21248707573407177,
+        "min": -0.08688180310273896,
+        "missing": 1,
+        "nonmissing": 2581
+      },
+      "xau_minus_xag_volatility_20": {
+        "max": 0.0062320296972675545,
+        "min": -0.06646139746878835,
+        "missing": 20,
+        "nonmissing": 2562
+      },
+      "xau_xag_relative_price_log_ratio": {
+        "max": 4.82034101685228,
+        "min": 3.8349565199692033,
+        "missing": 0,
+        "nonmissing": 2582
+      },
+      "xau_xag_return_correlation_20": {
+        "max": 0.9601290538749938,
+        "min": 0.09536669336947058,
+        "missing": 20,
+        "nonmissing": 2562
+      },
+      "xau_xag_return_correlation_60": {
+        "max": 0.9343134448385556,
+        "min": 0.4629558053961307,
+        "missing": 60,
+        "nonmissing": 2522
+      }
+    }
+  },
+  "raw_rows_exported": false,
+  "snapshot_id": "787:787:",
+  "snapshot_manifest_sha256": "116fd1c34b460aeff7a2597117d5f02668af33de243c1aa9106fa1253db41540",
+  "source_inventory_sha256": "b47c9fc83c1c55876687d994a0693dfb7feea96189a8ac4415232fb9f16c0704",
+  "source_relation_hashes": {
+    "public.cot_positioning": "315751a3db54bb5f4e0dca31d661cdf6ed9e87bc34a15f4436d0b588edd6fad5",
+    "public.market_prices": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936"
+  },
+  "status": "DESCRIPTIVE_FEATURES_BUILT; NO_TARGETS_OR_MODELS",
+  "timing_assumptions": {
+    "cot": "Feature calculations use report_date ordering only. Publication/release/receipt and revision clocks are unknown; no decision-time availability is claimed.",
+    "cross_asset": "Features use exact common trade_date rows and trailing observations. Exchange synchronization, bar close/completion, and first availability are unverified.",
+    "decision_time": "After each market source bar closes only as an explicit hypothetical convention; not verified historically."
+  },
+  "transaction": {
+    "query_snapshot_id": "787:787:",
+    "read_only": true,
+    "snapshot_id_match": "Source relation content SHA-256 and row counts match the frozen Phase84 inventory; query transaction identifier is recorded separately.",
+    "started_at_utc": "2026-11-13T11:51:27.870529+00:00"
+  }
+}

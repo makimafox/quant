@@ -1,0 +1,95 @@
+{
+  "phase": 83,
+  "agent": "A_MARKET_FEATURE_SCIENTIST",
+  "generated_at_utc": "2026-11-13T11:06:22.666421+00:00",
+  "status": "DESCRIPTIVE_CANDIDATES_BUILT; predictive use not asserted",
+  "source_snapshot_id": "787:787:",
+  "source_dataset": "public.market_prices",
+  "source_content_sha256": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936",
+  "source_inventory": "research/quant/phase83/warehouse_inventory.json",
+  "source_inventory_sha256": "ba284183181d21f315a5a71611754ff014393fa2bbd56c109eff149e402983a3",
+  "source_rows": 12706,
+  "feature_definitions": [
+    {
+      "feature_id": "log_downside_upside_semivariance_ratio_20",
+      "hypothesis_id": "P83-MKT-H1",
+      "formula": "log(sum(min(r_i,0)^2) / sum(max(r_i,0)^2)), i=t-19..t",
+      "lookback_returns": 20,
+      "required_closes": 21,
+      "distinct_from": [
+        "downside_semivolatility_20",
+        "realized_volatility_20"
+      ],
+      "missing_policy": "NaN unless all 20 returns are finite and both downside and upside semivariances are positive.",
+      "availability": "Uses only current/prior native close rows; bar completion and first availability remain unverified."
+    },
+    {
+      "feature_id": "sign_transition_persistence_20",
+      "hypothesis_id": "P83-MKT-H2",
+      "formula": "mean(1[sign(r_i)=sign(r_(i-1))]), over 20 adjacent transitions ending at t; zero-return transitions are missing",
+      "lookback_transitions": 20,
+      "required_closes": 22,
+      "distinct_from": [
+        "price_directional_balance_20",
+        "return_autocorrelation_1_60"
+      ],
+      "missing_policy": "NaN unless all 20 transitions have two finite, nonzero returns.",
+      "availability": "Uses only current/prior native close rows; bar completion and first availability remain unverified."
+    },
+    {
+      "feature_id": "top2_absolute_return_share_20",
+      "hypothesis_id": "P83-MKT-H3",
+      "formula": "sum(two largest |r_i|) / sum(|r_i|), i=t-19..t",
+      "lookback_returns": 20,
+      "required_closes": 21,
+      "distinct_from": [
+        "absolute_return_q95_60",
+        "return_excess_kurtosis_60"
+      ],
+      "missing_policy": "NaN unless all 20 returns are finite and total absolute return is positive.",
+      "availability": "Uses only current/prior native close rows; bar completion and first availability remain unverified."
+    }
+  ],
+  "retained_candidates": [
+    {
+      "feature_id": "log_downside_upside_semivariance_ratio_20",
+      "hypothesis_id": "P83-MKT-H1",
+      "formula": "log(sum(min(r_i,0)^2) / sum(max(r_i,0)^2)), i=t-19..t",
+      "required_history": 21
+    },
+    {
+      "feature_id": "sign_transition_persistence_20",
+      "hypothesis_id": "P83-MKT-H2",
+      "formula": "mean(1[sign(r_i)=sign(r_(i-1))]), over 20 adjacent transitions ending at t; zero-return transitions are missing",
+      "required_history": 22
+    },
+    {
+      "feature_id": "top2_absolute_return_share_20",
+      "hypothesis_id": "P83-MKT-H3",
+      "formula": "sum(two largest |r_i|) / sum(|r_i|), i=t-19..t",
+      "required_history": 21
+    }
+  ],
+  "implementation_sha256": "52db7d74c47db56b311e97359a26f15389f35ef0d3ade150b207f8a5010607b1",
+  "feature_module_sha256": "575d0db05cc11d9a12cfa3166630fef612d9565d0f9d7b29de0f9af262419e5c",
+  "software_test_sha256": "09b1739112eca63f8ec7f88761b2be2fbb96ba5fca11564247515606efa25137",
+  "outputs": {
+    "market_candidate_matrix.csv": {
+      "sha256": "23ad541195e43db54ed1a4a383412312a563551c3e1e70399198bdfdad535c1e",
+      "bytes": 660313,
+      "rows": 12706
+    },
+    "candidate_diagnostics.json": {
+      "sha256": "d224734acd663b161c6992aa3316bad72e2ac39fbbd84211686c579fd78e82d2",
+      "bytes": 29675
+    }
+  },
+  "target_constructed": false,
+  "model_fit": false,
+  "synthetic_scores_used": false,
+  "hypotheses_file": {
+    "path": "hypotheses.json",
+    "sha256": "818b8198a903fdf7e1285b21e2217f30159cff23a9ad8bcbff2c5b691b19bcd5",
+    "bytes": 6996
+  }
+}

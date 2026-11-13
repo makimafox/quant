@@ -1,0 +1,41 @@
+{
+  "phase": 75,
+  "generated_at_utc": "2026-11-13T07:04:28.807318+00:00",
+  "scope": "Descriptive feature-library hypotheses only; none imply predictive eligibility.",
+  "hypotheses": [
+    {
+      "id": "MKT-TEMP-PERSIST-01",
+      "source": "market_temporal_analysis.json",
+      "mechanism": "Overlapping rolling volatility and path metrics may exhibit persistence; observed autocorrelation may be partly mechanical due to shared input windows.",
+      "null": "No cross-instrument temporal persistence at the specified row lags.",
+      "alternative": "Positive persistence across adjacent stored rows.",
+      "scope": "descriptive only; no target or prediction.",
+      "status": "EVALUATED_DESCRIPTIVELY"
+    },
+    {
+      "id": "MKT-VOL-ASSOC-02",
+      "source": "market_temporal_analysis.json",
+      "mechanism": "Same-row OHLC summaries may co-vary with the realized-volatility proxy.",
+      "null": "No linear contemporaneous association in the stored feature rows.",
+      "alternative": "Nonzero cross-sectional pooled contemporaneous association.",
+      "scope": "descriptive association only; no causal/predictive interpretation.",
+      "status": "EVALUATED_DESCRIPTIVELY"
+    },
+    {
+      "id": "P75-MACRO-TEMPORAL-PERSISTENCE",
+      "source": "macro_cot_analysis.json",
+      "mechanism": "Changes or rolling directional/volatility summaries can persist across consecutive observations within a series.",
+      "null": "Lag-one association near zero or sign agreement near one half; descriptive diagnostics do not test inferential significance.",
+      "scope": "Within-source temporal description; no inference or prediction.",
+      "status": "EVALUATED_DESCRIPTIVELY"
+    },
+    {
+      "id": "P75-COT-POSITIONING-DYNAMICS",
+      "source": "macro_cot_analysis.json",
+      "mechanism": "Weekly positioning levels and changes may exhibit temporal persistence and chronological distribution shifts.",
+      "null": "No stable temporal structure; a two-half median difference is descriptive and may reflect sampling variation or revisions.",
+      "scope": "Within-source temporal description; no inference or prediction.",
+      "status": "EVALUATED_DESCRIPTIVELY"
+    }
+  ]
+}

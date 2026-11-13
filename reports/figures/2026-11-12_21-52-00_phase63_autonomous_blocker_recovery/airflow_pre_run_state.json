@@ -1,0 +1,30 @@
+{
+  "observed_at_utc": "2026-11-12T14:51:59Z",
+  "dag_id": "quant_data_pipeline",
+  "is_paused": false,
+  "is_stale": false,
+  "has_import_errors": false,
+  "last_parsed_at_utc": "2026-11-12T14:51:47.755783Z",
+  "next_run_after_utc": "2026-11-12T23:00:00Z",
+  "latest_run": {
+    "run_id": "scheduled__2026-11-11T23:00:00+00:00",
+    "state": "failed",
+    "start_date_utc": "2026-11-12T09:50:58.138531Z",
+    "end_date_utc": "2026-11-12T10:01:30.195205Z",
+    "task_states": {
+      "ingest_raw": "success",
+      "clean_data": "success",
+      "validate_with_spark": "success",
+      "load_warehouse": "failed"
+    },
+    "failure": "XAGUSD 2026-11-05 volume-only conflict; correction policy disabled in code used by this run"
+  },
+  "last_scheduled_success": "scheduled__2026-11-07T23:00:00+00:00",
+  "current_host_scheduler_sha256": {
+    "dag": "4750d57e7f99e11a279fd32ddd3703314e70052ef797ac3033a8dd084b205ae4",
+    "loader": "62ac5e1a56f50352ac28f1a3ab483ce1ddcb02fc8f4c85074da0c463665daec0",
+    "cleaner": "c361f8d36527d954e72fd7f8c4b762e0df8c64fe74659f30a412a290e0b42ce6"
+  },
+  "database_writes_by_this_research_check": false,
+  "manual_dag_trigger_by_this_research_check": false
+}

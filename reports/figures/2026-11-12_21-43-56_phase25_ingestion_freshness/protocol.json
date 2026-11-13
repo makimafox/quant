@@ -1,0 +1,87 @@
+{
+  "assets": [
+    "XAUUSD",
+    "XAGUSD",
+    "^GSPC",
+    "^VIX",
+    "DX-Y.NYB"
+  ],
+  "baseline_source_watermark": {
+    "database_snapshot_id": "774:774:",
+    "latest_pipeline_ingested_at_by_symbol": {
+      "DX-Y.NYB": "2026-11-07T23:12:04.431432+00:00",
+      "XAGUSD": "2026-11-07T23:12:01.689461+00:00",
+      "XAUUSD": "2026-11-07T23:12:00.676808+00:00",
+      "^GSPC": "2026-11-07T23:12:02.601387+00:00",
+      "^VIX": "2026-11-07T23:12:03.819325+00:00"
+    },
+    "max_trade_date_by_symbol": {
+      "DX-Y.NYB": "2026-11-05",
+      "XAGUSD": "2026-11-05",
+      "XAUUSD": "2026-11-05",
+      "^GSPC": "2026-11-05",
+      "^VIX": "2026-11-05"
+    },
+    "meaning": "Phase24 activation watermark; do not treat existing rows as new or as untouched forecast origins."
+  },
+  "forbidden": [
+    "Phase21 SQLite open for write",
+    "model tuning/feature search",
+    "automatic backfilled forecasts",
+    "future-target read during forecast",
+    "verified PIT or trading claim",
+    "commit forecast on the frozen baseline rows"
+  ],
+  "frozen_at_utc": "2026-11-08T13:42:44Z",
+  "maturity_policy": {
+    "availability_guard": "each target row pipeline ingested_at must be strictly later than forecast_clock_utc; mutable pipeline time remains unverified evidence",
+    "classification": "FORWARD_EXPLORATORY_UNVERIFIED; never independent validation",
+    "later_observations": "exactly h actual native rows strictly after origin under same identity; no date fill",
+    "xagusd": "QUARANTINED_ANOMALY until the previously documented 2026-01-29 unresolved event receives source provenance; preserve source rows; no correction/smoothing"
+  },
+  "model": {
+    "decay": 0.94,
+    "forecast": "h * EWMA variance state",
+    "horizons_native_observations": [
+      1,
+      5,
+      20
+    ],
+    "initialization": "first finite native close-to-close squared log return; recursively update through latest origin",
+    "model_id": "ewma_fixed_0.94",
+    "model_version": "1.0.0",
+    "target": "sum of next h squared close-to-close log returns on same identity sequence",
+    "target_units": "cumulative_squared_log_return; unannualized",
+    "variance_floor": 1e-12
+  },
+  "origin_policy": {
+    "allowed_real_classification": "PROSPECTIVE_UNVERIFIED_CLOCK only",
+    "commit_guard": [
+      "origin date strictly after frozen baseline date",
+      "latest row pipeline ingested_at strictly after protocol freeze",
+      "origin date is not earlier than local Asia/Bangkok calendar date at commit under assumed after-complete-bar convention",
+      "forecast read and ledger commit occur after source read"
+    ],
+    "on_time_clock": "UNVERIFIED; ON_TIME_PROSPECTIVE is forbidden without independent clock evidence",
+    "stale_or_delayed": "refuse commitment; report DELAYED_ORIGIN or PENDING_DATA, never backfill"
+  },
+  "owner_authorization": "owner-provided academic warehouse authorization; not independently vendor-authenticated",
+  "phase21_preservation": {
+    "chain_head_sha256": "289edc7321db52a1bea2c53cfc97596ab27bc807f21d07ee82e70218547cfa63",
+    "file_sha256": "657f679a5f9380b6643669a954674d9cc6937deb0a1e22585953b124cd509d72",
+    "forecast_count": 3,
+    "record_count": 6,
+    "statuses": {
+      "PENDING": 3
+    }
+  },
+  "protocol_id": "quant_phase24_multi_asset_ewma_forward_v1",
+  "protocol_sha256": "cb947a61f8d37c347e92721ddb12fd62a80301417e87943e3a5ba94004a72351",
+  "schema_version": "1.0.0",
+  "source": {
+    "empirical_rows_from_other_sources": false,
+    "only": "PostgreSQL public.market_prices",
+    "transaction": "REPEATABLE READ, READ ONLY"
+  },
+  "status": "FROZEN_BEFORE_PHASE24_FORECASTS"
+}

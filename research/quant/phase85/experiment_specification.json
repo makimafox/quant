@@ -1,0 +1,65 @@
+{
+  "ablation_arms": [
+    "market_only",
+    "macro_only",
+    "cot_only",
+    "crossasset_only",
+    "market_macro",
+    "market_cot",
+    "market_crossasset",
+    "full_library",
+    "development_selected"
+  ],
+  "empirical_status": "Not executed: structured operation authorization and Phase82/83 target/model gates remain ineligible.",
+  "evaluation": {
+    "ablation_origin_match": "Require identical target artifact SHA-256 and prediction-origin signature (partition, fold, row position, cutoff, target interval, realization, label availability, and realized target) across all compared arms.",
+    "comparison_rule": "Matched origins and identical split, target, model, and preprocessing design per ablation arm.",
+    "feature_selection": "Run one-feature empirical arms under the frozen design; revalidate runner artifact/evidence hashes and common target/origin signatures; recompute the primary price_MAE from VALIDATION prediction rows; return a tagged validation-only record that the planner reopens and revalidates before use. Never read FINAL_TEST metrics for selection.",
+    "method": "Chronological rolling-origin; use existing benchmark runner and split functions.",
+    "preprocessing": "Fit separately on each training partition only.",
+    "primary_ranking_metric": "price_mae",
+    "purge_embargo": "At least horizon h rows, plus label-availability/target interval overlap checks.",
+    "secondary_metrics": [
+      "price_rmse",
+      "return_mae",
+      "return_rmse",
+      "directional_accuracy",
+      "baseline_relative_improvement",
+      "fold_stability"
+    ]
+  },
+  "experiment_id": "xauusd_exploratory_price_forecast_phase85",
+  "feature_families": [
+    "market",
+    "macro",
+    "cot",
+    "crossasset"
+  ],
+  "iteration_budget": {
+    "horizons": 3,
+    "max_iterations": 3,
+    "max_new_candidates_per_iteration": 3,
+    "primary_tasks": 1
+  },
+  "models": [
+    "last_close_zero_return",
+    "training_mean",
+    "ridge",
+    "elastic_net",
+    "random_forest",
+    "lightgbm"
+  ],
+  "phase": 85,
+  "primary_task": {
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "prediction_cutoff": "After completion of observation t.",
+    "price_reconstruction": "forecast_price(t,h) = C[t] * exp(forecast_return(t,h))",
+    "target": "forward_log_return(t,h) = log(C[t+h] / C[t])"
+  },
+  "schema_version": 1,
+  "status": "FROZEN_SOFTWARE_PROTOCOL_EMPIRICAL_EXECUTION_BLOCKED"
+}

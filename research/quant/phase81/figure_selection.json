@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.0",
+  "curation_date_utc": "2026-11-13",
+  "purpose": "Select only figures that materially support the Phase 81 descriptive research narrative. Existing exports are curated; no empirical plot was regenerated.",
+  "selected_figures": [
+    {
+      "figure_id": "directional_balance_descriptive_v3",
+      "source_phase": 80,
+      "source_snapshot": "787:787:",
+      "dataset_scope": "Market prices; five instrument series (XAUUSD, XAGUSD, ^GSPC, ^VIX, DX-Y.NYB).",
+      "sample_size": "12,706 market rows across five instruments; snapshot 787:787:.",
+      "interpretation": "Descriptive comparison of directional balance and path efficiency, lag-one association, chronological split sensitivity, and coverage.",
+      "caption_guidance": "Descriptive comparison of directional balance and path efficiency, lag-one association, chronological split sensitivity, and coverage. No target or model was used; not predictive evidence.",
+      "source_artifacts": {
+        "research/quant/phase80/descriptive_results_v3.json": "c79b2e239b236b43b50d21b4f032fab9aa73d1c50aedb3f311420dd039cb249f",
+        "research/quant/phase77/raw_cohort_manifest.json": "dd79556f3f8091ee331b3eaceeb56568812b8a138c9a31b9c02ed8d2e4fb9468",
+        "research/quant/phase80/analyze_directional_balance.py": "f72c520ca36b8946363d64969428373a25f3aac752a85d5b913ca4783c24af24"
+      },
+      "outputs": {
+        "reports/figures/phase80/2026-11-13_phase80_directional_balance_descriptive_v3.png": {
+          "sha256": "56b9eed774330b3c0eab84851b94e8432b1834e38aebec0332b98bb5f657720a",
+          "dpi": 300,
+          "verified_against_manifest": true
+        },
+        "reports/figures/phase80/2026-11-13_phase80_directional_balance_descriptive_v3.svg": {
+          "sha256": "d78f481e33303f8049cc0ea39d8f406036e25159b4a5f79a8219ab9a25aa9e40",
+          "dpi": null,
+          "verified_against_manifest": true
+        },
+        "reports/figures/phase80/2026-11-13_phase80_directional_balance_descriptive_v3.pdf": {
+          "sha256": "1c7b1cbe4d61435ff7bc3a6cd1dd1fa3cbde56ce22e85a3efefade16b4d73f65",
+          "dpi": null,
+          "verified_against_manifest": true
+        }
+      },
+      "visual_review": "Readable at full PNG resolution; axes, instrument labels, cohort/snapshot annotation, and uncertainty explanation are visible.",
+      "selection_reason": "Directly supports the Phase 80 central descriptive findings; latest relevant empirical synthesis and already has PNG/SVG/PDF exports.",
+      "evidence_classifications": [
+        "DIRECT_EMPIRICAL_OBSERVATION"
+      ]
+    },
+    {
+      "figure_id": "market_market_return_comovement_v3",
+      "source_phase": 80,
+      "source_snapshot": "787:787:",
+      "dataset_scope": "Market prices; five instrument series (XAUUSD, XAGUSD, ^GSPC, ^VIX, DX-Y.NYB).",
+      "sample_size": "1,989 exact shared date endpoints; pairwise counts are 1,989 for XAGUSD/XAUUSD and 1,988 for ^GSPC/^VIX (other displayed pairs n=1,988). Snapshot 787:787:.",
+      "interpretation": "Same-date market return association with dependence-aware block-bootstrap sensitivity intervals.",
+      "caption_guidance": "Same-date market return association with dependence-aware block-bootstrap sensitivity intervals. Pairwise sample size differs by pair (XAGUSD/XAUUSD n=1,989; ^GSPC/^VIX n=1,988). No target or model was used; not predictive evidence.",
+      "source_artifacts": {
+        "research/quant/phase80/descriptive_results_v3.json": "c79b2e239b236b43b50d21b4f032fab9aa73d1c50aedb3f311420dd039cb249f",
+        "research/quant/phase77/raw_cohort_manifest.json": "dd79556f3f8091ee331b3eaceeb56568812b8a138c9a31b9c02ed8d2e4fb9468",
+        "research/quant/phase80/analyze_directional_balance.py": "f72c520ca36b8946363d64969428373a25f3aac752a85d5b913ca4783c24af24"
+      },
+      "outputs": {
+        "reports/figures/phase80/2026-11-13_phase80_market_market_return_comovement_v3.png": {
+          "sha256": "1cacd9fe7310bbb2ec36003b9315f8667f38e80d639d6623bc21640a47641da7",
+          "dpi": 300,
+          "verified_against_manifest": true
+        },
+        "reports/figures/phase80/2026-11-13_phase80_market_market_return_comovement_v3.svg": {
+          "sha256": "1a805ab21b00786c932d58d47dec467808eeb522da0e67d70ebbebe1f58592fb",
+          "dpi": null,
+          "verified_against_manifest": true
+        },
+        "reports/figures/phase80/2026-11-13_phase80_market_market_return_comovement_v3.pdf": {
+          "sha256": "f0ff9fa077fe4aeccef3cd7ce75942be47b8519ebd86c3b38b03b2bff0b2a67d",
+          "dpi": null,
+          "verified_against_manifest": true
+        }
+      },
+      "visual_review": "Readable at full PNG resolution; axes, instrument labels, cohort/snapshot annotation, and uncertainty explanation are visible.",
+      "selection_reason": "Directly supports the Phase 80 central descriptive findings; latest relevant empirical synthesis and already has PNG/SVG/PDF exports.",
+      "evidence_classifications": [
+        "DIRECT_EMPIRICAL_OBSERVATION",
+        "STATISTICAL_INFERENCE"
+      ]
+    },
+    {
+      "figure_id": "phase76_overlap_vs_nonoverlap_acf",
+      "source_phase": 76,
+      "source_snapshot": "783:783:",
+      "dataset_scope": "Market realized_volatility_20 within 5 instruments",
+      "sample_size": {
+        "instrument_results": 5,
+        "offsets_per_instrument": 21,
+        "overlap_pair_count_lag1": [
+          2492,
+          2561
+        ],
+        "overlap_pair_count_lag21": [
+          2472,
+          2541
+        ],
+        "disjoint_offset_pair_count_range": [
+          117,
+          121
+        ]
+      },
+      "interpretation": "Lag-1 persistence is very high; offset-selected windows with no shared close rows retain association. The lag-21 full-sequence estimate is shown at the matching elapsed source-row distance.",
+      "caption_guidance": "Lag-1 persistence is very high; offset-selected windows with no shared close rows retain association. The lag-21 full-sequence estimate is shown at the matching elapsed source-row distance. Offset samples have about 21 times lower coverage and differing alignment; disjoint source windows are not asserted independent. The whisker is a block-length envelope, not one fixed interval. The MA(20) reference applies only to the IID equal-weight rolling-mean case.",
+      "source_artifacts": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/quant/phase76/overlap_analysis.json": "3b4a5314f22cd584c4bfaf3891a8a77b1dc3f36a2c3230dc196c0e32481db98f",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "outputs": {
+        "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v10.png": {
+          "sha256": "1d821f19f94ce5428cd2eceedbd909ccdc4f9b4900c165e9541e8302498ea02f",
+          "dpi": 300,
+          "verified_against_manifest": true
+        },
+        "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v10.svg": {
+          "sha256": "9178a8f336b9e30931dbe71790f00f052ff488d11c99137052afc34e7c340950",
+          "dpi": null,
+          "verified_against_manifest": true
+        },
+        "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v10.pdf": {
+          "sha256": "16cebdaf0fc9a213f0ea0d3536eeeca158b36f7b6ff98975c818fa72951970d3",
+          "dpi": null,
+          "verified_against_manifest": true
+        }
+      },
+      "selection_reason": "Supports the manuscript explanation that persistence in rolling features combines raw temporal dependence with overlap construction.",
+      "provenance_note": "This is an archived Phase 76/77 analysis and must be reported under its own snapshot; it must not be numerically combined with Phase 80.",
+      "evidence_classifications": [
+        "DIRECT_EMPIRICAL_OBSERVATION",
+        "STATISTICAL_INFERENCE"
+      ]
+    },
+    {
+      "figure_id": "phase76_dependence_uncertainty",
+      "source_phase": 76,
+      "source_snapshot": "783:783:",
+      "dataset_scope": "Selected within-instrument/series lag-1 ACFs",
+      "sample_size": 27,
+      "interpretation": "Bootstrap intervals vary with block length, making dependence assumptions consequential.",
+      "caption_guidance": "Bootstrap intervals vary with block length, making dependence assumptions consequential. Intervals rely on local-stationarity/mixing approximations, do not remove rolling overlap, and are not significance tests.",
+      "source_artifacts": {
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "research/quant/phase76/dependence_validation.json": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+      },
+      "outputs": {
+        "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v9.png": {
+          "sha256": "958c4ee2af8a12fa6c22b567caf016f9921d9328ec646e982d6ec05b71fb77b9",
+          "dpi": 300,
+          "verified_against_manifest": true
+        },
+        "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v9.svg": {
+          "sha256": "bce5db2dab12be4e62521379dfcb305d1cd838cf8ad0beeca86387752588dc55",
+          "dpi": null,
+          "verified_against_manifest": true
+        },
+        "reports/figures/phase76/2026-11-13_phase76_dependence_uncertainty_v9.pdf": {
+          "sha256": "ea08ebf853b8f9989c2d220b0e15af893d94296016155aff18d4a0f2d8a0487a",
+          "dpi": null,
+          "verified_against_manifest": true
+        }
+      },
+      "selection_reason": "Supports the manuscript explanation that uncertainty depends on block-length assumptions.",
+      "provenance_note": "This is an archived Phase 76/77 analysis and must be reported under its own snapshot; it must not be numerically combined with Phase 80.",
+      "evidence_classifications": [
+        "STATISTICAL_INFERENCE"
+      ]
+    },
+    {
+      "figure_id": "phase77_raw_vs_feature_persistence",
+      "source_phase": 77,
+      "source_snapshot": "787:787:",
+      "dataset_scope": "public.market_prices; five daily instruments; snapshot 787:787: unless snapshot comparison shown",
+      "sample_size": 12706,
+      "interpretation": "Rolling-feature ACF exceeds or differs from raw-input ACF in many comparisons; means are display summaries only.",
+      "caption_guidance": "Rolling-feature ACF exceeds or differs from raw-input ACF in many comparisons; means are display summaries only. Descriptive historical evidence only.; No predictive or point-in-time claim.; Underlying raw observations are not persisted; hashes and source snapshot identify the analyzed cohort.",
+      "source_artifacts": {
+        "research/quant/phase77/raw_dependence_analysis.json": "848abe45cbe42eebf21c8fac85808f778eb8557dab1715d8725212106b6d8f2f",
+        "research/quant/phase77/raw_feature_relationships.json": "df6d683263c03a824c0866393e93b4893f60f89db21a01406303ee5bdbbff0d4",
+        "research/quant/phase77/generate_figures.py": "a225bb8c77b495c35b6a96222a930b8dcc433d81d58c6c7d3074f20bda7d7277"
+      },
+      "outputs": {
+        "reports/figures/phase77/2026-11-13_phase77_raw_vs_feature_persistence_v7.png": {
+          "sha256": "c813c8dc3a5a0a1de0de2ab03482cb53edf0c76359c9c5cd66610a3a1f038b23",
+          "dpi": 300,
+          "verified_against_manifest": true
+        },
+        "reports/figures/phase77/2026-11-13_phase77_raw_vs_feature_persistence_v7.svg": {
+          "sha256": "253e259418da178fcef575b02385a547286a557cbc1c985636fd51997d3be463",
+          "dpi": null,
+          "verified_against_manifest": true
+        },
+        "reports/figures/phase77/2026-11-13_phase77_raw_vs_feature_persistence_v7.pdf": {
+          "sha256": "6c5300ce706523b4c72c3eb28f969895a6acade03a5e62b5a4975b27fbc52b74",
+          "dpi": null,
+          "verified_against_manifest": true
+        }
+      },
+      "selection_reason": "Directly compares raw-input and rolling-feature persistence; supports the nonredundancy/dependence discussion.",
+      "provenance_note": "This is an archived Phase 76/77 analysis and must be reported under its own snapshot; it must not be numerically combined with Phase 80.",
+      "evidence_classifications": [
+        "DIRECT_EMPIRICAL_OBSERVATION"
+      ]
+    },
+    {
+      "figure_id": "phase77_chronological_stability",
+      "source_phase": 77,
+      "source_snapshot": "787:787:",
+      "dataset_scope": "public.market_prices; five daily instruments; snapshot 787:787: unless snapshot comparison shown",
+      "sample_size": 12706,
+      "interpretation": "Chronological halves and block-length sensitivity show descriptive variation; intervals are not guaranteed under nonstationarity.",
+      "caption_guidance": "Chronological halves and block-length sensitivity show descriptive variation; intervals are not guaranteed under nonstationarity. Descriptive historical evidence only.; No predictive or point-in-time claim.; Underlying raw observations are not persisted; hashes and source snapshot identify the analyzed cohort.",
+      "source_artifacts": {
+        "research/quant/phase77/raw_dependence_analysis.json": "848abe45cbe42eebf21c8fac85808f778eb8557dab1715d8725212106b6d8f2f",
+        "research/quant/phase77/raw_feature_relationships.json": "df6d683263c03a824c0866393e93b4893f60f89db21a01406303ee5bdbbff0d4",
+        "research/quant/phase77/statistical_uncertainty.json": "ca031ec719e6c08b8277b011efe090b0f852543b17ec4836944000b6bf45c617",
+        "research/quant/phase77/generate_figures.py": "a225bb8c77b495c35b6a96222a930b8dcc433d81d58c6c7d3074f20bda7d7277"
+      },
+      "outputs": {
+        "reports/figures/phase77/2026-11-13_phase77_chronological_stability_v7.png": {
+          "sha256": "f66e9e48c411b51ea4c5b53ce5ab8689c0babfb612f4263223e34563a36393bc",
+          "dpi": 300,
+          "verified_against_manifest": true
+        },
+        "reports/figures/phase77/2026-11-13_phase77_chronological_stability_v7.svg": {
+          "sha256": "d189c4bcb5629ec6b0ad56af4be2c74f007efb391bfa9519182ddb7af0e3bf85",
+          "dpi": null,
+          "verified_against_manifest": true
+        },
+        "reports/figures/phase77/2026-11-13_phase77_chronological_stability_v7.pdf": {
+          "sha256": "e3b76a26a5854e5b3cb931229e0398e24ad9add153a3e96a2a76d2d59c254d00",
+          "dpi": null,
+          "verified_against_manifest": true
+        }
+      },
+      "selection_reason": "Supports chronological stability and sampling-uncertainty discussion.",
+      "provenance_note": "This is an archived Phase 76/77 analysis and must be reported under its own snapshot; it must not be numerically combined with Phase 80.",
+      "evidence_classifications": [
+        "DIRECT_EMPIRICAL_OBSERVATION",
+        "STATISTICAL_INFERENCE"
+      ]
+    }
+  ],
+  "excluded_material": [
+    {
+      "phase": 72,
+      "reason": "Protocol/software architecture diagram; not empirical information and unnecessary in the main scientific figure set."
+    },
+    {
+      "phase": 73,
+      "reason": "Eligibility/PIT and rights coverage protocol figures do not show empirical feature findings."
+    },
+    {
+      "phase": 74,
+      "reason": "Source provenance/rights protocol figures are governance evidence, not empirical results."
+    },
+    {
+      "phase": 75,
+      "reason": "Early outputs are superseded by corrected analyses; temporal-dependence figure manifest explicitly records supersession and row-conditioning concerns."
+    },
+    {
+      "phase": 76,
+      "reason": "Superseded revisions excluded; only final manifest revisions with superseded_by=null were reviewed for selected candidates."
+    },
+    {
+      "phase": 77,
+      "reason": "Protocol-only overlap diagram and summary poster omitted because the selected empirical figures provide more direct evidence."
+    },
+    {
+      "phase": 78,
+      "reason": "Eligibility and experiment specification figures are protocol-only; no authorized empirical target/model experiment completed."
+    },
+    {
+      "phase": 79,
+      "reason": "Synthetic software sanity-check figure explicitly labeled SYNTHETIC_SOFTWARE_TEST; excluded from empirical paper figures to prevent confusion with market results."
+    }
+  ],
+  "verification_summary": {
+    "phase80_manifest_source_hashes_verified": true,
+    "selected_figure_source_hashes_verified": true,
+    "selected_figure_output_hashes_verified": true,
+    "visual_inspection_performed": [
+      "reports/figures/phase80/2026-11-13_phase80_directional_balance_descriptive_v3.png",
+      "reports/figures/phase80/2026-11-13_phase80_market_market_return_comovement_v3.png",
+      "reports/figures/phase76/2026-11-13_phase76_overlap_vs_nonoverlap_acf_v10.png",
+      "reports/figures/phase77/2026-11-13_phase77_raw_vs_feature_persistence_v7.png"
+    ],
+    "known_limitations": [
+      "Phase 76 uses feature-matrix snapshot 783 while Phases 77 and 80 use snapshot 787:787:; figures require explicit separate attribution.",
+      "Phase 76 uncertainty figure sample_size=27 refers to selected instrument/series lag-one estimates, not raw timestamp observations.",
+      "Phase 77 raw cohort rows are identified by hashes/manifest but frozen raw rows are unavailable for exact replay.",
+      "External redistribution rights for provider data remain unverified; figure exports must remain internal until permissions are confirmed."
+    ]
+  }
+}

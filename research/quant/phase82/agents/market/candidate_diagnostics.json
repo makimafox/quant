@@ -1,0 +1,106 @@
+{
+  "phase": 82,
+  "agent": "A_market_feature_engineer",
+  "generated_at_utc": "2026-11-13T10:29:43.678031+00:00",
+  "source": {
+    "database": "quant_warehouse",
+    "relation": "public.market_prices",
+    "snapshot_id": "787:787:",
+    "transaction_started_at_utc": "2026-11-13T10:29:43.553244+00:00",
+    "transaction_isolation": "repeatable read",
+    "transaction_read_only": true,
+    "row_count": 12706,
+    "content_sha256": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936",
+    "phase80_expected_sha256": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936"
+  },
+  "classification": "DESCRIPTIVE_ENGINEERING_ONLY; no PIT availability claim; predictive_eligible=false",
+  "candidate_quality": {
+    "volatility_scaled_momentum_5_20": {
+      "finite_count": 12606,
+      "missing_count": 100,
+      "missing_fraction": 0.007870297497245396,
+      "finite_min": -1.7724145773131197,
+      "finite_max": 1.8072262351658275
+    },
+    "range_expansion_log_5v20": {
+      "finite_count": 12586,
+      "missing_count": 120,
+      "missing_fraction": 0.009444356996694474,
+      "finite_min": -1.128546602928797,
+      "finite_max": 1.805297205925866
+    },
+    "trend_volatility_interaction_20": {
+      "finite_count": 12406,
+      "missing_count": 300,
+      "missing_fraction": 0.023610892491736188,
+      "finite_min": -1.8637456733438749,
+      "finite_max": 1.591783674272728
+    }
+  },
+  "same_snapshot_redundancy_screen": {
+    "volatility_scaled_momentum_5_20": {
+      "price_path_efficiency_20": {
+        "n": 12606,
+        "pearson_r": 0.13698611138982175
+      },
+      "price_directional_balance_20": {
+        "n": 12606,
+        "pearson_r": 0.3785437628265978
+      },
+      "realized_volatility_20": {
+        "n": 12606,
+        "pearson_r": -0.0394906364247738
+      },
+      "range_volatility_level_20": {
+        "n": 12606,
+        "pearson_r": -0.0417846459670422
+      }
+    },
+    "range_expansion_log_5v20": {
+      "price_path_efficiency_20": {
+        "n": 12586,
+        "pearson_r": 0.09600942082302258
+      },
+      "price_directional_balance_20": {
+        "n": 12586,
+        "pearson_r": 0.04902365827062861
+      },
+      "realized_volatility_20": {
+        "n": 12586,
+        "pearson_r": 0.010645019580494425
+      },
+      "range_volatility_level_20": {
+        "n": 12586,
+        "pearson_r": -0.001652484912211927
+      }
+    },
+    "trend_volatility_interaction_20": {
+      "price_path_efficiency_20": {
+        "n": 12406,
+        "pearson_r": -0.20174541117632633
+      },
+      "price_directional_balance_20": {
+        "n": 12406,
+        "pearson_r": -0.9455228429202577
+      },
+      "realized_volatility_20": {
+        "n": 12406,
+        "pearson_r": 0.2678038607094489
+      },
+      "range_volatility_level_20": {
+        "n": 12406,
+        "pearson_r": 0.2891579210481413
+      }
+    }
+  },
+  "candidate_matrix": {
+    "path": "market_candidate_matrix.csv",
+    "rows": 12706,
+    "sha256": "af840bcf67c264c64c72b96a0942466a7575f18f8090c27f2981edd63d6fba7f"
+  },
+  "limitations": [
+    "trade_date does not authenticate completed-bar or first-availability time",
+    "correlations are descriptive and not predictive or causal evidence",
+    "no model fit, target construction, or target join was performed"
+  ]
+}

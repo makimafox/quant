@@ -1,0 +1,95 @@
+{
+  "phase": 80,
+  "generated_at_utc": "2026-11-13T09:49:34.296882+00:00",
+  "database": "quant_warehouse",
+  "snapshot_id": "787:787:",
+  "transaction_started_at_utc": "2026-11-13T09:31:21.937264+00:00",
+  "transaction_read_only": true,
+  "isolation": "REPEATABLE READ READ ONLY",
+  "catalog_scope": {
+    "schemas": [
+      "public"
+    ],
+    "research_relation_count": 5,
+    "relations": [
+      "public.cot_positioning",
+      "public.macro_indicators",
+      "public.market_prices",
+      "public.quant_daily_features",
+      "public.view_gold_eda_daily"
+    ]
+  },
+  "cohort_integrity": "all five relations enumerated and hashed within one Phase80 read-only transaction; worker/domain analyses separately verified the same 787:787: snapshot id and their table content hashes",
+  "relation_manifests": {
+    "public.cot_positioning": "315751a3db54bb5f4e0dca31d661cdf6ed9e87bc34a15f4436d0b588edd6fad5",
+    "public.macro_indicators": "4e93ddb89fb862ef61cf218ab98c39b8ab744c879e94e2d24e066e5d5484a4f9",
+    "public.market_prices": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936",
+    "public.quant_daily_features": "eee407091452311e62d5f35fc5ec6643e5723a303f58df395c180a83c7490a28",
+    "public.view_gold_eda_daily": "8cfe670780df301e003f009742d392d76c1175abe0d9caf16bd5996ab86520c9"
+  },
+  "relation_row_counts": {
+    "public.cot_positioning": 522,
+    "public.macro_indicators": 6380,
+    "public.market_prices": 12706,
+    "public.quant_daily_features": 2068,
+    "public.view_gold_eda_daily": 2068
+  },
+  "market_phase77_cohort": {
+    "snapshot_id": "787:787:",
+    "row_count": 12706,
+    "registered_market_fingerprint_sha256": "fa84bb9e1c77d22d0e0048f1cfc9e9c126df25f5e2e44c3a385a81186851089c",
+    "matches_phase77_manifest": true
+  },
+  "source_rows_persisted": false,
+  "external_downloads": false,
+  "ingestion_triggered": false,
+  "older_snapshot_policy": "No joins to the 783:783: frozen matrices. The current 787:787: cohort is separately identified; derivatives were inventoried but not joined to raw market rows.",
+  "query_ordering_keys": {
+    "cot_positioning": [
+      "commodity",
+      "market_name",
+      "report_date"
+    ],
+    "macro_indicators": [
+      "series_id",
+      "obs_date"
+    ],
+    "market_prices": [
+      "symbol",
+      "trade_date"
+    ],
+    "quant_daily_features": [
+      "trade_date"
+    ],
+    "view_gold_eda_daily": [
+      "trade_date"
+    ]
+  },
+  "query_definition": "For each public research relation, SELECT all catalog columns ORDER BY its declared natural row key; see research/quant/phase80/inventory_warehouse.py.",
+  "evidence_sha256": {
+    "research/quant/phase80/inventory_warehouse.py": "9abfd536f273cfe6983420158940974c8b128001e9280b395125dae210f65080",
+    "research/quant/phase80/analyze_directional_balance.py": "f72c520ca36b8946363d64969428373a25f3aac752a85d5b913ca4783c24af24",
+    "research/quant/phase80/build_coverage_artifacts.py": "a95386fc752276a9b8cf01c8500617c6b207e8b11cea610a57ed9cd76d73c301",
+    "research/quant/phase80/warehouse_inventory.json": "03ff74fdaa5d4aab41eefc9d6ea2bcd9fd8aab70e9023d060e41a9d65522ba2d",
+    "research/quant/phase80/worker_market.json": "e31da144548675a9028600903f07aa37e8bf624b64476fc6714e6aa42316e9c0",
+    "research/quant/phase80/worker_macro_cot.json": "3d74292198b72b92b1faec6553ece819a4a6c98685c4b2ac928c2ef713bce461",
+    "research/quant/phase80/worker_integration.json": "891103b33ca64701da4e9b82ad366c7488b7cc7aa9d2a5f63f8b57d76b6e0a03",
+    "research/quant/phase80/descriptive_results.json": "c79b2e239b236b43b50d21b4f032fab9aa73d1c50aedb3f311420dd039cb249f",
+    "research/quant/phase80/descriptive_results_v3.json": "c79b2e239b236b43b50d21b4f032fab9aa73d1c50aedb3f311420dd039cb249f",
+    "research/quant/phase80/submission_report.md": "cb5160b79424713767049b5d199fd6c544d8ad73df9e22ce545b32188d325e05",
+    "research/quant/phase80/macro_cot_extended_analysis.json": "c1bc1774870d8fc2f4aee4de695c5eb0cd62362ce3745702717909d0cd57eb12",
+    "research/quant/phase80/analyze_macro_cot_sensitivity.py": "b930d29aeefea0fc452894e0b5bec97d0f994bfd99e52b69ad5c30b3f295d52a",
+    "reports/figures/phase80/figure_manifest_v3.json": "2f0db32aa39dd49597b2949034a53f4bf38a22f7ab8ad90053ca69284fc9525c",
+    "research/quant/phase77/raw_cohort_manifest.json": "dd79556f3f8091ee331b3eaceeb56568812b8a138c9a31b9c02ed8d2e4fb9468",
+    "research/governance/phase74/source_rights_matrix.json": "20c2a290efc1eff27c326d1671cf3f68db6801405137f4cb55931167d214eb57",
+    "research/methodology/phase74/operation_eligibility.json": "59811f0f7cd9b2f7e92f153d17870d677a37ad8a17df5005e17d11299bb6345d",
+    "research/quant/phase78/dataset_eligibility.json": "82fa6c015bfca73c033b33ec188a0be55c41616a93671001b80d9a7fe8955d8f",
+    "research/quant/phase79/software_verification.json": "64591cd0af3094f7d1f12e7c21dc7f0c3d535a9519ae975420123072643f4603"
+  },
+  "final_independent_audit": {
+    "path": "research/quant/phase80/worker_final_audit.json",
+    "sha256": "4de65314ba8fd70d6938950f66f45f3cc1d3e1066be994f3d172b3806a0a019c",
+    "verdict": "PASS_WITH_LIMITATIONS",
+    "audited_at_utc": "2026-11-13T09:47:25.639840+00:00"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "dataset_id": "public.market_prices",
+  "execution_default": "dry_run",
+  "experiment_id": "phase72-default-eligibility-inspection",
+  "feature_ids": [
+    "candle_body_range_fraction",
+    "close_location_value",
+    "log_range_autocorrelation_1_20",
+    "open_to_prior_close_log_change",
+    "price_directional_balance_20",
+    "price_path_efficiency_20",
+    "realized_volatility_20"
+  ],
+  "instrument_id": "XAUUSD",
+  "limitations": [
+    "Current source availability and predictive-use authorization are unverified.",
+    "No empirical target or model operation is authorized by this specification."
+  ],
+  "model": {
+    "adapter_id": "training_mean",
+    "config": {}
+  },
+  "phase": 72,
+  "preprocessing": {
+    "fit_scope": "each training fold only",
+    "imputation": "median",
+    "scale": true
+  },
+  "research_use": {
+    "empirical_models_fit": false,
+    "empirical_targets_constructed": false,
+    "mode": "dry_run",
+    "test_exposure_status": "UNKNOWN"
+  },
+  "schema_version": 1,
+  "source_snapshot_dir": "research/features/matrices/2026-11-13_snapshot_783",
+  "source_snapshot_id": "783:783:",
+  "split": {
+    "embargo_observations": 0,
+    "min_train_size": 60,
+    "n_splits": 3,
+    "policy": "EXPANDING_WALK_FORWARD",
+    "test_exposure_status": "UNKNOWN",
+    "test_size": 500
+  },
+  "status": "PIPELINE_IMPLEMENTED",
+  "target": {
+    "horizon_rows": 1,
+    "protocol_id": "market_forward_log_return",
+    "status": "CANDIDATE_ONLY_NOT_CONSTRUCTED",
+    "target_column": "target",
+    "target_type": "continuous"
+  },
+  "temporal_columns": {
+    "feature_available_at": "available_at",
+    "label_available_at": "label_available_at",
+    "observation_time": "observation_timestamp",
+    "prediction_cutoff": "prediction_cutoff",
+    "target_interval_start": "target_interval_start",
+    "target_realization": "target_realization_time"
+  }
+}

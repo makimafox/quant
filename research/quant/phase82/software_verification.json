@@ -1,0 +1,84 @@
+{
+  "phase": 82,
+  "classification": "SOFTWARE_VERIFICATION_ONLY; synthetic fixtures and existing unit-test fixtures",
+  "generated_at_utc": "2026-11-13T10:38:09.695127+00:00",
+  "command": "PYTHONPATH=. .venv/bin/pytest -q tests/eda/test_phase82_price_targets.py tests/eda/test_phase82_reproducibility.py tests/eda/test_market_dynamics.py tests/eda/test_macro_dynamics.py tests/eda/test_macro_cot_features.py tests/eda/test_cot_dynamics.py tests/eda/test_feature_matrix_builder.py tests/eda/test_feature_matrix_contracts.py tests/eda/test_phase72_temporal_runner.py tests/eda/test_phase72_model_adapters.py tests/eda/test_phase79_feature_pipeline.py tests/eda/test_phase79_models.py tests/eda/test_phase79_audit.py",
+  "result": {
+    "passed": 102,
+    "failed": 0,
+    "status": "PASS"
+  },
+  "coverage": {
+    "feature_formulas_and_history": {
+      "status": "PASS",
+      "evidence": [
+        "tests/eda/test_phase82_price_targets.py",
+        "tests/eda/test_market_dynamics.py",
+        "tests/eda/test_macro_dynamics.py",
+        "tests/eda/test_macro_cot_features.py",
+        "tests/eda/test_cot_dynamics.py"
+      ]
+    },
+    "cross_dataset_alignment_and_schema": {
+      "status": "PASS",
+      "evidence": [
+        "tests/eda/test_feature_matrix_builder.py",
+        "tests/eda/test_feature_matrix_contracts.py"
+      ]
+    },
+    "target_formula_reconstruction_and_required_history": {
+      "status": "PASS",
+      "evidence": "Phase82 helpers verified on synthetic data only; formula ln(C[t+h]/C[t]) and inverse reconstruction C[t]*exp(y_hat)."
+    },
+    "temporal_leakage_and_cutoffs": {
+      "status": "PASS",
+      "evidence": "tests/eda/test_phase79_feature_pipeline.py; tests/eda/test_phase72_temporal_runner.py"
+    },
+    "train_only_preprocessing": {
+      "status": "PASS",
+      "evidence": "tests/eda/test_phase72_model_adapters.py; tests/eda/test_phase79_feature_pipeline.py"
+    },
+    "chronological_split_purge_embargo": {
+      "status": "PASS",
+      "evidence": "tests/eda/test_phase72_temporal_runner.py; tests/eda/test_phase79_feature_pipeline.py"
+    },
+    "model_metric_contracts": {
+      "status": "PASS",
+      "evidence": "Existing software fixtures cover Phase72/79 metric contracts; no empirical price metric was computed."
+    },
+    "feature_ablation_integrity": {
+      "status": "PASS",
+      "evidence": "tests/eda/test_phase79_audit.py and phase72 runner tests; synthetic-only checks."
+    },
+    "artifact_hash_verification": {
+      "status": "PASS",
+      "evidence": "tests/eda/test_phase82_reproducibility.py; production Phase82 manifest verification is recorded separately."
+    }
+  },
+  "empirical_execution": {
+    "status": "NOT_PERFORMED",
+    "targets_constructed": false,
+    "models_fit": false,
+    "scores_computed": false
+  },
+  "guarded_runner": {
+    "status": "PASS_BLOCKED_BEFORE_DATA_ACCESS",
+    "exit_code": 2,
+    "observations_loaded": false,
+    "target_constructed": false,
+    "model_fit": false,
+    "scoring_performed": false,
+    "evidence": "research/quant/phase82/agents/models/run_guarded_output.json"
+  },
+  "limitations": [
+    "The existing temporal and model tests verify reused software contracts, not predictive behavior or price-forecasting usefulness.",
+    "All price-target formula fixtures are synthetic; synthetic results are not market results."
+  ],
+  "reproducibility_manifest_verification": {
+    "status": "PASS",
+    "artifact_count": 47,
+    "failed_entries": 0,
+    "manifest": "research/quant/phase82/reproducibility_manifest.json",
+    "excluded_artifacts": "manifest self-reference and two final audit reports, documented in manifest exclusions"
+  }
+}

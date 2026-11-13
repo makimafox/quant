@@ -1,0 +1,34 @@
+{
+  "phase": 43,
+  "version": "source-neutral-mbp1-minute-adapter-v1",
+  "classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+  "status": "PRE-EXECUTION CONTRACT — NOT EXECUTED",
+  "scope": "Canonical decoded rows only; no provider file parsing, market data, network, database, or ledger access.",
+  "input_schema": ["ts_recv_ns", "sequence", "bid_px", "ask_px", "quote_state_updated"],
+  "upstream_requirements": [
+    "ts_recv_ns is already adjusted onto the reviewed common clock/grid.",
+    "Caller must explicitly pass true validated cross-feed clock alignment.",
+    "Caller must explicitly pass true GC and VX contract/session validations.",
+    "Caller must supply a positive maximum quote age in nanoseconds; no age default is inferred."
+  ],
+  "boundary_policy": "For each supplied exact one-minute boundary b, consume only rows with ts_recv_ns <= b, ordered by (ts_recv_ns, sequence), and sample the latest quote-state update. No post-boundary record is used.",
+  "quote_state_policy": "Only rows with quote_state_updated=true replace best bid/ask and reset quote age. Trade-only rows do not reset age, regardless of carried bid_px/ask_px values.",
+  "return_policy": "Log midpoint returns between adjacent minute boundary samples only. If either endpoint is invalid for either stream, that interval is dropped and never bridged. Keep only exact same-interval valid GC/VX returns.",
+  "feature_policy": "Require at least 95% valid paired intervals and call the existing intraday_cojump_feature with its fixed session MAD and 4x rule.",
+  "synthetic_demo": {
+    "seed": 4301,
+    "minute_return_intervals": 80,
+    "frozen_stale_gc_boundary_index": 25,
+    "expected_invalid_paired_interval_indices": [24, 25],
+    "expected_valid_paired_return_count": 78,
+    "expected_coverage": 0.975,
+    "synthetic_quote_age_limit_ns": 30000000000,
+    "exact_grid_return_invariant": "For every returned interval, GC/VX values match the generated log-midpoint return at the same interval index within absolute tolerance 1e-12 and relative tolerance 0.",
+    "quote_age_invariant": "At boundary 24, GC quote age remains 20 seconds despite a later trade-only row; boundary 25 is stale at 80 seconds. Trade-only rows do not update the quote timestamp.",
+    "replay_inputs": "Write all generated canonical GC/VX event rows and all minute boundaries as round-trip-safe CSV immediately after fixture generation and before adapter execution or acceptance checks.",
+    "artifact_manifest": "On success, SHA-256 and byte size are recorded for the frozen contract, demo script, adapter, co-jump feature, generated canonical event rows, minute boundaries, synthetic result, diagnostics, and runtime metadata.",
+    "execution_count": 1,
+    "intent": "Deterministic plumbing demonstration only; not source, timing, market, or predictive evidence."
+  },
+  "failure_policy": "Fail closed with the exact exception; no retry or parameter changes."
+}

@@ -1,0 +1,832 @@
+{
+  "phase": 84,
+  "agent": "A_market_feature_engineer",
+  "generated_at_utc": "2026-11-13T11:52:43.496877+00:00",
+  "source": {
+    "database": "quant_warehouse",
+    "relation": "public.market_prices",
+    "snapshot_id": "787:787:",
+    "transaction_read_only": true,
+    "transaction_isolation": "repeatable read",
+    "transaction_started_at_utc": "2026-11-13T11:52:42.895003+00:00",
+    "rows": 12706,
+    "symbols": [
+      "DX-Y.NYB",
+      "XAGUSD",
+      "XAUUSD",
+      "^GSPC",
+      "^VIX"
+    ],
+    "content_sha256": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936",
+    "expected_phase84_market_sha256": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936"
+  },
+  "classification": "DESCRIPTIVE_ENGINEERING_ONLY; no PIT claim; no predictive targets or model fitting",
+  "coverage": {
+    "log_return_1": {
+      "finite_count": 12701,
+      "missing_count": 5,
+      "missing_fraction": 0.0003935148748622698,
+      "min": -0.4424487591644146,
+      "max": 0.7682450294663026
+    },
+    "log_return_lag_1": {
+      "finite_count": 12696,
+      "missing_count": 10,
+      "missing_fraction": 0.0007870297497245396,
+      "min": -0.4424487591644146,
+      "max": 0.7682450294663026
+    },
+    "log_return_lag_5": {
+      "finite_count": 12676,
+      "missing_count": 30,
+      "missing_fraction": 0.0023610892491736186,
+      "min": -0.4424487591644146,
+      "max": 0.7682450294663026
+    },
+    "log_return_lag_20": {
+      "finite_count": 12601,
+      "missing_count": 105,
+      "missing_fraction": 0.008263812372107666,
+      "min": -0.4424487591644146,
+      "max": 0.7682450294663026
+    },
+    "momentum_5": {
+      "finite_count": 12681,
+      "missing_count": 25,
+      "missing_fraction": 0.001967574374311349,
+      "min": -0.6286539789685599,
+      "max": 0.9919664065872111
+    },
+    "momentum_20": {
+      "finite_count": 12606,
+      "missing_count": 100,
+      "missing_fraction": 0.007870297497245396,
+      "min": -0.8265931362126593,
+      "max": 1.799163770756306
+    },
+    "momentum_60": {
+      "finite_count": 12406,
+      "missing_count": 300,
+      "missing_fraction": 0.023610892491736188,
+      "min": -1.0983704912923007,
+      "max": 1.906312784784841
+    },
+    "realized_volatility_5": {
+      "finite_count": 12681,
+      "missing_count": 25,
+      "missing_fraction": 0.001967574374311349,
+      "min": 0.0013572324828011858,
+      "max": 0.8616495871368358
+    },
+    "realized_volatility_20": {
+      "finite_count": 12606,
+      "missing_count": 100,
+      "missing_fraction": 0.007870297497245396,
+      "min": 0.007682340788096276,
+      "max": 0.9685508636553362
+    },
+    "realized_volatility_60": {
+      "finite_count": 12406,
+      "missing_count": 300,
+      "missing_fraction": 0.023610892491736188,
+      "min": 0.015978510955843163,
+      "max": 1.1415383823643765
+    },
+    "volatility_regime_log_20_60": {
+      "finite_count": 12406,
+      "missing_count": 300,
+      "missing_fraction": 0.023610892491736188,
+      "min": -1.665193609703467,
+      "max": -0.014210950689716242
+    },
+    "price_path_efficiency_5": {
+      "finite_count": 12681,
+      "missing_count": 25,
+      "missing_fraction": 0.001967574374311349,
+      "min": 0.0,
+      "max": 1.0
+    },
+    "price_path_efficiency_20": {
+      "finite_count": 12606,
+      "missing_count": 100,
+      "missing_fraction": 0.007870297497245396,
+      "min": 0.0,
+      "max": 0.8959946755509209
+    },
+    "price_directional_balance_5": {
+      "finite_count": 12681,
+      "missing_count": 25,
+      "missing_fraction": 0.001967574374311349,
+      "min": -1.0,
+      "max": 1.0
+    },
+    "price_directional_balance_20": {
+      "finite_count": 12606,
+      "missing_count": 100,
+      "missing_fraction": 0.007870297497245396,
+      "min": -0.7,
+      "max": 0.8
+    },
+    "range_expansion_log_5v20": {
+      "finite_count": 12586,
+      "missing_count": 120,
+      "missing_fraction": 0.009444356996694474,
+      "min": -1.128546602928797,
+      "max": 1.805297205925866
+    },
+    "range_expansion_log_20v60": {
+      "finite_count": 12311,
+      "missing_count": 395,
+      "missing_fraction": 0.031087675114119313,
+      "min": -1.0378176547721978,
+      "max": 2.044165875298983
+    }
+  },
+  "coverage_by_symbol": {
+    "DX-Y.NYB": {
+      "log_return_1": {
+        "finite_count": 2513,
+        "missing_count": 1
+      },
+      "log_return_lag_1": {
+        "finite_count": 2512,
+        "missing_count": 2
+      },
+      "log_return_lag_5": {
+        "finite_count": 2508,
+        "missing_count": 6
+      },
+      "log_return_lag_20": {
+        "finite_count": 2493,
+        "missing_count": 21
+      },
+      "momentum_5": {
+        "finite_count": 2509,
+        "missing_count": 5
+      },
+      "momentum_20": {
+        "finite_count": 2494,
+        "missing_count": 20
+      },
+      "momentum_60": {
+        "finite_count": 2454,
+        "missing_count": 60
+      },
+      "realized_volatility_5": {
+        "finite_count": 2509,
+        "missing_count": 5
+      },
+      "realized_volatility_20": {
+        "finite_count": 2494,
+        "missing_count": 20
+      },
+      "realized_volatility_60": {
+        "finite_count": 2454,
+        "missing_count": 60
+      },
+      "volatility_regime_log_20_60": {
+        "finite_count": 2454,
+        "missing_count": 60
+      },
+      "price_path_efficiency_5": {
+        "finite_count": 2509,
+        "missing_count": 5
+      },
+      "price_path_efficiency_20": {
+        "finite_count": 2494,
+        "missing_count": 20
+      },
+      "price_directional_balance_5": {
+        "finite_count": 2509,
+        "missing_count": 5
+      },
+      "price_directional_balance_20": {
+        "finite_count": 2494,
+        "missing_count": 20
+      },
+      "range_expansion_log_5v20": {
+        "finite_count": 2490,
+        "missing_count": 24
+      },
+      "range_expansion_log_20v60": {
+        "finite_count": 2435,
+        "missing_count": 79
+      }
+    },
+    "XAGUSD": {
+      "log_return_1": {
+        "finite_count": 2581,
+        "missing_count": 1
+      },
+      "log_return_lag_1": {
+        "finite_count": 2580,
+        "missing_count": 2
+      },
+      "log_return_lag_5": {
+        "finite_count": 2576,
+        "missing_count": 6
+      },
+      "log_return_lag_20": {
+        "finite_count": 2561,
+        "missing_count": 21
+      },
+      "momentum_5": {
+        "finite_count": 2577,
+        "missing_count": 5
+      },
+      "momentum_20": {
+        "finite_count": 2562,
+        "missing_count": 20
+      },
+      "momentum_60": {
+        "finite_count": 2522,
+        "missing_count": 60
+      },
+      "realized_volatility_5": {
+        "finite_count": 2577,
+        "missing_count": 5
+      },
+      "realized_volatility_20": {
+        "finite_count": 2562,
+        "missing_count": 20
+      },
+      "realized_volatility_60": {
+        "finite_count": 2522,
+        "missing_count": 60
+      },
+      "volatility_regime_log_20_60": {
+        "finite_count": 2522,
+        "missing_count": 60
+      },
+      "price_path_efficiency_5": {
+        "finite_count": 2577,
+        "missing_count": 5
+      },
+      "price_path_efficiency_20": {
+        "finite_count": 2562,
+        "missing_count": 20
+      },
+      "price_directional_balance_5": {
+        "finite_count": 2577,
+        "missing_count": 5
+      },
+      "price_directional_balance_20": {
+        "finite_count": 2562,
+        "missing_count": 20
+      },
+      "range_expansion_log_5v20": {
+        "finite_count": 2558,
+        "missing_count": 24
+      },
+      "range_expansion_log_20v60": {
+        "finite_count": 2503,
+        "missing_count": 79
+      }
+    },
+    "XAUUSD": {
+      "log_return_1": {
+        "finite_count": 2581,
+        "missing_count": 1
+      },
+      "log_return_lag_1": {
+        "finite_count": 2580,
+        "missing_count": 2
+      },
+      "log_return_lag_5": {
+        "finite_count": 2576,
+        "missing_count": 6
+      },
+      "log_return_lag_20": {
+        "finite_count": 2561,
+        "missing_count": 21
+      },
+      "momentum_5": {
+        "finite_count": 2577,
+        "missing_count": 5
+      },
+      "momentum_20": {
+        "finite_count": 2562,
+        "missing_count": 20
+      },
+      "momentum_60": {
+        "finite_count": 2522,
+        "missing_count": 60
+      },
+      "realized_volatility_5": {
+        "finite_count": 2577,
+        "missing_count": 5
+      },
+      "realized_volatility_20": {
+        "finite_count": 2562,
+        "missing_count": 20
+      },
+      "realized_volatility_60": {
+        "finite_count": 2522,
+        "missing_count": 60
+      },
+      "volatility_regime_log_20_60": {
+        "finite_count": 2522,
+        "missing_count": 60
+      },
+      "price_path_efficiency_5": {
+        "finite_count": 2577,
+        "missing_count": 5
+      },
+      "price_path_efficiency_20": {
+        "finite_count": 2562,
+        "missing_count": 20
+      },
+      "price_directional_balance_5": {
+        "finite_count": 2577,
+        "missing_count": 5
+      },
+      "price_directional_balance_20": {
+        "finite_count": 2562,
+        "missing_count": 20
+      },
+      "range_expansion_log_5v20": {
+        "finite_count": 2558,
+        "missing_count": 24
+      },
+      "range_expansion_log_20v60": {
+        "finite_count": 2503,
+        "missing_count": 79
+      }
+    },
+    "^GSPC": {
+      "log_return_1": {
+        "finite_count": 2512,
+        "missing_count": 1
+      },
+      "log_return_lag_1": {
+        "finite_count": 2511,
+        "missing_count": 2
+      },
+      "log_return_lag_5": {
+        "finite_count": 2507,
+        "missing_count": 6
+      },
+      "log_return_lag_20": {
+        "finite_count": 2492,
+        "missing_count": 21
+      },
+      "momentum_5": {
+        "finite_count": 2508,
+        "missing_count": 5
+      },
+      "momentum_20": {
+        "finite_count": 2493,
+        "missing_count": 20
+      },
+      "momentum_60": {
+        "finite_count": 2453,
+        "missing_count": 60
+      },
+      "realized_volatility_5": {
+        "finite_count": 2508,
+        "missing_count": 5
+      },
+      "realized_volatility_20": {
+        "finite_count": 2493,
+        "missing_count": 20
+      },
+      "realized_volatility_60": {
+        "finite_count": 2453,
+        "missing_count": 60
+      },
+      "volatility_regime_log_20_60": {
+        "finite_count": 2453,
+        "missing_count": 60
+      },
+      "price_path_efficiency_5": {
+        "finite_count": 2508,
+        "missing_count": 5
+      },
+      "price_path_efficiency_20": {
+        "finite_count": 2493,
+        "missing_count": 20
+      },
+      "price_directional_balance_5": {
+        "finite_count": 2508,
+        "missing_count": 5
+      },
+      "price_directional_balance_20": {
+        "finite_count": 2493,
+        "missing_count": 20
+      },
+      "range_expansion_log_5v20": {
+        "finite_count": 2489,
+        "missing_count": 24
+      },
+      "range_expansion_log_20v60": {
+        "finite_count": 2434,
+        "missing_count": 79
+      }
+    },
+    "^VIX": {
+      "log_return_1": {
+        "finite_count": 2514,
+        "missing_count": 1
+      },
+      "log_return_lag_1": {
+        "finite_count": 2513,
+        "missing_count": 2
+      },
+      "log_return_lag_5": {
+        "finite_count": 2509,
+        "missing_count": 6
+      },
+      "log_return_lag_20": {
+        "finite_count": 2494,
+        "missing_count": 21
+      },
+      "momentum_5": {
+        "finite_count": 2510,
+        "missing_count": 5
+      },
+      "momentum_20": {
+        "finite_count": 2495,
+        "missing_count": 20
+      },
+      "momentum_60": {
+        "finite_count": 2455,
+        "missing_count": 60
+      },
+      "realized_volatility_5": {
+        "finite_count": 2510,
+        "missing_count": 5
+      },
+      "realized_volatility_20": {
+        "finite_count": 2495,
+        "missing_count": 20
+      },
+      "realized_volatility_60": {
+        "finite_count": 2455,
+        "missing_count": 60
+      },
+      "volatility_regime_log_20_60": {
+        "finite_count": 2455,
+        "missing_count": 60
+      },
+      "price_path_efficiency_5": {
+        "finite_count": 2510,
+        "missing_count": 5
+      },
+      "price_path_efficiency_20": {
+        "finite_count": 2495,
+        "missing_count": 20
+      },
+      "price_directional_balance_5": {
+        "finite_count": 2510,
+        "missing_count": 5
+      },
+      "price_directional_balance_20": {
+        "finite_count": 2495,
+        "missing_count": 20
+      },
+      "range_expansion_log_5v20": {
+        "finite_count": 2491,
+        "missing_count": 24
+      },
+      "range_expansion_log_20v60": {
+        "finite_count": 2436,
+        "missing_count": 79
+      }
+    }
+  },
+  "xauusd_pairwise_pearson_correlations": {
+    "log_return_1": {
+      "log_return_1": 1.0,
+      "log_return_lag_1": 0.00752999359129909,
+      "log_return_lag_5": 0.0014781679202113456,
+      "log_return_lag_20": -0.04568587195402189,
+      "momentum_5": 0.43757222827196085,
+      "momentum_20": 0.20633896553672906,
+      "momentum_60": 0.13255022309894604,
+      "realized_volatility_5": -0.025577804545229857,
+      "realized_volatility_20": -0.016548389922572664,
+      "realized_volatility_60": -0.027832155768655904,
+      "volatility_regime_log_20_60": 0.007583931573598019,
+      "price_path_efficiency_5": 0.034250359066023806,
+      "price_path_efficiency_20": 0.08879739569067119,
+      "price_directional_balance_5": 0.3281610919720942,
+      "price_directional_balance_20": 0.15384727117920993,
+      "range_expansion_log_5v20": -0.02939478023611375,
+      "range_expansion_log_20v60": 0.005725160552992648
+    },
+    "log_return_lag_1": {
+      "log_return_1": 0.00752999359129909,
+      "log_return_lag_1": 1.0,
+      "log_return_lag_5": -0.010501686141292904,
+      "log_return_lag_20": -0.044868994041949606,
+      "momentum_5": 0.4469721525706018,
+      "momentum_20": 0.21774365769430426,
+      "momentum_60": 0.13373832573456645,
+      "realized_volatility_5": -0.029964798758425677,
+      "realized_volatility_20": -0.01791631462746765,
+      "realized_volatility_60": -0.02917871789694755,
+      "volatility_regime_log_20_60": 0.009346257814444831,
+      "price_path_efficiency_5": 0.06163840199204246,
+      "price_path_efficiency_20": 0.0911637246841668,
+      "price_directional_balance_5": 0.3107201712665831,
+      "price_directional_balance_20": 0.14346912613647156,
+      "range_expansion_log_5v20": -0.04044741044414269,
+      "range_expansion_log_20v60": 0.0010849116125304411
+    },
+    "log_return_lag_5": {
+      "log_return_1": 0.0014781679202113456,
+      "log_return_lag_1": -0.010501686141292904,
+      "log_return_lag_5": 1.0,
+      "log_return_lag_20": -0.04678474876378495,
+      "momentum_5": -0.016779963601977112,
+      "momentum_20": 0.22446385972828836,
+      "momentum_60": 0.12751127875572016,
+      "realized_volatility_5": 0.014227027248279055,
+      "realized_volatility_20": -0.007362314863103838,
+      "realized_volatility_60": -0.02004450901624494,
+      "volatility_regime_log_20_60": 0.018524405807502746,
+      "price_path_efficiency_5": -0.00284179160830131,
+      "price_path_efficiency_20": 0.06845369385524532,
+      "price_directional_balance_5": -0.027046938725244597,
+      "price_directional_balance_20": 0.15560257117624193,
+      "range_expansion_log_5v20": 0.022072702411563637,
+      "range_expansion_log_20v60": 0.011258357200198745
+    },
+    "log_return_lag_20": {
+      "log_return_1": -0.04568587195402189,
+      "log_return_lag_1": -0.044868994041949606,
+      "log_return_lag_5": -0.04678474876378495,
+      "log_return_lag_20": 1.0,
+      "momentum_5": -0.048150369875452737,
+      "momentum_20": -0.04087780936787068,
+      "momentum_60": 0.10376284674245345,
+      "realized_volatility_5": 0.06062313392317167,
+      "realized_volatility_20": 0.05642503982285053,
+      "realized_volatility_60": 0.007718040791662375,
+      "volatility_regime_log_20_60": 0.06356706229849247,
+      "price_path_efficiency_5": -0.030148911150889197,
+      "price_path_efficiency_20": -0.0002865498962867165,
+      "price_directional_balance_5": -0.019568672464753942,
+      "price_directional_balance_20": -0.03162770089034167,
+      "range_expansion_log_5v20": 0.06158781390459415,
+      "range_expansion_log_20v60": 0.074261330437947
+    },
+    "momentum_5": {
+      "log_return_1": 0.43757222827196085,
+      "log_return_lag_1": 0.4469721525706018,
+      "log_return_lag_5": -0.016779963601977112,
+      "log_return_lag_20": -0.048150369875452737,
+      "momentum_5": 1.0,
+      "momentum_20": 0.4804800458812692,
+      "momentum_60": 0.29705041985441305,
+      "realized_volatility_5": -0.07009854988857349,
+      "realized_volatility_20": -0.03049800188291889,
+      "realized_volatility_60": -0.060098701710054436,
+      "volatility_regime_log_20_60": 0.029485323744341024,
+      "price_path_efficiency_5": 0.11157850698217278,
+      "price_path_efficiency_20": 0.1816287474018457,
+      "price_directional_balance_5": 0.7019828514690047,
+      "price_directional_balance_20": 0.3258710135026364,
+      "range_expansion_log_5v20": -0.0825887831744247,
+      "range_expansion_log_20v60": 0.01715189700992925
+    },
+    "momentum_20": {
+      "log_return_1": 0.20633896553672906,
+      "log_return_lag_1": 0.21774365769430426,
+      "log_return_lag_5": 0.22446385972828836,
+      "log_return_lag_20": -0.04087780936787068,
+      "momentum_5": 0.4804800458812692,
+      "momentum_20": 1.0,
+      "momentum_60": 0.5765941748110575,
+      "realized_volatility_5": 0.11234576016360119,
+      "realized_volatility_20": 0.04090929257836116,
+      "realized_volatility_60": -0.050916972440061485,
+      "volatility_regime_log_20_60": 0.12539285887370935,
+      "price_path_efficiency_5": 0.06269514992803324,
+      "price_path_efficiency_20": 0.33881056030745926,
+      "price_directional_balance_5": 0.3409460958659358,
+      "price_directional_balance_20": 0.7125198172487143,
+      "range_expansion_log_5v20": 0.14361661768081457,
+      "range_expansion_log_20v60": 0.1238153243710594
+    },
+    "momentum_60": {
+      "log_return_1": 0.13255022309894604,
+      "log_return_lag_1": 0.13373832573456645,
+      "log_return_lag_5": 0.12751127875572016,
+      "log_return_lag_20": 0.10376284674245345,
+      "momentum_5": 0.29705041985441305,
+      "momentum_20": 0.5765941748110575,
+      "momentum_60": 1.0,
+      "realized_volatility_5": 0.23805148637983192,
+      "realized_volatility_20": 0.28531131266590043,
+      "realized_volatility_60": 0.168971823402629,
+      "volatility_regime_log_20_60": 0.19422957134571275,
+      "price_path_efficiency_5": 0.03092009699935896,
+      "price_path_efficiency_20": 0.16428420748562514,
+      "price_directional_balance_5": 0.22679364163552299,
+      "price_directional_balance_20": 0.44400872396423546,
+      "range_expansion_log_5v20": 0.06527463076702937,
+      "range_expansion_log_20v60": 0.3580402227774381
+    },
+    "realized_volatility_5": {
+      "log_return_1": -0.025577804545229857,
+      "log_return_lag_1": -0.029964798758425677,
+      "log_return_lag_5": 0.014227027248279055,
+      "log_return_lag_20": 0.06062313392317167,
+      "momentum_5": -0.07009854988857349,
+      "momentum_20": 0.11234576016360119,
+      "momentum_60": 0.23805148637983192,
+      "realized_volatility_5": 1.0,
+      "realized_volatility_20": 0.7499674108283031,
+      "realized_volatility_60": 0.5858925613153624,
+      "volatility_regime_log_20_60": 0.38881657229920785,
+      "price_path_efficiency_5": 0.03161924178893676,
+      "price_path_efficiency_20": 0.0050474294562989335,
+      "price_directional_balance_5": 0.002883723516551214,
+      "price_directional_balance_20": 0.1059705282143518,
+      "range_expansion_log_5v20": 0.5450714491423476,
+      "range_expansion_log_20v60": 0.43260927387154663
+    },
+    "realized_volatility_20": {
+      "log_return_1": -0.016548389922572664,
+      "log_return_lag_1": -0.01791631462746765,
+      "log_return_lag_5": -0.007362314863103838,
+      "log_return_lag_20": 0.05642503982285053,
+      "momentum_5": -0.03049800188291889,
+      "momentum_20": 0.04090929257836116,
+      "momentum_60": 0.28531131266590043,
+      "realized_volatility_5": 0.7499674108283031,
+      "realized_volatility_20": 1.0,
+      "realized_volatility_60": 0.8123171565091334,
+      "volatility_regime_log_20_60": 0.4587438668809062,
+      "price_path_efficiency_5": -0.06927017301709436,
+      "price_path_efficiency_20": -0.09074956333390811,
+      "price_directional_balance_5": -0.031126667265007662,
+      "price_directional_balance_20": 0.030714498061676403,
+      "range_expansion_log_5v20": 0.04772598785062113,
+      "range_expansion_log_20v60": 0.5740270784438208
+    },
+    "realized_volatility_60": {
+      "log_return_1": -0.027832155768655904,
+      "log_return_lag_1": -0.02917871789694755,
+      "log_return_lag_5": -0.02004450901624494,
+      "log_return_lag_20": 0.007718040791662375,
+      "momentum_5": -0.060098701710054436,
+      "momentum_20": -0.050916972440061485,
+      "momentum_60": 0.168971823402629,
+      "realized_volatility_5": 0.5858925613153624,
+      "realized_volatility_20": 0.8123171565091334,
+      "realized_volatility_60": 1.0,
+      "volatility_regime_log_20_60": -0.09161598365724484,
+      "price_path_efficiency_5": -0.08099067068317316,
+      "price_path_efficiency_20": -0.13281667295155244,
+      "price_directional_balance_5": -0.034470665115814744,
+      "price_directional_balance_20": -0.02922786363869592,
+      "range_expansion_log_5v20": -0.10233249061015556,
+      "range_expansion_log_20v60": 0.149802960006216
+    },
+    "volatility_regime_log_20_60": {
+      "log_return_1": 0.007583931573598019,
+      "log_return_lag_1": 0.009346257814444831,
+      "log_return_lag_5": 0.018524405807502746,
+      "log_return_lag_20": 0.06356706229849247,
+      "momentum_5": 0.029485323744341024,
+      "momentum_20": 0.12539285887370935,
+      "momentum_60": 0.19422957134571275,
+      "realized_volatility_5": 0.38881657229920785,
+      "realized_volatility_20": 0.4587438668809062,
+      "realized_volatility_60": -0.09161598365724484,
+      "volatility_regime_log_20_60": 1.0,
+      "price_path_efficiency_5": 0.014454962520645502,
+      "price_path_efficiency_20": 0.09487073595625284,
+      "price_directional_balance_5": -0.01121400368801413,
+      "price_directional_balance_20": 0.06430714475341277,
+      "range_expansion_log_5v20": 0.273980398687927,
+      "range_expansion_log_20v60": 0.7664754017409146
+    },
+    "price_path_efficiency_5": {
+      "log_return_1": 0.034250359066023806,
+      "log_return_lag_1": 0.06163840199204246,
+      "log_return_lag_5": -0.00284179160830131,
+      "log_return_lag_20": -0.030148911150889197,
+      "momentum_5": 0.11157850698217278,
+      "momentum_20": 0.06269514992803324,
+      "momentum_60": 0.03092009699935896,
+      "realized_volatility_5": 0.03161924178893676,
+      "realized_volatility_20": -0.06927017301709436,
+      "realized_volatility_60": -0.08099067068317316,
+      "volatility_regime_log_20_60": 0.014454962520645502,
+      "price_path_efficiency_5": 1.0,
+      "price_path_efficiency_20": 0.21355421559348192,
+      "price_directional_balance_5": 0.09208696820266402,
+      "price_directional_balance_20": 0.03543111441483946,
+      "range_expansion_log_5v20": 0.10976775747325403,
+      "range_expansion_log_20v60": -0.03967164896244086
+    },
+    "price_path_efficiency_20": {
+      "log_return_1": 0.08879739569067119,
+      "log_return_lag_1": 0.0911637246841668,
+      "log_return_lag_5": 0.06845369385524532,
+      "log_return_lag_20": -0.0002865498962867165,
+      "momentum_5": 0.1816287474018457,
+      "momentum_20": 0.33881056030745926,
+      "momentum_60": 0.16428420748562514,
+      "realized_volatility_5": 0.0050474294562989335,
+      "realized_volatility_20": -0.09074956333390811,
+      "realized_volatility_60": -0.13281667295155244,
+      "volatility_regime_log_20_60": 0.09487073595625284,
+      "price_path_efficiency_5": 0.21355421559348192,
+      "price_path_efficiency_20": 1.0,
+      "price_directional_balance_5": 0.14061503609556358,
+      "price_directional_balance_20": 0.25327195640906713,
+      "range_expansion_log_5v20": 0.2392499101208168,
+      "range_expansion_log_20v60": -0.005061174138734604
+    },
+    "price_directional_balance_5": {
+      "log_return_1": 0.3281610919720942,
+      "log_return_lag_1": 0.3107201712665831,
+      "log_return_lag_5": -0.027046938725244597,
+      "log_return_lag_20": -0.019568672464753942,
+      "momentum_5": 0.7019828514690047,
+      "momentum_20": 0.3409460958659358,
+      "momentum_60": 0.22679364163552299,
+      "realized_volatility_5": 0.002883723516551214,
+      "realized_volatility_20": -0.031126667265007662,
+      "realized_volatility_60": -0.034470665115814744,
+      "volatility_regime_log_20_60": -0.01121400368801413,
+      "price_path_efficiency_5": 0.09208696820266402,
+      "price_path_efficiency_20": 0.14061503609556358,
+      "price_directional_balance_5": 1.0,
+      "price_directional_balance_20": 0.4801989244756895,
+      "range_expansion_log_5v20": 0.009780821122238806,
+      "range_expansion_log_20v60": -0.027880484284519245
+    },
+    "price_directional_balance_20": {
+      "log_return_1": 0.15384727117920993,
+      "log_return_lag_1": 0.14346912613647156,
+      "log_return_lag_5": 0.15560257117624193,
+      "log_return_lag_20": -0.03162770089034167,
+      "momentum_5": 0.3258710135026364,
+      "momentum_20": 0.7125198172487143,
+      "momentum_60": 0.44400872396423546,
+      "realized_volatility_5": 0.1059705282143518,
+      "realized_volatility_20": 0.030714498061676403,
+      "realized_volatility_60": -0.02922786363869592,
+      "volatility_regime_log_20_60": 0.06430714475341277,
+      "price_path_efficiency_5": 0.03543111441483946,
+      "price_path_efficiency_20": 0.25327195640906713,
+      "price_directional_balance_5": 0.4801989244756895,
+      "price_directional_balance_20": 1.0,
+      "range_expansion_log_5v20": 0.1758803300322749,
+      "range_expansion_log_20v60": 0.04639562259584214
+    },
+    "range_expansion_log_5v20": {
+      "log_return_1": -0.02939478023611375,
+      "log_return_lag_1": -0.04044741044414269,
+      "log_return_lag_5": 0.022072702411563637,
+      "log_return_lag_20": 0.06158781390459415,
+      "momentum_5": -0.0825887831744247,
+      "momentum_20": 0.14361661768081457,
+      "momentum_60": 0.06527463076702937,
+      "realized_volatility_5": 0.5450714491423476,
+      "realized_volatility_20": 0.04772598785062113,
+      "realized_volatility_60": -0.10233249061015556,
+      "volatility_regime_log_20_60": 0.273980398687927,
+      "price_path_efficiency_5": 0.10976775747325403,
+      "price_path_efficiency_20": 0.2392499101208168,
+      "price_directional_balance_5": 0.009780821122238806,
+      "price_directional_balance_20": 0.1758803300322749,
+      "range_expansion_log_5v20": 1.0,
+      "range_expansion_log_20v60": 0.15432179180487865
+    },
+    "range_expansion_log_20v60": {
+      "log_return_1": 0.005725160552992648,
+      "log_return_lag_1": 0.0010849116125304411,
+      "log_return_lag_5": 0.011258357200198745,
+      "log_return_lag_20": 0.074261330437947,
+      "momentum_5": 0.01715189700992925,
+      "momentum_20": 0.1238153243710594,
+      "momentum_60": 0.3580402227774381,
+      "realized_volatility_5": 0.43260927387154663,
+      "realized_volatility_20": 0.5740270784438208,
+      "realized_volatility_60": 0.149802960006216,
+      "volatility_regime_log_20_60": 0.7664754017409146,
+      "price_path_efficiency_5": -0.03967164896244086,
+      "price_path_efficiency_20": -0.005061174138734604,
+      "price_directional_balance_5": -0.027880484284519245,
+      "price_directional_balance_20": 0.04639562259584214,
+      "range_expansion_log_5v20": 0.15432179180487865,
+      "range_expansion_log_20v60": 1.0
+    }
+  },
+  "candidate_matrix": {
+    "path": "market_feature_matrix.csv",
+    "rows": 12706,
+    "sha256": "05483a18a7780136eaed792d59aaf430f62a356dd7d4b340ecc01c6d06765cc2"
+  },
+  "limitations": [
+    "trade_date does not verify bar completion or first availability",
+    "correlation and feature distributions are descriptive and do not establish predictive value or causality",
+    "no target was constructed and no model was trained"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "phase": 76,
+  "purpose": "Determine whether current read-only market OHLC observations could supply missing underlying inputs for the frozen Phase 75 feature snapshot.",
+  "query_scope": "Single SELECT of the eight registered market input columns from public.market_prices; no writes.",
+  "transaction_read_only": true,
+  "phase75_snapshot_id": "783:783:",
+  "current_transaction_snapshot_id": "787:787:",
+  "phase75_market_source_fingerprint": "2c542148781c1166988611a8ec85858ca7fe6910048c1c5c0afddca16680efc9",
+  "current_market_source_fingerprint": "fa84bb9e1c77d22d0e0048f1cfc9e9c126df25f5e2e44c3a385a81186851089c",
+  "fingerprints_match": false,
+  "rows_read": 12706,
+  "use_in_phase76_analysis": false,
+  "reason": "Current source rows do not fingerprint-match the Phase 75 frozen input. The retrieved rows were discarded and no estimates were computed from them.",
+  "reproduction": {
+    "script": "research/quant/phase76/check_current_source_fingerprint.py",
+    "command": ".venv/bin/python research/quant/phase76/check_current_source_fingerprint.py",
+    "effect": "Read-only SELECT; prints fingerprint comparison only. No row values are written."
+  }
+}

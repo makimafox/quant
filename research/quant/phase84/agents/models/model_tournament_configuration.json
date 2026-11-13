@@ -1,0 +1,117 @@
+{
+  "phase": 84,
+  "status": "FROZEN_EXECUTABLE_SPEC; EMPIRICAL_EXECUTION_NOT_AUTHORIZED_BY_CURRENT_RUNNER_GATES",
+  "snapshot_id": "787:787:",
+  "instrument_id": "XAUUSD",
+  "target": {
+    "type": "forward_log_return",
+    "formula": "ln(close[t+h]/close[t])",
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "predicted_price": "close[t] * exp(predicted_return)",
+    "decision_time": "After the completed source bar; source bar completion/first-availability remains unverified."
+  },
+  "ranking": {
+    "primary": "price_MAE",
+    "secondary": [
+      "price_RMSE",
+      "return_MAE",
+      "return_RMSE",
+      "directional_accuracy",
+      "baseline_relative_improvement",
+      "fold_stability"
+    ]
+  },
+  "models": [
+    {
+      "id": "random_walk",
+      "adapter": "last_close_zero_return"
+    },
+    {
+      "id": "training_mean",
+      "adapter": "training_mean"
+    },
+    {
+      "id": "ridge",
+      "adapter": "ridge",
+      "config": {
+        "alpha": 1.0
+      }
+    },
+    {
+      "id": "elastic_net",
+      "adapter": "elastic_net",
+      "config": {
+        "alpha": 0.001,
+        "l1_ratio": 0.5,
+        "max_iter": 10000,
+        "tol": 1e-05
+      }
+    },
+    {
+      "id": "random_forest",
+      "adapter": "random_forest",
+      "config": {
+        "n_estimators": 300,
+        "max_depth": 6,
+        "min_samples_leaf": 10,
+        "max_features": 0.7,
+        "n_jobs": 1,
+        "random_state": 0
+      }
+    },
+    {
+      "id": "gradient_boosting_lightgbm",
+      "adapter": "lightgbm",
+      "config": {
+        "n_estimators": 200,
+        "max_depth": 3,
+        "learning_rate": 0.03,
+        "num_leaves": 7,
+        "min_child_samples": 20,
+        "reg_lambda": 10.0,
+        "n_jobs": 1,
+        "random_state": 0
+      },
+      "availability": "LightGBM 4.7.0 was importable in the Phase83 environment; the existing benchmark runner has an allowlisted LightGBM adapter."
+    }
+  ],
+  "evaluation": {
+    "outer": "expanding chronological rolling origins",
+    "folds": 4,
+    "min_train_rows": 500,
+    "test_rows_per_fold": 100,
+    "purge_rows": "h",
+    "embargo_rows": "h",
+    "preprocessing": "fit inside each training fold only",
+    "exposure_status": "EXPOSED historical development; never call this an untouched final evaluation",
+    "selection": "nested chronological development-only selection; freeze candidate combinations before model outcomes"
+  },
+  "candidate_sequence": [
+    "baseline_only_before_candidate_integration",
+    "market_only",
+    "market_plus_macro",
+    "market_plus_COT",
+    "market_plus_cross_asset",
+    "combined_eligible_families",
+    "development_selected"
+  ],
+  "availability_assumptions": {
+    "market": "feature at t assumes completed-bar close; historical completion time is unverified",
+    "macro": "observation date is not release time; candidate lag assumptions must be explicit and lag sensitivity reported",
+    "cot": "report date is not publication time; assume only after an explicit publication lag scenario; holiday schedules can vary"
+  },
+  "execution_decision": "NO_EMPIRICAL_RUN: structured registry and current runner gates do not authorize target generation/model training/evaluation. Do not construct targets or supply loaders unless current existing controls independently pass.",
+  "non_results": {
+    "target_rows": 0,
+    "model_fits": 0,
+    "predictions": 0,
+    "metrics": null,
+    "feature_importance": null,
+    "ablation": null
+  },
+  "model_adapter_boundary": "Gradient boosting is represented by the existing LightGBM adapter. XGBoost is omitted because the existing runner factory does not allowlist it; LightGBM satisfies the optional boosted-tree requirement. No adapter or security code was changed."
+}

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "protocol_id": "xauusd_forward_realized_volatility_v1",
+  "task": "realized_volatility_forecasting",
+  "target_type": "continuous_nonnegative",
+  "formula": "sqrt(sum(log(close[t+j] / close[t+j-1])^2 for j=1..h))",
+  "horizons_native_observations": [1, 5, 20],
+  "origin": "prediction row t within one instrument and strict verified source-row order",
+  "prediction_cutoff": "feature values and availability clocks are no later than the origin cutoff",
+  "target_interval_start": "timestamp of first close-to-close return after the origin",
+  "target_realization": "timestamp of the h-th future close used by the target",
+  "label_available_at": "at or after target_realization",
+  "input_requirements": [
+    "finite strictly positive closes",
+    "explicit timezone-aware UTC observation and availability clocks",
+    "verified native row order and immutable source snapshot",
+    "all features available by prediction cutoff",
+    "explicit target-construction authorization"
+  ],
+  "metric_contract": {
+    "primary": "qlike",
+    "qlike": "mean(log(forecast^2) + realized^2 / forecast^2)",
+    "forecast_domain": "finite and strictly positive; invalid forecasts fail without clipping or epsilon",
+    "secondary": ["mae", "rmse"]
+  },
+  "status": "FROZEN_PROTOCOL_ONLY_NOT_AUTHORIZATION"
+}

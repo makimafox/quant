@@ -1,0 +1,339 @@
+{
+  "phase": 86,
+  "schema_version": 1,
+  "artifact": "frozen_experiment_specification_reference",
+  "status": "FROZEN_RUNNABLE_PROTOCOL; EMPIRICAL_EXECUTION_BLOCKED_BY_RESTRICTED_SOURCE_AUTHORIZATION",
+  "frozen_phase84_specification": {
+    "path": "research/quant/phase84/experiment_specification.json",
+    "sha256": "34fe021ea200c9c7834a7a1070c617d7149784efb53d9e0781e9f9f33dc62394",
+    "experiment_id": "xauusd_price_forecast_feature_model_tournament_phase84",
+    "protocol": {
+      "phase": 84,
+      "schema_version": 1,
+      "experiment_id": "xauusd_price_forecast_feature_model_tournament_phase84",
+      "status": "FROZEN_PROTOCOL; EMPIRICAL_EXECUTION_BLOCKED_BY_EXISTING_CONTROLS",
+      "source_snapshot_id": "787:787:",
+      "snapshot_manifest": "research/quant/phase84/unified_snapshot_manifest.json",
+      "instrument_id": "XAUUSD",
+      "objective": "Compare eligible feature families and model adapters for 1-, 5-, and 20-observation-ahead XAUUSD prices under an expanding chronological walk-forward design.",
+      "target": {
+        "target_id": "xauusd_forward_log_return_v1",
+        "type": "continuous_forward_log_return",
+        "formula": "y(t,h) = ln(close[t+h] / close[t])",
+        "horizons_native_observations": [
+          1,
+          5,
+          20
+        ],
+        "price_reconstruction": "predicted_price(t+h) = close[t] * exp(predicted_return(t,h))",
+        "decision_cutoff": "After the current market bar is complete.",
+        "interval": "(t, t+h] in native XAUUSD observations.",
+        "label_available_at": "At or after the close at t+h.",
+        "status": "NOT_CONSTRUCTED; current operation-specific controls block target generation."
+      },
+      "metrics": {
+        "primary_ranking_metric": "price_MAE",
+        "secondary": [
+          "price_RMSE",
+          "return_MAE",
+          "return_RMSE",
+          "directional_accuracy",
+          "baseline_relative_improvement",
+          "forecast_bias",
+          "fold_stability"
+        ],
+        "metric_aggregation": "Report per-fold and pooled out-of-sample metrics on identical forecast origins; no training metrics used for ranking.",
+        "units": "Price errors in the source quoted XAUUSD price units; return errors in log-return units."
+      },
+      "models": "research/quant/phase84/agents/models/model_tournament_configuration.json",
+      "outer_evaluation": {
+        "method": "Expanding chronological rolling-origin evaluation using existing benchmark split/runner utilities.",
+        "fold_count": 4,
+        "minimum_training_rows": 500,
+        "test_rows_per_fold": 100,
+        "shuffle": false,
+        "per_horizon_purge": "For horizon h, exclude training origins whose target interval reaches or overlaps the first origin in the next validation/test partition; at least h native rows are purged at the boundary.",
+        "per_horizon_embargo": "For horizon h, exclude at least h native observations after an evaluation boundary before those origins can enter a later training fold. Respect explicit label-availability timestamps whenever available; apply the more conservative interval/time rule.",
+        "overlap_check": "Assert target intervals are disjoint across train and evaluation partitions; record every purged and embargoed origin for every horizon and fold.",
+        "exposure": "Historical candidate intervals are exposed. They may support exploratory retrospective evaluation only after all current operation controls pass; never label any such interval an untouched final holdout.",
+        "final_holdout_claim": "None; no unexposed interval is currently certified."
+      },
+      "nested_development_selection": {
+        "outer_training_only": true,
+        "inner_method": "Three chronological, purged development folds wholly contained in each outer training interval; no random split.",
+        "selection_metric": "Mean inner-validation price_MAE, fixed before outcomes.",
+        "selection_rule": "Choose lowest mean inner-development price_MAE; ties prefer fewer features then lexicographically sorted feature IDs.",
+        "hyperparameter_tuning": "If needed, tune only within inner development folds. Refit selected configuration on the full outer training interval before outer forecast.",
+        "transforms": "Imputation, scaling, correlation grouping, feature selection and all learned transforms fit within inner-training partitions only; do not fit on outer evaluation values.",
+        "selection_prohibition": "Outer evaluation predictions, prices, metrics and importance must not influence feature selection, family selection, model choice, or hyperparameters.",
+        "fold_local_feature_support": {
+          "information_scope": "Determine feature availability, missingness and variation using only the relevant inner-training partition for inner selection and the complete outer-training partition before outer refit. Never inspect inner-validation, outer-evaluation, or final-test support to decide whether a feature is usable.",
+          "unusable_rule": "If a candidate is all-missing or constant in the applicable training partition, mark it unavailable for that fold and record the feature ID/reason; do not retain it based on evaluation-partition values.",
+          "partial_missingness": "For a nonconstant feature with at least one observed training value, fit missing-value handling on training data only. Apply the frozen transform to evaluation rows; do not filter origins based on evaluation-time missingness.",
+          "schema_failure": "If the required feature schema is absent or incompatible for a declared group, mark that group unavailable for the fold/run and record the failure. Do not silently substitute columns or alter comparison dates.",
+          "paired_origins": "Keep the same structurally valid target origins for every comparable model/group. If a group cannot satisfy the required schema on that common origin set, report it unavailable rather than scoring it on a smaller or different origin set."
+        }
+      },
+      "feature_groups": [
+        {
+          "id": "no_engineered_features",
+          "families": []
+        },
+        {
+          "id": "market_only",
+          "families": [
+            "market"
+          ]
+        },
+        {
+          "id": "market_macro",
+          "families": [
+            "market",
+            "macro"
+          ]
+        },
+        {
+          "id": "market_cot",
+          "families": [
+            "market",
+            "cot"
+          ]
+        },
+        {
+          "id": "market_cross_asset",
+          "families": [
+            "market",
+            "cross_asset"
+          ]
+        },
+        {
+          "id": "market_macro_cot",
+          "families": [
+            "market",
+            "macro",
+            "cot"
+          ]
+        },
+        {
+          "id": "full_eligible",
+          "families": [
+            "market",
+            "macro",
+            "cot",
+            "cross_asset"
+          ]
+        },
+        {
+          "id": "development_selected",
+          "families": [
+            "market",
+            "macro",
+            "cot",
+            "cross_asset"
+          ],
+          "selection": "nested development only"
+        }
+      ],
+      "ablation": {
+        "family_level": "Run each group above over exactly the same eligible outer origins per horizon and model.",
+        "individual_feature_level": "Where effective sample size permits, ablate one feature at a time inside a family using the same outer origins; group correlated features and report paired loss changes.",
+        "unavailable_family": "Record the reason and keep the group absent; do not impute future values or silently change comparison dates.",
+        "causal_interpretation": "Predictive ablation/importance is not causal evidence."
+      },
+      "feature_importance": {
+        "methods": [
+          "nested development-fold grouped permutation importance",
+          "family and individual feature ablation",
+          "stability of importance/rank across chronological outer folds"
+        ],
+        "importance_scope": "Compute permutation importance on development-validation folds only; aggregate by feature family and grouped correlated features.",
+        "training_only_importance": "Not reported as independent predictive evidence."
+      },
+      "uncertainty": {
+        "method": "Paired moving-block bootstrap of outer-fold out-of-sample loss differences.",
+        "replicates": 2000,
+        "seed": 84,
+        "block_lengths_native_origins": [
+          20,
+          40,
+          80
+        ],
+        "report": [
+          "effective_evaluation_origins",
+          "foldwise_metrics",
+          "paired_loss_difference_intervals",
+          "block_length_sensitivity"
+        ],
+        "status": "No empirical uncertainty estimate until authorized model execution occurs.",
+        "resampling_unit": "Within each outer fold, draw paired moving blocks from that fold\u2019s contiguous chronological origins independently; preserve each fold\u2019s evaluation row count and pair all model/group losses on the same sampled origins.",
+        "fold_boundary_rule": "Never concatenate origins from distinct folds and never allow a bootstrap block to cross a fold boundary. Compute fold-specific paired loss differences, then aggregate using the fixed original fold-size weights for each replicate.",
+        "block_lengths_note": "Use 20/40/80 consecutive native origins within each fold; if a fold is shorter than a requested block or cannot yield the requested sensitivity, report that block-length estimate unavailable rather than sampling across folds."
+      },
+      "reused_infrastructure": {
+        "runner": "quant.eda.features.benchmark.runner.run_experiment",
+        "splits": "quant.eda.features.benchmark.splits and existing chronological/purged split validators",
+        "preprocessing": "quant.eda.features.benchmark.preprocessing.TrainOnlyPreprocessor",
+        "feature_matrix": "quant.eda.features.benchmark.matrix.build_research_matrix",
+        "no_new_training_framework": true
+      },
+      "eligibility_and_execution": {
+        "existing_decision": "BLOCKED_BY_CURRENT_EXISTING_OPERATION_CONTROLS",
+        "evidence": "research/quant/phase84/empirical_execution_decision.json",
+        "requirements_before_any_supplier_or_target": [
+          "existing G1-G7 all PASS with gate-scoped evidence",
+          "target-generation and model-operation authorization present",
+          "source timing requirements passed for any PIT-valid claim",
+          "actual runner requirements satisfied without altering controls"
+        ],
+        "current_execution": {
+          "data_supplier_invoked": false,
+          "empirical_target_constructed": false,
+          "model_fit": false,
+          "predictions": null,
+          "metrics": null,
+          "ablation": null,
+          "feature_importance": null
+        },
+        "synthetic_predictive_results": "PROHIBITED; software fixtures cannot rank real market candidates."
+      },
+      "multiplicity_control": {
+        "primary_metric": "price_MAE",
+        "comparison_family": "All model-family x forecast-horizon x feature-group comparisons, including development-selected subsets.",
+        "current_claim_level": "All resulting model/family rankings are exploratory descriptive comparisons. Report no inferential p-values and make no significance claims; report point estimates and dependence-aware interval sensitivity only after authorized execution.",
+        "secondary_metrics": "Return errors, directional accuracy, baseline-relative changes, forecast bias, and fold stability are exploratory and cannot replace the predeclared primary ranking metric.",
+        "future_inference": "If a later preregistered study makes inferential claims, adjust across the complete model x horizon x feature-group primary comparison family and any reported secondary metric family using Holm family-wise error control; do not select a favorable subset after results."
+      }
+    }
+  },
+  "frozen_model_configuration": {
+    "path": "research/quant/phase84/agents/models/model_tournament_configuration.json",
+    "sha256": "735fae163645ee86f818b2a1b5992be8ece74bf0f964d381075b096175131893",
+    "configuration": {
+      "phase": 84,
+      "status": "FROZEN_EXECUTABLE_SPEC; EMPIRICAL_EXECUTION_NOT_AUTHORIZED_BY_CURRENT_RUNNER_GATES",
+      "snapshot_id": "787:787:",
+      "instrument_id": "XAUUSD",
+      "target": {
+        "type": "forward_log_return",
+        "formula": "ln(close[t+h]/close[t])",
+        "horizons": [
+          1,
+          5,
+          20
+        ],
+        "predicted_price": "close[t] * exp(predicted_return)",
+        "decision_time": "After the completed source bar; source bar completion/first-availability remains unverified."
+      },
+      "ranking": {
+        "primary": "price_MAE",
+        "secondary": [
+          "price_RMSE",
+          "return_MAE",
+          "return_RMSE",
+          "directional_accuracy",
+          "baseline_relative_improvement",
+          "fold_stability"
+        ]
+      },
+      "models": [
+        {
+          "id": "random_walk",
+          "adapter": "last_close_zero_return"
+        },
+        {
+          "id": "training_mean",
+          "adapter": "training_mean"
+        },
+        {
+          "id": "ridge",
+          "adapter": "ridge",
+          "config": {
+            "alpha": 1.0
+          }
+        },
+        {
+          "id": "elastic_net",
+          "adapter": "elastic_net",
+          "config": {
+            "alpha": 0.001,
+            "l1_ratio": 0.5,
+            "max_iter": 10000,
+            "tol": 1e-05
+          }
+        },
+        {
+          "id": "random_forest",
+          "adapter": "random_forest",
+          "config": {
+            "n_estimators": 300,
+            "max_depth": 6,
+            "min_samples_leaf": 10,
+            "max_features": 0.7,
+            "n_jobs": 1,
+            "random_state": 0
+          }
+        },
+        {
+          "id": "gradient_boosting_lightgbm",
+          "adapter": "lightgbm",
+          "config": {
+            "n_estimators": 200,
+            "max_depth": 3,
+            "learning_rate": 0.03,
+            "num_leaves": 7,
+            "min_child_samples": 20,
+            "reg_lambda": 10.0,
+            "n_jobs": 1,
+            "random_state": 0
+          },
+          "availability": "LightGBM 4.7.0 was importable in the Phase83 environment; the existing benchmark runner has an allowlisted LightGBM adapter."
+        }
+      ],
+      "evaluation": {
+        "outer": "expanding chronological rolling origins",
+        "folds": 4,
+        "min_train_rows": 500,
+        "test_rows_per_fold": 100,
+        "purge_rows": "h",
+        "embargo_rows": "h",
+        "preprocessing": "fit inside each training fold only",
+        "exposure_status": "EXPOSED historical development; never call this an untouched final evaluation",
+        "selection": "nested chronological development-only selection; freeze candidate combinations before model outcomes"
+      },
+      "candidate_sequence": [
+        "baseline_only_before_candidate_integration",
+        "market_only",
+        "market_plus_macro",
+        "market_plus_COT",
+        "market_plus_cross_asset",
+        "combined_eligible_families",
+        "development_selected"
+      ],
+      "availability_assumptions": {
+        "market": "feature at t assumes completed-bar close; historical completion time is unverified",
+        "macro": "observation date is not release time; candidate lag assumptions must be explicit and lag sensitivity reported",
+        "cot": "report date is not publication time; assume only after an explicit publication lag scenario; holiday schedules can vary"
+      },
+      "execution_decision": "NO_EMPIRICAL_RUN: structured registry and current runner gates do not authorize target generation/model training/evaluation. Do not construct targets or supply loaders unless current existing controls independently pass.",
+      "non_results": {
+        "target_rows": 0,
+        "model_fits": 0,
+        "predictions": 0,
+        "metrics": null,
+        "feature_importance": null,
+        "ablation": null
+      },
+      "model_adapter_boundary": "Gradient boosting is represented by the existing LightGBM adapter. XGBoost is omitted because the existing runner factory does not allowlist it; LightGBM satisfies the optional boosted-tree requirement. No adapter or security code was changed."
+    }
+  },
+  "phase86_execution_context": {
+    "authorization_resolution": "research/quant/phase86/authorization_resolution.json",
+    "authorization_decision": "RESTRICTED",
+    "target_status": "NOT_CONSTRUCTED",
+    "models_fit": false,
+    "predictions_or_scores_generated": false,
+    "metrics_or_ablation_computed": false,
+    "source_snapshot_id": "787:787:",
+    "no_protocol_changes": true
+  }
+}

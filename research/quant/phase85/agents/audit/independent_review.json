@@ -1,0 +1,72 @@
+{
+  "phase": 85,
+  "reviewer_role": "independent_software_and_protocol_audit",
+  "scope": [
+    "runner mode and authorization boundaries",
+    "temporal alignment and leakage controls",
+    "strict historical compatibility claims",
+    "ablation selection and comparison fairness",
+    "software verification and reproducibility artifacts"
+  ],
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "empirical_work_performed": false,
+  "findings": [
+    {
+      "severity": "PASS",
+      "topic": "authorization and mode separation",
+      "evidence": "Empirical target construction/model execution remains blocked by structured operation authorization. Dry-run checks evidence records, hashes, operation authorization, exposure consistency, and frozen target protocol without suppliers. software_test rejects caller feature/target suppliers and requires reserved synthetic dataset, instrument, source, snapshot, and SOFTWARE_TEST_ONLY classification.",
+      "limitation": "Reviewer and rights-holder identity are fields in hash-bound records; this repository has no cryptographic identity or trusted-reviewer registry. Software validates records and bytes, while relying on an authorized human review process for the truth of those attestations."
+    },
+    {
+      "severity": "PASS",
+      "topic": "temporal alignment and leakage controls",
+      "evidence": "Availability joins use explicit nonnegative assumed lags, UTC-aware timestamps, backward as-of joins, and enforce availability_time <= cutoff. Assumed/unknown provenance remains explicitly unknown. Forward log-return labels start after the prediction cutoff, use horizon-ahead closes, and carry future label availability; split protocol includes horizon purge and overlap checks. Preprocessing is specified as training-partition-only.",
+      "limitation": "Availability assumptions are scenario inputs, not verified source publication times. They cannot establish historical PIT validity."
+    },
+    {
+      "severity": "PASS_WITH_LIMITATION",
+      "topic": "ablation selection provenance and fairness",
+      "evidence": "Ablation selector requires empirical runner mode, verifies canonical artifact paths/current runner code, recomputes design fingerprint, revalidates operation/gate/protocol records, requires identical targets and exact origins, recomputes supported metrics from saved VALIDATION prediction rows, checks against manifest fold metrics, and ignores FINAL_TEST. It returns a labeled selection record with source manifest hashes. Plan construction reopens referenced manifests, verifies hashes, reruns selection/provenance checks, and rejects altered sources or forged tags. Tests cover validation-only scoring, software-fixture rejection, untagged/forged plan records, tampering, path escape, and origin matching.",
+      "limitation": "Artifact hashes demonstrate byte integrity but do not cryptographically authenticate who produced runner artifacts; human reviewer/rights-holder identity is likewise attested in records rather than verified by a trusted-signature registry. This is a bounded provenance trust assumption and does not block this software-only verification; no empirical selection was performed."
+    },
+    {
+      "severity": "PASS_WITH_LIMITATION",
+      "topic": "compatibility and test evidence",
+      "evidence": "Mode-specific tests exercise strict historical eligibility, retrospective exploratory gates, supplier rejection in software_test, synthetic artifact classification, temporal alignment, target timing, and ablation contracts. Root-provided verification reports 95 passing tests across nine suites.",
+      "limitation": "The supplied test evidence does not include a direct before/after fixture comparison for all legacy callers; strict historical requirements are preserved in code and mode tests, but broad compatibility is not proven by a full legacy corpus. The integrated suite is expected to report 98 passed after the manifest is refreshed; current run is 97 passed plus the expected manifest-integrity failure."
+    },
+    {
+      "severity": "PASS",
+      "topic": "empirical claims and figures",
+      "evidence": "Leaderboard metrics are null and all models are marked NOT_RUN_AUTHORIZATION_BLOCKED. Execution status records no empirical suppliers, target generation, training, metrics, or predictions. Figure manifest records no figures because no empirical results exist.",
+      "limitation": "No market-performance conclusion, winner, or empirical readiness conclusion is supported."
+    },
+    {
+      "severity": "PASS",
+      "topic": "reproducibility manifest",
+      "evidence": "Independent SHA-256 and byte-count validation found 0 mismatches among all 32 declared entries. The manifest explicitly excludes the manifest itself and both audit outputs as self/reviewer bootstrap artifacts."
+    }
+  ],
+  "software_verification": {
+    "result_as_recorded": "107 passed",
+    "independently_rerun_by_auditor": false,
+    "classification": "SOFTWARE_TEST_ONLY"
+  },
+  "reproducibility": {
+    "manifest_path": "research/quant/phase85/reproducibility_manifest.json",
+    "entries": 32,
+    "validated_entries": 32,
+    "mismatches": [],
+    "status": "VERIFIED",
+    "excluded_from_manifest": [
+      "research/quant/phase85/reproducibility_manifest.json",
+      "research/quant/phase85/independent_audit.json",
+      "research/quant/phase85/agents/audit/independent_review.json"
+    ]
+  },
+  "figure_review": {
+    "manifest": "reports/figures/phase85/figure_manifest.json",
+    "figures_expected": 0,
+    "status": "NO_EMPIRICAL_FIGURES"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "phase": 79,
+  "schema_version": 1,
+  "experiment_id": "xauusd_realized_volatility_phase79",
+  "task": "realized_volatility_forecasting",
+  "dataset_id": "eligible_dataset",
+  "instrument_id": "XAUUSD",
+  "horizons": [1, 5, 20],
+  "source_snapshot_id": "REQUIRED_FROM_ELIGIBLE_INPUT",
+  "source_classification": "AUTHORIZED_INTERNAL_WAREHOUSE",
+  "empirical_execution_enabled": false,
+  "research_mode": "RETROSPECTIVE_EXPLORATORY",
+  "target": {
+    "protocol_id": "xauusd_forward_realized_volatility_v1",
+    "protocol_path": "research/quant/phase79/target_protocol.json",
+    "protocol_sha256": "b131b16358d7061a570a022e61b861198e61d706a0d6e850c60688f4f53be2da",
+    "definition": "sqrt(sum of squared log close-to-close returns over the next h native observations)",
+    "horizons": [1, 5, 20],
+    "target_type": "continuous_nonnegative",
+    "prediction_cutoff": "feature observation time; all features must be available by cutoff",
+    "label_available_at": "at or after target realization",
+    "positive_domain_policy": "QLIKE forecasts must be strictly positive; reject invalid forecasts without outcome-dependent clipping or epsilon"
+  },
+  "features": {
+    "selection": "deterministic frozen feature IDs from existing verified matrix and registry",
+    "lagging": "features use current/past observations only and are selected before evaluation",
+    "families": ["market", "macro", "cot"],
+    "ablation": "all features and leave-one-family-out, on identical rolling-origin rows"
+  },
+  "models": ["training_mean", "persistence", "ewma_volatility", "ridge"],
+  "hyperparameters": {
+    "ridge_alpha": 1.0,
+    "ewma_alpha": 0.06,
+    "random_seeds": [0],
+    "search_budget": "fixed parameters; no tuning"
+  },
+  "evaluation": {
+    "method": "expanding rolling-origin chronological folds",
+    "runner_split": {"n_splits": 4, "min_train_size": 100, "test_size": 100},
+    "purge_observations": "maximum target horizon",
+    "embargo_observations": "maximum target horizon",
+    "final_holdout_claim": "none unless independently verified unexposed",
+    "preprocessing": "median imputation and scaling fit on training fold only",
+    "primary_metric": "QLIKE",
+    "secondary_metrics": ["MAE", "RMSE"],
+    "uncertainty": "paired moving-block bootstrap on chronological out-of-sample loss differences; fixed seed 79"
+  },
+  "eligibility": {
+    "gate_interface": "quant.eda.features.benchmark.eligibility.evaluate_eligibility(operation='model_execution')",
+    "required": "existing Phase 74 G1-G7 must all PASS with referenced verified evidence",
+    "current_status": "INELIGIBLE",
+    "current_gate_result": "research/quant/phase79/execution_results.json",
+    "synthetic_fixture_dataset_id": "phase79_synthetic_xauusd_fixture",
+    "synthetic_results_are_empirical": false
+  },
+  "execution": {
+    "synthetic_verification_command": ".venv/bin/python -m research.quant.phase79.run_phase79_synthetic",
+    "empirical_api": "quant.eda.features.benchmark.runner.run_experiment",
+    "empirical_mode": "empirical",
+    "empirical_command_template": "run_experiment(runner_spec, eligibility_evidence, mode='empirical', load_features=verified_feature_loader, build_targets=authorized_target_builder, artifact_dir=unique_output_dir)",
+    "runner_binding": {
+      "source_snapshot_id": "REQUIRED_VERIFIED_IMMUTABLE_SNAPSHOT",
+      "source_snapshot_dir": "REQUIRED_EXISTING_PHASE72_VERIFIED_SOURCE_BUNDLE",
+      "feature_ids": "FROZEN_EXISTING_REGISTRY_IDS_SELECTED_FOR_ELIGIBLE_SNAPSHOT",
+      "target_protocol_id": "xauusd_forward_realized_volatility_v1",
+      "target_protocol_sha256": "b131b16358d7061a570a022e61b861198e61d706a0d6e850c60688f4f53be2da",
+      "temporal_columns": {
+        "observation_time": "observation_timestamp",
+        "feature_available_at": "available_at",
+        "prediction_cutoff": "prediction_cutoff",
+        "target_interval_start": "target_interval_start",
+        "target_realization": "target_realization_time",
+        "label_available_at": "label_available_at"
+      },
+      "model_adapters": {
+        "training_mean": "training_mean",
+        "persistence": "persistence using explicit lagged_target feature",
+        "ewma_volatility": "ewma_volatility(alpha=0.06)",
+        "ridge": "ridge(alpha=1.0)"
+      },
+      "preprocessing": {"scale": true, "fit_scope": "training_fold_only"},
+      "metrics": ["qlike", "mae", "rmse"],
+      "authorization_note": "The runner evaluates existing gates before calling either supplier. A frozen protocol does not authorize its use."
+    }
+  }
+}

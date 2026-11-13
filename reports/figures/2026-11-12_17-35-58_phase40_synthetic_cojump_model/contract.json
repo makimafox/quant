@@ -1,0 +1,17 @@
+{
+  "classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+  "interpretation": "Synthetic only; not predictive evidence and not empirical authorization.",
+  "execution_count": 1,
+  "seed": 4012,
+  "session_count": 800,
+  "paired_bins_per_session": 80,
+  "minimum_coverage": 0.95,
+  "chronological_origins": {"train": 560, "test": 239},
+  "feature": "session co-jump fraction; 1.4826*MAD scales; both absolute returns strictly greater than 4x scale",
+  "model": "single feature Ridge on log next-session GC RV; training sample SD ddof=1; unpenalized intercept; SSE + 1.0*slope^2; exponentiate",
+  "baseline": "EWMA(0.94) of session GC RV; initialized with first synthetic training target, sequential through each origin",
+  "target": "next synthetic session GC RV = sum of squared one-minute GC returns",
+  "score": "row-wise QLIKE; exact shared origin/target keys",
+  "data": "deterministic generated paired returns only; no database, provider, or market data",
+  "fail_policy": "Preserve exact failure artifact; do not tune or retry."
+}

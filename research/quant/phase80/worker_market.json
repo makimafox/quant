@@ -1,0 +1,756 @@
+{
+  "artifact": "phase80_worker_market_inventory",
+  "generated_at_utc": "2026-11-13T09:22:56.569484+00:00",
+  "transaction": {
+    "isolation": "REPEATABLE READ",
+    "read_only": true,
+    "snapshot_id": "787:787:",
+    "external_downloads": false,
+    "ingestion_triggered": false,
+    "raw_rows_persisted": false
+  },
+  "discovery": {
+    "all_user_relations": [
+      {
+        "schema": "public",
+        "name": "cot_positioning",
+        "relation_kind": "r"
+      },
+      {
+        "schema": "public",
+        "name": "macro_indicators",
+        "relation_kind": "r"
+      },
+      {
+        "schema": "public",
+        "name": "market_prices",
+        "relation_kind": "r"
+      },
+      {
+        "schema": "public",
+        "name": "quant_daily_features",
+        "relation_kind": "r"
+      },
+      {
+        "schema": "public",
+        "name": "view_gold_eda_daily",
+        "relation_kind": "v"
+      }
+    ],
+    "market_relevant_relations": [
+      "market_prices",
+      "quant_daily_features",
+      "view_gold_eda_daily"
+    ],
+    "relation_count": 5
+  },
+  "datasets": [
+    {
+      "dataset_id": "public.market_prices",
+      "schema": "public",
+      "relation_kind": "r",
+      "row_count": 12706,
+      "columns": [
+        {
+          "name": "trade_date",
+          "data_type": "date",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "symbol",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "open",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "high",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "low",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "close",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "adj_close",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "volume",
+          "data_type": "bigint",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "price_status",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "ohlc_valid",
+          "data_type": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "volume_status",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "source",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "source_timestamp_th",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "ingested_at",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "provider_timestamp_raw",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "provider_symbol",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "source_exchange",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "source_interval",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        }
+      ],
+      "query": "SELECT * FROM public.\"market_prices\" ORDER BY symbol, trade_date",
+      "coverage": {
+        "start": "2016-11-06",
+        "end": "2026-11-05"
+      },
+      "frequency": {
+        "nominal": "daily/date-indexed",
+        "per_group_median_calendar_day_gap": {
+          "DX-Y.NYB": 1.0,
+          "XAGUSD": 1.0,
+          "XAUUSD": 1.0,
+          "^GSPC": 1.0,
+          "^VIX": 1.0
+        }
+      },
+      "snapshot": {
+        "id": "787:787:",
+        "expected_phase77_id": "787:787:",
+        "transaction_read_only": true,
+        "fingerprint_columns": [
+          "close",
+          "high",
+          "low",
+          "ohlc_valid",
+          "open",
+          "price_status",
+          "symbol",
+          "trade_date"
+        ],
+        "registered_source_fingerprint_sha256": "fa84bb9e1c77d22d0e0048f1cfc9e9c126df25f5e2e44c3a385a81186851089c",
+        "matches_phase77_manifest": true,
+        "phase77_manifest_sha256": "dd79556f3f8091ee331b3eaceeb56568812b8a138c9a31b9c02ed8d2e4fb9468"
+      },
+      "instrument_coverage": {
+        "DX-Y.NYB": {
+          "rows": 2514,
+          "start": "2016-11-07",
+          "end": "2026-11-05",
+          "source_values": [
+            "yfinance"
+          ],
+          "provider_symbols": [
+            "not_supplied"
+          ]
+        },
+        "XAGUSD": {
+          "rows": 2582,
+          "start": "2016-11-06",
+          "end": "2026-11-05",
+          "source_values": [
+            "tradingview"
+          ],
+          "provider_symbols": [
+            "OANDA:XAGUSD"
+          ]
+        },
+        "XAUUSD": {
+          "rows": 2582,
+          "start": "2016-11-06",
+          "end": "2026-11-05",
+          "source_values": [
+            "tradingview"
+          ],
+          "provider_symbols": [
+            "OANDA:XAUUSD"
+          ]
+        },
+        "^GSPC": {
+          "rows": 2513,
+          "start": "2016-11-07",
+          "end": "2026-11-05",
+          "source_values": [
+            "yfinance"
+          ],
+          "provider_symbols": [
+            "not_supplied"
+          ]
+        },
+        "^VIX": {
+          "rows": 2515,
+          "start": "2016-11-07",
+          "end": "2026-11-05",
+          "source_values": [
+            "yfinance"
+          ],
+          "provider_symbols": [
+            "not_supplied"
+          ]
+        }
+      }
+    },
+    {
+      "dataset_id": "public.quant_daily_features",
+      "schema": "public",
+      "relation_kind": "r",
+      "row_count": 2068,
+      "columns": [
+        {
+          "name": "trade_date",
+          "data_type": "date",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "gold_close",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "silver_close",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "sp500_close",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "vix_close",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "dxy_close",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "fed_funds_rate",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "real_yield_10y",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "cpi",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "gold_return_1d",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "sp500_return_1d",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "gold_volume_status",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "gold_ohlc_valid",
+          "data_type": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "market_availability_status",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "outlier_review_status",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "feature_status",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "silver_close_obs_date",
+          "data_type": "date",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "silver_close_age_days",
+          "data_type": "bigint",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "silver_close_is_carried",
+          "data_type": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "silver_close_availability_status",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "sp500_close_obs_date",
+          "data_type": "date",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "sp500_close_age_days",
+          "data_type": "bigint",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "sp500_close_is_carried",
+          "data_type": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "sp500_close_availability_status",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "vix_close_obs_date",
+          "data_type": "date",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "vix_close_age_days",
+          "data_type": "bigint",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "vix_close_is_carried",
+          "data_type": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "vix_close_availability_status",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "dxy_close_obs_date",
+          "data_type": "date",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "dxy_close_age_days",
+          "data_type": "bigint",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "dxy_close_is_carried",
+          "data_type": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "dxy_close_availability_status",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "fed_funds_rate_obs_date",
+          "data_type": "date",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "fed_funds_rate_age_days",
+          "data_type": "bigint",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "fed_funds_rate_is_carried",
+          "data_type": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "fed_funds_rate_availability_status",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "real_yield_10y_obs_date",
+          "data_type": "date",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "real_yield_10y_age_days",
+          "data_type": "bigint",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "real_yield_10y_is_carried",
+          "data_type": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "real_yield_10y_availability_status",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "cpi_obs_date",
+          "data_type": "date",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "cpi_age_days",
+          "data_type": "bigint",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "cpi_is_carried",
+          "data_type": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "cpi_availability_status",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "cpi_skipped_null_period",
+          "data_type": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        }
+      ],
+      "query": "SELECT * FROM public.\"quant_daily_features\" ORDER BY trade_date",
+      "coverage": {
+        "start": "2016-11-07",
+        "end": "2026-11-05"
+      },
+      "frequency": {
+        "nominal": "daily/date-indexed",
+        "per_group_median_calendar_day_gap": {}
+      },
+      "snapshot": {
+        "id": "787:787:",
+        "transaction_read_only": true,
+        "same_transaction_as_market_prices": true,
+        "lineage_status": "DERIVED; inherits source rights/PIT restrictions"
+      }
+    },
+    {
+      "dataset_id": "public.view_gold_eda_daily",
+      "schema": "public",
+      "relation_kind": "v",
+      "row_count": 2068,
+      "columns": [
+        {
+          "name": "trade_date",
+          "data_type": "date",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "spot_gold_close",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "spot_silver_close",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "gold_silver_ratio",
+          "data_type": "numeric",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "sp500_close",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "sp500_close_obs_date",
+          "data_type": "date",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "sp500_close_age_days",
+          "data_type": "bigint",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "sp500_close_is_carried",
+          "data_type": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "vix_close",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "vix_close_obs_date",
+          "data_type": "date",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "vix_close_is_carried",
+          "data_type": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "dxy_close",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "dxy_close_obs_date",
+          "data_type": "date",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "dxy_close_is_carried",
+          "data_type": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "fed_funds_rate",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "real_yield_10y",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "real_yield_10y_obs_date",
+          "data_type": "date",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "real_yield_10y_is_carried",
+          "data_type": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "cpi",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "cpi_obs_date",
+          "data_type": "date",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "cpi_skipped_null_period",
+          "data_type": "boolean",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "gold_return_1d",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "sp500_return_1d",
+          "data_type": "double precision",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        },
+        {
+          "name": "feature_status",
+          "data_type": "character varying",
+          "missing_count": 0,
+          "missing_fraction": 0.0
+        }
+      ],
+      "query": "SELECT * FROM public.\"view_gold_eda_daily\" ORDER BY trade_date",
+      "coverage": {
+        "start": "2016-11-07",
+        "end": "2026-11-05"
+      },
+      "frequency": {
+        "nominal": "daily/date-indexed",
+        "per_group_median_calendar_day_gap": {}
+      },
+      "snapshot": {
+        "id": "787:787:",
+        "transaction_read_only": true,
+        "same_transaction_as_market_prices": true,
+        "lineage_status": "DERIVED; inherits source rights/PIT restrictions"
+      }
+    }
+  ],
+  "dispositions": {
+    "public.market_prices": {
+      "status": "ANALYZED",
+      "operations": {
+        "feature_engineering": "AUTHORIZED_OWNER_ATTESTED_INTERNAL",
+        "descriptive_statistics": "AUTHORIZED_OWNER_ATTESTED_INTERNAL",
+        "reproducibility_analysis": "AUTHORIZED_OWNER_ATTESTED_INTERNAL",
+        "target_construction": "BLOCKED_WITH_REASON",
+        "model_training_or_evaluation": "BLOCKED_WITH_REASON",
+        "publication_or_export": "BLOCKED_WITH_REASON"
+      },
+      "reason": "Owner authorization is limited to internal feature engineering, descriptive statistics, and reproducibility; source terms and PIT are unverified; predictive gates fail."
+    },
+    "public.quant_daily_features": {
+      "status": "ANALYZED",
+      "operations": {
+        "descriptive_statistics": "AUTHORIZED_OWNER_ATTESTED_INTERNAL",
+        "predictive_modeling": "BLOCKED_WITH_REASON"
+      },
+      "reason": "Derived feature table; inherits upstream rights and PIT restrictions; not combined with raw cohort unless snapshot-bound."
+    },
+    "public.view_gold_eda_daily": {
+      "status": "ANALYZED",
+      "operations": {
+        "descriptive_statistics": "AUTHORIZED_OWNER_ATTESTED_INTERNAL",
+        "predictive_modeling": "BLOCKED_WITH_REASON"
+      },
+      "reason": "View over derived feature relation; duplicate/inherited lineage, no independent source."
+    }
+  },
+  "descriptive_research_evidence": {
+    "hypothesis": "The registered 20-row price_directional_balance feature is descriptively distinct from price_path_efficiency and realized_volatility_20 across market instruments; evaluated separately on the same verified source cohort.",
+    "evidence_artifact": "research/quant/phase80/descriptive_results.json",
+    "classification": "EMPIRICAL_DESCRIPTIVE"
+  },
+  "limitations": [
+    "No source/vendor license independently verified.",
+    "Trade dates and ingestion labels do not establish first availability or point-in-time status.",
+    "quant_daily_features and view_gold_eda_daily were inventoried but not merged with raw cohort due snapshot/lineage restrictions.",
+    "Column missingness is measured at full relation level and does not establish analytical usability."
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "phase": 84,
+  "status": "DESCRIPTIVE_ASOF_FEATURE_MATRICES_ONLY_NO_TARGETS",
+  "snapshot_id": "787:787:",
+  "relation_hashes": {
+    "public.cot_positioning": "315751a3db54bb5f4e0dca31d661cdf6ed9e87bc34a15f4436d0b588edd6fad5",
+    "public.macro_indicators": "4e93ddb89fb862ef61cf218ab98c39b8ab744c879e94e2d24e066e5d5484a4f9",
+    "public.market_prices": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936",
+    "public.quant_daily_features": "eee407091452311e62d5f35fc5ec6643e5723a303f58df395c180a83c7490a28",
+    "public.view_gold_eda_daily": "8cfe670780df301e003f009742d392d76c1175abe0d9caf16bd5996ab86520c9"
+  },
+  "assumption_scenarios": {
+    "primary_assumption": {
+      "path": "research/quant/phase84/feature_matrices/xauusd_features_primary_assumption.csv",
+      "sha256": "6459eeece95eace395353f113cae09d40d5d6ae2a901a231dbe901532a78ba3c",
+      "bytes": 4437447,
+      "lags": {
+        "market_days": 1,
+        "macro_daily_days": 1,
+        "cpi_days": 45,
+        "cot_days": 6
+      },
+      "rows": 2582,
+      "feature_count": 129,
+      "feature_families": {
+        "market": {
+          "features": 17,
+          "non_null_feature_values": 43481,
+          "feature_value_slots": 43894,
+          "features_with_any_values": 17,
+          "complete_rows": 2503
+        },
+        "market:DX-Y.NYB": {
+          "features": 17,
+          "non_null_feature_values": 43417,
+          "feature_value_slots": 43894,
+          "features_with_any_values": 17,
+          "complete_rows": 2497
+        },
+        "market:XAGUSD": {
+          "features": 17,
+          "non_null_feature_values": 43464,
+          "feature_value_slots": 43894,
+          "features_with_any_values": 17,
+          "complete_rows": 2502
+        },
+        "market:^GSPC": {
+          "features": 17,
+          "non_null_feature_values": 43436,
+          "feature_value_slots": 43894,
+          "features_with_any_values": 17,
+          "complete_rows": 2499
+        },
+        "market:^VIX": {
+          "features": 17,
+          "non_null_feature_values": 43436,
+          "feature_value_slots": 43894,
+          "features_with_any_values": 17,
+          "complete_rows": 2499
+        },
+        "cross_asset": {
+          "features": 7,
+          "non_null_feature_values": 17941,
+          "feature_value_slots": 18074,
+          "features_with_any_values": 7,
+          "complete_rows": 2521
+        },
+        "macro:CPIAUCSL": {
+          "features": 7,
+          "non_null_feature_values": 14646,
+          "feature_value_slots": 18074,
+          "features_with_any_values": 7,
+          "complete_rows": 1851
+        },
+        "macro:DFF": {
+          "features": 7,
+          "non_null_feature_values": 14333,
+          "feature_value_slots": 18074,
+          "features_with_any_values": 6,
+          "complete_rows": 0
+        },
+        "macro:DFII10": {
+          "features": 7,
+          "non_null_feature_values": 6085,
+          "feature_value_slots": 18074,
+          "features_with_any_values": 7,
+          "complete_rows": 29
+        },
+        "macro_extra:CPIAUCSL:macro_cpi_yoy_12": {
+          "features": 1,
+          "non_null_feature_values": 2276,
+          "feature_value_slots": 2582,
+          "features_with_any_values": 1,
+          "complete_rows": 2276
+        },
+        "macro_extra:DFF:macro_level_zscore_prior_60": {
+          "features": 1,
+          "non_null_feature_values": 2540,
+          "feature_value_slots": 2582,
+          "features_with_any_values": 1,
+          "complete_rows": 2540
+        },
+        "macro_extra:DFII10:macro_level_zscore_prior_60": {
+          "features": 1,
+          "non_null_feature_values": 1418,
+          "feature_value_slots": 2582,
+          "features_with_any_values": 1,
+          "complete_rows": 1418
+        },
+        "macro_extra:DFF:macro_real_yield_minus_fed_funds": {
+          "features": 1,
+          "non_null_feature_values": 2580,
+          "feature_value_slots": 2582,
+          "features_with_any_values": 1,
+          "complete_rows": 2580
+        },
+        "cot": {
+          "features": 12,
+          "non_null_feature_values": 30300,
+          "feature_value_slots": 30984,
+          "features_with_any_values": 12,
+          "complete_rows": 2319
+        }
+      },
+      "complete_rows_all_features": 0
+    },
+    "sensitivity_lag_plus": {
+      "path": "research/quant/phase84/feature_matrices/xauusd_features_sensitivity_lag_plus.csv",
+      "sha256": "72b81aa29e2d6a4f35ea7dc72bb7e730ad3ababed0d1ed710265df0786b6b55e",
+      "bytes": 4437174,
+      "lags": {
+        "market_days": 2,
+        "macro_daily_days": 2,
+        "cpi_days": 60,
+        "cot_days": 8
+      },
+      "rows": 2582,
+      "feature_count": 129,
+      "feature_families": {
+        "market": {
+          "features": 17,
+          "non_null_feature_values": 43481,
+          "feature_value_slots": 43894,
+          "features_with_any_values": 17,
+          "complete_rows": 2503
+        },
+        "market:DX-Y.NYB": {
+          "features": 17,
+          "non_null_feature_values": 43401,
+          "feature_value_slots": 43894,
+          "features_with_any_values": 17,
+          "complete_rows": 2496
+        },
+        "market:XAGUSD": {
+          "features": 17,
+          "non_null_feature_values": 43448,
+          "feature_value_slots": 43894,
+          "features_with_any_values": 17,
+          "complete_rows": 2501
+        },
+        "market:^GSPC": {
+          "features": 17,
+          "non_null_feature_values": 43423,
+          "feature_value_slots": 43894,
+          "features_with_any_values": 17,
+          "complete_rows": 2499
+        },
+        "market:^VIX": {
+          "features": 17,
+          "non_null_feature_values": 43423,
+          "feature_value_slots": 43894,
+          "features_with_any_values": 17,
+          "complete_rows": 2499
+        },
+        "cross_asset": {
+          "features": 7,
+          "non_null_feature_values": 17934,
+          "feature_value_slots": 18074,
+          "features_with_any_values": 7,
+          "complete_rows": 2520
+        },
+        "macro:CPIAUCSL": {
+          "features": 7,
+          "non_null_feature_values": 14620,
+          "feature_value_slots": 18074,
+          "features_with_any_values": 7,
+          "complete_rows": 1851
+        },
+        "macro:DFF": {
+          "features": 7,
+          "non_null_feature_values": 14342,
+          "feature_value_slots": 18074,
+          "features_with_any_values": 6,
+          "complete_rows": 0
+        },
+        "macro:DFII10": {
+          "features": 7,
+          "non_null_feature_values": 6094,
+          "feature_value_slots": 18074,
+          "features_with_any_values": 7,
+          "complete_rows": 29
+        },
+        "macro_extra:CPIAUCSL:macro_cpi_yoy_12": {
+          "features": 1,
+          "non_null_feature_values": 2265,
+          "feature_value_slots": 2582,
+          "features_with_any_values": 1,
+          "complete_rows": 2265
+        },
+        "macro_extra:DFF:macro_level_zscore_prior_60": {
+          "features": 1,
+          "non_null_feature_values": 2539,
+          "feature_value_slots": 2582,
+          "features_with_any_values": 1,
+          "complete_rows": 2539
+        },
+        "macro_extra:DFII10:macro_level_zscore_prior_60": {
+          "features": 1,
+          "non_null_feature_values": 1417,
+          "feature_value_slots": 2582,
+          "features_with_any_values": 1,
+          "complete_rows": 1417
+        },
+        "macro_extra:DFF:macro_real_yield_minus_fed_funds": {
+          "features": 1,
+          "non_null_feature_values": 2579,
+          "feature_value_slots": 2582,
+          "features_with_any_values": 1,
+          "complete_rows": 2579
+        },
+        "cot": {
+          "features": 12,
+          "non_null_feature_values": 30276,
+          "feature_value_slots": 30984,
+          "features_with_any_values": 12,
+          "complete_rows": 2317
+        }
+      },
+      "complete_rows_all_features": 0
+    }
+  },
+  "input_sha256": {
+    "research/quant/phase84/agents/market/market_feature_matrix.csv": "05483a18a7780136eaed792d59aaf430f62a356dd7d4b340ecc01c6d06765cc2",
+    "research/quant/phase84/agents/macro/macro_feature_matrix_snapshot_787.csv": "8a6c0f8c60a261e0289aa5a1ff64fde5f25ed491a7d48f97f7c15913b9451b54",
+    "research/quant/phase84/agents/cot_cross_asset/cot_feature_matrix.csv": "552fcb44cf8cfbdf5dc6edc20da5dfaae4fd84bee85ce812dd18644e83441271",
+    "research/quant/phase84/agents/cot_cross_asset/cross_asset_feature_matrix.csv": "e733034389d20458032300ecbd53b1d8e2062e4bf00dbc452efe8d5b7e2f9973",
+    "research/quant/phase83/agents/macro/macro_candidate_matrix_787.csv": "91c337cf8c64bfc2f7ce84774b3e624df648ad8220a4bca3b6dc049441add053",
+    "research/quant/phase83/agents/macro/candidate_manifest.json": "448d3e1b9cfe2c7b5fbe6b4914205e4ddf80697abaf095f24f2c2c97f0ac4cc4",
+    "research/quant/phase84/timing_assumptions.json": "991b63f02dc64dc3f9ba58f5e54203ca88f41ef6b7015c7096e1fb62fed32bfd"
+  },
+  "alignment_rule": "Backward as-of join on assumed availability date <= XAUUSD trade date. No future observations; cross-asset rows are lagged at least 1 calendar day.",
+  "cross_phase_reuse": "Three descriptive Phase83 macro transforms were reused only after Phase83 snapshot ID and raw relation SHA-256 matched the fresh Phase84 macro source hash. No prior prediction/target/result matrix was joined.",
+  "target_column_created": false,
+  "empirical_training_performed": false,
+  "predictive_eligible": false,
+  "lag_choice_note": "Both named scenarios are preserved; coverage is reported for each. No scenario is selected based on predictive outcomes or a full-cohort performance screen."
+}

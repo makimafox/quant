@@ -1,0 +1,286 @@
+{
+  "hypotheses": [
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.market_prices",
+      "feature_id": "candle_body_range_fraction",
+      "formula": "(close_t - open_t) / (high_t - low_t)",
+      "hypothesis_id": "DESCRIPTIVE-CANDLE-BODY-FRACTION",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.market_prices",
+      "feature_id": "close_location_value",
+      "formula": "(2*close_t - high_t - low_t) / (high_t - low_t)",
+      "hypothesis_id": "REUSE-DESCRIPTIVE-CLOSE-LOCATION",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "REUSED_DESCRIPTIVE_IMPLEMENTATION"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.cot_positioning",
+      "feature_id": "cot_net_position_change",
+      "formula": "net_speculative_position_t - net_speculative_position_(t-1), adjacent stored GOLD report rows",
+      "hypothesis_id": "H46-3",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "REUSED_DESCRIPTIVE_IMPLEMENTATION"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.cot_positioning",
+      "feature_id": "cot_net_position_change_13_reports",
+      "formula": "net_speculative_position_t - net_speculative_position_(t-13)",
+      "hypothesis_id": "DESCRIPTIVE-COT-QUARTERLY-NET-CHANGE",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.cot_positioning",
+      "feature_id": "cot_net_position_share",
+      "formula": "net_speculative_position_t / open_interest_t",
+      "hypothesis_id": "H46-3",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "REUSED_DESCRIPTIVE_IMPLEMENTATION"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.cot_positioning",
+      "feature_id": "cot_net_to_gross_position_share",
+      "formula": "net_speculative_position / (noncomm_long + noncomm_short + noncomm_spread)",
+      "hypothesis_id": "DESCRIPTIVE-COT-NET-TO-GROSS-SHARE",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.cot_positioning",
+      "feature_id": "cot_noncommercial_spread_share",
+      "formula": "noncomm_spread_t / (noncomm_long_t + noncomm_short_t + noncomm_spread_t)",
+      "hypothesis_id": "DESCRIPTIVE-COT-NONCOMMERCIAL-SPREAD-COMPOSITION",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.market_prices",
+      "feature_id": "drawdown_20",
+      "formula": "close_t / max(close[t-19:t]) - 1",
+      "hypothesis_id": "DESCRIPTIVE-MARKET-ROLLING-DRAWDOWN",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.market_prices",
+      "feature_id": "garman_klass_volatility_20",
+      "formula": "sqrt(mean(0.5*log(high_i/low_i)^2 - (2*log(2)-1)*log(close_i/open_i)^2, i=t-19..t))",
+      "hypothesis_id": "REUSE-RANGE-VOLATILITY-FAMILY",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "REUSED_DESCRIPTIVE_IMPLEMENTATION"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.market_prices",
+      "feature_id": "log_range_autocorrelation_1_20",
+      "formula": "corr(log(high/low)_(t-20:t-1), log(high/low)_(t-19:t)) over 20 adjacent pairs",
+      "hypothesis_id": "DESCRIPTIVE-RANGE-PERSISTENCE",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.macro_indicators",
+      "feature_id": "macro_change_acceleration",
+      "formula": "{\"CPIAUCSL\":\"(value_t/value_(t-1)-1) - (value_(t-1)/value_(t-2)-1), consecutive months\",\"DFF\":\"(value_t-value_(t-1)) - (value_(t-1)-value_(t-2))\",\"DFII10\":\"(value_t-value_(t-1)) - (value_(t-1)-value_(t-2))\"}",
+      "hypothesis_id": "DESCRIPTIVE-MACRO-CHANGE-ACCELERATION",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.macro_indicators",
+      "feature_id": "macro_change_directional_balance_20",
+      "formula": "mean(sign(native_change_i), i=t-19..t); CPI native_change is adjacent-month percent change",
+      "hypothesis_id": "DESCRIPTIVE-MACRO-CHANGE-DIRECTION-PERSISTENCE",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.macro_indicators",
+      "feature_id": "macro_change_volatility_20",
+      "formula": "population_std(native_change_i, i=t-19..t); CPI native_change is adjacent-month percent change",
+      "hypothesis_id": "DESCRIPTIVE-MACRO-CHANGE-DISPERSION",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.macro_indicators",
+      "feature_id": "macro_level_zscore_20",
+      "formula": "(value_t - mean(value[t-19:t])) / population_std(value[t-19:t])",
+      "hypothesis_id": "DESCRIPTIVE-MACRO-LEVEL-ZSCORE",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.macro_indicators",
+      "feature_id": "macro_native_change",
+      "formula": "{\"CPIAUCSL\":\"value_t / value_(t-1) - 1, adjacent observed months only\",\"DFF\":\"value_t - value_(t-1), adjacent stored native observations\",\"DFII10\":\"value_t - value_(t-1), adjacent stored native observations\"}",
+      "hypothesis_id": "H46-MACRO-NATIVE-CHANGE",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "REUSED_DESCRIPTIVE_IMPLEMENTATION"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.market_prices",
+      "feature_id": "momentum_5",
+      "formula": "close_t / close_(t-5) - 1",
+      "hypothesis_id": "DESCRIPTIVE-MARKET-MOMENTUM-5",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.market_prices",
+      "feature_id": "momentum_60",
+      "formula": "close_t / close_(t-60) - 1",
+      "hypothesis_id": "DESCRIPTIVE-MARKET-MOMENTUM-60",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.market_prices",
+      "feature_id": "open_to_prior_close_log_change",
+      "formula": "log(open_t / close_(t-1)), where t-1 is the previous stored native row for the same symbol",
+      "hypothesis_id": "DESCRIPTIVE-OPEN-TO-PRIOR-CLOSE-CHANGE",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.market_prices",
+      "feature_id": "opening_gap_to_prior_range_pct",
+      "formula": "(open_t - high_(t-1))/close_(t-1) if open_t > high_(t-1); (open_t - low_(t-1))/close_(t-1) if open_t < low_(t-1); else 0",
+      "hypothesis_id": "DESCRIPTIVE-OPENING-GAP-TO-PRIOR-RANGE",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.market_prices",
+      "feature_id": "parkinson_volatility_20",
+      "formula": "sqrt(mean(log(high_i / low_i)^2, i=t-19..t) / (4*log(2)))",
+      "hypothesis_id": "REUSE-RANGE-VOLATILITY-FAMILY",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "REUSED_DESCRIPTIVE_IMPLEMENTATION"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.market_prices",
+      "feature_id": "price_directional_balance_20",
+      "formula": "mean(sign(log(close_i / close_(i-1))) over the 20 latest returns)",
+      "hypothesis_id": "DESCRIPTIVE-DIRECTIONAL-IMBALANCE",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.market_prices",
+      "feature_id": "price_path_efficiency_20",
+      "formula": "abs(log(close_t / close_(t-20))) / sum(abs(log(close_i / close_(i-1))) over the 20 latest returns)",
+      "hypothesis_id": "DESCRIPTIVE-PRICE-PATH-EFFICIENCY",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED"
+    },
+    {
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.market_prices",
+      "feature_id": "realized_volatility_20",
+      "formula": "sqrt(sum(log(close_i / close_(i-1))^2, i=t-19..t))",
+      "hypothesis_id": "REUSE-REALIZED-VOLATILITY-FAMILY",
+      "prediction_target": null,
+      "predictive_eligible": false,
+      "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+      "status": "REUSED_DESCRIPTIVE_IMPLEMENTATION"
+    }
+  ],
+  "limitations": [
+    "All implemented matrix values are HISTORICAL_DESCRIPTIVE_ONLY.",
+    "Feature implementation, descriptive statistics, and redundancy screening are not predictive validation.",
+    "Data use relies on the owner-provided academic-research attestation; source/vendor terms are not independently verified."
+  ],
+  "schema_version": 1,
+  "screened_but_not_implemented": [
+    {
+      "hypothesis_id": "CROSS-ASSET-ASOF-RELATIONSHIPS",
+      "reason": "Market, macro, and COT source fields contain observation/report dates and batch ingestion timestamps, not authenticated historical availability times; no cross-source join was performed.",
+      "status": "BLOCKED_TEMPORAL_VALIDITY"
+    },
+    {
+      "hypothesis_id": "MULTI-SOURCE-FEATURE-INTERACTIONS",
+      "reason": "Required upstream inputs lack a common verified decision-time information set; no arbitrary products were generated.",
+      "status": "BLOCKED_ALIGNMENT_AND_NO_DISTINCT_PREREGISTERED_MECHANISM"
+    },
+    {
+      "hypothesis_id": "INTRADAY-COJUMP",
+      "reason": "Live warehouse inventory contains no intraday synchronized quote/event table.",
+      "status": "BLOCKED_DATA"
+    },
+    {
+      "hypothesis_id": "QUANT-DAILY-FEATURES-REUSE",
+      "reason": "This existing 2,068-row derived table is observation-date-aligned and explicitly non-PIT; its 93 unresolved outlier flags and source carry fields remain inventoried but were not re-promoted into a feature matrix.",
+      "status": "EXCLUDED_FROM_NEW_FEATURE_COMPUTATION"
+    }
+  ],
+  "source_snapshot_id": "787:787:"
+}

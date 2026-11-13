@@ -1,0 +1,188 @@
+[
+  {
+    "availability_rule": "Current stored OHLC row only; historical bar completion and first availability are unverified.",
+    "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+    "dataset_id": "public.market_prices",
+    "feature_id": "close_location_value",
+    "formula": "(2*close_t - high_t - low_t) / (high_t - low_t)",
+    "hypothesis_id": "DESCRIPTIVE-CLOSE-LOCATION",
+    "lookback": 0,
+    "missing_value_policy": "NaN for invalid OHLC, missing/unobserved status, nonpositive inputs, or zero range.",
+    "required_history": 1,
+    "source_columns": [
+      "symbol",
+      "trade_date",
+      "high",
+      "low",
+      "close",
+      "price_status",
+      "ohlc_valid"
+    ],
+    "units": "unspecified",
+    "version": "1.0.0"
+  },
+  {
+    "availability_rule": "CFTC report date only; no publication, vintage, or first-available clock is stored.",
+    "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+    "dataset_id": "public.cot_positioning",
+    "feature_id": "cot_net_position_change",
+    "formula": "net_speculative_position_t - net_speculative_position_(t-1), adjacent stored GOLD report rows",
+    "hypothesis_id": "H46-3",
+    "lookback": 1,
+    "missing_value_policy": "Preserve missing positions and NaN warmup; never carry values forward.",
+    "required_history": 2,
+    "source_columns": [
+      "commodity",
+      "report_date",
+      "net_speculative_position",
+      "source",
+      "ingested_at"
+    ],
+    "units": "unspecified",
+    "version": "1.0.0"
+  },
+  {
+    "availability_rule": "CFTC report date only; no publication, vintage, or first-available clock is stored.",
+    "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+    "dataset_id": "public.cot_positioning",
+    "feature_id": "cot_net_position_share",
+    "formula": "net_speculative_position_t / open_interest_t",
+    "hypothesis_id": "H46-3",
+    "lookback": 0,
+    "missing_value_policy": "Preserve missing inputs; zero or negative open interest yields NaN; never carry values forward.",
+    "required_history": 1,
+    "source_columns": [
+      "commodity",
+      "report_date",
+      "net_speculative_position",
+      "open_interest",
+      "source",
+      "ingested_at"
+    ],
+    "units": "unspecified",
+    "version": "1.0.0"
+  },
+  {
+    "availability_rule": "Requires each current-window OHLC bar to be complete; historical completion/availability is unverified.",
+    "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+    "dataset_id": "public.market_prices",
+    "feature_id": "garman_klass_volatility_20",
+    "formula": "sqrt(mean(0.5*log(high_i/low_i)^2 - (2*log(2)-1)*log(close_i/open_i)^2, i=t-19..t))",
+    "hypothesis_id": "REUSE-RANGE-VOLATILITY-FAMILY",
+    "lookback": 20,
+    "missing_value_policy": "Full window required; missing or ohlc_valid=false OHLC in any dependency leaves output NaN; zero variance maps to zero.",
+    "required_history": 20,
+    "source_columns": [
+      "symbol",
+      "trade_date",
+      "open",
+      "high",
+      "low",
+      "close",
+      "price_status",
+      "ohlc_valid"
+    ],
+    "units": "unspecified",
+    "version": "1.0.0"
+  },
+  {
+    "availability_rule": "Observation/reference date only; no release, vintage, or first-available clock is stored.",
+    "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+    "dataset_id": "public.macro_indicators",
+    "feature_id": "macro_native_change",
+    "formula": "{\"CPIAUCSL\":\"value_t / value_(t-1) - 1, adjacent observed months only\",\"DFF\":\"value_t - value_(t-1), adjacent stored native observations\",\"DFII10\":\"value_t - value_(t-1), adjacent stored native observations\"}",
+    "hypothesis_id": "H46-MACRO-NATIVE-CHANGE",
+    "lookback": 1,
+    "missing_value_policy": "Preserve source-null rows and NaN warmup; do not bridge a null or date gap; CPI requires adjacent calendar months.",
+    "required_history": 2,
+    "source_columns": [
+      "series_id",
+      "obs_date",
+      "source_obs_date",
+      "value",
+      "value_status",
+      "source",
+      "ingested_at"
+    ],
+    "units": "unspecified",
+    "version": "1.0.0"
+  },
+  {
+    "availability_rule": "Requires each current-window OHLC bar to be complete; historical completion/availability is unverified.",
+    "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+    "dataset_id": "public.market_prices",
+    "feature_id": "parkinson_volatility_20",
+    "formula": "sqrt(mean(log(high_i / low_i)^2, i=t-19..t) / (4*log(2)))",
+    "hypothesis_id": "REUSE-RANGE-VOLATILITY-FAMILY",
+    "lookback": 20,
+    "missing_value_policy": "Full window required; missing or ohlc_valid=false high/low in any dependency leaves output NaN.",
+    "required_history": 20,
+    "source_columns": [
+      "symbol",
+      "trade_date",
+      "high",
+      "low",
+      "price_status",
+      "ohlc_valid"
+    ],
+    "units": "unspecified",
+    "version": "1.0.0"
+  },
+  {
+    "availability_rule": "Uses current and prior native rows as stored; historical bar availability is unverified.",
+    "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+    "dataset_id": "public.market_prices",
+    "feature_id": "price_directional_balance_20",
+    "formula": "mean(sign(log(close_i / close_(i-1))) over the 20 latest returns)",
+    "hypothesis_id": "DESCRIPTIVE-DIRECTIONAL-IMBALANCE",
+    "lookback": 20,
+    "missing_value_policy": "Preserve NaN until a complete finite positive-close window; zero return contributes sign 0.",
+    "required_history": 21,
+    "source_columns": [
+      "symbol",
+      "trade_date",
+      "close",
+      "price_status"
+    ],
+    "units": "unspecified",
+    "version": "1.0.0"
+  },
+  {
+    "availability_rule": "Uses current and prior native rows as stored; historical bar availability is unverified.",
+    "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+    "dataset_id": "public.market_prices",
+    "feature_id": "price_path_efficiency_20",
+    "formula": "abs(log(close_t / close_(t-20))) / sum(abs(log(close_i / close_(i-1))) over the 20 latest returns)",
+    "hypothesis_id": "DESCRIPTIVE-PRICE-PATH-EFFICIENCY",
+    "lookback": 20,
+    "missing_value_policy": "Preserve NaN until a complete finite positive-close window; zero path length is NaN.",
+    "required_history": 21,
+    "source_columns": [
+      "symbol",
+      "trade_date",
+      "close",
+      "price_status"
+    ],
+    "units": "unspecified",
+    "version": "1.0.0"
+  },
+  {
+    "availability_rule": "Requires the current and previous close rows; actual historical bar availability is unverified.",
+    "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+    "dataset_id": "public.market_prices",
+    "feature_id": "realized_volatility_20",
+    "formula": "sqrt(sum(log(close_i / close_(i-1))^2, i=t-19..t))",
+    "hypothesis_id": "REUSE-REALIZED-VOLATILITY-FAMILY",
+    "lookback": 20,
+    "missing_value_policy": "Full window required; missing/non-observed close in any dependency leaves output NaN.",
+    "required_history": 21,
+    "source_columns": [
+      "symbol",
+      "trade_date",
+      "close",
+      "price_status"
+    ],
+    "units": "unspecified",
+    "version": "1.0.0"
+  }
+]

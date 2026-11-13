@@ -1,0 +1,42 @@
+{
+  "phase": 84,
+  "snapshot_id": "787:787:",
+  "descriptive_feature_decisions": [
+    {
+      "feature": "macro_DFF__macro_change_shock_scale",
+      "status": "RETAIN_REGISTERED_UNAVAILABLE_IN_FULL_COHORT",
+      "reason": "No finite values under the primary aligned scenario. It remains in the candidate registry; any future model fold must decide availability from training data only."
+    },
+    {
+      "feature": "cot__cot_stored_vs_recomputed_spec_share",
+      "status": "RETAIN_AS_DATA_QUALITY_CANDIDATE_CONSTANT_IN_FULL_COHORT",
+      "reason": "Observed as constant on the descriptive cohort. No global feature exclusion or model selection is inferred; fold-local training checks control future availability."
+    },
+    {
+      "feature_family": "market",
+      "status": "RETAIN_DESCRIPTIVE_CANDIDATES",
+      "reason": "Coverage and correlations were computed; overlapping momentum, volatility and range features remain candidates without predictive ranking."
+    },
+    {
+      "feature_family": "macro",
+      "status": "RETAIN_DESCRIPTIVE_ONLY",
+      "reason": "Macro observation timestamps are not release/first-availability clocks; date lags are explicit assumptions with a sensitivity scenario."
+    },
+    {
+      "feature_family": "cot",
+      "status": "RETAIN_DESCRIPTIVE_ONLY",
+      "reason": "COT report timestamps are not historical publication timestamps; assumed release-date lags are documented and varied."
+    },
+    {
+      "feature_family": "cross_asset",
+      "status": "RETAIN_DESCRIPTIVE_ONLY",
+      "reason": "Same-date synchronization is unverified; joined features are delayed under the documented date-lag scenarios."
+    }
+  ],
+  "empirical_model_decision": {
+    "status": "DO_NOT_EXECUTE_UNDER_CURRENT_EXISTING_CONTROLS",
+    "why": "The structured authorization record and existing Phase74/Phase82/Phase83 runner controls do not authorize target generation or model training, and the runner requires verified point-in-time and unexposed evaluation conditions. No alternative eligible warehouse dataset was found.",
+    "winner_by_horizon": {"1": null, "5": null, "20": null},
+    "no_synthetic_scores": true
+  }
+}

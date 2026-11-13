@@ -1,0 +1,387 @@
+{
+  "alignment_status": "NOT_JOINED; source availability clocks are not verified",
+  "authorization_evidence": "Owner attestation recorded in EDA_MISSION.md:117; source/vendor terms are not independently verified.",
+  "database": "quant_warehouse",
+  "database_role": "quant",
+  "database_snapshot_id": "783:783:",
+  "feature_catalog_version": "1.0.0",
+  "feature_registry_path": "feature_registry.json",
+  "feature_registry_sha256": "51495a42a92ec17a1f2653dd923f891343be0e1937b6781fc1093637322a53a3",
+  "manifest_version": 1,
+  "matrices": {
+    "cot_positioning": {
+      "availability_evidence_ref": null,
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.cot_positioning",
+      "feature_columns": [
+        "cot_net_position_change@1.0.0",
+        "cot_net_position_share@1.0.0"
+      ],
+      "feature_definitions": [
+        {
+          "availability_rule": "CFTC report date only; no publication, vintage, or first-available clock is stored.",
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "dataset_id": "public.cot_positioning",
+          "feature_id": "cot_net_position_change",
+          "formula": "net_speculative_position_t - net_speculative_position_(t-1), adjacent stored GOLD report rows",
+          "hypothesis_id": "H46-3",
+          "lookback": 1,
+          "missing_value_policy": "Preserve missing positions and NaN warmup; never carry values forward.",
+          "required_history": 2,
+          "source_columns": [
+            "commodity",
+            "report_date",
+            "net_speculative_position",
+            "source",
+            "ingested_at"
+          ],
+          "units": "unspecified",
+          "version": "1.0.0"
+        },
+        {
+          "availability_rule": "CFTC report date only; no publication, vintage, or first-available clock is stored.",
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "dataset_id": "public.cot_positioning",
+          "feature_id": "cot_net_position_share",
+          "formula": "net_speculative_position_t / open_interest_t",
+          "hypothesis_id": "H46-3",
+          "lookback": 0,
+          "missing_value_policy": "Preserve missing inputs; zero or negative open interest yields NaN; never carry values forward.",
+          "required_history": 1,
+          "source_columns": [
+            "commodity",
+            "report_date",
+            "net_speculative_position",
+            "open_interest",
+            "source",
+            "ingested_at"
+          ],
+          "units": "unspecified",
+          "version": "1.0.0"
+        }
+      ],
+      "instrument_count": 1,
+      "lineage_semantics": "Each row has a hash over its registered source dependency windows and source group fingerprint.",
+      "manifest_version": 1,
+      "matrix_sha256": "aa41a34dbec95a1fe92355789814c9dfbd7a3c6f01ef0f190f4000867583fdd7",
+      "missing_values": {
+        "cot_net_position_change@1.0.0": 1,
+        "cot_net_position_share@1.0.0": 0
+      },
+      "row_count": 522,
+      "source_fingerprint": "21f42afd1133bcd48efe13770c7f78c6571b7adb35557bbbc0822d9bc43ba74c",
+      "source_snapshot_id": "783:783:"
+    },
+    "macro_indicators": {
+      "availability_evidence_ref": null,
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.macro_indicators",
+      "feature_columns": [
+        "macro_native_change@1.0.0"
+      ],
+      "feature_definitions": [
+        {
+          "availability_rule": "Observation/reference date only; no release, vintage, or first-available clock is stored.",
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "dataset_id": "public.macro_indicators",
+          "feature_id": "macro_native_change",
+          "formula": "{\"CPIAUCSL\":\"value_t / value_(t-1) - 1, adjacent observed months only\",\"DFF\":\"value_t - value_(t-1), adjacent stored native observations\",\"DFII10\":\"value_t - value_(t-1), adjacent stored native observations\"}",
+          "hypothesis_id": "H46-MACRO-NATIVE-CHANGE",
+          "lookback": 1,
+          "missing_value_policy": "Preserve source-null rows and NaN warmup; do not bridge a null or date gap; CPI requires adjacent calendar months.",
+          "required_history": 2,
+          "source_columns": [
+            "series_id",
+            "obs_date",
+            "source_obs_date",
+            "value",
+            "value_status",
+            "source",
+            "ingested_at"
+          ],
+          "units": "unspecified",
+          "version": "1.0.0"
+        }
+      ],
+      "instrument_count": 3,
+      "lineage_semantics": "Each row has a hash over its registered source dependency windows and source group fingerprint.",
+      "manifest_version": 1,
+      "matrix_sha256": "03796dbca490af8a76e6b405eedd1052915882ea4092ab09a3bf324020d9bb00",
+      "missing_values": {
+        "macro_native_change@1.0.0": 225
+      },
+      "row_count": 6380,
+      "source_fingerprint": "74b4400acdc1678b98d8454721a9a470909fc7cfaca78310ead4febb3e465bd7",
+      "source_snapshot_id": "783:783:"
+    },
+    "market_prices": {
+      "availability_evidence_ref": null,
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "dataset_id": "public.market_prices",
+      "feature_columns": [
+        "price_path_efficiency_20@1.0.0",
+        "price_directional_balance_20@1.0.0",
+        "realized_volatility_20@1.0.0",
+        "parkinson_volatility_20@1.0.0",
+        "garman_klass_volatility_20@1.0.0",
+        "close_location_value@1.0.0"
+      ],
+      "feature_definitions": [
+        {
+          "availability_rule": "Uses current and prior native rows as stored; historical bar availability is unverified.",
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "dataset_id": "public.market_prices",
+          "feature_id": "price_path_efficiency_20",
+          "formula": "abs(log(close_t / close_(t-20))) / sum(abs(log(close_i / close_(i-1))) over the 20 latest returns)",
+          "hypothesis_id": "DESCRIPTIVE-PRICE-PATH-EFFICIENCY",
+          "lookback": 20,
+          "missing_value_policy": "Preserve NaN until a complete finite positive-close window; zero path length is NaN.",
+          "required_history": 21,
+          "source_columns": [
+            "symbol",
+            "trade_date",
+            "close",
+            "price_status"
+          ],
+          "units": "unspecified",
+          "version": "1.0.0"
+        },
+        {
+          "availability_rule": "Uses current and prior native rows as stored; historical bar availability is unverified.",
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "dataset_id": "public.market_prices",
+          "feature_id": "price_directional_balance_20",
+          "formula": "mean(sign(log(close_i / close_(i-1))) over the 20 latest returns)",
+          "hypothesis_id": "DESCRIPTIVE-DIRECTIONAL-IMBALANCE",
+          "lookback": 20,
+          "missing_value_policy": "Preserve NaN until a complete finite positive-close window; zero return contributes sign 0.",
+          "required_history": 21,
+          "source_columns": [
+            "symbol",
+            "trade_date",
+            "close",
+            "price_status"
+          ],
+          "units": "unspecified",
+          "version": "1.0.0"
+        },
+        {
+          "availability_rule": "Requires the current and previous close rows; actual historical bar availability is unverified.",
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "dataset_id": "public.market_prices",
+          "feature_id": "realized_volatility_20",
+          "formula": "sqrt(sum(log(close_i / close_(i-1))^2, i=t-19..t))",
+          "hypothesis_id": "REUSE-REALIZED-VOLATILITY-FAMILY",
+          "lookback": 20,
+          "missing_value_policy": "Full window required; missing/non-observed close in any dependency leaves output NaN.",
+          "required_history": 21,
+          "source_columns": [
+            "symbol",
+            "trade_date",
+            "close",
+            "price_status"
+          ],
+          "units": "unspecified",
+          "version": "1.0.0"
+        },
+        {
+          "availability_rule": "Requires each current-window OHLC bar to be complete; historical completion/availability is unverified.",
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "dataset_id": "public.market_prices",
+          "feature_id": "parkinson_volatility_20",
+          "formula": "sqrt(mean(log(high_i / low_i)^2, i=t-19..t) / (4*log(2)))",
+          "hypothesis_id": "REUSE-RANGE-VOLATILITY-FAMILY",
+          "lookback": 20,
+          "missing_value_policy": "Full window required; missing or ohlc_valid=false high/low in any dependency leaves output NaN.",
+          "required_history": 20,
+          "source_columns": [
+            "symbol",
+            "trade_date",
+            "high",
+            "low",
+            "price_status",
+            "ohlc_valid"
+          ],
+          "units": "unspecified",
+          "version": "1.0.0"
+        },
+        {
+          "availability_rule": "Requires each current-window OHLC bar to be complete; historical completion/availability is unverified.",
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "dataset_id": "public.market_prices",
+          "feature_id": "garman_klass_volatility_20",
+          "formula": "sqrt(mean(0.5*log(high_i/low_i)^2 - (2*log(2)-1)*log(close_i/open_i)^2, i=t-19..t))",
+          "hypothesis_id": "REUSE-RANGE-VOLATILITY-FAMILY",
+          "lookback": 20,
+          "missing_value_policy": "Full window required; missing or ohlc_valid=false OHLC in any dependency leaves output NaN; zero variance maps to zero.",
+          "required_history": 20,
+          "source_columns": [
+            "symbol",
+            "trade_date",
+            "open",
+            "high",
+            "low",
+            "close",
+            "price_status",
+            "ohlc_valid"
+          ],
+          "units": "unspecified",
+          "version": "1.0.0"
+        },
+        {
+          "availability_rule": "Current stored OHLC row only; historical bar completion and first availability are unverified.",
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "dataset_id": "public.market_prices",
+          "feature_id": "close_location_value",
+          "formula": "(2*close_t - high_t - low_t) / (high_t - low_t)",
+          "hypothesis_id": "DESCRIPTIVE-CLOSE-LOCATION",
+          "lookback": 0,
+          "missing_value_policy": "NaN for invalid OHLC, missing/unobserved status, nonpositive inputs, or zero range.",
+          "required_history": 1,
+          "source_columns": [
+            "symbol",
+            "trade_date",
+            "high",
+            "low",
+            "close",
+            "price_status",
+            "ohlc_valid"
+          ],
+          "units": "unspecified",
+          "version": "1.0.0"
+        }
+      ],
+      "instrument_count": 5,
+      "lineage_semantics": "Each row has a hash over its registered source dependency windows and source group fingerprint.",
+      "manifest_version": 1,
+      "matrix_sha256": "5bbd36675ecf3e17727ed50f2efcac04c1132a7eedddd69110c306b0a170a7de",
+      "missing_values": {
+        "close_location_value@1.0.0": 0,
+        "garman_klass_volatility_20@1.0.0": 95,
+        "parkinson_volatility_20@1.0.0": 95,
+        "price_directional_balance_20@1.0.0": 100,
+        "price_path_efficiency_20@1.0.0": 100,
+        "realized_volatility_20@1.0.0": 100
+      },
+      "row_count": 12706,
+      "source_fingerprint": "2c542148781c1166988611a8ec85858ca7fe6910048c1c5c0afddca16680efc9",
+      "source_snapshot_id": "783:783:"
+    }
+  },
+  "matrix_files": {
+    "cot_positioning": {
+      "columns": [
+        "dataset_id",
+        "instrument_id",
+        "observation_timestamp",
+        "availability_status",
+        "available_at",
+        "availability_evidence_ref",
+        "source_snapshot_id",
+        "lineage_ref",
+        "source_lineage",
+        "computation_hash",
+        "feature_versions",
+        "cot_net_position_change@1.0.0",
+        "cot_net_position_share@1.0.0"
+      ],
+      "missing_values": {
+        "availability_evidence_ref": 522,
+        "availability_status": 0,
+        "available_at": 522,
+        "computation_hash": 0,
+        "cot_net_position_change@1.0.0": 1,
+        "cot_net_position_share@1.0.0": 0,
+        "dataset_id": 0,
+        "feature_versions": 0,
+        "instrument_id": 0,
+        "lineage_ref": 0,
+        "observation_timestamp": 0,
+        "source_lineage": 0,
+        "source_snapshot_id": 0
+      },
+      "path": "cot_positioning.csv",
+      "rows": 522,
+      "sha256": "38a01c139106f4742b6d374fb31a4e8245cd577c557c0d48ab7a4cb9bc718886"
+    },
+    "macro_indicators": {
+      "columns": [
+        "dataset_id",
+        "instrument_id",
+        "observation_timestamp",
+        "availability_status",
+        "available_at",
+        "availability_evidence_ref",
+        "source_snapshot_id",
+        "lineage_ref",
+        "source_lineage",
+        "computation_hash",
+        "feature_versions",
+        "macro_native_change@1.0.0"
+      ],
+      "missing_values": {
+        "availability_evidence_ref": 6380,
+        "availability_status": 0,
+        "available_at": 6380,
+        "computation_hash": 0,
+        "dataset_id": 0,
+        "feature_versions": 0,
+        "instrument_id": 0,
+        "lineage_ref": 0,
+        "macro_native_change@1.0.0": 225,
+        "observation_timestamp": 0,
+        "source_lineage": 0,
+        "source_snapshot_id": 0
+      },
+      "path": "macro_indicators.csv",
+      "rows": 6380,
+      "sha256": "2dc77d05a3d352f49da5e1f97d4de79ab7fa6d60b92dc8b421af7dd4cd8cc2dc"
+    },
+    "market_prices": {
+      "columns": [
+        "dataset_id",
+        "instrument_id",
+        "observation_timestamp",
+        "availability_status",
+        "available_at",
+        "availability_evidence_ref",
+        "source_snapshot_id",
+        "lineage_ref",
+        "source_lineage",
+        "computation_hash",
+        "feature_versions",
+        "price_path_efficiency_20@1.0.0",
+        "price_directional_balance_20@1.0.0",
+        "realized_volatility_20@1.0.0",
+        "parkinson_volatility_20@1.0.0",
+        "garman_klass_volatility_20@1.0.0",
+        "close_location_value@1.0.0"
+      ],
+      "missing_values": {
+        "availability_evidence_ref": 12706,
+        "availability_status": 0,
+        "available_at": 12706,
+        "close_location_value@1.0.0": 0,
+        "computation_hash": 0,
+        "dataset_id": 0,
+        "feature_versions": 0,
+        "garman_klass_volatility_20@1.0.0": 95,
+        "instrument_id": 0,
+        "lineage_ref": 0,
+        "observation_timestamp": 0,
+        "parkinson_volatility_20@1.0.0": 95,
+        "price_directional_balance_20@1.0.0": 100,
+        "price_path_efficiency_20@1.0.0": 100,
+        "realized_volatility_20@1.0.0": 100,
+        "source_lineage": 0,
+        "source_snapshot_id": 0
+      },
+      "path": "market_prices.csv",
+      "rows": 12706,
+      "sha256": "e971c2768c620c0a9d90328be7084a0683a21e438b5ea97392bed0b5dfdf873b"
+    }
+  },
+  "predictive_status": "NOT_ELIGIBLE; every output is HISTORICAL_DESCRIPTIVE_ONLY",
+  "snapshot_started_at": "2026-11-12T16:59:57.376462+00:00",
+  "transaction_read_only": true
+}

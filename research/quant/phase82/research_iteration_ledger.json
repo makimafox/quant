@@ -1,0 +1,41 @@
+{
+  "phase": 82,
+  "max_iterations": 3,
+  "completed_iterations": 1,
+  "iterations": [
+    {
+      "iteration": 1,
+      "hypotheses": [
+        "Market: volatility-scaled 5-row momentum; range expansion 5-vs-20; trend-volatility interaction.",
+        "Macro: magnitude-weighted change imbalance; prior-dispersion-scaled acceleration; shock-to-median scale.",
+        "COT/cross-asset: net-position share acceleration; silver-minus-gold relative returns/momentum."
+      ],
+      "outcomes": {
+        "hypothesis_registration": "COMPLETE",
+        "parallel_feature_engineering": "COMPLETE_A_B_C",
+        "feature_quality": "COMPLETE_DESCRIPTIVE_COHORT",
+        "data_alignment": "BLOCKED_NO_VERIFIED_COMMON_INFORMATION_CUTOFF; no cross-snapshot merge",
+        "model_input_integration": "BLOCKED_BARRIER_2",
+        "target_construction": "NOT_PERFORMED_BY_ELIGIBILITY_GATE",
+        "model_training": "NOT_PERFORMED",
+        "walk_forward": "NOT_PERFORMED",
+        "feature_ablation": "NOT_PERFORMED",
+        "independent_audit": "PASS_WITH_LIMITATIONS",
+        "feedback": "MARKET_H1_H2_RETAINED_PENDING_ELIGIBILITY; MARKET_H3_DEFERRED_REDUNDANT; MACRO_AND_COT_CROSS_ASSET_DESCRIPTIVE_ONLY",
+        "software_verification": "PASS_102_TESTS"
+      }
+    }
+  ],
+  "compute_usage": {
+    "warehouse_reads": "Phase82 read-only REPEATABLE READ catalog check at 787:787: enumerated one non-system schema and five relations; market/COT feature worker queries read-only; macro from archived 783 matrix; no writes/ingestion.",
+    "model_compute": "zero empirical model fits; zero empirical target rows",
+    "software_checks": "102 passed, 0 failed in focused suite; guarded model entrypoint returned exit code 2 before data access.",
+    "quantitative_runtime_or_compute_seconds": "not consistently instrumented across parallel workers"
+  },
+  "token_usage": {
+    "status": "NOT_AVAILABLE_FROM_AGENT_TOOL_TELEMETRY",
+    "reported_total": null,
+    "note": "No token accounting endpoint was exposed to the research director; no estimate is fabricated."
+  },
+  "stop_reason": "No operation-specific authorization, point-in-time clocks, target permission, or unexposed evaluation cohort; further candidate model search is prohibited until eligibility evidence changes."
+}

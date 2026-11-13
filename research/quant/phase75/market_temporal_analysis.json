@@ -1,0 +1,491 @@
+{
+  "dataset": "market feature matrix only; no warehouse query",
+  "dataset_id": "public.market_prices",
+  "date_range": {
+    "end": "2026-11-05",
+    "start": "2016-11-06"
+  },
+  "feature_distributions": {
+    "candle_body_range_fraction@1.0.0": {
+      "mean": 0.0023686037805866755,
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "observed": 12706,
+      "quantiles": {
+        "0": -1.0,
+        "0.01": -0.933391700271497,
+        "0.25": -0.462436875709133,
+        "0.5": 0.0,
+        "0.75": 0.463756121780714,
+        "0.99": 0.9448818186013005,
+        "1": 1.0
+      },
+      "rows": 12706,
+      "sd_sample": 0.53440946553307
+    },
+    "close_location_value@1.0.0": {
+      "mean": -0.002867313875265006,
+      "missing": 0,
+      "missing_fraction": 0.0,
+      "observed": 12706,
+      "quantiles": {
+        "0": -1.0,
+        "0.01": -0.9899379850909678,
+        "0.25": -0.562709524397555,
+        "0.5": -3.1165837509771156e-07,
+        "0.75": 0.5555555555555893,
+        "0.99": 0.9910108335205071,
+        "1": 1.0
+      },
+      "rows": 12706,
+      "sd_sample": 0.6093098715260574
+    },
+    "garman_klass_volatility_20@1.0.0": {
+      "mean": 0.02208783471653815,
+      "missing": 95,
+      "missing_fraction": 0.007476782622383126,
+      "observed": 12611,
+      "quantiles": {
+        "0": 0.0018171146169222395,
+        "0.01": 0.00237818832257033,
+        "0.25": 0.005083227000947757,
+        "0.5": 0.009444324644744961,
+        "0.75": 0.021262878274071133,
+        "0.99": 0.11527237210465176,
+        "1": 0.2150071373207435
+      },
+      "rows": 12706,
+      "sd_sample": 0.028753746336142336
+    },
+    "log_range_autocorrelation_1_20@1.0.0": {
+      "mean": 0.08644111844512617,
+      "missing": 100,
+      "missing_fraction": 0.007870297497245396,
+      "observed": 12606,
+      "quantiles": {
+        "0": -0.7156876052419879,
+        "0.01": -0.47613389871962386,
+        "0.25": -0.10498112716563072,
+        "0.5": 0.07145032032702928,
+        "0.75": 0.27129712009446966,
+        "0.99": 0.7219001037147864,
+        "1": 0.940987019444784
+      },
+      "rows": 12706,
+      "sd_sample": 0.2682275922696084
+    },
+    "open_to_prior_close_log_change@1.0.0": {
+      "mean": 0.001923499824571733,
+      "missing": 5,
+      "missing_fraction": 0.0003935148748622698,
+      "observed": 12701,
+      "quantiles": {
+        "0": -0.24538397960339972,
+        "0.01": -0.04032161006021944,
+        "0.25": -0.0002906999331056973,
+        "0.5": 0.0,
+        "0.75": 0.0008735281520025844,
+        "0.99": 0.07718473171740702,
+        "1": 0.35957711521393687
+      },
+      "rows": 12706,
+      "sd_sample": 0.0183927340117131
+    },
+    "parkinson_volatility_20@1.0.0": {
+      "mean": 0.02182620267100458,
+      "missing": 95,
+      "missing_fraction": 0.007476782622383126,
+      "observed": 12611,
+      "quantiles": {
+        "0": 0.0018283670006463435,
+        "0.01": 0.002430161618750493,
+        "0.25": 0.005090865345170238,
+        "0.5": 0.00946241648997623,
+        "0.75": 0.02121638990530677,
+        "0.99": 0.1158706918339589,
+        "1": 0.21119004838999508
+      },
+      "rows": 12706,
+      "sd_sample": 0.028224391127454014
+    },
+    "price_directional_balance_20@1.0.0": {
+      "mean": 0.02718546723782326,
+      "missing": 100,
+      "missing_fraction": 0.007870297497245396,
+      "observed": 12606,
+      "quantiles": {
+        "0": -0.7,
+        "0.01": -0.4,
+        "0.25": -0.1,
+        "0.5": 0.0,
+        "0.75": 0.2,
+        "0.99": 0.5,
+        "1": 0.8
+      },
+      "rows": 12706,
+      "sd_sample": 0.21269292810112028
+    },
+    "price_path_efficiency_20@1.0.0": {
+      "mean": 0.22336985551701513,
+      "missing": 100,
+      "missing_fraction": 0.007870297497245396,
+      "observed": 12606,
+      "quantiles": {
+        "0": 0.0,
+        "0.01": 0.0029092367207730753,
+        "0.25": 0.09301180290897001,
+        "0.5": 0.1923739190736716,
+        "0.75": 0.3258910386875339,
+        "0.99": 0.678261680829564,
+        "1": 0.8959946755509209
+      },
+      "rows": 12706,
+      "sd_sample": 0.16227452968166686
+    },
+    "realized_volatility_20@1.0.0": {
+      "mean": 0.10087866724923614,
+      "missing": 100,
+      "missing_fraction": 0.007870297497245396,
+      "observed": 12606,
+      "quantiles": {
+        "0": 0.0076823407880962785,
+        "0.01": 0.010807301651298864,
+        "0.25": 0.02471475215186392,
+        "0.5": 0.043981790515095015,
+        "0.75": 0.09614322652114934,
+        "0.99": 0.6137883372429925,
+        "1": 0.9685508636553363
+      },
+      "rows": 12706,
+      "sd_sample": 0.13311789814920957
+    }
+  },
+  "hypotheses": [
+    {
+      "alternative": "Positive persistence across adjacent stored rows.",
+      "id": "MKT-TEMP-PERSIST-01",
+      "mechanism": "Overlapping rolling volatility and path metrics may exhibit persistence; observed autocorrelation may be partly mechanical due to shared input windows.",
+      "null": "No cross-instrument temporal persistence at the specified row lags.",
+      "scope": "descriptive only; no target or prediction."
+    },
+    {
+      "alternative": "Nonzero cross-sectional pooled contemporaneous association.",
+      "id": "MKT-VOL-ASSOC-02",
+      "mechanism": "Same-row OHLC summaries may co-vary with the realized-volatility proxy.",
+      "null": "No linear contemporaneous association in the stored feature rows.",
+      "scope": "descriptive association only; no causal/predictive interpretation."
+    }
+  ],
+  "instrument_count": 5,
+  "interpretation_limitations": [
+    "Rows are date-indexed but source bar completion/availability is not verified.",
+    "Rolling features with 20-row dependency have overlapping windows, so autocorrelation is not evidence of an independent persistent process.",
+    "Rows are irregular trading dates; lags count stored rows, not calendar days.",
+    "Pooled correlations can mix instruments and regimes; no causal or predictive inference.",
+    "Unbalanced instrument coverage and feature missingness affect cross-instrument summaries.",
+    "Provider rights are owner-attested only; no claim of provider-term clearance."
+  ],
+  "methods": {
+    "acf": "For each instrument and lag k in [1,5,20] stored rows, compute Pearson correlation over pairwise finite feature observations at t and t-k; summarize across instruments, unweighted.",
+    "multiple_testing": "Exploratory; no inferential p-values; 9 features x 3 lags plus associations.",
+    "ordering": "sort by instrument_id and observation_timestamp; no cross-instrument joining",
+    "same_row_association": "Pooled Pearson correlation with realized_volatility_20; purely contemporaneous descriptive comparison.",
+    "summary_statistics": "Observed values only; missing values excluded; linear-interpolated empirical quantiles."
+  },
+  "phase": "75",
+  "reproducibility": {
+    "code_path": "research/quant/phase75/analyze_market.py",
+    "code_revision": "2c8aba2fe1d6b5accc4eb35b7aaf56c2fedf5afe",
+    "command": ".venv/bin/python research/quant/phase75/analyze_market.py /tmp/phase75_market_temporal_analysis_replay.json",
+    "dependencies": "Python standard library only",
+    "generated_at_utc": "2026-11-13T07:01:15.504292+00:00",
+    "python_version": "Python 3.13.9",
+    "source_sha256": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+  },
+  "row_count": 12706,
+  "same_row_volatility_association": {
+    "candle_body_range_fraction@1.0.0": {
+      "paired_n": 12606,
+      "pearson_with_realized_volatility_same_row": -0.13072375129825797
+    },
+    "close_location_value@1.0.0": {
+      "paired_n": 12606,
+      "pearson_with_realized_volatility_same_row": -0.1727259627104537
+    },
+    "garman_klass_volatility_20@1.0.0": {
+      "paired_n": 12606,
+      "pearson_with_realized_volatility_same_row": 0.9650375076814707
+    },
+    "log_range_autocorrelation_1_20@1.0.0": {
+      "paired_n": 12606,
+      "pearson_with_realized_volatility_same_row": 0.30631568566649325
+    },
+    "open_to_prior_close_log_change@1.0.0": {
+      "paired_n": 12606,
+      "pearson_with_realized_volatility_same_row": 0.15383091692969567
+    },
+    "parkinson_volatility_20@1.0.0": {
+      "paired_n": 12606,
+      "pearson_with_realized_volatility_same_row": 0.9756193417777138
+    },
+    "price_directional_balance_20@1.0.0": {
+      "paired_n": 12606,
+      "pearson_with_realized_volatility_same_row": -0.23048132017670006
+    },
+    "price_path_efficiency_20@1.0.0": {
+      "paired_n": 12606,
+      "pearson_with_realized_volatility_same_row": -0.15335715841921774
+    },
+    "realized_volatility_20@1.0.0": {
+      "paired_n": 12606,
+      "pearson_with_realized_volatility_same_row": 1.0
+    }
+  },
+  "source": {
+    "authorization_basis": "snapshot manifest says OWNER_ATTESTED internal research; terms not independently verified",
+    "availability_statuses": [
+      "HISTORICAL_DESCRIPTIVE_ONLY"
+    ],
+    "historical_first_availability": "UNVERIFIED",
+    "path": "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+    "sha256": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+    "snapshot_id": "783:783:"
+  },
+  "temporal_dependence": {
+    "candle_body_range_fraction@1.0.0": {
+      "1": {
+        "instrument_acf_mean": -0.013989396692634968,
+        "instrument_acf_median": -0.013101194590117405,
+        "instrument_acf_q25": -0.017106493053676487,
+        "instrument_acf_q75": 0.0014782794534468047,
+        "instrument_count": 5,
+        "pairwise_n_total": 12701
+      },
+      "20": {
+        "instrument_acf_mean": 0.007025225538051063,
+        "instrument_acf_median": 0.009459139610839506,
+        "instrument_acf_q25": -0.00264956763158508,
+        "instrument_acf_q75": 0.01862646463573571,
+        "instrument_count": 5,
+        "pairwise_n_total": 12606
+      },
+      "5": {
+        "instrument_acf_mean": 0.016878363970653235,
+        "instrument_acf_median": 0.016004796124358407,
+        "instrument_acf_q25": 0.014696138937974555,
+        "instrument_acf_q75": 0.016414892947802587,
+        "instrument_count": 5,
+        "pairwise_n_total": 12681
+      }
+    },
+    "close_location_value@1.0.0": {
+      "1": {
+        "instrument_acf_mean": -0.0029981287543175686,
+        "instrument_acf_median": 0.00849752312351527,
+        "instrument_acf_q25": -0.013337794970746834,
+        "instrument_acf_q75": 0.009938871323668002,
+        "instrument_count": 5,
+        "pairwise_n_total": 12701
+      },
+      "20": {
+        "instrument_acf_mean": 0.013619867700366925,
+        "instrument_acf_median": 0.0192615038848134,
+        "instrument_acf_q25": 0.001462577325094057,
+        "instrument_acf_q75": 0.021937050113149167,
+        "instrument_count": 5,
+        "pairwise_n_total": 12606
+      },
+      "5": {
+        "instrument_acf_mean": 0.030201291201603662,
+        "instrument_acf_median": 0.029002024783128962,
+        "instrument_acf_q25": 0.027877153234785543,
+        "instrument_acf_q75": 0.029297051944931655,
+        "instrument_count": 5,
+        "pairwise_n_total": 12681
+      }
+    },
+    "garman_klass_volatility_20@1.0.0": {
+      "1": {
+        "instrument_acf_mean": 0.99224320876436,
+        "instrument_acf_median": 0.9931335658980949,
+        "instrument_acf_q25": 0.99308070868626,
+        "instrument_acf_q75": 0.9939891560568426,
+        "instrument_count": 5,
+        "pairwise_n_total": 12606
+      },
+      "20": {
+        "instrument_acf_mean": 0.5329614800328363,
+        "instrument_acf_median": 0.5684170311519258,
+        "instrument_acf_q25": 0.5091048652723597,
+        "instrument_acf_q75": 0.6696654692370285,
+        "instrument_count": 5,
+        "pairwise_n_total": 12511
+      },
+      "5": {
+        "instrument_acf_mean": 0.9235000956953238,
+        "instrument_acf_median": 0.9353470451827854,
+        "instrument_acf_q25": 0.9261729903916022,
+        "instrument_acf_q75": 0.9426981513054176,
+        "instrument_count": 5,
+        "pairwise_n_total": 12586
+      }
+    },
+    "log_range_autocorrelation_1_20@1.0.0": {
+      "1": {
+        "instrument_acf_mean": 0.9359246572325961,
+        "instrument_acf_median": 0.9394084531272022,
+        "instrument_acf_q25": 0.9285642330603765,
+        "instrument_acf_q75": 0.9440368360495494,
+        "instrument_count": 5,
+        "pairwise_n_total": 12601
+      },
+      "20": {
+        "instrument_acf_mean": 0.11617884196284937,
+        "instrument_acf_median": 0.14487980109352577,
+        "instrument_acf_q25": 0.015960234031075493,
+        "instrument_acf_q75": 0.16798964884204684,
+        "instrument_count": 5,
+        "pairwise_n_total": 12506
+      },
+      "5": {
+        "instrument_acf_mean": 0.6925905551472635,
+        "instrument_acf_median": 0.7212826405057006,
+        "instrument_acf_q25": 0.642712330358712,
+        "instrument_acf_q75": 0.7220586752305834,
+        "instrument_count": 5,
+        "pairwise_n_total": 12581
+      }
+    },
+    "open_to_prior_close_log_change@1.0.0": {
+      "1": {
+        "instrument_acf_mean": -0.03494492854396668,
+        "instrument_acf_median": -0.03213529535772855,
+        "instrument_acf_q25": -0.07672717154340629,
+        "instrument_acf_q75": -0.02897410029354267,
+        "instrument_count": 5,
+        "pairwise_n_total": 12696
+      },
+      "20": {
+        "instrument_acf_mean": -0.025347408219859528,
+        "instrument_acf_median": -0.0013655501363565607,
+        "instrument_acf_q25": -0.06877600113249807,
+        "instrument_acf_q75": 0.017823336035448868,
+        "instrument_count": 5,
+        "pairwise_n_total": 12601
+      },
+      "5": {
+        "instrument_acf_mean": 0.05457992311361933,
+        "instrument_acf_median": 0.0604681431486222,
+        "instrument_acf_q25": 0.004458467188857317,
+        "instrument_acf_q75": 0.0828369477379311,
+        "instrument_count": 5,
+        "pairwise_n_total": 12676
+      }
+    },
+    "parkinson_volatility_20@1.0.0": {
+      "1": {
+        "instrument_acf_mean": 0.9921251040697537,
+        "instrument_acf_median": 0.9932436850993873,
+        "instrument_acf_q25": 0.9928837441978341,
+        "instrument_acf_q75": 0.9934004991462705,
+        "instrument_count": 5,
+        "pairwise_n_total": 12606
+      },
+      "20": {
+        "instrument_acf_mean": 0.5279843341411609,
+        "instrument_acf_median": 0.5806681899479113,
+        "instrument_acf_q25": 0.5155999401246623,
+        "instrument_acf_q75": 0.6525052351265359,
+        "instrument_count": 5,
+        "pairwise_n_total": 12511
+      },
+      "5": {
+        "instrument_acf_mean": 0.9230669592910912,
+        "instrument_acf_median": 0.9352087190947176,
+        "instrument_acf_q25": 0.930490842545023,
+        "instrument_acf_q75": 0.9432239090218355,
+        "instrument_count": 5,
+        "pairwise_n_total": 12586
+      }
+    },
+    "price_directional_balance_20@1.0.0": {
+      "1": {
+        "instrument_acf_mean": 0.9383786013170159,
+        "instrument_acf_median": 0.9357990046658409,
+        "instrument_acf_q25": 0.9357160552604018,
+        "instrument_acf_q75": 0.9413382115767462,
+        "instrument_count": 5,
+        "pairwise_n_total": 12601
+      },
+      "20": {
+        "instrument_acf_mean": -0.0032262498866607627,
+        "instrument_acf_median": -0.009548735064232013,
+        "instrument_acf_q25": -0.015378315204408775,
+        "instrument_acf_q75": -0.006989492853133763,
+        "instrument_count": 5,
+        "pairwise_n_total": 12506
+      },
+      "5": {
+        "instrument_acf_mean": 0.7278818501497621,
+        "instrument_acf_median": 0.7296187126432353,
+        "instrument_acf_q25": 0.7158744391299685,
+        "instrument_acf_q75": 0.7309676902927145,
+        "instrument_count": 5,
+        "pairwise_n_total": 12581
+      }
+    },
+    "price_path_efficiency_20@1.0.0": {
+      "1": {
+        "instrument_acf_mean": 0.8424448163895724,
+        "instrument_acf_median": 0.8621316620371123,
+        "instrument_acf_q25": 0.8471853424935909,
+        "instrument_acf_q75": 0.8625274843064801,
+        "instrument_count": 5,
+        "pairwise_n_total": 12601
+      },
+      "20": {
+        "instrument_acf_mean": -0.03339421541074875,
+        "instrument_acf_median": -0.03655939677897225,
+        "instrument_acf_q25": -0.07185459322840416,
+        "instrument_acf_q75": 0.020827694643191275,
+        "instrument_count": 5,
+        "pairwise_n_total": 12506
+      },
+      "5": {
+        "instrument_acf_mean": 0.4404081173497015,
+        "instrument_acf_median": 0.451333587637251,
+        "instrument_acf_q25": 0.44474619998445714,
+        "instrument_acf_q75": 0.4789152198814956,
+        "instrument_count": 5,
+        "pairwise_n_total": 12581
+      }
+    },
+    "realized_volatility_20@1.0.0": {
+      "1": {
+        "instrument_acf_mean": 0.9862554970311674,
+        "instrument_acf_median": 0.987978510782655,
+        "instrument_acf_q25": 0.9856658226353276,
+        "instrument_acf_q75": 0.9887417971533264,
+        "instrument_count": 5,
+        "pairwise_n_total": 12601
+      },
+      "20": {
+        "instrument_acf_mean": 0.47355229610663035,
+        "instrument_acf_median": 0.5508337437519715,
+        "instrument_acf_q25": 0.5215234465527492,
+        "instrument_acf_q75": 0.5517415757071032,
+        "instrument_count": 5,
+        "pairwise_n_total": 12506
+      },
+      "5": {
+        "instrument_acf_mean": 0.9072515119196023,
+        "instrument_acf_median": 0.9206578981256857,
+        "instrument_acf_q25": 0.9157197830550291,
+        "instrument_acf_q75": 0.9308892539111298,
+        "instrument_count": 5,
+        "pairwise_n_total": 12581
+      }
+    }
+  },
+  "track": "A_DESCRIPTIVE_QUANT_RESEARCH"
+}

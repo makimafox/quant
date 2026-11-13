@@ -34,6 +34,14 @@ quant = "quant:main"
 quant-forward = "quant.eda.forward_cli:main"
 quant-phase23-eda = "quant.eda.phase23_cli:main"
 quant-phase24-forward = "quant.eda.multi_asset_forward_cli:main"
+quant-feature-snapshot = "quant.eda.features.database_snapshot:main"
+quant-feature-ohlc-snapshot = "quant.eda.features.ohlc_snapshot:main"
+quant-feature-matrices = "quant.eda.features.feature_matrix:main"
+quant-feature-diagnostics = "quant.eda.features.matrix_diagnostics:main"
+quant-feature-snapshot-ledger = "quant.eda.features.incremental_ledger:main"
+quant-feature-snapshot-sync = "quant.eda.features.incremental_ledger:sync_main"
+quant-ledger-sync = "quant.eda.features.incremental_ledger:sync_main"
+quant-prospective-features = "quant.eda.prospective_features:main"
 
 [build-system]
 requires = ["uv_build>=0.11.17,<0.12.0"]

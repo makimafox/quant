@@ -1,0 +1,157 @@
+{
+  "phase": 73,
+  "schema_version": 1,
+  "assessment_scope": "Operation-specific authorization and target-construction eligibility based only on repository-local evidence. No empirical targets were generated.",
+  "evidence_standard": {
+    "statuses": ["VERIFIED", "PARTIALLY_VERIFIED", "UNVERIFIED", "CONTRADICTED", "NOT_APPLICABLE"],
+    "decision_rule": "Owner statements and internal validators document claims but do not independently establish vendor terms. Descriptive permission is not extended to predictive operations. Missing required evidence blocks the dependent operation.",
+    "assessment_time": "2026-11-13",
+    "verification_method": "Read-only inspection of cited repository artifacts and status records; no vendor/source contracts independently verified."
+  },
+  "authorization_evidence": [
+    {
+      "claim": "Owner attestation says existing PostgreSQL observations are permitted for academic research, ML training, testing, and evaluation.",
+      "status": "PARTIALLY_VERIFIED",
+      "source_artifact": "EDA_MISSION.md",
+      "location": "lines 116-118",
+      "relevant_timestamp": "2026-11-13 worktree content; underlying grant date not documented here",
+      "snapshot_identity": "Existing PostgreSQL warehouse; current Phase 72 matrix snapshot 783:783:",
+      "verification_method": "Compared the owner statement with repository authorization registry and source-use gate documentation.",
+      "limitations": "This is owner-provided attestation, not independently verified vendor/source terms. Scope is broad and is not bound to the active Phase 72/73 dataset, protocol, and evidence hashes. Conflicts with the fail-closed source-use README and the current Phase 72 blocked decision.",
+      "applicable_operations": ["descriptive_research", "feature_engineering", "predictive_target_construction", "model_training", "model_evaluation"]
+    },
+    {
+      "claim": "Authorization registry only records owner-attested feature engineering, descriptive statistics, and reproducibility purposes, with predictive/model use subject to additional gates.",
+      "status": "VERIFIED",
+      "source_artifact": "research/features/data_use_authorization.json",
+      "location": "whole file; authority_source EDA_MISSION.md:117-118",
+      "relevant_timestamp": "artifact content as present in current worktree",
+      "snapshot_identity": "public.market_prices, public.macro_indicators, public.cot_positioning; existing internal PostgreSQL records",
+      "verification_method": "Inspected registered purpose list, scope, status, and limitations.",
+      "limitations": "The record itself expressly says owner-attested and not independently verified against vendor terms; its purpose list omits target construction, model training/testing, and publication/export.",
+      "applicable_operations": ["descriptive_research", "feature_engineering", "reproducibility_analysis"]
+    },
+    {
+      "claim": "H49-specific source/protocol-bound authorization is absent from tracked source-use evidence.",
+      "status": "VERIFIED",
+      "source_artifact": "docs/source_use/README.md; docs/CODEX_QUANT_PHASE58_SOURCE_USE_ATTESTATION_AUDIT.md; docs/CODEX_QUANT_PHASE57_RIGHTS_AND_PIT_AUDIT.md",
+      "location": "README policy and manifest contract; Phase 58 decision/gate verification; Phase 57 audit lines 5-11",
+      "relevant_timestamp": "2026-11-12 audit record; checked against current tracked directory contents",
+      "snapshot_identity": "TradingView-labeled OANDA:XAUUSD; protocol quant_xau_reported_volume_incremental_v1 / v8",
+      "verification_method": "Listed docs/source_use files and compared required manifest/evidence fields with recorded gate outcomes.",
+      "limitations": "The manifest/evidence absence establishes the current H49 gate state, not that no authorization could exist outside the repository. No such external record was considered.",
+      "applicable_operations": ["predictive_target_construction", "model_training", "model_evaluation"]
+    }
+  ],
+  "operation_decisions": [
+    {
+      "operation": "descriptive_research",
+      "status": "PARTIALLY_VERIFIED",
+      "decision": "Permitted only within the owner-attested read-only internal academic-research scope; do not represent vendor/source rights as independently verified.",
+      "evidence_refs": ["research/features/data_use_authorization.json", "EDA_MISSION.md:117-118"],
+      "required_next_evidence": ["Source/vendor terms or independently reviewable rights evidence for each dataset and intended descriptive use"]
+    },
+    {
+      "operation": "feature_engineering",
+      "status": "PARTIALLY_VERIFIED",
+      "decision": "Historical descriptive feature engineering is owner-attested for existing PostgreSQL records, subject to the existing HISTORICAL_DESCRIPTIVE_ONLY classification; this does not establish predictive eligibility.",
+      "evidence_refs": ["research/features/data_use_authorization.json", "research/features/dataset_inventory.json", "research/benchmarks/phase72/eligibility_results.json"],
+      "required_next_evidence": ["Independent source rights evidence for the specific data and operation", "PIT evidence before using historical features in predictive research"]
+    },
+    {
+      "operation": "predictive_target_construction",
+      "status": "UNVERIFIED",
+      "decision": "BLOCKED. No target was constructed. Owner attestation and descriptive-use record do not constitute dataset-, target-, and protocol-scoped authorization under the current fail-closed gates.",
+      "evidence_refs": ["research/features/data_use_authorization.json", "docs/source_use/README.md", "research/benchmarks/phase72/eligibility_results.json"],
+      "required_next_evidence": ["Reviewed rights evidence covering target construction for each source", "Verified source-availability/PIT and target-interval timing", "Operation-scoped approval bound to a frozen protocol"]
+    },
+    {
+      "operation": "model_training",
+      "status": "UNVERIFIED",
+      "decision": "BLOCKED for all currently inventoried datasets. Phase 72 eligibility remains EMPIRICAL_EXECUTION_BLOCKED; H49's explicit source-use gate requires a reviewed, hash-bound source/protocol manifest that is absent.",
+      "evidence_refs": ["research/benchmarks/phase72/eligibility_results.json", "docs/source_use/README.md", "docs/CODEX_QUANT_PHASE58_SOURCE_USE_ATTESTATION_AUDIT.md"],
+      "required_next_evidence": ["Independent rights evidence scoped to source, instrument, training operation, and protocol", "Verified PIT and eligible target evidence", "Eligible evaluation interval"]
+    },
+    {
+      "operation": "model_evaluation",
+      "status": "UNVERIFIED",
+      "decision": "BLOCKED. No predictive scoring/evaluation is authorized by the evidence in the current registry; the current historical test intervals are exposed and PIT/target gates remain unresolved.",
+      "evidence_refs": ["research/benchmarks/phase72/eligibility_results.json", "research/experiments/experiment_registry.json", "docs/source_use/README.md"],
+      "required_next_evidence": ["Rights evidence explicitly covering testing/evaluation", "Eligible target and PIT records", "Untouched historical interval with documented exposure history or future prospective observations"]
+    },
+    {
+      "operation": "research_publication_or_export",
+      "status": "UNVERIFIED",
+      "decision": "No source rights evidence explicitly grants redistribution, publication, or export of source observations or derived research outputs. Keep exports to software/protocol and non-empirical governance materials unless separately authorized.",
+      "evidence_refs": ["research/features/data_use_authorization.json", "docs/source_use/README.md", "EDA_MISSION.md:118"],
+      "required_next_evidence": ["Rights terms explicitly covering the specific publication/export, aggregation, and derived-data use"]
+    }
+  ],
+  "dataset_target_assessments": [
+    {
+      "dataset_id": "public.market_prices",
+      "source_snapshot": "783:783: (Phase 72 feature matrix); instrument/source identities vary by symbol, including TradingView-labeled OANDA:XAUUSD and OANDA:XAGUSD and yfinance-labeled symbols",
+      "predictive_use_rights": "UNVERIFIED",
+      "target_construction": "UNVERIFIED; blocked",
+      "target_proposals_only": [
+        {
+          "proposal_id": "market_next_native_squared_log_return_h1",
+          "source_fields": ["symbol", "trade_date", "close"],
+          "formula": "y_t = [log(close_{t+1}/close_t)]^2 on the next native row for the same symbol",
+          "horizon": "1 next native observation",
+          "intended_operation": "Predictive volatility research",
+          "required_permission": "Dataset/source-specific authorization for target derivation, model training, and evaluation under the frozen protocol",
+          "available_authorization_evidence": "Owner attestation exists; no independently verified vendor/source grant or current protocol-bound manifest is recorded. H49-specific TradingView OANDA:XAUUSD manifest/evidence absent.",
+          "decision": "PROPOSAL_ONLY_BLOCKED; do not construct"
+        }
+      ],
+      "limitations": ["Date labels and source timestamp labels do not establish bar completion/publication/first availability.", "Rights must be assessed separately per vendor and symbol; a single table-level owner statement cannot verify each source's predictive-use rights."]
+    },
+    {
+      "dataset_id": "public.macro_indicators",
+      "source_snapshot": "783:783:; series include CPIAUCSL, DFF, and DFII10; source labels FRED",
+      "predictive_use_rights": "UNVERIFIED",
+      "target_construction": "UNVERIFIED; blocked",
+      "target_proposals_only": [
+        {
+          "proposal_id": "macro_conditioned_market_next_native_squared_return_h1",
+          "source_fields": ["series_id", "obs_date", "value", "value_status", "public.market_prices.symbol", "trade_date", "close"],
+          "formula": "Candidate covariates would use only macro values verified available by prediction cutoff; target proposal is [log(close_{t+1}/close_t)]^2 for a separately authorized market series.",
+          "horizon": "1 next native market observation",
+          "intended_operation": "Predictive research with macro covariates",
+          "required_permission": "Separate source rights for macro feature use and market target construction, training, and evaluation",
+          "available_authorization_evidence": "Owner attestation registry covers feature engineering/descriptive/reproducibility only; no release/vintage clock, predictive-use grant, or target-specific authorization found.",
+          "decision": "PROPOSAL_ONLY_BLOCKED; do not join for predictive target construction"
+        }
+      ],
+      "limitations": ["Observation/source-observation dates and batch ingestion do not establish macro release availability or vintage.", "A market target adds a second source whose rights and PIT gates must independently pass."]
+    },
+    {
+      "dataset_id": "public.cot_positioning",
+      "source_snapshot": "783:783:; GOLD CFTC-labeled weekly positioning records",
+      "predictive_use_rights": "UNVERIFIED",
+      "target_construction": "UNVERIFIED; blocked",
+      "target_proposals_only": [
+        {
+          "proposal_id": "cot_position_share_to_market_volatility_h5",
+          "source_fields": ["commodity", "report_date", "net_speculative_position", "open_interest", "public.market_prices.symbol", "trade_date", "close"],
+          "formula": "Candidate feature = net_speculative_position/open_interest when open_interest > 0; target proposal = sum of squared native close log returns over the next five observations after a verified availability cutoff.",
+          "horizon": "5 next native market observations",
+          "intended_operation": "Predictive research using COT covariate and market target",
+          "required_permission": "Separate rights for COT feature use and market target derivation/training/evaluation, scoped to the protocol",
+          "available_authorization_evidence": "Owner attestation registry covers descriptive/feature engineering only; no independently verified predictive grant; no COT publication/first-seen/vintage clock found.",
+          "decision": "PROPOSAL_ONLY_BLOCKED; do not construct"
+        }
+      ],
+      "limitations": ["report_date is not evidence of publication or availability; batch ingested_at cannot recover first vendor publication.", "The target depends on separately authorized market observations and a valid feature cutoff."]
+    }
+  ],
+  "cross_dataset_conclusion": {
+    "datasets_assessed": ["public.market_prices", "public.macro_indicators", "public.cot_positioning"],
+    "predictive_research_rights_decision": "BLOCKED_OR_UNVERIFIED_FOR_EACH_DATASET",
+    "targets_created": false,
+    "models_trained_or_scored": false,
+    "conflicting_evidence": "EDA_MISSION.md:117 claims broad owner-attested ML training/testing/evaluation authorization and says it supersedes a prior rights blocker. The current registry narrows recorded purposes to descriptive research/feature engineering/reproducibility; docs/source_use/README.md and Phase 58 impose protocol-specific reviewed evidence for H49; Phase 72 still records operation authorization as UNKNOWN and empirical execution as blocked. This conflict is preserved; no broad attestation was silently elevated to a dataset/protocol-scoped gate pass.",
+    "next_evidence": ["For each source/instrument, preserve applicable written terms or grant with a human review record identifying exact permitted operations.", "Resolve policy conflict through an authorized human governance decision and update the controlling authorization record; do not self-approve.", "For H49, satisfy docs/source_use/README.md's exact protocol/source/instrument/operation/evidence hash-bound reviewer contract.", "Evidence must separately address target derivation, training, evaluation, and any publication/export."]
+  }
+}

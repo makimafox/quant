@@ -1,0 +1,440 @@
+{
+  "worker": "B_macro_cot",
+  "phase": 80,
+  "classification": "EMPIRICAL_DESCRIPTIVE",
+  "generated_at_utc": "2026-11-13T09:22:30.276930+00:00",
+  "warehouse_snapshot": {
+    "database": "quant_warehouse",
+    "read_only": true,
+    "snapshot_id": "787:787:",
+    "transaction_started_utc": "2026-11-13T09:22:30.206984+00:00",
+    "macro_row_count": 6380,
+    "cot_row_count": 522,
+    "macro_ordered_input_sha256": "4e93ddb89fb862ef61cf218ab98c39b8ab744c879e94e2d24e066e5d5484a4f9",
+    "cot_ordered_input_sha256": "315751a3db54bb5f4e0dca31d661cdf6ed9e87bc34a15f4436d0b588edd6fad5",
+    "raw_source_rows_persisted": false,
+    "external_observations_downloaded": false,
+    "ingestion_triggered": false
+  },
+  "query_provenance": {
+    "macro_sql": "SELECT * FROM public.macro_indicators ORDER BY series_id, obs_date",
+    "macro_sql_sha256": "a237f353aa806e59617fa03acfab33356576de5641d6e33a24693117c5cabfbf",
+    "cot_sql": "SELECT * FROM public.cot_positioning ORDER BY commodity, report_date",
+    "cot_sql_sha256": "255067524afcc9722988114eec38b79d48d38a44e4219ea90ae74887ee673e97",
+    "schema_sql": "SELECT table_schema, table_name, column_name, data_type, is_nullable FROM information_schema.columns WHERE table_schema='public' AND table_name IN ('macro_indicators','cot_positioning') ORDER BY table_name, ordinal_position",
+    "schema_sql_sha256": "75617305334a9abbe5057ff97c2713d8aceb16477ab0d8d16808fcfcf448ebb2"
+  },
+  "datasets": {
+    "public.macro_indicators": {
+      "relation_type": "BASE TABLE",
+      "source": "FRED-labeled; provider terms unverified",
+      "rows": 6380,
+      "null_counts": {
+        "obs_date": 0,
+        "series_id": 0,
+        "value": 111,
+        "value_status": 0,
+        "source": 0,
+        "ingested_at": 0,
+        "source_obs_date": 0
+      },
+      "columns": [
+        {
+          "table_schema": "public",
+          "table_name": "macro_indicators",
+          "column_name": "obs_date",
+          "data_type": "date",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "macro_indicators",
+          "column_name": "series_id",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "macro_indicators",
+          "column_name": "value",
+          "data_type": "double precision",
+          "is_nullable": "YES"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "macro_indicators",
+          "column_name": "value_status",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "macro_indicators",
+          "column_name": "source",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "macro_indicators",
+          "column_name": "ingested_at",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "macro_indicators",
+          "column_name": "source_obs_date",
+          "data_type": "date",
+          "is_nullable": "NO"
+        }
+      ],
+      "sampling": "mixed; per-series native spacing below",
+      "series": {
+        "CPIAUCSL": {
+          "rows": 118,
+          "date_start": "2016-12-01",
+          "date_end": "2026-09-01",
+          "median_calendar_gap_days": 31.0,
+          "observed_source_values": 117,
+          "missing_source_values": 1,
+          "native_change": {
+            "n": 115,
+            "mean": 0.0028246812620513107,
+            "std_ddof1": 0.0028767536258613477,
+            "median": 0.002614032556282231,
+            "q10": 0.00016931877031436395,
+            "q90": 0.006335688304036725
+          },
+          "native_change_lag1": {
+            "pearson_r": 0.5131006487020314,
+            "n_pairs": 113
+          },
+          "native_change_half_medians": [
+            0.002323728155340765,
+            0.002856398459641696
+          ],
+          "macro_change_directional_balance_20": {
+            "observed": 86,
+            "coverage": 0.7288135593220338,
+            "lag1": {
+              "pearson_r": 0.9624287064066316,
+              "n_pairs": 85
+            }
+          },
+          "macro_change_volatility_20": {
+            "observed": 86,
+            "coverage": 0.7288135593220338,
+            "lag1": {
+              "pearson_r": 0.9679970051824217,
+              "n_pairs": 85
+            }
+          }
+        },
+        "DFF": {
+          "rows": 3653,
+          "date_start": "2016-11-05",
+          "date_end": "2026-11-05",
+          "median_calendar_gap_days": 1.0,
+          "observed_source_values": 3653,
+          "missing_source_values": 0,
+          "native_change": {
+            "n": 3652,
+            "mean": 0.0009501642935377875,
+            "std_ddof1": 0.039465071909500965,
+            "median": 0.0,
+            "q10": 0.0,
+            "q90": 0.0
+          },
+          "native_change_lag1": {
+            "pearson_r": -0.011201806143385633,
+            "n_pairs": 3651
+          },
+          "native_change_half_medians": [
+            0.0,
+            0.0
+          ],
+          "macro_change_directional_balance_20": {
+            "observed": 3633,
+            "coverage": 0.9945250479058309,
+            "lag1": {
+              "pearson_r": 0.9449034269657671,
+              "n_pairs": 3632
+            }
+          },
+          "macro_change_volatility_20": {
+            "observed": 3633,
+            "coverage": 0.9945250479058309,
+            "lag1": {
+              "pearson_r": 0.9477835101689704,
+              "n_pairs": 3632
+            }
+          }
+        },
+        "DFII10": {
+          "rows": 2609,
+          "date_start": "2016-11-07",
+          "date_end": "2026-11-05",
+          "median_calendar_gap_days": 1.0,
+          "observed_source_values": 2499,
+          "missing_source_values": 110,
+          "native_change": {
+            "n": 2388,
+            "mean": 0.0009882747068676717,
+            "std_ddof1": 0.04881103184080386,
+            "median": 0.0,
+            "q10": -0.050000000000000044,
+            "q90": 0.050000000000000266
+          },
+          "native_change_lag1": {
+            "pearson_r": 0.04811510576465186,
+            "n_pairs": 2277
+          },
+          "native_change_half_medians": [
+            0.0,
+            0.0
+          ],
+          "macro_change_directional_balance_20": {
+            "observed": 719,
+            "coverage": 0.27558451513990034,
+            "lag1": {
+              "pearson_r": 0.9447422513561088,
+              "n_pairs": 662
+            }
+          },
+          "macro_change_volatility_20": {
+            "observed": 719,
+            "coverage": 0.27558451513990034,
+            "lag1": {
+              "pearson_r": 0.9928281200225463,
+              "n_pairs": 662
+            }
+          }
+        }
+      },
+      "operation_disposition": {
+        "feature_engineering": "FEATURE_ENGINEERED",
+        "descriptive_statistics": "ANALYZED",
+        "predictive_target_or_model": "BLOCKED_WITH_REASON: owner attestation does not grant target construction or ML; source release/vintage/first-available timestamps absent; sealed holdout fails existing Phase 74 gate"
+      },
+      "availability_limitation": "obs_date/source_obs_date/ingested_at do not establish publication, release, revision, or historical first availability."
+    },
+    "public.cot_positioning": {
+      "relation_type": "BASE TABLE",
+      "source": "CFTC-labeled; exact source program and provider terms unverified",
+      "rows": 522,
+      "null_counts": {
+        "report_date": 0,
+        "commodity": 0,
+        "market_name": 0,
+        "open_interest": 0,
+        "net_speculative_position": 0,
+        "noncomm_long": 0,
+        "noncomm_short": 0,
+        "noncomm_spread": 0,
+        "comm_long": 0,
+        "comm_short": 0,
+        "reportable_long": 0,
+        "reportable_short": 0,
+        "nonreportable_long": 0,
+        "nonreportable_short": 0,
+        "source": 0,
+        "ingested_at": 0
+      },
+      "columns": [
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "report_date",
+          "data_type": "date",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "commodity",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "market_name",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "open_interest",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "net_speculative_position",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "noncomm_long",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "noncomm_short",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "noncomm_spread",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "comm_long",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "comm_short",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "reportable_long",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "reportable_short",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "nonreportable_long",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "nonreportable_short",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "source",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "table_schema": "public",
+          "table_name": "cot_positioning",
+          "column_name": "ingested_at",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        }
+      ],
+      "sampling": "weekly report rows; per-commodity gap below",
+      "series": {
+        "GOLD": {
+          "rows": 522,
+          "date_start": "2016-11-08",
+          "date_end": "2026-11-03",
+          "median_calendar_gap_days": 7.0,
+          "fields_null_counts": {
+            "report_date": 0,
+            "commodity": 0,
+            "market_name": 0,
+            "open_interest": 0,
+            "net_speculative_position": 0,
+            "noncomm_long": 0,
+            "noncomm_short": 0,
+            "noncomm_spread": 0,
+            "comm_long": 0,
+            "comm_short": 0,
+            "reportable_long": 0,
+            "reportable_short": 0,
+            "nonreportable_long": 0,
+            "nonreportable_short": 0,
+            "source": 0,
+            "ingested_at": 0
+          },
+          "net_position_change": {
+            "n": 521,
+            "mean": -72.34165067178503,
+            "std_ddof1": 18414.725504396774,
+            "median": -97.0,
+            "q10": -21917.0,
+            "q90": 22609.0
+          },
+          "net_position_change_lag1": {
+            "pearson_r": 0.16212328147963379,
+            "n_pairs": 520
+          },
+          "spread_share": {
+            "n": 522,
+            "mean": 0.14116430230762955,
+            "std_ddof1": 0.035584461387806826,
+            "median": 0.14005807363323583,
+            "q10": 0.10133156518115397,
+            "q90": 0.18467415947384996
+          },
+          "spread_share_lag1": {
+            "pearson_r": 0.8144743976153516,
+            "n_pairs": 521
+          },
+          "spread_share_half_medians": [
+            0.13309880697460996,
+            0.14201272366835538
+          ]
+        }
+      },
+      "operation_disposition": {
+        "feature_engineering": "FEATURE_ENGINEERED",
+        "descriptive_statistics": "ANALYZED",
+        "predictive_target_or_model": "BLOCKED_WITH_REASON: owner attestation does not grant target construction or ML; report_date/ingested_at do not establish release, publication, revision, or first availability; sealed holdout fails existing Phase 74 gate"
+      },
+      "availability_limitation": "report_date and ingested_at do not establish publication, release, revision, or historical first availability."
+    }
+  },
+  "descriptive_hypotheses": [
+    {
+      "id": "P80-MACRO-NATIVE-CHANGE-STRUCTURE",
+      "falsifiable_claim": "Native observation changes show series-specific temporal structure; if lag-one correlation and change quantiles are effectively null across all 3 series, the descriptive feature family has little observed temporal structure.",
+      "decision": "Descriptive only; no inferential claims."
+    },
+    {
+      "id": "P80-COT-SPREAD-COMPOSITION",
+      "falsifiable_claim": "COT noncommercial spread share has distinct stored-report composition and lag-one persistence; if share is constant or near-zero persistence, no useful descriptive variation is established.",
+      "decision": "Descriptive only; not a forecast feature."
+    }
+  ],
+  "cross_dataset_join_status": "BLOCKED_WITH_REASON: macro release/vintage and COT publication/availability clocks absent; observation/report dates cannot be aligned as known market-time inputs. No cross-source joins or model inputs constructed.",
+  "limitations": [
+    "Owner-attested internal description/feature engineering only; provider terms remain unverified.",
+    "Analysis is at one new read-only snapshot, distinct from older snapshot 783; no cross-snapshot joins.",
+    "PIT availability and cross-source historical alignment remain unknown.",
+    "The feature correlations and within-series serial summaries do not imply prediction or causality."
+  ]
+}

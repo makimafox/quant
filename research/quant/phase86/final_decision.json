@@ -1,0 +1,30 @@
+{
+  "phase": 86,
+  "schema_version": 1,
+  "decision": "RESTRICTED",
+  "empirical_status": "EMPIRICAL_ML_BLOCKED",
+  "decision_basis": "The mixed-source Phase84 cohort includes TradingView/FRED portions restricted for relevant operations under reviewed terms and Yahoo/CFTC/derived portions with unresolved source-specific rights or lineage. No common source-specific authorization covers the cohort.",
+  "authorization_review": "research/quant/phase86/authorization_resolution.json",
+  "experiment_specification": "research/quant/phase86/experiment_specification.json",
+  "cohort_readiness": "research/quant/phase86/cohort_readiness.json",
+  "model_execution": "research/quant/phase86/model_execution.json",
+  "independent_audit": "research/quant/phase86/independent_audit.json",
+  "owner_provider_request": "docs/CODEX_QUANT_PHASE86_AUTHORIZATION_REQUEST.md",
+  "empirical_actions": {
+    "source_suppliers_invoked": false,
+    "targets_constructed": false,
+    "models_trained": false,
+    "predictions_or_scores_generated": false,
+    "metrics_computed": false,
+    "ablations_scored": false,
+    "authorization_controls_changed": false
+  },
+  "required_next_evidence": [
+    "Source-to-row provenance plus acquisition and governing license/terms records for all included source data.",
+    "Written source-rights permission covering internal transformation, target construction, ML training, testing/evaluation, selection/ablation, and retention, including resolution of TradingView/FRED restrictions and Yahoo collection/upstream rights.",
+    "FRED series-owner rights and CFTC retrieval/reuse/attribution evidence.",
+    "Authorized reviewer reconciliation into the structured source-scoped registry, then passing existing operation, point-in-time, and evaluation-integrity gates."
+  ],
+  "stop_condition": "Do not begin empirical target/model work for this mixed-source cohort until all required source-specific rights and existing gates are verified. Do not infer authorization from this request or from the owner attestation alone.",
+  "prepared_at_utc": "2026-11-13T13:13:12Z"
+}

@@ -1,0 +1,53 @@
+{
+  "phase": 82,
+  "agent": "B_MACRO_FEATURE_ENGINEER",
+  "iteration": 1,
+  "generated_at_utc": "2026-11-13",
+  "source": "public.macro_indicators",
+  "input_snapshot_id": "783:783:",
+  "input_matrix": "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+  "availability_class": "HISTORICAL_DESCRIPTIVE_ONLY",
+  "empirical_predictive_use": false,
+  "hypotheses": [
+    {
+      "hypothesis_id": "P82-M1",
+      "claim_to_investigate": "A native macro move scaled by its trailing typical absolute move distinguishes unusually large macro shocks across quiet and active periods.",
+      "candidate_feature": "macro_change_shock_scale",
+      "formula": "delta_t / median(abs(delta_i), i=t-w+1..t); w=12 monthly CPI observations and 60 native observations for DFF/DFII10; zero denominator => NaN",
+      "input": "macro_native_change@1.0.0",
+      "availability_assumption": "Causal relative to observation row t only if that exact value was available at the decision cutoff; no release/first-available timestamp exists, so it is not PIT eligible.",
+      "required_history": {"CPIAUCSL": 12, "DFF": 60, "DFII10": 60},
+      "quality_observation": "Only 126/6380 rows are finite overall: CPIAUCSL 94/118, DFF 0/3653, DFII10 32/2609. Zero/degenerate trailing scales make this unsuitable as an all-series input; retain as a diagnostic candidate, not a selected feature."
+    },
+    {
+      "hypothesis_id": "P82-M2",
+      "claim_to_investigate": "A magnitude-weighted directional balance distinguishes persistent high-magnitude tightening/inflation changes from many small signed changes.",
+      "candidate_feature": "macro_change_magnitude_imbalance",
+      "formula": "sum(delta_i, i=t-w+1..t) / sum(abs(delta_i), i=t-w+1..t); zero gross movement => NaN",
+      "input": "macro_native_change@1.0.0",
+      "window": {"CPIAUCSL": 12, "DFF": 60, "DFII10": 60},
+      "availability_assumption": "Trailing native observation rows through t; CPI additionally requires a contiguous 12-calendar-month span. Historical release timing remains unknown; descriptive only.",
+      "required_history": {"CPIAUCSL": 12, "DFF": 60, "DFII10": 60},
+      "quality_observation": "Finite rows: CPIAUCSL 94/118, DFF 2862/3653, DFII10 32/2609. DFII10 missingness in native inputs severely limits use. This is a descriptive candidate only; no return relationship or feature contribution was evaluated."
+    },
+    {
+      "hypothesis_id": "P82-M3",
+      "claim_to_investigate": "The current macro change acceleration normalized by past native-change dispersion identifies accelerations that are large relative to the preceding local environment.",
+      "candidate_feature": "macro_acceleration_prior_scale",
+      "formula": "acceleration_t / population_std(delta_(t-w)..delta_(t-1)); zero denominator => NaN",
+      "input": ["macro_change_acceleration@1.0.0", "macro_native_change@1.0.0"],
+      "window": {"CPIAUCSL": 12, "DFF": 60, "DFII10": 60},
+      "availability_assumption": "Scale uses only prior native rows; numerator depends on the current observation. CPI requires a contiguous trailing monthly span. No historical release/first-available clocks exist; descriptive only.",
+      "required_history": {"CPIAUCSL": 13, "DFF": 61, "DFII10": 61},
+      "quality_observation": "Finite rows: CPIAUCSL 93/118, DFF 2861/3653, DFII10 29/2609. Sparse DFII10 support precludes treating this as a complete common feature. No predictive relationship was tested."
+    }
+  ],
+  "selection": "No candidate selected for forecasting. Candidates define a bounded descriptive engineering screen; novelty and predictive contribution are unestablished.",
+  "prohibitions_observed": [
+    "No empirical target constructed.",
+    "No model fit or score computed.",
+    "No provider data downloaded.",
+    "No same-date macro value asserted available to a market decision.",
+    "No source snapshot was mixed."
+  ]
+}

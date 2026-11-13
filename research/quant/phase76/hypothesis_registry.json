@@ -1,0 +1,55 @@
+{
+  "phase": 76,
+  "protocol_frozen_at_utc": "2026-11-13T07:21:41Z",
+  "note": "Protocol recorded before integration of worker results; this timestamp describes analysis configuration only, not instrument availability.",
+  "scope": "Descriptive analyses within each instrument or source series, using only Phase 75 authorized feature matrices for estimates. One read-only current-source fingerprint check is permitted solely to assess snapshot continuity and must be excluded from estimates. No cross-source joins or prediction targets.",
+  "questions": [
+    {
+      "id": "P76-OVERLAP-01",
+      "hypothesis": "Adjacent values of trailing-window features share underlying observations and can be mechanically dependent.",
+      "primary_estimand": "Within-series ACF at lags 1, 5, 20 and window length W; pair counts preserve original row positions.",
+      "comparison": "For W=20, each offset 0..19 yields disjoint sampled window outputs at W-row spacing; compare horizons explicitly and report coverage.",
+      "interpretation": "Observed overlap and ACF are descriptive; non-overlap does not establish independence."
+    },
+    {
+      "id": "P76-INNOVATION-01",
+      "hypothesis": "First differences of persistent feature levels can retain distinct variation while reducing level persistence.",
+      "primary_estimand": "Feature-level ACF and first-difference ACF, pairwise valid n, missingness, and within-family Spearman redundancy.",
+      "transform": "delta_f[t]=f[t]-f[t-1] only when both adjacent source-row values are finite; no bridging missing rows.",
+      "interpretation": "Lower ACF does not establish predictive value or a stochastic innovation."
+    },
+    {
+      "id": "P76-UNCERTAINTY-01",
+      "hypothesis": "Dependence and unequal series histories make IID uncertainty misleading.",
+      "primary_estimand": "Within-series/block-based uncertainty and chronological stability where sample supports it; report assumptions and avoid pooled unrelated instruments.",
+      "interpretation": "Exploratory descriptive uncertainty only; no retrospective significance thresholds."
+    }
+  ],
+  "frozen_config": {
+    "source_snapshot": "783:783:",
+    "feature_window_lengths": [
+      20
+    ],
+    "lags_rows": [
+      1,
+      5,
+      20
+    ],
+    "nonoverlap_offsets": "all offsets 0..required_history-1 per feature; source-row span is explicit",
+    "segments": "chronological halves when each half has at least 40 finite observations; otherwise report unavailable",
+    "missing": "preserve rows; pairwise finite at exact lag; never compress time",
+    "instrument_scope": "separate instrument_id within dataset; never cross-dataset pool",
+    "seed": 7601,
+    "source_window_span_rule": "Use registered required_history raw source rows; lookback may count returns/range pairs and can be one less than the raw row span."
+  },
+  "decision_rules": [
+    "No universal mechanical benchmark for nonlinear rolling volatility estimators.",
+    "The (W-1)/W benchmark applies only to equal-weight rolling means of IID finite-variance inputs.",
+    "No predictive or alpha claims; no feature registration based on descriptive transformations alone."
+  ],
+  "protocol_amendment": {
+    "amended_at_utc": "2026-11-13T07:34:16Z",
+    "reason": "Independent audit confirmed return-based lookback=20 features require 21 raw close rows; adjusted the final offset stride and matched lag to required_history.",
+    "effect": "Corrected non-overlap estimates; initial lookback-stride outputs are superseded and not used in final conclusions."
+  }
+}

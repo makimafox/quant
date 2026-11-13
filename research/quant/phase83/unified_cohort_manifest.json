@@ -1,0 +1,95 @@
+{
+  "phase": 83,
+  "status": "ONE_SNAPSHOT_COHORT; SOURCE-FAMILY OUTPUTS NOT CROSS-JOINED",
+  "database": "quant_warehouse",
+  "snapshot_id": "787:787:",
+  "transaction": {
+    "isolation": "REPEATABLE READ READ ONLY",
+    "transaction_read_only": "on",
+    "snapshot_id": "787:787:",
+    "started_at_utc": "2026-11-13T11:01:56.364971+00:00"
+  },
+  "relation_hashes": {
+    "public.cot_positioning": "315751a3db54bb5f4e0dca31d661cdf6ed9e87bc34a15f4436d0b588edd6fad5",
+    "public.macro_indicators": "4e93ddb89fb862ef61cf218ab98c39b8ab744c879e94e2d24e066e5d5484a4f9",
+    "public.market_prices": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936",
+    "public.quant_daily_features": "eee407091452311e62d5f35fc5ec6643e5723a303f58df395c180a83c7490a28",
+    "public.view_gold_eda_daily": "8cfe670780df301e003f009742d392d76c1175abe0d9caf16bd5996ab86520c9"
+  },
+  "relation_count": 5,
+  "source_rows_persisted": false,
+  "downloads_or_ingestion": false,
+  "relations_used_descriptively": [
+    "public.market_prices",
+    "public.macro_indicators",
+    "public.cot_positioning"
+  ],
+  "relations_excluded": [
+    "public.quant_daily_features",
+    "public.view_gold_eda_daily"
+  ],
+  "phase82_snapshot_mixing": "NONE; all Phase83 transforms recomputed from source snapshot 787:787:, no 783:783: inputs",
+  "candidate_outputs": [
+    {
+      "owner": "A_MARKET_FEATURE_SCIENTIST",
+      "name": "market_candidate_matrix.csv",
+      "artifact": {
+        "sha256": "23ad541195e43db54ed1a4a383412312a563551c3e1e70399198bdfdad535c1e",
+        "bytes": 660313,
+        "rows": 12706
+      }
+    },
+    {
+      "owner": "A_MARKET_FEATURE_SCIENTIST",
+      "name": "candidate_diagnostics.json",
+      "artifact": {
+        "sha256": "d224734acd663b161c6992aa3316bad72e2ac39fbbd84211686c579fd78e82d2",
+        "bytes": 29675
+      }
+    },
+    {
+      "owner": "B_MACRO_FEATURE_SCIENTIST",
+      "artifact": {
+        "path": "research/quant/phase83/agents/macro/macro_candidate_matrix_787.csv",
+        "row_count": 6380,
+        "sha256": "91c337cf8c64bfc2f7ce84774b3e624df648ad8220a4bca3b6dc049441add053",
+        "columns": [
+          "source_snapshot_id",
+          "series_id",
+          "obs_date",
+          "value_status",
+          "source",
+          "ingested_at",
+          "macro_cpi_yoy_12",
+          "macro_level_zscore_prior_60",
+          "macro_real_yield_minus_fed_funds",
+          "availability_class",
+          "macro_native_change",
+          "macro_change_acceleration",
+          "macro_change_directional_balance_20",
+          "macro_change_volatility_20"
+        ]
+      }
+    },
+    {
+      "owner": "C_COT_CROSS_ASSET_SCIENTIST",
+      "name": "cot_candidates.csv",
+      "artifact": {
+        "rows": 522,
+        "sha256": "ee518eddad29eed020f85a1a79d68c2afb4a7d447d3547d662408c8f066a5561"
+      }
+    },
+    {
+      "owner": "C_COT_CROSS_ASSET_SCIENTIST",
+      "name": "gold_silver_correlation_regime.csv",
+      "artifact": {
+        "rows": 2582,
+        "sha256": "0818c26b5ec6061714edad9cb0bf3d5acf8b3d6f91706cab2b9f9801111f2312"
+      }
+    }
+  ],
+  "predictive_matrix": null,
+  "integration_status": "NOT_PERFORMED_BY_OPERATION_GATE_AND_UNVERIFIED_CROSS_FREQUENCY_AVAILABILITY",
+  "empirical_target": null,
+  "reason": "Current permission allows feature engineering/descriptive statistics only. Macro release and COT publication clocks and market bar completion remain unverified; no model/target operation is authorized."
+}

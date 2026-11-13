@@ -1,0 +1,24 @@
+{
+  "phase": 77,
+  "status": "RESOLVED_OUTDATED_TEST_EXPECTATION",
+  "expected_registry_version_in_failing_test": "1.4.0",
+  "actual_exporter_registry_version": "1.5.0",
+  "determination": "The feature registry intentionally declares 1.5.0 and contains the close_location_value definition added to the registry catalog. Dataset export snapshots FEATURE_REGISTRY_VERSION and the current catalog together. The failing test asserted a historical literal instead of the current registry contract; there is no evidence that the exporter should be downgraded or that a compatibility migration is missing.",
+  "repair": {
+    "path": "tests/eda/test_dataset_model.py",
+    "change": "Assert contract feature_registry.version equals imported FEATURE_REGISTRY_VERSION; retain checks that the manifest version equals the contract version and catalog hash is consistent.",
+    "production_schema_changed": false
+  },
+  "compatibility_evidence": {
+    "registry_path": "src/quant/eda/features/registry.py",
+    "registry_constant": "FEATURE_REGISTRY_VERSION = 1.5.0",
+    "current_registry_entry": "close_location_value",
+    "supported_dataset_contract_versions": "1.0.0 through 1.6.0, explicitly including historical 1.4.0 and 1.5.0"
+  },
+  "verification": {
+    "command": ".venv/bin/python -m pytest tests/eda -q",
+    "result": "777 passed, 50 subtests passed, 45 warnings in 61.31s"
+  },
+  "limitations": [],
+  "generated_at_utc": "2026-11-13T08:00:54Z"
+}

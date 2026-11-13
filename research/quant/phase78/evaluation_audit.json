@@ -1,0 +1,104 @@
+{
+  "phase": 78,
+  "audited_at_utc": "2026-11-13T08:36:44Z",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "audit_scope": "Independent repository-local audit of predictive-operation eligibility, existing Phase 72 runner safeguards, Phase 77 evidence, and the decision not to construct targets or fit models. No warehouse query, target construction, fitting, scoring, or performance-figure generation was performed.",
+  "primary_decision": "NO_ELIGIBLE_DATASET",
+  "empirical_experiment_status": "BLOCKED; protocol only",
+  "critical_findings": [],
+  "checks": {
+    "new_eligibility_evidence": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "Phase 77 adds a verified, read-only descriptive cohort for public.market_prices at snapshot 787:787: (12,706 rows, five instruments), but explicitly does not establish provider terms, point-in-time source availability, predictive-use permission, target-construction permission, or an untouched evaluation interval. It is a different fingerprint from frozen snapshot 783 and is not aligned to the frozen feature matrix for predictive use. No later eligibility evidence was identified in the reviewed phase artifacts.",
+      "evidence": ["research/quant/phase77/research_decisions.json", "research/quant/phase77/raw_cohort_manifest.json", "research/quant/phase77/independent_audit.json"]
+    },
+    "dataset_rights": {
+      "status": "FAIL_CLOSED",
+      "finding": "The registry supports owner-attested descriptive statistics and feature engineering only; model training/evaluation and target construction remain unverified. Phase 73 notes the broader owner statement is not independently verified against source/vendor terms and conflicts with the narrower fail-closed registry scope.",
+      "evidence": ["research/features/data_use_authorization.json", "research/eligibility/phase73/rights_target_eligibility.json", "research/methodology/phase74/operation_eligibility.json"]
+    },
+    "historical_pit_and_temporal_alignment": {
+      "status": "FAIL_CLOSED",
+      "finding": "Observation labels and ingestion timestamps do not prove source publication or first availability. Required source_available_at and prediction_cutoff evidence is absent/unknown. Phase 77 expressly concludes historical publication and point-in-time availability are unidentified. Phase 72 timing validators require explicit timezone-aware timestamps and reject missing/inferred clocks; no qualified aligned target-bearing dataset is available.",
+      "evidence": ["research/eligibility/phase73/pit_evidence.json", "research/quant/phase77/research_decisions.json", "src/quant/eda/features/benchmark/splits.py"]
+    },
+    "target_construction_rights": {
+      "status": "FAIL_CLOSED",
+      "finding": "No operation-specific verified permission or approved target contract exists. Phase 72 default spec labels its forward-return target candidate-only and says it was not constructed. The target generation gate remains UNKNOWN; no target may be constructed under current evidence.",
+      "evidence": ["research/eligibility/phase73/rights_target_eligibility.json", "research/benchmarks/phase72/benchmark_runner_specification.json", "research/benchmarks/phase72/eligibility_results.json"]
+    },
+    "evaluation_isolation_and_holdout_exposure": {
+      "status": "FAIL",
+      "finding": "Phase 73 classifies historical candidate intervals conservatively as exposed and states there is no complete cross-project access history establishing a sealed interval. Phase 72 G6 is FAIL for market, macro, and COT datasets; the runner spec also records test exposure UNKNOWN. Historical intervals cannot be called untouched.",
+      "evidence": ["research/eligibility/phase73/evaluation_integrity.json", "research/benchmarks/phase72/eligibility_results.json", "research/benchmarks/phase72/benchmark_runner_specification.json"]
+    },
+    "snapshot_provenance_and_integrity": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "Phase 77's separate cohort has snapshot, row count, ordered-row hashes, source fingerprint, and read-only transaction evidence; its replay fails closed on mismatch. Raw rows are not persisted, snapshot 787 differs from frozen 783, and the Phase 77 cohort is not a frozen feature-matrix snapshot. It therefore supports descriptive replay only, not a predictive train/test claim.",
+      "evidence": ["research/quant/phase77/raw_cohort_manifest.json", "research/quant/phase77/reproducibility_manifest.json", "research/quant/phase77/independent_audit.json"]
+    },
+    "feature_engineering_and_lineage": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "Phase 72 verified feature engineering and source lineage (G1/G2 PASS) for its prior matrices. Phase 77 verifies same-snapshot raw-to-feature alignment only for descriptive dependence work; it explicitly warns against combining that new cohort with frozen matrices without independent alignment evidence.",
+      "evidence": ["research/benchmarks/phase72/eligibility_results.json", "research/quant/phase77/independent_audit.json", "research/quant/phase77/raw_cohort_manifest.json"]
+    },
+    "runner_and_baseline_software": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "The existing Phase 72 runner/adapters provide compatible training-mean, persistence, ridge, logistic, and EWMA baselines behind fail-closed operation gates. Software verification documents successful tests and a dry run with no supplier call, target construction, or model fit. Adapter availability is not data authorization or empirical eligibility.",
+      "evidence": ["research/benchmarks/phase72/model_adapter_registry.json", "research/benchmarks/phase72/software_verification.json", "src/quant/eda/features/benchmark/eligibility.py"]
+    },
+    "preprocessing_and_temporal_leakage": {
+      "status": "PASS_FOR_SOFTWARE_CONTRACT_ONLY",
+      "finding": "TrainOnlyPreprocessor fits median imputation/scaling on training rows only and enforces feature schema. Temporal split helpers require explicit UTC clocks, future target intervals, label realization/availability, purging and embargo controls. These code safeguards do not cure absent PIT evidence, target rights, or holdout exposure.",
+      "evidence": ["src/quant/eda/features/benchmark/preprocessing.py", "src/quant/eda/features/benchmark/splits.py", "research/benchmarks/phase72/software_verification.json"]
+    },
+    "metric_and_ablation_validity": {
+      "status": "NOT_RUN",
+      "finding": "No eligible empirical experiment exists, so no baseline comparison, primary metric, feature-family ablation, dependence-aware empirical uncertainty, or prediction-error diagnostic was produced. No performance claims or figures are supported.",
+      "evidence": ["research/quant/phase77/research_decisions.json", "research/benchmarks/phase72/eligibility_results.json"]
+    },
+    "independent_audit_and_reproducibility": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "Phase 77's independent audit passed with limitations for its descriptive scope and independently verified its listed artifact/figure hashes. That audit is not an empirical predictive audit and does not satisfy the post-experiment research-acceptance gate for a future model result.",
+      "evidence": ["research/quant/phase77/independent_audit.json", "research/quant/phase77/reproducibility_manifest.json", "src/quant/eda/features/benchmark/eligibility.py"]
+    }
+  },
+  "phase72_gate_state_for_predictive_execution": {
+    "G1_feature_engineering_verified": "PASS (prior verified matrices)",
+    "G2_source_lineage_verified": "PASS (prior verified matrices)",
+    "G3_historical_pit_verified": "UNKNOWN",
+    "G4_dataset_and_operation_authorized": "UNKNOWN",
+    "G5_target_construction_eligible": "UNKNOWN",
+    "G6_evaluation_interval_integrity_verified": "FAIL",
+    "G7_model_execution_eligible": "UNKNOWN",
+    "G8_independent_research_audit": "NOT_APPLICABLE before empirical findings"
+  },
+  "resumption_conditions": [
+    "Provide independently reviewable authorization evidence scoped to the exact warehouse dataset, source/provider, instrument, target construction, model training, evaluation, and any intended export/publication; reconcile the broad owner statement with the active registry and source-use policy.",
+    "Provide authenticated, source-specific publication/first-availability and revision-vintage evidence, tied to immutable snapshot rows and predeclared prediction cutoffs; do not infer availability from observation dates or ingestion timestamps.",
+    "Provide an authorized target contract specifying formula, horizon, realization and label-availability clocks before labels are constructed.",
+    "Use a prospective cohort collected only after a frozen preregistered experiment and demonstrate its availability/provenance, snapshot integrity, and separation from development, or independently establish a genuinely untouched eligible interval with complete access history.",
+    "Recompute all Phase 72 gates for the exact dataset and operation; require every applicable gate to PASS before target generation, model fitting, scoring, or empirical figure production. Then freeze the full experiment specification and hash before model fitting, execute baselines/ablations, and obtain a separate independent audit."
+  ],
+  "limitations": [
+    "This audit relies on repository-local records; source/vendor terms are not independently examined outside the repository.",
+    "No warehouse query was made; no claim is made that external authorization records do not exist.",
+    "Phase 72 code-level test pass is taken from its recorded software-verification artifact; this audit did not rerun the suite.",
+    "No model result, negative predictive result, or predictive validation claim is inferred from the blocked eligibility assessment."
+  ],
+  "evidence_sha256": {
+    "research/quant/phase77/research_decisions.json": "0ee29035e36dfc2973f0cb4590cdc92fb7de06b97702ac6ea25d221d218f3241",
+    "research/quant/phase77/independent_audit.json": "37118a0bf2cc413c5443ba0ba77158817578cd9be4ea4faee7abbcfd7ac29478",
+    "research/quant/phase77/raw_cohort_manifest.json": "dd79556f3f8091ee331b3eaceeb56568812b8a138c9a31b9c02ed8d2e4fb9468",
+    "research/eligibility/phase73/dataset_eligibility_matrix.json": "935e45d553d2da81a1961c43c753f8ba75300cfcc7679cfc7a872d53a48afbff",
+    "research/eligibility/phase73/rights_target_eligibility.json": "bf4ab283cae975e99fc66f1b67f03a4c8487830b48d8be2b4767436e867128ae",
+    "research/eligibility/phase73/pit_evidence.json": "a94588e094acb6edd9b1f9826447752d51b71c07c3b8d540682080c4222290c3",
+    "research/eligibility/phase73/evaluation_integrity.json": "4800ba676e5edd7c30759ea92bf9f15a4ea7a83f997a8923ab0aaea4b081df6c",
+    "research/benchmarks/phase72/eligibility_results.json": "4724f9b44e276b5eff2429f942d07425650c81dfa57e0f6accba4d461c0bb1be",
+    "research/benchmarks/phase72/software_verification.json": "468fb582c3703f6762c2280ecbf12789203c665fb248bea18c333ec521474119",
+    "research/benchmarks/phase72/benchmark_runner_specification.json": "a8496237f44868ce30f89ce834c0dbe18e7094d24f64aa07461847f2164bae9d",
+    "src/quant/eda/features/benchmark/eligibility.py": "ea79613a559c4549d9c27448f7235118bbe0cfa22642bf5bfe804cf09462dd1e",
+    "src/quant/eda/features/benchmark/preprocessing.py": "e4b23ceb944ea631dfa43bef63f50901bf692c5d746b74ab308eb12b9a40dc17",
+    "src/quant/eda/features/benchmark/splits.py": "a72ec1b961ec5117e4ca4fe77246522690169fcd1077ba8795b6b653dd85fef5"
+  }
+}

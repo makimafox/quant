@@ -1,0 +1,42 @@
+{
+  "phase": 75,
+  "decision": "PARTIALLY_BLOCKED",
+  "completed_tracks": [
+    "TRACK_A_DESCRIPTIVE_QUANT_RESEARCH"
+  ],
+  "predictive_decision": {
+    "status": "BLOCKED",
+    "operations": [
+      "predictive_target_construction",
+      "model_training",
+      "model_evaluation",
+      "exploratory_ml"
+    ],
+    "reason": "Phase 73 records these operations UNVERIFIED/BLOCKED: owner-attested descriptive-use scope does not extend to targets/models; PIT timing is unknown; source/vendor terms are unverified; existing test intervals are exposed. Phase 74 confirms these operation-specific restrictions.",
+    "evidence": [
+      "research/eligibility/phase73/rights_target_eligibility.json",
+      "research/eligibility/phase73/dataset_eligibility_matrix.json",
+      "research/eligibility/phase73/evaluation_integrity.json",
+      "research/benchmarks/phase72/eligibility_results.json",
+      "research/governance/phase74/source_rights_matrix.json"
+    ],
+    "actions_not_taken": [
+      "No empirical target constructed",
+      "No empirical model fit",
+      "No predictive scoring performed",
+      "No eligibility gate modified"
+    ]
+  },
+  "descriptive_decision": {
+    "status": "COMPLETED_WITH_LIMITATIONS",
+    "basis": "Existing owner-attested internal matrices explicitly permit descriptive_statistics and reproducibility_analysis. All work was read-only against existing CSV matrices; no cross-source joins or warehouse access.",
+    "caveats": [
+      "Provider terms are not independently verified.",
+      "Historical first-availability is unknown for market, macro, and COT.",
+      "Findings are descriptive and exploratory with no p-values or confidence intervals."
+    ]
+  },
+  "new_feature_decision": "No new feature justified by current descriptive/complementarity evidence; no feature count target pursued.",
+  "prospective_validation": "NOT_STARTED; no new future data/right/timing evidence available.",
+  "research_conclusion": "Existing features show strong persistence in overlapping rolling measures and distinct descriptive dynamics across source series; causal or predictive information gain is not established."
+}

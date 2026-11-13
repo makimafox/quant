@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "phase": 74,
+  "evidence_scope": "Repository-local Phase 72/73 artifacts only; no external terms checked, no warehouse query performed.",
+  "classification_vocabularies": {
+    "authorization": [
+      "AUTHORIZED",
+      "UNVERIFIED",
+      "RESTRICTED",
+      "PROHIBITED",
+      "NOT_APPLICABLE"
+    ],
+    "pit_evidence": [
+      "VERIFIED",
+      "PARTIAL",
+      "UNKNOWN",
+      "CONTRADICTED"
+    ],
+    "output_claim_level": [
+      "DESCRIPTIVE_ONLY",
+      "EXPLORATORY_ASSOCIATION",
+      "EXPLORATORY_MODEL_RESULT",
+      "HISTORICAL_PIT_VALID_RESULT",
+      "PROSPECTIVE_VALIDATED_RESULT"
+    ]
+  },
+  "evidence_references": [
+    "research/features/data_use_authorization.json",
+    "research/eligibility/phase73/dataset_eligibility_matrix.json",
+    "research/eligibility/phase73/rights_target_eligibility.json",
+    "research/eligibility/phase73/pit_evidence.json",
+    "research/eligibility/phase73/evaluation_integrity.json",
+    "research/benchmarks/phase72/eligibility_results.json"
+  ],
+  "title": "Phase 74 Research Limitations",
+  "limitations": [
+    {
+      "id": "L1",
+      "topic": "scraped_source_provenance",
+      "status": "PARTIAL",
+      "statement": "Warehouse collection is described by the research owner as web scraping, but repository evidence does not establish original websites/providers for every table/series or authenticated terms. Do not infer unrestricted use from public accessibility.",
+      "claim_effect": "Classify source terms as UNKNOWN unless directly evidenced."
+    },
+    {
+      "id": "L2",
+      "topic": "historical_pit",
+      "status": "UNKNOWN",
+      "statement": "Observation timestamps and chronological row order do not verify historical publication/first-availability time, revisions, or exact value vintage.",
+      "claim_effect": "Descriptive transformations may proceed in their authorized scope; do not claim prediction-time availability or historical PIT validity."
+    },
+    {
+      "id": "L3",
+      "topic": "descriptive_authority",
+      "status": "OWNER_ATTESTED_LIMITED",
+      "statement": "The registry scopes owner-attested descriptive_statistics, feature_engineering, and reproducibility_analysis for public.market_prices, public.macro_indicators, and public.cot_positioning. It does not independently authenticate vendor terms and does not cover predictive use or export.",
+      "claim_effect": "Restrict descriptions to this documented internal scope; do not broaden authorization."
+    },
+    {
+      "id": "L4",
+      "topic": "derived_dataset_rights",
+      "status": "UNVERIFIED",
+      "statement": "public.quant_daily_features is derived and session-aligned; cited Phase 73 evidence identifies no dataset-specific rights record or full dependency clock.",
+      "claim_effect": "Do not use for empirical target/model operations; descriptive use requires verified operation-specific lineage and authorization."
+    },
+    {
+      "id": "L5",
+      "topic": "predictive_ml_rights",
+      "status": "UNVERIFIED",
+      "statement": "Phase 72 operation authorization gates are UNKNOWN; existing registry purpose list omits target construction, model training/evaluation, and publication/export.",
+      "claim_effect": "No empirical target creation, ML fit, score, or publication/export absent scoped authorization."
+    },
+    {
+      "id": "L6",
+      "topic": "historical_exposure",
+      "status": "FAIL",
+      "statement": "Phase 72 marks evaluation integrity G6 FAIL for the three primary datasets; Phase 73 records prior scores/exposure and no complete access log or sealed interval.",
+      "claim_effect": "Do not reclassify any previously exposed or unknown historical interval as an untouched holdout."
+    },
+    {
+      "id": "L7",
+      "topic": "prospective_cohort",
+      "status": "NOT_READY",
+      "statement": "Phase 73 experiment registry reports zero prospective forecasts and zero matured targets.",
+      "claim_effect": "Prospective validation is protocol-only until eligible future observations and matured outcomes exist."
+    },
+    {
+      "id": "L8",
+      "topic": "mathematical_causality",
+      "status": "DISTINCT_FROM_PIT",
+      "statement": "A transform using only prior rows can be mathematically causal while the historical real-world availability of those rows remains unknown.",
+      "claim_effect": "Report chronology, mathematical causality, and verified availability as separate properties."
+    },
+    {
+      "id": "L9",
+      "topic": "empirical_results",
+      "status": "NONE_FOR_PHASE74",
+      "statement": "Phase 74 methodology and synthetic software fixtures are not empirical evidence. No new market data, warehouse scans, targets, fitted models, or predictive scores are included in this methodology artifact.",
+      "claim_effect": "No model-performance or profitability interpretation."
+    }
+  ],
+  "promotion_invariants": [
+    "Authorization is operation-specific; missing permission is never implicit permission.",
+    "A mode label cannot override an authorization, PIT, target, exposure, or audit gate.",
+    "Unknown historical timestamps remain unknown; never infer availability from observation/bar timestamps.",
+    "Exploratory outputs cannot be described as validated trading performance.",
+    "Prospective validation requires future eligible observations collected after preregistration and freezes."
+  ]
+}

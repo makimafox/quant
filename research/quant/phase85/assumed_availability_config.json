@@ -1,0 +1,45 @@
+{
+  "applies_to_empirical_execution": false,
+  "assumptions": [
+    {
+      "family": "market",
+      "id": "market_close_after_bar",
+      "lag": "0 rows; use only the completed origin bar and trailing observations",
+      "status": "ASSUMED_NOT_VERIFIED"
+    },
+    {
+      "family": "crossasset",
+      "id": "cross_asset_plus_1d",
+      "lag": "1 calendar day",
+      "sensitivity": "2 calendar days",
+      "status": "ASSUMED_SYNCHRONIZATION_AND_COMPLETION_UNVERIFIED"
+    },
+    {
+      "family": "macro_daily",
+      "id": "macro_daily_plus_1d",
+      "lag": "1 calendar day",
+      "sensitivity": "2 calendar days",
+      "status": "ASSUMED_RELEASE_CLOCK_UNVERIFIED"
+    },
+    {
+      "family": "macro_monthly",
+      "id": "macro_monthly_cpi_plus_45d",
+      "lag": "45 calendar days",
+      "sensitivity": "60 calendar days",
+      "status": "ASSUMED_RELEASE_AND_VINTAGE_CLOCK_UNVERIFIED"
+    },
+    {
+      "family": "cot",
+      "id": "cot_tuesday_report_plus_6d",
+      "lag": "6 calendar days",
+      "sensitivity": "8 calendar days",
+      "status": "ASSUMED_HOLIDAY_AND_ROW_RELEASE_TIMES_UNVERIFIED"
+    }
+  ],
+  "classification": "EXPLICIT_RETROSPECTIVE_ASSUMPTIONS_PIT_UNKNOWN",
+  "decision_time": "After completion of observation t; assumed, not historically verified.",
+  "historical_pit_evidence": "UNKNOWN",
+  "implementation": "benchmark.temporal_alignment.assumed_availability_asof_join is backward-only and stamps matched rows ASSUMED while retaining historical_pit_evidence=UNKNOWN.",
+  "phase": 85,
+  "use_limit": "These configurations do not grant target/model rights and are not applied to market data in Phase 85 because operation authorization is unresolved."
+}

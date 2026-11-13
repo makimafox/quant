@@ -1,0 +1,128 @@
+{
+  "phase": 83,
+  "status": "FROZEN_PROTOCOL_AFTER_DESCRIPTIVE_SCREENING; EMPIRICAL_EXECUTION_BLOCKED",
+  "protocol": "research/quant/phase83/research_protocol.json",
+  "snapshot_id": "787:787:",
+  "instrument_id": "XAUUSD",
+  "horizons": [
+    1,
+    5,
+    20
+  ],
+  "primary_metric": "price_MAE",
+  "secondary_metrics": [
+    "price_RMSE",
+    "return_MAE",
+    "return_RMSE",
+    "directional_accuracy",
+    "forecast_bias",
+    "baseline_relative_improvement",
+    "fold_stability"
+  ],
+  "families": [
+    {
+      "family": "random_walk",
+      "member": "last_close",
+      "implied_log_return": 0.0
+    },
+    {
+      "family": "training_mean",
+      "member": "training_fold_mean_of_forward_log_returns"
+    },
+    {
+      "family": "regularized_linear",
+      "members": [
+        {
+          "model": "Ridge",
+          "alpha": 1.0
+        },
+        {
+          "model": "ElasticNet",
+          "alpha": 0.001,
+          "l1_ratio": 0.5,
+          "max_iter": 10000,
+          "tol": 1e-05
+        }
+      ]
+    },
+    {
+      "family": "random_forest",
+      "model": "RandomForestRegressor",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 6,
+        "min_samples_leaf": 10,
+        "max_features": 0.7,
+        "n_jobs": 1,
+        "random_state": 0
+      }
+    },
+    {
+      "family": "boosted_tree",
+      "model": "LightGBM LGBMRegressor 4.7.0",
+      "parameters": {
+        "n_estimators": 200,
+        "max_depth": 3,
+        "learning_rate": 0.03,
+        "num_leaves": 7,
+        "min_child_samples": 20,
+        "reg_lambda": 10.0,
+        "n_jobs": 1,
+        "random_state": 0
+      }
+    }
+  ],
+  "split": {
+    "method": "expanding chronological rolling origin",
+    "n_splits": 4,
+    "min_train_size": 100,
+    "test_size": 100,
+    "purge_rows": "h",
+    "embargo_rows": "h",
+    "test_exposure_status": "EXPOSED"
+  },
+  "preprocessing": "Existing TrainOnlyPreprocessor; fit separately within each training fold.",
+  "existing_runner": "quant.eda.features.benchmark.runner.run_experiment",
+  "existing_adapter_coverage": {
+    "supported_by_existing_factory": [
+      "last_close_zero_return",
+      "training_mean",
+      "ridge",
+      "elastic_net",
+      "random_forest",
+      "lightgbm"
+    ],
+    "no_engineered_feature_baseline": "Use a constant intercept_only_constant input column of ones; schema placeholder only, not a predictive feature.",
+    "price_metrics_gap": null,
+    "price_metrics": "Runner optionally computes quoted-price MAE/RMSE by reconstructing origin_close * exp(forward_log_return) after prediction; origin_close is not passed to model adapters.",
+    "decision": "Existing benchmark runner and TrainOnlyPreprocessor provide the frozen path; target construction/model fitting remain blocked by eligibility."
+  },
+  "execution": {
+    "mode": "dry_run_only",
+    "target_construction_performed": false,
+    "model_fit_performed": false,
+    "scoring_performed": false,
+    "walk_forward_predictions_materialized": false,
+    "reason": "No independently eligible dataset; existing source/model/target gate remains INELIGIBLE."
+  },
+  "dependency_inventory": {
+    "lightgbm": {
+      "importable": true,
+      "distribution_version": "4.7.0",
+      "module_version": "4.7.0"
+    },
+    "xgboost": {
+      "importable": true,
+      "distribution_version": null,
+      "module_version": "3.3.0"
+    },
+    "package_installation_performed": false
+  },
+  "runner_limitations": [
+    "No empirical model was run: current dataset/model/target eligibility remains INELIGIBLE.",
+    "A no-engineered-feature baseline uses intercept_only_constant as a required nonempty schema placeholder; it is not a predictive feature.",
+    "Origin close is carried separately for optional price reconstruction and scoring; it is not an adapter input."
+  ],
+  "dry_run_feature_id": "sign_transition_persistence_20",
+  "protocol_timing": "Frozen after descriptive feature candidate screening and before any model outcomes; not claimed as preregistered before candidate generation."
+}

@@ -1,0 +1,175 @@
+{
+  "phase": 78,
+  "assessment_timestamp_utc": "2026-11-13T08:37:46Z",
+  "decision": "NO_ELIGIBLE_DATASET",
+  "empirical_execution_eligible": false,
+  "new_evidence_since_phase77": {
+    "found": false,
+    "description": "No new verified predictive-rights, PIT, target-construction, or evaluation-integrity evidence was found after Phase 77. The broad EDA_MISSION.md owner attestation is pre-existing (it was already discussed in Phase 73) and remains unverified and unreconciled with the narrower authorization registry.",
+    "effect_on_gates": "No Phase 74 empirical gate changes. No eligible dataset is established."
+  },
+  "scope": {
+    "warehouse_datasets_reviewed": [
+      "public.market_prices",
+      "public.macro_indicators",
+      "public.cot_positioning"
+    ],
+    "derived_or_duplicate_relations": [
+      "public.quant_daily_features",
+      "public.view_gold_eda_daily"
+    ],
+    "warehouse_scan_performed": false,
+    "warehouse_mutation_performed": false,
+    "predictive_target_constructed": false,
+    "model_fit_or_score_performed": false,
+    "reason": "Existing inventories and Phase 72-77 evidence already establish the unresolved gates; no repeated full warehouse scan was justified."
+  },
+  "current_observation_evidence": {
+    "phase77_market_cohort": {
+      "dataset_id": "public.market_prices",
+      "snapshot_id": "787:787:",
+      "rows": 12706,
+      "instruments": 5,
+      "read_only": true,
+      "source_fingerprint_sha256": "fa84bb9e1c77d22d0e0048f1cfc9e9c126df25f5e2e44c3a385a81186851089c",
+      "interpretation": "Supports a verified descriptive cohort only. Does not establish ML rights, target eligibility, historical availability/PIT, or an untouched evaluation interval."
+    },
+    "phase72_feature_matrix_snapshot": "783:783:",
+    "snapshot_note": "The Phase 77 market cohort is not a predictive-eligible snapshot and does not cure the Phase 72 blocked gates."
+  },
+  "dataset_assessments": [
+    {
+      "dataset_id": "public.market_prices",
+      "observation_coverage": "Present; Phase 77 reports 12,706 rows across five instruments in snapshot 787:787:.",
+      "feature_and_lineage": "PASS for feature/lineage gates in Phase 72 on snapshot 783:783:; Phase 77 same-snapshot raw-feature descriptive alignment also passed.",
+      "source_authorization": "UNVERIFIED for requested predictive operation. Registry only lists feature_engineering, descriptive_statistics, reproducibility_analysis. EDA_MISSION has a broader owner attestation, but required independent review and source/instrument/protocol-bound authorization record is absent.",
+      "source_availability_and_pit": "UNKNOWN; source timestamps and ingestion labels do not prove historical publication, bar completion, or first availability.",
+      "target_construction_rights": "UNVERIFIED; no empirical target may be constructed under fail-closed gate.",
+      "evaluation_interval": "FAIL for historical holdout claims; prior intervals are exposed and no complete access history certifies a sealed interval.",
+      "overall": "INELIGIBLE"
+    },
+    {
+      "dataset_id": "public.macro_indicators",
+      "observation_coverage": "Present in existing warehouse inventory and feature matrices.",
+      "feature_and_lineage": "PASS for Phase 72 feature/lineage gates on snapshot 783:783:.",
+      "source_authorization": "UNVERIFIED for predictive operation; registry does not grant target construction or model training/evaluation.",
+      "source_availability_and_pit": "UNKNOWN; no release, first-seen, or revision/vintage history.",
+      "target_construction_rights": "UNVERIFIED; no empirical target may be constructed.",
+      "evaluation_interval": "FAIL; no verified untouched historical interval.",
+      "overall": "INELIGIBLE"
+    },
+    {
+      "dataset_id": "public.cot_positioning",
+      "observation_coverage": "Present in existing warehouse inventory and feature matrices.",
+      "feature_and_lineage": "PASS for Phase 72 feature/lineage gates on snapshot 783:783:.",
+      "source_authorization": "UNVERIFIED for predictive operation; registry does not grant target construction or model training/evaluation.",
+      "source_availability_and_pit": "UNKNOWN; report_date/ingested_at do not establish publication timing or revisions.",
+      "target_construction_rights": "UNVERIFIED; no empirical target may be constructed.",
+      "evaluation_interval": "FAIL; no verified untouched historical interval.",
+      "overall": "INELIGIBLE"
+    },
+    {
+      "dataset_id": "public.quant_daily_features",
+      "observation_coverage": "Derived relation present in inventory.",
+      "feature_and_lineage": "Lineage partial or absent for derived table; inherits upstream limitations.",
+      "source_authorization": "UNVERIFIED; no dataset-specific permission record.",
+      "source_availability_and_pit": "UNKNOWN; inherits source timestamp gaps.",
+      "target_construction_rights": "UNVERIFIED.",
+      "evaluation_interval": "FAIL; no verified untouched interval.",
+      "overall": "INELIGIBLE"
+    },
+    {
+      "dataset_id": "public.view_gold_eda_daily",
+      "observation_coverage": "Derived view present in inventory; duplicate view over public.quant_daily_features.",
+      "feature_and_lineage": "PARTIAL; inherits the derived relation and upstream limitations.",
+      "source_authorization": "UNVERIFIED; no dataset-specific permission record.",
+      "source_availability_and_pit": "UNKNOWN; inherits source timestamp gaps.",
+      "target_construction_rights": "UNVERIFIED.",
+      "evaluation_interval": "FAIL; no verified untouched interval.",
+      "overall": "INELIGIBLE"
+    }
+  ],
+  "phase74_gate_summary": {
+    "feature_engineering_and_lineage": "PASS for existing Phase 72 matrices where applicable; not sufficient for ML eligibility.",
+    "G3_historical_pit_verified": "UNKNOWN",
+    "G4_dataset_and_operation_authorized": "UNKNOWN",
+    "G5_target_construction_eligible": "UNKNOWN",
+    "G6_evaluation_interval_integrity_verified": "FAIL",
+    "G7_model_execution_eligible": "UNKNOWN",
+    "overall_phase72_status": "EMPIRICAL_EXECUTION_BLOCKED"
+  },
+  "exact_resumption_conditions": [
+    "Provide and independently review source/provider rights evidence for the named dataset, source, instrument, and intended training/testing/evaluation operations.",
+    "Record the reviewed evidence in the existing required authorization manifest, binding exact evidence hashes and reviewer identity to a frozen protocol; resolve the mismatch between EDA_MISSION.md and the narrower authorization registry/source-use policy.",
+    "Establish target-construction permission and a frozen target definition.",
+    "For historical predictive claims, establish source availability/revision timing and a valid prediction-time alignment; otherwise use a genuinely prospective capture whose release/receipt timestamps and freeze are recorded.",
+    "Establish a sealed evaluation interval with complete exposure history or a prospectively matured untouched evaluation cohort, then pass all Phase 74 gates."
+  ],
+  "evidence": [
+    {
+      "path": "research/features/dataset_inventory.json",
+      "sha256": "ee96131d2278a35ee21358eb3802dc49d295dbe6c08bbbe8f61d299769345b50"
+    },
+    {
+      "path": "research/features/data_use_authorization.json",
+      "sha256": "25b445a9bdfc6057c6aeb0fa009bf0f0b5dc8f8a428aabf53c1459c46bc2b96e"
+    },
+    {
+      "path": "research/eligibility/phase73/rights_target_eligibility.json",
+      "sha256": "bf4ab283cae975e99fc66f1b67f03a4c8487830b48d8be2b4767436e867128ae"
+    },
+    {
+      "path": "research/eligibility/phase73/pit_evidence.json",
+      "sha256": "a94588e094acb6edd9b1f9826447752d51b71c07c3b8d540682080c4222290c3"
+    },
+    {
+      "path": "research/eligibility/phase73/evaluation_integrity.json",
+      "sha256": "4800ba676e5edd7c30759ea92bf9f15a4ea7a83f997a8923ab0aaea4b081df6c"
+    },
+    {
+      "path": "research/eligibility/phase73/independent_audit.json",
+      "sha256": "06117da398c2294e08ba92dba0f75d0ccda19d1b9b63396a308499dd9bc92f6d"
+    },
+    {
+      "path": "research/benchmarks/phase72/eligibility_results.json",
+      "sha256": "4724f9b44e276b5eff2429f942d07425650c81dfa57e0f6accba4d461c0bb1be"
+    },
+    {
+      "path": "research/quant/phase77/research_decisions.json",
+      "sha256": "0ee29035e36dfc2973f0cb4590cdc92fb7de06b97702ac6ea25d221d218f3241"
+    },
+    {
+      "path": "research/quant/phase77/independent_audit.json",
+      "sha256": "37118a0bf2cc413c5443ba0ba77158817578cd9be4ea4faee7abbcfd7ac29478"
+    },
+    {
+      "path": "research/quant/phase77/raw_cohort_manifest.json",
+      "sha256": "dd79556f3f8091ee331b3eaceeb56568812b8a138c9a31b9c02ed8d2e4fb9468"
+    },
+    {
+      "path": "research/quant/phase77/raw_data_quality.json",
+      "sha256": "0c27bc5cfd140bce4e25fc9f6ff51259f295da005af6f6959207dffe867202be"
+    },
+    {
+      "path": "research/quant/phase77/snapshot_comparison_manifest.json",
+      "sha256": "7310c448549235f2bfc6a03663931c55111e8d26c5c45232233d105acf59b505"
+    },
+    {
+      "path": "EDA_MISSION.md",
+      "sha256": "912b4b157bb9878e18163f14fe30cb3347ed57b67c7c8b4fb1fdd8c15965dd9f"
+    },
+    {
+      "path": "docs/source_use/README.md",
+      "sha256": "5ec6168013f023805e740b5a152cf816f59401316bad58f6b9667b96ff394121"
+    },
+    {
+      "path": "docs/CODEX_QUANT_PHASE74_SCRAPED_DATA_RESEARCH_POLICY.md",
+      "sha256": "05ea14d567c35b8be9d5ee92132afa92f17657c9b3b4d850e73ba1be0dcb9285"
+    }
+  ],
+  "limitations": [
+    "This is a repository evidence assessment; source/vendor contracts were not independently obtained or checked.",
+    "No full-database scan was repeated. The Phase 77 cohort is descriptive and is not presented as an ML-ready snapshot.",
+    "The broad owner statement in EDA_MISSION.md is recorded as new evidence but cannot override the explicit operation-scoped fail-closed contract or establish provider rights, PIT, target permission, and exposure integrity by itself."
+  ]
+}

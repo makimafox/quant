@@ -1,0 +1,133 @@
+{
+  "phase": 83,
+  "schema_version": 1,
+  "protocol_id": "xauusd_forward_log_return_price_tournament_phase83_v1",
+  "status": "FROZEN_BEFORE_MODEL_OUTCOMES_AFTER_DESCRIPTIVE_CANDIDATE_SCREENING",
+  "source_snapshot_id": "787:787:",
+  "snapshot_manifest": "research/quant/phase83/snapshot_manifest.json",
+  "cohort_policy": "One consistent current repeatable-read cohort. No Phase82 candidate matrices from 783:783: or 787:787: are joined; transforms are recomputed from this phase83 snapshot and hash bound.",
+  "instrument_id": "XAUUSD",
+  "decision_time": "After completion of native market bar at t. The warehouse has trade_date and provider/source timestamp labels but does not establish historical first availability or bar completion; any authorized future result must be labeled assumption-dependent retrospective unless these clocks are verified.",
+  "target": {
+    "definition": "y(t,h) = ln(C[t+h] / C[t])",
+    "horizons_native_observations": [
+      1,
+      5,
+      20
+    ],
+    "price_reconstruction": "P_hat(t+h) = C[t] * exp(y_hat(t,h))",
+    "empirical_target_status": "NOT_CONSTRUCTED; operation-specific target construction remains ineligible",
+    "requirements": "Finite positive XAUUSD closes ordered within one symbol; only target rows whose full forward interval is observed; label becomes available after close t+h."
+  },
+  "feature_cutoff": "Feature values use only current/past native observations and must be known by the completed-bar cutoff. Observation date is not an availability timestamp. Macro/COT release/publication lags remain unverified and these families are not predictive inputs under current evidence.",
+  "evaluation": {
+    "method": "Expanding chronological rolling-origin walk-forward",
+    "n_splits": 4,
+    "min_train_size": 100,
+    "test_size": 100,
+    "purge": "At least h native rows before each test origin to remove overlapping target intervals.",
+    "embargo": "h native rows after each test block before it can enter later training; preserve label availability when explicit clocks are available.",
+    "final_holdout": "No unexposed final holdout is certified. Previously exposed history may only support exploratory retrospective evaluation if the operation gate is passed.",
+    "preprocessing": "All imputation, scaling, feature selection and tuning fit inside each training/development fold only.",
+    "fairness": "Every model and feature group must score identical eligible origins and target intervals. No random shuffling or training-score ranking."
+  },
+  "primary_metric": "price_MAE",
+  "secondary_metrics": [
+    "price_RMSE",
+    "return_MAE",
+    "return_RMSE",
+    "directional_accuracy",
+    "baseline_relative_improvement",
+    "forecast_bias",
+    "chronological_fold_stability"
+  ],
+  "model_families": [
+    {
+      "family": "random_walk",
+      "model": "last_close",
+      "forecast": "C_hat(t+h)=C[t]"
+    },
+    {
+      "family": "training_mean",
+      "model": "expanding_fold_mean_forward_log_return"
+    },
+    {
+      "family": "regularized_linear",
+      "models": [
+        {
+          "model": "Ridge",
+          "alpha": 1.0
+        },
+        {
+          "model": "ElasticNet",
+          "alpha": 0.001,
+          "l1_ratio": 0.5,
+          "max_iter": 10000,
+          "tol": 1e-05
+        }
+      ]
+    },
+    {
+      "family": "random_forest",
+      "model": "RandomForestRegressor",
+      "parameters": {
+        "n_estimators": 300,
+        "max_depth": 6,
+        "min_samples_leaf": 10,
+        "max_features": 0.7,
+        "n_jobs": 1,
+        "random_state": 0
+      }
+    },
+    {
+      "family": "boosted_tree",
+      "model": "LightGBM LGBMRegressor 4.7.0",
+      "parameters": {
+        "n_estimators": 200,
+        "max_depth": 3,
+        "learning_rate": 0.03,
+        "num_leaves": 7,
+        "min_child_samples": 20,
+        "reg_lambda": 10.0,
+        "n_jobs": 1,
+        "random_state": 0
+      }
+    }
+  ],
+  "feature_groups": [
+    "no_engineered_features",
+    "market_only",
+    "market_macro",
+    "market_cot",
+    "market_cross_asset",
+    "market_macro_cot",
+    "full_eligible",
+    "development_selected"
+  ],
+  "feature_selection": "Nested selection uses chronological inner development folds within each outer training interval; select lowest mean inner-validation price_MAE, ties by fewer features then lexicographic feature IDs. Fit preprocessing and selection only on inner training data; do not inspect outer evaluation/final test for selection. Individual permutation importance only on development validation blocks and grouped for correlated features.",
+  "uncertainty": "Paired moving-block bootstrap of chronological outer-fold loss differences; 2000 replicates, seed 83, block lengths 20/40/80; report effective origins and sensitivity. No empirical intervals when model execution is ineligible.",
+  "multiple_testing": "At most three new hypotheses per feature worker per iteration and three iterations total. Metric, folds, model settings and family groups are frozen before observing tournament results.",
+  "eligibility": {
+    "gate": "quant.eda.features.benchmark.eligibility.evaluate_eligibility(operation='model_execution')",
+    "current_status": "INELIGIBLE",
+    "unchanged_evidence": "Phase82 gate evidence hashes still resolve; Phase83 inventory reproduced all five source relation hashes at snapshot 787:787:. No new source-use/target/model authorization record was discovered.",
+    "policy": "Do not create empirical targets, fit, score, or run ablation unless all existing operation-specific gates pass. A retrospective assumption about releases cannot substitute for missing target/model permission."
+  },
+  "iteration_budget": {
+    "iterations": 3,
+    "hypotheses_per_feature_worker_per_iteration": 3,
+    "model_families": 5,
+    "horizons": [
+      1,
+      5,
+      20
+    ]
+  },
+  "trading_claims": "Forecast evaluation only. No trading strategy or profitability claims; no transaction-cost/execution model is specified.",
+  "synthetic_policy": "Synthetic fixtures may test software contracts only; never create synthetic tournament scores or rank real-market candidates.",
+  "protocol_timing": {
+    "generated_after_candidate_feature_outputs": true,
+    "generated_before_model_outcomes": true,
+    "interpretation": "Feature hypotheses, feature matrices and descriptive redundancy screens preceded this protocol. Model family settings, ranking metric, splits, purge/embargo, ablation and uncertainty choices were frozen before any model result; no model result has been produced."
+  }
+}

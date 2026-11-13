@@ -1,0 +1,303 @@
+{
+  "phase": 86,
+  "artifact": "bounded_cohort_readiness",
+  "status": "DESCRIPTIVE_FEATURE_COHORT_VERIFIED_PREDICTIVE_ELIGIBILITY_BLOCKED",
+  "prepared_at_utc": "2026-11-13T13:13:12Z",
+  "scope": "Read-only inspection of existing Phase84 artifacts and local matrix CSVs only. No database/source-table access, warehouse scan, targets, training, or scoring performed.",
+  "source_artifacts": {
+    "reproducibility_manifest": {
+      "path": "research/quant/phase84/reproducibility_manifest.json",
+      "status": "COMPLETE_HASH_INVENTORY_EXCLUDING_SELF_AND_INDEPENDENT_AUDIT",
+      "algorithm": "SHA-256",
+      "snapshot_id": "787:787:",
+      "inventory_file_count": 67
+    },
+    "alignment_diagnostics": "research/quant/phase84/feature_matrix_alignment_diagnostics.json",
+    "feature_registry": "research/quant/phase84/feature_candidate_registry.json",
+    "unified_snapshot_manifest": "research/quant/phase84/unified_snapshot_manifest.json"
+  },
+  "snapshot_consistency": {
+    "matrix_snapshot_id": "787:787:",
+    "feature_registry_snapshot_id": "787:787:",
+    "alignment_diagnostics_snapshot_id": "787:787:",
+    "unified_snapshot_id": "787:787:",
+    "all_match": true,
+    "relations_in_cohort": 5,
+    "all_relations_accounted_for": true,
+    "input_relation_hashes": {
+      "public.cot_positioning": "315751a3db54bb5f4e0dca31d661cdf6ed9e87bc34a15f4436d0b588edd6fad5",
+      "public.macro_indicators": "4e93ddb89fb862ef61cf218ab98c39b8ab744c879e94e2d24e066e5d5484a4f9",
+      "public.market_prices": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936",
+      "public.quant_daily_features": "eee407091452311e62d5f35fc5ec6643e5723a303f58df395c180a83c7490a28",
+      "public.view_gold_eda_daily": "8cfe670780df301e003f009742d392d76c1175abe0d9caf16bd5996ab86520c9"
+    },
+    "note": "Existing artifact assertions only; no source relations were reread or independently rehashed."
+  },
+  "matrix_hash_verification": {
+    "manifest_path": "research/quant/phase84/reproducibility_manifest.json",
+    "entries": {
+      "primary_assumption": {
+        "path": "research/quant/phase84/feature_matrices/xauusd_features_primary_assumption.csv",
+        "sha256": "6459eeece95eace395353f113cae09d40d5d6ae2a901a231dbe901532a78ba3c",
+        "bytes": 4437447,
+        "manifest_sha256": "6459eeece95eace395353f113cae09d40d5d6ae2a901a231dbe901532a78ba3c",
+        "manifest_bytes": 4437447,
+        "hash_matches_manifest": true,
+        "rows": 2582,
+        "columns_including_metadata": 132,
+        "feature_columns": 129,
+        "date_column": "trade_date",
+        "origin_date_min": "2016-11-06",
+        "origin_date_max": "2026-11-05",
+        "unique_snapshot_ids": [
+          "787:787:"
+        ],
+        "duplicate_origin_dates": 0,
+        "predictive_eligible_values": [
+          "False"
+        ],
+        "family_missingness": {
+          "market": {
+            "feature_count": 85,
+            "non_missing_values": 217234,
+            "value_slots": 219470,
+            "missing_values": 2236,
+            "features_with_any_values": 85,
+            "complete_rows_within_family": 2497
+          },
+          "cross_asset": {
+            "feature_count": 7,
+            "non_missing_values": 17941,
+            "value_slots": 18074,
+            "missing_values": 133,
+            "features_with_any_values": 7,
+            "complete_rows_within_family": 2521
+          },
+          "macro": {
+            "feature_count": 25,
+            "non_missing_values": 43878,
+            "value_slots": 64550,
+            "missing_values": 20672,
+            "features_with_any_values": 24,
+            "complete_rows_within_family": 0
+          },
+          "cot": {
+            "feature_count": 12,
+            "non_missing_values": 30300,
+            "value_slots": 30984,
+            "missing_values": 684,
+            "features_with_any_values": 12,
+            "complete_rows_within_family": 2319
+          }
+        },
+        "all_features_complete_rows": 0
+      },
+      "sensitivity_lag_plus": {
+        "path": "research/quant/phase84/feature_matrices/xauusd_features_sensitivity_lag_plus.csv",
+        "sha256": "72b81aa29e2d6a4f35ea7dc72bb7e730ad3ababed0d1ed710265df0786b6b55e",
+        "bytes": 4437174,
+        "manifest_sha256": "72b81aa29e2d6a4f35ea7dc72bb7e730ad3ababed0d1ed710265df0786b6b55e",
+        "manifest_bytes": 4437174,
+        "hash_matches_manifest": true,
+        "rows": 2582,
+        "columns_including_metadata": 132,
+        "feature_columns": 129,
+        "date_column": "trade_date",
+        "origin_date_min": "2016-11-06",
+        "origin_date_max": "2026-11-05",
+        "unique_snapshot_ids": [
+          "787:787:"
+        ],
+        "duplicate_origin_dates": 0,
+        "predictive_eligible_values": [
+          "False"
+        ],
+        "family_missingness": {
+          "market": {
+            "feature_count": 85,
+            "non_missing_values": 217176,
+            "value_slots": 219470,
+            "missing_values": 2294,
+            "features_with_any_values": 85,
+            "complete_rows_within_family": 2496
+          },
+          "cross_asset": {
+            "feature_count": 7,
+            "non_missing_values": 17934,
+            "value_slots": 18074,
+            "missing_values": 140,
+            "features_with_any_values": 7,
+            "complete_rows_within_family": 2520
+          },
+          "macro": {
+            "feature_count": 25,
+            "non_missing_values": 43856,
+            "value_slots": 64550,
+            "missing_values": 20694,
+            "features_with_any_values": 24,
+            "complete_rows_within_family": 0
+          },
+          "cot": {
+            "feature_count": 12,
+            "non_missing_values": 30276,
+            "value_slots": 30984,
+            "missing_values": 708,
+            "features_with_any_values": 12,
+            "complete_rows_within_family": 2317
+          }
+        },
+        "all_features_complete_rows": 0
+      }
+    }
+  },
+  "origin_alignment": {
+    "instrument": "XAUUSD",
+    "origin_key": "trade_date",
+    "row_count_each_matrix": 2582,
+    "date_range": [
+      "2016-11-06",
+      "2026-11-05"
+    ],
+    "unique_origin_dates": 2582,
+    "duplicate_origin_dates": 0,
+    "matrix_rows_share_same_origin_sequence": true,
+    "alignment_rule_from_existing_diagnostics": "Backward as-of join on assumed availability date <= XAUUSD trade date. No future observations; cross-asset rows are lagged at least 1 calendar day.",
+    "note": "Origin dates are matrix decision origins as recorded; stored market timestamp/bar completion and external-source first availability remain unverified."
+  },
+  "feature_provenance_and_family_coverage": {
+    "registered_candidates": 129,
+    "descriptive_candidates_only": true,
+    "predictive_eligible_registry_candidates": 0,
+    "matrix_columns_by_family": {
+      "market": 85,
+      "cross_asset": 7,
+      "macro": 25,
+      "cot": 12
+    },
+    "provenance_summary": {
+      "market": "public.market_prices; five instrument-specific sets of 17 historical descriptive features each (XAUUSD, DX-Y.NYB, XAGUSD, S&P 500, VIX).",
+      "cross_asset": "Derived XAUUSD/XAGUSD relationships; 7 features.",
+      "macro": "public.macro_indicators series CPIAUCSL, DFF, DFII10 plus 4 reused descriptive macro transformations; total 25 features.",
+      "cot": "public.cot_positioning GOLD weekly reports; 12 features."
+    },
+    "source_use_restrictions": {
+      "market": "Predictive use excluded pending explicit target/model authorization and operation gate; source timing unverified.",
+      "macro": "Descriptive only; first-release/vintage/publication timing absent.",
+      "cot": "Descriptive only; report publication availability unverified.",
+      "derived_relations": "public.quant_daily_features and public.view_gold_eda_daily excluded from predictive use due partial lineage/no independent authorization."
+    }
+  },
+  "feature_availability_and_missingness": {
+    "definition": "Availability means non-empty numeric feature cells in the existing matrix; it does not imply predictive eligibility.",
+    "scenarios": {
+      "primary_assumption": {
+        "families": {
+          "market": {
+            "feature_count": 85,
+            "non_missing_values": 217234,
+            "value_slots": 219470,
+            "missing_values": 2236,
+            "features_with_any_values": 85,
+            "complete_rows_within_family": 2497
+          },
+          "cross_asset": {
+            "feature_count": 7,
+            "non_missing_values": 17941,
+            "value_slots": 18074,
+            "missing_values": 133,
+            "features_with_any_values": 7,
+            "complete_rows_within_family": 2521
+          },
+          "macro": {
+            "feature_count": 25,
+            "non_missing_values": 43878,
+            "value_slots": 64550,
+            "missing_values": 20672,
+            "features_with_any_values": 24,
+            "complete_rows_within_family": 0
+          },
+          "cot": {
+            "feature_count": 12,
+            "non_missing_values": 30300,
+            "value_slots": 30984,
+            "missing_values": 684,
+            "features_with_any_values": 12,
+            "complete_rows_within_family": 2319
+          }
+        },
+        "all_129_features_complete_rows": 0
+      },
+      "sensitivity_lag_plus": {
+        "families": {
+          "market": {
+            "feature_count": 85,
+            "non_missing_values": 217176,
+            "value_slots": 219470,
+            "missing_values": 2294,
+            "features_with_any_values": 85,
+            "complete_rows_within_family": 2496
+          },
+          "cross_asset": {
+            "feature_count": 7,
+            "non_missing_values": 17934,
+            "value_slots": 18074,
+            "missing_values": 140,
+            "features_with_any_values": 7,
+            "complete_rows_within_family": 2520
+          },
+          "macro": {
+            "feature_count": 25,
+            "non_missing_values": 43856,
+            "value_slots": 64550,
+            "missing_values": 20694,
+            "features_with_any_values": 24,
+            "complete_rows_within_family": 0
+          },
+          "cot": {
+            "feature_count": 12,
+            "non_missing_values": 30276,
+            "value_slots": 30984,
+            "missing_values": 708,
+            "features_with_any_values": 12,
+            "complete_rows_within_family": 2317
+          }
+        },
+        "all_129_features_complete_rows": 0
+      }
+    },
+    "eligible_cohort_size_not_computed": true,
+    "note": "No rows were filtered into a modeling cohort; structural complete-case availability is reported separately from authorization and timing gates."
+  },
+  "eligibility": {
+    "descriptive_feature_engineering": "SUPPORTED_BY_EXISTING_STRUCTURED_AUTHORIZATION",
+    "predictive_target_or_model_use": "BLOCKED",
+    "target_construction_performed": false,
+    "models_trained": false,
+    "scores_generated": false,
+    "reasons": [
+      "Phase84 empirical_execution_decision.json states existing controls do not authorize target construction or empirical training.",
+      "Feature registry marks all candidates predictive_eligible=false.",
+      "Market bar-completion and macro/COT first-availability timing are unverified; explicit lags are assumptions, not PIT evidence."
+    ],
+    "lag_scenarios": {
+      "primary_assumption": {
+        "market_days": 1,
+        "macro_daily_days": 1,
+        "cpi_days": 45,
+        "cot_days": 6
+      },
+      "sensitivity_lag_plus": {
+        "market_days": 2,
+        "macro_daily_days": 2,
+        "cpi_days": 60,
+        "cot_days": 8
+      }
+    }
+  },
+  "limitations": [
+    "Only existing Phase84 files were inspected.",
+    "XAUUSD origin alignment is internal to the matrices; no market source table was queried to independently validate origin dates.",
+    "Feature availability/missingness does not establish information availability at each decision time.",
+    "No eligibility-filtered row count is provided because no target/model operation was authorized or performed."
+  ]
+}

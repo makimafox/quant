@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "deterministic_replay": {
+      "detail": "Fixed seed and canonical output hash replay.",
+      "status": "PASS"
+    },
+    "ewma_update_timing": {
+      "detail": "Independent training-only recurrence check and 12 runner adapter cases passed.",
+      "status": "PASS"
+    },
+    "feature_family_ablation": {
+      "detail": "Ablation predictions share origins within each horizon; independently audited.",
+      "status": "PASS"
+    },
+    "feature_target_alignment_oracle": {
+      "detail": "Sample targets independently rechecked by the artifact auditor from synthetic closes.",
+      "status": "PASS"
+    },
+    "future_information_rejection": {
+      "detail": "Covered by focused feature-pipeline test for feature availability beyond cutoff.",
+      "status": "PASS"
+    },
+    "horizon_boundaries": {
+      "detail": "Horizons 1, 5 and 20 include only complete forward windows.",
+      "status": "PASS"
+    },
+    "model_adapter_execution": {
+      "detail": "Phase 72 runner exercised for each of 3 horizons and 4 adapters; focused test passed.",
+      "status": "PASS"
+    },
+    "qlike_numerical_oracle": {
+      "detail": "Independent direct formula check; zero forecasts rejected, no epsilon/clipping.",
+      "status": "PASS"
+    },
+    "rolling_origin_purge_embargo": {
+      "detail": "Artifact auditor independently checks 3 temporal folds.",
+      "status": "PASS"
+    },
+    "source_and_output_hashes": {
+      "detail": "SHA-256 manifest verified by independent artifact auditor.",
+      "status": "PASS"
+    },
+    "train_only_preprocessing": {
+      "detail": "TrainOnlyPreprocessor remains invariant to evaluation-only extremes; focused test passed.",
+      "status": "PASS"
+    },
+    "unauthorized_empirical_execution_rejected": {
+      "detail": "Focused runner test verifies suppliers are not invoked when existing gates are unknown.",
+      "status": "PASS"
+    }
+  },
+  "dataset_classification": "SYNTHETIC_SOFTWARE_TEST",
+  "limitations": [
+    "Synthetic execution verifies software functionality, not empirical predictive value."
+  ],
+  "phase": 79,
+  "status": "ML_PIPELINE_VERIFIED",
+  "test_commands": [
+    ".venv/bin/python -m pytest -q tests/eda/test_phase79_feature_pipeline.py tests/eda/test_phase79_models.py tests/eda/test_phase79_audit.py",
+    ".venv/bin/python -m pytest -q tests/eda/test_phase72_model_adapters.py tests/eda/test_phase72_temporal_runner.py tests/eda/test_phase72_eligibility.py"
+  ]
+}

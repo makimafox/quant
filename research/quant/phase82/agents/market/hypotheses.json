@@ -1,0 +1,66 @@
+{
+  "phase": 82,
+  "agent": "A_market_feature_engineer",
+  "iteration": 1,
+  "source": {
+    "dataset_id": "public.market_prices",
+    "snapshot_id": "787:787:",
+    "source_content_sha256": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936",
+    "selection": "All native instruments separately transformed; no cross-symbol feature joins. XAUUSD rows are present in the matrix; other symbols retained for cross-market feature research."
+  },
+  "candidates": [
+    {
+      "feature_id": "volatility_scaled_momentum_5_20",
+      "hypothesis_id": "P82-MKT-H1",
+      "hypothesis": "Recent five-row gold momentum may be more comparable across volatility states after scaling by trailing twenty-return realized volatility.",
+      "formula": "sum(r[t-4:t]) / sqrt(sum(r[t-19:t]^2)) where r[t]=ln(close[t]/close[t-1])",
+      "lookback": 20,
+      "required_history": 21,
+      "source_columns": ["symbol", "trade_date", "close", "price_status"],
+      "missing_value_policy": "NaN until all 20 trailing returns are finite and denominator is positive; no imputation.",
+      "availability_assumption": "Would require the current dated close to be complete and known at the decision cutoff. This is not verified; historical descriptive only.",
+      "units": "dimensionless scaled log return",
+      "predictive_eligible": false,
+      "formula_review": "Direct ratio of trailing five-row log return sum to root-sum-square of twenty trailing log returns; no future row or target enters the formula."
+    },
+    {
+      "feature_id": "range_expansion_log_5v20",
+      "hypothesis_id": "P82-MKT-H2",
+      "hypothesis": "A recent five-row mean log high-low range relative to the immediately preceding twenty-row range baseline may measure short-term range expansion separately from range level.",
+      "formula": "ln(mean(q[t-4:t]) / mean(q[t-24:t-5])) where q[i]=ln(high[i]/low[i])",
+      "lookback": 24,
+      "required_history": 25,
+      "source_columns": ["symbol", "trade_date", "high", "low", "price_status", "ohlc_valid"],
+      "missing_value_policy": "NaN unless all 25 range observations are finite, observed, valid, and baseline mean is positive; no imputation.",
+      "availability_assumption": "Uses current dated OHLC range. Bar completion and first availability are unverified; descriptive only.",
+      "units": "log ratio of recent to preceding mean log range",
+      "predictive_eligible": false,
+      "formula_review": "Recent and reference windows are non-overlapping; both include only current/prior stored rows, with the baseline ending five rows before t."
+    },
+    {
+      "feature_id": "trend_volatility_interaction_20",
+      "hypothesis_id": "P82-MKT-H3",
+      "hypothesis": "Twenty-row directional balance may behave differently as short-horizon volatility changes relative to a sixty-return baseline; an interaction can represent that nonlinear dependence.",
+      "formula": "mean(sign(r[t-19:t])) * ln(RV5[t] / RV60[t]); RVk=sqrt(sum(r[t-k+1:t]^2))",
+      "lookback": 60,
+      "required_history": 61,
+      "source_columns": ["symbol", "trade_date", "close", "price_status"],
+      "missing_value_policy": "NaN unless all sixty returns and the five/sixty return volatility denominators are finite and RV60 is positive; no imputation.",
+      "availability_assumption": "Uses current dated close. Historical bar completion and first availability are unverified; descriptive only.",
+      "units": "dimensionless interaction",
+      "predictive_eligible": false,
+      "formula_review": "Interaction of a bounded directional-balance statistic with a log volatility ratio; no future values or target are used."
+    }
+  ],
+  "screening_decision": "All three are implemented as descriptive candidates. H1 and H2 are retained for a later eligibility-approved evaluation only; low same-snapshot linear correlation with the selected existing market summaries indicates non-duplication under this limited screen, not predictive value. H3 is deferred/rejected as redundant with price_directional_balance_20 in this cohort (Pearson r=-0.946), despite its interaction interpretation.",
+  "limitations": [
+    "Source-side operation authorization is limited to descriptive statistics, feature engineering, and reproducibility; it does not authorize predictive targets or ML.",
+    "Source dates do not prove point-in-time availability.",
+    "Feature summaries and redundancy checks are descriptive, and use a single cohort/snapshot; no causal or forecasting conclusion is made."
+  ],
+  "outputs": {
+    "implementation": "build_candidates.py",
+    "matrix": "market_candidate_matrix.csv",
+    "diagnostics": "candidate_diagnostics.json"
+  }
+}

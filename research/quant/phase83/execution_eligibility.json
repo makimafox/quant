@@ -1,0 +1,87 @@
+{
+  "phase": 83,
+  "operation": "model_execution_and_empirical_target_generation",
+  "classification": "REUSED_EXISTING_OPERATION_GATE; no new rights investigation performed",
+  "warehouse_snapshot_id": "787:787:",
+  "source_evidence_hashes": {
+    "research/features/data_use_authorization.json": "25b445a9bdfc6057c6aeb0fa009bf0f0b5dc8f8a428aabf53c1459c46bc2b96e",
+    "EDA_MISSION.md": "912b4b157bb9878e18163f14fe30cb3347ed57b67c7c8b4fb1fdd8c15965dd9f",
+    "research/quant/phase78/dataset_eligibility.json": "82fa6c015bfca73c033b33ec188a0be55c41616a93671001b80d9a7fe8955d8f",
+    "research/quant/phase82/eligibility_result.json": "255685e14b270bcbb306741383e6754cb760d0f1182e089018ac487678f85d4f",
+    "research/methodology/phase74/operation_eligibility.json": "59811f0f7cd9b2f7e92f153d17870d677a37ad8a17df5005e17d11299bb6345d"
+  },
+  "source_authorization": {
+    "status": "OWNER_ATTESTED",
+    "authorized_datasets": [
+      "public.market_prices",
+      "public.macro_indicators",
+      "public.cot_positioning"
+    ],
+    "authorized_purposes": [
+      "feature_engineering",
+      "descriptive_statistics",
+      "reproducibility_analysis"
+    ]
+  },
+  "prior_dataset_status": "NO_ELIGIBLE_DATASET",
+  "existing_gate": {
+    "status": "INELIGIBLE",
+    "eligibility_state": "PREDICTIVE_EVALUATION_NOT_ELIGIBLE",
+    "gates": {
+      "G1_feature_engineering_verified": {
+        "status": "PASS",
+        "reason": null
+      },
+      "G2_source_lineage_verified": {
+        "status": "PASS",
+        "reason": null
+      },
+      "G3_historical_pit_verified": {
+        "status": "UNKNOWN",
+        "reason": "Required evidence has not been verified."
+      },
+      "G4_dataset_and_operation_authorized": {
+        "status": "UNKNOWN",
+        "reason": "Required evidence has not been verified."
+      },
+      "G4a_dataset_authorized": {
+        "status": "PASS",
+        "reason": null
+      },
+      "G4b_operation_authorized": {
+        "status": "UNKNOWN",
+        "reason": "Required evidence has not been verified."
+      },
+      "G5_target_construction_eligible": {
+        "status": "UNKNOWN",
+        "reason": "Required evidence has not been verified."
+      },
+      "G6_evaluation_interval_integrity_verified": {
+        "status": "FAIL",
+        "reason": "The evaluation interval was previously exposed and cannot be represented as an unexposed holdout."
+      },
+      "G7_model_execution_eligible": {
+        "status": "UNKNOWN",
+        "reason": "Required evidence has not been verified."
+      },
+      "G8_independent_research_audit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "This gate is outside the requested operation scope."
+      }
+    },
+    "required_gates": [
+      "G1_feature_engineering_verified",
+      "G2_source_lineage_verified",
+      "G4_dataset_and_operation_authorized",
+      "G3_historical_pit_verified",
+      "G5_target_construction_eligible",
+      "G6_evaluation_interval_integrity_verified",
+      "G7_model_execution_eligible"
+    ]
+  },
+  "new_authorization_evidence_since_phase82": false,
+  "model_eligible_datasets": [],
+  "empirical_target_construction_performed": false,
+  "observations_loaded_for_modeling": false,
+  "reason": "The Phase83 catalog contains the same five Phase80 relations and exact relation content hashes; no new operation-specific ML/target authorization evidence is present. Market, macro and COT permits cover descriptive statistics/feature engineering only; derived table/view have no independent model-use grant. No independently eligible warehouse dataset exists."
+}

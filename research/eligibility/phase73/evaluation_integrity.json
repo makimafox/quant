@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "phase": 73,
+  "assessment": "PARTIALLY_VERIFIED",
+  "overall_decision": "NO_VERIFIED_UNEXPOSED_HISTORICAL_HOLDOUT",
+  "historical_interval_assessment": {
+    "status": "UNVERIFIED",
+    "conservative_classification": "TREAT_CANDIDATE_HISTORICAL_EVALUATION_INTERVALS_AS_EXPOSED",
+    "finding": "Prior empirical model scores and development sample exposures exist. XAUUSD Phase 15.3 has a documented scored sample interval; ^GSPC and DX-Y.NYB have documented prior model evaluation and source ranges, with exact scored-origin interval records partly available in phase artifacts. These prior uses disqualify their scored/development intervals from being called unseen. The repository still lacks a complete cross-project access log, so no historical interval for any dataset can be certified untouched.",
+    "verified_interval_boundaries": [
+      {
+        "dataset_id": "public.market_prices",
+        "instrument": "XAUUSD",
+        "start": "2016-11-06",
+        "end": "2024-11-19",
+        "classification": "EXPOSED; Phase 15.3 sample data and scored outcomes reviewed"
+      },
+      {
+        "dataset_id": "public.market_prices",
+        "instrument": "^GSPC",
+        "start": "2019-11-25",
+        "end": "2025-04-02",
+        "classification": "EXPOSED; union of recorded Phase 28.2 validation windows; horizon-specific folds vary"
+      },
+      {
+        "dataset_id": "public.market_prices",
+        "instrument": "DX-Y.NYB",
+        "start": "2016-11-07",
+        "end": "2026-11-05",
+        "classification": "SOURCE HISTORY INSPECTED; exact scored-origin interval not fully reconstructed from summary"
+      }
+    ],
+    "sealed_untouched_interval_established": false,
+    "reason_not_sealed": "Absence of a complete exposure history prevents verifying that any historical interval was untouched. The Phase 72 runner specification itself marks test exposure UNKNOWN, and its eligibility result records G6 FAIL for each dataset.",
+    "datasets": [
+      {
+        "dataset_id": "public.market_prices",
+        "exposure_status": "FAIL",
+        "evidence": [
+          {
+            "path": "research/benchmarks/phase72/eligibility_results.json",
+            "location": "datasets[0].gates.G6_evaluation_interval_integrity_verified",
+            "claim": "G6 FAIL: evaluation interval previously exposed; cannot be represented as an unexposed holdout.",
+            "verification_method": "Direct inspection of stored Phase 72 eligibility result."
+          },
+          {
+            "path": "research/benchmarks/phase72/benchmark_runner_specification.json",
+            "location": "research_use.test_exposure_status; split.test_exposure_status",
+            "claim": "Both exposure fields are UNKNOWN; split design is an expanding walk-forward with 3 splits and test_size 500, but does not record interval boundaries.",
+            "verification_method": "Direct inspection of runner specification."
+          }
+        ]
+      },
+      {
+        "dataset_id": "public.macro_indicators",
+        "exposure_status": "FAIL",
+        "evidence": [
+          {
+            "path": "research/benchmarks/phase72/eligibility_results.json",
+            "location": "datasets[1].gates.G6_evaluation_interval_integrity_verified",
+            "claim": "G6 FAIL: evaluation interval previously exposed; cannot be represented as an unexposed holdout.",
+            "verification_method": "Direct inspection of stored Phase 72 eligibility result."
+          }
+        ]
+      },
+      {
+        "dataset_id": "public.cot_positioning",
+        "exposure_status": "FAIL",
+        "evidence": [
+          {
+            "path": "research/benchmarks/phase72/eligibility_results.json",
+            "location": "datasets[2].gates.G6_evaluation_interval_integrity_verified",
+            "claim": "G6 FAIL: evaluation interval previously exposed; cannot be represented as an unexposed holdout.",
+            "verification_method": "Direct inspection of stored Phase 72 eligibility result."
+          }
+        ]
+      }
+    ]
+  },
+  "historical_experiment_reconstruction": {
+    "status": "PARTIALLY_VERIFIED",
+    "evidence": [
+      {
+        "path": "research/benchmarks/phase71/research_readiness.json",
+        "location": "gaps[3]",
+        "claim": "Historical intervals have prior research exposure; no sealed untouched holdout is established.",
+        "relevant_timestamp": "2026-11-12T19:13:35Z",
+        "verification_method": "Read stored readiness artifact. It does not enumerate exact dates or exposure events.",
+        "limitations": "Records the conclusion, not an underlying interval-by-interval access log."
+      },
+      {
+        "path": "research/benchmarks/phase71/benchmark_specification.json",
+        "location": "evaluation_design.test_integrity; leakage_checks",
+        "claim": "Protocol requires exposure history for validation/test and forbids representing previously exposed intervals as unexposed.",
+        "verification_method": "Read stored benchmark protocol. It is a design requirement, not an exposure ledger."
+      },
+      {
+        "path": "docs/CODEX_QUANT_PHASE72_FEATURE_MODEL_INTEGRATION.md",
+        "location": "Scope and evidence boundary, paragraph 2",
+        "claim": "Current evaluation interval has prior exposure; G6 fails; empirical model execution remains blocked.",
+        "verification_method": "Read Phase 72 report. The report does not identify exact interval boundaries."
+      },
+      {
+        "path": "research/benchmarks/phase72/software_verification.json",
+        "location": "verification.default_specification_dry_run.gates.G6_evaluation_interval_integrity_verified",
+        "claim": "Default dry run records G6 FAIL; no target construction or model fit occurred.",
+        "relevant_timestamp": "2026-11-12T20:05:38Z",
+        "verification_method": "Read stored software verification artifact."
+      },
+      {
+        "path": "research/experiments/experiment_registry.json",
+        "location": "experiments[0]",
+        "claim": "Only recorded experiment is protocol quant_xau_reported_volume_incremental_v1, blocked before target construction/model fit; 0 prospective forecasts and 0 matured targets.",
+        "verification_method": "Read registry entry and its stated note.",
+        "limitations": "Registry documents this experiment only; it does not establish a complete historical experiment or human exposure registry."
+      },
+      {
+        "path": "EDA/Final_Report/Phase16_Research_Synthesis.md",
+        "location": "lines 8-26 and 60-74",
+        "claim": "Saved empirical scores from Phases 9-15.3 exist; XAUUSD sample and score counts are documented.",
+        "verification_method": "Direct read."
+      },
+      {
+        "path": "EDA/Final_Report/Forecasting_Handover.md",
+        "location": "lines 13-16",
+        "claim": "Completed XAUUSD Phase 15.3 run used 2,076 observations from 2016-11-06 through 2024-11-19 and scored 5,322 forecast origins.",
+        "verification_method": "Direct read and comparison with canonical run protocol."
+      },
+      {
+        "path": "research/reports/final_research_report.md",
+        "location": "lines 32-33, 51, 73-77",
+        "claim": "Prior Phase 28.2 S&P and Phase 33 DXY model evaluations exist; both histories had been inspected.",
+        "verification_method": "Direct read."
+      }
+    ],
+    "prior_model_scores_or_predictions_found": true,
+    "interpretation_of_absence": "Prior empirical scores and model predictions do exist for market_prices (XAUUSD, ^GSPC, DX-Y.NYB) and prior multi-source feature screening. The reviewed artifacts do not establish a complete human/system access log. This review found no prior predictive score artifact for the FRED macro_indicators or COT positioning datasets, but absence from reviewed artifacts is not proof that no analysis or exposure occurred.",
+    "prior_empirical_exposure_records": [
+      {
+        "dataset_id": "public.market_prices",
+        "instrument": "XAUUSD",
+        "exposure_type": "EMPIRICAL_MODEL_SCORES_AND_ADAPTIVE_SELECTION",
+        "documented_source_observation_interval": {
+          "start": "2016-11-06",
+          "end": "2024-11-19",
+          "status": "VERIFIED_AS_RECORDED_SAMPLE"
+        },
+        "documented_forecast_evaluation": "5,322 matched model-origin records across h=1/5/20 (1,874/1,802/1,646); three expanding folds; not an untouched holdout.",
+        "evidence": [
+          {
+            "path": "reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/protocol.json",
+            "location": "dataset.date_start/date_end; evaluation folds[].train_origin_* and validation_origin_*",
+            "verification_method": "Direct JSON inspection; dates and counts are recorded, but source-close availability clock is explicitly unauthenticated."
+          },
+          {
+            "path": "EDA/Final_Report/Phase16_Research_Synthesis.md",
+            "location": "lines 16-26, 60-74",
+            "verification_method": "Read synthesis of saved Phases 9-15.3 empirical results and sample range."
+          },
+          {
+            "path": "EDA/Final_Report/Forecasting_Handover.md",
+            "location": "lines 13-16, 35-39",
+            "verification_method": "Read completed Phase 15.3 handover and source sample record."
+          }
+        ],
+        "classification": "EXPOSED_DEVELOPMENT_AND_EVALUATION_SAMPLE; cannot be reused as untouched confirmation"
+      },
+      {
+        "dataset_id": "public.market_prices",
+        "instrument": "^GSPC",
+        "exposure_type": "EMPIRICAL_MODEL_SCORES_AND_ADAPTIVE_SELECTION",
+        "documented_source_observation_interval": {
+          "start": "2016-11-07",
+          "end": "2026-11-05",
+          "status": "VERIFIED_AS_RECORDED_SOURCE_RANGE"
+        },
+        "documented_forecast_evaluation": "Phase 28.2 reports 3,727 paired origins. Fold contract exposes expanding train/validation windows; union of recorded validation windows spans 2019-11-25 through 2025-04-02.",
+        "evidence": [
+          {
+            "path": "reports/figures/2026-11-09_10-36-00_phase28_2_gspc_variance_execution/dataset_fold_audit.json",
+            "location": "horizon-specific outer_folds[].validation_date_range",
+            "verification_method": "Direct JSON inspection."
+          },
+          {
+            "path": "research/reports/final_research_report.md",
+            "location": "line 32 and lines 73-77",
+            "verification_method": "Read saved Phase 28.2 result summary and prior inspection statement."
+          }
+        ],
+        "classification": "EXPOSED_DEVELOPMENT_AND_EVALUATION_SAMPLE; not a sealed holdout"
+      },
+      {
+        "dataset_id": "public.market_prices",
+        "instrument": "DX-Y.NYB",
+        "exposure_type": "EMPIRICAL_MODEL_SCORES_AND_ADAPTIVE_SELECTION",
+        "documented_source_observation_interval": {
+          "start": "2016-11-07",
+          "end": "2026-11-05",
+          "status": "VERIFIED_AS_RECORDED_SOURCE_RANGE"
+        },
+        "documented_forecast_evaluation": "Phase 33 final report records 3,727 paired origins and model score comparisons; exact per-origin test interval needs reconstruction from its archived fold artifacts.",
+        "evidence": [
+          {
+            "path": "reports/figures/2026-11-09_09-09-53_phase33_dxy_frozen_offline_execution/model_results.json",
+            "location": "source_date_range; horizons and matched_oof_origins",
+            "verification_method": "Direct JSON inspection."
+          },
+          {
+            "path": "research/reports/final_research_report.md",
+            "location": "lines 33 and 51",
+            "verification_method": "Read saved Phase 33 score summary and run identity."
+          }
+        ],
+        "classification": "EXPOSED_DEVELOPMENT_AND_EVALUATION_SAMPLE; not a sealed holdout"
+      },
+      {
+        "dataset_id": "public.market_prices",
+        "instrument": "^VIX with XAUUSD",
+        "exposure_type": "MULTI_SOURCE_FEATURE_SCREEN_AND_SELECTION",
+        "documented_source_observation_interval": {
+          "start": null,
+          "end": null,
+          "status": "NOT_RECONSTRUCTED_FROM_REVIEWED_REPORT"
+        },
+        "documented_forecast_evaluation": "Phase 14.1 records zero of 54 development gates passed and zero features selected; assumed alignment was explicitly exploratory.",
+        "evidence": [
+          {
+            "path": "EDA/Final_Report/Phase16_Research_Synthesis.md",
+            "location": "line 22",
+            "verification_method": "Read saved phase summary."
+          }
+        ],
+        "classification": "SOURCE/FEATURE DEVELOPMENT EXPOSED; no interval is certifiable untouched"
+      },
+      {
+        "dataset_id": "public.market_prices",
+        "instrument": "XAUUSD",
+        "exposure_type": "EARLIER_EMPIRICAL_DIAGNOSTIC",
+        "documented_source_observation_interval": {
+          "start": null,
+          "end": null,
+          "status": "NOT_RECONSTRUCTED_FROM_REVIEWED_REPORT"
+        },
+        "documented_forecast_evaluation": "Phase 9 report summary records a 504-row segment and RMSE scores; it explicitly says the segment is not a holdout.",
+        "evidence": [
+          {
+            "path": "EDA/Final_Report/Phase16_Research_Synthesis.md",
+            "location": "line 16",
+            "verification_method": "Read Phase 9 summary."
+          }
+        ],
+        "classification": "EXPOSED; exact sample dates not recorded in the reviewed synthesis"
+      }
+    ]
+  },
+  "split_and_purge_requirements": {
+    "current_proposal": "EXPANDING_WALK_FORWARD",
+    "current_phase72_parameters": {
+      "n_splits": 3,
+      "test_size_rows": 500,
+      "min_train_size_rows": 60,
+      "embargo_observations": 0,
+      "exposure_status": "UNKNOWN"
+    },
+    "assessment": "Software split mechanics do not restore holdout integrity for observations whose interval exposure cannot be reconstructed.",
+    "future_historical_split_requirements": [
+      "Obtain a complete, independently verifiable exposure log before designating any historical interval untouched.",
+      "Record train, validation, and test boundaries per dataset and instrument, plus feature-selection/model-development access and score disclosure history.",
+      "Purge at least the maximum target horizon before each later interval; set any additional embargo explicitly and justify it from data dependence and protocol.",
+      "Keep splits chronological and instrument-scoped; fit all learned preprocessing using training observations only.",
+      "If an interval or its scores informed any feature/model/protocol choice, classify it as exposed and exclude it from claims of sealed confirmatory evaluation."
+    ]
+  },
+  "prospective_evaluation_path": {
+    "status": "PROTOCOL_REQUIRED_NOT_YET_READY",
+    "future_observations_required": true,
+    "requirements": [
+      "Complete dataset and operation-specific authorization, including target construction, training, evaluation, and publication/export permissions as applicable, before any empirical label construction or model operation.",
+      "Before the first prospective observation, preregister hypotheses, target formula and horizon, metrics, baselines, exclusions, split policy, and decision rules in a timestamped immutable record.",
+      "Freeze and hash feature definitions, selected feature set, transformations, model family/configuration, and source dataset/instrument scope before collecting evaluation outcomes.",
+      "Capture source publication/availability time, warehouse ingestion time, observation time, revision identity, snapshot identity, and prediction cutoff separately for every accepted observation; reject missing, contradictory, revised-without-history, or late records under predeclared rules.",
+      "Timestamp forecasts before outcome availability; retain immutable forecast, target-maturity, and access logs. Keep future evaluation outcomes and aggregate scores inaccessible to model/feature selection until the preregistered evaluation is complete.",
+      "Accumulate only future observations after preregistration and freeze. Do not backfill them into the prospective cohort. Apply target-horizon purge and declared embargo at boundaries.",
+      "Require a separately documented independent audit before interpreting results or publishing/exporting them."
+    ],
+    "current_prospective_cohort_size": 0,
+    "evidence": [
+      {
+        "path": "research/experiments/experiment_registry.json",
+        "location": "experiments[0].prospective_forecasts; matured_targets",
+        "claim": "The currently listed prospective protocol has 0 forecasts and 0 matured targets and is blocked by source-rights authorization.",
+        "verification_method": "Read registry values; no warehouse query or target construction was performed."
+      }
+    ]
+  },
+  "blocking_reasons": [
+    "Phase 72 eligibility explicitly records G6 FAIL for market prices, macro indicators, and COT positioning.",
+    "Empirical target/model operations are independently blocked by unresolved PIT, rights, and target eligibility gates; this assessment does not authorize execution.",
+    "Saved prior empirical model scores and feature/model-selection work exist for XAUUSD, ^GSPC, and DX-Y.NYB; their reported historical development/evaluation samples are exposed.",
+    "No complete cross-project human and system access log exists, so unlisted historical observations cannot be certified untouched; no historical interval is sealed."
+  ],
+  "scope_limitations": [
+    "Read-only local artifact inspection; no external market data or warehouse query was performed.",
+    "The experiment registry may not enumerate all historical analysis or human access; absence of other registry entries is not proof of no exposure.",
+    "No exact interval dates, sample counts, or score values are asserted because the evidence does not document them."
+  ]
+}

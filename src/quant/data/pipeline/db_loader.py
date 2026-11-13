@@ -1,6 +1,10 @@
 """Publish the four validated CLEAN CSVs to the PostgreSQL warehouse atomically."""
 
 import argparse
+from datetime import datetime, timezone
+import fcntl
+import hashlib
+import json
 import os
 from pathlib import Path
 import sys
@@ -217,12 +221,15 @@ class WarehouseLoader:
         return str(value)
 
     @classmethod
-    def _reconcile_market_history(cls, existing, incoming):
+    def _reconcile_market_history(cls, existing, incoming, *, allow_volume_revisions=False,
+                                  revision_events=None):
         """Append new source keys and retain prior rows without rewriting history.
 
         Fetch-time ``ingested_at`` is intentionally excluded from collision
         comparison; on an identical replay the original stored timestamp wins.
-        Every other source, identity, timestamp-label and OHLC field is immutable.
+        Other source, identity, timestamp-label and OHLC fields remain immutable.
+        When explicitly enabled, a volume-only revision is recorded for audit
+        while the original stored volume is retained and new keys can append.
         """
         key_columns = ("symbol", "trade_date")
         columns = tuple(incoming.columns)
@@ -266,6 +273,22 @@ class WarehouseLoader:
                 if old_value != new_value:
                     changed.append(column)
             if changed:
+                volume_only = changed == ["volume"]
+                if volume_only and allow_volume_revisions and revision_events is not None:
+                    revision_events.append({
+                        "key": {"symbol": row_key[0], "trade_date": row_key[1]},
+                        "source": str(old.get("source")),
+                        "provider_symbol": str(old.get("provider_symbol")),
+                        "source_exchange": str(old.get("source_exchange")),
+                        "source_interval": str(old.get("source_interval")),
+                        "incoming_ingested_at": str(row.get("ingested_at")),
+                        "field_changes": {"volume": {
+                            "stored": cls._market_value_for_compare("volume", old["volume"]),
+                            "incoming": cls._market_value_for_compare("volume", row["volume"]),
+                        }},
+                        "policy": "KEEP_STORED_VOLUME_APPEND_NEW_KEYS",
+                    })
+                    continue
                 raise ValueError(
                     "market history conflict for key "
                     f"{row_key[0]} {row_key[1]}; correction policy is not enabled; "
@@ -280,6 +303,45 @@ class WarehouseLoader:
         new_frame = pd.DataFrame(new_rows, columns=columns).sort_values(
             list(key_columns), kind="stable").reset_index(drop=True)
         return merged_frame, new_frame
+
+    @staticmethod
+    def _append_revision_audit_event(path, event):
+        """Append one locked, hash-chained local audit event (never DB rows)."""
+        audit_path = Path(path)
+        audit_path.parent.mkdir(parents=True, exist_ok=True)
+        descriptor = os.open(audit_path, os.O_CREAT | os.O_APPEND | os.O_WRONLY, 0o600)
+        try:
+            fcntl.flock(descriptor, fcntl.LOCK_EX)
+            with audit_path.open("rb") as handle:
+                lines = handle.read().splitlines()
+            previous_hash = "0" * 64
+            for sequence, line in enumerate(lines, start=1):
+                prior = json.loads(line)
+                recorded_hash = prior.pop("event_sha256", None)
+                payload = json.dumps(prior, sort_keys=True, separators=(",", ":"), allow_nan=False)
+                calculated = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+                if prior.get("sequence") != sequence or prior.get("previous_event_sha256") != previous_hash:
+                    raise ValueError("market revision audit chain order is invalid")
+                if recorded_hash != calculated:
+                    raise ValueError("market revision audit hash mismatch")
+                previous_hash = recorded_hash
+            record = {
+                "sequence": len(lines) + 1,
+                "previous_event_sha256": previous_hash,
+                "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
+                **event,
+            }
+            payload = json.dumps(record, sort_keys=True, separators=(",", ":"), allow_nan=False)
+            record["event_sha256"] = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+            encoded = (json.dumps(record, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
+            written = os.write(descriptor, encoded)
+            if written != len(encoded):
+                raise OSError("incomplete market revision audit append")
+            os.fsync(descriptor)
+            return record
+        finally:
+            fcntl.flock(descriptor, fcntl.LOCK_UN)
+            os.close(descriptor)
 
     @staticmethod
     def _validate_new_market_rows(frame):
@@ -332,8 +394,24 @@ class WarehouseLoader:
                     text('SELECT * FROM "market_prices" FOR UPDATE'), conn)
             else:
                 existing_market = pd.DataFrame(columns=market_columns)
+            market_revisions = []
             merged_market, new_market_rows = self._reconcile_market_history(
-                existing_market, market_incoming)
+                existing_market, market_incoming, allow_volume_revisions=True,
+                revision_events=market_revisions)
+            if market_revisions:
+                audit_root = Path(__file__).resolve().parents[4]
+                audit_path = Path(os.getenv(
+                    "MARKET_VOLUME_REVISION_AUDIT_PATH",
+                    str(audit_root / "research/prospective/market_volume_revision_audit.jsonl"),
+                ))
+                for revision in market_revisions:
+                    self._append_revision_audit_event(audit_path, {
+                        "event_type": "observed_incoming_volume_revision",
+                        "load_run_id": run_id,
+                        "database": self.database,
+                        "warehouse_write_status": "not_yet_committed_at_audit_time",
+                        **revision,
+                    })
             datasets[market_index] = (
                 market_name, market_table, market_columns, market_key, merged_market)
 

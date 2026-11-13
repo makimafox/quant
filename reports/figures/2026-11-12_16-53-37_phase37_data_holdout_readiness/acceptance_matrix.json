@@ -1,0 +1,57 @@
+{
+  "schema": "phase37-acceptance-matrix.v1",
+  "criteria_frozen_before_review": true,
+  "decision": "DATA_HOLDOUT_NOT_READY",
+  "gates": [
+    {
+      "gate": "A",
+      "name": "Candidate source and rights",
+      "verdict": "FAIL",
+      "evidence": [
+        "source_cards/",
+        "reports/figures/2026-11-07_11-25-32_phase17_evidence_readiness/candidate_sources.json"
+      ],
+      "basis": "No candidate combines authenticated source identity with durable permitted research-use terms."
+    },
+    {
+      "gate": "B",
+      "name": "Event-time and point-in-time availability",
+      "verdict": "FAIL",
+      "evidence": [
+        "clock_contract.json",
+        "EDA/Final_Report/Phase17_New_Evidence_Readiness.md"
+      ],
+      "basis": "Availability, completion, release/vintage and revision reconstruction are not established."
+    },
+    {
+      "gate": "C",
+      "name": "Untouched evaluation sample",
+      "verdict": "FAIL",
+      "evidence": [
+        "holdout_custody.json",
+        "EDA/Final_Report/Phase17_New_Evidence_Readiness.md"
+      ],
+      "basis": "No new sample boundary, access history, sealed status or opening audit exists."
+    },
+    {
+      "gate": "D",
+      "name": "Evaluation contract feasibility",
+      "verdict": "UNVERIFIED",
+      "evidence": [
+        "evaluation_contract_feasibility.json"
+      ],
+      "basis": "No authenticated clocks or candidate sample permit a complete pre-access contract."
+    },
+    {
+      "gate": "E",
+      "name": "Independent review and decision",
+      "verdict": "UNVERIFIED",
+      "evidence": [
+        "independent_review.md"
+      ],
+      "basis": "No separately authenticated independent reviewer participated; local identity labels are not signatures."
+    }
+  ],
+  "no_overall_pass": true,
+  "reopening_condition": "Supply authenticated source/rights evidence, source-verified clock and revision records, and a demonstrably new sealed sample with auditable custody. Then obtain independent review and freeze an evaluation contract before access."
+}

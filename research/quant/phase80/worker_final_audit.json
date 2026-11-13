@@ -1,0 +1,204 @@
+{
+  "phase": 80,
+  "artifact": "worker_final_audit",
+  "audited_at_utc": "2026-11-13T09:47:25.639840+00:00",
+  "audit_scope": "Independent review of current Phase80 evidence; no data re-extraction, model execution, or tests rerun. Read-only hash, metadata, and numeric cross-checks.",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "research_deliverable_status_supported": "SUBMISSION_READY_WITH_LIMITATIONS_SUPPORTED_AFTER_STATUS_METADATA_REFRESH",
+  "predictive_evidence_status": "EMPIRICAL_ML_BLOCKED",
+  "checks": {
+    "warehouse_catalog_and_five_relations": {
+      "status": "PASS",
+      "ids": [
+        "public.cot_positioning",
+        "public.macro_indicators",
+        "public.market_prices",
+        "public.quant_daily_features",
+        "public.view_gold_eda_daily"
+      ],
+      "count": 5,
+      "snapshot_id": "787:787:",
+      "read_only": true,
+      "scope": "Connected quant_warehouse only."
+    },
+    "dataset_dispositions": {
+      "status": "PASS",
+      "dispositions": {
+        "public.cot_positioning": "FEATURE_ENGINEERED",
+        "public.macro_indicators": "FEATURE_ENGINEERED",
+        "public.market_prices": "FEATURE_ENGINEERED",
+        "public.quant_daily_features": "BLOCKED_WITH_REASON",
+        "public.view_gold_eda_daily": "NOT_APPLICABLE"
+      },
+      "dataset_research_status": {
+        "public.cot_positioning": "ANALYZED",
+        "public.macro_indicators": "ANALYZED",
+        "public.market_prices": "ANALYZED",
+        "public.quant_daily_features": "INVENTORIED_ONLY",
+        "public.view_gold_eda_daily": "INVENTORIED_ONLY"
+      }
+    },
+    "snapshot_provenance_and_hashes": {
+      "status": "PASS",
+      "manifest_entries": 18,
+      "hash_mismatches": [],
+      "market_787_matches_phase77": true,
+      "report_sha_bound": true
+    },
+    "formula_verification": {
+      "status": "PASS",
+      "market": true,
+      "macro": true,
+      "cot": true,
+      "market_max_abs_error": 0.0,
+      "macro_max_abs_error": 0.0,
+      "cot_max_abs_error": 0.0
+    },
+    "report_numeric_claims": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "market_corrs": {
+        "DX-Y.NYB": 0.103,
+        "XAGUSD": 0.071,
+        "XAUUSD": 0.253,
+        "^GSPC": 0.421,
+        "^VIX": -0.137
+      },
+      "threshold_all_below_0_90": true,
+      "XAU_XAG_r": 0.7967428744529022,
+      "XAU_XAG_n": 1989,
+      "macro_native_change_lag1": {
+        "CPIAUCSL": 0.5131006487020314,
+        "DFF": -0.011201806143385633,
+        "DFII10": 0.04811510576465186
+      },
+      "COT_share_lag1": 0.8144743976153516
+    },
+    "parameter_sensitivity_and_uncertainty": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "market_windows": [
+        "10",
+        "20",
+        "40"
+      ],
+      "macro_windows": [
+        "10",
+        "20",
+        "40"
+      ],
+      "moving_block_sensitivity_present": true,
+      "limitation": "Intervals explicitly conditional; no inferential p-values/pooled estimate."
+    },
+    "cross_dataset_feasibility": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "dispositions": {
+        "Market \u00d7 Market": "ANALYZED",
+        "Market \u00d7 Macro": "BLOCKED_WITH_REASON",
+        "Market \u00d7 COT": "BLOCKED_WITH_REASON",
+        "Macro \u00d7 COT": "BLOCKED_WITH_REASON"
+      },
+      "mixed_source_join_performed": false
+    },
+    "predictive_gate_classification": {
+      "status": "PASS",
+      "predictive_evidence_status": "EMPIRICAL_ML_BLOCKED",
+      "empirical_targets_models": false,
+      "Phase79": "SYNTHETIC_SOFTWARE_TEST",
+      "gates": "PIT/ML rights/target eligibility unknown; historical evaluation integrity fails."
+    },
+    "figure_hashes_and_png_dpi": {
+      "status": "PASS",
+      "figure_count": 6,
+      "figure_hash_mismatches": [],
+      "source_hash_mismatches": [],
+      "png_dpi": {
+        "reports/figures/phase80/2026-11-13_phase80_directional_balance_descriptive_v3.png": [
+          299.9994,
+          299.9994
+        ],
+        "reports/figures/phase80/2026-11-13_phase80_market_market_return_comovement_v3.png": [
+          299.9994,
+          299.9994
+        ]
+      }
+    },
+    "report_content_and_links": {
+      "status": "PASS",
+      "report_sha256": "37654f4987cf3d52c1c8c03e39c7e499ec7e26bb5d5ea17daf407253b9cdf747",
+      "report_size_bytes": 22617,
+      "v3_manifest_link_resolves": true
+    },
+    "readiness_status_files": {
+      "status": "PENDING_FINAL_METADATA_UPDATE",
+      "readiness_current": "SUBMISSION_INCOMPLETE",
+      "pending_checks": [
+        "reproducibility_verified",
+        "independent_audit"
+      ],
+      "ledger_stage_count": 13,
+      "ledger_dataset_dispositions": {
+        "public.market_prices": "FEATURE_ENGINEERED",
+        "public.macro_indicators": "FEATURE_ENGINEERED",
+        "public.cot_positioning": "FEATURE_ENGINEERED",
+        "public.quant_daily_features": "BLOCKED_WITH_REASON",
+        "public.view_gold_eda_daily": "NOT_APPLICABLE"
+      }
+    }
+  },
+  "material_findings": [],
+  "limitations": [
+    "Warehouse catalog coverage is limited to connected quant_warehouse.",
+    "No empirical predictive results; gates remain blocked and are transparently documented.",
+    "At audit time, submission_readiness.json remains SUBMISSION_INCOMPLETE with pending statuses; root agent must update readiness and ledger after this audit."
+  ],
+  "evidence_sha256": {
+    "research/quant/phase80/submission_report.md": "37654f4987cf3d52c1c8c03e39c7e499ec7e26bb5d5ea17daf407253b9cdf747",
+    "research/quant/phase80/warehouse_inventory.json": "03ff74fdaa5d4aab41eefc9d6ea2bcd9fd8aab70e9023d060e41a9d65522ba2d",
+    "research/quant/phase80/dataset_coverage_matrix.json": "207e5c42bb0d9d54d7853354f40827c054cfd55238df4aedec605a3b1c37f91b",
+    "research/quant/phase80/cross_dataset_feasibility.json": "2093e0ea1c14571ba780d1b7e01da2de15180168d4a999834e823e41d213e528",
+    "research/quant/phase80/snapshot_manifest.json": "1eb384495d96a2e530a09b38ac78176ee0ac0afaa1145efbab3fc21130f4424c",
+    "research/quant/phase80/execution_coverage.json": "3eb4c1aba17bb4f985257dee4557ca9eed5f60d4433e58062a6a4ae74edeb7b6",
+    "research/quant/phase80/submission_readiness.json": "3ebe23c36adfe4e52833437ab12712cf9095eacb5792bee1be919032bf00a014",
+    "research/quant/phase80/descriptive_results_v3.json": "c79b2e239b236b43b50d21b4f032fab9aa73d1c50aedb3f311420dd039cb249f",
+    "research/quant/phase80/macro_cot_extended_analysis.json": "c1bc1774870d8fc2f4aee4de695c5eb0cd62362ce3745702717909d0cd57eb12",
+    "research/quant/phase80/worker_macro_cot.json": "3d74292198b72b92b1faec6553ece819a4a6c98685c4b2ac928c2ef713bce461",
+    "reports/figures/phase80/figure_manifest_v3.json": "2f0db32aa39dd49597b2949034a53f4bf38a22f7ab8ad90053ca69284fc9525c"
+  },
+  "figure_hashes_verified": [
+    {
+      "path": "reports/figures/phase80/2026-11-13_phase80_directional_balance_descriptive_v3.png",
+      "expected_sha256": "56b9eed774330b3c0eab84851b94e8432b1834e38aebec0332b98bb5f657720a",
+      "actual_sha256": "56b9eed774330b3c0eab84851b94e8432b1834e38aebec0332b98bb5f657720a",
+      "matches": true
+    },
+    {
+      "path": "reports/figures/phase80/2026-11-13_phase80_directional_balance_descriptive_v3.svg",
+      "expected_sha256": "d78f481e33303f8049cc0ea39d8f406036e25159b4a5f79a8219ab9a25aa9e40",
+      "actual_sha256": "d78f481e33303f8049cc0ea39d8f406036e25159b4a5f79a8219ab9a25aa9e40",
+      "matches": true
+    },
+    {
+      "path": "reports/figures/phase80/2026-11-13_phase80_directional_balance_descriptive_v3.pdf",
+      "expected_sha256": "1c7b1cbe4d61435ff7bc3a6cd1dd1fa3cbde56ce22e85a3efefade16b4d73f65",
+      "actual_sha256": "1c7b1cbe4d61435ff7bc3a6cd1dd1fa3cbde56ce22e85a3efefade16b4d73f65",
+      "matches": true
+    },
+    {
+      "path": "reports/figures/phase80/2026-11-13_phase80_market_market_return_comovement_v3.png",
+      "expected_sha256": "1cacd9fe7310bbb2ec36003b9315f8667f38e80d639d6623bc21640a47641da7",
+      "actual_sha256": "1cacd9fe7310bbb2ec36003b9315f8667f38e80d639d6623bc21640a47641da7",
+      "matches": true
+    },
+    {
+      "path": "reports/figures/phase80/2026-11-13_phase80_market_market_return_comovement_v3.svg",
+      "expected_sha256": "1a805ab21b00786c932d58d47dec467808eeb522da0e67d70ebbebe1f58592fb",
+      "actual_sha256": "1a805ab21b00786c932d58d47dec467808eeb522da0e67d70ebbebe1f58592fb",
+      "matches": true
+    },
+    {
+      "path": "reports/figures/phase80/2026-11-13_phase80_market_market_return_comovement_v3.pdf",
+      "expected_sha256": "f0ff9fa077fe4aeccef3cd7ce75942be47b8519ebd86c3b38b03b2bff0b2a67d",
+      "actual_sha256": "f0ff9fa077fe4aeccef3cd7ce75942be47b8519ebd86c3b38b03b2bff0b2a67d",
+      "matches": true
+    }
+  ]
+}

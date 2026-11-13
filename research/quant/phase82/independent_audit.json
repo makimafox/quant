@@ -1,0 +1,111 @@
+{
+  "phase": 82,
+  "audited_at_utc": "2026-11-13T10:43:22.316945+00:00",
+  "reviewer_role": "Independent statistical reviewer (Agent E); director compiled final disposition",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "scope": [
+    "eligibility and operation authorization",
+    "full warehouse catalog and relation dispositions",
+    "snapshot identities, hashes and no-mixing policy",
+    "candidate formulas, required history, coverage and redundancy",
+    "timing/leakage and feature integration barriers",
+    "model protocol and guarded no-data path",
+    "all Phase82 delivery artifacts, descriptive figure exports, 102-test verification and reproducibility manifest"
+  ],
+  "independent_review": {
+    "path": "research/quant/phase82/agents/audit/independent_review.json",
+    "verdict": "PASS_WITH_LIMITATIONS",
+    "sha256": "399c3239aa68617bdf1be240042664afd37e35ffec9280b0fd67c889e4177cbd"
+  },
+  "checks": {
+    "empirical_eligibility": {
+      "status": "PASS_BLOCKED_AS_REQUIRED",
+      "finding": "Existing operation-scoped model_execution gate is INELIGIBLE: PIT, model-operation authorization, target construction and model execution are UNKNOWN; evaluation exposure integrity is FAIL. Guarded runner returned 2 before data load, target construction, fit or scoring."
+    },
+    "warehouse_coverage_and_snapshot": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "A read-only catalog audit at snapshot 787:787: found one non-system schema and all five relations; every relation is dispositioned. Market/COT/cross-asset candidates use 787:787:; macro candidate matrix remains separate at 783:783:."
+    },
+    "feature_correctness_and_timing": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "Review found formulas and lookbacks consistent with declared native rows. Historical publication, completed-bar and first-availability clocks remain unverified; no predictive integration or PIT-valid claim is made."
+    },
+    "integration_and_ablation": {
+      "status": "PASS_BLOCKED_AS_REQUIRED",
+      "finding": "No integrated matrix, empirical target, walk-forward run, or ablation was created. The no-merge decision preserves distinct snapshots and unresolved timing/authorization."
+    },
+    "model_protocol_and_claims": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "Five family groupings and fold/metric settings are frozen. LightGBM 4.7.0 is selected as the installed boosted-tree implementation; XGBoost 3.3.0 imports but lacks distribution metadata and is not selected. The guarded runner fails closed; price-task adapter gaps are disclosed. No model winner, baseline improvement, family contribution, uncertainty or stability is claimed."
+    },
+    "software_verification": {
+      "status": "PASS",
+      "finding": "Focused software suite reports 102 passed, 0 failed. Target helpers were verified on synthetic fixtures. Guarded runner performed no empirical work."
+    },
+    "figure_exports_and_hashes": {
+      "status": "PASS",
+      "finding": "One supported descriptive-only figure has PNG/SVG/PDF exports; PNG is 300 DPI. The reproducibility manifest verified all 47 listed artifacts with zero mismatches."
+    }
+  },
+  "findings": [
+    {
+      "id": "AUD-82-02",
+      "severity": "LIMITATION",
+      "artifact": "research/quant/phase82/agents/models/model_configuration.json",
+      "finding": "No empirical performance or forecast-stability conclusions can be audited because eligibility blocks all fitting and scoring; exact price-task adapters remain unimplemented until eligibility passes.",
+      "required_action": "Retain the no-winner status; after new verified authorization/PIT/exposure evidence, implement and independently verify price-target adapters and frozen walk-forward protocol before running."
+    },
+    {
+      "id": "AUD-82-01",
+      "severity": "LIMITATION",
+      "artifact": "research/quant/phase82/price_targets.py",
+      "finding": "The synthetic-only classification argument is caller-controlled and can be spoofed; the helper cannot independently establish that closes are synthetic or enforce warehouse operation eligibility.",
+      "required_action": "Keep the empirical gate before any observation load, and do not treat the classification label as authorization or provenance evidence."
+    },
+    {
+      "id": "AUD-82-03",
+      "severity": "LIMITATION",
+      "artifact": "research/quant/phase82/model_leaderboard.json",
+      "finding": "All empirical model metrics, feature contributions, price baselines, uncertainty estimates, and chronological performance stability remain unavailable because operation eligibility fails closed.",
+      "required_action": "Report no winner for each horizon; resume only after all required operation-specific gates pass."
+    },
+    {
+      "id": "AUD-82-04",
+      "severity": "LIMITATION",
+      "artifact": "research/quant/phase82/feature_candidate_registry.json",
+      "finding": "Macro candidate outputs use snapshot 783:783: while the warehouse inventory and market/COT outputs use 787:787:.",
+      "required_action": "Keep these candidates unmerged until snapshot identity, lineage, and timing are independently reconciled under a new authorized protocol."
+    }
+  ],
+  "acceptance": {
+    "best_model_per_horizon": null,
+    "best_feature_set_per_horizon": null,
+    "baseline_comparison": null,
+    "feature_family_contribution": null,
+    "statistical_uncertainty": null,
+    "chronological_stability": null,
+    "empirical_result": "NO ELIGIBLE EXECUTION",
+    "unmet_condition": "Operation-scoped predictive and target-construction authorization, verified availability timing/PIT or an eligible prospective capture, and an unexposed evaluation cohort must pass the existing Phase 74 gates."
+  },
+  "evidence_sha256": {
+    "research/quant/phase82/agents/audit/independent_review.json": "399c3239aa68617bdf1be240042664afd37e35ffec9280b0fd67c889e4177cbd",
+    "research/quant/phase82/eligibility_result.json": "255685e14b270bcbb306741383e6754cb760d0f1182e089018ac487678f85d4f",
+    "research/quant/phase82/research_protocol.json": "b19070560a016d5af9a19aed05ee6461e07f1e6ec8f4053f8edce4411ef22c4a",
+    "research/quant/phase82/warehouse_inventory.json": "de8598c36c529a3618d872ed491bc79882a530a3307791013a71af9383dcc9e9",
+    "research/quant/phase82/feature_candidate_registry.json": "f65b6661df53c939f84c641e352c09bd9b37b8c8c705dd0007b13057e6e702b5",
+    "research/quant/phase82/integrated_feature_matrix_manifest.json": "0e7871924d463ecaed6bd317a5b53d9d276476e16a570c3e9c3a48a13d636362",
+    "research/quant/phase82/agents/models/model_configuration.json": "299d047721a15bd5ccc637490230a1f98ce6818a568a83c9d8752652b4a31b30",
+    "research/quant/phase82/agents/models/verification_manifest.json": "aaadc03ce40bc249063f2ab38e5c8b43d60ded751164639db7586bebdba9a9ab",
+    "research/quant/phase82/model_leaderboard.json": "fa2c83215404253b3efb63e9a367ff4465be404b8a295802d9795920fd2adebb",
+    "research/quant/phase82/feature_ablation.json": "2b68c1880024df3b071dcee347745f6431c3679ee8e01bff328cb5a06e5c84b7",
+    "research/quant/phase82/walk_forward_results.json": "fa2c83215404253b3efb63e9a367ff4465be404b8a295802d9795920fd2adebb",
+    "research/quant/phase82/research_iteration_ledger.json": "30b4d765f25ae7816b95d72342163f778531e6ded88970cb432ed7236fe98891",
+    "research/quant/phase82/feature_decisions.json": "af3ca97fc1e7d65f64d98381a95a8f2f399e921706054ac0f009b43bdfebfd78",
+    "research/quant/phase82/software_verification.json": "f3a6bc8270a97f899d973077059adc6a9a951e21f687ce7750e38b857b5bde17",
+    "research/quant/phase82/reproducibility_manifest.json": "eb448f0aab050aaa88767fd7e7197b8a40608ead5dd1b4eda7d8b9d58d49cebc",
+    "reports/figures/phase82/figure_manifest.json": "9d28655f03e3e75ab624bdd1a6eb21b20a28cbb2bc592665b2ad6b39f3e927d8",
+    "docs/CODEX_QUANT_PHASE82_PARALLEL_GOLD_RESEARCH.md": "30595716ba9f72262b72e5ae8a4e496057286dc537b841667277138120f4e7bc",
+    "research/memory/research_state.json": "b2c98bc1b5c1f190df26fb590e85c7697b3142715bf4b4fbc39af9fc1eb4ddc8"
+  },
+  "self_hash_policy": "This audit is excluded from the reproducibility manifest to avoid a circular hash dependency; its evidence hashes and review artifact are recorded here."
+}

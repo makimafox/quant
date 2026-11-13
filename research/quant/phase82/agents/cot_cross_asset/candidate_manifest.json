@@ -1,0 +1,90 @@
+{
+  "agent": "C_COT_CROSS_ASSET",
+  "classification": "DESCRIPTIVE_FEATURE_ENGINEERING_ONLY",
+  "disposition": {
+    "COT_predictive_use": "BLOCKED: report_date and ingested_at do not establish publication, revision, or first availability; owner authorization does not grant target/model use.",
+    "cross_dataset_COT_market_alignment": "NOT_PERFORMED: no verified common information cutoff.",
+    "market_cross_asset_descriptive_use": "ALLOWED_FOR_DESCRIPTIVE_ENGINEERING_ONLY: exact date-label alignment does not establish synchronized historical availability or prediction-time eligibility.",
+    "model_training": "NOT_PERFORMED: operation-specific authorization and historical timing eligibility are unmet."
+  },
+  "features": {
+    "cot_net_position_change": {
+      "formula": "net_t - net_(t-1)",
+      "lookback_native_rows": 1,
+      "required_history": 2
+    },
+    "cot_net_position_share": {
+      "formula": "net_t / open_interest_t",
+      "lookback_native_rows": 0,
+      "required_history": 1
+    },
+    "cot_net_position_share_change": {
+      "formula": "(net_t/OI_t) - (net_(t-1)/OI_(t-1))",
+      "lookback_native_rows": 1,
+      "required_history": 2
+    },
+    "cot_noncommercial_spread_share": {
+      "formula": "spread_t / (noncomm_long_t + noncomm_short_t + spread_t)",
+      "lookback_native_rows": 0,
+      "required_history": 1
+    },
+    "silver_minus_gold_momentum_20": {
+      "formula": "sum silver log returns over 20 common observations - sum gold log returns over 20 common observations",
+      "lookback_native_rows": 20,
+      "required_history": 21
+    },
+    "silver_minus_gold_momentum_5": {
+      "formula": "sum silver log returns over 5 common observations - sum gold log returns over 5 common observations",
+      "lookback_native_rows": 5,
+      "required_history": 6
+    },
+    "silver_minus_gold_return": {
+      "formula": "log(Silver_t/Silver_prev) - log(Gold_t/Gold_prev) on exact shared trade_date",
+      "lookback_native_rows": 1,
+      "required_history": 2
+    }
+  },
+  "generated_at_utc": "2026-11-13T10:28:53.404104+00:00",
+  "hypotheses": [
+    {
+      "formula": "diff(net_speculative_position / open_interest, 1) over adjacent stored GOLD reports",
+      "id": "P82-COT-NET-ACCELERATION",
+      "scope": "descriptive weekly positioning change",
+      "status": "FEATURE_OUTPUT_BUILT_NON_PIT"
+    },
+    {
+      "formula": "sum(log returns silver, k rows) - sum(log returns gold, k rows), k in {5,20}; exact common trade_date labels",
+      "id": "P82-CROSS-ASSET-RELATIVE-MOMENTUM",
+      "scope": "same-source market descriptive feature",
+      "status": "FEATURE_OUTPUT_BUILT_NON_PIT"
+    }
+  ],
+  "limitations": [
+    "Provider/vendor source terms remain unverified.",
+    "trade_date and report_date are observation labels, not authenticated decision-time availability clocks.",
+    "No target, joined COT-market matrix, model score, or predictive claim was created.",
+    "Cross-asset returns require valid positive closes and exact common dates; dropped date counts require no inference beyond this source cohort."
+  ],
+  "outputs": {
+    "cot_candidates.csv": {
+      "rows": 522,
+      "sha256": "31c56d21964401bb89e3dfc33216ebfce0c031883a8651ad10fec70bbfdc2e36"
+    },
+    "cross_asset_candidates.csv": {
+      "rows": 2582,
+      "sha256": "96f3303d580ea966e91d92ae60b7b9072af1bf7942896d313bd4c65cdded3d93"
+    }
+  },
+  "phase": 82,
+  "warehouse": {
+    "database": "quant_warehouse",
+    "raw_source_rows_exported": false,
+    "read_only": true,
+    "snapshot_id": "787:787:",
+    "source_relation_sha256": {
+      "public.cot_positioning": "315751a3db54bb5f4e0dca31d661cdf6ed9e87bc34a15f4436d0b588edd6fad5",
+      "public.market_prices": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936"
+    },
+    "transaction_started_at_utc": "2026-11-13T10:28:53.301275+00:00"
+  }
+}

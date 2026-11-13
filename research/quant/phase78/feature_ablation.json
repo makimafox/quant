@@ -1,0 +1,40 @@
+{
+  "phase": 78,
+  "status": "PROTOCOL_ONLY_BLOCKED",
+  "empirical_ablation_performed": false,
+  "results": null,
+  "reason": "No dataset is eligible for target construction or model execution. No target labels or performance scores were created.",
+  "planned_comparisons": [
+    {
+      "comparison_id": "baseline_only",
+      "description": "Training-only target mean and compatible existing EWMA volatility baseline, without engineered input features.",
+      "status": "NOT_RUN"
+    },
+    {
+      "comparison_id": "curated_features",
+      "description": "Existing curated Phase 72 feature set with the fixed Ridge adapter, evaluated on identical origins and folds as baseline_only.",
+      "status": "NOT_RUN"
+    },
+    {
+      "comparison_id": "feature_family_ablation",
+      "description": "Remove one registered feature family at a time from the curated set; use the same target, origins, folds, preprocessing scope and metrics.",
+      "status": "NOT_RUN"
+    },
+    {
+      "comparison_id": "incremental_family_addition",
+      "description": "Add registered feature families in a predeclared order to baseline_only; freeze order before any final holdout evaluation.",
+      "status": "NOT_RUN"
+    }
+  ],
+  "feature_ids_and_family_order": "NOT_SELECTED: require an eligible dataset, instrument, immutable snapshot, and verified Phase 72 feature matrix before selection.",
+  "inference_plan": {
+    "paired_loss_differences": true,
+    "uncertainty": "Moving-block bootstrap on chronological out-of-sample loss differentials; report block-length sensitivity.",
+    "limitations": [
+      "Ablations are conditional on the chosen target, models, feature set and evaluation design.",
+      "Multiple family comparisons are exploratory and require multiplicity limitations to be reported.",
+      "No feature selection or order changes may use the final holdout."
+    ]
+  },
+  "specification_ref": "research/quant/phase78/experiment_specification.json"
+}

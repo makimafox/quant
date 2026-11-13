@@ -19,16 +19,35 @@ class AirflowPipelineTests(unittest.TestCase):
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         cls.dag = module.dag
+        cls.resumption_dag = module.resumption_dag
 
     def test_publication_requires_every_stage(self):
         self.assertEqual(self.dag.max_active_runs, 1)
         self.assertFalse(self.dag.catchup)
-        order = ["ingest_raw", "clean_data", "validate_with_spark", "load_warehouse"]
+        order = ["ingest_raw", "clean_data", "validate_with_spark", "load_warehouse",
+                 "verify_publication_snapshot"]
         self.assertEqual(set(self.dag.task_ids), set(order))
         for previous, current in zip(order, order[1:]):
             task = self.dag.get_task(current)
             self.assertEqual(task.upstream_task_ids, {previous})
             self.assertEqual(task.trigger_rule, "all_success")
+
+    def test_publication_snapshot_is_read_back_after_loader(self):
+        task = self.dag.get_task("verify_publication_snapshot")
+        self.assertEqual(task.upstream_task_ids, {"load_warehouse"})
+        self.assertIsNotNone(task.python_callable)
+        self.assertEqual(task.trigger_rule, "all_success")
+
+    def test_resumption_uses_existing_airflow_deployment(self):
+        self.assertEqual(self.resumption_dag.dag_id, "quant_research_resumption")
+        self.assertEqual(self.resumption_dag.schedule, "*/2 * * * *")
+        self.assertEqual(self.resumption_dag.max_active_runs, 1)
+        self.assertFalse(self.resumption_dag.is_paused_upon_creation)
+        self.assertEqual(self.resumption_dag.task_ids,
+                         ["reconcile_completed_runs_and_resume_eligible_work"])
+        task = self.resumption_dag.get_task(
+            "reconcile_completed_runs_and_resume_eligible_work")
+        self.assertIsNotNone(task.python_callable)
 
     def test_ingestion_failure_and_snapshot_mode(self):
         command = self.dag.get_task("ingest_raw").bash_command

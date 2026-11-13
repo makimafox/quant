@@ -1,0 +1,60 @@
+{
+  "phase": 84,
+  "status": "ONE_READ_ONLY_REPEATABLE_READ_COHORT",
+  "snapshot_id": "787:787:",
+  "transaction": {
+    "isolation": "REPEATABLE READ READ ONLY",
+    "transaction_read_only": "on",
+    "snapshot_id": "787:787:",
+    "started_at_utc": "2026-11-13T11:49:08.196592+00:00"
+  },
+  "schemas": [
+    "public"
+  ],
+  "relation_count": 5,
+  "relation_hashes": {
+    "public.cot_positioning": "315751a3db54bb5f4e0dca31d661cdf6ed9e87bc34a15f4436d0b588edd6fad5",
+    "public.macro_indicators": "4e93ddb89fb862ef61cf218ab98c39b8ab744c879e94e2d24e066e5d5484a4f9",
+    "public.market_prices": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936",
+    "public.quant_daily_features": "eee407091452311e62d5f35fc5ec6643e5723a303f58df395c180a83c7490a28",
+    "public.view_gold_eda_daily": "8cfe670780df301e003f009742d392d76c1175abe0d9caf16bd5996ab86520c9"
+  },
+  "all_relations_accounted_for": true,
+  "relation_use": {
+    "public.market_prices": {
+      "research_use": "Eligible for authorized feature engineering and descriptive analysis; candidate feature source including five listed instruments.",
+      "predictive_use": "Excluded from empirical training pending explicit model/target operation authorization and current operation gate.",
+      "timing": "Source timestamp/bar-completion meaning not verified."
+    },
+    "public.macro_indicators": {
+      "research_use": "Eligible for descriptive/feature engineering; CPIAUCSL monthly, DFF daily, DFII10 daily.",
+      "predictive_use": "Not integrated into empirical model; no training permission, first-release/vintage clocks absent.",
+      "timing": "Explicit retrospective lag assumptions may be documented for descriptive features; not evidence of PIT availability."
+    },
+    "public.cot_positioning": {
+      "research_use": "Eligible for descriptive/feature engineering; GOLD weekly reports.",
+      "predictive_use": "Not integrated into empirical model; no training permission, report publication availability unverified.",
+      "timing": "Report date is not publication/first-availability timestamp."
+    },
+    "public.quant_daily_features": {
+      "research_use": "Inventoried for lineage and quality; contains carried cross-source values and statuses.",
+      "predictive_use": "Excluded: derived composite has partial lineage and no independent model-use authorization; carry timing is not a common decision-time cohort."
+    },
+    "public.view_gold_eda_daily": {
+      "research_use": "Inventoried and view definition retained for lineage; mirrors derived daily feature table.",
+      "predictive_use": "Excluded: derivative view has no independent model-use authorization and can carry source values across dates."
+    }
+  },
+  "prior_snapshot_rows_joined": false,
+  "source_rows_persisted": false,
+  "external_downloads": false,
+  "note": "All Phase84 base family feature sources are bound to this manifest. Three descriptive macro transformations from Phase83 were reused only after exact snapshot and raw source relation hash match; no mismatched snapshots or model result matrices are joined.",
+  "prior_artifact_reuse": {
+    "path": "research/quant/phase83/agents/macro/macro_candidate_matrix_787.csv",
+    "status": "SAME_SOURCE_SNAPSHOT_AND_RELATION_HASH_VERIFIED",
+    "snapshot_id": "787:787:",
+    "source_relation": "public.macro_indicators",
+    "source_relation_sha256": "4e93ddb89fb862ef61cf218ab98c39b8ab744c879e94e2d24e066e5d5484a4f9",
+    "purpose": "Reuse descriptive CPI YoY, prior-window macro level z-score, and exact-date real-yield-minus-fed-funds candidates. No prior predictions/labels/matrices joined."
+  }
+}

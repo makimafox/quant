@@ -1,0 +1,46 @@
+{
+  "phase": 77,
+  "status": "COMPLETED_WITH_LIMITATIONS",
+  "decision": "RAW_DEPENDENCE_ESTABLISHED",
+  "secondary_conclusion": "CONSTRUCTION_EFFECTS_SUPPORTED",
+  "research_classification": "HISTORICAL_DESCRIPTIVE_ONLY",
+  "direct_observations": [
+    "A separate authorized current market cohort was queried in a repeatable read-only transaction at snapshot 787:787:, with 12,706 rows across five instruments.",
+    "No duplicate instrument/date keys, missing required/provenance fields, or OHLC-invalid source rows were found in the verified cohort.",
+    "Exact-lag ACFs for log returns, absolute returns, squared returns, and raw OHLC range transforms were defined and estimated within each instrument; magnitudes varied by instrument and transform.",
+    "Six existing OHLC-derived feature families were recomputed and aligned to the same verified rows. Feature lag-one persistence was generally high, while registered non-overlap samples retained nonzero dependence in some series.",
+    "Frozen snapshot 783 and current snapshot 787 have equal per-instrument row counts and date bounds through the frozen feature-matrix index proxy, but different full-source fingerprints.",
+    "Adjacent feature-change ACFs were computed for all six registered feature families at exact source-row lags, preserving missing adjacency; lag-one estimates ranged from -0.188 to 0.518 across instruments/features."
+  ],
+  "inference_under_assumptions": [
+    "For finite trailing windows, shared source rows mechanically couple adjacent rolling feature outputs; this supports a construction effect.",
+    "Block-resampling intervals are conditional sensitivity summaries for the observed sequences, not guaranteed confidence coverage under nonstationarity."
+  ],
+  "unidentified": [
+    "Unique causal shares attributable to overlap, raw input persistence, nonlinear transformations, volatility clustering, or regime variation.",
+    "Exact additions, modifications, or removals between snapshots because raw frozen/current row sets were not retained for row-level comparison.",
+    "Historical publication and point-in-time availability of source bars."
+  ],
+  "feature_decision": "NO_NEW_FEATURE_JUSTIFIED",
+  "model_research_eligible": false,
+  "predictive_targets_or_models_used": false,
+  "predictive_validation_status": "NOT_PERFORMED",
+  "limitations": [
+    "Current Phase77 raw rows were not persisted; the cohort is bound by snapshot identity, source fingerprint, ordered row hashes, and coverage metadata. The replay script fails closed if a fresh read differs.",
+    "Frozen Phase76/75 OHLC rows are unavailable; current observations are not a frozen-snapshot replay.",
+    "Source/vendor terms remain owner-attested and are not independently verified.",
+    "Dates and source labels do not establish publication, bar completion, or historical availability times."
+  ],
+  "evidence_paths": {
+    "protocol": "research/quant/phase77/research_protocol.json",
+    "cohort": "research/quant/phase77/raw_cohort_manifest.json",
+    "raw_dependence": "research/quant/phase77/raw_dependence_analysis.json",
+    "raw_feature_relationships": "research/quant/phase77/raw_feature_relationships.json",
+    "uncertainty": "research/quant/phase77/statistical_uncertainty.json",
+    "snapshot_comparison": "research/quant/phase77/snapshot_comparison_manifest.json",
+    "registry_compatibility": "research/quant/phase77/registry_compatibility_review.json",
+    "figure_manifest": "reports/figures/phase77/figure_manifest.json",
+    "reproducibility": "research/quant/phase77/reproducibility_manifest.json",
+    "independent_audit": "research/quant/phase77/independent_audit.json"
+  }
+}

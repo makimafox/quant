@@ -1,0 +1,49 @@
+{
+  "phase": 46,
+  "captured_at": "2026-11-12",
+  "timezone": "Asia/Bangkok",
+  "database": "quant_warehouse",
+  "role": "quant",
+  "docker_service": "postgres-warehouse",
+  "server_address_inside_connection": "172.18.0.4",
+  "server_port_inside_connection": 5432,
+  "transaction": {
+    "isolation": "REPEATABLE READ",
+    "read_only": true,
+    "postgres_snapshot_id": "783:783:"
+  },
+  "tables": [
+    "public.market_prices",
+    "public.quant_daily_features",
+    "public.macro_indicators",
+    "public.cot_positioning"
+  ],
+  "excluded": [
+    "protected forecast ledgers and labels",
+    "external data sources",
+    "synthetic observations"
+  ],
+  "raw_rows_saved": false,
+  "database_modified": false,
+  "targets_or_models_created": false,
+  "query_file": "research/data/phase46_queries.sql",
+  "query_file_sha256": "b0059ad47d5a5c773d56a651440865a9bdbbf47fca5541afd5d8c125b420b90d",
+  "repository_head": "2c8aba2fe1d6b5accc4eb35b7aaf56c2fedf5afe",
+  "aggregate_counts": {
+    "market_prices": {
+      "XAUUSD": 2582,
+      "XAGUSD": 2582,
+      "^GSPC": 2513,
+      "^VIX": 2515,
+      "DX-Y.NYB": 2514
+    },
+    "quant_daily_features": 2068,
+    "macro_indicators": {
+      "CPIAUCSL": {"rows": 118, "null_values": 1},
+      "DFF": {"rows": 3653, "null_values": 0},
+      "DFII10": {"rows": 2609, "null_values": 110}
+    },
+    "cot_positioning_gold": 522
+  },
+  "limitation": "Snapshot ID identifies the inspected transaction only; the live warehouse does not preserve an immutable snapshot export. Reproduction requires unchanged database contents."
+}

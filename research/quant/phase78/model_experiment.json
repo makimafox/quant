@@ -1,0 +1,53 @@
+{
+  "actual_results": null,
+  "code_revision": "2c8aba2fe1d6b5accc4eb35b7aaf56c2fedf5afe",
+  "evidence_hashes": {
+    "research/benchmarks/phase72/benchmark_runner_specification.json": "a8496237f44868ce30f89ce834c0dbe18e7094d24f64aa07461847f2164bae9d",
+    "research/benchmarks/phase72/eligibility_results.json": "4724f9b44e276b5eff2429f942d07425650c81dfa57e0f6accba4d461c0bb1be",
+    "research/eligibility/phase73/evaluation_integrity.json": "4800ba676e5edd7c30759ea92bf9f15a4ea7a83f997a8923ab0aaea4b081df6c",
+    "research/eligibility/phase73/pit_evidence.json": "a94588e094acb6edd9b1f9826447752d51b71c07c3b8d540682080c4222290c3",
+    "research/features/quality/feature_quality_registry.json": "0fc82d7bd7f297ed699dc9ac01575a7ed28d93ab1003d9010e94daf7046e5ae8",
+    "research/methodology/phase74/operation_eligibility.json": "59811f0f7cd9b2f7e92f153d17870d677a37ad8a17df5005e17d11299bb6345d",
+    "research/quant/phase77/independent_audit.json": "37118a0bf2cc413c5443ba0ba77158817578cd9be4ea4faee7abbcfd7ac29478",
+    "research/quant/phase77/research_decisions.json": "0ee29035e36dfc2973f0cb4590cdc92fb7de06b97702ac6ea25d221d218f3241"
+  },
+  "execution_status": "NOT_EXECUTED",
+  "hyperparameter_search_budget": 0,
+  "model_configurations_frozen": {
+    "EWMA": {
+      "adapter_id": "ewma_volatility",
+      "alpha": 0.06,
+      "random_seed": 0,
+      "semantics": "training-only EWMA level carried forward unchanged across each evaluation partition, matching existing Phase 72 adapter"
+    },
+    "ridge": {
+      "adapter_id": "ridge",
+      "alpha": 1.0,
+      "random_seed": 0
+    },
+    "training_mean": {
+      "adapter_id": "training_mean",
+      "semantics": "expanding-fold training-target mean; ignores feature values but existing adapter contract requires nonempty X"
+    }
+  },
+  "model_fit": "NOT_PERFORMED",
+  "phase": 78,
+  "prediction_scoring": "NOT_PERFORMED",
+  "reason": "All current documented candidate datasets fail closed: predictive-use and target-construction rights are unverified, historical availability timing is unverified, and no historical evaluation interval is certified untouched. No new verified evidence since Phase 77 was identified in the repository records reviewed.",
+  "runner_contract": "Runner default is dry_run; empirical callbacks are unreachable until G1-G7 evidence validates.",
+  "runner_reuse": "Phase 72 src/quant/eda/features/benchmark/runner.py, adapters, split validation and train-only preprocessing; no new framework.",
+  "schema_version": 1,
+  "specification_path": "research/quant/phase78/experiment_specification.json",
+  "specification_sha256": "e06ed93a4a2604cedffc13eb107a30b86d6da416d59a13d8e865152eb2aa51e6",
+  "status": "BLOCKED_NO_ELIGIBLE_DATASET",
+  "target_construction": "NOT_PERFORMED",
+  "metrics_frozen": {
+    "primary": "QLIKE using existing implementation: mean(log(forecast_variance) + realized_variance / forecast_variance), forecast variance strictly positive.",
+    "secondary": [
+      "MAE",
+      "RMSE"
+    ],
+    "edge_cases": "Fail on nonfinite or misaligned data and nonpositive forecasts; realized zero is allowed; no post-hoc epsilon/clipping.",
+    "uncertainty": "Paired moving-block bootstrap, lengths 5/10/20 rows, 2000 replicates, 95% percentile interval, seed 78."
+  }
+}

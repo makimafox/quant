@@ -1,0 +1,1112 @@
+{
+  "phase": 83,
+  "agent": "A_MARKET_FEATURE_SCIENTIST",
+  "generated_at_utc": "2026-11-13T11:06:22.666421+00:00",
+  "source": {
+    "dataset_id": "public.market_prices",
+    "snapshot_id": "787:787:",
+    "row_count": 12706,
+    "content_sha256": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936",
+    "transaction_read_only": true,
+    "transaction_isolation": "repeatable read"
+  },
+  "classification": "DESCRIPTIVE_FEATURE_ENGINEERING_ONLY; not verified PIT; no target or model run",
+  "candidate_quality": {
+    "log_downside_upside_semivariance_ratio_20": {
+      "finite_count": 12606,
+      "missing_count": 100,
+      "finite_min": -4.0882593587198945,
+      "finite_max": 3.4449875576512548,
+      "by_symbol": {
+        "DX-Y.NYB": {
+          "finite_count": 2494,
+          "missing_count": 20
+        },
+        "XAGUSD": {
+          "finite_count": 2562,
+          "missing_count": 20
+        },
+        "XAUUSD": {
+          "finite_count": 2562,
+          "missing_count": 20
+        },
+        "^GSPC": {
+          "finite_count": 2493,
+          "missing_count": 20
+        },
+        "^VIX": {
+          "finite_count": 2495,
+          "missing_count": 20
+        }
+      }
+    },
+    "sign_transition_persistence_20": {
+      "finite_count": 11829,
+      "missing_count": 877,
+      "finite_min": 0.15,
+      "finite_max": 0.9,
+      "by_symbol": {
+        "DX-Y.NYB": {
+          "finite_count": 1973,
+          "missing_count": 541
+        },
+        "XAGUSD": {
+          "finite_count": 2561,
+          "missing_count": 21
+        },
+        "XAUUSD": {
+          "finite_count": 2561,
+          "missing_count": 21
+        },
+        "^GSPC": {
+          "finite_count": 2471,
+          "missing_count": 42
+        },
+        "^VIX": {
+          "finite_count": 2263,
+          "missing_count": 252
+        }
+      }
+    },
+    "top2_absolute_return_share_20": {
+      "finite_count": 12606,
+      "missing_count": 100,
+      "finite_min": 0.16401248010319128,
+      "finite_max": 0.5947294027788056,
+      "by_symbol": {
+        "DX-Y.NYB": {
+          "finite_count": 2494,
+          "missing_count": 20
+        },
+        "XAGUSD": {
+          "finite_count": 2562,
+          "missing_count": 20
+        },
+        "XAUUSD": {
+          "finite_count": 2562,
+          "missing_count": 20
+        },
+        "^GSPC": {
+          "finite_count": 2493,
+          "missing_count": 20
+        },
+        "^VIX": {
+          "finite_count": 2495,
+          "missing_count": 20
+        }
+      }
+    }
+  },
+  "same_symbol_redundancy_screen": {
+    "DX-Y.NYB": {
+      "log_downside_upside_semivariance_ratio_20": {
+        "log_return_1": {
+          "n": 2494,
+          "pearson_r": -0.2058443186721227
+        },
+        "log_return_5": {
+          "n": 2494,
+          "pearson_r": -0.4476470500058234
+        },
+        "momentum_20": {
+          "n": 2494,
+          "pearson_r": -0.8848404532023918
+        },
+        "sma_gap_20": {
+          "n": 2494,
+          "pearson_r": -0.7586794161968683
+        },
+        "ema_gap_20": {
+          "n": 2494,
+          "pearson_r": -0.7691966101213232
+        },
+        "realized_volatility_20": {
+          "n": 2494,
+          "pearson_r": 0.10833930872327907
+        },
+        "ewma_volatility_20": {
+          "n": 2494,
+          "pearson_r": 0.09988902221344308
+        },
+        "downside_semivolatility_20": {
+          "n": 2494,
+          "pearson_r": 0.571971484667008
+        },
+        "drawdown_20": {
+          "n": 2494,
+          "pearson_r": -0.7006646458616089
+        },
+        "return_skew_60": {
+          "n": 2454,
+          "pearson_r": -0.2787841284233526
+        },
+        "return_excess_kurtosis_60": {
+          "n": 2454,
+          "pearson_r": 0.015841441009349075
+        },
+        "absolute_return_q95_60": {
+          "n": 2454,
+          "pearson_r": 0.09526219343188098
+        },
+        "return_autocorrelation_1_60": {
+          "n": 2454,
+          "pearson_r": 0.07936181273143528
+        },
+        "variance_ratio_5_60": {
+          "n": 2450,
+          "pearson_r": 0.008897561393516898
+        },
+        "return_zscore_20": {
+          "n": 2494,
+          "pearson_r": -0.022955711365988726
+        },
+        "volatility_regime_ratio_20_60": {
+          "n": 2454,
+          "pearson_r": 0.07155423365306582
+        }
+      },
+      "sign_transition_persistence_20": {
+        "log_return_1": {
+          "n": 1973,
+          "pearson_r": -0.0015208603465864752
+        },
+        "log_return_5": {
+          "n": 1973,
+          "pearson_r": 0.011539570956598383
+        },
+        "momentum_20": {
+          "n": 1973,
+          "pearson_r": 0.024676662171621618
+        },
+        "sma_gap_20": {
+          "n": 1973,
+          "pearson_r": 0.025355926219646687
+        },
+        "ema_gap_20": {
+          "n": 1973,
+          "pearson_r": 0.02593362772836513
+        },
+        "realized_volatility_20": {
+          "n": 1973,
+          "pearson_r": 0.019615905804042433
+        },
+        "ewma_volatility_20": {
+          "n": 1973,
+          "pearson_r": 0.025489469156715707
+        },
+        "downside_semivolatility_20": {
+          "n": 1973,
+          "pearson_r": 0.03468173136805126
+        },
+        "drawdown_20": {
+          "n": 1973,
+          "pearson_r": -0.05736032363209193
+        },
+        "return_skew_60": {
+          "n": 1934,
+          "pearson_r": 0.0494468282082982
+        },
+        "return_excess_kurtosis_60": {
+          "n": 1934,
+          "pearson_r": 0.10857544284061973
+        },
+        "absolute_return_q95_60": {
+          "n": 1934,
+          "pearson_r": 0.06790097095470438
+        },
+        "return_autocorrelation_1_60": {
+          "n": 1934,
+          "pearson_r": 0.30600865861982973
+        },
+        "variance_ratio_5_60": {
+          "n": 1930,
+          "pearson_r": 0.22431236623681983
+        },
+        "return_zscore_20": {
+          "n": 1973,
+          "pearson_r": -0.007160127663623923
+        },
+        "volatility_regime_ratio_20_60": {
+          "n": 1934,
+          "pearson_r": -0.02902635742666553
+        }
+      },
+      "top2_absolute_return_share_20": {
+        "log_return_1": {
+          "n": 2494,
+          "pearson_r": -0.011988877718582957
+        },
+        "log_return_5": {
+          "n": 2494,
+          "pearson_r": -0.0413482940502497
+        },
+        "momentum_20": {
+          "n": 2494,
+          "pearson_r": -0.0648881432436848
+        },
+        "sma_gap_20": {
+          "n": 2494,
+          "pearson_r": -0.06316127568945368
+        },
+        "ema_gap_20": {
+          "n": 2494,
+          "pearson_r": -0.06486127437356033
+        },
+        "realized_volatility_20": {
+          "n": 2494,
+          "pearson_r": -0.0151541794803838
+        },
+        "ewma_volatility_20": {
+          "n": 2494,
+          "pearson_r": -0.008879562470528502
+        },
+        "downside_semivolatility_20": {
+          "n": 2494,
+          "pearson_r": 0.011336130646788008
+        },
+        "drawdown_20": {
+          "n": 2494,
+          "pearson_r": -0.06811053610809104
+        },
+        "return_skew_60": {
+          "n": 2454,
+          "pearson_r": -0.08434368662266473
+        },
+        "return_excess_kurtosis_60": {
+          "n": 2454,
+          "pearson_r": 0.3960908933401024
+        },
+        "absolute_return_q95_60": {
+          "n": 2454,
+          "pearson_r": -0.008413202193739023
+        },
+        "return_autocorrelation_1_60": {
+          "n": 2454,
+          "pearson_r": 0.08359508965150057
+        },
+        "variance_ratio_5_60": {
+          "n": 2450,
+          "pearson_r": 0.00271412144679686
+        },
+        "return_zscore_20": {
+          "n": 2494,
+          "pearson_r": -0.0009995391465381256
+        },
+        "volatility_regime_ratio_20_60": {
+          "n": 2454,
+          "pearson_r": 0.07309583010140583
+        }
+      }
+    },
+    "XAGUSD": {
+      "log_downside_upside_semivariance_ratio_20": {
+        "log_return_1": {
+          "n": 2562,
+          "pearson_r": -0.18779405605435204
+        },
+        "log_return_5": {
+          "n": 2562,
+          "pearson_r": -0.4308088655773762
+        },
+        "momentum_20": {
+          "n": 2562,
+          "pearson_r": -0.801129246213864
+        },
+        "sma_gap_20": {
+          "n": 2562,
+          "pearson_r": -0.7119502061976569
+        },
+        "ema_gap_20": {
+          "n": 2562,
+          "pearson_r": -0.7099250098639553
+        },
+        "realized_volatility_20": {
+          "n": 2562,
+          "pearson_r": 0.1005776592652707
+        },
+        "ewma_volatility_20": {
+          "n": 2562,
+          "pearson_r": 0.0882254108700903
+        },
+        "downside_semivolatility_20": {
+          "n": 2562,
+          "pearson_r": 0.3982357575409133
+        },
+        "drawdown_20": {
+          "n": 2562,
+          "pearson_r": -0.6171994688139473
+        },
+        "return_skew_60": {
+          "n": 2522,
+          "pearson_r": -0.27954247825629935
+        },
+        "return_excess_kurtosis_60": {
+          "n": 2522,
+          "pearson_r": 0.06957947299721105
+        },
+        "absolute_return_q95_60": {
+          "n": 2522,
+          "pearson_r": 0.06452374923758912
+        },
+        "return_autocorrelation_1_60": {
+          "n": 2522,
+          "pearson_r": -0.05259900698790318
+        },
+        "variance_ratio_5_60": {
+          "n": 2518,
+          "pearson_r": -0.07534979017938215
+        },
+        "return_zscore_20": {
+          "n": 2562,
+          "pearson_r": -0.010743248985565813
+        },
+        "volatility_regime_ratio_20_60": {
+          "n": 2522,
+          "pearson_r": 0.046147173198196285
+        }
+      },
+      "sign_transition_persistence_20": {
+        "log_return_1": {
+          "n": 2561,
+          "pearson_r": -0.009124034350445087
+        },
+        "log_return_5": {
+          "n": 2561,
+          "pearson_r": -0.003390587964081378
+        },
+        "momentum_20": {
+          "n": 2561,
+          "pearson_r": -0.04117365655080469
+        },
+        "sma_gap_20": {
+          "n": 2561,
+          "pearson_r": -0.0319487549029602
+        },
+        "ema_gap_20": {
+          "n": 2561,
+          "pearson_r": -0.031692382369644924
+        },
+        "realized_volatility_20": {
+          "n": 2561,
+          "pearson_r": 0.006345757883659643
+        },
+        "ewma_volatility_20": {
+          "n": 2561,
+          "pearson_r": 0.015313580443178725
+        },
+        "downside_semivolatility_20": {
+          "n": 2561,
+          "pearson_r": 0.01517298672201322
+        },
+        "drawdown_20": {
+          "n": 2561,
+          "pearson_r": -0.1409262648238813
+        },
+        "return_skew_60": {
+          "n": 2522,
+          "pearson_r": 0.09132329208034067
+        },
+        "return_excess_kurtosis_60": {
+          "n": 2522,
+          "pearson_r": -0.056379055887127154
+        },
+        "absolute_return_q95_60": {
+          "n": 2522,
+          "pearson_r": -0.033337885478526424
+        },
+        "return_autocorrelation_1_60": {
+          "n": 2522,
+          "pearson_r": 0.340177965490789
+        },
+        "variance_ratio_5_60": {
+          "n": 2518,
+          "pearson_r": 0.20206282341164625
+        },
+        "return_zscore_20": {
+          "n": 2561,
+          "pearson_r": -0.0007626200275704124
+        },
+        "volatility_regime_ratio_20_60": {
+          "n": 2522,
+          "pearson_r": 0.06821747483430028
+        }
+      },
+      "top2_absolute_return_share_20": {
+        "log_return_1": {
+          "n": 2562,
+          "pearson_r": -0.05646294784190041
+        },
+        "log_return_5": {
+          "n": 2562,
+          "pearson_r": -0.09766228608890358
+        },
+        "momentum_20": {
+          "n": 2562,
+          "pearson_r": -0.13892139366841647
+        },
+        "sma_gap_20": {
+          "n": 2562,
+          "pearson_r": -0.13185898763742934
+        },
+        "ema_gap_20": {
+          "n": 2562,
+          "pearson_r": -0.13449743582794482
+        },
+        "realized_volatility_20": {
+          "n": 2562,
+          "pearson_r": 0.21305195696530305
+        },
+        "ewma_volatility_20": {
+          "n": 2562,
+          "pearson_r": 0.19365106579754016
+        },
+        "downside_semivolatility_20": {
+          "n": 2562,
+          "pearson_r": 0.24097092680516183
+        },
+        "drawdown_20": {
+          "n": 2562,
+          "pearson_r": -0.19977586582849427
+        },
+        "return_skew_60": {
+          "n": 2522,
+          "pearson_r": -0.17489762166412345
+        },
+        "return_excess_kurtosis_60": {
+          "n": 2522,
+          "pearson_r": 0.3369566075563882
+        },
+        "absolute_return_q95_60": {
+          "n": 2522,
+          "pearson_r": 0.14909436844889792
+        },
+        "return_autocorrelation_1_60": {
+          "n": 2522,
+          "pearson_r": 0.011763754678685656
+        },
+        "variance_ratio_5_60": {
+          "n": 2518,
+          "pearson_r": -0.05558360504701063
+        },
+        "return_zscore_20": {
+          "n": 2562,
+          "pearson_r": -0.019575669593965173
+        },
+        "volatility_regime_ratio_20_60": {
+          "n": 2522,
+          "pearson_r": 0.26826991732753064
+        }
+      }
+    },
+    "XAUUSD": {
+      "log_downside_upside_semivariance_ratio_20": {
+        "log_return_1": {
+          "n": 2562,
+          "pearson_r": -0.20157039511690988
+        },
+        "log_return_5": {
+          "n": 2562,
+          "pearson_r": -0.45816195090280615
+        },
+        "momentum_20": {
+          "n": 2562,
+          "pearson_r": -0.8519769955514217
+        },
+        "sma_gap_20": {
+          "n": 2562,
+          "pearson_r": -0.7555216386795818
+        },
+        "ema_gap_20": {
+          "n": 2562,
+          "pearson_r": -0.7553633779711899
+        },
+        "realized_volatility_20": {
+          "n": 2562,
+          "pearson_r": 0.07844098695849236
+        },
+        "ewma_volatility_20": {
+          "n": 2562,
+          "pearson_r": 0.06521271268293632
+        },
+        "downside_semivolatility_20": {
+          "n": 2562,
+          "pearson_r": 0.4673390728286239
+        },
+        "drawdown_20": {
+          "n": 2562,
+          "pearson_r": -0.6452315623667332
+        },
+        "return_skew_60": {
+          "n": 2522,
+          "pearson_r": -0.3266199333090542
+        },
+        "return_excess_kurtosis_60": {
+          "n": 2522,
+          "pearson_r": 0.09544495579516783
+        },
+        "absolute_return_q95_60": {
+          "n": 2522,
+          "pearson_r": 0.09032858236329593
+        },
+        "return_autocorrelation_1_60": {
+          "n": 2522,
+          "pearson_r": -0.11875021812584001
+        },
+        "variance_ratio_5_60": {
+          "n": 2518,
+          "pearson_r": -0.1434336785385521
+        },
+        "return_zscore_20": {
+          "n": 2562,
+          "pearson_r": -0.025171878015213183
+        },
+        "volatility_regime_ratio_20_60": {
+          "n": 2522,
+          "pearson_r": -0.03712955345830248
+        }
+      },
+      "sign_transition_persistence_20": {
+        "log_return_1": {
+          "n": 2561,
+          "pearson_r": 0.010767028046978827
+        },
+        "log_return_5": {
+          "n": 2561,
+          "pearson_r": 0.05932292705571131
+        },
+        "momentum_20": {
+          "n": 2561,
+          "pearson_r": 0.10187307733878424
+        },
+        "sma_gap_20": {
+          "n": 2561,
+          "pearson_r": 0.09640532146826714
+        },
+        "ema_gap_20": {
+          "n": 2561,
+          "pearson_r": 0.09377841339970394
+        },
+        "realized_volatility_20": {
+          "n": 2561,
+          "pearson_r": 0.0224210054711975
+        },
+        "ewma_volatility_20": {
+          "n": 2561,
+          "pearson_r": 0.023182569570506448
+        },
+        "downside_semivolatility_20": {
+          "n": 2561,
+          "pearson_r": -0.008096636900300914
+        },
+        "drawdown_20": {
+          "n": 2561,
+          "pearson_r": -0.0455472013541372
+        },
+        "return_skew_60": {
+          "n": 2522,
+          "pearson_r": -0.031189845662071343
+        },
+        "return_excess_kurtosis_60": {
+          "n": 2522,
+          "pearson_r": 0.13519190005001477
+        },
+        "absolute_return_q95_60": {
+          "n": 2522,
+          "pearson_r": -0.08344663257520404
+        },
+        "return_autocorrelation_1_60": {
+          "n": 2522,
+          "pearson_r": 0.3320374097397431
+        },
+        "variance_ratio_5_60": {
+          "n": 2518,
+          "pearson_r": 0.16240329736170592
+        },
+        "return_zscore_20": {
+          "n": 2561,
+          "pearson_r": 0.0069972801175596745
+        },
+        "volatility_regime_ratio_20_60": {
+          "n": 2522,
+          "pearson_r": 0.18450630175626223
+        }
+      },
+      "top2_absolute_return_share_20": {
+        "log_return_1": {
+          "n": 2562,
+          "pearson_r": -0.047007813377401786
+        },
+        "log_return_5": {
+          "n": 2562,
+          "pearson_r": -0.08619027091003399
+        },
+        "momentum_20": {
+          "n": 2562,
+          "pearson_r": -0.10527732410656689
+        },
+        "sma_gap_20": {
+          "n": 2562,
+          "pearson_r": -0.10612520382788007
+        },
+        "ema_gap_20": {
+          "n": 2562,
+          "pearson_r": -0.11614100260969229
+        },
+        "realized_volatility_20": {
+          "n": 2562,
+          "pearson_r": 0.06847754066222018
+        },
+        "ewma_volatility_20": {
+          "n": 2562,
+          "pearson_r": 0.0562626591345692
+        },
+        "downside_semivolatility_20": {
+          "n": 2562,
+          "pearson_r": 0.12830451530798262
+        },
+        "drawdown_20": {
+          "n": 2562,
+          "pearson_r": -0.13362517861871634
+        },
+        "return_skew_60": {
+          "n": 2522,
+          "pearson_r": -0.2114274093540384
+        },
+        "return_excess_kurtosis_60": {
+          "n": 2522,
+          "pearson_r": 0.37336197396207266
+        },
+        "absolute_return_q95_60": {
+          "n": 2522,
+          "pearson_r": -0.018921105759827528
+        },
+        "return_autocorrelation_1_60": {
+          "n": 2522,
+          "pearson_r": 0.0285348092422407
+        },
+        "variance_ratio_5_60": {
+          "n": 2518,
+          "pearson_r": -0.02200673346321026
+        },
+        "return_zscore_20": {
+          "n": 2562,
+          "pearson_r": -0.009559987402698922
+        },
+        "volatility_regime_ratio_20_60": {
+          "n": 2522,
+          "pearson_r": 0.18646647812175457
+        }
+      }
+    },
+    "^GSPC": {
+      "log_downside_upside_semivariance_ratio_20": {
+        "log_return_1": {
+          "n": 2493,
+          "pearson_r": -0.1843573864090127
+        },
+        "log_return_5": {
+          "n": 2493,
+          "pearson_r": -0.3944646842620084
+        },
+        "momentum_20": {
+          "n": 2493,
+          "pearson_r": -0.7362584300361065
+        },
+        "sma_gap_20": {
+          "n": 2493,
+          "pearson_r": -0.6265751221274461
+        },
+        "ema_gap_20": {
+          "n": 2493,
+          "pearson_r": -0.6408227224872204
+        },
+        "realized_volatility_20": {
+          "n": 2493,
+          "pearson_r": 0.31257443501532245
+        },
+        "ewma_volatility_20": {
+          "n": 2493,
+          "pearson_r": 0.3291900280825393
+        },
+        "downside_semivolatility_20": {
+          "n": 2493,
+          "pearson_r": 0.5174143045155734
+        },
+        "drawdown_20": {
+          "n": 2493,
+          "pearson_r": -0.5821016673489761
+        },
+        "return_skew_60": {
+          "n": 2453,
+          "pearson_r": -0.2995723264894023
+        },
+        "return_excess_kurtosis_60": {
+          "n": 2453,
+          "pearson_r": 0.04628374287172703
+        },
+        "absolute_return_q95_60": {
+          "n": 2453,
+          "pearson_r": 0.08393659749165967
+        },
+        "return_autocorrelation_1_60": {
+          "n": 2453,
+          "pearson_r": 0.025860133124173512
+        },
+        "variance_ratio_5_60": {
+          "n": 2449,
+          "pearson_r": -0.06456339472859453
+        },
+        "return_zscore_20": {
+          "n": 2493,
+          "pearson_r": -0.05404517362354158
+        },
+        "volatility_regime_ratio_20_60": {
+          "n": 2453,
+          "pearson_r": 0.5065077906008462
+        }
+      },
+      "sign_transition_persistence_20": {
+        "log_return_1": {
+          "n": 2471,
+          "pearson_r": 0.003187589583592832
+        },
+        "log_return_5": {
+          "n": 2471,
+          "pearson_r": 0.02589727304275531
+        },
+        "momentum_20": {
+          "n": 2471,
+          "pearson_r": 0.08309563117371024
+        },
+        "sma_gap_20": {
+          "n": 2471,
+          "pearson_r": 0.061798750589425196
+        },
+        "ema_gap_20": {
+          "n": 2471,
+          "pearson_r": 0.07171208402194021
+        },
+        "realized_volatility_20": {
+          "n": 2471,
+          "pearson_r": -0.1652138409295344
+        },
+        "ewma_volatility_20": {
+          "n": 2471,
+          "pearson_r": -0.16263199323554683
+        },
+        "downside_semivolatility_20": {
+          "n": 2471,
+          "pearson_r": -0.16441072081423236
+        },
+        "drawdown_20": {
+          "n": 2471,
+          "pearson_r": 0.09014994417246298
+        },
+        "return_skew_60": {
+          "n": 2449,
+          "pearson_r": -0.005733349540346291
+        },
+        "return_excess_kurtosis_60": {
+          "n": 2449,
+          "pearson_r": 0.09038145747848782
+        },
+        "absolute_return_q95_60": {
+          "n": 2449,
+          "pearson_r": -0.20196992441100575
+        },
+        "return_autocorrelation_1_60": {
+          "n": 2449,
+          "pearson_r": 0.38430521766387166
+        },
+        "variance_ratio_5_60": {
+          "n": 2449,
+          "pearson_r": 0.188728303716023
+        },
+        "return_zscore_20": {
+          "n": 2471,
+          "pearson_r": -0.02102934860295122
+        },
+        "volatility_regime_ratio_20_60": {
+          "n": 2449,
+          "pearson_r": -0.037427840388087046
+        }
+      },
+      "top2_absolute_return_share_20": {
+        "log_return_1": {
+          "n": 2493,
+          "pearson_r": -0.07113066403851674
+        },
+        "log_return_5": {
+          "n": 2493,
+          "pearson_r": -0.14145770238482777
+        },
+        "momentum_20": {
+          "n": 2493,
+          "pearson_r": -0.050375291133171976
+        },
+        "sma_gap_20": {
+          "n": 2493,
+          "pearson_r": -0.1261911774531786
+        },
+        "ema_gap_20": {
+          "n": 2493,
+          "pearson_r": -0.1097567085810924
+        },
+        "realized_volatility_20": {
+          "n": 2493,
+          "pearson_r": 0.002465462079727749
+        },
+        "ewma_volatility_20": {
+          "n": 2493,
+          "pearson_r": 0.01416006306103004
+        },
+        "downside_semivolatility_20": {
+          "n": 2493,
+          "pearson_r": 0.0250126790601222
+        },
+        "drawdown_20": {
+          "n": 2493,
+          "pearson_r": -0.04097960276854643
+        },
+        "return_skew_60": {
+          "n": 2453,
+          "pearson_r": -0.11526522030288323
+        },
+        "return_excess_kurtosis_60": {
+          "n": 2453,
+          "pearson_r": 0.3945369630001098
+        },
+        "absolute_return_q95_60": {
+          "n": 2453,
+          "pearson_r": -0.07022830748910622
+        },
+        "return_autocorrelation_1_60": {
+          "n": 2453,
+          "pearson_r": -0.04180506515092925
+        },
+        "variance_ratio_5_60": {
+          "n": 2449,
+          "pearson_r": -0.04119587890455164
+        },
+        "return_zscore_20": {
+          "n": 2493,
+          "pearson_r": -0.06342186841075283
+        },
+        "volatility_regime_ratio_20_60": {
+          "n": 2453,
+          "pearson_r": 0.1758419369108362
+        }
+      }
+    },
+    "^VIX": {
+      "log_downside_upside_semivariance_ratio_20": {
+        "log_return_1": {
+          "n": 2495,
+          "pearson_r": -0.2039997458247096
+        },
+        "log_return_5": {
+          "n": 2495,
+          "pearson_r": -0.3920681550436784
+        },
+        "momentum_20": {
+          "n": 2495,
+          "pearson_r": -0.6647313231459875
+        },
+        "sma_gap_20": {
+          "n": 2495,
+          "pearson_r": -0.6325133081226771
+        },
+        "ema_gap_20": {
+          "n": 2495,
+          "pearson_r": -0.6416139583205209
+        },
+        "realized_volatility_20": {
+          "n": 2495,
+          "pearson_r": -0.42601942382720825
+        },
+        "ewma_volatility_20": {
+          "n": 2495,
+          "pearson_r": -0.456960989999034
+        },
+        "downside_semivolatility_20": {
+          "n": 2495,
+          "pearson_r": 0.07255011522808968
+        },
+        "drawdown_20": {
+          "n": 2495,
+          "pearson_r": -0.3576666747632611
+        },
+        "return_skew_60": {
+          "n": 2455,
+          "pearson_r": -0.33691155784989185
+        },
+        "return_excess_kurtosis_60": {
+          "n": 2455,
+          "pearson_r": -0.1912717969435621
+        },
+        "absolute_return_q95_60": {
+          "n": 2455,
+          "pearson_r": -0.10060576090254413
+        },
+        "return_autocorrelation_1_60": {
+          "n": 2455,
+          "pearson_r": -0.0018394230249546288
+        },
+        "variance_ratio_5_60": {
+          "n": 2451,
+          "pearson_r": 0.12832626751347065
+        },
+        "return_zscore_20": {
+          "n": 2495,
+          "pearson_r": -0.07636909511889013
+        },
+        "volatility_regime_ratio_20_60": {
+          "n": 2455,
+          "pearson_r": -0.4437448594330976
+        }
+      },
+      "sign_transition_persistence_20": {
+        "log_return_1": {
+          "n": 2263,
+          "pearson_r": -0.002856838186591518
+        },
+        "log_return_5": {
+          "n": 2263,
+          "pearson_r": -0.04077579566806047
+        },
+        "momentum_20": {
+          "n": 2263,
+          "pearson_r": -0.10518716007153586
+        },
+        "sma_gap_20": {
+          "n": 2263,
+          "pearson_r": -0.07755814723466088
+        },
+        "ema_gap_20": {
+          "n": 2263,
+          "pearson_r": -0.074171219002642
+        },
+        "realized_volatility_20": {
+          "n": 2263,
+          "pearson_r": -0.060291190846291864
+        },
+        "ewma_volatility_20": {
+          "n": 2263,
+          "pearson_r": -0.051520653090331305
+        },
+        "downside_semivolatility_20": {
+          "n": 2263,
+          "pearson_r": -0.02919173889953494
+        },
+        "drawdown_20": {
+          "n": 2263,
+          "pearson_r": -0.09616805109194124
+        },
+        "return_skew_60": {
+          "n": 2224,
+          "pearson_r": 0.06792062864249569
+        },
+        "return_excess_kurtosis_60": {
+          "n": 2224,
+          "pearson_r": -0.009758607951734201
+        },
+        "absolute_return_q95_60": {
+          "n": 2224,
+          "pearson_r": -0.07458562559782682
+        },
+        "return_autocorrelation_1_60": {
+          "n": 2224,
+          "pearson_r": 0.23671396642291706
+        },
+        "variance_ratio_5_60": {
+          "n": 2220,
+          "pearson_r": 0.13473189125570378
+        },
+        "return_zscore_20": {
+          "n": 2263,
+          "pearson_r": 0.019908470041944036
+        },
+        "volatility_regime_ratio_20_60": {
+          "n": 2224,
+          "pearson_r": 0.01196989275172462
+        }
+      },
+      "top2_absolute_return_share_20": {
+        "log_return_1": {
+          "n": 2495,
+          "pearson_r": 0.07476312724435791
+        },
+        "log_return_5": {
+          "n": 2495,
+          "pearson_r": 0.1897079619779323
+        },
+        "momentum_20": {
+          "n": 2495,
+          "pearson_r": 0.23204153213459075
+        },
+        "sma_gap_20": {
+          "n": 2495,
+          "pearson_r": 0.2856254461058495
+        },
+        "ema_gap_20": {
+          "n": 2495,
+          "pearson_r": 0.27888206987430936
+        },
+        "realized_volatility_20": {
+          "n": 2495,
+          "pearson_r": 0.42614921953155016
+        },
+        "ewma_volatility_20": {
+          "n": 2495,
+          "pearson_r": 0.444524604416544
+        },
+        "downside_semivolatility_20": {
+          "n": 2495,
+          "pearson_r": 0.2161607649643951
+        },
+        "drawdown_20": {
+          "n": 2495,
+          "pearson_r": -0.08377779587353353
+        },
+        "return_skew_60": {
+          "n": 2455,
+          "pearson_r": 0.26675838804540986
+        },
+        "return_excess_kurtosis_60": {
+          "n": 2455,
+          "pearson_r": 0.4555185665748562
+        },
+        "absolute_return_q95_60": {
+          "n": 2455,
+          "pearson_r": 0.05717242955255847
+        },
+        "return_autocorrelation_1_60": {
+          "n": 2455,
+          "pearson_r": 0.0475248306078189
+        },
+        "variance_ratio_5_60": {
+          "n": 2451,
+          "pearson_r": -0.09635946677578895
+        },
+        "return_zscore_20": {
+          "n": 2495,
+          "pearson_r": 0.029467063353285274
+        },
+        "volatility_regime_ratio_20_60": {
+          "n": 2455,
+          "pearson_r": 0.42032184028879266
+        }
+      }
+    }
+  },
+  "matrix": {
+    "path": "market_candidate_matrix.csv",
+    "rows": 12706,
+    "sha256": "23ad541195e43db54ed1a4a383412312a563551c3e1e70399198bdfdad535c1e"
+  },
+  "limitations": [
+    "trade_date does not authenticate bar completion or first availability",
+    "candidate transforms use native row lookbacks and do not fill missing source rows",
+    "correlation screens are descriptive, per instrument, and do not establish predictive value"
+  ]
+}

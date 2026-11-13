@@ -1,0 +1,407 @@
+{
+  "phase": 80,
+  "generated_at_utc": "2026-11-13T09:43:37.463379+00:00",
+  "combinations": [
+    {
+      "combination": "Market \u00d7 Market",
+      "status": "ANALYZED",
+      "method": "Within the single fingerprint-verified market cohort, exact common trade_date log-return endpoints; ten pairwise instrument correlations, each separately estimated.",
+      "evidence": "research/quant/phase80/descriptive_results.json#market_market_co_movement",
+      "alignment": "Same source relation, snapshot 787:787:, exact date-index alignment; no timestamp is asserted as historical publication/availability.",
+      "predictive_use": "BLOCKED_WITH_REASON"
+    },
+    {
+      "combination": "Market \u00d7 Macro",
+      "status": "BLOCKED_WITH_REASON",
+      "reason": "Macro obs_date/source_obs_date are not release, vintage, or first-availability clocks; no valid historical feature-time alignment can be established for a claimed cross-source feature. No join/feature constructed.",
+      "descriptive date-label overlap": "not used as a substitute for availability alignment",
+      "predictive_use": "BLOCKED_WITH_REASON"
+    },
+    {
+      "combination": "Market \u00d7 COT",
+      "status": "BLOCKED_WITH_REASON",
+      "reason": "COT report_date/ingested_at do not establish publication, revision, or first availability; no valid historical feature-time alignment can be established. No join/feature constructed.",
+      "descriptive date-label overlap": "not used as a substitute for availability alignment",
+      "predictive_use": "BLOCKED_WITH_REASON"
+    },
+    {
+      "combination": "Macro \u00d7 COT",
+      "status": "BLOCKED_WITH_REASON",
+      "reason": "Both macro release/vintage and COT publication/availability clocks are unknown; cross-source alignment and operation permissions for model use remain unmet. No join/feature constructed.",
+      "predictive_use": "BLOCKED_WITH_REASON"
+    }
+  ],
+  "market_pair_results": {
+    "DX-Y.NYB__vs__XAGUSD": {
+      "pearson_r": 0.05409651624050574,
+      "n": 1988,
+      "date_alignment": "exact common trade_date; endpoint log returns use each instrument's prior native row",
+      "moving_block_sensitivity": {
+        "20": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 20,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": 0.019150908383761333,
+          "median": 0.055994677374183816,
+          "upper_97_5": 0.09442621429784932,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "40": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 40,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": 0.00729161256347368,
+          "median": 0.05717773710023474,
+          "upper_97_5": 0.0967987879112654,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "80": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 80,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": 0.0154788905114493,
+          "median": 0.05413840182108713,
+          "upper_97_5": 0.09647279237941103,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        }
+      }
+    },
+    "DX-Y.NYB__vs__XAUUSD": {
+      "pearson_r": 0.05849247536886306,
+      "n": 1988,
+      "date_alignment": "exact common trade_date; endpoint log returns use each instrument's prior native row",
+      "moving_block_sensitivity": {
+        "20": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 20,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": 0.018110568067182985,
+          "median": 0.0633269425584306,
+          "upper_97_5": 0.09582870897597884,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "40": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 40,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": 0.005300079898067604,
+          "median": 0.06193312653927222,
+          "upper_97_5": 0.0926616416736112,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "80": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 80,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": 0.021600872757445762,
+          "median": 0.05856878559916452,
+          "upper_97_5": 0.0986047665967467,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        }
+      }
+    },
+    "DX-Y.NYB__vs__^GSPC": {
+      "pearson_r": -0.14150486572588308,
+      "n": 1988,
+      "date_alignment": "exact common trade_date; endpoint log returns use each instrument's prior native row",
+      "moving_block_sensitivity": {
+        "20": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 20,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.26406337273278474,
+          "median": -0.15005361479549173,
+          "upper_97_5": -0.053267458918403676,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "40": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 40,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.2726009006115309,
+          "median": -0.15019368080971635,
+          "upper_97_5": -0.009234126405707017,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "80": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 80,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.2974698459938637,
+          "median": -0.14534216041795125,
+          "upper_97_5": -0.019766180639244114,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        }
+      }
+    },
+    "DX-Y.NYB__vs__^VIX": {
+      "pearson_r": 0.07451089390921034,
+      "n": 1988,
+      "date_alignment": "exact common trade_date; endpoint log returns use each instrument's prior native row",
+      "moving_block_sensitivity": {
+        "20": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 20,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": 0.004976143165856316,
+          "median": 0.07581919164245751,
+          "upper_97_5": 0.14459057574186465,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "40": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 40,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.012669784825528498,
+          "median": 0.0774051072087002,
+          "upper_97_5": 0.16068348245301003,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "80": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 80,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.0047892591908089205,
+          "median": 0.07562732671813398,
+          "upper_97_5": 0.17270318429979103,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        }
+      }
+    },
+    "XAGUSD__vs__XAUUSD": {
+      "pearson_r": 0.7967428744529022,
+      "n": 1989,
+      "date_alignment": "exact common trade_date; endpoint log returns use each instrument's prior native row",
+      "moving_block_sensitivity": {
+        "20": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 20,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": 0.7611949101639423,
+          "median": 0.7993653334101662,
+          "upper_97_5": 0.8214263289760152,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "40": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 40,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": 0.7547045371781271,
+          "median": 0.7968861567433256,
+          "upper_97_5": 0.8255102975967268,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "80": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 80,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": 0.7576316717513919,
+          "median": 0.7996525123969046,
+          "upper_97_5": 0.8335515341390445,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        }
+      }
+    },
+    "XAGUSD__vs__^GSPC": {
+      "pearson_r": 0.03405896720716006,
+      "n": 1988,
+      "date_alignment": "exact common trade_date; endpoint log returns use each instrument's prior native row",
+      "moving_block_sensitivity": {
+        "20": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 20,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.02168023027217176,
+          "median": 0.03112001563215975,
+          "upper_97_5": 0.08479035890035669,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "40": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 40,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.015245577706869502,
+          "median": 0.029429630011638442,
+          "upper_97_5": 0.09124423827765718,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "80": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 80,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.02078199334322213,
+          "median": 0.034810353263622154,
+          "upper_97_5": 0.09373885913292605,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        }
+      }
+    },
+    "XAGUSD__vs__^VIX": {
+      "pearson_r": -0.04201822606982332,
+      "n": 1988,
+      "date_alignment": "exact common trade_date; endpoint log returns use each instrument's prior native row",
+      "moving_block_sensitivity": {
+        "20": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 20,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.09725487303261514,
+          "median": -0.03963460403869924,
+          "upper_97_5": 0.009327673154642028,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "40": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 40,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.10823949975798663,
+          "median": -0.03906486507728617,
+          "upper_97_5": 0.0005032429552687794,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "80": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 80,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.11557336129052116,
+          "median": -0.03890277203488798,
+          "upper_97_5": 0.011422920854389989,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        }
+      }
+    },
+    "XAUUSD__vs__^GSPC": {
+      "pearson_r": 0.030166965581036216,
+      "n": 1988,
+      "date_alignment": "exact common trade_date; endpoint log returns use each instrument's prior native row",
+      "moving_block_sensitivity": {
+        "20": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 20,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.02953825962519046,
+          "median": 0.023651777578769344,
+          "upper_97_5": 0.0942652659937433,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "40": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 40,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.02211593304346222,
+          "median": 0.02717423251279958,
+          "upper_97_5": 0.0844429082660959,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "80": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 80,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.00914343917100918,
+          "median": 0.0287253353672655,
+          "upper_97_5": 0.083576801368376,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        }
+      }
+    },
+    "XAUUSD__vs__^VIX": {
+      "pearson_r": -0.03283931059795279,
+      "n": 1988,
+      "date_alignment": "exact common trade_date; endpoint log returns use each instrument's prior native row",
+      "moving_block_sensitivity": {
+        "20": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 20,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.08600562601488865,
+          "median": -0.02776113827399758,
+          "upper_97_5": 0.023596950674671057,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "40": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 40,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.0966144617284453,
+          "median": -0.027285184420432186,
+          "upper_97_5": 0.022997684093977733,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "80": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 80,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.0888076268978358,
+          "median": -0.02963966889812427,
+          "upper_97_5": 0.022210132935272665,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        }
+      }
+    },
+    "^GSPC__vs__^VIX": {
+      "pearson_r": -0.7303868813827059,
+      "n": 1988,
+      "date_alignment": "exact common trade_date; endpoint log returns use each instrument's prior native row",
+      "moving_block_sensitivity": {
+        "20": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 20,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.7876693086875488,
+          "median": -0.7332625669438356,
+          "upper_97_5": -0.6772075372687908,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "40": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 40,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.7978428319434143,
+          "median": -0.7373287050494979,
+          "upper_97_5": -0.6863287721042444,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        },
+        "80": {
+          "method": "circular_moving_block_percentile_sensitivity",
+          "block_length_rows": 80,
+          "replicates_requested": 300,
+          "valid_replicates": 300,
+          "lower_2_5": -0.7956996182951073,
+          "median": -0.7352097965488293,
+          "upper_97_5": -0.6903172693369156,
+          "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+        }
+      }
+    }
+  },
+  "prohibition": "No observation/report date is treated as publication time. No unavailable timestamps were imputed. No mixed-domain joined features or targets were created."
+}

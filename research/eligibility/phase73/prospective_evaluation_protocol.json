@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "phase": 73,
+  "protocol_status": "PROTOCOL_ONLY_NOT_READY",
+  "evaluation_completed": false,
+  "prospective_observations_present": false,
+  "scope": {
+    "datasets": ["public.market_prices", "public.macro_indicators", "public.cot_positioning"],
+    "derived_dataset": "public.quant_daily_features",
+    "existing_historical_features": "HISTORICAL_DESCRIPTIVE_ONLY",
+    "external_data": false,
+    "warehouse_writes": false,
+    "airflow_changes": false
+  },
+  "readiness_gates": [
+    {"gate": "source_rights", "requirement": "Independent, dataset/source/instrument and operation scoped authorization covering target derivation, training and evaluation; publication/export permission separately assessed.", "current_status": "UNVERIFIED"},
+    {"gate": "source_timing", "requirement": "Capture observation time, authenticated publication time, authenticated first available time, warehouse commit/ingestion time, revision identity, immutable source snapshot identity, and prediction cutoff separately for each source dependency.", "current_status": "UNVERIFIED"},
+    {"gate": "prospective_acceptance", "requirement": "Accept only observations first captured after preregistration and all freezes. Reject missing/conflicting clocks, availability after cutoff, late ingestion, untracked revisions, mixed snapshots, or unknown source identity.", "current_status": "NOT_STARTED"},
+    {"gate": "preregistration", "requirement": "Timestamp and hash hypotheses, target formula/horizon, feature set, metrics, baselines, exclusions, split policy, purge/embargo, stopping rule and decision rule before first eligible observation.", "current_status": "NOT_STARTED"},
+    {"gate": "feature_freeze", "requirement": "Freeze/hash feature definitions, source fields, transformations, code revision and dataset/instrument scope before evaluation observations.", "current_status": "NOT_STARTED"},
+    {"gate": "target_freeze", "requirement": "Freeze/hash target formula, horizon, realization and label maturity rule only after explicit target-use rights are established; do not construct labels before authorization.", "current_status": "BLOCKED_RIGHTS_AND_PIT"},
+    {"gate": "interval_seal", "requirement": "Define future cohort by observations strictly after freeze time; record cohort boundaries and target-horizon purge plus justified embargo. Do not assert a future interval exists before data do.", "current_status": "NOT_STARTED"},
+    {"gate": "access_logging", "requirement": "Append-only access log for data, labels, forecasts, scores, and every person/process; keep evaluation outcomes unavailable to selection until final scoring.", "current_status": "NOT_STARTED"},
+    {"gate": "model_freeze", "requirement": "Freeze/hash model family, hyperparameters, preprocessing and baseline before first forecast; learned preprocessing uses training observations only.", "current_status": "NOT_STARTED"},
+    {"gate": "final_evaluation", "requirement": "Score exactly the preregistered eligible mature cohort once, after all labels mature; record immutable source/feature/model/protocol hashes and obtain independent audit before interpretation or export.", "current_status": "NOT_STARTED"}
+  ],
+  "acceptance_rules": {
+    "future_only": true,
+    "backfill_into_cohort": false,
+    "replace_invalidated_observations": false,
+    "unknown_is_pass": false,
+    "evaluation_requires_all_gates": true,
+    "minimum_cohort_size": "Must be preregistered per protocol; not set here because no target protocol is authorized.",
+    "prospective_interval": "Hypothetical; dates assigned only after future observations exist and are sealed."
+  },
+  "current_decision": "PROSPECTIVE_RESEARCH_POSSIBLE_ONLY_AFTER_ALL_RIGHTS_AND_EVIDENCE_GATES_PASS; NOT CURRENTLY READY",
+  "limitations": [
+    "Protocol design grants no data rights and creates no empirical observations or targets.",
+    "Existing source snapshot 783:783: is identified by prior records but has no immutable warehouse export.",
+    "The XAUUSD H49 protocol remains source-rights blocked with zero forecasts and zero matured targets.",
+    "No historical holdout can be certified untouched from current exposure records."
+  ]
+}

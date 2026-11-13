@@ -1,0 +1,22 @@
+{
+  "phase": 76,
+  "status": "COMPLETED_WITH_LIMITATIONS",
+  "decision": "MIXED_OR_INCONCLUSIVE",
+  "feature_engineering_status": "NO_NEW_FEATURE_JUSTIFIED",
+  "predictive_validation_status": "NOT_PERFORMED; descriptive only",
+  "protocol": "hypothesis_registry.json",
+  "source_policy": "Only Phase75 authorized source artifacts used for findings; one separate read-only fingerprint check attempted and excluded because the live source differed. No warehouse mutation.",
+  "known_limitations": [
+    "Historical point-in-time availability is unverified.",
+    "Provider terms are not independently verified.",
+    "Underlying bars are daily OHLC and do not support microstructure claims."
+  ],
+  "actions_not_taken": [
+    "No predictive targets, model training, or scoring.",
+    "No feature registry changes.",
+    "No warehouse mutation or Airflow execution."
+  ],
+  "independent_audit_status": "PASS_WITH_LIMITATIONS",
+  "final_scope": "All registered 20-input rolling features in market and macro matrices; offset stride uses per-feature required_history.",
+  "independent_audit_path": "research/quant/phase76/independent_audit.json"
+}

@@ -1,0 +1,24 @@
+{
+  "claim_level": "NONE",
+  "development_only_feature_selection": true,
+  "development_selection": "Accepts only empirical single-feature runner outputs; revalidates operation/gate/protocol records, artifact and current runner-code hashes, canonical design, target bytes, and identical origins. Recomputes allowed metrics from hashed VALIDATION prediction rows and checks them against runner fold metrics; FINAL_TEST metrics are not used. Returns a labeled validation-only selection record with manifest hashes and artifact directories; the ablation planner reopens and revalidates those sources before accepting the selected subset.",
+  "empirical_ablation_performed": false,
+  "feature_importance_from_test_for_selection": false,
+  "groups": [
+    "market_only",
+    "macro_only",
+    "cot_only",
+    "crossasset_only",
+    "market_macro",
+    "market_cot",
+    "market_crossasset",
+    "full_library",
+    "development_selected"
+  ],
+  "matched_folds_required": true,
+  "matched_origins_and_targets": "Empirical arms write to per-arm non-overwriting artifact directories; runner manifest, prediction, and target hashes are verified, and identical target hashes plus row identities are required before comparison.",
+  "phase": 85,
+  "reason": "No empirical target/model operation is authorized by the current structured control.",
+  "software_ablation_contract_test": "tests/eda/test_phase85_ablation.py",
+  "status": "PLAN_DEFINED_EMPIRICAL_ABLATION_BLOCKED"
+}

@@ -1,0 +1,203 @@
+{
+  "phase": 83,
+  "agent": "A_MARKET_FEATURE_SCIENTIST",
+  "generated_at_utc": "2026-11-13T11:05:38.777343+00:00",
+  "source_snapshot_id": "787:787:",
+  "source_dataset": "public.market_prices",
+  "source_content_sha256": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936",
+  "source_rows": 12706,
+  "classification": "DESCRIPTIVE_FEATURE_ENGINEERING_ONLY; not PIT-verified; no target/model use",
+  "hypotheses": [
+    {
+      "hypothesis_id": "P83-MKT-H1",
+      "feature_id": "log_downside_upside_semivariance_ratio_20",
+      "hypothesis": "Asymmetric downside and upside return variation may describe risk shape beyond a one-sided downside semivolatility level.",
+      "formula": "log(sum(min(r_i,0)^2) / sum(max(r_i,0)^2)), i=t-19..t",
+      "required_history": "21 finite positive closes (20 returns)",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status",
+        "ohlc_valid"
+      ],
+      "distinct_from": [
+        "downside_semivolatility_20",
+        "realized_volatility_20"
+      ],
+      "screening": {
+        "max_abs_pearson_r": 0.8848404532023918,
+        "instrument": "DX-Y.NYB",
+        "existing_feature": "momentum_20",
+        "pearson_r": -0.8848404532023918,
+        "interpretation": "descriptive pairwise redundancy screen only"
+      },
+      "decision": "RETAIN_DESCRIPTIVE_CANDIDATE; assess within development folds only after empirical gates pass"
+    },
+    {
+      "hypothesis_id": "P83-MKT-H2",
+      "feature_id": "sign_transition_persistence_20",
+      "hypothesis": "The fraction of repeated return signs may capture short-run directional persistence that signed directional balance and linear return autocorrelation do not directly encode.",
+      "formula": "mean(1[sign(r_i)=sign(r_(i-1))]) over 20 adjacent transitions ending at t; transitions containing zero returns are missing",
+      "required_history": "22 finite positive closes (21 returns / 20 transitions)",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status",
+        "ohlc_valid"
+      ],
+      "distinct_from": [
+        "price_directional_balance_20",
+        "return_autocorrelation_1_60"
+      ],
+      "screening": {
+        "max_abs_pearson_r": 0.38430521766387166,
+        "instrument": "^GSPC",
+        "existing_feature": "return_autocorrelation_1_60",
+        "pearson_r": 0.38430521766387166,
+        "interpretation": "descriptive pairwise redundancy screen only"
+      },
+      "decision": "RETAIN_DESCRIPTIVE_CANDIDATE; assess within development folds only after empirical gates pass"
+    },
+    {
+      "hypothesis_id": "P83-MKT-H3",
+      "feature_id": "top2_absolute_return_share_20",
+      "hypothesis": "A concentration statistic for the two largest absolute returns may describe shock concentration beyond the level/tail metrics in existing close-return features.",
+      "formula": "sum(two largest |r_i|) / sum(|r_i|), i=t-19..t",
+      "required_history": "21 finite positive closes (20 returns)",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status",
+        "ohlc_valid"
+      ],
+      "distinct_from": [
+        "absolute_return_q95_60",
+        "return_excess_kurtosis_60"
+      ],
+      "screening": {
+        "max_abs_pearson_r": 0.4555185665748562,
+        "instrument": "^VIX",
+        "existing_feature": "return_excess_kurtosis_60",
+        "pearson_r": 0.4555185665748562,
+        "interpretation": "descriptive pairwise redundancy screen only"
+      },
+      "decision": "RETAIN_DESCRIPTIVE_CANDIDATE; assess within development folds only after empirical gates pass"
+    }
+  ],
+  "retained_candidates": [
+    "log_downside_upside_semivariance_ratio_20",
+    "sign_transition_persistence_20",
+    "top2_absolute_return_share_20"
+  ],
+  "rejected_candidates": [],
+  "matrix": {
+    "path": "market_candidate_matrix.csv",
+    "rows": 12706,
+    "sha256": "23ad541195e43db54ed1a4a383412312a563551c3e1e70399198bdfdad535c1e"
+  },
+  "per_symbol_descriptive_quality": {
+    "log_downside_upside_semivariance_ratio_20": {
+      "DX-Y.NYB": {
+        "finite_count": 2494,
+        "missing_count": 20
+      },
+      "XAGUSD": {
+        "finite_count": 2562,
+        "missing_count": 20
+      },
+      "XAUUSD": {
+        "finite_count": 2562,
+        "missing_count": 20
+      },
+      "^GSPC": {
+        "finite_count": 2493,
+        "missing_count": 20
+      },
+      "^VIX": {
+        "finite_count": 2495,
+        "missing_count": 20
+      }
+    },
+    "sign_transition_persistence_20": {
+      "DX-Y.NYB": {
+        "finite_count": 1973,
+        "missing_count": 541
+      },
+      "XAGUSD": {
+        "finite_count": 2561,
+        "missing_count": 21
+      },
+      "XAUUSD": {
+        "finite_count": 2561,
+        "missing_count": 21
+      },
+      "^GSPC": {
+        "finite_count": 2471,
+        "missing_count": 42
+      },
+      "^VIX": {
+        "finite_count": 2263,
+        "missing_count": 252
+      }
+    },
+    "top2_absolute_return_share_20": {
+      "DX-Y.NYB": {
+        "finite_count": 2494,
+        "missing_count": 20
+      },
+      "XAGUSD": {
+        "finite_count": 2562,
+        "missing_count": 20
+      },
+      "XAUUSD": {
+        "finite_count": 2562,
+        "missing_count": 20
+      },
+      "^GSPC": {
+        "finite_count": 2493,
+        "missing_count": 20
+      },
+      "^VIX": {
+        "finite_count": 2495,
+        "missing_count": 20
+      }
+    }
+  },
+  "max_abs_same_symbol_correlations": {
+    "log_downside_upside_semivariance_ratio_20": {
+      "max_abs_pearson_r": 0.8848404532023918,
+      "instrument": "DX-Y.NYB",
+      "existing_feature": "momentum_20",
+      "pearson_r": -0.8848404532023918,
+      "interpretation": "descriptive pairwise redundancy screen only"
+    },
+    "sign_transition_persistence_20": {
+      "max_abs_pearson_r": 0.38430521766387166,
+      "instrument": "^GSPC",
+      "existing_feature": "return_autocorrelation_1_60",
+      "pearson_r": 0.38430521766387166,
+      "interpretation": "descriptive pairwise redundancy screen only"
+    },
+    "top2_absolute_return_share_20": {
+      "max_abs_pearson_r": 0.4555185665748562,
+      "instrument": "^VIX",
+      "existing_feature": "return_excess_kurtosis_60",
+      "pearson_r": 0.4555185665748562,
+      "interpretation": "descriptive pairwise redundancy screen only"
+    }
+  },
+  "tests": {
+    "path": "research/quant/phase83/agents/market/test_feature_engineering.py",
+    "passed": 8,
+    "data_classification": "SYNTHETIC_SOFTWARE_FIXTURES_ONLY"
+  },
+  "limitations": [
+    "All source dates are observation labels, not verified bar-completion or first-availability clocks.",
+    "Pairwise correlations use historical full-cohort rows solely for descriptive redundancy screening and cannot inform predictive feature selection.",
+    "No targets, empirical models, or forecasting claims were produced."
+  ],
+  "output_manifest": "candidate_manifest.json"
+}

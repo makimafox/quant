@@ -1,0 +1,149 @@
+{
+  "phase": 83,
+  "snapshot_id": "787:787:",
+  "candidate_count": 9,
+  "hypothesis_budget": {
+    "market": 3,
+    "macro": 3,
+    "cot_cross_asset": 3,
+    "per_iteration_cap": 3,
+    "iterations_completed": 1,
+    "iterations_max": 3
+  },
+  "candidates": [
+    {
+      "feature_id": "log_downside_upside_semivariance_ratio_20",
+      "hypothesis_id": "P83-MKT-H1",
+      "family": "market",
+      "dataset_id": "public.market_prices",
+      "snapshot_id": "787:787:",
+      "formula": "log(sum(min(r_i,0)^2) / sum(max(r_i,0)^2)), i=t-19..t",
+      "required_history": 21,
+      "descriptive_output": "research/quant/phase83/agents/market/market_candidate_matrix.csv",
+      "predictive_eligible": false,
+      "director_decision": "DEFER_FOR_XAU_HIGH_REDUNDANCY",
+      "xauusd_max_abs_correlation_to_existing_features": 0.8519769955514217,
+      "availability": "current/past rows only; historical bar completion/availability unverified"
+    },
+    {
+      "feature_id": "sign_transition_persistence_20",
+      "hypothesis_id": "P83-MKT-H2",
+      "family": "market",
+      "dataset_id": "public.market_prices",
+      "snapshot_id": "787:787:",
+      "formula": "mean(1[sign(r_i)=sign(r_(i-1))]), over 20 adjacent transitions ending at t; zero-return transitions are missing",
+      "required_history": 22,
+      "descriptive_output": "research/quant/phase83/agents/market/market_candidate_matrix.csv",
+      "predictive_eligible": false,
+      "director_decision": "RETAIN_DESCRIPTIVE_CANDIDATE_PENDING_GATE",
+      "xauusd_max_abs_correlation_to_existing_features": 0.3320374097397431,
+      "availability": "current/past rows only; historical bar completion/availability unverified"
+    },
+    {
+      "feature_id": "top2_absolute_return_share_20",
+      "hypothesis_id": "P83-MKT-H3",
+      "family": "market",
+      "dataset_id": "public.market_prices",
+      "snapshot_id": "787:787:",
+      "formula": "sum(two largest |r_i|) / sum(|r_i|), i=t-19..t",
+      "required_history": 21,
+      "descriptive_output": "research/quant/phase83/agents/market/market_candidate_matrix.csv",
+      "predictive_eligible": false,
+      "director_decision": "RETAIN_DESCRIPTIVE_CANDIDATE_PENDING_GATE",
+      "xauusd_max_abs_correlation_to_existing_features": 0.37336197396207266,
+      "availability": "current/past rows only; historical bar completion/availability unverified"
+    },
+    {
+      "feature_id": "macro_cpi_yoy_12",
+      "hypothesis_id": "macro_cpi_yoy_12",
+      "family": "macro",
+      "dataset_id": "public.macro_indicators",
+      "snapshot_id": "787:787:",
+      "formula": "CPI_t / CPI_(t-12) - 1; require 13 consecutive finite monthly observations.",
+      "required_history": 13,
+      "descriptive_output": "research/quant/phase83/agents/macro/macro_candidate_matrix_787.csv",
+      "predictive_eligible": false,
+      "director_decision": "RETAIN_DESCRIPTIVE_ONLY_NO_RELEASE_CLOCK",
+      "availability": "Uses CPI observation dates only; no release or vintage timing is verified. Candidate is descriptive, not prediction-time eligible."
+    },
+    {
+      "feature_id": "macro_level_zscore_prior_60",
+      "hypothesis_id": "macro_level_zscore_prior_60",
+      "family": "macro",
+      "dataset_id": "public.macro_indicators",
+      "snapshot_id": "787:787:",
+      "formula": "(x_t - mean(x_(t-60:t-1))) / population_std(x_(t-60:t-1)); no value if prior scale is zero.",
+      "required_history": 61,
+      "descriptive_output": "research/quant/phase83/agents/macro/macro_candidate_matrix_787.csv",
+      "predictive_eligible": false,
+      "director_decision": "RETAIN_DESCRIPTIVE_ONLY_NO_RELEASE_CLOCK",
+      "availability": "The current observation label does not establish release/first availability. Trailing scale excludes the current observation."
+    },
+    {
+      "feature_id": "macro_real_yield_minus_fed_funds",
+      "hypothesis_id": "macro_real_yield_minus_fed_funds",
+      "family": "macro",
+      "dataset_id": "public.macro_indicators",
+      "snapshot_id": "787:787:",
+      "formula": "DFII10_t - DFF_t, only when both stored series contain a finite value on the same obs_date.",
+      "required_history": 1,
+      "descriptive_output": "research/quant/phase83/agents/macro/macro_candidate_matrix_787.csv",
+      "predictive_eligible": false,
+      "director_decision": "RETAIN_DESCRIPTIVE_ONLY_NO_RELEASE_CLOCK",
+      "availability": "Same observation date is not proof of synchronized publication or availability; this descriptive spread is not a canonical nominal-real breakeven spread."
+    },
+    {
+      "feature_id": "cot_commercial_net_share_change_4reports",
+      "hypothesis_id": "P83-COT-COMMERCIAL-PRESSURE-CHANGE",
+      "family": "cot",
+      "dataset_id": "public.cot_positioning",
+      "snapshot_id": "787:787:",
+      "formula": "((comm_long_t - comm_short_t)/OI_t) - ((comm_long_(t-4) - comm_short_(t-4))/OI_(t-4))",
+      "required_history": 5,
+      "descriptive_output": "research/quant/phase83/agents/cot_cross_asset/cot_candidates.csv",
+      "predictive_eligible": false,
+      "director_decision": "RETAIN_DESCRIPTIVE_ONLY_NO_AVAILABILITY_CLOCK",
+      "availability": "Current stored report row only; publication time is not verified. Descriptive-only, not a predictive input."
+    },
+    {
+      "feature_id": "cot_speculative_share_robust_z_prior52",
+      "hypothesis_id": "P83-COT-SPECULATIVE-EXTREME",
+      "family": "cot",
+      "dataset_id": "public.cot_positioning",
+      "snapshot_id": "787:787:",
+      "formula": "(share_t - median(share_(t-52:t-1))) / (1.4826 * MAD(share_(t-52:t-1)))",
+      "required_history": 53,
+      "descriptive_output": "research/quant/phase83/agents/cot_cross_asset/cot_candidates.csv",
+      "predictive_eligible": false,
+      "director_decision": "RETAIN_DESCRIPTIVE_ONLY_NO_AVAILABILITY_CLOCK",
+      "availability": "Current stored report row only; publication time is not verified. Descriptive-only, not a predictive input."
+    },
+    {
+      "feature_id": "xau_xag_return_correlation_60",
+      "hypothesis_id": "P83-GOLD-SILVER-CORRELATION-REGIME",
+      "family": "cross_asset",
+      "dataset_id": "public.market_prices",
+      "snapshot_id": "787:787:",
+      "formula": "corr(r_XAUUSD, r_XAGUSD) over trailing 60 exact common-date return observations, including current completed labeled return",
+      "required_history": 61,
+      "descriptive_output": "research/quant/phase83/agents/cot_cross_asset/gold_silver_correlation_regime.csv",
+      "predictive_eligible": false,
+      "director_decision": "RETAIN_DESCRIPTIVE_ONLY_NO_AVAILABILITY_CLOCK",
+      "availability": "Exact observation-date labels only; source clocks are not verified synchronized at decision time. Descriptive-only."
+    }
+  ],
+  "family_execution_disposition": {
+    "market": "descriptive candidate matrices built; predictive execution blocked by operation gate",
+    "macro": "descriptive features built; release/vintage cutoff unknown; not integrated",
+    "cot": "descriptive features built; report publication availability unknown; no market join",
+    "cross_asset": "same-source market date intersection features built; bar availability unknown"
+  },
+  "xau_specific_redundancy_decision": {
+    "feature_id": "log_downside_upside_semivariance_ratio_20",
+    "existing_feature": "momentum_20",
+    "pearson_r": -0.8519769955514217,
+    "n": 2562,
+    "decision": "defer from XAU tournament feature set; retain artifact for broader descriptive research due high absolute correlation."
+  },
+  "predictive_input_integration": "NOT_PERFORMED; no candidate currently meets both empirical operation eligibility and verified prediction cutoff."
+}

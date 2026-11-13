@@ -1,0 +1,97 @@
+{
+  "phase": 84,
+  "auditor": "independent_auditor",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "scope": "Independent review of frozen experimental/selection protocols, snapshot and feature alignment, authorization gate, output claims, and figure/reproducibility provenance. No empirical target or model work performed.",
+  "reviewed_at_utc": "2026-11-13",
+  "findings": [],
+  "evidence": {
+    "protocol": {
+      "status": "Frozen before any model outcomes; feature engineering and descriptive candidate screens precede protocol freeze.",
+      "target_contract": "y(t,h)=ln(close[t+h]/close[t]); h=1,5,20 native XAUUSD observations; price reconstructed as close[t]*exp(predicted_return).",
+      "primary_metric": "price_MAE",
+      "comparison_contract": "Four expanding chronological outer folds; horizon-aware purge/embargo and disjoint target interval checks; three nested chronological development folds; train-only transforms and selection; common eligible origins for comparable groups; exposed history never represented as untouched holdout.",
+      "fold_local_feature_support": "Usability/missingness/variation determined only from inner- or outer-training rows; all-missing or constant features unavailable for that fold; train-fit imputation for partial missingness; evaluation support cannot control inclusion; schema failure makes a group unavailable rather than changing origins.",
+      "multiplicity": "Model x horizon x feature-group rankings (including development-selected) are exploratory; no inferential p-values/significance claims. Holm family-wise adjustment is specified for later preregistered inferential claims across the full comparison family and any secondary family.",
+      "uncertainty": "Paired moving-block bootstrap, 2000 replicates, seed 84, block lengths 20/40/80; sample within each chronological fold, preserve paired outcomes and fixed fold weights, never cross/concatenate fold boundaries; unavailable shorter-fold sensitivities reported unavailable.",
+      "model_comparison": "Six configured adapters/families including baselines; XGBoost omitted because not allowlisted, LightGBM uses existing adapter; shared primary price_MAE and same-origin comparison rules."
+    },
+    "snapshot_and_sources": {
+      "snapshot_id": "787:787:",
+      "transaction": "REPEATABLE READ READ ONLY; transaction_read_only=on",
+      "all_five_relation_hashes_match_phase80": true,
+      "source_rows_persisted": false,
+      "relations": {
+        "public.cot_positioning": "315751a3db54bb5f4e0dca31d661cdf6ed9e87bc34a15f4436d0b588edd6fad5",
+        "public.macro_indicators": "4e93ddb89fb862ef61cf218ab98c39b8ab744c879e94e2d24e066e5d5484a4f9",
+        "public.market_prices": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936",
+        "public.quant_daily_features": "eee407091452311e62d5f35fc5ec6643e5723a303f58df395c180a83c7490a28",
+        "public.view_gold_eda_daily": "8cfe670780df301e003f009742d392d76c1175abe0d9caf16bd5996ab86520c9"
+      },
+      "snapshot_consistency": "Both 2,582-origin aligned matrices bind to snapshot 787:787: and use the same sorted unique XAUUSD date origins. No target/label/forward outcome columns; all features marked predictive_eligible=false.",
+      "feature_columns": {
+        "total": 129,
+        "market": 85,
+        "macro": 25,
+        "cot": 12,
+        "cross_asset": 7
+      },
+      "matrix_hashes": {
+        "research/quant/phase84/feature_matrices/xauusd_features_primary_assumption.csv": "6459eeece95eace395353f113cae09d40d5d6ae2a901a231dbe901532a78ba3c",
+        "research/quant/phase84/feature_matrices/xauusd_features_sensitivity_lag_plus.csv": "178ed0ac024b3e7b5315891116cb9311b5926e6dac636c42290dc604c5052c6f"
+      },
+      "source_hash_bindings": "All four family matrix hashes and timing_assumptions.json hash match feature_matrix_alignment_diagnostics.json. Three reused Phase83 macro transforms bind to the same snapshot and macro relation SHA-256; the manifest documents no prior prediction/label matrix reuse."
+    },
+    "temporal_alignment": {
+      "alignment": "Backward as-of joins; no future rows enter earlier XAU origins.",
+      "primary_lags_calendar_days": {
+        "other_market_and_cross_asset": 1,
+        "daily_macro": 1,
+        "CPIAUCSL": 45,
+        "COT": 6
+      },
+      "sensitivity_lags_calendar_days": {
+        "other_market_and_cross_asset": 2,
+        "daily_macro": 2,
+        "CPIAUCSL": 60,
+        "COT": 8
+      },
+      "interpretation": "Explicit assumption scenarios only, not reconstructed PIT. XAU current-bar features assume a completed bar by task convention; historical completion/first availability is unverified. Macro release/vintage, COT per-row publication/holiday, and cross-market synchronization clocks are absent.",
+      "coverage_policy": "Both scenarios retained, with no outcome-based lag choice. All-feature complete rows are zero; the 0-support DFF shock-scale and constant COT consistency feature remain registered. Their support/variation decisions are fold-local, not full-cohort model selection.",
+      "official_schedule_check": "CFTC pages support the general Tuesday-position/usually-Friday release schedule and holiday delays; BLS provides scheduled CPI release dates. These schedules do not verify historical row-level publication availability.",
+      "official_sources": [
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+        "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+        "https://www.bls.gov/schedule/news_release/cpi.htm"
+      ]
+    },
+    "authorization_and_execution": {
+      "existing_gate": "INELIGIBLE; operation/target authorization UNKNOWN and exposed interval gate FAIL",
+      "authorization_reconciliation": "Broader EDA_MISSION owner statement is acknowledged but structured authorization permits descriptive/feature engineering/reproducibility only; the existing runner gate was not changed or bypassed.",
+      "dry_run": "All horizons 1, 5, 20 blocked before supplier call, target construction, model fit, prediction, or scoring.",
+      "empirical_targets_or_models": false,
+      "empirical_scores_or_synthetic_tournament_scores": false,
+      "ablation_importance_selection_or_error_analysis": false,
+      "prediction_parquet": "NOT_MATERIALIZED_BY_DESIGN; no empty file created.",
+      "winner": null
+    },
+    "verification": {
+      "reported_feature_software_checks": "15 total (market 5, macro 5, COT/cross-asset 5); isolated software fixtures only.",
+      "root_reproducibility_manifest": {
+        "entries": 67,
+        "missing_paths": 0,
+        "independently_checked_hash_or_byte_mismatches": 0
+      },
+      "figure": "Descriptive-only v3 feature support/redundancy; source/input hashes and PNG/SVG/PDF output hashes and byte counts verified; PNG 300 DPI; rotated/shortened heatmap labels are readable; v2 is explicitly marked superseded for label readability with its export hashes retained; no predictive figure.",
+      "claimed_unsupported_results": "No winner, forecast, performance, metric, uncertainty, feature contribution, or predictive claim is reported."
+    }
+  },
+  "limitations": [
+    "The current operation gate blocks empirical target generation and model execution. No forecast tournament result or model-overfit estimate exists.",
+    "Calendar-day lag scenarios and published release schedules do not establish historical row-level point-in-time availability or vintage correctness.",
+    "Historical candidate intervals are exposed, and no unexposed final holdout is certified.",
+    "The reported zero complete rows across all 129 features is a descriptive coverage fact; future training support and imputation must obey the frozen fold-local policy.",
+    "Feature formulas and 15 reported software checks verify transformations only, not predictive value."
+  ],
+  "audit_artifact_exclusion": "Both independent audit outputs are excluded from reproducibility_manifest.json to avoid circular hashes."
+}

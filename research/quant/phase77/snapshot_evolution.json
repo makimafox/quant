@@ -1,0 +1,405 @@
+{
+  "phase": 77,
+  "generated_at_utc": "2026-11-13T07:59:50.816979+00:00",
+  "status": "VERIFIED_WITH_AGGREGATE_COVERAGE_AND_FINGERPRINT_LIMITATION",
+  "comparison_granularity": "SOURCE_AGGREGATE",
+  "frozen_snapshot": {
+    "snapshot_id": "783:783:",
+    "manifest_path": "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+    "manifest_sha256": "7f647a81d8dca87cae064f23c7527fe3a529764daaae22874c23622c166b0655",
+    "market_source": {
+      "dataset": "public.market_prices",
+      "row_count": 12706,
+      "instrument_count": 5,
+      "source_fingerprint": "2c542148781c1166988611a8ec85858ca7fe6910048c1c5c0afddca16680efc9",
+      "source_snapshot_id": "783:783:"
+    },
+    "frozen_matrix_contains_raw_ohlc": false,
+    "retained_raw_source_rows": false
+  },
+  "prior_live_comparison": {
+    "evidence_path": "research/quant/phase76/current_source_fingerprint_check.json",
+    "evidence_sha256": "bf406a34f04361375dd696d0469c33dd3e70f09d066e294e0c804fc734139130",
+    "read_only": true,
+    "snapshot_id": "787:787:",
+    "market_source_fingerprint": "fa84bb9e1c77d22d0e0048f1cfc9e9c126df25f5e2e44c3a385a81186851089c",
+    "rows_read": 12706,
+    "frozen_source_fingerprint": "2c542148781c1166988611a8ec85858ca7fe6910048c1c5c0afddca16680efc9",
+    "fingerprints_match": false,
+    "rows_retained_or_used": false,
+    "result": "Different source fingerprint; rows were discarded and are unavailable for comparison."
+  },
+  "difference_accounting": {
+    "added_rows": "NO_NET_AGGREGATE_INCREASE; exact added row identity/count unverified",
+    "modified_rows": "UNVERIFIABLE; fingerprints differ but no frozen OHLC rows retained",
+    "removed_rows": "NO_NET_AGGREGATE_DECREASE; exact removed row identity/count unverified",
+    "source_level_aggregate_differences": "Row counts and date bounds equal for all five instruments (using frozen feature-matrix observation index as coverage proxy); fingerprints differ.",
+    "granularity": "SOURCE_AGGREGATE"
+  },
+  "interpretation": "Phase75 frozen source snapshot 783:783: and Phase77 current cohort 787:787: have equal instrument row counts/date bounds and equal total rows, but different full-source fingerprints. This supports a change in source content at some level; it does not identify additions, corrections, or removals at row level. Phase75 findings remain confined to the frozen snapshot; Phase77 raw analyses use only the separate current cohort.",
+  "current_phase77_snapshot": "Verified read-only repeatable-read snapshot 787:787:; same ID and fingerprint as Phase76 prior check.",
+  "phase76_integrity": {
+    "phase76_manifest_path": "research/quant/phase76/reproducibility_manifest.json",
+    "phase76_manifest_sha256": "fa0b8050cd84670c1444444f5b25321fe61efb82c8134363b7236fed69e64c6e",
+    "recorded_phase76_files_verified": 16,
+    "recorded_phase76_files_total": 16,
+    "recorded_phase75_inputs_verified": 16,
+    "recorded_phase75_inputs_total": 16,
+    "phase76_file_checks": [
+      {
+        "path": "research/quant/phase76/hypothesis_registry.json",
+        "expected_sha256": "54c91357aed96490a19ddcbb50eaa674cc8ab7dbd2aa97273b041e3ca728d603",
+        "actual_sha256": "54c91357aed96490a19ddcbb50eaa674cc8ab7dbd2aa97273b041e3ca728d603",
+        "match": true
+      },
+      {
+        "path": "research/quant/phase76/overlap_analysis.json",
+        "expected_sha256": "3b4a5314f22cd584c4bfaf3891a8a77b1dc3f36a2c3230dc196c0e32481db98f",
+        "actual_sha256": "3b4a5314f22cd584c4bfaf3891a8a77b1dc3f36a2c3230dc196c0e32481db98f",
+        "match": true
+      },
+      {
+        "path": "research/quant/phase76/feature_innovation.json",
+        "expected_sha256": "b0d0fe8cd4750acab84b50648d4b27a8d36f76a8ca8777a4676e49496b33ad82",
+        "actual_sha256": "b0d0fe8cd4750acab84b50648d4b27a8d36f76a8ca8777a4676e49496b33ad82",
+        "match": true
+      },
+      {
+        "path": "research/quant/phase76/dependence_validation.json",
+        "expected_sha256": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a",
+        "actual_sha256": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a",
+        "match": true
+      },
+      {
+        "path": "research/quant/phase76/current_source_fingerprint_check.json",
+        "expected_sha256": "bf406a34f04361375dd696d0469c33dd3e70f09d066e294e0c804fc734139130",
+        "actual_sha256": "bf406a34f04361375dd696d0469c33dd3e70f09d066e294e0c804fc734139130",
+        "match": true
+      },
+      {
+        "path": "research/quant/phase76/check_current_source_fingerprint.py",
+        "expected_sha256": "5d16a8bfcb91d368da4a98b8bcb3d2527631045fce68f79fc871363d683893f0",
+        "actual_sha256": "5d16a8bfcb91d368da4a98b8bcb3d2527631045fce68f79fc871363d683893f0",
+        "match": true
+      },
+      {
+        "path": "research/quant/phase76/worker_overlap.py",
+        "expected_sha256": "6680438d826b8e66885a78b5f4f43501688a395f38b17b0c9b039ef325d3ee7b",
+        "actual_sha256": "6680438d826b8e66885a78b5f4f43501688a395f38b17b0c9b039ef325d3ee7b",
+        "match": true
+      },
+      {
+        "path": "research/quant/phase76/worker_innovation.py",
+        "expected_sha256": "d200f6ee9c6ff9ffa81df55f8a7e7e5b02045a9ec13e3975e3dae8fad2c528e2",
+        "actual_sha256": "d200f6ee9c6ff9ffa81df55f8a7e7e5b02045a9ec13e3975e3dae8fad2c528e2",
+        "match": true
+      },
+      {
+        "path": "research/quant/phase76/worker_dependence.py",
+        "expected_sha256": "4fede09715d9d09de458f5904c79cc7dce3c7ac55fcceceadb86905ab8ce9ff2",
+        "actual_sha256": "4fede09715d9d09de458f5904c79cc7dce3c7ac55fcceceadb86905ab8ce9ff2",
+        "match": true
+      },
+      {
+        "path": "research/quant/phase76/generate_figures.py",
+        "expected_sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e",
+        "actual_sha256": "362642fda42eb55639800f8ed7c09c427f4acff1e3c04611843ef77856c89f3e",
+        "match": true
+      },
+      {
+        "path": "src/quant/eda/features/temporal_diagnostics.py",
+        "expected_sha256": "2f5132de6f132e7a0724f5d5dc0a308aa405171da2dffb3958469d0207fdfdc5",
+        "actual_sha256": "2f5132de6f132e7a0724f5d5dc0a308aa405171da2dffb3958469d0207fdfdc5",
+        "match": true
+      },
+      {
+        "path": "tests/eda/test_temporal_diagnostics.py",
+        "expected_sha256": "e987fe1f40e8140abca676e981247da50d334f9c6ef3c5656b74d3dd734a5d88",
+        "actual_sha256": "e987fe1f40e8140abca676e981247da50d334f9c6ef3c5656b74d3dd734a5d88",
+        "match": true
+      },
+      {
+        "path": "docs/CODEX_QUANT_PHASE76_OVERLAP_BIAS_AND_INNOVATION.md",
+        "expected_sha256": "3a78b3576f3d345ca69ed91271033e3c9115e6b2b6796e716028ef169baade50",
+        "actual_sha256": "3a78b3576f3d345ca69ed91271033e3c9115e6b2b6796e716028ef169baade50",
+        "match": true
+      },
+      {
+        "path": "reports/figures/phase76/figure_manifest.json",
+        "expected_sha256": "1b72bfad816012579ed089abfd2166c0fbc8ce9121bc4a3f4c2c054259130021",
+        "actual_sha256": "1b72bfad816012579ed089abfd2166c0fbc8ce9121bc4a3f4c2c054259130021",
+        "match": true
+      },
+      {
+        "path": "research/quant/phase76/research_decisions.json",
+        "expected_sha256": "fbf1e022835bbb4b0684c088e558d493e23706e3271f425a82eaa6a29c2e4e24",
+        "actual_sha256": "fbf1e022835bbb4b0684c088e558d493e23706e3271f425a82eaa6a29c2e4e24",
+        "match": true
+      },
+      {
+        "path": "research/quant/phase76/independent_audit_initial.json",
+        "expected_sha256": "77d74fa1ccd58897ef1966ba2fe8669836e1e8779b32957e3073342c7503780e",
+        "actual_sha256": "77d74fa1ccd58897ef1966ba2fe8669836e1e8779b32957e3073342c7503780e",
+        "match": true
+      }
+    ],
+    "phase75_input_checks": [
+      {
+        "path": "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "expected_sha256": "7f647a81d8dca87cae064f23c7527fe3a529764daaae22874c23622c166b0655",
+        "actual_sha256": "7f647a81d8dca87cae064f23c7527fe3a529764daaae22874c23622c166b0655",
+        "match": true
+      },
+      {
+        "path": "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "expected_sha256": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "actual_sha256": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "match": true
+      },
+      {
+        "path": "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "expected_sha256": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "actual_sha256": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "match": true
+      },
+      {
+        "path": "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "expected_sha256": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "actual_sha256": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "match": true
+      },
+      {
+        "path": "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json",
+        "expected_sha256": "4fb69d114ccdceea5fb8b92f5a4526ec40e444d3eaa8df921cdbc3a14ac04076",
+        "actual_sha256": "4fb69d114ccdceea5fb8b92f5a4526ec40e444d3eaa8df921cdbc3a14ac04076",
+        "match": true
+      },
+      {
+        "path": "research/features/matrices/2026-11-13_snapshot_783/statistical_diagnostics.json",
+        "expected_sha256": "c76e2a4a2c79150081a1c3caaa82b66b57ebbad2e87be8478bf5366b030f29a5",
+        "actual_sha256": "c76e2a4a2c79150081a1c3caaa82b66b57ebbad2e87be8478bf5366b030f29a5",
+        "match": true
+      },
+      {
+        "path": "research/features/data_use_authorization.json",
+        "expected_sha256": "25b445a9bdfc6057c6aeb0fa009bf0f0b5dc8f8a428aabf53c1459c46bc2b96e",
+        "actual_sha256": "25b445a9bdfc6057c6aeb0fa009bf0f0b5dc8f8a428aabf53c1459c46bc2b96e",
+        "match": true
+      },
+      {
+        "path": "research/features/quality/redundancy_analysis.json",
+        "expected_sha256": "5b11ea84b35ba3151e61a0e401de97a713785fc744e435f30beccc1c5ffc6dc3",
+        "actual_sha256": "5b11ea84b35ba3151e61a0e401de97a713785fc744e435f30beccc1c5ffc6dc3",
+        "match": true
+      },
+      {
+        "path": "research/features/quality/robustness_analysis.json",
+        "expected_sha256": "ccf1d2b08e25c1a57093400f39479e671a87bd0fcdc131535e4d05918e9d5f3d",
+        "actual_sha256": "ccf1d2b08e25c1a57093400f39479e671a87bd0fcdc131535e4d05918e9d5f3d",
+        "match": true
+      },
+      {
+        "path": "research/features/quality/temporal_stability.json",
+        "expected_sha256": "2a0941766cf33c918278f40063b1e6517ed31c066a977cb50ce44b1b1d45773c",
+        "actual_sha256": "2a0941766cf33c918278f40063b1e6517ed31c066a977cb50ce44b1b1d45773c",
+        "match": true
+      },
+      {
+        "path": "research/eligibility/phase73/rights_target_eligibility.json",
+        "expected_sha256": "bf4ab283cae975e99fc66f1b67f03a4c8487830b48d8be2b4767436e867128ae",
+        "actual_sha256": "bf4ab283cae975e99fc66f1b67f03a4c8487830b48d8be2b4767436e867128ae",
+        "match": true
+      },
+      {
+        "path": "research/eligibility/phase73/dataset_eligibility_matrix.json",
+        "expected_sha256": "935e45d553d2da81a1961c43c753f8ba75300cfcc7679cfc7a872d53a48afbff",
+        "actual_sha256": "935e45d553d2da81a1961c43c753f8ba75300cfcc7679cfc7a872d53a48afbff",
+        "match": true
+      },
+      {
+        "path": "research/eligibility/phase73/evaluation_integrity.json",
+        "expected_sha256": "4800ba676e5edd7c30759ea92bf9f15a4ea7a83f997a8923ab0aaea4b081df6c",
+        "actual_sha256": "4800ba676e5edd7c30759ea92bf9f15a4ea7a83f997a8923ab0aaea4b081df6c",
+        "match": true
+      },
+      {
+        "path": "research/benchmarks/phase72/eligibility_results.json",
+        "expected_sha256": "4724f9b44e276b5eff2429f942d07425650c81dfa57e0f6accba4d461c0bb1be",
+        "actual_sha256": "4724f9b44e276b5eff2429f942d07425650c81dfa57e0f6accba4d461c0bb1be",
+        "match": true
+      },
+      {
+        "path": "research/governance/phase74/source_rights_matrix.json",
+        "expected_sha256": "20c2a290efc1eff27c326d1671cf3f68db6801405137f4cb55931167d214eb57",
+        "actual_sha256": "20c2a290efc1eff27c326d1671cf3f68db6801405137f4cb55931167d214eb57",
+        "match": true
+      },
+      {
+        "path": "research/experiments/experiment_registry.json",
+        "expected_sha256": "749aabef1d768093f27067aca4158e0521551bbe9ed3f6ce0c6139e9da0cbf30",
+        "actual_sha256": "749aabef1d768093f27067aca4158e0521551bbe9ed3f6ce0c6139e9da0cbf30",
+        "match": true
+      }
+    ]
+  },
+  "limitations": [
+    "Frozen feature-matrix observation timestamps are a coverage proxy, not retained raw source rows.",
+    "No exact row-level comparison can be made because frozen raw OHLC and Phase76 live rows were not retained.",
+    "Fingerprint mismatch does not classify changed rows as additions, modifications, or removals.",
+    "Provider terms and historical point-in-time availability remain unverified."
+  ],
+  "phase75_feature_matrix_coverage_proxy": {
+    "evidence_path": "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+    "evidence_sha256": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+    "coverage_by_instrument": {
+      "DX-Y.NYB": {
+        "row_count": 2514,
+        "first_timestamp": "2016-11-07",
+        "last_timestamp": "2026-11-05"
+      },
+      "XAGUSD": {
+        "row_count": 2582,
+        "first_timestamp": "2016-11-06",
+        "last_timestamp": "2026-11-05"
+      },
+      "XAUUSD": {
+        "row_count": 2582,
+        "first_timestamp": "2016-11-06",
+        "last_timestamp": "2026-11-05"
+      },
+      "^GSPC": {
+        "row_count": 2513,
+        "first_timestamp": "2016-11-07",
+        "last_timestamp": "2026-11-05"
+      },
+      "^VIX": {
+        "row_count": 2515,
+        "first_timestamp": "2016-11-07",
+        "last_timestamp": "2026-11-05"
+      }
+    },
+    "qualification": "Observation index from frozen feature matrix; no OHLC values. Serves only as a row-count/date-coverage proxy for source coverage."
+  },
+  "phase77_current_cohort": {
+    "snapshot_id": "787:787:",
+    "snapshot_started_at_utc": "2026-11-13T07:59:50.638518+00:00",
+    "database": "quant_warehouse",
+    "dataset": "public.market_prices",
+    "row_count": 12706,
+    "instrument_count": 5,
+    "coverage_by_instrument": {
+      "DX-Y.NYB": {
+        "row_count": 2514,
+        "first_trade_date": "2016-11-07",
+        "last_trade_date": "2026-11-05"
+      },
+      "XAGUSD": {
+        "row_count": 2582,
+        "first_trade_date": "2016-11-06",
+        "last_trade_date": "2026-11-05"
+      },
+      "XAUUSD": {
+        "row_count": 2582,
+        "first_trade_date": "2016-11-06",
+        "last_trade_date": "2026-11-05"
+      },
+      "^GSPC": {
+        "row_count": 2513,
+        "first_trade_date": "2016-11-07",
+        "last_trade_date": "2026-11-05"
+      },
+      "^VIX": {
+        "row_count": 2515,
+        "first_trade_date": "2016-11-07",
+        "last_trade_date": "2026-11-05"
+      }
+    },
+    "source_fingerprint": "fa84bb9e1c77d22d0e0048f1cfc9e9c126df25f5e2e44c3a385a81186851089c",
+    "cohort_manifest_path": "research/quant/phase77/raw_cohort_manifest.json",
+    "cohort_rows_persisted": false,
+    "transaction_read_only": true
+  },
+  "aggregate_coverage_comparison": {
+    "per_instrument": {
+      "DX-Y.NYB": {
+        "phase75_feature_matrix_observation_index": {
+          "row_count": 2514,
+          "first_timestamp": "2016-11-07",
+          "last_timestamp": "2026-11-05"
+        },
+        "phase77_raw_cohort": {
+          "row_count": 2514,
+          "first_trade_date": "2016-11-07",
+          "last_trade_date": "2026-11-05"
+        },
+        "row_count_equal": true,
+        "date_bounds_equal": true,
+        "interpretation": "Aggregate coverage agrees; exact raw row equality is unverified."
+      },
+      "XAGUSD": {
+        "phase75_feature_matrix_observation_index": {
+          "row_count": 2582,
+          "first_timestamp": "2016-11-06",
+          "last_timestamp": "2026-11-05"
+        },
+        "phase77_raw_cohort": {
+          "row_count": 2582,
+          "first_trade_date": "2016-11-06",
+          "last_trade_date": "2026-11-05"
+        },
+        "row_count_equal": true,
+        "date_bounds_equal": true,
+        "interpretation": "Aggregate coverage agrees; exact raw row equality is unverified."
+      },
+      "XAUUSD": {
+        "phase75_feature_matrix_observation_index": {
+          "row_count": 2582,
+          "first_timestamp": "2016-11-06",
+          "last_timestamp": "2026-11-05"
+        },
+        "phase77_raw_cohort": {
+          "row_count": 2582,
+          "first_trade_date": "2016-11-06",
+          "last_trade_date": "2026-11-05"
+        },
+        "row_count_equal": true,
+        "date_bounds_equal": true,
+        "interpretation": "Aggregate coverage agrees; exact raw row equality is unverified."
+      },
+      "^GSPC": {
+        "phase75_feature_matrix_observation_index": {
+          "row_count": 2513,
+          "first_timestamp": "2016-11-07",
+          "last_timestamp": "2026-11-05"
+        },
+        "phase77_raw_cohort": {
+          "row_count": 2513,
+          "first_trade_date": "2016-11-07",
+          "last_trade_date": "2026-11-05"
+        },
+        "row_count_equal": true,
+        "date_bounds_equal": true,
+        "interpretation": "Aggregate coverage agrees; exact raw row equality is unverified."
+      },
+      "^VIX": {
+        "phase75_feature_matrix_observation_index": {
+          "row_count": 2515,
+          "first_timestamp": "2016-11-07",
+          "last_timestamp": "2026-11-05"
+        },
+        "phase77_raw_cohort": {
+          "row_count": 2515,
+          "first_trade_date": "2016-11-07",
+          "last_trade_date": "2026-11-05"
+        },
+        "row_count_equal": true,
+        "date_bounds_equal": true,
+        "interpretation": "Aggregate coverage agrees; exact raw row equality is unverified."
+      }
+    },
+    "overall_row_count_equal": true,
+    "instrument_count_equal": true,
+    "source_fingerprints_equal": false,
+    "result": "All five instrument row counts and date bounds agree between the frozen matrix observation index and Phase77 cohort aggregate. Full source fingerprints differ. This does not prove row-level equality; corrections or value changes may exist."
+  }
+}

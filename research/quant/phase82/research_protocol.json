@@ -1,0 +1,134 @@
+{
+  "phase": 82,
+  "schema_version": 1,
+  "protocol_id": "xauusd_forward_log_return_price_forecast_v1",
+  "task": "XAUUSD price forecasting",
+  "status": "FROZEN_PROTOCOL_ONLY_EMPIRICAL_EXECUTION_BLOCKED",
+  "source_snapshot_id": "787:787:",
+  "source_snapshot_manifest": "research/quant/phase80/snapshot_manifest.json",
+  "snapshot_policy": {
+    "warehouse_inventory_and_market_candidate_source": "787:787:",
+    "COT_and_cross_asset_candidate_source": "787:787:",
+    "macro_candidate_matrix_source": "783:783:",
+    "integration": "No cross-snapshot merge. Macro candidate features remain separate and are not included in an integrated model matrix.",
+    "older_snapshot_note": "Feature matrix snapshot 783:783: is retained as an independently identified descriptive candidate source; it is never silently pooled with 787:787:."
+  },
+  "instrument_id": "XAUUSD",
+  "decision_time": "After the native XAUUSD bar at t is complete; prediction origin is that completed close. Actual bar completion/availability timestamps are unverified, so this protocol is not PIT-valid until source timing evidence passes.",
+  "target": {
+    "definition": "y_(t,h) = ln(C_(t+h) / C_t)",
+    "horizons_native_observations": [
+      1,
+      5,
+      20
+    ],
+    "price_reconstruction": "P_hat_(t+h) = C_t * exp(y_hat_(t,h))",
+    "requirements": "finite strictly positive native closes in verified within-instrument row order; target interval is (t,t+h]; label available only after close t+h; do not construct empirical labels unless target-construction eligibility passes."
+  },
+  "feature_cutoff": "Every feature must be observable and available no later than the completed-bar decision cutoff. Observation date is not availability time. Macro and COT are excluded from predictive integration until release/publication timing is verified; cross-asset features require same cutoff verification.",
+  "features": {
+    "market": "Causal transforms from completed XAUUSD OHLCV, using current/past bars only; up to three hypotheses per worker iteration.",
+    "macro": "Candidate research only; lags based on observation dates are not sufficient to establish availability.",
+    "cot_cross_asset": "Candidate research only; no same-date joins without verified publication/availability.",
+    "selection": "Feature IDs and subsets frozen within development folds; no evaluation fold selection."
+  },
+  "models": [
+    {
+      "family": "random_walk",
+      "adapter": "last_close_price",
+      "forecast": "C_hat_(t+h)=C_t"
+    },
+    {
+      "family": "training_mean",
+      "adapter": "training_mean_forward_log_return",
+      "forecast": "C_t * exp(mean_train(y_h))"
+    },
+    {
+      "family": "linear_regularized",
+      "adapters": [
+        "ridge",
+        "elastic_net"
+      ],
+      "hyperparameters": "fixed before evaluation; no tuning on final holdout"
+    },
+    {
+      "family": "random_forest",
+      "hyperparameters": "fixed before evaluation"
+    },
+    {
+      "family": "boosted_tree",
+      "adapters": [
+        "LightGBM LGBMRegressor 4.7.0"
+      ],
+      "hyperparameters": {
+        "n_estimators": 200,
+        "max_depth": 3,
+        "learning_rate": 0.03,
+        "num_leaves": 7,
+        "min_child_samples": 20,
+        "reg_lambda": 10.0,
+        "n_jobs": 1,
+        "random_state": 0
+      },
+      "selection_note": "Selected because LightGBM 4.7.0 distribution metadata is installed. XGBoost 3.3.0 imports but lacks distribution metadata and is not selected. No package installation or fitting."
+    }
+  ],
+  "evaluation": {
+    "method": "expanding rolling-origin chronological folds",
+    "splits": 4,
+    "minimum_training_rows": 100,
+    "evaluation_rows_per_fold": 100,
+    "purge": "h native observations between train and test labels to prevent overlap",
+    "embargo": "h additional native observations unless label-availability clocks prove a stricter safe gap",
+    "preprocessing": "fit imputation, scaling and feature selection on training fold only",
+    "final_holdout": "none unless independently verified unexposed"
+  },
+  "metrics": {
+    "primary": [
+      "price_MAE",
+      "price_RMSE",
+      "return_MAE",
+      "return_RMSE"
+    ],
+    "secondary": [
+      "directional_accuracy",
+      "baseline_relative_improvement",
+      "forecast_bias",
+      "fold_stability"
+    ],
+    "comparison": "identical eligible origins across model/family runs; do not rank by training scores."
+  },
+  "ablation": [
+    "baseline_no_engineered_features",
+    "market_only",
+    "market_macro",
+    "market_cot",
+    "market_cross_asset",
+    "all_eligible",
+    "selected_subsets"
+  ],
+  "selection_policy": "Only eligible, cutoff-valid features; selection and tuning confined to development folds. Predictive ablation is not causal attribution.",
+  "uncertainty": "Paired moving-block bootstrap of chronological out-of-sample loss differences; preregister block-length sensitivity and seed after eligible evaluation set is known.",
+  "eligibility": {
+    "gate_interface": "quant.eda.features.benchmark.eligibility.evaluate_eligibility(operation=\"model_execution\")",
+    "current_status": "INELIGIBLE",
+    "evidence": "research/quant/phase79/execution_results.json and research/quant/phase78/dataset_eligibility.json",
+    "required": "all applicable Phase 74 G1-G7 PASS; unknown is not pass"
+  },
+  "execution_policy": "No target construction, model fitting, scoring, or empirical claims while ineligible. Synthetic fixtures may verify software only and cannot populate the model leaderboard.",
+  "iteration_budget": {
+    "max_iterations": 3,
+    "max_hypotheses_per_feature_worker_per_iteration": 3,
+    "max_model_families": 5,
+    "horizons": [
+      1,
+      5,
+      20
+    ]
+  },
+  "scientific_limitations": [
+    "No empirical model results until gates pass.",
+    "No PIT claim while market bar close/availability and mixed-frequency publication clocks are unverified.",
+    "No causal interpretation from ablation."
+  ]
+}

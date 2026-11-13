@@ -1,0 +1,67 @@
+{
+  "updated_at_utc": "2026-11-12T14:51:59Z",
+  "phase": 63,
+  "active_research_status": "TIER_1_ENGINEERING_COMPLETE; TIER_2_3_NOT_ESTABLISHED",
+  "dependencies": [
+    {
+      "id": "warehouse_post_policy_verification",
+      "track": "warehouse_readiness",
+      "status": "WAITING_FOR_NEXT_NORMAL_RUN",
+      "blocking_condition": "The 2026-11-11 run loaded fresher raw and cleaned source files but failed at load_warehouse on the XAGUSD 2026-11-05 volume-only conflict. The current host/scheduler loader and DAG hashes match; the next normal run is 2026-11-12T23:00:00Z.",
+      "responsible_actor_or_system": "Airflow scheduled quant_data_pipeline; repository owner if the scheduled run fails",
+      "verification_method": "Read the scheduled run/task states and task logs; inspect the mounted revision audit; run the existing read-only freshness CLI; compare its warehouse_inventory.json with the saved Phase63 pre-run baseline.",
+      "independent_work": "Read-only pre-run baseline and symbol/date key reconciliation are saved. No DAG trigger was made.",
+      "resume_condition": "The scheduled run reaches a terminal state. If load_warehouse succeeds, verify per-symbol date/count/hash deltas and downstream task outcomes; if it fails, inspect the exact task log and revision audit event before further changes."
+    },
+    {
+      "id": "h49_source_use_attestation",
+      "track": "authorization",
+      "status": "BLOCKED_BY_SOURCE_SPECIFIC_REVIEW_EVIDENCE",
+      "blocking_condition": "H49 runtime requires a scope-matched manifest and reviewed evidence file. The manifest and Airflow-mounted copy are absent. EDA_MISSION.md contains an earlier broad owner-provided warehouse authorization, but it is not vendor-verification and does not match the current H49 hash-bound review contract.",
+      "responsible_actor_or_system": "Project owner and designated human reviewer",
+      "verification_method": "Inspect the written authorization artifact and manifest; verify source=tradingview, instrument=XAUUSD, both ML training/testing uses, AUTHORIZED/APPROVED, reviewer, timezone-aware review time, exact protocol ID/hash, and evidence bytes matching both hash fields; confirm an identical operational copy is present for Airflow.",
+      "independent_work": "Read-only authorization policy and repository audit completed; no other source-specific predictive ML grant was found in repository records.",
+      "resume_condition": "A human-reviewed, source- and protocol-scoped authorization evidence file and matching manifest are provided. Do not create, forge, or self-approve them."
+    },
+    {
+      "id": "h49_prospective_experiment",
+      "track": "research_opportunities",
+      "status": "BLOCKED_BY_AUTHORIZATION_AND_FUTURE_DATABASE_RECORDS",
+      "blocking_condition": "Authorization gate is closed; warehouse has no post-2026-11-12 XAUUSD origin, no forecast/target ledger events, and the frozen evaluation requires 252 mature prospective origins.",
+      "responsible_actor_or_system": "Project owner/reviewer for rights; normal Airflow loads and future PostgreSQL records for observation/maturity",
+      "verification_method": "After authorization, confirm the H49 gate passes; observe only a quality-valid DB XAU row dated strictly after 2026-11-12; mature only from a later DB snapshot containing its next native row; evaluate only after 252 predeclared targets mature.",
+      "independent_work": "Protocol v8, fail-closed code, append-only ledger path, and statistical evaluation contract are preserved. No fit, forecast, target, or score was produced.",
+      "resume_condition": "All rights, prospective-origin, later-target, and fixed-sample conditions pass."
+    },
+    {
+      "id": "historical_pit_clock",
+      "track": "temporal_validity",
+      "status": "UNRESOLVED_HISTORICAL_LIMITATION",
+      "blocking_condition": "Inspected warehouse schemas do not contain authenticated source release/publication/first-received/vintage clocks; date labels and batch ingested_at fields do not supply them.",
+      "responsible_actor_or_system": "Data-source owner or ingestion system with contemporaneous event/availability history",
+      "verification_method": "Add and verify source event/completion, first-available/receipt, revision, and decision-time lineage from authenticated records.",
+      "independent_work": "Phase59/61 read-only schema and ingestion-time audits preserved; no historical clock was fabricated.",
+      "resume_condition": "Authenticated source clocks and revision/access history are present for the candidate’s dependencies."
+    },
+    {
+      "id": "alternative_predictive_hypothesis",
+      "track": "research_opportunities",
+      "status": "NO_CURRENTLY_ELIGIBLE_CANDIDATE",
+      "blocking_condition": "Previously screened hypotheses are duplicates, lack source observations, lack rights evidence, or lack availability clocks/untouched prospective samples.",
+      "responsible_actor_or_system": "Research review when new eligible internal observations or source evidence arrive",
+      "verification_method": "Re-screen the existing hypothesis registry only after a material new authorized field, source clock, or prospective interval appears.",
+      "independent_work": "H44/H46 and H49 decisions remain registered; no rejected idea was relabeled as new.",
+      "resume_condition": "Material new internal evidence supports a distinct falsifiable hypothesis with rights and timing eligibility."
+    }
+  ],
+  "completed_independent_work": [
+    "Tier 1 snapshot feature integrated into the incremental hash-chained ledger after warehouse publication.",
+    "Read-only Phase25 freshness CLI executed against the live PostgreSQL warehouse and saved as a pre-run baseline.",
+    "Phase63 aggregate inventory comparator implemented and tested; it compares hashes/metadata without price or volume values.",
+    "Nov11 raw/clean key availability compared with warehouse keys in a repeatable-read read-only transaction.",
+    "Authorization-policy conflict and exact current H49 manifest contract recorded without changing the source gate."
+  ],
+  "next_executable_action": "After 2026-11-12T23:00:00Z, inspect the normal Airflow run and task states. If load_warehouse succeeds, run the read-only freshness CLI, compare its warehouse_inventory.json with reports/figures/2026-11-12_21-43-56_phase25_ingestion_freshness/warehouse_inventory.json using quant.eda.freshness_compare, then inspect feature and H49 task outcomes and sync verified operational ledgers. If the run fails, inspect the failed task log and revision audit. Do not trigger manually or fit H49 while authorization is absent.",
+  "phase_report_sha256": "7d50734634d3b3496fff578fdc597b6f2f66674db26442b68cf406ebb3b861af",
+  "phase63_artifact_directory": "reports/figures/2026-11-12_21-52-00_phase63_autonomous_blocker_recovery"
+}

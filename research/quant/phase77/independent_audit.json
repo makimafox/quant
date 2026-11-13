@@ -1,0 +1,64 @@
+{
+  "phase": 77,
+  "audited_at_utc": "2026-11-13T08:22:19Z",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "scope": "Independent review of Phase 77 source snapshot boundaries, provenance, read-only access, raw-to-feature alignment, descriptive methods, overlap interpretation, registry compatibility, figures, reproducibility, tests, and predictive restrictions.",
+  "checks": {
+    "frozen_snapshot_and_provenance": {
+      "status": "PASS",
+      "evidence": "Frozen Phase 75 snapshot remains 783:783: with source fingerprint 2c542148…; the Phase 76 reproducibility manifest's 16 recorded artifact hashes and 16 frozen-input hashes were independently verified. Frozen raw OHLC rows are unavailable and were not reconstructed or replaced."
+    },
+    "current_cohort_and_read_only_access": {
+      "status": "PASS",
+      "evidence": "Phase 77 cohort identifies public.market_prices at 787:787:, transaction_read_only=true, 12,706 rows, five instruments, and fingerprint fa84bb9e…. The analysis replay checks read-only state, snapshot ID, row count, and fingerprint before producing estimates. No raw rows are persisted."
+    },
+    "source_row_quality": {
+      "status": "PASS",
+      "evidence": "The cohort quality artifact reports five series, 12,706 rows, zero duplicate instrument/date keys, zero invalid OHLC rows, and no missing required or provenance values."
+    },
+    "snapshot_evolution": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "evidence": "Per-instrument row counts and date bounds match across the frozen feature-matrix timestamp index and current cohort aggregate, while full-source fingerprints differ. The frozen timestamp index is explicitly only a coverage proxy. Added, modified, and removed rows cannot be identified without retained row sets; no exact-delta claims are made."
+    },
+    "raw_to_feature_alignment": {
+      "status": "PASS",
+      "evidence": "The quality artifact records VERIFIED_SAME_SNAPSHOT_ALIGNMENT. Raw inputs and six registered feature families are recomputed from the verified current cohort within instrument. All six feature families have first-difference ACF results with adjacent finite rows only and original source positions preserved. Non-overlap offsets use required history 20 or 21 and preserve exact source-row spacing."
+    },
+    "statistical_methods_and_uncertainty": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "evidence": "The protocol was frozen before cohort-dependent analysis, defines per-instrument transforms/lags and missingness rules, and forbids pooling and significance testing. Moving-block percentile intervals are identified as sensitivity summaries rather than guaranteed coverage. Return-tail winsorization is reported as a changed estimand."
+    },
+    "overlap_interpretation": {
+      "status": "PASS",
+      "evidence": "The report and protocol distinguish raw serial structure from rolling construction effects and do not apply the equal-weight rolling-mean formula to nonlinear estimators. The overlap figure is labeled PROTOCOL and makes no attribution-percentage claim. Disjoint-window dependence is not treated as independence or uniquely causal evidence."
+    },
+    "registry_compatibility": {
+      "status": "PASS",
+      "evidence": "The compatibility review classifies the old 1.4.0 literal as an outdated test expectation. The test now compares against FEATURE_REGISTRY_VERSION, while production registry behavior remains at 1.5.0 and historical contract versions remain supported."
+    },
+    "figures_and_manifest": {
+      "status": "PASS",
+      "evidence": "Seven figure families and all 21 PNG/SVG/PDF outputs match the figure manifest's hashes; all listed source hashes also match. PNG metadata reports 299.9994 DPI (300 DPI export). Visual review found the evidence summary, protocol diagram, chronological stability, and latest raw-vs-feature v7 export legible; lags 20 and 21 are separated and the legend no longer obscures data."
+    },
+    "reproducibility": {
+      "status": "PASS",
+      "evidence": "Every artifact hash in reproducibility_manifest.json and its figure_manifest.json hash reference independently match current files. Manifest records the cohort replay and figure-generation commands, source scope, tests, and limitations."
+    },
+    "tests": {
+      "status": "PASS",
+      "evidence": "Independent targeted run: 63 passed, 4 subtests passed. Independent full EDA run: 777 passed, 50 subtests passed, 45 existing warnings in 58.84 seconds."
+    },
+    "predictive_restrictions": {
+      "status": "PASS",
+      "evidence": "No predictive targets, model training/scoring, profitability measures, or PIT-valid backtests were used. Research remains HISTORICAL_DESCRIPTIVE_ONLY; no new feature is justified and model research is ineligible."
+    }
+  },
+  "limitations": [
+    "Frozen Phase 75 raw OHLC rows are unavailable, so exact row-level evolution from snapshot 783:783: to 787:787: cannot be established.",
+    "Provider terms are owner-attested and were not independently verified; observation dates do not establish historical publication or point-in-time availability.",
+    "Block-resampling intervals are conditional sensitivity summaries and depend on block-length and stationarity assumptions.",
+    "Descriptive dependence and non-overlap results do not identify unique causal shares or predictive value."
+  ],
+  "material_correctness_findings": [],
+  "conclusion": "PASS_WITH_LIMITATIONS. Snapshot boundaries, raw-source eligibility, same-snapshot feature alignment, descriptive statistics, registry compatibility, figure integrity, reproducibility, tests, and predictive-use restrictions are supported by current evidence. Remaining limits concern unavailable frozen raw rows, historical availability and provider terms, and non-identifiable causal contributions."
+}

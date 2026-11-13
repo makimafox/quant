@@ -1,0 +1,44 @@
+{
+  "phase": 46,
+  "decision": "BLOCKED_TEMPORAL_VALIDITY",
+  "independent_review": "PASS_WITH_LIMITATIONS",
+  "repository_base_revision": "2c8aba2fe1d6b5accc4eb35b7aaf56c2fedf5afe",
+  "database": {
+    "name": "quant_warehouse",
+    "docker_service": "postgres-warehouse",
+    "role": "quant",
+    "snapshot_id": "783:783:",
+    "transaction": "REPEATABLE READ READ ONLY",
+    "query": "research/data/phase46_queries.sql",
+    "query_sha256": "b0059ad47d5a5c773d56a651440865a9bdbbf47fca5541afd5d8c125b420b90d",
+    "snapshot_manifest": "research/data/phase46_snapshot_manifest.json",
+    "immutable_export": false
+  },
+  "data_policy": {
+    "internal_database_only": true,
+    "external_data_used": false,
+    "synthetic_empirical_data_used": false,
+    "protected_ledgers_or_labels_accessed": false,
+    "database_modified": false,
+    "targets_or_models_created": false
+  },
+  "phase_artifacts_sha256": {
+    "docs/CODEX_QUANT_PHASE46_DATABASE_OPPORTUNITY_SCREEN.md": "f64fa3b4446e9dad6ea19a037d04619739d013cf63254d87bf833dd970873e75",
+    "research/data/opportunity_matrix.md": "b8734da6e311292518d38443811b802c2400a080008f75a7ec1999cf07280b3e",
+    "research/data/inventory.md": "5c6c5bee175d692ab223b134d2b74d0ad24b76723efc5cecb2164a02aca1af93",
+    "research/hypotheses/hypothesis_registry.md": "65de062982ff3eb314bdbd32643c5289ff2f15b39571e95626f2d8773a6560b3",
+    "research/features/feature_registry.md": "c30b207b3bb9eecf26c7ef9de902089f242305ac789791c1079de31c6ef11a8b",
+    "research/audits/phase46_independent_review.md": "5621b0e1bac886d20c68f7a52f5589976877225c5cb6ab0ad932ae6880e7202a",
+    "EDA/Final_Report/Phase46_Database_Opportunity_Screen.md": "032326132e275a76f6bcfd16047ab29ec7141f5f9066f682da677b1b828761a7"
+  },
+  "historical_evidence": {
+    "phase23_hypothesis_dedup": "reports/figures/2026-11-08_19-52-01_phase23_comprehensive_multiasset_eda/hypothesis_dedup.json",
+    "phase45_decision": "docs/CODEX_QUANT_PHASE45_CANDIDATE_DEDUPLICATION.md"
+  },
+  "limitations": [
+    "The live PostgreSQL snapshot ID is not a retained immutable data export; replay requires the database rows to remain unchanged.",
+    "Reported XAU/XAG volume semantics, bar completion, and first-available times are not verified.",
+    "No genuinely unexposed sealed evaluation interval is documented.",
+    "This screen did not construct targets, compute features, fit models, or evaluate predictive performance."
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "phase": 83,
+  "agent": "B_MACRO_FEATURE_SCIENTIST",
+  "generated_at_utc": "2026-11-13T11:04:39.558157+00:00",
+  "status": "DESCRIPTIVE_MACRO_CANDIDATES_BUILT; no target or model use",
+  "source": {
+    "dataset_id": "public.macro_indicators",
+    "snapshot_id": "787:787:",
+    "transaction_read_only": true,
+    "transaction_started_at_utc": "2026-11-13T11:04:39.400675Z",
+    "row_count": 6380,
+    "content_sha256": "4e93ddb89fb862ef61cf218ab98c39b8ab744c879e94e2d24e066e5d5484a4f9",
+    "expected_phase83_sha256": "4e93ddb89fb862ef61cf218ab98c39b8ab744c879e94e2d24e066e5d5484a4f9",
+    "inventory_path": "research/quant/phase83/warehouse_inventory.json"
+  },
+  "source_lineage": {
+    "columns": [
+      "obs_date",
+      "series_id",
+      "value",
+      "value_status",
+      "source",
+      "ingested_at",
+      "source_obs_date"
+    ],
+    "source_labels": [
+      "fred"
+    ],
+    "available_series": [
+      {
+        "series_id": "CPIAUCSL",
+        "rows": 118,
+        "coverage_start": "2016-12-01",
+        "coverage_end": "2026-09-01",
+        "median_gap_days": 31.0,
+        "modal_gap_days": 31,
+        "source_null_rows": 1,
+        "nonmissing_candidate_rows": {
+          "macro_cpi_yoy_12": 94,
+          "macro_level_zscore_prior_60": 0,
+          "macro_real_yield_minus_fed_funds": 0,
+          "macro_native_change": 115,
+          "macro_change_acceleration": 113,
+          "macro_change_directional_balance_20": 86,
+          "macro_change_volatility_20": 86
+        }
+      },
+      {
+        "series_id": "DFF",
+        "rows": 3653,
+        "coverage_start": "2016-11-05",
+        "coverage_end": "2026-11-05",
+        "median_gap_days": 1.0,
+        "modal_gap_days": 1,
+        "source_null_rows": 0,
+        "nonmissing_candidate_rows": {
+          "macro_cpi_yoy_12": 0,
+          "macro_level_zscore_prior_60": 2855,
+          "macro_real_yield_minus_fed_funds": 2499,
+          "macro_native_change": 3652,
+          "macro_change_acceleration": 3651,
+          "macro_change_directional_balance_20": 3633,
+          "macro_change_volatility_20": 3633
+        }
+      },
+      {
+        "series_id": "DFII10",
+        "rows": 2609,
+        "coverage_start": "2016-11-07",
+        "coverage_end": "2026-11-05",
+        "median_gap_days": 1.0,
+        "modal_gap_days": 1,
+        "source_null_rows": 110,
+        "nonmissing_candidate_rows": {
+          "macro_cpi_yoy_12": 0,
+          "macro_level_zscore_prior_60": 32,
+          "macro_real_yield_minus_fed_funds": 2499,
+          "macro_native_change": 2388,
+          "macro_change_acceleration": 2277,
+          "macro_change_directional_balance_20": 719,
+          "macro_change_volatility_20": 719
+        }
+      }
+    ],
+    "availability_limit": "obs_date/source_obs_date are not release or first-availability clocks"
+  },
+  "hypotheses": [
+    {
+      "feature_id": "macro_cpi_yoy_12",
+      "hypothesis": "Year-over-year CPI inflation may capture persistent inflation regimes beyond native one-period CPI changes.",
+      "formula": "CPI_t / CPI_(t-12) - 1; require 13 consecutive finite monthly observations.",
+      "series": [
+        "CPIAUCSL"
+      ],
+      "frequency": "Monthly stored observations",
+      "required_history": 13,
+      "availability_assumption": "Uses CPI observation dates only; no release or vintage timing is verified. Candidate is descriptive, not prediction-time eligible.",
+      "proposed_lag_for_assumption_dependent_research": "At least one completed monthly observation after obs_date; this is a modeling assumption, not verified publication timing."
+    },
+    {
+      "feature_id": "macro_level_zscore_prior_60",
+      "hypothesis": "Current policy-rate and real-yield levels relative to their prior 60 native observations may describe rate regimes.",
+      "formula": "(x_t - mean(x_(t-60:t-1))) / population_std(x_(t-60:t-1)); no value if prior scale is zero.",
+      "series": [
+        "DFF",
+        "DFII10"
+      ],
+      "frequency": "Native stored observations, daily-like; exact native row count rather than calendar-day window",
+      "required_history": 61,
+      "availability_assumption": "The current observation label does not establish release/first availability. Trailing scale excludes the current observation.",
+      "proposed_lag_for_assumption_dependent_research": "At least one subsequent native stored observation; numeric offset does not prove availability."
+    },
+    {
+      "feature_id": "macro_real_yield_minus_fed_funds",
+      "hypothesis": "The exact-date spread between the 10-year real yield and federal funds rate may summarize long-real-yield versus short-nominal-policy-rate conditions.",
+      "formula": "DFII10_t - DFF_t, only when both stored series contain a finite value on the same obs_date.",
+      "series": [
+        "DFII10",
+        "DFF"
+      ],
+      "frequency": "Exact common observation-date pairs, no as-of carry",
+      "required_history": 1,
+      "availability_assumption": "Same observation date is not proof of synchronized publication or availability; this descriptive spread is not a canonical nominal-real breakeven spread.",
+      "proposed_lag_for_assumption_dependent_research": "At least one subsequent native observation for each component; use the later component availability if verified, otherwise exclude from PIT claims."
+    }
+  ],
+  "reused_existing_features": {
+    "builder_native": "src/quant/eda/features/macro_cot_features.py::build_macro_features",
+    "builder_dynamics": "src/quant/eda/features/macro_dynamics.py::build_macro_dynamics_features",
+    "window": 20,
+    "status": "reused descriptive transforms; no predictive eligibility claim"
+  },
+  "output": {
+    "path": "research/quant/phase83/agents/macro/macro_candidate_matrix_787.csv",
+    "row_count": 6380,
+    "sha256": "91c337cf8c64bfc2f7ce84774b3e624df648ad8220a4bca3b6dc049441add053",
+    "columns": [
+      "source_snapshot_id",
+      "series_id",
+      "obs_date",
+      "value_status",
+      "source",
+      "ingested_at",
+      "macro_cpi_yoy_12",
+      "macro_level_zscore_prior_60",
+      "macro_real_yield_minus_fed_funds",
+      "availability_class",
+      "macro_native_change",
+      "macro_change_acceleration",
+      "macro_change_directional_balance_20",
+      "macro_change_volatility_20"
+    ]
+  },
+  "builder_sha256": "bb862b4fbcbc07f0d68a439c209983fc1757ea73a1d16413394d3e0291aeae69",
+  "feature_transform_sha256": "029f6ad04ba75aaee627517bec369405c1ec1b86bed5863367164e2c201dd332",
+  "unit_test_sha256": "e05f1b390b46c7b9471cf918fa0e40b471fbe4b3cc0602252e6577c0b4d87a0e",
+  "reused_helper_sha256": {
+    "macro_native": "src/quant/eda/features/macro_cot_features.py::build_macro_features",
+    "macro_dynamics": "src/quant/eda/features/macro_dynamics.py::build_macro_dynamics_features",
+    "native_file": "2d9e53224927de2ff3d29796c4b32afd6c20cc5927740a1df44119dd10d55db3",
+    "dynamics_file": "90142eccd15c59fd948a42e87e85e6948ac311f82ab29b56a4c4eedca59bfad0"
+  },
+  "source_authorization_evidence": {
+    "path": "research/features/data_use_authorization.json",
+    "sha256": "25b445a9bdfc6057c6aeb0fa009bf0f0b5dc8f8a428aabf53c1459c46bc2b96e",
+    "scope": "feature_engineering, descriptive_statistics, reproducibility_analysis; no predictive/model-use authorization"
+  },
+  "predictive_status": "NOT_ASSESSED_HERE; no target constructed and no model fit"
+}

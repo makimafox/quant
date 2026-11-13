@@ -1,0 +1,41 @@
+{
+  "phase": 76,
+  "audited_at_utc": "2026-11-13T07:50:30Z",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "scope": "Final independent scientific, engineering, provenance, figure, and test audit after required_history alignment and source-hash verification updates.",
+  "historical_audit": "The initial FAIL audit remains preserved in independent_audit_initial.json. This final audit supersedes its blocking alignment and stale-manifest findings.",
+  "checks": {
+    "phase75_provenance": {
+      "status": "PASS",
+      "evidence": "All 16 Phase75 input hashes and all 54 recorded Phase75 analysis artifact hashes independently match current files. Snapshot is 783:783:. The overlap worker also hard-verifies its four Phase75 input hashes (matrix manifest, market CSV, macro CSV, and feature registry), records the expected/actual digests, and records the Phase75 manifest hash; all four checks match."
+    },
+    "analysis_reproducibility_manifest": {
+      "status": "PASS",
+      "evidence": "The refreshed manifest (generated 2026-11-13T07:50:14Z) records 63 figure entries and 189 exports. Its SHA-256 references for overlap_analysis.json, feature_innovation.json, and dependence_validation.json all match current files. It records Phase75 source/artifact checks, final figure hashes, tests, source-fingerprint check and its checked-in replay script, and limitations."
+    },
+    "overlap_alignment_and_lag_matching": {
+      "status": "PASS",
+      "evidence": "The overlap worker derives each raw input span from feature_registry.required_history. All 36 series rows across six market and two macro rolling features have offsets equal to their registered source span. Twenty-return close-based features use span/stride 21 and 21 offsets; 20-OHLC-row estimators use span/stride 20; 21-row features use 21. Pairwise finite ACFs retain original row spacing and compare the matched source-row lag.",
+      "numeric_recheck": "Realized-volatility ACF(1) across five instruments is 0.975958\u20130.992933; matched ACF(21) is 0.109134\u20130.602138. Per-instrument medians over all 21 disjoint-close-window offsets are 0.537013, 0.614841, 0.532569, 0.492438, and 0.115925; their median is 0.532569. These agree with the report and final figures."
+    },
+    "input_dependence_and_uncertainty": "PASS_WITH_LIMITATIONS: raw input ACF remains explicitly unavailable because frozen Phase75 matrices omit raw OHLC/macro inputs. The one read-only current-source fingerprint check is documented in protocol and excluded because current 787:787: data do not match frozen 783. Dependence validation labels block-bootstrap assumptions/block-length sensitivity and rough ESS limitations; no IID significance claims or unrelated-series pooling.",
+    "feature_innovation": "PASS: adjacent finite differences and relative changes preserve missing rows and timestamps; denominator floor and pair counts are recorded; transformed redundancy is descriptive; no features were registered and no predictive claims were made.",
+    "figure_manifest_and_exports": {
+      "status": "PASS",
+      "evidence": "All 189 listed PNG/SVG/PDF output hashes match. All seven current figure families have complete three-format exports; their source hashes and current generator hashes match. Supersession targets resolve. The current ACF figure was visually inspected: lags 20 and 21 are separated, the 21-row disjoint comparison and pair counts are explicit, the block-length envelope is labeled, and the legend is legible. The findings summary is legible and reports values matching the corrected analysis."
+    },
+    "test_results": {
+      "focused_utilities": "11 passed.",
+      "related_regression": "64 passed in 4.11 seconds.",
+      "full_eda": "768 passed, 1 failed, 50 subtests passed, 45 warnings. The one failure is tests/eda/test_dataset_model.py::DatasetModelContractTests::test_export_hashes_and_demo_warning, whose expected feature registry version is 1.4.0 while the current tree exports 1.5.0; it is unrelated to Phase 76."
+    },
+    "source_fingerprint_replay": "PASS_WITH_LIMITATIONS: check_current_source_fingerprint.py is recorded in the refreshed manifest and its file hash matches. The previously recorded read-only result is intentionally not recomputed to avoid a second warehouse scan; it confirms the current source snapshot 787:787: fingerprint differs from Phase75 snapshot 783 and was excluded from estimates."
+  },
+  "limitations": [
+    "Underlying raw input dependence for frozen snapshot 783 cannot be calculated from the stored feature matrices. Newer live source rows were fingerprint-mismatched and excluded. Therefore the relative contributions of mechanical overlap and input-series persistence cannot be uniquely attributed; the research decision appropriately remains MIXED_OR_INCONCLUSIVE.",
+    "The full EDA suite retains one unrelated version assertion failure; the focused Phase76 and related regression suites pass.",
+    "Provider terms and historical point-in-time/first-availability evidence remain unverified."
+  ],
+  "material_correctness_findings": [],
+  "conclusion": "PASS_WITH_LIMITATIONS. The corrected raw-window alignment, matched lag comparisons, descriptive innovation analysis, dependence caveats, figure provenance, and refreshed reproducibility manifest are supported by current evidence. No predictive alpha claim is made."
+}

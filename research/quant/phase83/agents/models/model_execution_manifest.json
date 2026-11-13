@@ -1,0 +1,71 @@
+{
+  "phase": 83,
+  "agent": "D_MODEL_RESEARCH_SCIENTIST",
+  "status": "DRY_RUN_GATE_PASS_BLOCKED_EMPIRICAL",
+  "runner_api": "quant.eda.features.benchmark.runner.run_experiment",
+  "run_mode": "dry_run",
+  "observations_loaded": false,
+  "targets_constructed": false,
+  "models_fitted": false,
+  "scores_computed": false,
+  "walk_forward_predictions_created": false,
+  "hash_algorithm": "SHA-256",
+  "artifacts": {
+    "research/quant/phase83/agents/models/model_tournament_configuration.json": {
+      "sha256": "2e96363884d15ad3a59a911b44c3a08aa34fdf4ddc737b399e1aa81d05590bb4",
+      "bytes": 3868
+    },
+    "research/quant/phase83/agents/models/run_runner_dryrun.py": {
+      "sha256": "e9fe5d53c9a6efd741567f68379630b27b4e8f0deceabc2949fd02d310fbffbd",
+      "bytes": 5243
+    },
+    "research/quant/phase83/agents/models/runner_dryrun_results.json": {
+      "sha256": "b53a5e156804208f9863a7e67dd924b8857c081514cc59cb09b9fa33ad4a1c79",
+      "bytes": 13623
+    },
+    "research/quant/phase83/research_protocol.json": {
+      "sha256": "0e4ef41cc2d025a3400f8888f300adec3f9c403bbe92c23eaa432524748294ef",
+      "bytes": 6579
+    },
+    "research/quant/phase83/warehouse_inventory.json": {
+      "sha256": "ba284183181d21f315a5a71611754ff014393fa2bbd56c109eff149e402983a3",
+      "bytes": 28836
+    },
+    "research/quant/phase83/snapshot_manifest.json": {
+      "sha256": "116fd1c34b460aeff7a2597117d5f02668af33de243c1aa9106fa1253db41540",
+      "bytes": 733
+    },
+    "research/quant/phase83/execution_eligibility.json": {
+      "sha256": "4703d2c597a721ad9c74f8d9fd3907fac2abc13dd095e962ee73a11666ecd2c6",
+      "bytes": 3573
+    },
+    "research/quant/phase83/agents/market/candidate_manifest.json": {
+      "sha256": "c5df37627716d12bd40d089d38ecd022b0b7f709c68bdbeb2c5294da327aeea4",
+      "bytes": 3955
+    },
+    "src/quant/eda/features/benchmark/runner.py": {
+      "sha256": "5e99b6018b5b12ed5a0eb3239280b6913b57caaf5f5af3a1074dbbbc28dafddd",
+      "bytes": 62144
+    },
+    "src/quant/eda/features/benchmark/models.py": {
+      "sha256": "4789db60d14f200e606039c7fb82c9f732325675ecf740d456ffe5e850d67b2c",
+      "bytes": 18084
+    },
+    "src/quant/eda/features/benchmark/evaluation.py": {
+      "sha256": "270f2524eba2b5279f9c1aaa3fce6034bcaeb76a42675b663b01fff7e7c26b20",
+      "bytes": 6750
+    },
+    "tests/eda/test_phase83_price_tournament_runner.py": {
+      "sha256": "a1f48a8466558fe4f33f587ce66e076ebe578e4e6af581583354f676ac1432cf",
+      "bytes": 6124
+    }
+  },
+  "findings": {
+    "current_model_gate": "INELIGIBLE",
+    "eligible_datasets": [],
+    "feature_selection_or_ablation": "NOT_RUN",
+    "feature_id_used_for_no_data_spec": "sign_transition_persistence_20",
+    "reason": "No independently eligible dataset. Price-task adapters and optional quoted-price scoring are implemented in the existing runner; no empirical target construction, fit, or score export was performed.",
+    "adapter_path_status": "SYNTHETIC_SOFTWARE_TESTED"
+  }
+}

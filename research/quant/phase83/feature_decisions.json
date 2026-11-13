@@ -1,0 +1,64 @@
+{
+  "phase": 83,
+  "snapshot_id": "787:787:",
+  "decisions": [
+    {
+      "feature_id": "log_downside_upside_semivariance_ratio_20",
+      "family": "market",
+      "status": "DEFER_FROM_XAU_TOURNAMENT",
+      "reason": "XAUUSD same-snapshot Pearson r=-0.852 (n=2,562) with existing momentum_20; retain descriptive artifact, no unique incremental predictive contribution established."
+    },
+    {
+      "feature_id": "sign_transition_persistence_20",
+      "family": "market",
+      "status": "RETAIN_DESCRIPTIVE_PENDING_ELIGIBILITY",
+      "reason": "XAUUSD max abs correlation with listed existing summaries 0.332; does not establish predictive contribution."
+    },
+    {
+      "feature_id": "top2_absolute_return_share_20",
+      "family": "market",
+      "status": "RETAIN_DESCRIPTIVE_PENDING_ELIGIBILITY",
+      "reason": "XAUUSD max abs correlation with listed existing summaries 0.373; does not establish predictive contribution."
+    },
+    {
+      "feature_id": "macro_cpi_yoy_12",
+      "family": "macro",
+      "status": "RETAIN_DESCRIPTIVE_ONLY",
+      "reason": "Publication/vintage history unknown; 94 finite CPI rows under 13-month observation rule."
+    },
+    {
+      "feature_id": "macro_level_zscore_prior_60",
+      "family": "macro",
+      "status": "RETAIN_DESCRIPTIVE_ONLY",
+      "reason": "Observation labels are not first availability; DFII10 candidate sparse at 32 values."
+    },
+    {
+      "feature_id": "macro_real_yield_minus_fed_funds",
+      "family": "macro",
+      "status": "RETAIN_DESCRIPTIVE_ONLY",
+      "reason": "Exact date pairs are not proof of synchronized availability; 2,499 date-pair outputs."
+    },
+    {
+      "feature_id": "cot_commercial_net_share_change_4reports",
+      "family": "cot",
+      "status": "RETAIN_DESCRIPTIVE_ONLY",
+      "reason": "COT publication timing unknown; no COT-market join."
+    },
+    {
+      "feature_id": "cot_speculative_share_robust_z_prior52",
+      "family": "cot",
+      "status": "RETAIN_DESCRIPTIVE_ONLY",
+      "reason": "52-report rolling reference excludes current report; publication timing unknown."
+    },
+    {
+      "feature_id": "xau_xag_return_correlation_60",
+      "family": "cross_asset",
+      "status": "RETAIN_DESCRIPTIVE_ONLY",
+      "reason": "Exact common market date regime descriptor; historical synchronized bar availability unknown."
+    }
+  ],
+  "predictive_winner": null,
+  "best_feature_combination_by_horizon": null,
+  "feature_family_contributions": null,
+  "decision": "No empirical winner or predictive feature set because no dataset passed the existing model/target gate."
+}

@@ -1,0 +1,167 @@
+{
+  "phase": 86,
+  "review_type": "ONE_BOUNDED_SOURCE_RIGHTS_REVIEW",
+  "reviewed_at_utc": "2026-11-13T13:08:30Z",
+  "decision": "RESTRICTED",
+  "decision_scope": "Source/provider-specific rights for use of the five-relation Phase84 warehouse cohort; operation permission only, separate from point-in-time validity and evaluation integrity.",
+  "summary": "The owner attestation supports internal academic research, ML training, testing, and evaluation as a statement of owner authorization, but it is not source-specific provider evidence. Current official terms reviewed explicitly prohibit using TradingView content/data for ML training, testing, or improvement and prohibit processing/non-display use; FRED terms prohibit use in connection with software/ML training and require third-party-series owner permission beyond personal use. Yahoo terms restrict automated collection absent prior express permission, while the warehouse does not identify exact vendor/exchange licensing or acquisition basis. CFTC's official terms say public-domain information may be copied and distributed with acknowledgement, but the warehouse's CFTC label alone does not prove row-level provenance or rights for any other source. Predictive uses therefore remain blocked; TradingView and FRED source portions are restricted for ML operations under the reviewed terms, with remaining source/operation rights unverified.",
+  "owner_attestation": {
+    "status": "OWNER_ATTESTED_NOT_INDEPENDENTLY_VERIFIED",
+    "source": "EDA_MISSION.md:117-118",
+    "structured_record": "research/features/data_use_authorization.json",
+    "structured_record_status": "OWNER_ATTESTED",
+    "structured_authorized_datasets": [
+      "public.market_prices",
+      "public.macro_indicators",
+      "public.cot_positioning"
+    ],
+    "structured_authorized_purposes": [
+      "feature_engineering",
+      "descriptive_statistics",
+      "reproducibility_analysis"
+    ],
+    "interpretation": "The mission text attests broader ML training/testing/evaluation authorization, but explicitly says provider/vendor documentation was not independently verified. The structured authorization omits predictive operations and states model use remains subject to gates. This review does not elevate the attestation into provider permission or edit authorization controls."
+  },
+  "warehouse_source_identity": {
+    "evidence": "research/quant/phase84/warehouse_inventory.json and research/quant/phase84/unified_snapshot_manifest.json",
+    "relations": [
+      {
+        "dataset_id": "public.market_prices",
+        "source_labels": ["tradingview", "yfinance"],
+        "symbols": ["XAUUSD", "XAGUSD", "^GSPC", "^VIX", "DX-Y.NYB"],
+        "mapping_limit": "EDA_MISSION.md identifies XAUUSD/XAGUSD as TradingView-labeled and ^GSPC/^VIX/DX-Y.NYB as yfinance; warehouse provider_symbol/source_exchange/source_interval metadata do not establish the upstream exchange/vendor license or acquisition agreement."
+      },
+      {
+        "dataset_id": "public.macro_indicators",
+        "source_labels": ["fred"],
+        "series_ids": ["CPIAUCSL", "DFF", "DFII10"],
+        "mapping_limit": "FRED is the service label; series-level copyright/owner notes and the applicable access/API terms for this warehouse acquisition were not recorded here."
+      },
+      {
+        "dataset_id": "public.cot_positioning",
+        "source_labels": ["cftc"],
+        "scope": "GOLD weekly COT observations",
+        "mapping_limit": "The CFTC source label does not bind row-level provenance to a specific official download or establish rights for other source content."
+      },
+      {
+        "dataset_id": "public.quant_daily_features",
+        "source_labels": [],
+        "status": "UNVERIFIED_DERIVED_LINEAGE_AND_NO_INDEPENDENT_MODEL_USE_GRANT"
+      },
+      {
+        "dataset_id": "public.view_gold_eda_daily",
+        "source_labels": [],
+        "status": "UNVERIFIED_DERIVED_LINEAGE_AND_NO_INDEPENDENT_MODEL_USE_GRANT"
+      }
+    ]
+  },
+  "provider_terms_reviewed": [
+    {
+      "provider": "TradingView",
+      "official_terms_url": "https://www.tradingview.com/policies/",
+      "observed_terms": "Current Terms of Service state market data/content is licensed for display-only use, prohibit non-display use/processing, and prohibit using TradingView data/content to train, fine-tune, test, or improve AI/ML models.",
+      "operations": {
+        "descriptive_statistics_or_feature_engineering": "RESTRICTED",
+        "target_construction": "RESTRICTED",
+        "model_training": "RESTRICTED",
+        "model_testing_or_evaluation": "RESTRICTED"
+      },
+      "scope_limit": "Applies to TradingView-labeled content/data if obtained under these terms. Warehouse metadata does not establish the actual subscription, data-provider agreement, applicable historic terms, or any separate written permission that could alter this result."
+    },
+    {
+      "provider": "Yahoo / Yahoo Finance (yfinance source label)",
+      "official_terms_url": "https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html",
+      "provider_info_url": "https://help.yahoo.com/kb/finance/article-exchanges-data-delays-sln2310.html",
+      "observed_terms": "Yahoo Terms prohibit automated access/collection without express prior permission and restrict using content/data to create a competing or material-substitute database/service. Yahoo Finance identifies exchange/data providers, so upstream market-data rights may also apply.",
+      "operations": {
+        "descriptive_statistics_or_feature_engineering": "UNVERIFIED",
+        "target_construction": "UNVERIFIED",
+        "model_training": "UNVERIFIED",
+        "model_testing_or_evaluation": "UNVERIFIED"
+      },
+      "scope_limit": "The reviewed terms do not establish whether this project's specific acquisition was permitted or whether the relevant upstream data licenses permit internal predictive use. No prior express collection permission, account terms, vendor agreement, or exchange license is in the reviewed evidence."
+    },
+    {
+      "provider": "Federal Reserve Bank of St. Louis FRED",
+      "official_terms_url": "https://fred.stlouisfed.org/legal/terms/",
+      "official_legal_summary_url": "https://fred.stlouisfed.org/legal/",
+      "observed_terms": "FRED terms limit the general license to personal, non-commercial use, state that FRED does not override third-party series owners' restrictions and require contacting the data owner for non-personal use of third-party series. The official legal summary lists use in connection with software or ML training as prohibited.",
+      "operations": {
+        "descriptive_statistics_or_feature_engineering": "UNVERIFIED",
+        "target_construction": "RESTRICTED",
+        "model_training": "RESTRICTED",
+        "model_testing_or_evaluation": "RESTRICTED"
+      },
+      "scope_limit": "The repository does not preserve series copyright/ownership notes, a series-owner permission, or an applicable institutional/API license. The reviewed provider restriction blocks ML-linked use absent applicable permission; no such permission is evidenced."
+    },
+    {
+      "provider": "Commodity Futures Trading Commission",
+      "official_terms_url": "https://accountcreation.cftc.gov/TermsOfUseAgreement.aspx",
+      "observed_terms": "CFTC states public-domain information may be freely copied and distributed, with acknowledgement requested.",
+      "operations": {
+        "descriptive_statistics_or_feature_engineering": "UNVERIFIED",
+        "target_construction": "UNVERIFIED",
+        "model_training": "UNVERIFIED",
+        "model_testing_or_evaluation": "UNVERIFIED"
+      },
+      "scope_limit": "This is favorable general reuse language, but the warehouse source label is not a row-level provenance record, and the cited portal terms may not govern every CFTC dataset. No verified retrieval URL/file, applicable dataset notice, or attribution/provenance record was included in the authorization evidence reviewed."
+    }
+  ],
+  "operation_permissions": {
+    "read_only_descriptive_statistics": {
+      "status": "UNVERIFIED",
+      "permission": "Owner-attested for the named raw tables under the structured registry; not source-specifically cleared. TradingView's reviewed terms restrict processing/non-display; FRED scope is personal/non-commercial and series-owner dependent; Yahoo acquisition permission is absent."
+    },
+    "feature_engineering": {
+      "status": "UNVERIFIED",
+      "permission": "Owner-attested for the named raw tables, but source-specific rights do not establish general transformation permission; TradingView-labeled data is subject to display-only/non-processing terms."
+    },
+    "target_construction": {
+      "status": "RESTRICTED",
+      "permission": "Do not construct targets from TradingView-labeled or FRED-derived observations under the reviewed terms; for Yahoo and CFTC portions the rights are UNVERIFIED. No common cohort target operation is cleared."
+    },
+    "model_training": {
+      "status": "RESTRICTED",
+      "permission": "Do not train on TradingView-labeled or FRED-derived observations under the reviewed terms; Yahoo and CFTC portions remain UNVERIFIED. Owner attestation alone does not establish source-provider permission."
+    },
+    "model_testing_or_evaluation": {
+      "status": "RESTRICTED",
+      "permission": "Do not test/evaluate models on TradingView-labeled or FRED-derived observations under the reviewed terms; Yahoo and CFTC portions remain UNVERIFIED. No full-cohort operation permission is established."
+    },
+    "feature_ablation_or_model_selection": {
+      "status": "RESTRICTED",
+      "permission": "These are model evaluation/selection operations on derived source observations; same restrictions and missing rights apply."
+    },
+    "publication_or_external_export": {
+      "status": "UNVERIFIED",
+      "permission": "No publication, redistribution, or external export permission is evidenced in the structured authorization; some provider terms independently constrain redistribution."
+    },
+    "point_in_time_claims": {
+      "status": "UNVERIFIED",
+      "permission": "Rights do not establish historical point-in-time availability. Phase83/84 record PIT unknown and publication/bar-close clocks are not verified."
+    }
+  },
+  "prior_phase_evidence": {
+    "phase73_74": "research/methodology/phase74/operation_eligibility.json records owner-attested descriptive/feature permissions but target construction, retrospective training and scoring as UNVERIFIED/BLOCK; PIT is UNKNOWN.",
+    "phase85": "research/quant/phase85/independent_audit.json confirms empirical target/model execution remains blocked by structured operation authorization and that repository records do not cryptographically verify reviewer/rights-holder identity.",
+    "phase84": "research/quant/phase84/empirical_execution_decision.json records no current control authorizing empirical training; no target construction, model fitting, scoring, or prediction generation was performed."
+  },
+  "missing_evidence": [
+    "Source-to-row provenance mapping for all market symbols and source series, including exact upstream provider, exchange/vendor, acquisition mechanism/date, account or subscription class, and applicable terms/license version.",
+    "Written provider, exchange/data-owner, or institutionally valid license permission covering internal academic transformation, target construction, ML training, testing/evaluation, and retention for each source actually represented; specifically a license/permission that addresses the TradingView and FRED restrictions, and prior express Yahoo collection permission where applicable.",
+    "FRED series-level copyright/owner notes for CPIAUCSL, DFF, and DFII10 plus permission where a third-party owner requires it.",
+    "Verified CFTC dataset retrieval provenance and applicable dataset-specific reuse notice, with required acknowledgement recorded.",
+    "An authorized reviewer/owner reconciliation into the structured authorization record with evidence paths and hashes, preserving source-specific scope. This must not be inferred from the existing broad mission attestation."
+  ],
+  "gate_effect": "Keep target construction, training, evaluation, scoring, ablation, and predictive execution blocked for the Phase84 mixed-source cohort. No control or authorization file was changed by this review. No source data was read or transformed for research, and no targets/models/scores were created.",
+  "evidence_files_reviewed": [
+    "EDA_MISSION.md",
+    "research/features/data_use_authorization.json",
+    "research/methodology/phase74/operation_eligibility.json",
+    "research/quant/phase83/execution_eligibility.json",
+    "research/quant/phase84/warehouse_inventory.json",
+    "research/quant/phase84/unified_snapshot_manifest.json",
+    "research/quant/phase84/empirical_execution_decision.json",
+    "research/quant/phase85/independent_audit.json"
+  ]
+}

@@ -1,0 +1,3537 @@
+{
+  "classification_policy": {
+    "ENGINEERING_VALID": "Phase 68 implementation hashes and matrix contracts verified; focused Phase 68 tests passed.",
+    "QUALITY_BLOCKED": "Not assigned unless a material integrity or implementation defect is evidenced.",
+    "REDUNDANT": "At least one within-instrument Spearman absolute correlation >= 0.98, preserving mathematical distinction.",
+    "REQUIRES_FURTHER_EVIDENCE": "Used when existing observations cannot support a feature-level conclusion.",
+    "UNSTABLE": "Not assigned: no temporal stability decision threshold was prespecified; temporal shifts are reported descriptively and do not establish instability."
+  },
+  "features": [
+    {
+      "applicable_instruments": [
+        "DX-Y.NYB",
+        "XAGUSD",
+        "XAUUSD",
+        "^GSPC",
+        "^VIX"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "ohlc_structure",
+      "feature_id": "candle_body_range_fraction",
+      "formula": "(close_t - open_t) / (high_t - low_t)",
+      "known_limitations": [
+        "Uses one stored OHLC row; bar completion and first availability are unverified.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "RETAIN",
+      "redundancy_findings": [],
+      "robustness_findings": [
+        {
+          "coverage": 1.0,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.02399716625708695,
+            "full_std": 0.5349217996765258,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0025853797610715483,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.9397781431629392,
+            "trimmed_mean": 0.026582546018158498,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2514
+          },
+          "instrument": "DX-Y.NYB",
+          "missing_count": 0,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2514
+        },
+        {
+          "coverage": 1.0,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0302336263934874,
+            "full_std": 0.5119726877181995,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.00425581301252383,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.947131815889977,
+            "trimmed_mean": 0.02597781338096357,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2582
+          },
+          "instrument": "XAGUSD",
+          "missing_count": 0,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2582
+        },
+        {
+          "coverage": 1.0,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0491833239727312,
+            "full_std": 0.5195211232271459,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.004873177931119493,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.957926771254146,
+            "trimmed_mean": 0.04431014604161171,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2582
+          },
+          "instrument": "XAUUSD",
+          "missing_count": 0,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2582
+        },
+        {
+          "coverage": 1.0,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.07217406799893143,
+            "full_std": 0.5579312177501217,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.003232663229643218,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.9848574910134303,
+            "trimmed_mean": 0.06894140476928821,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2513
+          },
+          "instrument": "^GSPC",
+          "missing_count": 0,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2513
+        },
+        {
+          "coverage": 1.0,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": -0.16567053481553615,
+            "full_std": 0.5132291055217149,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0038196091738110505,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.972398124374937,
+            "trimmed_mean": -0.1618509256417251,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2515
+          },
+          "instrument": "^VIX",
+          "missing_count": 0,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2515
+        }
+      ],
+      "source_dataset": "public.market_prices",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 5
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.01242152598934502,
+            "first_half_valid_n": 1257,
+            "pooled_standardized_mean_difference": 0.04328127487094264,
+            "second_half_mean": 0.03557280652482887,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.966386581466539
+          },
+          "instrument": "DX-Y.NYB",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 0,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2514
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.028326567055132847,
+            "first_half_valid_n": 1291,
+            "pooled_standardized_mean_difference": 0.00744845629204103,
+            "second_half_mean": 0.03214068573184195,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.0615205834113335
+          },
+          "instrument": "XAGUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 0,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2582
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.043014070213277515,
+            "first_half_valid_n": 1291,
+            "pooled_standardized_mean_difference": 0.02374684432159423,
+            "second_half_mean": 0.05535257773218488,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.0914608294628378
+          },
+          "instrument": "XAUUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 0,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2582
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.09064508767498043,
+            "first_half_valid_n": 1256,
+            "pooled_standardized_mean_difference": -0.06620929952028484,
+            "second_half_mean": 0.05371774284927548,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.0677363868252159
+          },
+          "instrument": "^GSPC",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 0,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.6000000000000001,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2513
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.1363362810028132,
+            "first_half_valid_n": 1257,
+            "pooled_standardized_mean_difference": -0.1144313408748412,
+            "second_half_mean": -0.19498147046147632,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 1.1179060362854691
+          },
+          "instrument": "^VIX",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 0,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2515
+        }
+      ],
+      "temporal_stability_findings": []
+    },
+    {
+      "applicable_instruments": [
+        "DX-Y.NYB",
+        "XAGUSD",
+        "XAUUSD",
+        "^GSPC",
+        "^VIX"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "ohlc_structure",
+      "feature_id": "close_location_value",
+      "formula": "(2*close_t - high_t - low_t) / (high_t - low_t)",
+      "known_limitations": [
+        "Current stored OHLC row only; historical bar completion and first availability are unverified.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "RETAIN",
+      "redundancy_findings": [],
+      "robustness_findings": [
+        {
+          "coverage": 1.0,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.020505658487012513,
+            "full_std": 0.5918021833978429,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0018093236270276744,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.9877566950094221,
+            "trimmed_mean": 0.022314982114040188,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2514
+          },
+          "instrument": "DX-Y.NYB",
+          "missing_count": 0,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2514
+        },
+        {
+          "coverage": 1.0,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.05526981139412913,
+            "full_std": 0.5792510671233876,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.007236067733030906,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.9876783312054744,
+            "trimmed_mean": 0.04803374366109822,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2582
+          },
+          "instrument": "XAGUSD",
+          "missing_count": 0,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2582
+        },
+        {
+          "coverage": 1.0,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.04929464374147395,
+            "full_std": 0.5795944392180207,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.006495020806891447,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.9864019690616944,
+            "trimmed_mean": 0.042799622934582504,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2582
+          },
+          "instrument": "XAUUSD",
+          "missing_count": 0,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2582
+        },
+        {
+          "coverage": 1.0,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.11632449583141391,
+            "full_std": 0.6326648919618423,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0,
+            "quantile": 0.99,
+            "tail_n": 0,
+            "tail_threshold_abs": 1.0,
+            "trimmed_mean": 0.11632449583141391,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2513
+          },
+          "instrument": "^GSPC",
+          "missing_count": 0,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2513
+        },
+        {
+          "coverage": 1.0,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": -0.25856548577333477,
+            "full_std": 0.5919584347289278,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0,
+            "quantile": 0.99,
+            "tail_n": 0,
+            "tail_threshold_abs": 1.0,
+            "trimmed_mean": -0.25856548577333477,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2515
+          },
+          "instrument": "^VIX",
+          "missing_count": 0,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2515
+        }
+      ],
+      "source_dataset": "public.market_prices",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 5
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.0045750709655453916,
+            "first_half_valid_n": 1257,
+            "pooled_standardized_mean_difference": 0.053846349740152843,
+            "second_half_mean": 0.036436246008479646,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.9504210922369507
+          },
+          "instrument": "DX-Y.NYB",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 0,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2514
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.041392006212338774,
+            "first_half_valid_n": 1291,
+            "pooled_standardized_mean_difference": 0.047920850335834375,
+            "second_half_mean": 0.06914761657591947,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.0952562426396997
+          },
+          "instrument": "XAGUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 0,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2582
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.04771001356880035,
+            "first_half_valid_n": 1291,
+            "pooled_standardized_mean_difference": 0.005467026525887145,
+            "second_half_mean": 0.05087927391414753,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.086903202937666
+          },
+          "instrument": "XAUUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 0,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2582
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.1381498908851417,
+            "first_half_valid_n": 1256,
+            "pooled_standardized_mean_difference": -0.06899499730061424,
+            "second_half_mean": 0.09451646386046553,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.030191259638034
+          },
+          "instrument": "^GSPC",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 0,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2513
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.21287004929527786,
+            "first_half_valid_n": 1257,
+            "pooled_standardized_mean_difference": -0.15475684818460334,
+            "second_half_mean": -0.304224598375018,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 0.9922642055640162
+          },
+          "instrument": "^VIX",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 0,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2515
+        }
+      ],
+      "temporal_stability_findings": []
+    },
+    {
+      "applicable_instruments": [
+        "GOLD"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "cot_positioning",
+      "feature_id": "cot_net_position_change",
+      "formula": "net_speculative_position_t - net_speculative_position_(t-1), adjacent stored GOLD report rows",
+      "known_limitations": [
+        "CFTC report date only; no publication, vintage, or first-available clock is stored.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "RETAIN",
+      "redundancy_findings": [],
+      "robustness_findings": [
+        {
+          "coverage": 0.9980842911877394,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": -72.34165067178503,
+            "full_std": 18414.725504396774,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -218.70689301753538,
+            "quantile": 0.99,
+            "tail_n": 6,
+            "tail_threshold_abs": 49550.59999999998,
+            "trimmed_mean": -291.0485436893204,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 521
+          },
+          "instrument": "GOLD",
+          "missing_count": 1,
+          "source_matrix_hash": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+          "valid_n": 521
+        }
+      ],
+      "source_dataset": "public.cot_positioning",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 1
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -8.111538461538462,
+            "first_half_valid_n": 260,
+            "pooled_standardized_mean_difference": -0.006955931411957914,
+            "second_half_mean": -136.3256704980843,
+            "second_half_valid_n": 261,
+            "variance_ratio_second_over_first": 0.6373499351073287
+          },
+          "instrument": "GOLD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 1,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.19999999999999998,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+          "valid_n": 521
+        }
+      ],
+      "temporal_stability_findings": []
+    },
+    {
+      "applicable_instruments": [
+        "GOLD"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "cot_positioning",
+      "feature_id": "cot_net_position_share",
+      "formula": "net_speculative_position_t / open_interest_t",
+      "known_limitations": [
+        "CFTC report date only; no publication, vintage, or first-available clock is stored.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "RETAIN",
+      "redundancy_findings": [],
+      "robustness_findings": [
+        {
+          "coverage": 1.0,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.37316026437929906,
+            "full_std": 0.12460281135012544,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.002262665593913027,
+            "quantile": 0.99,
+            "tail_n": 6,
+            "tail_threshold_abs": 0.5626044894423234,
+            "trimmed_mean": 0.37089759878538603,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 522
+          },
+          "instrument": "GOLD",
+          "missing_count": 0,
+          "source_matrix_hash": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+          "valid_n": 522
+        }
+      ],
+      "source_dataset": "public.cot_positioning",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 1
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.33682050592237106,
+            "first_half_valid_n": 261,
+            "pooled_standardized_mean_difference": 0.6092683998231854,
+            "second_half_mean": 0.4095000228362272,
+            "second_half_valid_n": 261,
+            "variance_ratio_second_over_first": 0.5649445695453401
+          },
+          "instrument": "GOLD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 0,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+          "valid_n": 522
+        }
+      ],
+      "temporal_stability_findings": []
+    },
+    {
+      "applicable_instruments": [
+        "GOLD"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "cot_positioning",
+      "feature_id": "cot_noncommercial_spread_share",
+      "formula": "noncomm_spread_t / (noncomm_long_t + noncomm_short_t + noncomm_spread_t)",
+      "known_limitations": [
+        "Uses one stored CFTC report row; report_date is not a publication or first-availability time.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "RETAIN",
+      "redundancy_findings": [],
+      "robustness_findings": [
+        {
+          "coverage": 1.0,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.1411643023076295,
+            "full_std": 0.035584461387806826,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.001361817804385268,
+            "quantile": 0.99,
+            "tail_n": 6,
+            "tail_threshold_abs": 0.244338746651282,
+            "trimmed_mean": 0.13980248450324423,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 522
+          },
+          "instrument": "GOLD",
+          "missing_count": 0,
+          "source_matrix_hash": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+          "valid_n": 522
+        }
+      ],
+      "source_dataset": "public.cot_positioning",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 1
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.1418389922566212,
+            "first_half_valid_n": 261,
+            "pooled_standardized_mean_difference": -0.03789089607342924,
+            "second_half_mean": 0.1404896123586378,
+            "second_half_valid_n": 261,
+            "variance_ratio_second_over_first": 0.5323204951239712
+          },
+          "instrument": "GOLD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 0,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+          "valid_n": 522
+        }
+      ],
+      "temporal_stability_findings": []
+    },
+    {
+      "applicable_instruments": [
+        "DX-Y.NYB",
+        "XAGUSD",
+        "XAUUSD",
+        "^GSPC",
+        "^VIX"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID",
+        "REDUNDANT"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "volatility",
+      "feature_id": "garman_klass_volatility_20",
+      "formula": "sqrt(mean(0.5*log(high_i/low_i)^2 - (2*log(2)-1)*log(close_i/open_i)^2, i=t-19..t))",
+      "known_limitations": [
+        "Requires each current-window OHLC bar to be complete; historical completion/availability is unverified.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "DEPRIORITIZE_AS_REDUNDANT",
+      "redundancy_findings": [
+        {
+          "dataset": "market_prices",
+          "feature_id": "parkinson_volatility_20",
+          "instrument": "DX-Y.NYB",
+          "interpretation": "high empirical descriptive overlap; formulas are not thereby mathematically equivalent",
+          "method": "pairwise complete finite Pearson r and Spearman rho",
+          "pearson_r": 0.9901237103059685,
+          "sample_size": 2495,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "spearman_rho": 0.9848522425765724,
+          "uncertainty_or_limitation": "Descriptive in-sample association; serial dependence is present and no inferential confidence interval is claimed.",
+          "valid_observation_count": 2495
+        },
+        {
+          "dataset": "market_prices",
+          "feature_id": "parkinson_volatility_20",
+          "instrument": "XAGUSD",
+          "interpretation": "high empirical descriptive overlap; formulas are not thereby mathematically equivalent",
+          "method": "pairwise complete finite Pearson r and Spearman rho",
+          "pearson_r": 0.9961308363165389,
+          "sample_size": 2563,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "spearman_rho": 0.9928624516117918,
+          "uncertainty_or_limitation": "Descriptive in-sample association; serial dependence is present and no inferential confidence interval is claimed.",
+          "valid_observation_count": 2563
+        },
+        {
+          "dataset": "market_prices",
+          "feature_id": "parkinson_volatility_20",
+          "instrument": "XAUUSD",
+          "interpretation": "high empirical descriptive overlap; formulas are not thereby mathematically equivalent",
+          "method": "pairwise complete finite Pearson r and Spearman rho",
+          "pearson_r": 0.9950528931715951,
+          "sample_size": 2563,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "spearman_rho": 0.9907575617188328,
+          "uncertainty_or_limitation": "Descriptive in-sample association; serial dependence is present and no inferential confidence interval is claimed.",
+          "valid_observation_count": 2563
+        },
+        {
+          "dataset": "market_prices",
+          "feature_id": "parkinson_volatility_20",
+          "instrument": "^GSPC",
+          "interpretation": "high empirical descriptive overlap; formulas are not thereby mathematically equivalent",
+          "method": "pairwise complete finite Pearson r and Spearman rho",
+          "pearson_r": 0.996974276152306,
+          "sample_size": 2494,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "spearman_rho": 0.9954621202855678,
+          "uncertainty_or_limitation": "Descriptive in-sample association; serial dependence is present and no inferential confidence interval is claimed.",
+          "valid_observation_count": 2494
+        },
+        {
+          "dataset": "market_prices",
+          "feature_id": "parkinson_volatility_20",
+          "instrument": "^VIX",
+          "interpretation": "high empirical descriptive overlap; formulas are not thereby mathematically equivalent",
+          "method": "pairwise complete finite Pearson r and Spearman rho",
+          "pearson_r": 0.9897779114216896,
+          "sample_size": 2496,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "spearman_rho": 0.9881498116839947,
+          "uncertainty_or_limitation": "Descriptive in-sample association; serial dependence is present and no inferential confidence interval is claimed.",
+          "valid_observation_count": 2496
+        }
+      ],
+      "robustness_findings": [
+        {
+          "coverage": 0.992442322991249,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.00380866159838012,
+            "full_std": 0.0011489590811345819,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -4.4549870756727204e-05,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.007778462272196083,
+            "trimmed_mean": 0.0037641117276233926,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2495
+          },
+          "instrument": "DX-Y.NYB",
+          "missing_count": 19,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2495
+        },
+        {
+          "coverage": 0.9926413632842758,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.018134128480642626,
+            "full_std": 0.010414836249906093,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0006539843020355145,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.055557821899484244,
+            "trimmed_mean": 0.01748014417860711,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2563
+          },
+          "instrument": "XAGUSD",
+          "missing_count": 19,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2563
+        },
+        {
+          "coverage": 0.9926413632842758,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.009373158846445268,
+            "full_std": 0.004231958194483315,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.00023767032518837335,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.028095765494123147,
+            "trimmed_mean": 0.009135488521256894,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2563
+          },
+          "instrument": "XAUUSD",
+          "missing_count": 19,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2563
+        },
+        {
+          "coverage": 0.9924393155590927,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.007171107141090836,
+            "full_std": 0.003977108290908783,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.00023024885930594905,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.02261742546616434,
+            "trimmed_mean": 0.006940858281784887,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2494
+          },
+          "instrument": "^GSPC",
+          "missing_count": 19,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2494
+        },
+        {
+          "coverage": 0.9924453280318092,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.07238027014947788,
+            "full_std": 0.027617230023575613,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0013099613595696502,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.18804378254217896,
+            "trimmed_mean": 0.07107030878990823,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2496
+          },
+          "instrument": "^VIX",
+          "missing_count": 19,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2496
+        }
+      ],
+      "source_dataset": "public.market_prices",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 5
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.00350002789700067,
+            "first_half_valid_n": 1238,
+            "pooled_standardized_mean_difference": 0.5530969257719931,
+            "second_half_mean": 0.004112630192101489,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.2804095209288842
+          },
+          "instrument": "DX-Y.NYB",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 19,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.6000000000000001,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2495
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.015299779517474254,
+            "first_half_valid_n": 1272,
+            "pooled_standardized_mean_difference": 0.5610466328544199,
+            "second_half_mean": 0.020926763555119913,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.9546578827608427
+          },
+          "instrument": "XAGUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 19,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2563
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.008167857248301179,
+            "first_half_valid_n": 1272,
+            "pooled_standardized_mean_difference": 0.5893687907279648,
+            "second_half_mean": 0.010560721691402108,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 2.238051906103847
+          },
+          "instrument": "XAUUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 19,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2563
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.006799800993867053,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": 0.1859988058306844,
+            "second_half_mean": 0.007536505473720763,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.5020614458653051
+          },
+          "instrument": "^GSPC",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 19,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2494
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.0781575552290382,
+            "first_half_valid_n": 1238,
+            "pooled_standardized_mean_difference": -0.42421237488348373,
+            "second_half_mean": 0.06669483379932233,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 1.1352080627540069
+          },
+          "instrument": "^VIX",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 19,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.6000000000000001,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2496
+        }
+      ],
+      "temporal_stability_findings": []
+    },
+    {
+      "applicable_instruments": [
+        "DX-Y.NYB",
+        "XAGUSD",
+        "XAUUSD",
+        "^GSPC",
+        "^VIX"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "volatility",
+      "feature_id": "log_range_autocorrelation_1_20",
+      "formula": "corr(log(high/low)_(t-20:t-1), log(high/low)_(t-19:t)) over 20 adjacent pairs",
+      "known_limitations": [
+        "Uses the current and prior native OHLC rows; historical bar completion and first availability are unverified.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "RETAIN",
+      "redundancy_findings": [],
+      "robustness_findings": [
+        {
+          "coverage": 0.9920445505171042,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.019647905140146995,
+            "full_std": 0.24762562846451663,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.001880343276664427,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.6362551359024147,
+            "trimmed_mean": 0.017767561863482568,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2494
+          },
+          "instrument": "DX-Y.NYB",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2494
+        },
+        {
+          "coverage": 0.9922540666150271,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0043096930941402415,
+            "full_std": 0.22305282876800636,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.001519252718322255,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.5854875061038576,
+            "trimmed_mean": 0.0027904403758179865,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "instrument": "XAGUSD",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "coverage": 0.9922540666150271,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.001568742692891116,
+            "full_std": 0.2545249888819131,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.00768060337717338,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.6786968945500659,
+            "trimmed_mean": -0.006111860684282264,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "instrument": "XAUUSD",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "coverage": 0.9920413847990449,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.19811705549849312,
+            "full_std": 0.28216837372572445,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.006387424518330104,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.7929807229189593,
+            "trimmed_mean": 0.19172963098016302,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2493
+          },
+          "instrument": "^GSPC",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2493
+        },
+        {
+          "coverage": 0.9920477137176938,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.21310961597419484,
+            "full_std": 0.2405301570772482,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.006276232677964566,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.7980709146619936,
+            "trimmed_mean": 0.20683338329623027,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2495
+          },
+          "instrument": "^VIX",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2495
+        }
+      ],
+      "source_dataset": "public.market_prices",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 5
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.017369071920285382,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": 0.018256146320618966,
+            "second_half_mean": 0.02189048007488749,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.7458550240592038
+          },
+          "instrument": "DX-Y.NYB",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2494
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.031054728035407125,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": -0.2396074226907131,
+            "second_half_mean": -0.022021011329058992,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.3210480122255475
+          },
+          "instrument": "XAGUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.0,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.0379540888237983,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": 0.31182052354522866,
+            "second_half_mean": 0.04047929176935297,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 0.9675716911954942
+          },
+          "instrument": "XAUUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.19999999999999998,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.2661616640733923,
+            "first_half_valid_n": 1236,
+            "pooled_standardized_mean_difference": -0.49246619017803317,
+            "second_half_mean": 0.1312092303604061,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.2355381262107294
+          },
+          "instrument": "^GSPC",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.0,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2493
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.2249299651421871,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": -0.09756186112720282,
+            "second_half_mean": 0.2014865858304695,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 1.2520781287448266
+          },
+          "instrument": "^VIX",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.0,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2495
+        }
+      ],
+      "temporal_stability_findings": []
+    },
+    {
+      "applicable_instruments": [
+        "CPIAUCSL",
+        "DFF",
+        "DFII10"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "macro_dynamics",
+      "feature_id": "macro_change_acceleration",
+      "formula": "{\"CPIAUCSL\":\"(value_t/value_(t-1)-1) - (value_(t-1)/value_(t-2)-1), consecutive months\",\"DFF\":\"(value_t-value_(t-1)) - (value_(t-1)-value_(t-2))\",\"DFII10\":\"(value_t-value_(t-1)) - (value_(t-1)-value_(t-2))\"}",
+      "known_limitations": [
+        "Current and two prior native stored rows; CPI requires consecutive calendar months. No release/vintage clock is available.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "RETAIN",
+      "redundancy_findings": [],
+      "robustness_findings": [
+        {
+          "coverage": 0.9576271186440678,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 2.137540781428632e-05,
+            "full_std": 0.0028526221422548333,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.00019555769284009165,
+            "quantile": 0.99,
+            "tail_n": 2,
+            "tail_threshold_abs": 0.008848251375090876,
+            "trimmed_mean": 0.00021693310065437797,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 113
+          },
+          "instrument": "CPIAUCSL",
+          "missing_count": 5,
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 113
+        },
+        {
+          "coverage": 0.9994525047905831,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 3.7488272323903064e-19,
+            "full_std": 0.05613145041799113,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -8.271298593879124e-06,
+            "quantile": 0.99,
+            "tail_n": 24,
+            "tail_threshold_abs": 0.25,
+            "trimmed_mean": -8.27129859387875e-06,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 3651
+          },
+          "instrument": "DFF",
+          "missing_count": 2,
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 3651
+        },
+        {
+          "coverage": 0.8727481793790725,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": -0.0003162055335968368,
+            "full_std": 0.06785365057472043,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.00121642726308686,
+            "quantile": 0.99,
+            "tail_n": 22,
+            "tail_threshold_abs": 0.2199999999999997,
+            "trimmed_mean": 0.0009002217294900231,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2277
+          },
+          "instrument": "DFII10",
+          "missing_count": 332,
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 2277
+        }
+      ],
+      "source_dataset": "public.macro_indicators",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 3
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 9.816009884941278e-05,
+            "first_half_valid_n": 57,
+            "pooled_standardized_mean_difference": -0.05409223392192007,
+            "second_half_mean": -5.6780438417895936e-05,
+            "second_half_valid_n": 56,
+            "variance_ratio_second_over_first": 1.8656908473788034
+          },
+          "instrument": "CPIAUCSL",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 5,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 113
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 6.115280674633153e-19,
+            "first_half_valid_n": 1824,
+            "pooled_standardized_mean_difference": -8.423750307094273e-18,
+            "second_half_mean": 1.386259592187268e-19,
+            "second_half_valid_n": 1827,
+            "variance_ratio_second_over_first": 1.7965080557691524
+          },
+          "instrument": "DFF",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 2,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": null,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 3651
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.00025438596491227837,
+            "first_half_valid_n": 1140,
+            "pooled_standardized_mean_difference": -0.0018241479986474628,
+            "second_half_mean": -0.00037818821459982435,
+            "second_half_valid_n": 1137,
+            "variance_ratio_second_over_first": 2.3715477438138524
+          },
+          "instrument": "DFII10",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 332,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7745966692414834,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 2277
+        }
+      ],
+      "temporal_stability_findings": []
+    },
+    {
+      "applicable_instruments": [
+        "CPIAUCSL",
+        "DFF",
+        "DFII10"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "macro_dynamics",
+      "feature_id": "macro_change_directional_balance_20",
+      "formula": "mean(sign(native_change_i), i=t-19..t); CPI native_change is adjacent-month percent change",
+      "known_limitations": [
+        "Trailing native observation changes through the current observation; no release/vintage clock is available.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "RETAIN_WITH_WARNING",
+      "redundancy_findings": [],
+      "robustness_findings": [
+        {
+          "coverage": 0.7288135593220338,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.8093023255813959,
+            "full_std": 0.14276917361848293,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0,
+            "quantile": 0.99,
+            "tail_n": 0,
+            "tail_threshold_abs": 1.0,
+            "trimmed_mean": 0.8093023255813959,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 86
+          },
+          "instrument": "CPIAUCSL",
+          "missing_count": 32,
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 86
+        },
+        {
+          "coverage": 0.9945250479058309,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.00275254610514726,
+            "full_std": 0.056993011345440506,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.002445679567156592,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.25,
+            "trimmed_mean": 0.005198225672303852,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 3633
+          },
+          "instrument": "DFF",
+          "missing_count": 20,
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 3633
+        },
+        {
+          "coverage": 0.27558451513990034,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": -0.02197496522948539,
+            "full_std": 0.2076623959256455,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.004864165790495215,
+            "quantile": 0.99,
+            "tail_n": 6,
+            "tail_threshold_abs": 0.5,
+            "trimmed_mean": -0.017110799438990177,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 719
+          },
+          "instrument": "DFII10",
+          "missing_count": 1890,
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 719
+        }
+      ],
+      "source_dataset": "public.macro_indicators",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 3
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.6794871794871793,
+            "first_half_valid_n": 39,
+            "pooled_standardized_mean_difference": 2.990465829028657,
+            "second_half_mean": 0.9170212765957445,
+            "second_half_valid_n": 47,
+            "variance_ratio_second_over_first": 0.1608690304952061
+          },
+          "instrument": "CPIAUCSL",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 32,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7378647873726218,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 86
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.0006367663344407543,
+            "first_half_valid_n": 1806,
+            "pooled_standardized_mean_difference": 0.11844526974552647,
+            "second_half_mean": 0.006102900930487137,
+            "second_half_valid_n": 1827,
+            "variance_ratio_second_over_first": 0.14230526357217807
+          },
+          "instrument": "DFF",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": null,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 3633
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.08030303030303029,
+            "first_half_valid_n": 363,
+            "pooled_standardized_mean_difference": 0.5911986446477095,
+            "second_half_mean": 0.03749999999999999,
+            "second_half_valid_n": 356,
+            "variance_ratio_second_over_first": 1.076050660841478
+          },
+          "instrument": "DFII10",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 1890,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.6000000000000001,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 719
+        }
+      ],
+      "temporal_stability_findings": [
+        {
+          "instrument": "CPIAUCSL",
+          "interpretation": "large descriptive distribution shift; not evidence of predictive instability or alpha",
+          "method": "first-versus-second chronological half pooled standardized mean difference",
+          "metric_value": 2.990465829028657,
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 86,
+          "variance_ratio_second_over_first": 0.1608690304952061
+        }
+      ]
+    },
+    {
+      "applicable_instruments": [
+        "CPIAUCSL",
+        "DFF",
+        "DFII10"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "macro_dynamics",
+      "feature_id": "macro_change_volatility_20",
+      "formula": "population_std(native_change_i, i=t-19..t); CPI native_change is adjacent-month percent change",
+      "known_limitations": [
+        "Trailing native observation changes through the current observation; no release/vintage clock is available.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "RETAIN",
+      "redundancy_findings": [],
+      "robustness_findings": [
+        {
+          "coverage": 0.7288135593220338,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0023682567531013473,
+            "full_std": 0.000926600475398889,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -1.8598962820207555e-05,
+            "quantile": 0.99,
+            "tail_n": 1,
+            "tail_threshold_abs": 0.0037413035456092614,
+            "trimmed_mean": 0.00234965779028114,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 86
+          },
+          "instrument": "CPIAUCSL",
+          "missing_count": 32,
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 86
+        },
+        {
+          "coverage": 0.9945250479058309,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.01725972378414692,
+            "full_std": 0.0344469134818097,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0011025925351782553,
+            "quantile": 0.99,
+            "tail_n": 23,
+            "tail_threshold_abs": 0.1634892962857202,
+            "trimmed_mean": 0.016157131248968663,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 3633
+          },
+          "instrument": "DFF",
+          "missing_count": 20,
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 3633
+        },
+        {
+          "coverage": 0.27558451513990034,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.044568180419977996,
+            "full_std": 0.02598450026596341,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0013804909493665071,
+            "quantile": 0.99,
+            "tail_n": 8,
+            "tail_threshold_abs": 0.1662933103393103,
+            "trimmed_mean": 0.04318768947061149,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 719
+          },
+          "instrument": "DFII10",
+          "missing_count": 1890,
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 719
+        }
+      ],
+      "source_dataset": "public.macro_indicators",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 3
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.0023293396625535226,
+            "first_half_valid_n": 39,
+            "pooled_standardized_mean_difference": 0.07645404069244888,
+            "second_half_mean": 0.002400549658024011,
+            "second_half_valid_n": 47,
+            "variance_ratio_second_over_first": 1.062333850794248
+          },
+          "instrument": "CPIAUCSL",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 32,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.19999999999999998,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 86
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.016794954799569817,
+            "first_half_valid_n": 1806,
+            "pooled_standardized_mean_difference": 0.026828288590489233,
+            "second_half_mean": 0.017719150596487498,
+            "second_half_valid_n": 1827,
+            "variance_ratio_second_over_first": 2.107745952862086
+          },
+          "instrument": "DFF",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.9486832980505139,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 3633
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.036903624826454484,
+            "first_half_valid_n": 363,
+            "pooled_standardized_mean_difference": 0.6236650756758807,
+            "second_half_mean": 0.05238344356730674,
+            "second_half_valid_n": 356,
+            "variance_ratio_second_over_first": 0.4487980713711712
+          },
+          "instrument": "DFII10",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 1890,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 719
+        }
+      ],
+      "temporal_stability_findings": []
+    },
+    {
+      "applicable_instruments": [
+        "CPIAUCSL",
+        "DFF",
+        "DFII10"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "macro_dynamics",
+      "feature_id": "macro_native_change",
+      "formula": "{\"CPIAUCSL\":\"value_t / value_(t-1) - 1, adjacent observed months only\",\"DFF\":\"value_t - value_(t-1), adjacent stored native observations\",\"DFII10\":\"value_t - value_(t-1), adjacent stored native observations\"}",
+      "known_limitations": [
+        "Observation/reference date only; no release, vintage, or first-available clock is stored.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "RETAIN",
+      "redundancy_findings": [],
+      "robustness_findings": [
+        {
+          "coverage": 0.9745762711864406,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0028246812620512695,
+            "full_std": 0.0028767536258613264,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.00015989444446942204,
+            "quantile": 0.99,
+            "tail_n": 2,
+            "tail_threshold_abs": 0.010943865022050256,
+            "trimmed_mean": 0.0026647868175818474,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 115
+          },
+          "instrument": "CPIAUCSL",
+          "missing_count": 3,
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 115
+        },
+        {
+          "coverage": 0.9997262523952916,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0009501642935377875,
+            "full_std": 0.039465071909500965,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0009695119994526576,
+            "quantile": 0.99,
+            "tail_n": 34,
+            "tail_threshold_abs": 0.0999999999999999,
+            "trimmed_mean": -1.9347705914870106e-05,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 3652
+          },
+          "instrument": "DFF",
+          "missing_count": 1,
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 3652
+        },
+        {
+          "coverage": 0.915293215791491,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0009882747068676717,
+            "full_std": 0.048811031840803834,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.00010125232015935543,
+            "quantile": 0.99,
+            "tail_n": 20,
+            "tail_threshold_abs": 0.1600000000000001,
+            "trimmed_mean": 0.0010895270270270272,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2388
+          },
+          "instrument": "DFII10",
+          "missing_count": 221,
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 2388
+        }
+      ],
+      "source_dataset": "public.macro_indicators",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 3
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.0022618368364479705,
+            "first_half_valid_n": 58,
+            "pooled_standardized_mean_difference": 0.40095907838701017,
+            "second_half_mean": 0.003397400151261644,
+            "second_half_valid_n": 57,
+            "variance_ratio_second_over_first": 1.1375045021793677
+          },
+          "instrument": "CPIAUCSL",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 3,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 115
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.00018082191780821908,
+            "first_half_valid_n": 1825,
+            "pooled_standardized_mean_difference": 0.05730010441600651,
+            "second_half_mean": 0.0020799124247400107,
+            "second_half_valid_n": 1827,
+            "variance_ratio_second_over_first": 1.8402143560858915
+          },
+          "instrument": "DFF",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 1,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": null,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 3652
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.0006527196652719656,
+            "first_half_valid_n": 1195,
+            "pooled_standardized_mean_difference": 0.0673190655038059,
+            "second_half_mean": 0.002632020117351215,
+            "second_half_valid_n": 1193,
+            "variance_ratio_second_over_first": 2.091318723181466
+          },
+          "instrument": "DFII10",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 221,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.316227766016838,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+          "valid_n": 2388
+        }
+      ],
+      "temporal_stability_findings": []
+    },
+    {
+      "applicable_instruments": [
+        "DX-Y.NYB",
+        "XAGUSD",
+        "XAUUSD",
+        "^GSPC",
+        "^VIX"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "ohlc_structure",
+      "feature_id": "open_to_prior_close_log_change",
+      "formula": "log(open_t / close_(t-1)), where t-1 is the previous stored native row for the same symbol",
+      "known_limitations": [
+        "Uses current stored open and previous stored close; session meaning and historical availability are unverified.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "RETAIN",
+      "redundancy_findings": [],
+      "robustness_findings": [
+        {
+          "coverage": 0.9996022275258553,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": -8.915963375958023e-05,
+            "full_std": 0.0011913763406484106,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 2.5340819259630904e-05,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.004256823782151395,
+            "trimmed_mean": -6.381881449994933e-05,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2513
+          },
+          "instrument": "DX-Y.NYB",
+          "missing_count": 1,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2513
+        },
+        {
+          "coverage": 0.9996127033307514,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 7.517655407708764e-05,
+            "full_std": 0.0021681214767082803,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -6.051815725513694e-06,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.008747619986111704,
+            "trimmed_mean": 6.912473835157394e-05,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2581
+          },
+          "instrument": "XAGUSD",
+          "missing_count": 1,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2581
+        },
+        {
+          "coverage": 0.9996127033307514,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 8.226836181382537e-05,
+            "full_std": 0.0011881084547946447,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -7.3240853424110484e-06,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.005365728487131975,
+            "trimmed_mean": 7.494427647141432e-05,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2581
+          },
+          "instrument": "XAUUSD",
+          "missing_count": 1,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2581
+        },
+        {
+          "coverage": 0.9996020692399522,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.00033627990414172615,
+            "full_std": 0.005530029021974953,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 5.4205998902878585e-05,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.020533524565767347,
+            "trimmed_mean": 0.00039048590304460474,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2512
+          },
+          "instrument": "^GSPC",
+          "missing_count": 1,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2512
+        },
+        {
+          "coverage": 0.9996023856858847,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.009309200073351188,
+            "full_std": 0.04004067515141525,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.001333624897504701,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.1513999954066702,
+            "trimmed_mean": 0.007975575175846487,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2514
+          },
+          "instrument": "^VIX",
+          "missing_count": 1,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2514
+        }
+      ],
+      "source_dataset": "public.market_prices",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 5
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.00011694947401750222,
+            "first_half_valid_n": 1256,
+            "pooled_standardized_mean_difference": 0.04663650136547103,
+            "second_half_mean": -6.139190156868922e-05,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.2213066447475518
+          },
+          "instrument": "DX-Y.NYB",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 1,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.632455532033676,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2513
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 2.3187812509141862e-06,
+            "first_half_valid_n": 1290,
+            "pooled_standardized_mean_difference": 0.06720709352219874,
+            "second_half_mean": 0.00014797789175777215,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 352.98363101515304
+          },
+          "instrument": "XAGUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 1,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7745966692414834,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2581
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 1.2848219881850003e-05,
+            "first_half_valid_n": 1290,
+            "pooled_standardized_mean_difference": 0.11699015169950457,
+            "second_half_mean": 0.0001516347313663027,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 30.28463104611293
+          },
+          "instrument": "XAUUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 1,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7745966692414834,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2581
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.00042101420153483823,
+            "first_half_valid_n": 1255,
+            "pooled_standardized_mean_difference": -0.030618267372441752,
+            "second_half_mean": 0.00025168042663308997,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.7555085500668934
+          },
+          "instrument": "^GSPC",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 1,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.0,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2512
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.00700039911500216,
+            "first_half_valid_n": 1256,
+            "pooled_standardized_mean_difference": 0.11539995133700277,
+            "second_half_mean": 0.011614330441941316,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 1.0912487987292558
+          },
+          "instrument": "^VIX",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 1,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2514
+        }
+      ],
+      "temporal_stability_findings": []
+    },
+    {
+      "applicable_instruments": [
+        "DX-Y.NYB",
+        "XAGUSD",
+        "XAUUSD",
+        "^GSPC",
+        "^VIX"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID",
+        "REDUNDANT"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "volatility",
+      "feature_id": "parkinson_volatility_20",
+      "formula": "sqrt(mean(log(high_i / low_i)^2, i=t-19..t) / (4*log(2)))",
+      "known_limitations": [
+        "Requires each current-window OHLC bar to be complete; historical completion/availability is unverified.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "DEPRIORITIZE_AS_REDUNDANT",
+      "redundancy_findings": [
+        {
+          "dataset": "market_prices",
+          "feature_id": "garman_klass_volatility_20",
+          "instrument": "DX-Y.NYB",
+          "interpretation": "high empirical descriptive overlap; formulas are not thereby mathematically equivalent",
+          "method": "pairwise complete finite Pearson r and Spearman rho",
+          "pearson_r": 0.9901237103059685,
+          "sample_size": 2495,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "spearman_rho": 0.9848522425765724,
+          "uncertainty_or_limitation": "Descriptive in-sample association; serial dependence is present and no inferential confidence interval is claimed.",
+          "valid_observation_count": 2495
+        },
+        {
+          "dataset": "market_prices",
+          "feature_id": "garman_klass_volatility_20",
+          "instrument": "XAGUSD",
+          "interpretation": "high empirical descriptive overlap; formulas are not thereby mathematically equivalent",
+          "method": "pairwise complete finite Pearson r and Spearman rho",
+          "pearson_r": 0.9961308363165389,
+          "sample_size": 2563,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "spearman_rho": 0.9928624516117918,
+          "uncertainty_or_limitation": "Descriptive in-sample association; serial dependence is present and no inferential confidence interval is claimed.",
+          "valid_observation_count": 2563
+        },
+        {
+          "dataset": "market_prices",
+          "feature_id": "garman_klass_volatility_20",
+          "instrument": "XAUUSD",
+          "interpretation": "high empirical descriptive overlap; formulas are not thereby mathematically equivalent",
+          "method": "pairwise complete finite Pearson r and Spearman rho",
+          "pearson_r": 0.9950528931715951,
+          "sample_size": 2563,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "spearman_rho": 0.9907575617188328,
+          "uncertainty_or_limitation": "Descriptive in-sample association; serial dependence is present and no inferential confidence interval is claimed.",
+          "valid_observation_count": 2563
+        },
+        {
+          "dataset": "market_prices",
+          "feature_id": "garman_klass_volatility_20",
+          "instrument": "^GSPC",
+          "interpretation": "high empirical descriptive overlap; formulas are not thereby mathematically equivalent",
+          "method": "pairwise complete finite Pearson r and Spearman rho",
+          "pearson_r": 0.996974276152306,
+          "sample_size": 2494,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "spearman_rho": 0.9954621202855678,
+          "uncertainty_or_limitation": "Descriptive in-sample association; serial dependence is present and no inferential confidence interval is claimed.",
+          "valid_observation_count": 2494
+        },
+        {
+          "dataset": "market_prices",
+          "feature_id": "garman_klass_volatility_20",
+          "instrument": "^VIX",
+          "interpretation": "high empirical descriptive overlap; formulas are not thereby mathematically equivalent",
+          "method": "pairwise complete finite Pearson r and Spearman rho",
+          "pearson_r": 0.9897779114216896,
+          "sample_size": 2496,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "spearman_rho": 0.9881498116839947,
+          "uncertainty_or_limitation": "Descriptive in-sample association; serial dependence is present and no inferential confidence interval is claimed.",
+          "valid_observation_count": 2496
+        }
+      ],
+      "robustness_findings": [
+        {
+          "coverage": 0.992442322991249,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.003802830985906784,
+            "full_std": 0.0011431031725056555,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -4.797278834259592e-05,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.008127043813730899,
+            "trimmed_mean": 0.003754858197564188,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2495
+          },
+          "instrument": "DX-Y.NYB",
+          "missing_count": 19,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2495
+        },
+        {
+          "coverage": 0.9926413632842758,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.01805506250158144,
+            "full_std": 0.010526358955406755,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0006727338308683585,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.05239504823484991,
+            "trimmed_mean": 0.01738232867071308,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2563
+          },
+          "instrument": "XAGUSD",
+          "missing_count": 19,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2563
+        },
+        {
+          "coverage": 0.9926413632842758,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.009328267295525288,
+            "full_std": 0.004184325670526694,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.00023258039097322214,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.026293817590729206,
+            "trimmed_mean": 0.009095686904552066,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2563
+          },
+          "instrument": "XAUUSD",
+          "missing_count": 19,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2563
+        },
+        {
+          "coverage": 0.9924393155590927,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0072895758722635855,
+            "full_std": 0.004135996992077405,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.00023545051227991456,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.024181836444579087,
+            "trimmed_mean": 0.007054125359983671,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2494
+          },
+          "instrument": "^GSPC",
+          "missing_count": 19,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2494
+        },
+        {
+          "coverage": 0.9924453280318092,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.07107311782002836,
+            "full_std": 0.027178324110950502,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0012652343388638854,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.1792548119540339,
+            "trimmed_mean": 0.06980788348116447,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2496
+          },
+          "instrument": "^VIX",
+          "missing_count": 19,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2496
+        }
+      ],
+      "source_dataset": "public.market_prices",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 5
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.003497466532999307,
+            "first_half_valid_n": 1238,
+            "pooled_standardized_mean_difference": 0.5498098009596111,
+            "second_half_mean": 0.004103579747004204,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.364736191465592
+          },
+          "instrument": "DX-Y.NYB",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 19,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.6000000000000001,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2495
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.015126527896185602,
+            "first_half_valid_n": 1272,
+            "pooled_standardized_mean_difference": 0.5745690730784951,
+            "second_half_mean": 0.020940497062436208,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 2.0294792781091853
+          },
+          "instrument": "XAGUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 19,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2563
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.00806326252527065,
+            "first_half_valid_n": 1272,
+            "pooled_standardized_mean_difference": 0.6290778862512652,
+            "second_half_mean": 0.010574654644684,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 2.2667278096947268
+          },
+          "instrument": "XAUUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 19,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2563
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.00688886382185252,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": 0.19308218234096328,
+            "second_half_mean": 0.007683912233726187,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.5300341529712935
+          },
+          "instrument": "^GSPC",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 19,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2494
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.07602787384495595,
+            "first_half_valid_n": 1238,
+            "pooled_standardized_mean_difference": -0.3677057196951692,
+            "second_half_mean": 0.06619713375098198,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 1.1201164587727843
+          },
+          "instrument": "^VIX",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 19,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.6000000000000001,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2496
+        }
+      ],
+      "temporal_stability_findings": []
+    },
+    {
+      "applicable_instruments": [
+        "DX-Y.NYB",
+        "XAGUSD",
+        "XAUUSD",
+        "^GSPC",
+        "^VIX"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "price_path_dynamics",
+      "feature_id": "price_directional_balance_20",
+      "formula": "mean(sign(log(close_i / close_(i-1))) over the 20 latest returns)",
+      "known_limitations": [
+        "Uses current and prior native rows as stored; historical bar availability is unverified.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "RETAIN",
+      "redundancy_findings": [],
+      "robustness_findings": [
+        {
+          "coverage": 0.9920445505171042,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.014595028067361664,
+            "full_std": 0.20301946636162782,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.004153911110663974,
+            "quantile": 0.99,
+            "tail_n": 23,
+            "tail_threshold_abs": 0.5,
+            "trimmed_mean": 0.01044111695669769,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2494
+          },
+          "instrument": "DX-Y.NYB",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2494
+        },
+        {
+          "coverage": 0.9922540666150271,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0518735362997658,
+            "full_std": 0.19597273577970303,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0010930648790161215,
+            "quantile": 0.99,
+            "tail_n": 17,
+            "tail_threshold_abs": 0.5,
+            "trimmed_mean": 0.05296660117878192,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "instrument": "XAGUSD",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "coverage": 0.9922540666150271,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.07466822794691645,
+            "full_std": 0.19928216354762246,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.004082305807710795,
+            "quantile": 0.99,
+            "tail_n": 19,
+            "tail_threshold_abs": 0.5,
+            "trimmed_mean": 0.07058592213920566,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "instrument": "XAUUSD",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "coverage": 0.9920413847990449,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.09634977938227035,
+            "full_std": 0.21485444603846449,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0007272894224310128,
+            "quantile": 0.99,
+            "tail_n": 3,
+            "tail_threshold_abs": 0.5999999999999999,
+            "trimmed_mean": 0.09562248995983934,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2493
+          },
+          "instrument": "^GSPC",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2493
+        },
+        {
+          "coverage": 0.9920477137176938,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": -0.10344689378757514,
+            "full_std": 0.19011282337295593,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0026609203897517003,
+            "quantile": 0.99,
+            "tail_n": 14,
+            "tail_threshold_abs": 0.5,
+            "trimmed_mean": -0.10078597339782344,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2495
+          },
+          "instrument": "^VIX",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2495
+        }
+      ],
+      "source_dataset": "public.market_prices",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 5
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.014632174616006462,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": 0.2885360220879786,
+            "second_half_mean": 0.04335719968178201,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.110089288501722
+          },
+          "instrument": "DX-Y.NYB",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.2581988897471611,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2494
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.03328088119590873,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": 0.18908080179472386,
+            "second_half_mean": 0.07017815646785436,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 0.9091205942703195
+          },
+          "instrument": "XAGUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.4472135954999579,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.08284815106215576,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": -0.08150973882513594,
+            "second_half_mean": 0.06661502711076685,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.013720763609784
+          },
+          "instrument": "XAUUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": null,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.13220064724919092,
+            "first_half_valid_n": 1236,
+            "pooled_standardized_mean_difference": -0.3354945515145175,
+            "second_half_mean": 0.061097852028639606,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.053347322687044
+          },
+          "instrument": "^GSPC",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.316227766016838,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2493
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.09708973322554565,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": -0.06634276556019926,
+            "second_half_mean": -0.10969793322734497,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 0.967309444992449
+          },
+          "instrument": "^VIX",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": null,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2495
+        }
+      ],
+      "temporal_stability_findings": []
+    },
+    {
+      "applicable_instruments": [
+        "DX-Y.NYB",
+        "XAGUSD",
+        "XAUUSD",
+        "^GSPC",
+        "^VIX"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "price_path_dynamics",
+      "feature_id": "price_path_efficiency_20",
+      "formula": "abs(log(close_t / close_(t-20))) / sum(abs(log(close_i / close_(i-1))) over the 20 latest returns)",
+      "known_limitations": [
+        "Uses current and prior native rows as stored; historical bar availability is unverified.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "RETAIN",
+      "redundancy_findings": [],
+      "robustness_findings": [
+        {
+          "coverage": 0.9920445505171042,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.2240460484778607,
+            "full_std": 0.15086189778149783,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.004600566128896921,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.6372009940615877,
+            "trimmed_mean": 0.21944548234896377,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2494
+          },
+          "instrument": "DX-Y.NYB",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2494
+        },
+        {
+          "coverage": 0.9922540666150271,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.2350089864907732,
+            "full_std": 0.1658306744368409,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.005279031287574926,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.7043518017997681,
+            "trimmed_mean": 0.22972995520319828,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "instrument": "XAGUSD",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "coverage": 0.9922540666150271,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.23970207935527485,
+            "full_std": 0.1777643883430016,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.005371633985836594,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.714001257638379,
+            "trimmed_mean": 0.23433044536943826,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "instrument": "XAUUSD",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "coverage": 0.9920413847990449,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.2504662645244146,
+            "full_std": 0.1677156284400593,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.004962972323219295,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.6881449046308546,
+            "trimmed_mean": 0.24550329220119532,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2493
+          },
+          "instrument": "^GSPC",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2493
+        },
+        {
+          "coverage": 0.9920477137176938,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.16689675574619922,
+            "full_std": 0.13118167405875533,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.004619573563335672,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.5685798054500183,
+            "trimmed_mean": 0.16227718218286355,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2495
+          },
+          "instrument": "^VIX",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2495
+        }
+      ],
+      "source_dataset": "public.market_prices",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 5
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.20908910546955725,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": 0.19762817638682795,
+            "second_half_mean": 0.23876501307712197,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.8241048647669308
+          },
+          "instrument": "DX-Y.NYB",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.6000000000000001,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2494
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.2324732131888252,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": 0.030343358466282354,
+            "second_half_mean": 0.23750547593056867,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.0625072857463935
+          },
+          "instrument": "XAGUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.23914074923508377,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": 0.006265327722630096,
+            "second_half_mean": 0.24025471342403,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.054253934176536
+          },
+          "instrument": "XAUUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.2602784200265867,
+            "first_half_valid_n": 1236,
+            "pooled_standardized_mean_difference": -0.11620453998020623,
+            "second_half_mean": 0.2408180352478158,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.9465765012997391
+          },
+          "instrument": "^GSPC",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2493
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.16377365545986028,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": 0.04722116424237472,
+            "second_half_mean": 0.16996772160804438,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 1.0843114531094478
+          },
+          "instrument": "^VIX",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.19999999999999998,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2495
+        }
+      ],
+      "temporal_stability_findings": []
+    },
+    {
+      "applicable_instruments": [
+        "DX-Y.NYB",
+        "XAGUSD",
+        "XAUUSD",
+        "^GSPC",
+        "^VIX"
+      ],
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "classifications": [
+        "ENGINEERING_VALID"
+      ],
+      "engineering_validation_evidence": {
+        "manifest_implementation_hashes_verified": true,
+        "phase69_focused_tests": {
+          "passed": 91,
+          "status": "PASS",
+          "test_file_sha256": "347c7414896612e538091e058cefe0bfd550977cd2365ca38c24c89fa9ffd7d3"
+        }
+      },
+      "engineering_validation_status": "ENGINEERING_VALID",
+      "feature_family": "volatility",
+      "feature_id": "realized_volatility_20",
+      "formula": "sqrt(sum(log(close_i / close_(i-1))^2, i=t-19..t))",
+      "known_limitations": [
+        "Requires the current and previous close rows; actual historical bar availability is unverified.",
+        "Historical descriptive values do not establish predictive usefulness.",
+        "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone."
+      ],
+      "recommended_descriptive_library_disposition": "RETAIN",
+      "redundancy_findings": [],
+      "robustness_findings": [
+        {
+          "coverage": 0.9920445505171042,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.017464521703777394,
+            "full_std": 0.005796544965992079,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0002662369632364346,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.04155320630861752,
+            "trimmed_mean": 0.01719828474054096,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2494
+          },
+          "instrument": "DX-Y.NYB",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2494
+        },
+        {
+          "coverage": 0.9922540666150271,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.07888941261368697,
+            "full_std": 0.04902967569275198,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0032512287536131113,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.25509959517062747,
+            "trimmed_mean": 0.07563818386007386,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "instrument": "XAGUSD",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "coverage": 0.9922540666150271,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.041042300591635245,
+            "full_std": 0.019095245358955737,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0009981986855619879,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.09906336391837807,
+            "trimmed_mean": 0.04004410190607326,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "instrument": "XAUUSD",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "coverage": 0.9920413847990449,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.04220715047440064,
+            "full_std": 0.029064535246577292,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.002016590999520361,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.1660048890696436,
+            "trimmed_mean": 0.04019055947488028,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2493
+          },
+          "instrument": "^GSPC",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2493
+        },
+        {
+          "coverage": 0.9920477137176938,
+          "extreme_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.32690680835668656,
+            "full_std": 0.14197779118542103,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0061483968392986865,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.8417319498462336,
+            "trimmed_mean": 0.3207584115173879,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2495
+          },
+          "instrument": "^VIX",
+          "missing_count": 20,
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2495
+        }
+      ],
+      "source_dataset": "public.market_prices",
+      "supporting_evidence_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+        "research/features/quality/redundancy_analysis.json",
+        "research/features/quality/temporal_stability.json",
+        "research/features/quality/robustness_analysis.json",
+        "research/features/quality/verification.json"
+      ],
+      "temporal_evidence_summary": {
+        "insufficient_series_count": 0,
+        "series_count": 5
+      },
+      "temporal_series_evidence": [
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.01581512295267462,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": 0.5883943965436897,
+            "second_half_mean": 0.019087677037997075,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.7441789493893216
+          },
+          "instrument": "DX-Y.NYB",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.0,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2494
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.06509250493388978,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": 0.5814639636734457,
+            "second_half_mean": 0.09247258043787147,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 2.182116267806255
+          },
+          "instrument": "XAGUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.03455173259726326,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": 0.7164026664647666,
+            "second_half_mean": 0.04743231757137714,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 2.4090192026181865
+          },
+          "instrument": "XAUUSD",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2562
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.04091686193727827,
+            "first_half_valid_n": 1236,
+            "pooled_standardized_mean_difference": 0.0881139535162093,
+            "second_half_mean": 0.0434758828784446,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.305214211087048
+          },
+          "instrument": "^GSPC",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2493
+        },
+        {
+          "half_comparison": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.3445201837793786,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": -0.24787778663119764,
+            "second_half_mean": 0.3095874558941508,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 0.8212986753667595
+          },
+          "instrument": "^VIX",
+          "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+          "missing_count": 20,
+          "quarter_median_time_rank_spearman": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.0,
+            "valid_quarter_count": 4
+          },
+          "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+          "valid_n": 2495
+        }
+      ],
+      "temporal_stability_findings": []
+    }
+  ],
+  "input_verification": {
+    "database_snapshot_id": "783:783:",
+    "feature_count": 16,
+    "feature_ids": [
+      "candle_body_range_fraction",
+      "close_location_value",
+      "cot_net_position_change",
+      "cot_net_position_share",
+      "cot_noncommercial_spread_share",
+      "garman_klass_volatility_20",
+      "log_range_autocorrelation_1_20",
+      "macro_change_acceleration",
+      "macro_change_directional_balance_20",
+      "macro_change_volatility_20",
+      "macro_native_change",
+      "open_to_prior_close_log_change",
+      "parkinson_volatility_20",
+      "price_directional_balance_20",
+      "price_path_efficiency_20",
+      "realized_volatility_20"
+    ],
+    "manifest_sha256": "7f647a81d8dca87cae064f23c7527fe3a529764daaae22874c23622c166b0655",
+    "matrices": {
+      "cot_positioning": {
+        "feature_columns": [
+          "cot_noncommercial_spread_share@1.0.0",
+          "cot_net_position_change@1.0.0",
+          "cot_net_position_share@1.0.0"
+        ],
+        "instrument_count": 1,
+        "path": "cot_positioning.csv",
+        "rows": 522,
+        "sha256": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b"
+      },
+      "macro_indicators": {
+        "feature_columns": [
+          "macro_change_acceleration@1.0.0",
+          "macro_change_directional_balance_20@1.0.0",
+          "macro_change_volatility_20@1.0.0",
+          "macro_native_change@1.0.0"
+        ],
+        "instrument_count": 3,
+        "path": "macro_indicators.csv",
+        "rows": 6380,
+        "sha256": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+      },
+      "market_prices": {
+        "feature_columns": [
+          "price_path_efficiency_20@1.0.0",
+          "price_directional_balance_20@1.0.0",
+          "realized_volatility_20@1.0.0",
+          "parkinson_volatility_20@1.0.0",
+          "garman_klass_volatility_20@1.0.0",
+          "candle_body_range_fraction@1.0.0",
+          "open_to_prior_close_log_change@1.0.0",
+          "log_range_autocorrelation_1_20@1.0.0",
+          "close_location_value@1.0.0"
+        ],
+        "instrument_count": 5,
+        "path": "market_prices.csv",
+        "rows": 12706,
+        "sha256": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      }
+    },
+    "matrix_sha256": {
+      "cot_positioning": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+      "macro_indicators": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+      "market_prices": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+    },
+    "phase68_bundle_verification": {
+      "implementation_hashes": {
+        "src/quant/eda/features/contracts.py": "34b6a614ab62262e448aebc61dd438d0b9af5e64d2a780136853f72b8b9dd3b1",
+        "src/quant/eda/features/cot_dynamics.py": "14f8253b62a54f1c197be0b0bff6a45b99102adb7df8d4f55abe8d62004da5d1",
+        "src/quant/eda/features/dataset_catalog.py": "39a1ce17476a1e05e523600f47273a891f7deecc17ab2db328e453f17e8825db",
+        "src/quant/eda/features/feature_matrix.py": "c6914acf6dea03fa93e643ab31e533647df3b362e10fa412b97e6acd31c984f9",
+        "src/quant/eda/features/macro_cot_features.py": "2d9e53224927de2ff3d29796c4b32afd6c20cc5927740a1df44119dd10d55db3",
+        "src/quant/eda/features/macro_dynamics.py": "90142eccd15c59fd948a42e87e85e6948ac311f82ab29b56a4c4eedca59bfad0",
+        "src/quant/eda/features/market_dynamics.py": "e22368201a4166c366481c716b3c0cfc892d1662395bc4c9e3c7fa0de888d960",
+        "src/quant/eda/features/price_structure.py": "1e912ba5bf71f08db4dfabcc856d79ef200f9847b52fddc8c33ba61936013096",
+        "src/quant/eda/features/volatility_dynamics.py": "1e5a73c61cf618a331d98ceb4f33bba4e306d4dd902c31a9c97d7ee934029b59",
+        "src/quant/eda/features/volatility_features.py": "9184b30d5f6397f0b335e3185aa1192bcad46aa112c6d6ba9c4d76fde1dc1e39"
+      },
+      "input_verification_status": "PASS",
+      "status": "PASS",
+      "verified_artifact_count": 16
+    }
+  },
+  "phase": 69,
+  "registry_generator_sha256": "2484cdb4a0edc146da0cb37daf61c1e3e0ccaa9f2f847ecacc64f3891cc242ed",
+  "schema_version": 1,
+  "scope": "Descriptive engineering and statistical characterization only; no predictive target or model evaluation.",
+  "source_manifest": "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+  "source_matrix_hashes": {
+    "cot_positioning": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+    "macro_indicators": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+    "market_prices": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+  },
+  "source_snapshot_id": "783:783:"
+}

@@ -1,0 +1,59 @@
+{
+  "phase": 84,
+  "status": "BLOCKED_BY_CURRENT_EXISTING_OPERATION_CONTROLS",
+  "snapshot_id": "787:787:",
+  "authorization_evidence": {
+    "EDA_MISSION.md": {
+      "sha256": "912b4b157bb9878e18163f14fe30cb3347ed57b67c7c8b4fb1fdd8c15965dd9f",
+      "textual_claim": "Owner states existing PostgreSQL use for academic research, ML training, testing, evaluation already authorized; states this supersedes historical BLOCKED_SOURCE_RIGHTS."
+    },
+    "research/features/data_use_authorization.json": {
+      "sha256": "25b445a9bdfc6057c6aeb0fa009bf0f0b5dc8f8a428aabf53c1459c46bc2b96e",
+      "authorized_datasets": [
+        "public.market_prices",
+        "public.macro_indicators",
+        "public.cot_positioning"
+      ],
+      "authorized_purposes": [
+        "feature_engineering",
+        "descriptive_statistics",
+        "reproducibility_analysis"
+      ],
+      "limitation": "Predictive/model use remains subject to source timing and protocol eligibility gates."
+    },
+    "research/methodology/phase74/operation_eligibility.json": {
+      "sha256": "59811f0f7cd9b2f7e92f153d17870d677a37ad8a17df5005e17d11299bb6345d",
+      "decision": "retrospective_model_training BLOCK; historical_target_construction BLOCK; retrospective_model_evaluation_or_scoring BLOCK; source-operation authorization UNVERIFIED."
+    },
+    "research/quant/phase82/eligibility_result.json": {
+      "sha256": "255685e14b270bcbb306741383e6754cb760d0f1182e089018ac487678f85d4f",
+      "status": "INELIGIBLE",
+      "gates": {
+        "G4b_operation_authorized": "UNKNOWN",
+        "G5_target_construction_eligible": "UNKNOWN",
+        "G6_evaluation_interval_integrity_verified": "FAIL",
+        "G7_model_execution_eligible": "UNKNOWN"
+      }
+    }
+  },
+  "interpretation": "The EDA_MISSION contains a broader owner statement, but the structured registry that the current gates consume does not encode those model/target purposes; Phase74 and Phase82 therefore remain explicit unresolved execution decisions. No gate or authorization record was altered to force a pass.",
+  "current_runner_requirements": {
+    "all_required_G1_G7": "PASS",
+    "historical_pit": "PASS",
+    "operation_authorization": "PASS",
+    "target_eligibility": "PASS",
+    "exposure": "VERIFIED_UNEXPOSED",
+    "operation_evidence_records": "required"
+  },
+  "existing_conditions": {
+    "historical_pit": "UNKNOWN",
+    "operation_authorization": "UNKNOWN",
+    "target_eligibility": "UNKNOWN",
+    "exposure": "FAIL_EXPOSED"
+  },
+  "empirical_execution_performed": false,
+  "target_construction_performed": false,
+  "model_fit_performed": false,
+  "smallest_change_for_controlled_execution": "Use a source with hash-bound, operation-specific written authorization for target construction, training and evaluation, plus source availability timestamps and an evaluation interval that satisfies the existing runner. For current XAUUSD history specifically, a renewed structured authorization evidence record would resolve the textual/registry mismatch but would not resolve G6; a fresh unexposed cohort or different eligible source is also required.",
+  "no_source_or_security_control_changed": true
+}

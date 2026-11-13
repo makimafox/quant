@@ -1,0 +1,55 @@
+{
+  "phase": 84,
+  "classification": "RETROSPECTIVE_EXPLORATORY_DATE_LAG_ASSUMPTIONS_NOT_VERIFIED_PIT",
+  "snapshot_id": "787:787:",
+  "decision_time": "After the XAUUSD source bar closes, as required by the Phase84 brief; source provider bar-completion timestamps are not verified.",
+  "assumptions": {
+    "xauusd_market_features": {
+      "primary": "Feature at date t uses only that row and trailing rows; hypothetical forecast decision is after the date-t source bar close.",
+      "sensitivity": "No historical first-availability clock exists; no PIT-valid claim.",
+      "status": "ASSUMED"
+    },
+    "cross_asset_market_features": {
+      "primary_calendar_day_lag": 1,
+      "sensitivity_calendar_day_lag": 2,
+      "rule": "Use the latest feature whose source trade_date plus the stated calendar-day lag is no later than the XAUUSD origin date; this conservatively excludes same-date cross-asset bars.",
+      "status": "ASSUMED_SYNCHRONIZATION_AND_COMPLETION_UNVERIFIED"
+    },
+    "macro_daily_DFF_DFII10": {
+      "primary_calendar_day_lag": 1,
+      "sensitivity_calendar_day_lag": 2,
+      "rule": "Use latest observation with obs_date plus lag no later than XAUUSD origin date; release and first-availability clocks are not in the warehouse.",
+      "status": "ASSUMED_NOT_VERIFIED"
+    },
+    "macro_monthly_CPIAUCSL": {
+      "primary_calendar_day_lag": 45,
+      "sensitivity_calendar_day_lag": 60,
+      "rule": "Use latest observation with obs_date plus lag no later than XAUUSD origin date; lag is a conservative date-based proxy for monthly publication timing, not a reconstructed release calendar or vintage history.",
+      "status": "ASSUMED_NOT_VERIFIED"
+    },
+    "cot_weekly_GOLD": {
+      "primary_calendar_day_lag": 6,
+      "sensitivity_calendar_day_lag": 8,
+      "rule": "Use latest report with report_date plus lag no later than XAUUSD origin date. Primary lag approximates Tuesday positions, usual Friday publication, then the next market-date decision; sensitivity allows additional delay.",
+      "status": "ASSUMED_HOLIDAY_AND_HISTORICAL_RELEASE_DATES_UNVERIFIED"
+    }
+  },
+  "official_timing_references": [
+    {
+      "source": "CFTC Commitments of Traders release schedule and description",
+      "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm",
+      "supports": "COT reports are usually released Friday and use the previous Tuesday's positions; holidays may delay releases by one or two days."
+    },
+    {
+      "source": "CFTC Commitments of Traders overview and FAQ",
+      "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm",
+      "supports": "COT is generally based on Tuesday data and released Friday; this is a general schedule, not the warehouse's historical per-row release timestamp."
+    },
+    {
+      "source": "U.S. Bureau of Labor Statistics CPI release schedule",
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "supports": "CPI reference months have scheduled publication dates; no matching full historical release/vintage mapping is present in the warehouse."
+    }
+  ],
+  "use_limit": "These assumptions define candidate date alignment only. They do not change operation authorization or create historical PIT evidence. No target or model outcome may be inferred from the aligned features."
+}

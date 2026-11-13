@@ -1,0 +1,22 @@
+{
+  "authorization_basis": {
+    "operation_gate": "Phase74 target construction/model training/scoring remain blocked or unverified; Phase82/83 model eligibility is INELIGIBLE.",
+    "owner_attestation": "EDA_MISSION.md has broader owner-provided attestation; it is not reconciled into the structured authorization record used by the runner.",
+    "structured_record": "research/features/data_use_authorization.json permits feature_engineering, descriptive_statistics, and reproducibility_analysis only."
+  },
+  "blocker": "Do not construct targets or fit/score on the warehouse until the existing authorized reviewer reconciles structured authorization for target_generation, model_training, and model_evaluation for the frozen protocol.",
+  "empirical_metrics_written": false,
+  "empirical_predictions_written": false,
+  "empirical_status": "EMPIRICAL_ML_BLOCKED",
+  "empirical_supplier_invoked": false,
+  "empirical_target_generation_performed": false,
+  "empirical_training_performed": false,
+  "execution_classification": "SOFTWARE_TEST_ONLY",
+  "phase": 85,
+  "runner_status": "EXPLORATORY_RUNNER_VERIFIED",
+  "software_verification": {
+    "classification": "SOFTWARE_TEST_ONLY",
+    "command": "PYTHONPATH=.:src .venv/bin/pytest tests/eda/test_phase72_temporal_runner.py tests/eda/test_phase74_research_modes.py tests/eda/test_phase85_temporal_alignment.py tests/eda/test_phase85_model_execution.py tests/eda/test_phase85_ablation.py tests/eda/test_phase83_price_tournament_runner.py tests/eda/test_phase82_price_targets.py tests/eda/test_phase82_reproducibility.py tests/eda/test_phase79_models.py tests/eda/test_phase85_artifacts.py -q",
+    "result": "107 passed"
+  }
+}

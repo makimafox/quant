@@ -1,0 +1,1016 @@
+{
+  "authorization": {
+    "basis": "Owner-provided attestation in EDA_MISSION.md:117 authorizes academic research and ML use of existing PostgreSQL warehouse observations.",
+    "policy": "Use only as internal academic research; retain source-level limitations. No external data, source writes, or fabricated observations.",
+    "scope_status": "OWNER_ATTESTED; not independently verified against source/vendor terms. No predictive model was run."
+  },
+  "datasets": [
+    {
+      "availability_metadata": "report_date/ingested_at only; no publication timestamp, first-seen timestamp, or revision/vintage history.",
+      "dataset_id": "public.cot_positioning",
+      "date_range": {
+        "max": "2026-11-03",
+        "min": "2016-11-08"
+      },
+      "duplicate_primary_key_groups": 0,
+      "fields": [
+        {
+          "column_name": "report_date",
+          "data_type": "date",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "commodity",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "market_name",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "open_interest",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "net_speculative_position",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "noncomm_long",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "noncomm_short",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "noncomm_spread",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "comm_long",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "comm_short",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "reportable_long",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "reportable_short",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "nonreportable_long",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "nonreportable_short",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "source",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "ingested_at",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        }
+      ],
+      "groups": [
+        {
+          "identifier": "GOLD",
+          "max": "2026-11-03",
+          "median_calendar_gap_days": 7,
+          "min": "2016-11-08",
+          "n": 522
+        }
+      ],
+      "integrity_summary": {
+        "by_commodity": {
+          "GOLD": {
+            "ingestion_batches": 1,
+            "missing_net_position": 0,
+            "nonpositive_open_interest": 0,
+            "source": "cftc"
+          }
+        },
+        "interpretation": "Quality aggregates read directly in snapshot 783:783; report date is not publication availability."
+      },
+      "known_integrity_issues": "Primary key (commodity,report_date) has no duplicate groups; GOLD native fields are non-null per schema. No publication/vintage clock.",
+      "null_counts": {
+        "comm_long": 0,
+        "comm_short": 0,
+        "commodity": 0,
+        "ingested_at": 0,
+        "market_name": 0,
+        "net_speculative_position": 0,
+        "noncomm_long": 0,
+        "noncomm_short": 0,
+        "noncomm_spread": 0,
+        "nonreportable_long": 0,
+        "nonreportable_short": 0,
+        "open_interest": 0,
+        "report_date": 0,
+        "reportable_long": 0,
+        "reportable_short": 0,
+        "source": 0
+      },
+      "primary_key": [
+        "commodity",
+        "report_date"
+      ],
+      "relation_type": "BASE TABLE",
+      "research_profile": {
+        "feature_eligibility": "Historical descriptive transforms eligible; PIT joins/predictive use ineligible absent publication and revision history",
+        "instrument_or_series": "GOLD CFTC positioning",
+        "sampling_frequency": "weekly report dates",
+        "source_lineage_and_permission": "CFTC-labeled; owner attestation only",
+        "timestamp_interpretation": "report_date/ingested_at only; no publication, vintage, or first-available clock"
+      },
+      "row_count": 522,
+      "sampling_frequency": "Weekly GOLD report-date series."
+    },
+    {
+      "availability_metadata": "obs_date/source_obs_date/ingested_at only; no release timestamp, first-seen timestamp, or revision/vintage history.",
+      "dataset_id": "public.macro_indicators",
+      "date_range": {
+        "max": "2026-11-05",
+        "min": "2016-11-05"
+      },
+      "duplicate_primary_key_groups": 0,
+      "fields": [
+        {
+          "column_name": "obs_date",
+          "data_type": "date",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "series_id",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "value",
+          "data_type": "double precision",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "value_status",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "source",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "ingested_at",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "source_obs_date",
+          "data_type": "date",
+          "is_nullable": "NO"
+        }
+      ],
+      "groups": [
+        {
+          "identifier": "CPIAUCSL",
+          "max": "2026-09-01",
+          "median_calendar_gap_days": 31,
+          "min": "2016-12-01",
+          "n": 118
+        },
+        {
+          "identifier": "DFF",
+          "max": "2026-11-05",
+          "median_calendar_gap_days": 1,
+          "min": "2016-11-05",
+          "n": 3653
+        },
+        {
+          "identifier": "DFII10",
+          "max": "2026-11-05",
+          "median_calendar_gap_days": 1,
+          "min": "2016-11-07",
+          "n": 2609
+        }
+      ],
+      "integrity_summary": {
+        "by_series": {
+          "CPIAUCSL": {
+            "ingestion_batches": 1,
+            "median_calendar_gap_days": 31,
+            "non_observed": 1,
+            "null_values": 1,
+            "source": "fred"
+          },
+          "DFF": {
+            "ingestion_batches": 1,
+            "median_calendar_gap_days": 1,
+            "non_observed": 0,
+            "null_values": 0,
+            "source": "fred"
+          },
+          "DFII10": {
+            "ingestion_batches": 1,
+            "median_calendar_gap_days": 1,
+            "non_observed": 110,
+            "null_values": 110,
+            "source": "fred"
+          }
+        },
+        "interpretation": "Quality aggregates read directly in snapshot 783:783; no release or vintage clock exists."
+      },
+      "known_integrity_issues": "Primary key (series_id,obs_date) has no duplicates. SQL NULL is confined to source-missing macro values; current table contains 110 DFII10 null/source-missing rows and one CPIAUCSL null. No release/vintage clock.",
+      "null_counts": {
+        "ingested_at": 0,
+        "obs_date": 0,
+        "series_id": 0,
+        "source": 0,
+        "source_obs_date": 0,
+        "value": 111,
+        "value_status": 0
+      },
+      "primary_key": [
+        "series_id",
+        "obs_date"
+      ],
+      "relation_type": "BASE TABLE",
+      "research_profile": {
+        "feature_eligibility": "Historical descriptive transforms eligible; PIT joins/predictive use ineligible absent release and revision history",
+        "instrument_or_series": "economic series",
+        "sampling_frequency": "mixed daily/irregular/monthly native observation dates",
+        "source_lineage_and_permission": "FRED-labeled; owner attestation only",
+        "timestamp_interpretation": "obs_date/source_obs_date/ingested_at only; no release, vintage, or first-available clock"
+      },
+      "row_count": 6380,
+      "sampling_frequency": "Native irregular series: DFF/DFII10 daily-like and CPIAUCSL monthly; see per-series median_calendar_gap_days."
+    },
+    {
+      "availability_metadata": "source_timestamp_th/provider_timestamp_raw are source timestamp labels; ingested_at is one historical batch timestamp per series; none proves first availability or bar completion.",
+      "dataset_id": "public.market_prices",
+      "date_range": {
+        "max": "2026-11-05",
+        "min": "2016-11-06"
+      },
+      "duplicate_primary_key_groups": 0,
+      "fields": [
+        {
+          "column_name": "trade_date",
+          "data_type": "date",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "symbol",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "open",
+          "data_type": "double precision",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "high",
+          "data_type": "double precision",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "low",
+          "data_type": "double precision",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "close",
+          "data_type": "double precision",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "adj_close",
+          "data_type": "double precision",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "volume",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "price_status",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "ohlc_valid",
+          "data_type": "boolean",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "volume_status",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "source",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "source_timestamp_th",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "ingested_at",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "provider_timestamp_raw",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "provider_symbol",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "source_exchange",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "source_interval",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        }
+      ],
+      "groups": [
+        {
+          "identifier": "DX-Y.NYB",
+          "max": "2026-11-05",
+          "median_calendar_gap_days": 1,
+          "min": "2016-11-07",
+          "n": 2514,
+          "source_metadata_and_quality": {
+            "ingestion_batches": 1,
+            "invalid_ohlc": 0,
+            "non_observed_price": 0,
+            "non_observed_volume": 2514,
+            "provider_symbol": "not_supplied",
+            "source": "yfinance",
+            "source_exchange": "not_supplied",
+            "source_interval": "not_supplied"
+          }
+        },
+        {
+          "identifier": "^GSPC",
+          "max": "2026-11-05",
+          "median_calendar_gap_days": 1,
+          "min": "2016-11-07",
+          "n": 2513,
+          "source_metadata_and_quality": {
+            "ingestion_batches": 1,
+            "invalid_ohlc": 0,
+            "non_observed_price": 0,
+            "non_observed_volume": 1,
+            "provider_symbol": "not_supplied",
+            "source": "yfinance",
+            "source_exchange": "not_supplied",
+            "source_interval": "not_supplied"
+          }
+        },
+        {
+          "identifier": "^VIX",
+          "max": "2026-11-05",
+          "median_calendar_gap_days": 1,
+          "min": "2016-11-07",
+          "n": 2515,
+          "source_metadata_and_quality": {
+            "ingestion_batches": 1,
+            "invalid_ohlc": 0,
+            "non_observed_price": 0,
+            "non_observed_volume": 2515,
+            "provider_symbol": "not_supplied",
+            "source": "yfinance",
+            "source_exchange": "not_supplied",
+            "source_interval": "not_supplied"
+          }
+        },
+        {
+          "identifier": "XAGUSD",
+          "max": "2026-11-05",
+          "median_calendar_gap_days": 1,
+          "min": "2016-11-06",
+          "n": 2582,
+          "source_metadata_and_quality": {
+            "ingestion_batches": 1,
+            "invalid_ohlc": 0,
+            "non_observed_price": 0,
+            "non_observed_volume": 0,
+            "provider_symbol": "OANDA:XAGUSD",
+            "source": "tradingview",
+            "source_exchange": "OANDA",
+            "source_interval": "1d"
+          }
+        },
+        {
+          "identifier": "XAUUSD",
+          "max": "2026-11-05",
+          "median_calendar_gap_days": 1,
+          "min": "2016-11-06",
+          "n": 2582,
+          "source_metadata_and_quality": {
+            "ingestion_batches": 1,
+            "invalid_ohlc": 0,
+            "non_observed_price": 0,
+            "non_observed_volume": 0,
+            "provider_symbol": "OANDA:XAUUSD",
+            "source": "tradingview",
+            "source_exchange": "OANDA",
+            "source_interval": "1d"
+          }
+        }
+      ],
+      "integrity_summary": {
+        "by_symbol": {
+          "DX-Y.NYB": {
+            "ingestion_batches": 1,
+            "invalid_ohlc": 0,
+            "non_observed_price": 0,
+            "non_observed_volume": 2514,
+            "provider_symbol": "not_supplied",
+            "source": "yfinance",
+            "source_exchange": "not_supplied",
+            "source_interval": "not_supplied"
+          },
+          "XAGUSD": {
+            "ingestion_batches": 1,
+            "invalid_ohlc": 0,
+            "non_observed_price": 0,
+            "non_observed_volume": 0,
+            "provider_symbol": "OANDA:XAGUSD",
+            "source": "tradingview",
+            "source_exchange": "OANDA",
+            "source_interval": "1d"
+          },
+          "XAUUSD": {
+            "ingestion_batches": 1,
+            "invalid_ohlc": 0,
+            "non_observed_price": 0,
+            "non_observed_volume": 0,
+            "provider_symbol": "OANDA:XAUUSD",
+            "source": "tradingview",
+            "source_exchange": "OANDA",
+            "source_interval": "1d"
+          },
+          "^GSPC": {
+            "ingestion_batches": 1,
+            "invalid_ohlc": 0,
+            "non_observed_price": 0,
+            "non_observed_volume": 1,
+            "provider_symbol": "not_supplied",
+            "source": "yfinance",
+            "source_exchange": "not_supplied",
+            "source_interval": "not_supplied"
+          },
+          "^VIX": {
+            "ingestion_batches": 1,
+            "invalid_ohlc": 0,
+            "non_observed_price": 0,
+            "non_observed_volume": 2515,
+            "provider_symbol": "not_supplied",
+            "source": "yfinance",
+            "source_exchange": "not_supplied",
+            "source_interval": "not_supplied"
+          }
+        },
+        "interpretation": "Quality aggregates read directly in snapshot 783:783. volume_status differences are reported as source data states, not interpreted as comparable economic volume."
+      },
+      "known_integrity_issues": "Primary key (symbol,trade_date) has no duplicate groups. Prior validated inventory reports zero null/invalid/incoherent OHLC in this snapshot. XAGUSD 2026-01-29 extreme return remains unresolved; volume meaning and historical volume revisions unresolved. yfinance provider symbol/exchange/interval/raw event clocks not supplied.",
+      "null_counts": {
+        "adj_close": 0,
+        "close": 0,
+        "high": 0,
+        "ingested_at": 0,
+        "low": 0,
+        "ohlc_valid": 0,
+        "open": 0,
+        "price_status": 0,
+        "provider_symbol": 0,
+        "provider_timestamp_raw": 0,
+        "source": 0,
+        "source_exchange": 0,
+        "source_interval": 0,
+        "source_timestamp_th": 0,
+        "symbol": 0,
+        "trade_date": 0,
+        "volume": 0,
+        "volume_status": 0
+      },
+      "primary_key": [
+        "symbol",
+        "trade_date"
+      ],
+      "relation_type": "BASE TABLE",
+      "research_profile": {
+        "feature_eligibility": "Historical descriptive transforms eligible under owner attestation; PIT/predictive use ineligible absent verified availability and specific protocol",
+        "instrument_or_series": "multiple market instruments",
+        "sampling_frequency": "price observations daily-labelled; market OHLCV source labels TradingView/OANDA (metals) and yfinance (indices)",
+        "source_lineage_and_permission": "XAU/XAG TradingView/OANDA; indices yfinance; owner attestation only",
+        "timestamp_interpretation": "source_timestamp_th/provider_timestamp_raw are not authenticated availability clocks; one batch ingested_at per source history"
+      },
+      "row_count": 12706,
+      "sampling_frequency": "Daily-labelled per symbol; XAU/XAG interval metadata 1d; yfinance interval metadata absent. Median calendar gap is descriptive only."
+    },
+    {
+      "availability_metadata": "row-level observation-date and carry/age/status fields exist but explicitly do not authenticate historical source availability.",
+      "dataset_id": "public.quant_daily_features",
+      "date_range": {
+        "max": "2026-11-05",
+        "min": "2016-11-07"
+      },
+      "duplicate_primary_key_groups": 0,
+      "fields": [
+        {
+          "column_name": "trade_date",
+          "data_type": "date",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "gold_close",
+          "data_type": "double precision",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "silver_close",
+          "data_type": "double precision",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "sp500_close",
+          "data_type": "double precision",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "vix_close",
+          "data_type": "double precision",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "dxy_close",
+          "data_type": "double precision",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "fed_funds_rate",
+          "data_type": "double precision",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "real_yield_10y",
+          "data_type": "double precision",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "cpi",
+          "data_type": "double precision",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "gold_return_1d",
+          "data_type": "double precision",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "sp500_return_1d",
+          "data_type": "double precision",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "gold_volume_status",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "gold_ohlc_valid",
+          "data_type": "boolean",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "market_availability_status",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "outlier_review_status",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "feature_status",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "silver_close_obs_date",
+          "data_type": "date",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "silver_close_age_days",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "silver_close_is_carried",
+          "data_type": "boolean",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "silver_close_availability_status",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "sp500_close_obs_date",
+          "data_type": "date",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "sp500_close_age_days",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "sp500_close_is_carried",
+          "data_type": "boolean",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "sp500_close_availability_status",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "vix_close_obs_date",
+          "data_type": "date",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "vix_close_age_days",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "vix_close_is_carried",
+          "data_type": "boolean",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "vix_close_availability_status",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "dxy_close_obs_date",
+          "data_type": "date",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "dxy_close_age_days",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "dxy_close_is_carried",
+          "data_type": "boolean",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "dxy_close_availability_status",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "fed_funds_rate_obs_date",
+          "data_type": "date",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "fed_funds_rate_age_days",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "fed_funds_rate_is_carried",
+          "data_type": "boolean",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "fed_funds_rate_availability_status",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "real_yield_10y_obs_date",
+          "data_type": "date",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "real_yield_10y_age_days",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "real_yield_10y_is_carried",
+          "data_type": "boolean",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "real_yield_10y_availability_status",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "cpi_obs_date",
+          "data_type": "date",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "cpi_age_days",
+          "data_type": "bigint",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "cpi_is_carried",
+          "data_type": "boolean",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "cpi_availability_status",
+          "data_type": "character varying",
+          "is_nullable": "NO"
+        },
+        {
+          "column_name": "cpi_skipped_null_period",
+          "data_type": "boolean",
+          "is_nullable": "NO"
+        }
+      ],
+      "integrity_summary": {
+        "feature_status": "exploratory_observation_date_aligned_not_pit",
+        "interpretation": "Direct query in snapshot 783:783; derived wide table is not a point-in-time source.",
+        "market_availability_status": "session_label_only_not_bar_end",
+        "outlier_review_counts": {
+          "not_flagged": 1975,
+          "unresolved": 93
+        }
+      },
+      "known_integrity_issues": "Primary key trade_date has no duplicate groups. Derived values are marked observation-date-aligned/not PIT; historical outlier review statuses include unresolved rows.",
+      "null_counts": {
+        "cpi": 0,
+        "cpi_age_days": 0,
+        "cpi_availability_status": 0,
+        "cpi_is_carried": 0,
+        "cpi_obs_date": 0,
+        "cpi_skipped_null_period": 0,
+        "dxy_close": 0,
+        "dxy_close_age_days": 0,
+        "dxy_close_availability_status": 0,
+        "dxy_close_is_carried": 0,
+        "dxy_close_obs_date": 0,
+        "feature_status": 0,
+        "fed_funds_rate": 0,
+        "fed_funds_rate_age_days": 0,
+        "fed_funds_rate_availability_status": 0,
+        "fed_funds_rate_is_carried": 0,
+        "fed_funds_rate_obs_date": 0,
+        "gold_close": 0,
+        "gold_ohlc_valid": 0,
+        "gold_return_1d": 0,
+        "gold_volume_status": 0,
+        "market_availability_status": 0,
+        "outlier_review_status": 0,
+        "real_yield_10y": 0,
+        "real_yield_10y_age_days": 0,
+        "real_yield_10y_availability_status": 0,
+        "real_yield_10y_is_carried": 0,
+        "real_yield_10y_obs_date": 0,
+        "silver_close": 0,
+        "silver_close_age_days": 0,
+        "silver_close_availability_status": 0,
+        "silver_close_is_carried": 0,
+        "silver_close_obs_date": 0,
+        "sp500_close": 0,
+        "sp500_close_age_days": 0,
+        "sp500_close_availability_status": 0,
+        "sp500_close_is_carried": 0,
+        "sp500_close_obs_date": 0,
+        "sp500_return_1d": 0,
+        "trade_date": 0,
+        "vix_close": 0,
+        "vix_close_age_days": 0,
+        "vix_close_availability_status": 0,
+        "vix_close_is_carried": 0,
+        "vix_close_obs_date": 0
+      },
+      "primary_key": [
+        "trade_date"
+      ],
+      "relation_type": "BASE TABLE",
+      "research_profile": {
+        "feature_eligibility": "Descriptive analysis only; not PIT-safe; do not feed historical predictive matrix",
+        "instrument_or_series": "derived multi-source daily table",
+        "sampling_frequency": "daily gold-session labels",
+        "source_lineage_and_permission": "internal derived data, lineage from price/macro sources",
+        "timestamp_interpretation": "explicit status labels describe observation-date alignment/session labels, not authenticated availability"
+      },
+      "row_count": 2068,
+      "sampling_frequency": "Daily gold-session derived table."
+    },
+    {
+      "availability_metadata": "inherits non-PIT timing from quant_daily_features.",
+      "candidate_key": [
+        "trade_date"
+      ],
+      "dataset_id": "public.view_gold_eda_daily",
+      "date_range": {
+        "max": "2026-11-05",
+        "min": "2016-11-07"
+      },
+      "duplicate_candidate_key_groups": 0,
+      "duplicate_primary_key_groups": null,
+      "fields": [
+        {
+          "column_name": "trade_date",
+          "data_type": "date",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "spot_gold_close",
+          "data_type": "double precision",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "spot_silver_close",
+          "data_type": "double precision",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "gold_silver_ratio",
+          "data_type": "numeric",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "sp500_close",
+          "data_type": "double precision",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "sp500_close_obs_date",
+          "data_type": "date",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "sp500_close_age_days",
+          "data_type": "bigint",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "sp500_close_is_carried",
+          "data_type": "boolean",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "vix_close",
+          "data_type": "double precision",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "vix_close_obs_date",
+          "data_type": "date",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "vix_close_is_carried",
+          "data_type": "boolean",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "dxy_close",
+          "data_type": "double precision",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "dxy_close_obs_date",
+          "data_type": "date",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "dxy_close_is_carried",
+          "data_type": "boolean",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "fed_funds_rate",
+          "data_type": "double precision",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "real_yield_10y",
+          "data_type": "double precision",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "real_yield_10y_obs_date",
+          "data_type": "date",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "real_yield_10y_is_carried",
+          "data_type": "boolean",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "cpi",
+          "data_type": "double precision",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "cpi_obs_date",
+          "data_type": "date",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "cpi_skipped_null_period",
+          "data_type": "boolean",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "gold_return_1d",
+          "data_type": "double precision",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "sp500_return_1d",
+          "data_type": "double precision",
+          "is_nullable": "YES"
+        },
+        {
+          "column_name": "feature_status",
+          "data_type": "character varying",
+          "is_nullable": "YES"
+        }
+      ],
+      "integrity_summary": {
+        "interpretation": "View over quant_daily_features; duplicate derived surface, no additional independent observations."
+      },
+      "key_interpretation": "The view declares no primary key; trade_date was checked as a candidate key and has no duplicates.",
+      "known_integrity_issues": "Derived view repeats quant_daily_features and has no independent source lineage.",
+      "null_counts": "View exposes nullable SQL types; source base table quant_daily_features is complete. Not recomputed per-column because this is a derived duplicate and is excluded from feature inputs.",
+      "primary_key": [],
+      "relation_type": "VIEW",
+      "research_profile": {
+        "feature_eligibility": "Descriptive only; not an independent dataset",
+        "instrument_or_series": "derived view of quant_daily_features",
+        "sampling_frequency": "daily gold-session labels",
+        "source_lineage_and_permission": "view over internal derived table",
+        "timestamp_interpretation": "inherits underlying non-PIT timing limitations"
+      },
+      "row_count": 2068,
+      "sampling_frequency": "View over quant_daily_features; not independent observations."
+    }
+  ],
+  "inventory_version": 1,
+  "snapshot": {
+    "db": "quant_warehouse",
+    "read_only": "on",
+    "role": "quant",
+    "snapshot": "783:783:",
+    "started": "2026-11-12 16:48:02.739376+00:00"
+  }
+}

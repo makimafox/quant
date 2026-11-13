@@ -1,0 +1,49 @@
+{
+  "modes": {
+    "HISTORICAL_PIT_VALID": {
+      "compatibility": "Existing strict requirements preserved.",
+      "requirements": [
+        "all strict G1-G7 controls",
+        "verified historical PIT",
+        "verified unexposed final evaluation interval",
+        "reviewer-bound records and hashes",
+        "frozen target protocol",
+        "independent reproducibility evidence"
+      ]
+    },
+    "RETROSPECTIVE_EXPLORATORY": {
+      "claims": [
+        "EXPLORATORY_ASSOCIATION",
+        "EXPLORATORY_MODEL_RESULT"
+      ],
+      "evaluation_exposure": "EXPOSED or UNKNOWN may support exploratory development when the protocol exposure matches the split; never an untouched holdout.",
+      "pit": "UNKNOWN, PARTIAL, or CONTRADICTED may be represented only as uncertainty; explicit availability_assumptions are required.",
+      "prohibitions": [
+        "historical PIT-valid claims",
+        "production-ready backtest claims",
+        "untouched holdout claims"
+      ],
+      "required_controls": [
+        "dataset authorization",
+        "operation authorization for target_generation, model_training, model_evaluation",
+        "feature engineering and source lineage",
+        "target eligibility",
+        "model eligibility",
+        "reviewer-bound evidence records and hashes",
+        "frozen target protocol",
+        "chronological splits",
+        "temporal validation",
+        "train-only preprocessing"
+      ]
+    },
+    "SOFTWARE_TEST_ONLY": {
+      "claim": "SOFTWARE_TEST_ONLY; never market performance evidence.",
+      "fixture_source": "Deterministic in-module generator in runner.py.",
+      "supplier_policy": "Caller-provided feature and target suppliers are rejected."
+    }
+  },
+  "phase": 85,
+  "readiness": "Dry-run readiness verifies evidence records, hashes, operation authorization, exposure consistency, and frozen target protocol without invoking suppliers.",
+  "runner": "src/quant/eda/features/benchmark/runner.py",
+  "schema_version": 1
+}

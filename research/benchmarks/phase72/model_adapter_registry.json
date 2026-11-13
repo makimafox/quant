@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "phase": 72,
+  "status": "PIPELINE_IMPLEMENTED",
+  "empirical_fit_performed": false,
+  "adapters": [
+    {
+      "adapter_id": "training_mean",
+      "class": "TrainingMeanAdapter",
+      "target_types": ["continuous", "continuous_nonnegative"],
+      "requires_features": true,
+      "behavior": "predict the mean target fitted on training rows only"
+    },
+    {
+      "adapter_id": "persistence",
+      "class": "PersistenceAdapter",
+      "target_types": ["continuous", "continuous_nonnegative"],
+      "requires_features": true,
+      "required_feature_config": "lagged_target_column",
+      "behavior": "predict the explicit lagged-target feature at each prediction origin"
+    },
+    {
+      "adapter_id": "ridge",
+      "class": "RidgeAdapter",
+      "target_types": ["continuous", "continuous_nonnegative"],
+      "requires_features": true,
+      "behavior": "L2-regularized linear regression; deterministic alpha configuration"
+    },
+    {
+      "adapter_id": "logistic_regression",
+      "class": "LogisticAdapter",
+      "target_types": ["classification"],
+      "requires_features": true,
+      "behavior": "deterministic sklearn LogisticRegression; predict labels and class probabilities"
+    },
+    {
+      "adapter_id": "ewma_volatility",
+      "class": "EWMAVolatilityAdapter",
+      "target_types": ["continuous_nonnegative"],
+      "requires_features": true,
+      "behavior": "training-only EWMA level with configured alpha"
+    }
+  ],
+  "preprocessing": {
+    "class": "TrainOnlyPreprocessor",
+    "imputation": "median",
+    "scaling": "standard by default",
+    "fit_scope": "training_rows_only",
+    "allow_infinite_values": false
+  },
+  "limitations": [
+    "Adapter capability does not grant empirical execution authorization.",
+    "All target construction and model fitting remain behind Phase 72 eligibility gates.",
+    "Synthetic fixture outputs are SOFTWARE_TEST_ONLY and are not research findings."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "phase38-synthetic-cojump-contract.v1",
+  "status": "FROZEN_BEFORE_EXECUTION",
+  "classification": "SYNTHETIC_PIPELINE_DEMONSTRATION_ONLY",
+  "seed": 38001,
+  "days": 800,
+  "bars_per_day": 96,
+  "stream_names": ["synthetic_xau", "synthetic_vol"],
+  "latent_cojump_count_probabilities": {"0": 0.72, "1": 0.23, "2": 0.05},
+  "jump_magnitude_multiple_of_day_scale": 8.0,
+  "next_day_scale_formula": "base_scale * (1 + 2 * current_day_latent_cojump_count)",
+  "base_scale": 0.0002,
+  "feature": {
+    "name": "cojump_intensity",
+    "stream_scale": "1.4826 * median(abs(return - median(return)))",
+    "threshold": "absolute return > 4 * own-stream within-day robust scale",
+    "value": "count of synchronized bars exceeding both stream thresholds",
+    "failure_conditions": ["nonfinite values", "nonpositive robust scale", "zero feature variance"]
+  },
+  "target": "sum of squared synthetic_xau intraday returns for the following day",
+  "join": "feature day t predicts target day t+1; origins are days 0 through 798",
+  "split": {"train_pairs": 560, "test_pairs": 239, "order": "chronological"},
+  "model": {"family": "Ridge", "features": 1, "alpha": 1.0, "intercept": true, "standardization": "training-only z-score"},
+  "baseline": {"family": "EWMA", "lambda": 0.94, "update_through_origin": true, "forecast_next_day_variance": true},
+  "metric": "QLIKE = log(forecast) + target / forecast; positive finite forecast; finite nonnegative target",
+  "execution_limit": "one run, no retries, no tuning, no fallback, no uncertainty test",
+  "interpretation": "Planted relationship validates only the prototype plumbing; it provides no empirical validation, novelty claim, or market holdout."
+}

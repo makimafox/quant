@@ -1,0 +1,412 @@
+{
+  "classification_vocabularies": {
+    "authorization": [
+      "AUTHORIZED",
+      "UNVERIFIED",
+      "RESTRICTED",
+      "PROHIBITED",
+      "NOT_APPLICABLE"
+    ],
+    "output_claim_level": [
+      "DESCRIPTIVE_ONLY",
+      "EXPLORATORY_ASSOCIATION",
+      "EXPLORATORY_MODEL_RESULT",
+      "HISTORICAL_PIT_VALID_RESULT",
+      "PROSPECTIVE_VALIDATED_RESULT"
+    ],
+    "pit_evidence": [
+      "VERIFIED",
+      "PARTIAL",
+      "UNKNOWN",
+      "CONTRADICTED"
+    ]
+  },
+  "datasets": [
+    {
+      "current_evidence": {
+        "descriptive_authorization_basis": "Owner-attested internal registry scope for existing PostgreSQL observations and descriptive_statistics/feature_engineering; vendor terms are not independently verified.",
+        "descriptive_authorization_classification": "AUTHORIZED",
+        "historical_exposure_integrity": "FAIL for the three Phase 72 evaluated matrices; no complete cross-project access history establishes a sealed interval",
+        "pit_evidence": "UNKNOWN",
+        "predictive_operation_authorization": "UNVERIFIED",
+        "target_construction": "UNVERIFIED"
+      },
+      "dataset_id": "public.market_prices",
+      "evidence_refs": [
+        "research/features/data_use_authorization.json",
+        "research/eligibility/phase73/dataset_eligibility_matrix.json",
+        "research/eligibility/phase73/rights_target_eligibility.json",
+        "research/eligibility/phase73/pit_evidence.json",
+        "research/eligibility/phase73/evaluation_integrity.json",
+        "research/benchmarks/phase72/eligibility_results.json"
+      ],
+      "operations": {
+        "descriptive_transform_or_diagnostics": {
+          "authorization_status": "AUTHORIZED",
+          "decision": "ALLOW_WITHIN_RECORDED_SCOPE",
+          "max_claim": "DESCRIPTIVE_ONLY",
+          "pit_required": false,
+          "pit_status_must_be_reported": "UNKNOWN unless independently evidenced",
+          "restrictions": [
+            "read-only authorized internal observations",
+            "no claims about historical availability",
+            "no external export/publication unless separately authorized"
+          ]
+        },
+        "historical_pit_valid_backtest": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_status": "UNKNOWN",
+          "reason": "Missing verified source-availability/revision evidence, target eligibility, operation rights, and sealed interval."
+        },
+        "historical_target_construction": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_required": true,
+          "pit_status": "UNKNOWN",
+          "reason": "No verified operation-specific permission or target contract; no empirical target may be constructed."
+        },
+        "prospective_validation": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None until future observations mature and gates pass",
+          "decision": "PROTOCOL_ONLY",
+          "pit_status": "UNKNOWN",
+          "reason": "Rights, capture process, freeze/preregistration, future cohort, and independent audit are not established."
+        },
+        "publication_or_export": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK_UNLESS_SEPARATELY_AUTHORIZED",
+          "reason": "Registry does not include publication/export permission."
+        },
+        "retrospective_model_evaluation_or_scoring": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_required": "Not for an explicitly authorized exploratory association claim; mandatory for historical PIT-valid claims",
+          "reason": "Operation authorization unresolved; historical target construction blocked; prior interval exposure does not permit untouched-holdout claims."
+        },
+        "retrospective_model_training": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_required": "Not a prerequisite for exploratory label-free software work; required for PIT-valid claims",
+          "reason": "Registry purpose list excludes ML training; Phase 72 authorization gate is UNKNOWN. RETROSPECTIVE_EXPLORATORY cannot bypass."
+        }
+      }
+    },
+    {
+      "current_evidence": {
+        "descriptive_authorization_basis": "Owner-attested internal registry scope for existing PostgreSQL observations and descriptive_statistics/feature_engineering; vendor terms are not independently verified.",
+        "descriptive_authorization_classification": "AUTHORIZED",
+        "historical_exposure_integrity": "FAIL for the three Phase 72 evaluated matrices; no complete cross-project access history establishes a sealed interval",
+        "pit_evidence": "UNKNOWN",
+        "predictive_operation_authorization": "UNVERIFIED",
+        "target_construction": "UNVERIFIED"
+      },
+      "dataset_id": "public.macro_indicators",
+      "evidence_refs": [
+        "research/features/data_use_authorization.json",
+        "research/eligibility/phase73/dataset_eligibility_matrix.json",
+        "research/eligibility/phase73/rights_target_eligibility.json",
+        "research/eligibility/phase73/pit_evidence.json",
+        "research/eligibility/phase73/evaluation_integrity.json",
+        "research/benchmarks/phase72/eligibility_results.json"
+      ],
+      "operations": {
+        "descriptive_transform_or_diagnostics": {
+          "authorization_status": "AUTHORIZED",
+          "decision": "ALLOW_WITHIN_RECORDED_SCOPE",
+          "max_claim": "DESCRIPTIVE_ONLY",
+          "pit_required": false,
+          "pit_status_must_be_reported": "UNKNOWN unless independently evidenced",
+          "restrictions": [
+            "read-only authorized internal observations",
+            "no claims about historical availability",
+            "no external export/publication unless separately authorized"
+          ]
+        },
+        "historical_pit_valid_backtest": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_status": "UNKNOWN",
+          "reason": "Missing verified source-availability/revision evidence, target eligibility, operation rights, and sealed interval."
+        },
+        "historical_target_construction": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_required": true,
+          "pit_status": "UNKNOWN",
+          "reason": "No verified operation-specific permission or target contract; no empirical target may be constructed."
+        },
+        "prospective_validation": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None until future observations mature and gates pass",
+          "decision": "PROTOCOL_ONLY",
+          "pit_status": "UNKNOWN",
+          "reason": "Rights, capture process, freeze/preregistration, future cohort, and independent audit are not established."
+        },
+        "publication_or_export": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK_UNLESS_SEPARATELY_AUTHORIZED",
+          "reason": "Registry does not include publication/export permission."
+        },
+        "retrospective_model_evaluation_or_scoring": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_required": "Not for an explicitly authorized exploratory association claim; mandatory for historical PIT-valid claims",
+          "reason": "Operation authorization unresolved; historical target construction blocked; prior interval exposure does not permit untouched-holdout claims."
+        },
+        "retrospective_model_training": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_required": "Not a prerequisite for exploratory label-free software work; required for PIT-valid claims",
+          "reason": "Registry purpose list excludes ML training; Phase 72 authorization gate is UNKNOWN. RETROSPECTIVE_EXPLORATORY cannot bypass."
+        }
+      }
+    },
+    {
+      "current_evidence": {
+        "descriptive_authorization_basis": "Owner-attested internal registry scope for existing PostgreSQL observations and descriptive_statistics/feature_engineering; vendor terms are not independently verified.",
+        "descriptive_authorization_classification": "AUTHORIZED",
+        "historical_exposure_integrity": "FAIL for the three Phase 72 evaluated matrices; no complete cross-project access history establishes a sealed interval",
+        "pit_evidence": "UNKNOWN",
+        "predictive_operation_authorization": "UNVERIFIED",
+        "target_construction": "UNVERIFIED"
+      },
+      "dataset_id": "public.cot_positioning",
+      "evidence_refs": [
+        "research/features/data_use_authorization.json",
+        "research/eligibility/phase73/dataset_eligibility_matrix.json",
+        "research/eligibility/phase73/rights_target_eligibility.json",
+        "research/eligibility/phase73/pit_evidence.json",
+        "research/eligibility/phase73/evaluation_integrity.json",
+        "research/benchmarks/phase72/eligibility_results.json"
+      ],
+      "operations": {
+        "descriptive_transform_or_diagnostics": {
+          "authorization_status": "AUTHORIZED",
+          "decision": "ALLOW_WITHIN_RECORDED_SCOPE",
+          "max_claim": "DESCRIPTIVE_ONLY",
+          "pit_required": false,
+          "pit_status_must_be_reported": "UNKNOWN unless independently evidenced",
+          "restrictions": [
+            "read-only authorized internal observations",
+            "no claims about historical availability",
+            "no external export/publication unless separately authorized"
+          ]
+        },
+        "historical_pit_valid_backtest": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_status": "UNKNOWN",
+          "reason": "Missing verified source-availability/revision evidence, target eligibility, operation rights, and sealed interval."
+        },
+        "historical_target_construction": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_required": true,
+          "pit_status": "UNKNOWN",
+          "reason": "No verified operation-specific permission or target contract; no empirical target may be constructed."
+        },
+        "prospective_validation": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None until future observations mature and gates pass",
+          "decision": "PROTOCOL_ONLY",
+          "pit_status": "UNKNOWN",
+          "reason": "Rights, capture process, freeze/preregistration, future cohort, and independent audit are not established."
+        },
+        "publication_or_export": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK_UNLESS_SEPARATELY_AUTHORIZED",
+          "reason": "Registry does not include publication/export permission."
+        },
+        "retrospective_model_evaluation_or_scoring": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_required": "Not for an explicitly authorized exploratory association claim; mandatory for historical PIT-valid claims",
+          "reason": "Operation authorization unresolved; historical target construction blocked; prior interval exposure does not permit untouched-holdout claims."
+        },
+        "retrospective_model_training": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_required": "Not a prerequisite for exploratory label-free software work; required for PIT-valid claims",
+          "reason": "Registry purpose list excludes ML training; Phase 72 authorization gate is UNKNOWN. RETROSPECTIVE_EXPLORATORY cannot bypass."
+        }
+      }
+    },
+    {
+      "current_evidence": {
+        "descriptive_authorization_basis": "No dataset-specific authorization record found for the derived joined table.",
+        "descriptive_authorization_classification": "UNVERIFIED",
+        "historical_exposure_integrity": "FAIL for the three Phase 72 evaluated matrices; no complete cross-project access history establishes a sealed interval",
+        "pit_evidence": "UNKNOWN",
+        "predictive_operation_authorization": "UNVERIFIED",
+        "target_construction": "UNVERIFIED"
+      },
+      "dataset_id": "public.quant_daily_features",
+      "evidence_refs": [
+        "research/features/data_use_authorization.json",
+        "research/eligibility/phase73/dataset_eligibility_matrix.json",
+        "research/eligibility/phase73/rights_target_eligibility.json",
+        "research/eligibility/phase73/pit_evidence.json",
+        "research/eligibility/phase73/evaluation_integrity.json",
+        "research/benchmarks/phase72/eligibility_results.json"
+      ],
+      "operations": {
+        "descriptive_transform_or_diagnostics": {
+          "authorization_status": "UNVERIFIED",
+          "decision": "BLOCK",
+          "max_claim": "DESCRIPTIVE_ONLY",
+          "pit_required": false,
+          "pit_status_must_be_reported": "UNKNOWN unless independently evidenced",
+          "restrictions": [
+            "read-only authorized internal observations",
+            "no claims about historical availability",
+            "no external export/publication unless separately authorized"
+          ]
+        },
+        "historical_pit_valid_backtest": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_status": "UNKNOWN",
+          "reason": "Missing verified source-availability/revision evidence, target eligibility, operation rights, and sealed interval."
+        },
+        "historical_target_construction": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_required": true,
+          "pit_status": "UNKNOWN",
+          "reason": "No verified operation-specific permission or target contract; no empirical target may be constructed."
+        },
+        "prospective_validation": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None until future observations mature and gates pass",
+          "decision": "PROTOCOL_ONLY",
+          "pit_status": "UNKNOWN",
+          "reason": "Rights, capture process, freeze/preregistration, future cohort, and independent audit are not established."
+        },
+        "publication_or_export": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK_UNLESS_SEPARATELY_AUTHORIZED",
+          "reason": "Registry does not include publication/export permission."
+        },
+        "retrospective_model_evaluation_or_scoring": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_required": "Not for an explicitly authorized exploratory association claim; mandatory for historical PIT-valid claims",
+          "reason": "Operation authorization unresolved; historical target construction blocked; prior interval exposure does not permit untouched-holdout claims."
+        },
+        "retrospective_model_training": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_required": "Not a prerequisite for exploratory label-free software work; required for PIT-valid claims",
+          "reason": "Registry purpose list excludes ML training; Phase 72 authorization gate is UNKNOWN. RETROSPECTIVE_EXPLORATORY cannot bypass."
+        }
+      }
+    },
+    {
+      "current_evidence": {
+        "descriptive_authorization_basis": "Derived view has no dataset-specific authorization record; inherit dependencies and require explicit scope.",
+        "descriptive_authorization_classification": "UNVERIFIED",
+        "historical_exposure_integrity": "FAIL for the three Phase 72 evaluated matrices; no complete cross-project access history establishes a sealed interval",
+        "pit_evidence": "UNKNOWN",
+        "predictive_operation_authorization": "UNVERIFIED",
+        "source_lineage_status": "PARTIAL; duplicate view over public.quant_daily_features.",
+        "target_construction": "UNVERIFIED"
+      },
+      "dataset_id": "public.view_gold_eda_daily",
+      "evidence_refs": [
+        "research/features/dataset_inventory.json",
+        "research/eligibility/phase73/dataset_eligibility_matrix.json",
+        "research/eligibility/phase73/pit_evidence.json"
+      ],
+      "operations": {
+        "descriptive_transform_or_diagnostics": {
+          "authorization_status": "UNVERIFIED",
+          "decision": "BLOCK",
+          "max_claim": "DESCRIPTIVE_ONLY",
+          "pit_required": false,
+          "pit_status_must_be_reported": "UNKNOWN unless independently evidenced",
+          "restrictions": [
+            "read-only authorized internal observations",
+            "no claims about historical availability",
+            "no external export/publication unless separately authorized"
+          ]
+        },
+        "historical_pit_valid_backtest": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_status": "UNKNOWN",
+          "reason": "Missing verified source-availability/revision evidence, target eligibility, operation rights, and sealed interval."
+        },
+        "historical_target_construction": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_required": true,
+          "pit_status": "UNKNOWN",
+          "reason": "No verified operation-specific permission or target contract; no empirical target may be constructed."
+        },
+        "prospective_validation": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None until future observations mature and gates pass",
+          "decision": "PROTOCOL_ONLY",
+          "pit_status": "UNKNOWN",
+          "reason": "Rights, capture process, freeze/preregistration, future cohort, and independent audit are not established."
+        },
+        "publication_or_export": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK_UNLESS_SEPARATELY_AUTHORIZED",
+          "reason": "Registry does not include publication/export permission."
+        },
+        "retrospective_model_evaluation_or_scoring": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_required": "Not for an explicitly authorized exploratory association claim; mandatory for historical PIT-valid claims",
+          "reason": "Operation authorization unresolved; historical target construction blocked; prior interval exposure does not permit untouched-holdout claims."
+        },
+        "retrospective_model_training": {
+          "authorization_status": "UNVERIFIED",
+          "claim": "None",
+          "decision": "BLOCK",
+          "pit_required": "Not a prerequisite for exploratory label-free software work; required for PIT-valid claims",
+          "reason": "Registry purpose list excludes ML training; Phase 72 authorization gate is UNKNOWN. RETROSPECTIVE_EXPLORATORY cannot bypass."
+        }
+      }
+    }
+  ],
+  "default_decision": "Fail closed for unverified or out-of-scope authorization. Descriptive permission does not imply ML, target, evaluation, export, or publication permission.",
+  "evidence_references": [
+    "research/features/data_use_authorization.json",
+    "research/eligibility/phase73/dataset_eligibility_matrix.json",
+    "research/eligibility/phase73/rights_target_eligibility.json",
+    "research/eligibility/phase73/pit_evidence.json",
+    "research/eligibility/phase73/evaluation_integrity.json",
+    "research/benchmarks/phase72/eligibility_results.json"
+  ],
+  "evidence_scope": "Repository-local Phase 72/73 artifacts only; no external terms checked, no warehouse query performed.",
+  "phase": 74,
+  "schema_version": 1,
+  "title": "Phase 74 Operation Eligibility"
+}

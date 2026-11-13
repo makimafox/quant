@@ -4,7 +4,19 @@ from datetime import timedelta
 
 import pendulum
 from airflow.providers.standard.operators.bash import BashOperator
+from airflow.providers.standard.operators.python import PythonOperator
 from airflow.sdk import DAG, Param
+
+def _capture_publication_snapshot(**context):
+    import importlib
+    from quant.eda import research_resumption
+    return importlib.reload(research_resumption).capture_publication_snapshot(context["run_id"])
+
+
+def _run_resumption_cycle():
+    import importlib
+    from quant.eda import research_resumption
+    return importlib.reload(research_resumption).run_resumption_cycle()
 
 
 with DAG(
@@ -53,6 +65,35 @@ spark-submit --master spark://spark-master:7077 --deploy-mode client \\
     )
     load = BashOperator(
         task_id="load_warehouse",
+        env={
+            # Airflow containers do not mount the repository's research/ tree.
+            # Persist revision evidence in the host-mounted Airflow logs volume.
+            "MARKET_VOLUME_REVISION_AUDIT_PATH": (
+                "/opt/airflow/logs/research/prospective/market_volume_revision_audit.jsonl"
+            ),
+        },
+        append_env=True,
         bash_command="set -euo pipefail\npython -m quant.data.pipeline.db_loader --load-all",
     )
-    ingest >> clean >> validate >> load
+    publication_snapshot = PythonOperator(
+        task_id="verify_publication_snapshot",
+        python_callable=_capture_publication_snapshot,
+    )
+    ingest >> clean >> validate >> load >> publication_snapshot
+
+
+with DAG(
+    dag_id="quant_research_resumption",
+    start_date=pendulum.datetime(2026, 10, 3, tz="Asia/Bangkok"),
+    schedule="*/2 * * * *",
+    catchup=False,
+    max_active_runs=1,
+    is_paused_upon_creation=False,
+    default_args={"retries": 2, "retry_delay": timedelta(minutes=2),
+                  "execution_timeout": timedelta(minutes=10)},
+    tags=["quant", "research-resumption", "read-only"],
+) as resumption_dag:
+    reconcile_and_resume = PythonOperator(
+        task_id="reconcile_completed_runs_and_resume_eligible_work",
+        python_callable=_run_resumption_cycle,
+    )

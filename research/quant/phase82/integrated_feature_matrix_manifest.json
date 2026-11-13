@@ -1,0 +1,38 @@
+{
+  "phase": 82,
+  "status": "NOT_BUILT_BLOCKED",
+  "integrated_matrix": null,
+  "candidate_sources": [
+    {
+      "family": "market",
+      "snapshot_id": "787:787:",
+      "output": "research/quant/phase82/agents/market/market_candidate_matrix.csv",
+      "status": "family-local descriptive matrix"
+    },
+    {
+      "family": "macro",
+      "snapshot_id": "783:783:",
+      "output": "research/quant/phase82/agents/macro/macro_candidate_features_snapshot_783.csv",
+      "status": "separate snapshot; not merged"
+    },
+    {
+      "family": "cot",
+      "snapshot_id": "787:787:",
+      "output": "research/quant/phase82/agents/cot_cross_asset/cot_candidates.csv",
+      "status": "family-local descriptive matrix; no market join"
+    },
+    {
+      "family": "cross_asset",
+      "snapshot_id": "787:787:",
+      "output": "research/quant/phase82/agents/cot_cross_asset/cross_asset_candidates.csv",
+      "status": "exact date-label descriptive matrix; availability unverified"
+    }
+  ],
+  "barrier_2": "FAIL_CLOSED_NO_MODEL_INPUT_INTEGRATION",
+  "reasons": [
+    "macro candidate matrix is snapshot 783:783: while target/inventory cohort is 787:787:",
+    "feature availability cutoffs are not verified for historical prediction",
+    "predictive use and target construction are not authorized",
+    "COT publication and macro release clocks are absent"
+  ]
+}

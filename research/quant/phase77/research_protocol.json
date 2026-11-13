@@ -1,0 +1,121 @@
+{
+  "phase": 77,
+  "protocol_id": "phase77_raw_dependence_snapshot_evolution_v1",
+  "protocol_status": "FROZEN_BEFORE_PHASE77_EMPIRICAL_ANALYSIS",
+  "protocol_frozen_at_utc": "2026-11-13T07:57:26Z",
+  "scope": "Within-series descriptive analysis of a separately identified and verified authorized internal OHLC cohort, compared with engineered features only when source snapshot, instrument, row order, and feature endpoint alignment are verified. Preserve Phase 76 snapshot 783:783: as historical evidence; never substitute the new cohort for it.",
+  "evidence_boundary": {
+    "empirical_phase77_results_inspected_before_freeze": false,
+    "raw_cohort_verified_at_freeze": false,
+    "cohort_dependency": "No data-dependent Phase 77 analysis begins until Worker A verifies the cohort manifest and row provenance.",
+    "source_access": "Internal warehouse read-only only; bounded read transactions; no writes, external observations, target construction, or predictive model work.",
+    "phase76_frozen_snapshot_id": "783:783:",
+    "phase76_raw_source_status": "To be verified from immutable local evidence; if absent, classify FROZEN_RAW_SOURCE_UNAVAILABLE and do not reconstruct or replace it."
+  },
+  "registered_questions": [
+    {
+      "id": "P77-RAW-RETURN-01",
+      "question": "Within an eligible instrument, how do close-to-close log returns, absolute returns, and squared returns relate across exact source-row lags?",
+      "primary_estimands": ["Pearson ACF for r_t", "Pearson ACF for |r_t|", "Pearson ACF for r_t^2", "pairwise finite sample count at every lag"],
+      "interpretation_limit": "Absolute/squared-return dependence is descriptive evidence of temporal structure, not a causal attribution or forecast result."
+    },
+    {
+      "id": "P77-RAW-RANGE-01",
+      "question": "How persistent are raw OHLC range measures and do they co-vary descriptively with aligned rolling range/volatility features?",
+      "primary_estimands": ["Pearson ACF of log(high/low)", "Pearson ACF of (high-low)/close when close is positive", "aligned within-series Pearson correlation of raw range input and feature level"],
+      "interpretation_limit": "Raw range and rolling estimators have different mathematical definitions; correlation does not identify construction and market-process contributions."
+    },
+    {
+      "id": "P77-FEATURE-ALIGN-01",
+      "question": "How does dependence in eligible raw inputs compare with persistence in registered OHLC-derived rolling feature families at matched row horizons?",
+      "primary_estimands": ["Feature ACF at fixed row lags", "first-difference ACF with exact adjacent rows", "ACF of endpoint samples whose feature input windows are disjoint", "raw and feature correlations at identical endpoint pairs where definitions permit"],
+      "interpretation_limit": "Residual dependence in disjoint-window features is not proof of raw serial dependence alone; windows may transform multiple inputs and disjoint observations need not be independent."
+    },
+    {
+      "id": "P77-SNAPSHOT-01",
+      "question": "What snapshot evolution is supported by verified frozen and current evidence, at its actual comparison granularity?",
+      "primary_estimands": ["source-level row counts", "instrument coverage", "date coverage", "fingerprints", "row-level differences only if both immutable row sets are evidenced"],
+      "interpretation_limit": "A changed fingerprint alone does not establish additions, revisions, or removals."
+    }
+  ],
+  "eligible_population": {
+    "unit": "Instrument/source series, analyzed separately.",
+    "eligibility": [
+      "Source table and field meanings are established from actual schema and local policy.",
+      "A bounded read-only extraction can be tied to one explicit warehouse snapshot identity.",
+      "Timestamp and instrument identifiers are present and source rows can be provenance-hashed.",
+      "Rows pass the preregistered OHLC and uniqueness checks; invalid and missing rows remain counted and are never silently repaired."
+    ],
+    "ineligible_handling": "Record exclusions and reasons in coverage metadata; do not infer missing source history or pool incomparable cadences."
+  },
+  "registered_transforms": {
+    "ordering": "Sort by instrument identifier then source timestamp; reject duplicate instrument/timestamp keys pending source resolution. Preserve original source-row positions after sorting.",
+    "close_log_return": "r_t = ln(close_t / close_(t-1)); defined only for finite strictly positive adjacent closes. A missing/invalid intervening source row yields missing return; no bridging.",
+    "absolute_return": "abs(r_t), only where r_t is defined.",
+    "squared_return": "r_t^2, only where r_t is defined.",
+    "log_high_low_range": "g_t = ln(high_t / low_t), only where finite 0 < low_t <= high_t.",
+    "close_scaled_range": "q_t = (high_t - low_t) / close_t, only where valid OHLC and close_t > 0.",
+    "feature_level": "Use only existing registered OHLC-derived feature definitions and declared required_history; no new predictive feature is proposed.",
+    "feature_change": "Delta f_t = f_t - f_(t-1) only when both values are finite at adjacent source rows; no compression or bridging."
+  },
+  "registered_feature_families": [
+    "realized_volatility_20",
+    "parkinson_volatility_20",
+    "garman_klass_volatility_20",
+    "log_range_autocorrelation_1_20",
+    "price_path_efficiency_20",
+    "price_directional_balance_20"
+  ],
+  "registered_windows_lags_and_offsets": {
+    "feature_windows": [20],
+    "primary_lags_source_rows": [1, 5, 20, 21, 40, 42],
+    "raw_series_lags_source_rows": [1, 5, 20, 21, 40, 42],
+    "nonoverlap_rule": "For each feature, use its declared required_history in raw source rows, not merely its return/range lookback count. For all offsets 0 through required_history-1, select feature endpoints at that stride. Compute adjacent sampled-output correlation and report the elapsed source-row span; retain only exact finite pairs.",
+    "matched_distance_rule": "Compare raw and feature statistics at the same source-row endpoint distance only where paired definitions and endpoints are meaningful; name the distinct transformations explicitly.",
+    "segments": "Chronological first and second halves per instrument and series, retaining missing row positions. Report unavailable if either segment has fewer than 40 finite values or fewer than 20 exact lag-one pairs."
+  },
+  "quality_and_alignment_rules": {
+    "ohlc_validity": "Require finite O,H,L,C and high >= max(open, low, close), low <= min(open, high, close); additionally require positive low and close for logarithmic transforms. Report each failure class and counts.",
+    "uniqueness": "Instrument/timestamp keys must be unique; report duplicate count and reject ambiguous duplicate rows from empirical estimates.",
+    "missingness": "Preserve missing source rows and exact source positions. Pairwise finite observations only; never fill, compress time, or silently truncate.",
+    "alignment_gate": "Before every raw-feature comparison verify instrument identity, same snapshot identity, chronology, cadence, required_history, transformation lookback, and endpoint-to-source-row mapping. Otherwise comparison status is UNAVAILABLE with reason.",
+    "snapshot_gate": "Never join or combine records from different snapshot identities."
+  },
+  "uncertainty_and_sensitivity": {
+    "point_estimates": "Pearson exact-lag ACF and pairwise finite n; undefined for fewer than 2 valid pairs or zero variance.",
+    "block_bootstrap": "Circular moving-block percentile intervals for selected lag-one ACF estimates, 300 resamples, block lengths 20, 40, and 80 source rows, deterministic seed 7701 plus stable series index. Preserve within-row missingness and report valid replicates. Treat as sensitivity intervals conditional on the observed sequence, not guaranteed coverage under nonstationarity.",
+    "minimum_bootstrap_support": "Run only with at least 160 source rows and 80 valid lag-one pairs; otherwise record NOT_ESTIMATED and the reason.",
+    "extreme_sensitivity": "For raw return lag-one ACF only, compare unmodified estimate with 1st/99th empirical percentile winsorized values. Keep missing positions; report cutoffs and label winsorized result as a changed estimand, not a correction.",
+    "effective_sample_size": "Optional descriptive truncated Bartlett heuristic n/(1+2 sum rho_k), through lag 100 or first undefined lag. Label non-inferential, omit if denominator nonpositive/undefined, and never use for tests or claims of independent sample size.",
+    "multiplicity": "No p-values, significance thresholds, or feature selection. Report the complete registered family and label any post-result analysis exploratory.",
+    "pooling": "No pooling across instruments, datasets, source families, or cadences."
+  },
+  "mechanical_overlap_interpretation": {
+    "permitted_analytic_case": "For an equal-weight rolling mean of W IID finite-variance inputs, theoretical adjacent correlation is (W-1)/W under those assumptions.",
+    "prohibition": "Do not apply that formula to realized, Parkinson, Garman-Klass, range-autocorrelation, or other nonlinear rolling estimators, nor when IID input assumptions are unsupported.",
+    "interpretation": "Observed feature ACF, analytic benchmarks, and disjoint-window persistence can characterize construction and observed dependence but cannot uniquely decompose causal contributions without an identified model and justified assumptions."
+  },
+  "decision_criteria": {
+    "raw_dependence_established": "Use only when direct raw-series autocorrelation estimates are defined and documented for the verified cohort; this is descriptive evidence and does not imply predictability.",
+    "construction_effects_supported": "Use when feature overlap is mathematically verified from registry required_history and feature persistence is observed; for nonlinear features, call this overlap-supported behavior, not a quantified attribution.",
+    "mixed_or_inconclusive": "Use when construction and/or raw dependence are observed but their separate contributions remain unidentified, or results differ by series/window/segment.",
+    "insufficient_raw_evidence": "Use if eligible verified OHLC observations or valid raw-to-feature alignment are unavailable; report unavailable comparisons explicitly.",
+    "research_blocked": "Use only if access, provenance, or governance prevents any valid authorized empirical analysis.",
+    "predictive_claims": "Never supported by this descriptive protocol. No model research, alpha claim, or PIT-valid backtest is eligible."
+  },
+  "reusable_existing_utilities": [
+    {"path": "src/quant/eda/features/temporal_diagnostics.py", "functions": ["lag_correlation", "nonoverlap_indices", "first_difference", "sha256_file", "verify_sha256", "next_export_basename", "window_overlap_count"], "note": "Reuse row-preserving exact-lag ACF, non-overlap endpoint selection, and export/hash helpers where semantics match; verify helper's spacing against each feature's required_history."},
+    {"path": "src/quant/eda/features/volatility_features.py", "functions": ["existing OHLC feature transforms"], "note": "Reuse registered/implemented OHLC volatility formulas; no parallel feature framework."},
+    {"path": "src/quant/eda/features/volatility_dynamics.py", "functions": ["log-range persistence transform"], "note": "Reuse only if its input and endpoint semantics match the cohort and frozen protocol."}
+  ],
+  "verified_reference_artifacts": [
+    {"path": "research/quant/phase76/overlap_analysis.json", "sha256": "3b4a5314f22cd584c4bfaf3891a8a77b1dc3f36a2c3230dc196c0e32481db98f"},
+    {"path": "research/quant/phase76/dependence_validation.json", "sha256": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"},
+    {"path": "research/quant/phase76/reproducibility_manifest.json", "sha256": "fa0b8050cd84670c1444444f5b25321fe61efb82c8134363b7236fed69e64c6e"},
+    {"path": "research/quant/phase76/hypothesis_registry.json", "sha256": "54c91357aed96490a19ddcbb50eaa674cc8ab7dbd2aa97273b041e3ca728d603"},
+    {"path": "src/quant/eda/features/temporal_diagnostics.py", "sha256": "2f5132de6f132e7a0724f5d5dc0a308aa405171da2dffb3958469d0207fdfdc5"},
+    {"path": "src/quant/eda/features/volatility_features.py", "sha256": "9184b30d5f6397f0b335e3185aa1192bcad46aa112c6d6ba9c4d76fde1dc1e39"},
+    {"path": "src/quant/eda/features/volatility_dynamics.py", "sha256": "1e5a73c61cf618a331d98ceb4f33bba4e306d4dd902c31a9c97d7ee934029b59"}
+  ],
+  "amendment_policy": "Do not alter this frozen specification after examining Phase 77 empirical results. Any necessary changes must append a timestamped amendment with reason, identify analyses as exploratory if affected, preserve the original file contents in version history, and never retrospectively tune thresholds."
+}

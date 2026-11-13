@@ -1,0 +1,339 @@
+{
+  "phase": 84,
+  "agent": "A_market_feature_engineer",
+  "snapshot_id": "787:787:",
+  "dataset_id": "public.market_prices",
+  "source_content_sha256": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936",
+  "classification": "HISTORICAL_DESCRIPTIVE_ONLY",
+  "predictive_eligible": false,
+  "hypothesis_registry": "hypotheses.json",
+  "features": [
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "log_return_1",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status"
+      ],
+      "formula": "ln(close_t/close_(t-1))",
+      "lookback": 1,
+      "required_history": 2,
+      "hypothesis_id": "P84-MKT-H1",
+      "units": "log return"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "log_return_lag_1",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status"
+      ],
+      "formula": "r_(t-1)",
+      "lookback": 2,
+      "required_history": 3,
+      "hypothesis_id": "P84-MKT-H1",
+      "units": "log return"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "log_return_lag_5",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status"
+      ],
+      "formula": "r_(t-5)",
+      "lookback": 6,
+      "required_history": 7,
+      "hypothesis_id": "P84-MKT-H1",
+      "units": "log return"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "log_return_lag_20",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status"
+      ],
+      "formula": "r_(t-20)",
+      "lookback": 21,
+      "required_history": 22,
+      "hypothesis_id": "P84-MKT-H1",
+      "units": "log return"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "momentum_5",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status"
+      ],
+      "formula": "sum(r_i, i=t-4..t)",
+      "lookback": 5,
+      "required_history": 6,
+      "hypothesis_id": "P84-MKT-H2",
+      "units": "log return"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "momentum_20",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status"
+      ],
+      "formula": "sum(r_i, i=t-19..t)",
+      "lookback": 20,
+      "required_history": 21,
+      "hypothesis_id": "P84-MKT-H2",
+      "units": "log return"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "momentum_60",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status"
+      ],
+      "formula": "sum(r_i, i=t-59..t)",
+      "lookback": 60,
+      "required_history": 61,
+      "hypothesis_id": "P84-MKT-H2",
+      "units": "log return"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "realized_volatility_5",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status"
+      ],
+      "formula": "sqrt(sum(r_i^2, i=t-4..t))",
+      "lookback": 5,
+      "required_history": 6,
+      "hypothesis_id": "P84-MKT-H3",
+      "units": "dimensionless"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "realized_volatility_20",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status"
+      ],
+      "formula": "sqrt(sum(r_i^2, i=t-19..t))",
+      "lookback": 20,
+      "required_history": 21,
+      "hypothesis_id": "P84-MKT-H3",
+      "units": "dimensionless"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "realized_volatility_60",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status"
+      ],
+      "formula": "sqrt(sum(r_i^2, i=t-59..t))",
+      "lookback": 60,
+      "required_history": 61,
+      "hypothesis_id": "P84-MKT-H3",
+      "units": "dimensionless"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "volatility_regime_log_20_60",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status"
+      ],
+      "formula": "ln(RV20_t/RV60_t)",
+      "lookback": 60,
+      "required_history": 61,
+      "hypothesis_id": "P84-MKT-H3",
+      "units": "dimensionless"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "price_path_efficiency_5",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status"
+      ],
+      "formula": "abs(sum(r_i,i=t-4..t))/sum(abs(r_i),i=t-4..t)",
+      "lookback": 5,
+      "required_history": 6,
+      "hypothesis_id": "P84-MKT-H4",
+      "units": "dimensionless"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "price_path_efficiency_20",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status"
+      ],
+      "formula": "abs(sum(r_i,i=t-19..t))/sum(abs(r_i),i=t-19..t)",
+      "lookback": 20,
+      "required_history": 21,
+      "hypothesis_id": "P84-MKT-H4",
+      "units": "dimensionless"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "price_directional_balance_5",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status"
+      ],
+      "formula": "mean(sign(r_i),i=t-4..t)",
+      "lookback": 5,
+      "required_history": 6,
+      "hypothesis_id": "P84-MKT-H4",
+      "units": "dimensionless"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "price_directional_balance_20",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "close",
+        "price_status"
+      ],
+      "formula": "mean(sign(r_i),i=t-19..t)",
+      "lookback": 20,
+      "required_history": 21,
+      "hypothesis_id": "P84-MKT-H4",
+      "units": "dimensionless"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "range_expansion_log_5v20",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "high",
+        "low",
+        "price_status",
+        "ohlc_valid"
+      ],
+      "formula": "ln(mean(q[t-4:t])/mean(q[t-24:t-5]))",
+      "lookback": 24,
+      "required_history": 25,
+      "hypothesis_id": "P84-MKT-H5",
+      "units": "dimensionless"
+    },
+    {
+      "dataset_id": "public.market_prices",
+      "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+      "predictive_eligible": false,
+      "availability_rule": "Uses current and/or trailing stored rows; trade_date does not verify bar completion or first availability.",
+      "missing_value_policy": "NaN until the complete finite dependency window is available; no imputation or cross-gap bridging.",
+      "feature_id": "range_expansion_log_20v60",
+      "source_columns": [
+        "symbol",
+        "trade_date",
+        "high",
+        "low",
+        "price_status",
+        "ohlc_valid"
+      ],
+      "formula": "ln(mean(q[t-19:t])/mean(q[t-79:t-20]))",
+      "lookback": 79,
+      "required_history": 80,
+      "hypothesis_id": "P84-MKT-H5",
+      "units": "dimensionless"
+    }
+  ]
+}

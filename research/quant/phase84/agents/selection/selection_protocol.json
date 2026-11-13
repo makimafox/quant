@@ -1,0 +1,78 @@
+{
+  "phase": 84,
+  "agent": "E_WALK_FORWARD_AND_FEATURE_SELECTION_SCIENTIST",
+  "status": "FROZEN_NOT_EXECUTED",
+  "specification": "research/quant/phase84/experiment_specification.json",
+  "snapshot_id": "787:787:",
+  "selection": {
+    "outer_design": "Four expanding chronological rolling-origin folds; at least 500 training origins; 100 test origins per fold.",
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "purge_embargo": "Per horizon h, purge target-overlap rows and embargo at least h native observations at fold boundaries. Confirm disjoint target intervals in the existing validation utilities.",
+    "inner_design": "Three purged chronological development folds nested entirely within each outer training interval.",
+    "metric": "price_MAE",
+    "tie_break": "Fewer features then lexicographically sorted feature IDs.",
+    "preprocessing": "Fit all learned transforms and selection within each inner training fold. Apply frozen transforms to inner validation and outer evaluation partitions.",
+    "importance": "Grouped permutation importance only on inner development validation; pair with family/individual ablation and report chronological fold stability. Group highly correlated features; no causal claim.",
+    "identical_origins": "Freeze common valid outer prediction origins for comparable feature/model runs per horizon. Unavailable families retain explicit reasons and do not silently narrow the comparison set.",
+    "exposed_history": "Exploratory retrospective claims only after existing controls pass. No untouched final-holdout claim. Current runner controls remain unchanged and block empirical use."
+  },
+  "feature_groups": [
+    "no_engineered_features",
+    "market_only",
+    "market_macro",
+    "market_cot",
+    "market_cross_asset",
+    "market_macro_cot",
+    "full_eligible",
+    "development_selected"
+  ],
+  "rank_metric": {
+    "primary": "price_MAE",
+    "secondary": [
+      "price_RMSE",
+      "return_MAE",
+      "return_RMSE",
+      "directional_accuracy",
+      "baseline_relative_improvement",
+      "forecast_bias",
+      "fold_stability"
+    ]
+  },
+  "uncertainty": {
+    "method": "paired moving-block bootstrap on outer-fold loss differences",
+    "replicates": 2000,
+    "seed": 84,
+    "block_lengths": [
+      20,
+      40,
+      80
+    ],
+    "resampling": "Within each outer fold, independently sample paired moving blocks from contiguous chronological origins; maintain that fold\u2019s original sample count and paired model/group losses.",
+    "fold_boundary_rule": "Do not concatenate folds and never sample a block across fold boundaries. Compute per-fold paired loss differences and aggregate with fixed original fold-size weights.",
+    "short_fold_policy": "If a block length exceeds a fold\u2019s usable contiguous origins or cannot be estimated within that fold, mark that sensitivity unavailable; never bridge folds."
+  },
+  "execution": {
+    "target_constructed": false,
+    "model_fit": false,
+    "predictions_emitted": false,
+    "reason": "Existing authorization and runner controls block target/model execution."
+  },
+  "runner_scope": "Reuse quant.eda.features.benchmark.runner, split validators, matrix builder and TrainOnlyPreprocessor. No alternate fit/split framework added.",
+  "multiple_testing": {
+    "comparison_family": "Model x horizon x feature-group primary price_MAE comparisons.",
+    "primary": "price_MAE; all rankings are exploratory descriptive comparisons under the current bounded tournament.",
+    "secondary": "All secondary metrics and post-selection comparisons remain exploratory; do not report inferential p-values or significance claims.",
+    "future_inference": "If inferential claims are later preregistered, apply Holm family-wise adjustment over the full declared primary family and any reported secondary family; no post-hoc subset selection."
+  },
+  "fold_local_feature_support": {
+    "support_check": "Determine missingness and nonconstant support from the inner-training partition during selection, and from outer-training rows before outer refit; never consult evaluation/test support for feature admission.",
+    "unavailable": "All-missing or constant within applicable training rows => feature unavailable for that fold. Record reason and exclude from that fold\u2019s candidate set.",
+    "partial_missingness": "Fit imputation on training rows only; retain evaluation origins and apply the frozen transform without using evaluation missingness to select features.",
+    "schema_failure": "If a group schema fails, mark that group unavailable. Do not change common comparison origins or use an alternate column.",
+    "paired_origin_policy": "All comparable model/group results use identical valid origins; if a group cannot operate on that set, report unavailable rather than scoring a smaller sample."
+  }
+}

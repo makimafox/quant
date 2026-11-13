@@ -1,0 +1,35 @@
+{
+  "phase": 44,
+  "captured_at": "2026-11-12",
+  "timezone": "Asia/Bangkok",
+  "database": "quant_warehouse",
+  "role": "quant",
+  "server_address_inside_connection": "172.18.0.4",
+  "server_port_inside_connection": 5432,
+  "docker_service": "postgres-warehouse",
+  "docker_service_state": "running",
+  "transaction": {
+    "isolation": "REPEATABLE READ",
+    "read_only": true,
+    "postgres_snapshot_id": "783:783:"
+  },
+  "tables": ["public.market_prices", "public.quant_daily_features"],
+  "raw_observation_rows_persisted": false,
+  "source_tables_modified": false,
+  "external_or_synthetic_data_used": false,
+  "repository_head": "2c8aba2fe1d6b5accc4eb35b7aaf56c2fedf5afe",
+  "query_file": "research/data/phase44_queries.sql",
+  "query_file_sha256": "b9078927561d6eac24d5734309741aabf6d78f5117bf1f21613f84a88ac7a693",
+  "aggregate_counts": {
+    "market_prices": {
+      "XAUUSD": 2582,
+      "XAGUSD": 2582,
+      "^GSPC": 2513,
+      "^VIX": 2515,
+      "DX-Y.NYB": 2514
+    },
+    "quant_daily_features": 2068,
+    "quant_daily_features_unresolved_outlier_review": 93
+  },
+  "limitation": "The PostgreSQL transaction snapshot ID is recorded, but the live database does not retain an immutable snapshot export. Reproduction requires the same database contents."
+}

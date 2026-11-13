@@ -1,0 +1,66 @@
+{
+  "phase": 76,
+  "audited_at_utc": "2026-11-13T07:32:00Z",
+  "verdict": "FAIL",
+  "scope": "Independent scientific and reproducibility review of Phase 76 artifacts, sampled calculations, figure exports, and recorded test results.",
+  "evidence_reviewed": [
+    "research/quant/phase76/hypothesis_registry.json",
+    "research/quant/phase76/overlap_analysis.json",
+    "research/quant/phase76/feature_innovation.json",
+    "research/quant/phase76/dependence_validation.json",
+    "research/quant/phase76/current_source_fingerprint_check.json",
+    "research/quant/phase76/worker_overlap.py",
+    "research/quant/phase76/worker_innovation.py",
+    "research/quant/phase76/worker_dependence.py",
+    "src/quant/eda/features/temporal_diagnostics.py",
+    "tests/eda/test_temporal_diagnostics.py",
+    "docs/CODEX_QUANT_PHASE76_OVERLAP_BIAS_AND_INNOVATION.md",
+    "reports/figures/phase76/figure_manifest.json",
+    "reports/figures/phase76/PNG, SVG, and PDF exports"
+  ],
+  "checks": {
+    "phase75_input_hashes": "PASS: all 16 Phase 75 input hashes independently rechecked against current files.",
+    "phase75_analysis_artifact_hashes": "PASS: all entries recorded in Phase 75 analysis_artifacts_sha256 rechecked successfully.",
+    "phase76_figure_export_hashes": "PASS: all 63 listed historical/current output files match their manifest SHA-256 values.",
+    "numerical_claim_recalculation": {
+      "status": "PASS",
+      "evidence": "Recalculated from overlap_analysis.json: realized-volatility ACF(1) min/max 0.975958/0.992933; ACF(20) 0.130232/0.613431; instrument medians of offset ACF(1) 0.541648, 0.594613, 0.552239, 0.518105, 0.122171. These reproduce report rounding.",
+      "feature_change_sample": "Recalculated from feature_innovation.json: realized-volatility level ACF(1) values 0.975958–0.992933, first-difference ACF(1) values 0.044106–0.217668; macro dispersion and GOLD position-share summaries also reproduce the report."
+    },
+    "missingness_and_counts": "PASS_WITH_LIMITATIONS: exact source-row and pairwise counts are retained per series; the feature matrix has zero valid raw-close returns because raw OHLC is not included.",
+    "uncertainty": "PASS_WITH_LIMITATIONS: block-bootstrap assumptions and block-length sensitivity are disclosed; effective sample size is labeled a truncated Bartlett heuristic; no IID inferential intervals or significance claims are used.",
+    "feature_innovation": "PASS: adjacent finite pairs only, missing values preserved, near-zero denominator floor recorded, no feature registration or predictive claim.",
+    "figures": "PASS_WITH_LIMITATIONS: inspected overlap ACF, uncertainty, and findings summary exports; final summary labels are legible and do not overlap. Output and source hashes match."
+  },
+  "material_findings": [
+    {
+      "severity": "BLOCKING",
+      "finding": "The overlap worker equates `lookback=20` with a 20-source-row input span for every rolling feature, then samples outputs 20 source rows apart and describes these as disjoint underlying windows. This is not true for features based on 20 adjacent close-to-close returns: realized_volatility_20, price_directional_balance_20, and price_path_efficiency_20 require 21 close observations (`required_history=21` in the registered definitions). Outputs 20 rows apart share the boundary close observation. They are disjoint in derived return intervals, but not in raw source observations. The report's general claim that trailing source windows are disjoint is therefore too broad, and the primary disjoint-window comparison does not meet the strict raw-input interpretation for these features.",
+      "evidence": [
+        "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json: realized_volatility_20 formula uses 20 close returns and required_history 21.",
+        "research/quant/phase76/worker_overlap.py: W is taken from lookback and offsets use stride W.",
+        "research/quant/phase76/overlap_analysis.json: the same W=20 offset method is applied to realized volatility, directional balance, and path efficiency."
+      ],
+      "required_resolution": "Distinguish non-overlap in derived return intervals from disjoint raw source observations, and/or recompute close-based feature subsampling with stride 21 and offsets 0..20. Retain stride 20 for estimators whose raw OHLC window is exactly 20 bars. Update protocol, figure labels, and interpretation accordingly."
+    },
+    {
+      "severity": "MODERATE",
+      "finding": "The frozen protocol and research_decisions state that Phase 76 has no warehouse access/query, while current_source_fingerprint_check.json records a read-only SELECT of 12,706 current market rows. The check was properly excluded after the source fingerprint did not match snapshot 783, but the scope/provenance statements should distinguish this one-time verification query from observations used in analyses.",
+      "evidence": [
+        "research/quant/phase76/hypothesis_registry.json: scope says no warehouse access.",
+        "research/quant/phase76/research_decisions.json: source policy says no warehouse writes/queries.",
+        "research/quant/phase76/current_source_fingerprint_check.json: records the read-only query, current snapshot 787:787:, and excluded fingerprint mismatch."
+      ]
+    },
+    {
+      "severity": "MODERATE",
+      "finding": "The analysis does not provide underlying input dependence for the frozen 783 snapshot. It correctly leaves those estimates undefined; the newer current database inputs fingerprint differently and are excluded. Thus the requested separation of overlap mechanics from raw-series persistence remains unresolved.",
+      "evidence": "overlap_analysis.json has valid_returns=0 for all five instruments; current_source_fingerprint_check.json reports `fingerprints_match=false`."
+    }
+  ],
+  "test_review": {
+    "focused_regression": "61 passed in 3.98s for temporal diagnostics, feature quality, matrix diagnostics, and Phase 71–74 eligibility/research governance tests.",
+    "full_eda_suite": "765 passed, 1 failed, 45 warnings, 50 subtests passed. The failure is `tests/eda/test_dataset_model.py::DatasetModelContractTests::test_export_hashes_and_demo_warning`, which asserts feature registry version 1.4.0 while current export reports 1.5.0. This appears unrelated to Phase 76 but leaves the full suite non-green."
+  },
+  "conclusion": "The empirical estimates and limitations are reproducible and appropriately descriptive, but a core non-overlap claim is inaccurate for close-return features because their registered source dependency spans 21 close observations. Until the window alignment is corrected or the claim is narrowed to disjoint return intervals, Phase 76 does not pass the stated acceptance criterion for non-overlapping comparisons."
+}

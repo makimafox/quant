@@ -1,0 +1,22 @@
+{
+  "phase": 83,
+  "status": "PASS_FOCUSED_SOFTWARE_SUITE; EMPIRICAL_EXECUTION_BLOCKED_BY_EXISTING_GATE",
+  "command": "PYTHONPATH=. .venv/bin/pytest -q tests/eda/test_phase83_snapshot_integrity.py tests/eda/test_phase82_price_targets.py tests/eda/test_phase82_reproducibility.py tests/eda/test_phase72_temporal_runner.py tests/eda/test_phase72_model_adapters.py tests/eda/test_phase79_feature_pipeline.py tests/eda/test_phase79_models.py tests/eda/test_phase79_audit.py tests/eda/test_phase83_price_tournament_runner.py research/quant/phase83/agents/market/test_feature_engineering.py research/quant/phase83/agents/macro/test_feature_candidates.py research/quant/phase83/agents/cot_cross_asset/test_candidates.py research/quant/phase83/agents/selection/test_feature_groups.py",
+  "result": "98 passed in 3.17s",
+  "covered": [
+    "phase83 single-snapshot integrity and blocked artifacts",
+    "price-return target formula and price reconstruction on synthetic fixtures",
+    "existing temporal splits, purge/embargo and preprocessing contracts",
+    "model adapters and price metrics",
+    "Phase83 no-data dry-run runner path",
+    "market, macro, COT/cross-asset feature transformations",
+    "nested feature group availability helpers"
+  ],
+  "empirical_data_used_for_tests": false,
+  "synthetic_tournament_scores_produced": false,
+  "model_gate": "INELIGIBLE",
+  "limitations": [
+    "Software tests do not authorize source use or prove historical point-in-time availability.",
+    "No empirical target, fit, prediction, metric, ablation, or importance output was produced."
+  ]
+}

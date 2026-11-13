@@ -1,0 +1,28 @@
+{
+  "phase": 84,
+  "status": "NO_EXISTING_CONTROL_AUTHORIZES_PHASE84_EMPIRICAL_TRAINING",
+  "checked_at_utc": "2026-11-13T11:53:09.714775+00:00",
+  "scope": "Execution decision only; no new governance framework or rights investigation.",
+  "evidence_hashes": {
+    "EDA_MISSION.md": "912b4b157bb9878e18163f14fe30cb3347ed57b67c7c8b4fb1fdd8c15965dd9f",
+    "research/features/data_use_authorization.json": "25b445a9bdfc6057c6aeb0fa009bf0f0b5dc8f8a428aabf53c1459c46bc2b96e",
+    "research/methodology/phase74/operation_eligibility.json": "59811f0f7cd9b2f7e92f153d17870d677a37ad8a17df5005e17d11299bb6345d",
+    "research/quant/phase82/eligibility_result.json": "255685e14b270bcbb306741383e6754cb760d0f1182e089018ac487678f85d4f",
+    "research/quant/phase83/execution_eligibility.json": "4703d2c597a721ad9c74f8d9fd3907fac2abc13dd095e962ee73a11666ecd2c6"
+  },
+  "evidence_summary": {
+    "owner_attestation": "EDA_MISSION.md lines 117-118 states owner authorization for academic research, ML training, testing, evaluation in the existing PostgreSQL warehouse, and says PIT uncertainty is a limitation for exploratory work.",
+    "structured_authorization": "research/features/data_use_authorization.json names public.market_prices, public.macro_indicators, public.cot_positioning but permits descriptive_statistics, feature_engineering, reproducibility_analysis only; it says model use remains subject to gates.",
+    "operation_gate": "Phase74 marks retrospective_model_training, target construction, retrospective scoring UNVERIFIED/BLOCK for market, macro, COT, and derived relations. Phase82/83 model execution gate is INELIGIBLE; G4b/G5/G7 UNKNOWN and G6 FAIL.",
+    "dataset_search": "Phase84 inventory found five relations; three raw source tables share the operation restriction and two derived relations have no independent model-use authorization. No other eligible dataset was identified."
+  },
+  "decision": "Do not construct empirical targets or fit models while the existing structured authorization and runner gate deny/block operation. Do not edit or bypass gate logic. The owner attestation is broader but is not represented in the structured control consumed by the runner.",
+  "not_performed": {
+    "target_construction": true,
+    "model_fit": true,
+    "empirical_score_generation": true,
+    "prediction_artifact_generation": true
+  },
+  "smallest_change_to_enable_exploratory_market_only_run": "Have the authorized reviewer/owner update or hash-bind the structured source authorization for public.market_prices to explicitly include target construction, ML training and exploratory evaluation for the frozen Phase84 protocol; then re-evaluate through the existing control. If the reviewer confirms the existing EDA_MISSION attestation already grants these exact uses, reconcile it into the structured record without changing runner/security logic. The user permits explicit bar-close and publication-lag assumptions for PIT-unknown exploratory development; do not claim an untouched final holdout.",
+  "existing_g6_note": "Exposed historical periods may be labeled exploratory development per the Phase84 brief, but must not be presented as an untouched final test. Do not weaken gate logic; any existing exploration path must be independently confirmed by the runner/authorized control."
+}

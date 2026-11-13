@@ -8,7 +8,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-FEATURE_REGISTRY_VERSION = "1.4.0"
+FEATURE_REGISTRY_VERSION = "1.5.0"
 
 
 @dataclass(frozen=True)
@@ -121,6 +121,13 @@ FEATURE_REGISTRY: dict[str, FeatureDefinition] = {
     "range_ratio": _definition("range_ratio", "(high_t - low_t) / close_t", ("high", "low", "close"), 1,
                                dependency_lookback=0, semantic_version="1.0.1",
                                enabled=False, reason="Range feature requires authenticated OHLC semantics and bar availability."),
+    "close_location_value": _definition(
+        "close_location_value", "(2 * close_t - high_t - low_t) / (high_t - low_t)",
+        ("high", "low", "close"), 1, units="bounded range position [-1, 1]",
+        dependency_lookback=0, enabled=False,
+        reason="Snapshot-scoped descriptive transform only; daily bar completion and historical point-in-time availability are unauthenticated.",
+        failure_modes=("A zero high-low range is undefined and remains missing.",),
+    ),
     "weekday_sin": _definition("weekday_sin", "sin(2*pi*UTC-index-weekday/7)", ("decision_time",), 0,
                                 enabled=False, reason="Timestamp labels and trading sessions are not authenticated; descriptive only."),
     "weekday_cos": _definition("weekday_cos", "cos(2*pi*UTC-index-weekday/7)", ("decision_time",), 0,
@@ -201,4 +208,8 @@ def build_candidate_features(bars: pd.DataFrame) -> pd.DataFrame:
     if {"high", "low"}.issubset(bars.columns):
         out["range_ratio"] = (pd.to_numeric(bars["high"], errors="coerce") -
                               pd.to_numeric(bars["low"], errors="coerce")).div(close)
+        high = pd.to_numeric(bars["high"], errors="coerce")
+        low = pd.to_numeric(bars["low"], errors="coerce")
+        width = high - low
+        out["close_location_value"] = (2 * close - high - low).div(width.where(width > 0))
     return out.replace([np.inf, -np.inf], np.nan)

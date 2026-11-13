@@ -1,0 +1,3540 @@
+{
+  "phase": 76,
+  "generated_at_utc": "2026-11-13T07:21:49.667573+00:00",
+  "scope": "Independent dependence-aware descriptive validation of authorized Phase75 feature matrices; no warehouse access, writes, external data, targets, models, or predictive operation.",
+  "provenance": {
+    "phase75_reproducibility_manifest": "research/quant/phase75/reproducibility_manifest.json",
+    "phase75_manifest_sha256": "bad98a330947758df74e6825f5ee2b6cbda794ce450043f70f2928bebdc45afe",
+    "source_hash_checks": {
+      "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": {
+        "phase75_sha256": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "current_sha256": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "match": true
+      },
+      "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": {
+        "phase75_sha256": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "current_sha256": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "match": true
+      },
+      "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": {
+        "phase75_sha256": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "current_sha256": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "match": true
+      }
+    },
+    "snapshot_id": "783:783:",
+    "authorization_status": "OWNER_ATTESTED internal descriptive research; vendor/provider terms not independently verified",
+    "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY; first availability unverified"
+  },
+  "protocol": {
+    "primary_lags_stored_rows": [
+      1,
+      5,
+      20
+    ],
+    "segment_split": "chronological source-row halves within each instrument/series, missing positions retained",
+    "tail_sensitivity": "winsorize at empirical 1st and 99th percentile, compare lag1 only",
+    "uncertainty": "moving-block bootstrap percentile intervals for selected lag1 ACFs; 300 circular block resamples at lengths 20,40,80; fixed deterministic seeds",
+    "multiple_comparisons": "descriptive estimates only; no p-values or significance claims; broad family of features/lags makes retrospective thresholding inappropriate",
+    "pooling": "none across instruments, datasets, or series"
+  },
+  "aggregate_scope": {
+    "dataset_row_counts": {
+      "market_prices": 12706,
+      "macro_indicators": 6380,
+      "cot_positioning": 522
+    },
+    "instrument_counts": {
+      "market_prices": 5,
+      "macro_indicators": 3,
+      "cot_positioning": 1
+    },
+    "feature_count": 16
+  },
+  "instrument_level_diagnostics": {
+    "market_prices": {
+      "DX-Y.NYB": {
+        "price_path_efficiency_20@1.0.0": {
+          "rows": 2514,
+          "observed": 2494,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.8471853424935909,
+              "pairwise_n": 2493
+            },
+            "5": {
+              "estimate": 0.44474619998445714,
+              "pairwise_n": 2489
+            },
+            "20": {
+              "estimate": -0.1458870803799059,
+              "pairwise_n": 2474
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1237,
+              "lag1_acf": 0.8599033443071891,
+              "pairwise_n": 1236
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.8285117031395945,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.8471853424935909,
+            "winsorized_lag1_acf": 0.8464866850977635,
+            "raw_pairwise_n": 2493,
+            "winsorized_pairwise_n": 2493,
+            "cutoffs": [
+              0.003519967681945364,
+              0.6372009940615877
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 283.60064679516876,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "price_directional_balance_20@1.0.0": {
+          "rows": 2514,
+          "observed": 2494,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.9413382115767462,
+              "pairwise_n": 2493
+            },
+            "5": {
+              "estimate": 0.7309676902927145,
+              "pairwise_n": 2489
+            },
+            "20": {
+              "estimate": -0.006989492853133763,
+              "pairwise_n": 2474
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1237,
+              "lag1_acf": 0.9382535899723604,
+              "pairwise_n": 1236
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.9417480893433,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9413382115767462,
+            "winsorized_lag1_acf": 0.94020517295709,
+            "raw_pairwise_n": 2493,
+            "winsorized_pairwise_n": 2493,
+            "cutoffs": [
+              -0.4,
+              0.5
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 117.80176366741641,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "realized_volatility_20@1.0.0": {
+          "rows": 2514,
+          "observed": 2494,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.9856658226353276,
+              "pairwise_n": 2493
+            },
+            "5": {
+              "estimate": 0.9157197830550291,
+              "pairwise_n": 2489
+            },
+            "20": {
+              "estimate": 0.5508337437519715,
+              "pairwise_n": 2474
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1237,
+              "lag1_acf": 0.9836479360768817,
+              "pairwise_n": 1236
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.9848517418572789,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9856658226353276,
+            "winsorized_lag1_acf": 0.9854863352670704,
+            "raw_pairwise_n": 2493,
+            "winsorized_pairwise_n": 2493,
+            "cutoffs": [
+              0.008850284007373314,
+              0.04155320630861759
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 29.23750375409233,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "rows": 2514,
+          "observed": 2495,
+          "missing": 19,
+          "acf": {
+            "1": {
+              "estimate": 0.9934004991462705,
+              "pairwise_n": 2494
+            },
+            "5": {
+              "estimate": 0.9462179981426099,
+              "pairwise_n": 2490
+            },
+            "20": {
+              "estimate": 0.6525052351265359,
+              "pairwise_n": 2475
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1238,
+              "lag1_acf": 0.992710451737104,
+              "pairwise_n": 1237
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.993033619622558,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9934004991462705,
+            "winsorized_lag1_acf": 0.9933224954649541,
+            "raw_pairwise_n": 2494,
+            "winsorized_pairwise_n": 2494,
+            "cutoffs": [
+              0.0020534602102033343,
+              0.008127043813730927
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 25.350352693027194,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "rows": 2514,
+          "observed": 2495,
+          "missing": 19,
+          "acf": {
+            "1": {
+              "estimate": 0.9939891560568426,
+              "pairwise_n": 2494
+            },
+            "5": {
+              "estimate": 0.951236969883301,
+              "pairwise_n": 2490
+            },
+            "20": {
+              "estimate": 0.6753903600641656,
+              "pairwise_n": 2475
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1238,
+              "lag1_acf": 0.9932073328001425,
+              "pairwise_n": 1237
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.993772757723785,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9939891560568426,
+            "winsorized_lag1_acf": 0.9939908022137385,
+            "raw_pairwise_n": 2494,
+            "winsorized_pairwise_n": 2494,
+            "cutoffs": [
+              0.002000486508713162,
+              0.007778462272196168
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 24.621364572487867,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "candle_body_range_fraction@1.0.0": {
+          "rows": 2514,
+          "observed": 2514,
+          "missing": 0,
+          "acf": {
+            "1": {
+              "estimate": 0.0014782794534468047,
+              "pairwise_n": 2513
+            },
+            "5": {
+              "estimate": 0.014696138937974555,
+              "pairwise_n": 2509
+            },
+            "20": {
+              "estimate": -0.00264956763158508,
+              "pairwise_n": 2494
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": -0.0034179766999751816,
+              "pairwise_n": 1256
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.005702248685523157,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.0014782794534468047,
+            "winsorized_lag1_acf": 0.0013802701103170691,
+            "raw_pairwise_n": 2513,
+            "winsorized_pairwise_n": 2513,
+            "cutoffs": [
+              -0.9204758875189397,
+              0.9166729476893408
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 2514,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "rows": 2514,
+          "observed": 2513,
+          "missing": 1,
+          "acf": {
+            "1": {
+              "estimate": 0.04161183924715954,
+              "pairwise_n": 2512
+            },
+            "5": {
+              "estimate": 0.004458467188857317,
+              "pairwise_n": 2508
+            },
+            "20": {
+              "estimate": 0.02704623466531898,
+              "pairwise_n": 2493
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1256,
+              "lag1_acf": 0.08451573069925898,
+              "pairwise_n": 1255
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.005559093976529352,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.04161183924715954,
+            "winsorized_lag1_acf": 0.009177346688651626,
+            "raw_pairwise_n": 2512,
+            "winsorized_pairwise_n": 2512,
+            "cutoffs": [
+              -0.003329013695055488,
+              0.0031798304239757194
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 2514,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "rows": 2514,
+          "observed": 2494,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.9394084531272022,
+              "pairwise_n": 2493
+            },
+            "5": {
+              "estimate": 0.7212826405057006,
+              "pairwise_n": 2489
+            },
+            "20": {
+              "estimate": 0.015960234031075493,
+              "pairwise_n": 2474
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1237,
+              "lag1_acf": 0.9433399585963468,
+              "pairwise_n": 1236
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.934136623761219,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9394084531272022,
+            "winsorized_lag1_acf": 0.9388510093581311,
+            "raw_pairwise_n": 2493,
+            "winsorized_pairwise_n": 2493,
+            "cutoffs": [
+              -0.5382671678789797,
+              0.614027966214363
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 166.93402218393507,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "close_location_value@1.0.0": {
+          "rows": 2514,
+          "observed": 2514,
+          "missing": 0,
+          "acf": {
+            "1": {
+              "estimate": 0.00849752312351527,
+              "pairwise_n": 2513
+            },
+            "5": {
+              "estimate": 0.02319558097203955,
+              "pairwise_n": 2509
+            },
+            "20": {
+              "estimate": 0.001462577325094057,
+              "pairwise_n": 2494
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.0016368016478490197,
+              "pairwise_n": 1256
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.014774941059224308,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.00849752312351527,
+            "winsorized_lag1_acf": 0.008378331330641598,
+            "raw_pairwise_n": 2513,
+            "winsorized_pairwise_n": 2513,
+            "cutoffs": [
+              -0.9648237494700934,
+              0.9555796683733858
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 2514,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        }
+      },
+      "XAGUSD": {
+        "price_path_efficiency_20@1.0.0": {
+          "rows": 2582,
+          "observed": 2562,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.8621316620371123,
+              "pairwise_n": 2561
+            },
+            "5": {
+              "estimate": 0.451333587637251,
+              "pairwise_n": 2557
+            },
+            "20": {
+              "estimate": -0.03655939677897225,
+              "pairwise_n": 2542
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1271,
+              "lag1_acf": 0.8500509230087365,
+              "pairwise_n": 1270
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": 0.8732794346469878,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.8621316620371123,
+            "winsorized_lag1_acf": 0.862091346635979,
+            "raw_pairwise_n": 2561,
+            "winsorized_pairwise_n": 2561,
+            "cutoffs": [
+              0.0038564378685329585,
+              0.7043518017997682
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 249.78973484743508,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "price_directional_balance_20@1.0.0": {
+          "rows": 2582,
+          "observed": 2562,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.9357160552604018,
+              "pairwise_n": 2561
+            },
+            "5": {
+              "estimate": 0.7136607216354018,
+              "pairwise_n": 2557
+            },
+            "20": {
+              "estimate": -0.015378315204408775,
+              "pairwise_n": 2542
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1271,
+              "lag1_acf": 0.9340807077714496,
+              "pairwise_n": 1270
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": 0.9363849196406303,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9357160552604018,
+            "winsorized_lag1_acf": 0.9341506652420408,
+            "raw_pairwise_n": 2561,
+            "winsorized_pairwise_n": 2561,
+            "cutoffs": [
+              -0.4,
+              0.5
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 91.73393211910472,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "realized_volatility_20@1.0.0": {
+          "rows": 2582,
+          "observed": 2562,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.9887417971533264,
+              "pairwise_n": 2561
+            },
+            "5": {
+              "estimate": 0.9308892539111298,
+              "pairwise_n": 2557
+            },
+            "20": {
+              "estimate": 0.6134309034077694,
+              "pairwise_n": 2542
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1271,
+              "lag1_acf": 0.9870561828128842,
+              "pairwise_n": 1270
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": 0.9881205470319311,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9887417971533264,
+            "winsorized_lag1_acf": 0.9894510375024259,
+            "raw_pairwise_n": 2561,
+            "winsorized_pairwise_n": 2561,
+            "cutoffs": [
+              0.0322391708970834,
+              0.2550995951706275
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 26.56352999023122,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "rows": 2582,
+          "observed": 2563,
+          "missing": 19,
+          "acf": {
+            "1": {
+              "estimate": 0.9928837441978341,
+              "pairwise_n": 2562
+            },
+            "5": {
+              "estimate": 0.9432239090218355,
+              "pairwise_n": 2558
+            },
+            "20": {
+              "estimate": 0.6714268116468731,
+              "pairwise_n": 2543
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1272,
+              "lag1_acf": 0.9923525647660617,
+              "pairwise_n": 1271
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": 0.9922681562042126,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9928837441978341,
+            "winsorized_lag1_acf": 0.9946251810354872,
+            "raw_pairwise_n": 2562,
+            "winsorized_pairwise_n": 2562,
+            "cutoffs": [
+              0.007973895254357176,
+              0.05239504823484997
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 24.360778070293826,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "rows": 2582,
+          "observed": 2563,
+          "missing": 19,
+          "acf": {
+            "1": {
+              "estimate": 0.9931335658980949,
+              "pairwise_n": 2562
+            },
+            "5": {
+              "estimate": 0.9426981513054176,
+              "pairwise_n": 2558
+            },
+            "20": {
+              "estimate": 0.6696654692370285,
+              "pairwise_n": 2543
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1272,
+              "lag1_acf": 0.9919611117816207,
+              "pairwise_n": 1271
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": 0.9929106232742131,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9931335658980949,
+            "winsorized_lag1_acf": 0.9945730430330951,
+            "raw_pairwise_n": 2562,
+            "winsorized_pairwise_n": 2562,
+            "cutoffs": [
+              0.007978686653361386,
+              0.05555782189948433
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 24.196146814537126,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "candle_body_range_fraction@1.0.0": {
+          "rows": 2582,
+          "observed": 2582,
+          "missing": 0,
+          "acf": {
+            "1": {
+              "estimate": -0.04413333764655837,
+              "pairwise_n": 2581
+            },
+            "5": {
+              "estimate": 0.016414892947802587,
+              "pairwise_n": 2577
+            },
+            "20": {
+              "estimate": 0.009459139610839506,
+              "pairwise_n": 2562
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": -0.07466170844725119,
+              "pairwise_n": 1290
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": -0.016630017184758747,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": -0.04413333764655837,
+            "winsorized_lag1_acf": -0.04422346745331546,
+            "raw_pairwise_n": 2581,
+            "winsorized_pairwise_n": 2581,
+            "cutoffs": [
+              -0.8986470998495348,
+              0.9343355165882763
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 1417.0356782856563,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "rows": 2582,
+          "observed": 2581,
+          "missing": 1,
+          "acf": {
+            "1": {
+              "estimate": -0.03213529535772855,
+              "pairwise_n": 2580
+            },
+            "5": {
+              "estimate": -0.023522371771863376,
+              "pairwise_n": 2576
+            },
+            "20": {
+              "estimate": -0.10146506053121088,
+              "pairwise_n": 2561
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1290,
+              "lag1_acf": -0.0002029872371041995,
+              "pairwise_n": 1289
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": -0.03340248424621894,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": -0.03213529535772855,
+            "winsorized_lag1_acf": 0.06380150609409821,
+            "raw_pairwise_n": 2580,
+            "winsorized_pairwise_n": 2580,
+            "cutoffs": [
+              -0.004302769499241655,
+              0.006081497576317143
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 1914.807456963562,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "rows": 2582,
+          "observed": 2562,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.914312683924253,
+              "pairwise_n": 2561
+            },
+            "5": {
+              "estimate": 0.6389410537250472,
+              "pairwise_n": 2557
+            },
+            "20": {
+              "estimate": -0.03473305986820828,
+              "pairwise_n": 2542
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1271,
+              "lag1_acf": 0.8852042187708755,
+              "pairwise_n": 1270
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": 0.9338894696222202,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.914312683924253,
+            "winsorized_lag1_acf": 0.9157398467594332,
+            "raw_pairwise_n": 2561,
+            "winsorized_pairwise_n": 2561,
+            "cutoffs": [
+              -0.5039299901691384,
+              0.5436356717282278
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 122.23927315287311,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "close_location_value@1.0.0": {
+          "rows": 2582,
+          "observed": 2582,
+          "missing": 0,
+          "acf": {
+            "1": {
+              "estimate": -0.031188196008390155,
+              "pairwise_n": 2581
+            },
+            "5": {
+              "estimate": 0.027877153234785543,
+              "pairwise_n": 2577
+            },
+            "20": {
+              "estimate": 0.0192615038848134,
+              "pairwise_n": 2562
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": -0.05509570125706061,
+              "pairwise_n": 1290
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": -0.012031849555788439,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": -0.031188196008390155,
+            "winsorized_lag1_acf": -0.03109043188097913,
+            "raw_pairwise_n": 2581,
+            "winsorized_pairwise_n": 2581,
+            "cutoffs": [
+              -0.9474375162717881,
+              0.9849481130187713
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 813.6875676755506,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        }
+      },
+      "XAUUSD": {
+        "price_path_efficiency_20@1.0.0": {
+          "rows": 2582,
+          "observed": 2562,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.8764835652527404,
+              "pairwise_n": 2561
+            },
+            "5": {
+              "estimate": 0.502272170752676,
+              "pairwise_n": 2557
+            },
+            "20": {
+              "estimate": 0.020827694643191275,
+              "pairwise_n": 2542
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1271,
+              "lag1_acf": 0.8731691325999883,
+              "pairwise_n": 1270
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": 0.8795802443657169,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.8764835652527404,
+            "winsorized_lag1_acf": 0.8771402553241849,
+            "raw_pairwise_n": 2561,
+            "winsorized_pairwise_n": 2561,
+            "cutoffs": [
+              0.0028804659038515197,
+              0.714001257638379
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": null,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "price_directional_balance_20@1.0.0": {
+          "rows": 2582,
+          "observed": 2562,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.9357990046658409,
+              "pairwise_n": 2561
+            },
+            "5": {
+              "estimate": 0.7296187126432353,
+              "pairwise_n": 2557
+            },
+            "20": {
+              "estimate": -0.009548735064232013,
+              "pairwise_n": 2542
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1271,
+              "lag1_acf": 0.9345560471024308,
+              "pairwise_n": 1270
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": 0.9367977109327851,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9357990046658409,
+            "winsorized_lag1_acf": 0.9355384704176554,
+            "raw_pairwise_n": 2561,
+            "winsorized_pairwise_n": 2561,
+            "cutoffs": [
+              -0.4,
+              0.5
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 118.09255565638213,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "realized_volatility_20@1.0.0": {
+          "rows": 2582,
+          "observed": 2562,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.987978510782655,
+              "pairwise_n": 2561
+            },
+            "5": {
+              "estimate": 0.9206578981256857,
+              "pairwise_n": 2557
+            },
+            "20": {
+              "estimate": 0.5517415757071032,
+              "pairwise_n": 2542
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1271,
+              "lag1_acf": 0.9829143160837458,
+              "pairwise_n": 1270
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": 0.9878750051456808,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.987978510782655,
+            "winsorized_lag1_acf": 0.9873162640561722,
+            "raw_pairwise_n": 2561,
+            "winsorized_pairwise_n": 2561,
+            "cutoffs": [
+              0.0184036624207894,
+              0.09906336391837813
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 27.83342790068795,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "rows": 2582,
+          "observed": 2563,
+          "missing": 19,
+          "acf": {
+            "1": {
+              "estimate": 0.9932436850993873,
+              "pairwise_n": 2562
+            },
+            "5": {
+              "estimate": 0.930490842545023,
+              "pairwise_n": 2558
+            },
+            "20": {
+              "estimate": 0.5806681899479113,
+              "pairwise_n": 2543
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1272,
+              "lag1_acf": 0.9926202791223014,
+              "pairwise_n": 1271
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": 0.9925540107879217,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9932436850993873,
+            "winsorized_lag1_acf": 0.9933589365722528,
+            "raw_pairwise_n": 2562,
+            "winsorized_pairwise_n": 2562,
+            "cutoffs": [
+              0.004784493938979242,
+              0.026293817590729237
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 26.412185158901362,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "rows": 2582,
+          "observed": 2563,
+          "missing": 19,
+          "acf": {
+            "1": {
+              "estimate": 0.99308070868626,
+              "pairwise_n": 2562
+            },
+            "5": {
+              "estimate": 0.9261729903916022,
+              "pairwise_n": 2558
+            },
+            "20": {
+              "estimate": 0.5684170311519258,
+              "pairwise_n": 2543
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1272,
+              "lag1_acf": 0.9929138632715815,
+              "pairwise_n": 1271
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": 0.9922868060530265,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.99308070868626,
+            "winsorized_lag1_acf": 0.9929840708746012,
+            "raw_pairwise_n": 2562,
+            "winsorized_pairwise_n": 2562,
+            "cutoffs": [
+              0.00496925482267348,
+              0.028095765494123216
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 26.578610949382494,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "candle_body_range_fraction@1.0.0": {
+          "rows": 2582,
+          "observed": 2582,
+          "missing": 0,
+          "acf": {
+            "1": {
+              "estimate": -0.017106493053676487,
+              "pairwise_n": 2581
+            },
+            "5": {
+              "estimate": 0.01429192307102413,
+              "pairwise_n": 2577
+            },
+            "20": {
+              "estimate": -0.018722675976116425,
+              "pairwise_n": 2562
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": -0.022088983090073275,
+              "pairwise_n": 1290
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": -0.013616674034855664,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": -0.017106493053676487,
+            "winsorized_lag1_acf": -0.017056302572674736,
+            "raw_pairwise_n": 2581,
+            "winsorized_pairwise_n": 2581,
+            "cutoffs": [
+              -0.8901441975929836,
+              0.9437389486465692
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 1354.702774988194,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "rows": 2582,
+          "observed": 2581,
+          "missing": 1,
+          "acf": {
+            "1": {
+              "estimate": -0.02897410029354267,
+              "pairwise_n": 2580
+            },
+            "5": {
+              "estimate": 0.14865842926454942,
+              "pairwise_n": 2576
+            },
+            "20": {
+              "estimate": -0.06877600113249807,
+              "pairwise_n": 2561
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1290,
+              "lag1_acf": -0.0018383273945479952,
+              "pairwise_n": 1289
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": -0.033516256705896495,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": -0.02897410029354267,
+            "winsorized_lag1_acf": 0.11085286574792069,
+            "raw_pairwise_n": 2580,
+            "winsorized_pairwise_n": 2580,
+            "cutoffs": [
+              -0.0024485417249077647,
+              0.0038496111401974554
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 560.2967356376012,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "rows": 2582,
+          "observed": 2562,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.9440368360495494,
+              "pairwise_n": 2561
+            },
+            "5": {
+              "estimate": 0.7220586752305834,
+              "pairwise_n": 2557
+            },
+            "20": {
+              "estimate": 0.16798964884204684,
+              "pairwise_n": 2542
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1271,
+              "lag1_acf": 0.9410851410979073,
+              "pairwise_n": 1270
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": 0.9441898843815386,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9440368360495494,
+            "winsorized_lag1_acf": 0.9438997681009756,
+            "raw_pairwise_n": 2561,
+            "winsorized_pairwise_n": 2561,
+            "cutoffs": [
+              -0.47019932152939303,
+              0.678696894550066
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 66.13533053184624,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "close_location_value@1.0.0": {
+          "rows": 2582,
+          "observed": 2582,
+          "missing": 0,
+          "acf": {
+            "1": {
+              "estimate": -0.013337794970746834,
+              "pairwise_n": 2581
+            },
+            "5": {
+              "estimate": 0.029002024783128962,
+              "pairwise_n": 2577
+            },
+            "20": {
+              "estimate": -0.0017458996320437845,
+              "pairwise_n": 2562
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": -0.019607429568277147,
+              "pairwise_n": 1290
+            },
+            {
+              "segment": "second_half",
+              "rows": 1291,
+              "observed": 1291,
+              "lag1_acf": -0.008904922866562633,
+              "pairwise_n": 1290
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": -0.013337794970746834,
+            "winsorized_lag1_acf": -0.013359904959914709,
+            "raw_pairwise_n": 2581,
+            "winsorized_pairwise_n": 2581,
+            "cutoffs": [
+              -0.9499740892869848,
+              0.9826160442090043
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 892.5897882442594,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        }
+      },
+      "^GSPC": {
+        "price_path_efficiency_20@1.0.0": {
+          "rows": 2513,
+          "observed": 2493,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.8625274843064801,
+              "pairwise_n": 2492
+            },
+            "5": {
+              "estimate": 0.4789152198814956,
+              "pairwise_n": 2488
+            },
+            "20": {
+              "estimate": -0.07185459322840416,
+              "pairwise_n": 2473
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1256,
+              "observed": 1236,
+              "lag1_acf": 0.8522342006411167,
+              "pairwise_n": 1235
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.8716330109374266,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.8625274843064801,
+            "winsorized_lag1_acf": 0.8618439929438039,
+            "raw_pairwise_n": 2492,
+            "winsorized_pairwise_n": 2492,
+            "cutoffs": [
+              0.004091977620214236,
+              0.6881449046308548
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 286.93984358092337,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "price_directional_balance_20@1.0.0": {
+          "rows": 2513,
+          "observed": 2493,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.9478531592288877,
+              "pairwise_n": 2492
+            },
+            "5": {
+              "estimate": 0.7492876870474904,
+              "pairwise_n": 2488
+            },
+            "20": {
+              "estimate": 0.039385524971087334,
+              "pairwise_n": 2473
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1256,
+              "observed": 1236,
+              "lag1_acf": 0.9432211728390192,
+              "pairwise_n": 1235
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.9491975697429099,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9478531592288877,
+            "winsorized_lag1_acf": 0.9474536574162734,
+            "raw_pairwise_n": 2492,
+            "winsorized_pairwise_n": 2492,
+            "cutoffs": [
+              -0.4,
+              0.6
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 94.52917205366971,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "realized_volatility_20@1.0.0": {
+          "rows": 2513,
+          "observed": 2493,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.9929331979145357,
+              "pairwise_n": 2492
+            },
+            "5": {
+              "estimate": 0.9365885784878404,
+              "pairwise_n": 2488
+            },
+            "20": {
+              "estimate": 0.5215234465527492,
+              "pairwise_n": 2473
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1256,
+              "observed": 1236,
+              "lag1_acf": 0.9947978735004861,
+              "pairwise_n": 1235
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.9868645592431186,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9929331979145357,
+            "winsorized_lag1_acf": 0.9916012211667364,
+            "raw_pairwise_n": 2492,
+            "winsorized_pairwise_n": 2492,
+            "cutoffs": [
+              0.013363104498336513,
+              0.1660048890696437
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 45.51871515612898,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "rows": 2513,
+          "observed": 2494,
+          "missing": 19,
+          "acf": {
+            "1": {
+              "estimate": 0.9952166621717317,
+              "pairwise_n": 2493
+            },
+            "5": {
+              "estimate": 0.9352087190947176,
+              "pairwise_n": 2489
+            },
+            "20": {
+              "estimate": 0.5155999401246623,
+              "pairwise_n": 2474
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1256,
+              "observed": 1237,
+              "lag1_acf": 0.9963766277299919,
+              "pairwise_n": 1236
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.9929391355948975,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9952166621717317,
+            "winsorized_lag1_acf": 0.9947435047847163,
+            "raw_pairwise_n": 2493,
+            "winsorized_pairwise_n": 2493,
+            "cutoffs": [
+              0.002645646928152016,
+              0.024181836444579156
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 43.16292109804196,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "rows": 2513,
+          "observed": 2494,
+          "missing": 19,
+          "acf": {
+            "1": {
+              "estimate": 0.9952440408465625,
+              "pairwise_n": 2493
+            },
+            "5": {
+              "estimate": 0.9353470451827854,
+              "pairwise_n": 2489
+            },
+            "20": {
+              "estimate": 0.5091048652723597,
+              "pairwise_n": 2474
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1256,
+              "observed": 1237,
+              "lag1_acf": 0.9961656351599074,
+              "pairwise_n": 1236
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.993320874905333,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9952440408465625,
+            "winsorized_lag1_acf": 0.9947613839099702,
+            "raw_pairwise_n": 2493,
+            "winsorized_pairwise_n": 2493,
+            "cutoffs": [
+              0.0026065007639809817,
+              0.02261742546616435
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 43.79960267852225,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "candle_body_range_fraction@1.0.0": {
+          "rows": 2513,
+          "observed": 2513,
+          "missing": 0,
+          "acf": {
+            "1": {
+              "estimate": -0.013101194590117405,
+              "pairwise_n": 2512
+            },
+            "5": {
+              "estimate": 0.016004796124358407,
+              "pairwise_n": 2508
+            },
+            "20": {
+              "estimate": 0.028412767051381606,
+              "pairwise_n": 2493
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1256,
+              "observed": 1256,
+              "lag1_acf": -0.03126088065045013,
+              "pairwise_n": 1255
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.0006793804068914131,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": -0.013101194590117405,
+            "winsorized_lag1_acf": -0.013367147513633347,
+            "raw_pairwise_n": 2512,
+            "winsorized_pairwise_n": 2512,
+            "cutoffs": [
+              -0.9532968474952805,
+              0.979274733710147
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 2513,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "rows": 2513,
+          "observed": 2512,
+          "missing": 1,
+          "acf": {
+            "1": {
+              "estimate": -0.07849991477231544,
+              "pairwise_n": 2511
+            },
+            "5": {
+              "estimate": 0.0828369477379311,
+              "pairwise_n": 2507
+            },
+            "20": {
+              "estimate": -0.0013655501363565607,
+              "pairwise_n": 2492
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1256,
+              "observed": 1255,
+              "lag1_acf": -0.1494123177439079,
+              "pairwise_n": 1254
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.014621874045074503,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": -0.07849991477231544,
+            "winsorized_lag1_acf": -0.04116554468600438,
+            "raw_pairwise_n": 2511,
+            "winsorized_pairwise_n": 2511,
+            "cutoffs": [
+              -0.01594379075155802,
+              0.01486623529763521
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 2513,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "rows": 2513,
+          "observed": 2493,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.9533010800015997,
+              "pairwise_n": 2492
+            },
+            "5": {
+              "estimate": 0.7379580759162746,
+              "pairwise_n": 2488
+            },
+            "20": {
+              "estimate": 0.28679758571580705,
+              "pairwise_n": 2473
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1256,
+              "observed": 1236,
+              "lag1_acf": 0.9475953407510878,
+              "pairwise_n": 1235
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.9529770190065393,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9533010800015997,
+            "winsorized_lag1_acf": 0.953254681278315,
+            "raw_pairwise_n": 2492,
+            "winsorized_pairwise_n": 2492,
+            "cutoffs": [
+              -0.4481463231072728,
+              0.7929807229189594
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 55.74103281594041,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "close_location_value@1.0.0": {
+          "rows": 2513,
+          "observed": 2513,
+          "missing": 0,
+          "acf": {
+            "1": {
+              "estimate": 0.009938871323668002,
+              "pairwise_n": 2512
+            },
+            "5": {
+              "estimate": 0.0416346450731326,
+              "pairwise_n": 2508
+            },
+            "20": {
+              "estimate": 0.02718410681082178,
+              "pairwise_n": 2493
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1256,
+              "observed": 1256,
+              "lag1_acf": 0.0024346499253974536,
+              "pairwise_n": 1255
+            },
+            {
+              "segment": "second_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.014281861940781768,
+              "pairwise_n": 1256
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.009938871323668002,
+            "winsorized_lag1_acf": 0.009923117784539527,
+            "raw_pairwise_n": 2512,
+            "winsorized_pairwise_n": 2512,
+            "cutoffs": [
+              -0.9901001661061826,
+              0.9990045836638449
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 2513,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        }
+      },
+      "^VIX": {
+        "price_path_efficiency_20@1.0.0": {
+          "rows": 2515,
+          "observed": 2495,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.7638960278579383,
+              "pairwise_n": 2494
+            },
+            "5": {
+              "estimate": 0.32477340849262765,
+              "pairwise_n": 2490
+            },
+            "20": {
+              "estimate": 0.06650229869034727,
+              "pairwise_n": 2475
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1237,
+              "lag1_acf": 0.7352423734452779,
+              "pairwise_n": 1236
+            },
+            {
+              "segment": "second_half",
+              "rows": 1258,
+              "observed": 1258,
+              "lag1_acf": 0.7892175924604816,
+              "pairwise_n": 1257
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.7638960278579383,
+            "winsorized_lag1_acf": 0.7625344364830899,
+            "raw_pairwise_n": 2494,
+            "winsorized_pairwise_n": 2494,
+            "cutoffs": [
+              0.002144296138695058,
+              0.5685798054500183
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 424.7718983398556,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "price_directional_balance_20@1.0.0": {
+          "rows": 2515,
+          "observed": 2495,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.9311865758532024,
+              "pairwise_n": 2494
+            },
+            "5": {
+              "estimate": 0.7158744391299685,
+              "pairwise_n": 2490
+            },
+            "20": {
+              "estimate": -0.023600231282616596,
+              "pairwise_n": 2475
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1237,
+              "lag1_acf": 0.9294290333766745,
+              "pairwise_n": 1236
+            },
+            {
+              "segment": "second_half",
+              "rows": 1258,
+              "observed": 1258,
+              "lag1_acf": 0.9328337938498135,
+              "pairwise_n": 1257
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9311865758532024,
+            "winsorized_lag1_acf": 0.9308782179362821,
+            "raw_pairwise_n": 2494,
+            "winsorized_pairwise_n": 2494,
+            "cutoffs": [
+              -0.5,
+              0.35299999999999726
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 458.99272028865664,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "realized_volatility_20@1.0.0": {
+          "rows": 2515,
+          "observed": 2495,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.9759581566699923,
+              "pairwise_n": 2494
+            },
+            "5": {
+              "estimate": 0.8324020460183269,
+              "pairwise_n": 2490
+            },
+            "20": {
+              "estimate": 0.1302318111135585,
+              "pairwise_n": 2475
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1237,
+              "lag1_acf": 0.9744844800813492,
+              "pairwise_n": 1236
+            },
+            {
+              "segment": "second_half",
+              "rows": 1258,
+              "observed": 1258,
+              "lag1_acf": 0.9768960691487598,
+              "pairwise_n": 1257
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9759581566699923,
+            "winsorized_lag1_acf": 0.9757383007148115,
+            "raw_pairwise_n": 2494,
+            "winsorized_pairwise_n": 2494,
+            "cutoffs": [
+              0.14080212432006428,
+              0.8417319498462337
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 79.85180376474266,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "rows": 2515,
+          "observed": 2496,
+          "missing": 19,
+          "acf": {
+            "1": {
+              "estimate": 0.9858809297335448,
+              "pairwise_n": 2495
+            },
+            "5": {
+              "estimate": 0.8601933276512703,
+              "pairwise_n": 2491
+            },
+            "20": {
+              "estimate": 0.21972149385982193,
+              "pairwise_n": 2476
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1238,
+              "lag1_acf": 0.9856482877401308,
+              "pairwise_n": 1237
+            },
+            {
+              "segment": "second_half",
+              "rows": 1258,
+              "observed": 1258,
+              "lag1_acf": 0.9851810073572247,
+              "pairwise_n": 1257
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9858809297335448,
+            "winsorized_lag1_acf": 0.9854650199801378,
+            "raw_pairwise_n": 2495,
+            "winsorized_pairwise_n": 2495,
+            "cutoffs": [
+              0.03632067649149882,
+              0.17925481195403395
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 69.97535049008266,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "rows": 2515,
+          "observed": 2496,
+          "missing": 19,
+          "acf": {
+            "1": {
+              "estimate": 0.98576857233404,
+              "pairwise_n": 2495
+            },
+            "5": {
+              "estimate": 0.8620453217135127,
+              "pairwise_n": 2491
+            },
+            "20": {
+              "estimate": 0.24222967443870203,
+              "pairwise_n": 2476
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1238,
+              "lag1_acf": 0.9850637411474261,
+              "pairwise_n": 1237
+            },
+            {
+              "segment": "second_half",
+              "rows": 1258,
+              "observed": 1258,
+              "lag1_acf": 0.98517587842135,
+              "pairwise_n": 1257
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.98576857233404,
+            "winsorized_lag1_acf": 0.985479809168574,
+            "raw_pairwise_n": 2495,
+            "winsorized_pairwise_n": 2495,
+            "cutoffs": [
+              0.035097164203239176,
+              0.18804378254217902
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 64.68339554276818,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "candle_body_range_fraction@1.0.0": {
+          "rows": 2515,
+          "observed": 2515,
+          "missing": 0,
+          "acf": {
+            "1": {
+              "estimate": 0.0029157623737306195,
+              "pairwise_n": 2514
+            },
+            "5": {
+              "estimate": 0.022984068772106497,
+              "pairwise_n": 2510
+            },
+            "20": {
+              "estimate": 0.01862646463573571,
+              "pairwise_n": 2495
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": 0.0102564310880044,
+              "pairwise_n": 1256
+            },
+            {
+              "segment": "second_half",
+              "rows": 1258,
+              "observed": 1258,
+              "lag1_acf": -0.009438255382248368,
+              "pairwise_n": 1257
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.0029157623737306195,
+            "winsorized_lag1_acf": 0.0033206751619463412,
+            "raw_pairwise_n": 2514,
+            "winsorized_pairwise_n": 2514,
+            "cutoffs": [
+              -0.9685877464306665,
+              0.9096369921039665
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 1487.2791219271455,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "rows": 2515,
+          "observed": 2514,
+          "missing": 1,
+          "acf": {
+            "1": {
+              "estimate": -0.07672717154340629,
+              "pairwise_n": 2513
+            },
+            "5": {
+              "estimate": 0.0604681431486222,
+              "pairwise_n": 2509
+            },
+            "20": {
+              "estimate": 0.017823336035448868,
+              "pairwise_n": 2494
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1256,
+              "lag1_acf": -0.10595270877939031,
+              "pairwise_n": 1255
+            },
+            {
+              "segment": "second_half",
+              "rows": 1258,
+              "observed": 1258,
+              "lag1_acf": -0.056873406721647216,
+              "pairwise_n": 1257
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": -0.07672717154340629,
+            "winsorized_lag1_acf": -0.07875000598273285,
+            "raw_pairwise_n": 2513,
+            "winsorized_pairwise_n": 2513,
+            "cutoffs": [
+              -0.08822219649457914,
+              0.1386244728979082
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 1575.6448164440806,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "rows": 2515,
+          "observed": 2495,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.9285642330603765,
+              "pairwise_n": 2494
+            },
+            "5": {
+              "estimate": 0.642712330358712,
+              "pairwise_n": 2490
+            },
+            "20": {
+              "estimate": 0.14487980109352577,
+              "pairwise_n": 2475
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1237,
+              "lag1_acf": 0.9173819603800272,
+              "pairwise_n": 1236
+            },
+            {
+              "segment": "second_half",
+              "rows": 1258,
+              "observed": 1258,
+              "lag1_acf": 0.937021276505156,
+              "pairwise_n": 1257
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9285642330603765,
+            "winsorized_lag1_acf": 0.9277111766079364,
+            "raw_pairwise_n": 2494,
+            "winsorized_pairwise_n": 2494,
+            "cutoffs": [
+              -0.30967086710085556,
+              0.7980709146619936
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 118.12359957854771,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "close_location_value@1.0.0": {
+          "rows": 2515,
+          "observed": 2515,
+          "missing": 0,
+          "acf": {
+            "1": {
+              "estimate": 0.011098952760365873,
+              "pairwise_n": 2514
+            },
+            "5": {
+              "estimate": 0.029297051944931655,
+              "pairwise_n": 2510
+            },
+            "20": {
+              "estimate": 0.021937050113149167,
+              "pairwise_n": 2495
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1257,
+              "observed": 1257,
+              "lag1_acf": -0.004112277887444069,
+              "pairwise_n": 1256
+            },
+            {
+              "segment": "second_half",
+              "rows": 1258,
+              "observed": 1258,
+              "lag1_acf": 0.014569433195175863,
+              "pairwise_n": 1257
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.011098952760365873,
+            "winsorized_lag1_acf": 0.011098952760365873,
+            "raw_pairwise_n": 2514,
+            "winsorized_pairwise_n": 2514,
+            "cutoffs": [
+              -1.0,
+              1.0
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 1326.1504000454083,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        }
+      }
+    },
+    "macro_indicators": {
+      "CPIAUCSL": {
+        "macro_change_acceleration@1.0.0": {
+          "rows": 118,
+          "observed": 113,
+          "missing": 5,
+          "acf": {
+            "1": {
+              "estimate": -0.1400390941486226,
+              "pairwise_n": 111
+            },
+            "5": {
+              "estimate": 0.06407700131177058,
+              "pairwise_n": 105
+            },
+            "20": {
+              "estimate": 0.0031897492765713942,
+              "pairwise_n": 93
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 59,
+              "observed": 57,
+              "lag1_acf": 0.048746523785655874,
+              "pairwise_n": 56
+            },
+            {
+              "segment": "second_half",
+              "rows": 59,
+              "observed": 56,
+              "lag1_acf": -0.2329644429365841,
+              "pairwise_n": 54
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": -0.1400390941486226,
+            "winsorized_lag1_acf": -0.13968010520643184,
+            "raw_pairwise_n": 111,
+            "winsorized_pairwise_n": 111,
+            "cutoffs": [
+              -0.008848251375090896,
+              0.006351216465089074
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 118,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "macro_change_directional_balance_20@1.0.0": {
+          "rows": 118,
+          "observed": 86,
+          "missing": 32,
+          "acf": {
+            "1": {
+              "estimate": 0.9624287064066319,
+              "pairwise_n": 85
+            },
+            "5": {
+              "estimate": 0.7174155840453174,
+              "pairwise_n": 81
+            },
+            "20": {
+              "estimate": -0.038287952106152025,
+              "pairwise_n": 66
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 59,
+              "observed": 39,
+              "lag1_acf": 0.9201388784859429,
+              "pairwise_n": 38
+            },
+            {
+              "segment": "second_half",
+              "rows": 59,
+              "observed": 47,
+              "lag1_acf": 0.6884466626341802,
+              "pairwise_n": 46
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9624287064066319,
+            "winsorized_lag1_acf": 0.9624287064066319,
+            "raw_pairwise_n": 85,
+            "winsorized_pairwise_n": 85,
+            "cutoffs": [
+              0.4,
+              1.0
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 5.620190010759952,
+            "acf_lags_used": 69,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "macro_change_volatility_20@1.0.0": {
+          "rows": 118,
+          "observed": 86,
+          "missing": 32,
+          "acf": {
+            "1": {
+              "estimate": 0.9679970051824216,
+              "pairwise_n": 85
+            },
+            "5": {
+              "estimate": 0.7157666621537353,
+              "pairwise_n": 81
+            },
+            "20": {
+              "estimate": -0.47846134173123683,
+              "pairwise_n": 66
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 59,
+              "observed": 39,
+              "lag1_acf": 0.981540822002181,
+              "pairwise_n": 38
+            },
+            {
+              "segment": "second_half",
+              "rows": 59,
+              "observed": 47,
+              "lag1_acf": 0.9605576333052086,
+              "pairwise_n": 46
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9679970051824216,
+            "winsorized_lag1_acf": 0.968599603166578,
+            "raw_pairwise_n": 85,
+            "winsorized_pairwise_n": 85,
+            "cutoffs": [
+              0.0012721555350073451,
+              0.00374130354560932
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": null,
+            "acf_lags_used": 83,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "macro_native_change@1.0.0": {
+          "rows": 118,
+          "observed": 115,
+          "missing": 3,
+          "acf": {
+            "1": {
+              "estimate": 0.5131006487020313,
+              "pairwise_n": 113
+            },
+            "5": {
+              "estimate": 0.2746414386845792,
+              "pairwise_n": 108
+            },
+            "20": {
+              "estimate": -0.1079651601809215,
+              "pairwise_n": 95
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 59,
+              "observed": 58,
+              "lag1_acf": 0.5980733839069924,
+              "pairwise_n": 57
+            },
+            {
+              "segment": "second_half",
+              "rows": 59,
+              "observed": 57,
+              "lag1_acf": 0.3604522181208655,
+              "pairwise_n": 55
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.5131006487020313,
+            "winsorized_lag1_acf": 0.5171846611192109,
+            "raw_pairwise_n": 113,
+            "winsorized_pairwise_n": 113,
+            "cutoffs": [
+              -0.004485939116567579,
+              0.010943865022050308
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": null,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        }
+      },
+      "DFF": {
+        "macro_change_acceleration@1.0.0": {
+          "rows": 3653,
+          "observed": 3651,
+          "missing": 2,
+          "acf": {
+            "1": {
+              "estimate": -0.5032347263525851,
+              "pairwise_n": 3650
+            },
+            "5": {
+              "estimate": -0.0018695327037790803,
+              "pairwise_n": 3646
+            },
+            "20": {
+              "estimate": -0.0034695048781760323,
+              "pairwise_n": 3631
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1826,
+              "observed": 1824,
+              "lag1_acf": -0.5077409931840312,
+              "pairwise_n": 1823
+            },
+            {
+              "segment": "second_half",
+              "rows": 1827,
+              "observed": 1827,
+              "lag1_acf": -0.5007304997159168,
+              "pairwise_n": 1826
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": -0.5032347263525851,
+            "winsorized_lag1_acf": -0.47815397403407045,
+            "raw_pairwise_n": 3650,
+            "winsorized_pairwise_n": 3650,
+            "cutoffs": [
+              -0.09999999999999992,
+              0.17999999999999972
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 3653,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "macro_change_directional_balance_20@1.0.0": {
+          "rows": 3653,
+          "observed": 3633,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.9449034269657677,
+              "pairwise_n": 3632
+            },
+            "5": {
+              "estimate": 0.753548156472614,
+              "pairwise_n": 3628
+            },
+            "20": {
+              "estimate": 0.056136615982083374,
+              "pairwise_n": 3613
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1826,
+              "observed": 1806,
+              "lag1_acf": 0.9494004306839541,
+              "pairwise_n": 1805
+            },
+            {
+              "segment": "second_half",
+              "rows": 1827,
+              "observed": 1827,
+              "lag1_acf": 0.9121274518423231,
+              "pairwise_n": 1826
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9449034269657677,
+            "winsorized_lag1_acf": 0.9397744259321831,
+            "raw_pairwise_n": 3632,
+            "winsorized_pairwise_n": 3632,
+            "cutoffs": [
+              -0.25,
+              0.15
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 112.2489290138818,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "macro_change_volatility_20@1.0.0": {
+          "rows": 3653,
+          "observed": 3633,
+          "missing": 20,
+          "acf": {
+            "1": {
+              "estimate": 0.9477835101689707,
+              "pairwise_n": 3632
+            },
+            "5": {
+              "estimate": 0.7351205785435245,
+              "pairwise_n": 3628
+            },
+            "20": {
+              "estimate": -0.07169346024272265,
+              "pairwise_n": 3613
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1826,
+              "observed": 1806,
+              "lag1_acf": 0.9626532023588489,
+              "pairwise_n": 1805
+            },
+            {
+              "segment": "second_half",
+              "rows": 1827,
+              "observed": 1827,
+              "lag1_acf": 0.9407930668910384,
+              "pairwise_n": 1826
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9477835101689707,
+            "winsorized_lag1_acf": 0.9469366922141228,
+            "raw_pairwise_n": 3632,
+            "winsorized_pairwise_n": 3632,
+            "cutoffs": [
+              0.0,
+              0.1634892962857202
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 77.24660229790415,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "macro_native_change@1.0.0": {
+          "rows": 3653,
+          "observed": 3652,
+          "missing": 1,
+          "acf": {
+            "1": {
+              "estimate": -0.01120180614338564,
+              "pairwise_n": 3651
+            },
+            "5": {
+              "estimate": 0.00045695174072892187,
+              "pairwise_n": 3647
+            },
+            "20": {
+              "estimate": 0.002635202298829038,
+              "pairwise_n": 3632
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1826,
+              "observed": 1825,
+              "lag1_acf": -0.02749304456538143,
+              "pairwise_n": 1824
+            },
+            {
+              "segment": "second_half",
+              "rows": 1827,
+              "observed": 1827,
+              "lag1_acf": -0.0036408137316094043,
+              "pairwise_n": 1826
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": -0.01120180614338564,
+            "winsorized_lag1_acf": -0.05669384262599731,
+            "raw_pairwise_n": 3651,
+            "winsorized_pairwise_n": 3651,
+            "cutoffs": [
+              -0.020000000000000018,
+              0.07489999999999766
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 1106.9452333074298,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        }
+      },
+      "DFII10": {
+        "macro_change_acceleration@1.0.0": {
+          "rows": 2609,
+          "observed": 2277,
+          "missing": 332,
+          "acf": {
+            "1": {
+              "estimate": -0.42992345996032677,
+              "pairwise_n": 2166
+            },
+            "5": {
+              "estimate": 0.004259152749185174,
+              "pairwise_n": 1972
+            },
+            "20": {
+              "estimate": 0.022390658275867937,
+              "pairwise_n": 1984
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1304,
+              "observed": 1140,
+              "lag1_acf": -0.43216768733694716,
+              "pairwise_n": 1085
+            },
+            {
+              "segment": "second_half",
+              "rows": 1305,
+              "observed": 1137,
+              "lag1_acf": -0.4287699928351276,
+              "pairwise_n": 1080
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": -0.42992345996032677,
+            "winsorized_lag1_acf": -0.43826198945591466,
+            "raw_pairwise_n": 2166,
+            "winsorized_pairwise_n": 2166,
+            "cutoffs": [
+              -0.18000000000000016,
+              0.18239999999999792
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": null,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "macro_change_directional_balance_20@1.0.0": {
+          "rows": 2609,
+          "observed": 719,
+          "missing": 1890,
+          "acf": {
+            "1": {
+              "estimate": 0.944742251356109,
+              "pairwise_n": 662
+            },
+            "5": {
+              "estimate": 0.7006087598303861,
+              "pairwise_n": 473
+            },
+            "20": {
+              "estimate": -0.30075722703004215,
+              "pairwise_n": 126
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1304,
+              "observed": 363,
+              "lag1_acf": 0.9391627764136377,
+              "pairwise_n": 332
+            },
+            {
+              "segment": "second_half",
+              "rows": 1305,
+              "observed": 356,
+              "lag1_acf": 0.9398041493599791,
+              "pairwise_n": 330
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.944742251356109,
+            "winsorized_lag1_acf": 0.9438324389266879,
+            "raw_pairwise_n": 662,
+            "winsorized_pairwise_n": 662,
+            "cutoffs": [
+              -0.491,
+              0.45
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 74.75950919296297,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "macro_change_volatility_20@1.0.0": {
+          "rows": 2609,
+          "observed": 719,
+          "missing": 1890,
+          "acf": {
+            "1": {
+              "estimate": 0.9928281200225464,
+              "pairwise_n": 662
+            },
+            "5": {
+              "estimate": 0.9558726411558105,
+              "pairwise_n": 473
+            },
+            "20": {
+              "estimate": 0.4604893241959538,
+              "pairwise_n": 126
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1304,
+              "observed": 363,
+              "lag1_acf": 0.9949541367428303,
+              "pairwise_n": 332
+            },
+            {
+              "segment": "second_half",
+              "rows": 1305,
+              "observed": 356,
+              "lag1_acf": 0.9858346285043303,
+              "pairwise_n": 330
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9928281200225464,
+            "winsorized_lag1_acf": 0.9928364787954856,
+            "raw_pairwise_n": 662,
+            "winsorized_pairwise_n": 662,
+            "cutoffs": [
+              0.018270907021977922,
+              0.16629331033931036
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 25.210758480014892,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "macro_native_change@1.0.0": {
+          "rows": 2609,
+          "observed": 2388,
+          "missing": 221,
+          "acf": {
+            "1": {
+              "estimate": 0.04811510576465187,
+              "pairwise_n": 2277
+            },
+            "5": {
+              "estimate": 0.007558538695314702,
+              "pairwise_n": 2183
+            },
+            "20": {
+              "estimate": 0.0024562421584342813,
+              "pairwise_n": 2178
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 1304,
+              "observed": 1195,
+              "lag1_acf": 0.13143745172779914,
+              "pairwise_n": 1140
+            },
+            {
+              "segment": "second_half",
+              "rows": 1305,
+              "observed": 1193,
+              "lag1_acf": 0.004686711421447969,
+              "pairwise_n": 1136
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.04811510576465187,
+            "winsorized_lag1_acf": 0.029614531536341925,
+            "raw_pairwise_n": 2277,
+            "winsorized_pairwise_n": 2277,
+            "cutoffs": [
+              -0.12999999999999992,
+              0.13130000000000117
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 2609,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        }
+      }
+    },
+    "cot_positioning": {
+      "GOLD": {
+        "cot_noncommercial_spread_share@1.0.0": {
+          "rows": 522,
+          "observed": 522,
+          "missing": 0,
+          "acf": {
+            "1": {
+              "estimate": 0.8144743976153519,
+              "pairwise_n": 521
+            },
+            "5": {
+              "estimate": 0.2518630470987386,
+              "pairwise_n": 517
+            },
+            "20": {
+              "estimate": -0.1445794162895401,
+              "pairwise_n": 502
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 261,
+              "observed": 261,
+              "lag1_acf": 0.8289080684849814,
+              "pairwise_n": 260
+            },
+            {
+              "segment": "second_half",
+              "rows": 261,
+              "observed": 261,
+              "lag1_acf": 0.7897436632947437,
+              "pairwise_n": 260
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.8144743976153519,
+            "winsorized_lag1_acf": 0.8217153517874235,
+            "raw_pairwise_n": 521,
+            "winsorized_pairwise_n": 521,
+            "cutoffs": [
+              0.07092635469818552,
+              0.24433874665128202
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 142.7246281603499,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "cot_net_position_change@1.0.0": {
+          "rows": 522,
+          "observed": 521,
+          "missing": 1,
+          "acf": {
+            "1": {
+              "estimate": 0.16212328147963376,
+              "pairwise_n": 520
+            },
+            "5": {
+              "estimate": -0.038523751523338236,
+              "pairwise_n": 516
+            },
+            "20": {
+              "estimate": -0.008058681176476108,
+              "pairwise_n": 501
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 261,
+              "observed": 260,
+              "lag1_acf": 0.13870750157367084,
+              "pairwise_n": 259
+            },
+            {
+              "segment": "second_half",
+              "rows": 261,
+              "observed": 261,
+              "lag1_acf": 0.19989663622249224,
+              "pairwise_n": 260
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.16212328147963376,
+            "winsorized_lag1_acf": 0.1644459740945375,
+            "raw_pairwise_n": 520,
+            "winsorized_pairwise_n": 520,
+            "cutoffs": [
+              -42719.2,
+              46838.999999999935
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": null,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        },
+        "cot_net_position_share@1.0.0": {
+          "rows": 522,
+          "observed": 522,
+          "missing": 0,
+          "acf": {
+            "1": {
+              "estimate": 0.9639509697780541,
+              "pairwise_n": 521
+            },
+            "5": {
+              "estimate": 0.8162955462672787,
+              "pairwise_n": 517
+            },
+            "20": {
+              "estimate": 0.5290285343782007,
+              "pairwise_n": 502
+            }
+          },
+          "chronological_halves": [
+            {
+              "segment": "first_half",
+              "rows": 261,
+              "observed": 261,
+              "lag1_acf": 0.962441233746177,
+              "pairwise_n": 260
+            },
+            {
+              "segment": "second_half",
+              "rows": 261,
+              "observed": 261,
+              "lag1_acf": 0.957296013712497,
+              "pairwise_n": 260
+            }
+          ],
+          "tail_sensitivity_winsor_1_99": {
+            "raw_lag1_acf": 0.9639509697780541,
+            "winsorized_lag1_acf": 0.9643345666678241,
+            "raw_pairwise_n": 521,
+            "winsorized_pairwise_n": 521,
+            "cutoffs": [
+              -0.01782392568066117,
+              0.5626044894423234
+            ],
+            "interpretation": "Sensitivity to marginal extremes; winsorization changes the descriptive estimand and is not a correction."
+          },
+          "effective_sample_size_heuristic": {
+            "estimate": 11.307827383077328,
+            "acf_lags_used": 100,
+            "method": "n / (1 + 2*sum(rho_k), k=1..100 or first undefined lag)",
+            "limitations": "Truncated Bartlett heuristic, not a confidence interval; highly sensitive to nonstationarity, missingness, and truncation, and is not inferential ESS."
+          }
+        }
+      }
+    }
+  },
+  "block_bootstrap_selected": [
+    {
+      "dataset": "market_prices",
+      "instrument_id": "DX-Y.NYB",
+      "feature": "realized_volatility_20@1.0.0",
+      "source_rows": 2514,
+      "observed": 2494,
+      "raw_lag1_acf": 0.9856658226353276,
+      "block_bootstrap_lag1_acf": [
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 20,
+          "lower_2_5": 0.9218563276764781,
+          "median": 0.9366511627198842,
+          "upper_97_5": 0.9497375485519307
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 40,
+          "lower_2_5": 0.9437459757533593,
+          "median": 0.9594628940246215,
+          "upper_97_5": 0.9710046207536961
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 80,
+          "lower_2_5": 0.9569428052858927,
+          "median": 0.9725456947332203,
+          "upper_97_5": 0.9816116846471107
+        }
+      ],
+      "interpretation": "Exploratory percentile moving-block bootstrap over source-row order; intervals describe resampling uncertainty conditional on observed sequence, with block length sensitivity. Not IID intervals and not evidence of stationarity."
+    },
+    {
+      "dataset": "market_prices",
+      "instrument_id": "XAGUSD",
+      "feature": "realized_volatility_20@1.0.0",
+      "source_rows": 2582,
+      "observed": 2562,
+      "raw_lag1_acf": 0.9887417971533264,
+      "block_bootstrap_lag1_acf": [
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 20,
+          "lower_2_5": 0.9166821691594882,
+          "median": 0.9380424062568835,
+          "upper_97_5": 0.9555618018511788
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 40,
+          "lower_2_5": 0.9422775755039468,
+          "median": 0.9636739198098287,
+          "upper_97_5": 0.9768179378907155
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 80,
+          "lower_2_5": 0.9565371902972789,
+          "median": 0.9759171698569978,
+          "upper_97_5": 0.9854240038781021
+        }
+      ],
+      "interpretation": "Exploratory percentile moving-block bootstrap over source-row order; intervals describe resampling uncertainty conditional on observed sequence, with block length sensitivity. Not IID intervals and not evidence of stationarity."
+    },
+    {
+      "dataset": "market_prices",
+      "instrument_id": "XAUUSD",
+      "feature": "realized_volatility_20@1.0.0",
+      "source_rows": 2582,
+      "observed": 2562,
+      "raw_lag1_acf": 0.987978510782655,
+      "block_bootstrap_lag1_acf": [
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 20,
+          "lower_2_5": 0.9211462697219478,
+          "median": 0.9376412611281011,
+          "upper_97_5": 0.9509337762637239
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 40,
+          "lower_2_5": 0.9467331804018133,
+          "median": 0.9630362965018284,
+          "upper_97_5": 0.9739939190776291
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 80,
+          "lower_2_5": 0.9618173706170315,
+          "median": 0.9751921076274421,
+          "upper_97_5": 0.9839755418752334
+        }
+      ],
+      "interpretation": "Exploratory percentile moving-block bootstrap over source-row order; intervals describe resampling uncertainty conditional on observed sequence, with block length sensitivity. Not IID intervals and not evidence of stationarity."
+    },
+    {
+      "dataset": "market_prices",
+      "instrument_id": "^GSPC",
+      "feature": "realized_volatility_20@1.0.0",
+      "source_rows": 2513,
+      "observed": 2493,
+      "raw_lag1_acf": 0.9929331979145357,
+      "block_bootstrap_lag1_acf": [
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 20,
+          "lower_2_5": 0.9208564552961104,
+          "median": 0.9423190053131238,
+          "upper_97_5": 0.9576460741524034
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 40,
+          "lower_2_5": 0.9428848809006233,
+          "median": 0.9653067088714309,
+          "upper_97_5": 0.9816017587562086
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 80,
+          "lower_2_5": 0.9583538652066071,
+          "median": 0.9783861008791918,
+          "upper_97_5": 0.9908121496253485
+        }
+      ],
+      "interpretation": "Exploratory percentile moving-block bootstrap over source-row order; intervals describe resampling uncertainty conditional on observed sequence, with block length sensitivity. Not IID intervals and not evidence of stationarity."
+    },
+    {
+      "dataset": "market_prices",
+      "instrument_id": "^VIX",
+      "feature": "realized_volatility_20@1.0.0",
+      "source_rows": 2515,
+      "observed": 2495,
+      "raw_lag1_acf": 0.9759581566699923,
+      "block_bootstrap_lag1_acf": [
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 20,
+          "lower_2_5": 0.9082873141324518,
+          "median": 0.9266848008203488,
+          "upper_97_5": 0.9414976645775637
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 40,
+          "lower_2_5": 0.9362130367678453,
+          "median": 0.9506972521089108,
+          "upper_97_5": 0.9638674225476316
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 80,
+          "lower_2_5": 0.9510018133913654,
+          "median": 0.9636649357427187,
+          "upper_97_5": 0.972850549345463
+        }
+      ],
+      "interpretation": "Exploratory percentile moving-block bootstrap over source-row order; intervals describe resampling uncertainty conditional on observed sequence, with block length sensitivity. Not IID intervals and not evidence of stationarity."
+    },
+    {
+      "dataset": "macro_indicators",
+      "instrument_id": "CPIAUCSL",
+      "feature": "macro_change_volatility_20@1.0.0",
+      "source_rows": 118,
+      "observed": 86,
+      "raw_lag1_acf": 0.9679970051824216,
+      "block_bootstrap_lag1_acf": [
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 20,
+          "lower_2_5": 0.8300091084172976,
+          "median": 0.9242986942063716,
+          "upper_97_5": 0.9761963009662327
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 40,
+          "lower_2_5": 0.8000562358954763,
+          "median": 0.9526081158376363,
+          "upper_97_5": 0.9796279734317663
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 80,
+          "lower_2_5": 0.9017103032358889,
+          "median": 0.9628829213566936,
+          "upper_97_5": 0.9822428955133731
+        }
+      ],
+      "interpretation": "Exploratory percentile moving-block bootstrap over source-row order; intervals describe resampling uncertainty conditional on observed sequence, with block length sensitivity. Not IID intervals and not evidence of stationarity."
+    },
+    {
+      "dataset": "macro_indicators",
+      "instrument_id": "DFF",
+      "feature": "macro_change_volatility_20@1.0.0",
+      "source_rows": 3653,
+      "observed": 3633,
+      "raw_lag1_acf": 0.9477835101689707,
+      "block_bootstrap_lag1_acf": [
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 20,
+          "lower_2_5": 0.8772893112693251,
+          "median": 0.900430519431769,
+          "upper_97_5": 0.920177414684886
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 40,
+          "lower_2_5": 0.9016717857367466,
+          "median": 0.923898000268918,
+          "upper_97_5": 0.9397072354592706
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 80,
+          "lower_2_5": 0.919627078624441,
+          "median": 0.9363273922031716,
+          "upper_97_5": 0.9495599013963512
+        }
+      ],
+      "interpretation": "Exploratory percentile moving-block bootstrap over source-row order; intervals describe resampling uncertainty conditional on observed sequence, with block length sensitivity. Not IID intervals and not evidence of stationarity."
+    },
+    {
+      "dataset": "macro_indicators",
+      "instrument_id": "DFII10",
+      "feature": "macro_change_volatility_20@1.0.0",
+      "source_rows": 2609,
+      "observed": 719,
+      "raw_lag1_acf": 0.9928281200225464,
+      "block_bootstrap_lag1_acf": [
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 20,
+          "lower_2_5": 0.9461559689979446,
+          "median": 0.980173123698539,
+          "upper_97_5": 0.991773087833308
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 40,
+          "lower_2_5": 0.9609753862205157,
+          "median": 0.9865042828413921,
+          "upper_97_5": 0.9942701700212092
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 80,
+          "lower_2_5": 0.9654458058655925,
+          "median": 0.9900143779901964,
+          "upper_97_5": 0.9946167265455078
+        }
+      ],
+      "interpretation": "Exploratory percentile moving-block bootstrap over source-row order; intervals describe resampling uncertainty conditional on observed sequence, with block length sensitivity. Not IID intervals and not evidence of stationarity."
+    },
+    {
+      "dataset": "cot_positioning",
+      "instrument_id": "GOLD",
+      "feature": "cot_net_position_share@1.0.0",
+      "source_rows": 522,
+      "observed": 522,
+      "raw_lag1_acf": 0.9639509697780541,
+      "block_bootstrap_lag1_acf": [
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 20,
+          "lower_2_5": 0.8673754945999497,
+          "median": 0.9084781529381846,
+          "upper_97_5": 0.9389960318803593
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 40,
+          "lower_2_5": 0.8899403377987182,
+          "median": 0.9343835349202088,
+          "upper_97_5": 0.9624104649650181
+        },
+        {
+          "replicates": 300,
+          "valid_replicates": 300,
+          "block_length_rows": 80,
+          "lower_2_5": 0.9052721329169517,
+          "median": 0.9465739848145118,
+          "upper_97_5": 0.9673475238174931
+        }
+      ],
+      "interpretation": "Exploratory percentile moving-block bootstrap over source-row order; intervals describe resampling uncertainty conditional on observed sequence, with block length sensitivity. Not IID intervals and not evidence of stationarity."
+    }
+  ],
+  "scientific_assessment": {
+    "observed": "Rolling 20-row market volatility and macro dispersion features show strong adjacent-row persistence in the Phase75 descriptive results; persistence varies by feature and series. These are feature-level estimates, not estimates of underlying return persistence.",
+    "uncertainty": "Naive IID ACF intervals would be invalid for overlapping rolling features and serially dependent observations. Moving-block bootstrap sensitivity is provided, but block bootstrap validity depends on approximate local stationarity/mixing and block length; it does not isolate mechanical overlap from underlying process persistence.",
+    "effective_sample_size": "Reported per instrument/feature as rough truncated Bartlett heuristic only; do not interpret as an exact independent sample count.",
+    "extremes": "Winsorization diagnostics show sensitivity to tail observations but change the estimand. They cannot establish whether tails are errors or genuine events.",
+    "heterogeneity": "All features retained separately by instrument/series; no pooled cross-instrument statistic is used. Chronological halves are descriptive and may contain unequal regimes/coverage.",
+    "multiple_testing": "No tests or selected significance claims. Large exploratory feature-by-lag family creates multiplicity concerns; Phase76 results remain descriptive.",
+    "limitations": [
+      "Observation timestamp is not verified source publication/availability time.",
+      "Market bars use irregular trading dates; lag counts source observations, not calendar duration.",
+      "Macro series have different native cadence and source rows.",
+      "COT reports are sparse; block bootstrap intervals may be unstable and depend strongly on block length.",
+      "Moving block bootstrap is only sensitivity analysis, not a formal guarantee for nonstationary series.",
+      "Underlying source inputs needed to isolate rolling-feature overlap are outside this worker analysis."
+    ]
+  },
+  "reproducibility": {
+    "script": "research/quant/phase76/worker_dependence.py",
+    "command": ".venv/bin/python research/quant/phase76/worker_dependence.py",
+    "runtime_seconds_note": "Not instrumented",
+    "deterministic_seed_base": 71276,
+    "bootstrap_replicates": 300
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "hypotheses": [
+    {
+      "feature_id": "xauusd_snapshot_realized_volatility_20",
+      "id": "H48-XAU-SNAPSHOT-RV20",
+      "mechanism": "Trailing close-to-close realized volatility describes recent return dispersion.",
+      "novelty": "No; this feature family has prior research history.",
+      "scope": "One current database snapshot; not historical row-wise PIT.",
+      "status": "ENGINEERED_FEATURE_SNAPSHOT_ONLY",
+      "target": null
+    },
+    {
+      "blocker": "Volume meaning and historical source/bar availability are not authenticated.",
+      "feature_id": null,
+      "id": "H46-1",
+      "mechanism": "Reported XAU volume surprise may precede next-observation variance.",
+      "status": "BLOCKED_TEMPORAL_VALIDITY"
+    },
+    {
+      "blocker": "Required synchronized intraday events are absent from the live warehouse.",
+      "feature_id": null,
+      "id": "H44-2",
+      "mechanism": "Intraday co-jump intensity and future variance.",
+      "status": "BLOCKED_DATA"
+    },
+    {
+      "blocker": "Hash-verified written ML training and testing authorization for TradingView-labeled XAUUSD is absent; v8 blocks before DB access or ledger writes.",
+      "feature_id": "xauusd_reported_volume_log_ratio_20",
+      "id": "H49-XAU-REPORTED-VOLUME-SHOCK",
+      "mechanism": "Provider-reported XAUUSD volume surprise may add information about next-native-row squared return beyond fixed EWMA variance.",
+      "protocol": "research/prospective/volume_shock_protocol_v8.json",
+      "status": "BLOCKED_SOURCE_RIGHTS",
+      "target": "Next native XAUUSD squared close log return; prospective only."
+    }
+  ]
+}

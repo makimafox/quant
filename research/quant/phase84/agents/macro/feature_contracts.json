@@ -1,0 +1,59 @@
+{
+  "phase": 84,
+  "source_dataset": "public.macro_indicators",
+  "source_snapshot_id": "787:787:",
+  "status": "HISTORICAL_DESCRIPTIVE_ONLY",
+  "features": [
+    {
+      "feature_id": "macro_native_change",
+      "formula": "For DFF/DFII10: value_t - value_(t-1) on adjacent stored native rows. For CPIAUCSL: value_t/value_(t-1)-1 only across consecutive calendar months.",
+      "lookback_rows": 1,
+      "missingness": "NaN on first row, null source input, or a CPI monthly gap; never carry or fill."
+    },
+    {
+      "feature_id": "macro_change_acceleration",
+      "formula": "macro_native_change_t - macro_native_change_(t-1)",
+      "lookback_rows": 2,
+      "missingness": "NaN unless both current and prior changes are finite; a CPI gap invalidates its change and following acceleration."
+    },
+    {
+      "feature_id": "macro_change_directional_balance_20",
+      "formula": "mean(sign(macro_native_change_i), i=t-19..t)",
+      "lookback_rows": 20,
+      "missingness": "Require 20 finite native changes; no imputation."
+    },
+    {
+      "feature_id": "macro_change_volatility_20",
+      "formula": "population standard deviation of macro_native_change over current and previous 19 rows",
+      "lookback_rows": 20,
+      "missingness": "Require 20 finite native changes; no imputation."
+    },
+    {
+      "feature_id": "macro_change_shock_scale",
+      "hypothesis_id": "P84-M1",
+      "formula": "delta_t / median(abs(delta_i), i=t-w+1..t); w=12 CPI monthly rows, w=60 DFF/DFII10 native rows",
+      "lookback_rows": {"CPIAUCSL": 12, "DFF": 60, "DFII10": 60},
+      "missingness": "Require full finite window and strictly positive denominator; no imputation."
+    },
+    {
+      "feature_id": "macro_change_magnitude_imbalance",
+      "hypothesis_id": "P84-M2",
+      "formula": "sum(delta_i, i=t-w+1..t) / sum(abs(delta_i), i=t-w+1..t); w=12 CPI monthly rows, w=60 DFF/DFII10 native rows",
+      "lookback_rows": {"CPIAUCSL": 12, "DFF": 60, "DFII10": 60},
+      "missingness": "Require full finite window and positive gross movement; no imputation."
+    },
+    {
+      "feature_id": "macro_acceleration_prior_scale",
+      "hypothesis_id": "P84-M3",
+      "formula": "acceleration_t / population_std(delta_(t-w)..delta_(t-1)); w=12 CPI monthly rows, w=60 DFF/DFII10 native rows",
+      "lookback_rows": {"CPIAUCSL": 13, "DFF": 61, "DFII10": 61},
+      "missingness": "Require finite current acceleration, full finite prior window, and positive denominator; no imputation."
+    }
+  ],
+  "timing": {
+    "observation_date": "Reference/observation date only; not assumed publication or availability timestamp.",
+    "ingested_at": "Batch ingestion metadata; not publication or first-seen evidence.",
+    "release_lag_assumption": "None imputed. No zero-day, one-day, or other lag is treated as fact; sensitivity cannot be grounded without release/vintage evidence.",
+    "prediction_time_use": "No prediction-time join is produced, and all features remain descriptive-only."
+  }
+}

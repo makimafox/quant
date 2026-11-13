@@ -1,0 +1,127 @@
+"""One-shot synthetic-only Phase 40 software demonstration."""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import platform
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT / "src"))
+from quant.eda.features.intraday_cojump import intraday_cojump_feature
+from quant.models.cojump_variance import CojumpVarianceRidge, score_qlike
+
+OUT = Path(__file__).resolve().parent
+N, BINS, TRAIN, SEED = 800, 80, 560, 4012
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_csv(path: Path, rows: list[dict[str, object]]) -> None:
+    with path.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def main() -> None:
+    rng = np.random.default_rng(SEED)
+    latent_jumps = rng.integers(1, 9, size=N)
+    paired: list[tuple[np.ndarray, np.ndarray]] = []
+    rv = np.empty(N)
+    features = np.empty(N)
+    raw_rows: list[dict[str, object]] = []
+    for session in range(N):
+        gc = rng.normal(0.0, 0.00035, BINS)
+        vx = rng.normal(0.0, 0.00035, BINS)
+        count = int(latent_jumps[session])
+        locations = rng.choice(BINS, count, replace=False)
+        signs = rng.choice(np.array([-1.0, 1.0]), count)
+        # The planted data-generating link makes jump count drive next-session RV.
+        gc[locations] += signs * 0.015
+        vx[locations] += signs * 0.012
+        paired.append((gc, vx))
+        features[session] = intraday_cojump_feature(
+            gc, vx, expected_bins=BINS, clock_validated=True,
+            contract_session_validated=True, quote_age_validated=True,
+        )["cojump_fraction"]
+        rv[session] = float(gc @ gc)
+        for bin_id, (g, v) in enumerate(zip(gc, vx, strict=True)):
+            raw_rows.append({"classification": "SYNTHETIC", "session_index": session,
+                             "bin_index": bin_id, "gc_return": format(float(g), ".17g"),
+                             "vx_return": format(float(v), ".17g")})
+
+    # Origin feature t predicts the deliberately linked target RV at t+1.
+    x, y = features[:-1], rv[1:]
+    train_idx, test_idx = np.arange(TRAIN), np.arange(TRAIN, len(x))
+    model = CojumpVarianceRidge.fit(x[train_idx], y[train_idx])
+    ridge = model.predict(x[test_idx])
+    # Sequential fixed EWMA initialized from first eligible training target.
+    state = float(y[0])
+    for observed in y[1:TRAIN]:
+        state = 0.94 * state + 0.06 * float(observed)
+    ewma = np.empty(test_idx.size)
+    for origin in range(test_idx.size):
+        t = TRAIN + origin
+        # At origin t, state includes target history through session t.
+        ewma[origin] = state
+        if origin + 1 < test_idx.size:
+            state = 0.94 * state + 0.06 * float(y[t])
+    actual = y[test_idx]
+    ridge_loss, ewma_loss = score_qlike(actual, ridge), score_qlike(actual, ewma)
+    score_rows = []
+    for j, idx in enumerate(test_idx):
+        score_rows.append({
+            "classification": "SYNTHETIC",
+            "origin_session": int(idx), "target_session": int(idx + 1),
+            "feature_contract_id": "SYNTHETIC_GC_VX", "target_contract_id": "SYNTHETIC_GC",
+            "cojump_fraction": format(float(x[idx]), ".17g"),
+            "actual_rv": format(float(actual[j]), ".17g"),
+            "ridge_forecast": format(float(ridge[j]), ".17g"),
+            "ewma_094_forecast": format(float(ewma[j]), ".17g"),
+            "ridge_qlike": format(float(ridge_loss[j]), ".17g"),
+            "ewma_qlike": format(float(ewma_loss[j]), ".17g"),
+            "paired_delta": format(float(ridge_loss[j] - ewma_loss[j]), ".17g"),
+        })
+
+    write_csv(OUT / "synthetic_paired_returns.csv", raw_rows)
+    write_csv(OUT / "synthetic_keyed_scores.csv", score_rows)
+    result = {
+        "classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+        "label": "SYNTHETIC — NOT PREDICTIVE EVIDENCE",
+        "rows": {"train": int(TRAIN), "test": int(test_idx.size)},
+        "ridge_parameters": {"feature_mean_train": model.feature_mean, "feature_sd_train_ddof1": model.feature_sd,
+                             "intercept": model.intercept, "slope": model.slope, "alpha": 1.0},
+        "test_mean_qlike": {"ridge": float(np.mean(ridge_loss)), "ewma_094": float(np.mean(ewma_loss)),
+                            "ridge_minus_ewma": float(np.mean(ridge_loss - ewma_loss))},
+        "runtime": {"python": platform.python_version(), "numpy": np.__version__,
+                    "platform": platform.platform(), "utc": datetime.now(timezone.utc).isoformat()},
+    }
+    (OUT / "synthetic_result.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    sources = [Path(__file__), ROOT / "src/quant/eda/features/intraday_cojump.py",
+               ROOT / "src/quant/models/cojump_variance.py",
+               ROOT / "src/quant/models/offline_volatility_training.py", OUT / "contract.json"]
+    manifest = {"classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+                "warning": "All rows and scores are synthetic and are not predictive evidence.",
+                "execution_count": 1, "files": {p.relative_to(ROOT).as_posix():
+                    {"sha256": sha(p), "bytes": p.stat().st_size} for p in sorted(
+                        [*sources, OUT / "synthetic_paired_returns.csv", OUT / "synthetic_keyed_scores.csv", OUT / "synthetic_result.json"])} }
+    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+    print(json.dumps(result, sort_keys=True))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        failure = {"classification": "SYNTHETIC_SOFTWARE_VALIDATION", "status": "FAILED",
+                   "exception_type": type(exc).__name__, "message": str(exc)}
+        (OUT / "exact_failure.json").write_text(json.dumps(failure, indent=2, sort_keys=True) + "\n")
+        raise

@@ -1,6 +1,9 @@
 """Synthetic tests for the market-history append guard; no database access."""
 
 import sqlite3
+import json
+from pathlib import Path
+import tempfile
 import unittest
 
 import pandas as pd
@@ -65,6 +68,45 @@ class MarketHistoryGuardTests(unittest.TestCase):
         self.assertEqual(additions.iloc[0]["trade_date"], pd.Timestamp("2026-11-06").date())
         self.assertEqual(merged.loc[merged.trade_date == pd.Timestamp("2026-11-05").date(),
                                     "ingested_at"].iloc[0], "old")
+
+    def test_volume_only_revisions_are_audited_while_old_rows_remain_unchanged(self):
+        old = frame(market_row("2026-11-05", ingested_at="stored-fetch", close=101.0))
+        incoming = frame(
+            market_row("2026-11-05", ingested_at="new-fetch", close=101.0),
+            market_row("2026-11-06", ingested_at="new-fetch", close=102.0),
+        )
+        incoming.loc[0, "volume"] = 900
+        revisions = []
+
+        with self.assertRaisesRegex(ValueError, "market history conflict"):
+            WarehouseLoader._reconcile_market_history(old, incoming)
+
+        merged, additions = WarehouseLoader._reconcile_market_history(
+            old, incoming, allow_volume_revisions=True, revision_events=revisions)
+
+        self.assertEqual(len(additions), 1)
+        self.assertEqual(additions.iloc[0]["trade_date"], pd.Timestamp("2026-11-06").date())
+        prior = merged.loc[merged["trade_date"].eq(pd.Timestamp("2026-11-05").date())].iloc[0]
+        self.assertEqual(prior["volume"], 10)
+        self.assertEqual(prior["ingested_at"], "stored-fetch")
+        self.assertEqual(len(revisions), 1)
+        self.assertEqual(revisions[0]["key"], {"symbol": "XAUUSD", "trade_date": "2026-11-05"})
+        self.assertEqual(revisions[0]["field_changes"], {"volume": {"stored": 10, "incoming": 900}})
+
+    def test_revision_audit_is_append_only_hash_chained_and_detects_tampering(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "revision_events.jsonl"
+            first = WarehouseLoader._append_revision_audit_event(path, {"event_type": "observed", "value": 1})
+            second = WarehouseLoader._append_revision_audit_event(path, {"event_type": "observed", "value": 2})
+            events = [json.loads(line) for line in path.read_text().splitlines()]
+            self.assertEqual([event["sequence"] for event in events], [1, 2])
+            self.assertEqual(second["previous_event_sha256"], first["event_sha256"])
+            self.assertEqual(len(events), 2)
+
+            events[0]["value"] = 99
+            path.write_text("\n".join(json.dumps(event) for event in events) + "\n")
+            with self.assertRaisesRegex(ValueError, "hash mismatch"):
+                WarehouseLoader._append_revision_audit_event(path, {"event_type": "observed", "value": 3})
 
     def test_legacy_unknown_identity_replay_does_not_rewrite_old_row(self):
         old = frame(market_row("2026-11-05", ingested_at="old"))

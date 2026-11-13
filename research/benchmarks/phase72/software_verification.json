@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "research_phase": 72,
+  "generated_at_utc": "2026-11-12T20:05:38Z",
+  "pipeline_status": "PIPELINE_SOFTWARE_VERIFIED",
+  "model_status": "MODEL_NOT_VALIDATED",
+  "empirical_status": "EMPIRICAL_EXECUTION_BLOCKED",
+  "verification": {
+    "test_suite": {
+      "status": "PASS",
+      "tests_passed": 163,
+      "tests_failed": 0,
+      "duration_seconds": 17.96,
+      "command": "PYTHONPATH=src ./.venv/bin/python -m pytest -q tests/eda/test_phase72_model_adapters.py tests/eda/test_phase72_temporal_runner.py tests/eda/test_phase72_eligibility.py tests/eda/test_phase72_figures.py tests/eda/test_phase71_benchmark.py tests/eda/test_phase71_eligibility.py tests/eda/test_phase71_figures.py tests/eda/test_feature_matrix_builder.py tests/eda/test_matrix_diagnostics.py tests/eda/test_feature_quality.py tests/eda/test_feature_matrix_contracts.py tests/eda/test_price_structure_features.py tests/eda/test_volatility_features.py tests/eda/test_market_dynamics.py tests/eda/test_volatility_dynamics.py tests/eda/test_macro_cot_features.py tests/eda/test_macro_dynamics.py tests/eda/test_cot_dynamics.py tests/eda/test_ohlc_snapshot_feature.py tests/eda/test_feature_registry.py tests/eda/test_pit_features.py tests/eda/test_feature_readiness.py tests/eda/test_chronological_validation.py tests/eda/test_phase10_benchmark.py tests/eda/test_phase10_evaluation.py tests/eda/test_phase10_run.py",
+      "scope": [
+        "Phase72 model adapters, runner, eligibility gates, and figures",
+        "Phase71 compatibility and figures",
+        "Phase69 feature and matrix contracts",
+        "Phase10 chronological and evaluation suites"
+      ],
+      "reported_by": "integration runner"
+    },
+    "default_specification_dry_run": {
+      "status": "EMPIRICAL_EXECUTION_BLOCKED",
+      "target_construction_performed": false,
+      "model_fit_performed": false,
+      "data_supplier_invoked": false,
+      "gates": {
+        "G1_feature_engineering_verified": "PASS",
+        "G2_source_lineage_verified": "PASS",
+        "G3_historical_pit_verified": "UNKNOWN",
+        "G4_dataset_and_operation_authorized": "UNKNOWN",
+        "G5_target_construction_eligible": "UNKNOWN",
+        "G6_evaluation_interval_integrity_verified": "FAIL",
+        "G7_model_execution_eligible": "UNKNOWN",
+        "G8_independent_research_audit": "NOT_APPLICABLE"
+      }
+    },
+    "figure_exports": {
+      "status": "PASS",
+      "figure_count": 6,
+      "format_sets": [
+        "PNG 300 DPI",
+        "SVG",
+        "PDF"
+      ],
+      "manifest_and_output_hashes_verified_by": "tests/eda/test_phase72_figures.py",
+      "rendered_pngs_visually_inspected": true,
+      "inspection": "Six current v4 exports checked for clipping, text overlap, labels, readability, and claims."
+    }
+  },
+  "independent_read_only_audit": {
+    "status": "COMPLETED_PASS",
+    "empirical_experiments_run": false,
+    "reviewed": [
+      "governance gate enforcement",
+      "unauthorized execution rejection",
+      "temporal leakage protections",
+      "train-only preprocessing",
+      "holdout integrity",
+      "model adapter target compatibility",
+      "reproducibility artifacts",
+      "figure provenance and evidence consistency",
+      "test coverage and scope"
+    ],
+    "follow_up": "The audit found that callback-supplied DataFrame attrs did not bind empirical rows to the verified matrix. The runner now independently reloads the verified curated matrix and checks source identity plus configured feature values before target construction. A synthetic tampering test verifies rejection. Independent re-audit confirmed resolution and found no material defects.",
+    "findings": [],
+    "overall_assessment": "Pipeline software behavior is verified. Empirical authorization remains blocked by unknown PIT/rights/target evidence and prior exposure; no predictive validity is established."
+  },
+  "limitations": [
+    "Software verification does not establish predictive validity or MODEL_VALIDATED.",
+    "No empirical targets, fitted models, predictions, or performance metrics were generated.",
+    "G8 remains NOT_APPLICABLE for research findings because no empirical evaluation exists."
+  ]
+}

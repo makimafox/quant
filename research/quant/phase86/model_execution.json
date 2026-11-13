@@ -1,0 +1,188 @@
+{
+  "phase": 86,
+  "schema_version": 1,
+  "status": "EMPIRICAL_ML_BLOCKED",
+  "execution_readiness": "EXISTING_RUNNER_AND_FROZEN_PROTOCOL_READY; SOURCE_OPERATION_AUTHORIZATION_UNVERIFIED",
+  "execution_mode_if_authorized": "RETROSPECTIVE_EXPLORATORY",
+  "authorization_status_at_preparation": "RESTRICTED",
+  "authorization_decision_source": "research/quant/phase86/authorization_resolution.json",
+  "authorization_evidence": {
+    "structured_record": "research/features/data_use_authorization.json",
+    "structured_record_sha256": "25b445a9bdfc6057c6aeb0fa009bf0f0b5dc8f8a428aabf53c1459c46bc2b96e",
+    "authorized_purposes": [
+      "feature_engineering",
+      "descriptive_statistics",
+      "reproducibility_analysis"
+    ],
+    "required_but_not_verified": [
+      "target_generation",
+      "model_training",
+      "model_evaluation",
+      "feature_ablation"
+    ],
+    "phase82_gate": "research/quant/phase82/eligibility_result.json",
+    "phase83_gate": "research/quant/phase83/execution_eligibility.json",
+    "phase83_gate_status": "INELIGIBLE",
+    "unknown_gates": [
+      "G4b_operation_authorized",
+      "G5_target_construction_eligible",
+      "G7_model_execution_eligible"
+    ],
+    "pit_status": "UNKNOWN",
+    "evaluation_exposure": "EXPOSED"
+  },
+  "frozen_protocol": {
+    "experiment_specification": "research/quant/phase84/experiment_specification.json",
+    "experiment_specification_sha256": "34fe021ea200c9c7834a7a1070c617d7149784efb53d9e0781e9f9f33dc62394",
+    "model_configuration": "research/quant/phase84/agents/models/model_tournament_configuration.json",
+    "model_configuration_sha256": "735fae163645ee86f818b2a1b5992be8ece74bf0f964d381075b096175131893",
+    "source_snapshot_id": "787:787:",
+    "instrument_id": "XAUUSD",
+    "target": {
+      "formula": "forward_log_return(t,h) = log(C[t+h] / C[t])",
+      "price_reconstruction": "predicted_price(t,h) = C[t] * exp(predicted_return(t,h))",
+      "horizons_native_observations": [
+        1,
+        5,
+        20
+      ],
+      "decision_time": "After completion of the origin bar.",
+      "target_status": "NOT_CONSTRUCTED"
+    },
+    "evaluation": {
+      "outer_method": "Expanding chronological rolling-origin",
+      "outer_folds": 4,
+      "minimum_training_rows": 500,
+      "test_rows_per_fold": 100,
+      "inner_development_folds": 3,
+      "purge_and_embargo": "At least h native observations, strengthened by target-interval and label-availability checks.",
+      "preprocessing": "Train-partition-only fit.",
+      "primary_ranking_metric": "price_MAE",
+      "secondary_metrics": [
+        "price_RMSE",
+        "return_MAE",
+        "return_RMSE",
+        "directional_accuracy",
+        "baseline_relative_improvement",
+        "forecast_bias",
+        "fold_stability"
+      ],
+      "development_selection": "Inner chronological development only; no outer evaluation values or importance used for selection.",
+      "exposure_claim": "Historical intervals are exposed; results, if later authorized, are exploratory and are not an untouched final holdout."
+    },
+    "feature_ablation_sequence": [
+      "no_engineered_features",
+      "market_only",
+      "market_macro",
+      "market_cot",
+      "market_cross_asset",
+      "market_macro_cot",
+      "full_eligible",
+      "development_selected"
+    ],
+    "feature_selection_and_tuning_budget": "Use the single frozen configuration per adapter for the initial tournament. Any later tuning is limited to nested development folds and must be frozen before evaluating outer folds."
+  },
+  "models": [
+    {
+      "id": "random_walk",
+      "adapter_id": "last_close_zero_return",
+      "config": {},
+      "adapter_available": true
+    },
+    {
+      "id": "training_mean",
+      "adapter_id": "training_mean",
+      "config": {},
+      "adapter_available": true
+    },
+    {
+      "id": "ridge",
+      "adapter_id": "ridge",
+      "config": {
+        "alpha": 1.0,
+        "random_seed": 0
+      },
+      "adapter_available": true
+    },
+    {
+      "id": "elastic_net",
+      "adapter_id": "elastic_net",
+      "config": {
+        "alpha": 0.001,
+        "l1_ratio": 0.5,
+        "max_iter": 10000,
+        "tol": 1e-05,
+        "random_seed": 0
+      },
+      "adapter_available": true
+    },
+    {
+      "id": "random_forest",
+      "adapter_id": "random_forest",
+      "config": {
+        "n_estimators": 300,
+        "max_depth": 6,
+        "min_samples_leaf": 10,
+        "max_features": 0.7,
+        "n_jobs": 1,
+        "random_seed": 0
+      },
+      "adapter_available": true
+    },
+    {
+      "id": "gradient_boosting_lightgbm",
+      "adapter_id": "lightgbm",
+      "config": {
+        "n_estimators": 200,
+        "max_depth": 3,
+        "learning_rate": 0.03,
+        "num_leaves": 7,
+        "min_child_samples": 20,
+        "reg_lambda": 10.0,
+        "n_jobs": 1,
+        "random_seed": 0
+      },
+      "adapter_available": true,
+      "current_environment_dependency": {
+        "package": "lightgbm",
+        "version": "4.7.0",
+        "inspection": "Package metadata only; no model import or fit was run."
+      }
+    }
+  ],
+  "execution_decision": {
+    "status": "STOPPED_BEFORE_EMPIRICAL_SUPPLIERS",
+    "reason": "The bounded Phase86 source-rights review found TradingView/FRED restrictions and unresolved Yahoo/CFTC/derived-source rights for the mixed-source cohort. Existing operation gates remain ineligible. Execution stopped before empirical suppliers.",
+    "actions_not_performed": {
+      "data_supplier_invoked": false,
+      "predictive_target_constructed": false,
+      "model_fit_performed": false,
+      "predictions_generated": false,
+      "metrics_computed": false,
+      "feature_ablation_scored": false,
+      "feature_importance_computed": false,
+      "empirical_uncertainty_estimated": false
+    },
+    "no_synthetic_tournament": true,
+    "no_runner_or_authorization_controls_changed": true,
+    "required_before_resumption": [
+      "Source-to-row provenance, acquisition mechanism/date, account/subscription class, and applicable license/terms version for each source represented in the frozen cohort.",
+      "Written permission or a qualifying license for internal transformation, target construction, model training, testing/evaluation, and retention for every represented source, including permissions addressing TradingView/FRED restrictions and Yahoo automated collection.",
+      "FRED series-level rights evidence and verified CFTC retrieval provenance/reuse notice with required acknowledgement.",
+      "Reviewer-approved source-scoped authorization recorded in the structured registry, followed by passing existing G4b/G5/G7 gates and timing/integrity requirements."
+    ]
+  },
+  "environment_inspection": {
+    "python_environment": ".venv",
+    "scikit_learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "model_fit_performed": false
+  },
+  "evidence_hashes": {
+    "research/features/data_use_authorization.json": "25b445a9bdfc6057c6aeb0fa009bf0f0b5dc8f8a428aabf53c1459c46bc2b96e",
+    "research/methodology/phase74/operation_eligibility.json": "59811f0f7cd9b2f7e92f153d17870d677a37ad8a17df5005e17d11299bb6345d",
+    "research/quant/phase82/eligibility_result.json": "255685e14b270bcbb306741383e6754cb760d0f1182e089018ac487678f85d4f",
+    "research/quant/phase83/execution_eligibility.json": "4703d2c597a721ad9c74f8d9fd3907fac2abc13dd095e962ee73a11666ecd2c6",
+    "research/quant/phase84/empirical_execution_decision.json": "7b20df9ca9cf7c18b1f1889f63edb8887e4585e179ac8f24c8854274d39b8a3f"
+  }
+}

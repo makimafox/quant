@@ -1,0 +1,118 @@
+{
+  "candidate_target_protocol": {
+    "definition": "For each origin t, realized volatility over the next h=5 native source observations: sqrt(sum_{j=1..5} (log(close[t+j]/close[t+j-1]))^2), within one instrument and in strict source-row order. This is a protocol definition only; no values or labels were constructed.",
+    "horizon_native_rows": 5,
+    "required_semantics": [
+      "positive closes",
+      "verified row order and observation semantics",
+      "feature available by prediction cutoff",
+      "target realization strictly after prediction cutoff",
+      "label availability after target interval ends"
+    ],
+    "rights_gate": "Explicit target-construction permission required.",
+    "target_type": "continuous_nonnegative"
+  },
+  "candidate_task": {
+    "dataset_id": "public.market_prices",
+    "instrument_id": "UNSELECTED_PENDING_ELIGIBILITY",
+    "justification": "Daily OHLC is the most direct candidate for a realized-volatility target, but source availability, target rights, evaluation integrity, and a reproducible eligible snapshot are prerequisites.",
+    "priority": "VOLATILITY_FORECASTING",
+    "snapshot_id": "UNSELECTED_PENDING_ELIGIBILITY"
+  },
+  "code_revision": "2c8aba2fe1d6b5accc4eb35b7aaf56c2fedf5afe",
+  "decision": "NO_ELIGIBLE_DATASET",
+  "empirical_execution": "NOT_PERFORMED",
+  "evaluation_design": {
+    "embargo_rows": 5,
+    "final_test": "A single preregistered final chronological holdout is required; cannot be designated from currently documented historical intervals.",
+    "holdout_policy": "No interval may be called untouched without complete exposure evidence. Existing historical samples conservatively classified exposed.",
+    "policy": "expanding chronological walk-forward, within one instrument",
+    "preprocessing": "Train-only fit for imputation/scaling and any learned transform; apply frozen transforms to later partitions.",
+    "purge_rows": 5,
+    "split_boundaries": "NOT_SET: cannot define admissible intervals until eligible immutable snapshot and exposure audit exist"
+  },
+  "evidence_hashes": {
+    "research/benchmarks/phase72/benchmark_runner_specification.json": "a8496237f44868ce30f89ce834c0dbe18e7094d24f64aa07461847f2164bae9d",
+    "research/benchmarks/phase72/eligibility_results.json": "4724f9b44e276b5eff2429f942d07425650c81dfa57e0f6accba4d461c0bb1be",
+    "research/eligibility/phase73/evaluation_integrity.json": "4800ba676e5edd7c30759ea92bf9f15a4ea7a83f997a8923ab0aaea4b081df6c",
+    "research/eligibility/phase73/pit_evidence.json": "a94588e094acb6edd9b1f9826447752d51b71c07c3b8d540682080c4222290c3",
+    "research/features/quality/feature_quality_registry.json": "0fc82d7bd7f297ed699dc9ac01575a7ed28d93ab1003d9010e94daf7046e5ae8",
+    "research/methodology/phase74/operation_eligibility.json": "59811f0f7cd9b2f7e92f153d17870d677a37ad8a17df5005e17d11299bb6345d",
+    "research/quant/phase77/independent_audit.json": "37118a0bf2cc413c5443ba0ba77158817578cd9be4ea4faee7abbcfd7ac29478",
+    "research/quant/phase77/research_decisions.json": "0ee29035e36dfc2973f0cb4590cdc92fb7de06b97702ac6ea25d221d218f3241"
+  },
+  "execution_gate": "Execute only when Phase 74 gates G1-G7 all PASS with gate-scoped, hash-verified independent evidence records; current Phase 72 eligibility records for market_prices, macro_indicators and cot_positioning say EMPIRICAL_EXECUTION_BLOCKED, G3/G4/G5/G7 UNKNOWN and G6 FAIL.",
+  "feature_plan": {
+    "comparisons": [
+      "Predictions from existing training_mean and ewma_volatility adapters, whose output is independent of engineered feature values; adapters require a nonempty input schema in the Phase 72 contract.",
+      "curated engineered features with Ridge adapter",
+      "feature-family ablations using identical origins and folds"
+    ],
+    "feature_ids": "Select and freeze only after one eligible dataset, instrument and immutable snapshot are verified; use existing Phase 72 matrix/feature registry, no new feature definitions.",
+    "selection": "No holdout-informed feature or hyperparameter selection."
+  },
+  "metrics": {
+    "multiple_comparisons": "Ablation family results exploratory/conditional; disclose multiplicity; no holdout feature selection.",
+    "primary": "QLIKE, only if target/forecast strictly positive and edge-case definition preregistered",
+    "secondary": [
+      "MAE",
+      "RMSE"
+    ],
+    "uncertainty": "paired moving-block bootstrap on out-of-sample loss differentials; report block length and sensitivity, no IID standard errors",
+    "definitions": {
+      "primary_qlike": "For volatility level target y and positive forecast f: mean(log(f^2) + y^2 / f^2), matching quant.eda.features.benchmark.evaluation.compute_metrics.",
+      "secondary_mae": "mean(abs(f-y)).",
+      "secondary_rmse": "sqrt(mean((f-y)^2)).",
+      "edge_cases": "Reject empty, misaligned, or non-finite targets/predictions; QLIKE requires strictly positive forecasts. Nonnegative realized volatility including zero is valid. Do not add an epsilon or clip forecasts after observing outcomes; invalid forecasts fail the metric."
+    },
+    "uncertainty_configuration": {
+      "method": "paired moving-block bootstrap of chronological out-of-sample loss differences",
+      "block_lengths_native_rows": [
+        5,
+        10,
+        20
+      ],
+      "replications": 2000,
+      "confidence_interval_percentiles": [
+        2.5,
+        97.5
+      ],
+      "random_seed": 78,
+      "pooling": "within the selected instrument only; no cross-instrument pooling"
+    }
+  },
+  "model_fit": "NOT_PERFORMED",
+  "models": {
+    "baselines": [
+      "training_mean",
+      "EWMA, if existing adapter supports target protocol"
+    ],
+    "candidate": [
+      "ridge"
+    ],
+    "deep_learning": "not proposed",
+    "search_budget": {
+      "ewma_parameters": {
+        "adapter_id": "ewma_volatility",
+        "alpha": 0.06,
+        "random_seed": 0,
+        "semantics": "Training-only EWMA level carried forward unchanged across each evaluation partition, as implemented by the Phase 72 adapter."
+      },
+      "hyperparameter_search": "none; fixed configuration",
+      "ridge_alpha": [
+        1.0
+      ],
+      "training_mean_parameters": {
+        "adapter_id": "training_mean",
+        "semantics": "Expanding-fold training-target mean, refit only on each fold training portion."
+      }
+    }
+  },
+  "phase": 78,
+  "reason": "All current documented candidate datasets fail closed: predictive-use and target-construction rights are unverified, historical availability timing is unverified, and no historical evaluation interval is certified untouched. No new verified evidence since Phase 77 was identified in the repository records reviewed.",
+  "schema_version": 1,
+  "score_generation": "NOT_PERFORMED",
+  "status": "PROTOCOL_ONLY_BLOCKED",
+  "target_construction": "NOT_PERFORMED",
+  "specification_sha256": "e06ed93a4a2604cedffc13eb107a30b86d6da416d59a13d8e865152eb2aa51e6"
+}

@@ -1,0 +1,52 @@
+{
+  "phase": 75,
+  "review_type": "INDEPENDENT_READ_ONLY_SCIENTIFIC_AND_PROVENANCE_AUDIT",
+  "reviewed_at_utc": "2026-11-13T07:13:11.375541+00:00",
+  "reviewer": "separate research worker",
+  "initial_material_finding": {
+    "issue": "Pooled market volatility tertiles mixed instruments; macro conditional density pooled series with highly unequal row weights.",
+    "evidence": "Original market low/high tertiles had strongly different instrument compositions; DFF accounted for most pooled macro rows.",
+    "disposition": "Corrected and superseded."
+  },
+  "recheck": {
+    "figure_ids": [
+      "feature_temporal_dependence_v5",
+      "conditional_distributions_v5"
+    ],
+    "findings": [
+      "Market tertiles are calculated within each instrument; all five instruments contribute to each tertile and instrument medians are retained.",
+      "Macro series have separate CPIAUCSL, DFF, and DFII10 panels and summary keys.",
+      "V5 source/output hashes match the figure manifest.",
+      "Rendered figures showed no clipping/overlap; temporal ACF preserves original missing-row positions."
+    ],
+    "status": "PASS"
+  },
+  "integrator_verification": {
+    "figure_manifest_supersession_links": "All earlier figure versions point to present v5 entries.",
+    "reproducibility_manifest_self_hash": "Omitted to avoid unverifiable self-reference.",
+    "report": "Updated for v5 sample sizes, medians, and conditioning scheme."
+  },
+  "remaining_limitations": [
+    "Review does not independently verify provider/vendor rights or historical point-in-time availability.",
+    "No predictive operation was eligible or reviewed; no predictive claim is made."
+  ],
+  "final_review": {
+    "reviewed_at_utc": "2026-11-13T07:16:17.948916+00:00",
+    "status": "PASS_NO_UNRESOLVED_MATERIAL_DEFECT",
+    "scope": [
+      "current v5 temporal/conditional figures",
+      "feature_complementarity_v2",
+      "research_hypothesis_outcome_summary_v2",
+      "research report",
+      "figure manifest",
+      "reproducibility manifest"
+    ],
+    "findings": [
+      "Report and current numeric results match within-instrument market tertiles and separate macro series panels.",
+      "Complementarity calculations are within instrument and descriptive only.",
+      "Hypothesis summary labels pooled market association as descriptive with no inference.",
+      "All reproducibility input/artifact hashes and figure source/output hashes match; all supersession links resolve.",
+      "Rendered current figures have no clipping or overlap; unused whitespace on summary/heatmap layouts is cosmetic."
+    ]
+  }
+}

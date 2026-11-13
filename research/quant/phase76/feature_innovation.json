@@ -1,0 +1,5498 @@
+{
+  "phase": 76,
+  "scope": "Existing owner-attested internal feature matrices only; descriptive; no warehouse access or writes.",
+  "phase75_code_revision": "2c8aba2fe1d6b5accc4eb35b7aaf56c2fedf5afe",
+  "phase75_expected_source_hashes": {
+    "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+    "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+    "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b"
+  },
+  "source_hashes": {
+    "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+    "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+    "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b"
+  },
+  "source_hash_validation": {
+    "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv": {
+      "matches_phase75_manifest": true
+    },
+    "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv": {
+      "matches_phase75_manifest": true
+    },
+    "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv": {
+      "matches_phase75_manifest": true
+    }
+  },
+  "transform_definitions": {
+    "first_difference": "delta_f[t] = f[t] - f[t-1] only when both adjacent source-row feature values are finite; no filling or bridging.",
+    "relative_change": "(f[t]-f[t-1])/abs(f[t-1]); only where adjacent values finite and abs(previous)>max(1e-12,1e-8*median(abs(level))). Undefined denominator cases remain NaN.",
+    "acf": "Pearson correlation of finite pairs exactly lag k apart in original stored row positions; no compressing missing rows.",
+    "redundancy": "Within-instrument/series pairwise Spearman correlations across distinct feature columns; median across instruments. For differences and relative changes, pair values require aligned adjacent finite values."
+  },
+  "series": {
+    "market_prices": {
+      "DX-Y.NYB": {
+        "price_path_efficiency_20@1.0.0": {
+          "n_rows": 2514,
+          "level_finite": 2494,
+          "difference_finite": 2493,
+          "relative_change_finite": 2486,
+          "relative_denominator_epsilon": 2.0019107041892678e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.847185342493591,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": 0.4447461999844572,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": -0.1458870803799059,
+              "pair_count": 2474
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.09147169037480199,
+              "pair_count": 2492
+            },
+            "5": {
+              "r": -0.0024339228078338257,
+              "pair_count": 2488
+            },
+            "20": {
+              "r": -0.030350515836245966,
+              "pair_count": 2473
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.03728048627031011,
+              "pair_count": 2478
+            },
+            "5": {
+              "r": 0.008310570065345848,
+              "pair_count": 2474
+            },
+            "20": {
+              "r": 0.0021558807538342275,
+              "pair_count": 2459
+            }
+          },
+          "first_difference_level_correlation": 0.27637258654692953,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1237,
+              "acf1": 0.8599033443071888
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.8285117031395947
+            }
+          }
+        },
+        "price_directional_balance_20@1.0.0": {
+          "n_rows": 2514,
+          "level_finite": 2494,
+          "difference_finite": 2493,
+          "relative_change_finite": 2052,
+          "relative_denominator_epsilon": 1e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.9413382115767465,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": 0.7309676902927146,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": -0.006989492853133764,
+              "pair_count": 2474
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.018050475148223256,
+              "pair_count": 2492
+            },
+            "5": {
+              "r": 0.03699089113518622,
+              "pair_count": 2488
+            },
+            "20": {
+              "r": -0.4906439736542507,
+              "pair_count": 2473
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.037704503150284424,
+              "pair_count": 1831
+            },
+            "5": {
+              "r": 0.04795000219002935,
+              "pair_count": 1740
+            },
+            "20": {
+              "r": -0.3378585033199709,
+              "pair_count": 1697
+            }
+          },
+          "first_difference_level_correlation": 0.1711649593754642,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1237,
+              "acf1": 0.9382535899723605
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.9417480893432999
+            }
+          }
+        },
+        "realized_volatility_20@1.0.0": {
+          "n_rows": 2514,
+          "level_finite": 2494,
+          "difference_finite": 2493,
+          "relative_change_finite": 2493,
+          "relative_denominator_epsilon": 1.609793206888905e-10,
+          "level_acf": {
+            "1": {
+              "r": 0.9856658226353275,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": 0.9157197830550298,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": 0.5508337437519716,
+              "pair_count": 2474
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.06222231488111547,
+              "pair_count": 2492
+            },
+            "5": {
+              "r": 0.04214895808534636,
+              "pair_count": 2488
+            },
+            "20": {
+              "r": -0.47501584984928213,
+              "pair_count": 2473
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.02004624895331425,
+              "pair_count": 2492
+            },
+            "5": {
+              "r": 0.00405526559268566,
+              "pair_count": 2488
+            },
+            "20": {
+              "r": -0.44047131935684225,
+              "pair_count": 2473
+            }
+          },
+          "first_difference_level_correlation": 0.08555007513290436,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1237,
+              "acf1": 0.9836479360768813
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.9848517418572792
+            }
+          }
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "n_rows": 2514,
+          "level_finite": 2495,
+          "difference_finite": 2494,
+          "relative_change_finite": 2494,
+          "relative_denominator_epsilon": 3.5910178776651e-11,
+          "level_acf": {
+            "1": {
+              "r": 0.9934004991462703,
+              "pair_count": 2494
+            },
+            "5": {
+              "r": 0.9462179981426102,
+              "pair_count": 2490
+            },
+            "20": {
+              "r": 0.6525052351265351,
+              "pair_count": 2475
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.18692809188561893,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": 0.10923246547686408,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": -0.44858333952201096,
+              "pair_count": 2474
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.14803027183403766,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": 0.0783292359439356,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": -0.4296362681264139,
+              "pair_count": 2474
+            }
+          },
+          "first_difference_level_correlation": 0.049879381339510385,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1238,
+              "acf1": 0.9927104517371038
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.9930336196225578
+            }
+          }
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "n_rows": 2514,
+          "level_finite": 2495,
+          "difference_finite": 2494,
+          "relative_change_finite": 2494,
+          "relative_denominator_epsilon": 3.6292897924105e-11,
+          "level_acf": {
+            "1": {
+              "r": 0.9939891560568426,
+              "pair_count": 2494
+            },
+            "5": {
+              "r": 0.951236969883301,
+              "pair_count": 2490
+            },
+            "20": {
+              "r": 0.6753903600641654,
+              "pair_count": 2475
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.16626610871875186,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": 0.10957174670173372,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": -0.4330521455736728,
+              "pair_count": 2474
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.16334529078744534,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": 0.09205090741716539,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": -0.40919498482301664,
+              "pair_count": 2474
+            }
+          },
+          "first_difference_level_correlation": 0.042496228267835084,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1238,
+              "acf1": 0.9932073328001421
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.9937727577237853
+            }
+          }
+        },
+        "candle_body_range_fraction@1.0.0": {
+          "n_rows": 2514,
+          "level_finite": 2514,
+          "difference_finite": 2513,
+          "relative_change_finite": 2485,
+          "relative_denominator_epsilon": 4.7221633535373676e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.0014782794534468,
+              "pair_count": 2513
+            },
+            "5": {
+              "r": 0.014696138937974544,
+              "pair_count": 2509
+            },
+            "20": {
+              "r": -0.002649567631585079,
+              "pair_count": 2494
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.490278672083927,
+              "pair_count": 2512
+            },
+            "5": {
+              "r": 0.04525473461044281,
+              "pair_count": 2508
+            },
+            "20": {
+              "r": -0.01477941755810291,
+              "pair_count": 2493
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.08711054348305425,
+              "pair_count": 2456
+            },
+            "5": {
+              "r": -0.0035977030170431783,
+              "pair_count": 2453
+            },
+            "20": {
+              "r": -0.014235572682994545,
+              "pair_count": 2439
+            }
+          },
+          "first_difference_level_correlation": 0.7065589090663875,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": -0.0034179766999751756
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.005702248685523147
+            }
+          }
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "n_rows": 2514,
+          "level_finite": 2513,
+          "difference_finite": 2512,
+          "relative_change_finite": 2321,
+          "relative_denominator_epsilon": 4.147321491371e-12,
+          "level_acf": {
+            "1": {
+              "r": 0.04161183924716044,
+              "pair_count": 2512
+            },
+            "5": {
+              "r": 0.004458467188857548,
+              "pair_count": 2508
+            },
+            "20": {
+              "r": 0.027046234665321384,
+              "pair_count": 2493
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.4563847899959084,
+              "pair_count": 2511
+            },
+            "5": {
+              "r": -0.0035175268751097377,
+              "pair_count": 2507
+            },
+            "20": {
+              "r": 0.023233814915334414,
+              "pair_count": 2492
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.08775683261294866,
+              "pair_count": 2140
+            },
+            "5": {
+              "r": 0.0030699821960549233,
+              "pair_count": 2139
+            },
+            "20": {
+              "r": -0.04846453010719097,
+              "pair_count": 2127
+            }
+          },
+          "first_difference_level_correlation": 0.6922408640570265,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1256,
+              "acf1": 0.08451573069926223
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.005559093976528326
+            }
+          }
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "n_rows": 2514,
+          "level_finite": 2494,
+          "difference_finite": 2493,
+          "relative_change_finite": 2493,
+          "relative_denominator_epsilon": 1.691703076466629e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.9394084531272024,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": 0.7212826405057002,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": 0.015960234031075486,
+              "pair_count": 2474
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.031012398371160745,
+              "pair_count": 2492
+            },
+            "5": {
+              "r": -0.00497357383782057,
+              "pair_count": 2488
+            },
+            "20": {
+              "r": -0.2984020118169884,
+              "pair_count": 2473
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.0027008177382709673,
+              "pair_count": 2492
+            },
+            "5": {
+              "r": -0.0020688970477855274,
+              "pair_count": 2488
+            },
+            "20": {
+              "r": -0.012632882753397613,
+              "pair_count": 2473
+            }
+          },
+          "first_difference_level_correlation": 0.17370914119360234,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1237,
+              "acf1": 0.9433399585963468
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.9341366237612191
+            }
+          }
+        },
+        "close_location_value@1.0.0": {
+          "n_rows": 2514,
+          "level_finite": 2514,
+          "difference_finite": 2513,
+          "relative_change_finite": 2500,
+          "relative_denominator_epsilon": 5.483929186392502e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.008497523123515266,
+              "pair_count": 2513
+            },
+            "5": {
+              "r": 0.023195580972039553,
+              "pair_count": 2509
+            },
+            "20": {
+              "r": 0.0014625773250940667,
+              "pair_count": 2494
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.47736839589709645,
+              "pair_count": 2512
+            },
+            "5": {
+              "r": 0.04869970403582312,
+              "pair_count": 2508
+            },
+            "20": {
+              "r": 0.0028601952451752775,
+              "pair_count": 2493
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -9.250278756600348e-05,
+              "pair_count": 2486
+            },
+            "5": {
+              "r": -8.969644399003047e-05,
+              "pair_count": 2482
+            },
+            "20": {
+              "r": -5.836417277652008e-05,
+              "pair_count": 2467
+            }
+          },
+          "first_difference_level_correlation": 0.7040207880799846,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.001636801647849006
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.014774941059224316
+            }
+          }
+        }
+      },
+      "XAGUSD": {
+        "price_path_efficiency_20@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2562,
+          "difference_finite": 2561,
+          "relative_change_finite": 2561,
+          "relative_denominator_epsilon": 2.080024807224817e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.8621316620371122,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.451333587637251,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": -0.036559396778972235,
+              "pair_count": 2542
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.08319069309192308,
+              "pair_count": 2560
+            },
+            "5": {
+              "r": -0.003839210193073254,
+              "pair_count": 2556
+            },
+            "20": {
+              "r": 0.012402366999642459,
+              "pair_count": 2541
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.020022591994741944,
+              "pair_count": 2560
+            },
+            "5": {
+              "r": -0.00786592454960926,
+              "pair_count": 2556
+            },
+            "20": {
+              "r": -0.006851066508374208,
+              "pair_count": 2541
+            }
+          },
+          "first_difference_level_correlation": 0.2624956459407665,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1271,
+              "acf1": 0.8500509230087366
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": 0.8732794346469879
+            }
+          }
+        },
+        "price_directional_balance_20@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2562,
+          "difference_finite": 2561,
+          "relative_change_finite": 2069,
+          "relative_denominator_epsilon": 1e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.9357160552604015,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.7136607216354021,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": -0.015378315204408776,
+              "pair_count": 2542
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.05857141215366852,
+              "pair_count": 2560
+            },
+            "5": {
+              "r": 0.028533846626791544,
+              "pair_count": 2556
+            },
+            "20": {
+              "r": -0.4874562446039366,
+              "pair_count": 2541
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.036463409625452484,
+              "pair_count": 1827
+            },
+            "5": {
+              "r": 0.03781790957476641,
+              "pair_count": 1706
+            },
+            "20": {
+              "r": -0.42288180740406534,
+              "pair_count": 1664
+            }
+          },
+          "first_difference_level_correlation": 0.17985170664190084,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1271,
+              "acf1": 0.9340807077714498
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": 0.9363849196406308
+            }
+          }
+        },
+        "realized_volatility_20@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2562,
+          "difference_finite": 2561,
+          "relative_change_finite": 2561,
+          "relative_denominator_epsilon": 6.58423465354165e-10,
+          "level_acf": {
+            "1": {
+              "r": 0.9887417971533267,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.9308892539111298,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": 0.6134309034077695,
+              "pair_count": 2542
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.04410627412858633,
+              "pair_count": 2560
+            },
+            "5": {
+              "r": 0.07392016656977494,
+              "pair_count": 2556
+            },
+            "20": {
+              "r": -0.47059744451635477,
+              "pair_count": 2541
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.01208976599431125,
+              "pair_count": 2560
+            },
+            "5": {
+              "r": 0.011486368715357732,
+              "pair_count": 2556
+            },
+            "20": {
+              "r": -0.40778080361634494,
+              "pair_count": 2541
+            }
+          },
+          "first_difference_level_correlation": 0.07660962792108073,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1271,
+              "acf1": 0.9870561828128838
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": 0.988120547031931
+            }
+          }
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2563,
+          "difference_finite": 2562,
+          "relative_change_finite": 2562,
+          "relative_denominator_epsilon": 1.54868692486836e-10,
+          "level_acf": {
+            "1": {
+              "r": 0.9928837441978344,
+              "pair_count": 2562
+            },
+            "5": {
+              "r": 0.9432239090218358,
+              "pair_count": 2558
+            },
+            "20": {
+              "r": 0.671426811646873,
+              "pair_count": 2543
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.2334731351095535,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.1430797944493873,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": -0.46808528324893894,
+              "pair_count": 2542
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.17175709972626677,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.07548806015069642,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": -0.3963314122512619,
+              "pair_count": 2542
+            }
+          },
+          "first_difference_level_correlation": 0.06028366506291823,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1272,
+              "acf1": 0.9923525647660618
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": 0.9922681562042128
+            }
+          }
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2563,
+          "difference_finite": 2562,
+          "relative_change_finite": 2562,
+          "relative_denominator_epsilon": 1.58962093290613e-10,
+          "level_acf": {
+            "1": {
+              "r": 0.9931335658980951,
+              "pair_count": 2562
+            },
+            "5": {
+              "r": 0.9426981513054173,
+              "pair_count": 2558
+            },
+            "20": {
+              "r": 0.6696654692370286,
+              "pair_count": 2543
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.2681699999886219,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.1547592892509288,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": -0.46837361885006734,
+              "pair_count": 2542
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.18912803574669715,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.09059305795806505,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": -0.37864623473946357,
+              "pair_count": 2542
+            }
+          },
+          "first_difference_level_correlation": 0.05882071137685873,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1272,
+              "acf1": 0.9919611117816202
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": 0.9929106232742133
+            }
+          }
+        },
+        "candle_body_range_fraction@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2582,
+          "difference_finite": 2581,
+          "relative_change_finite": 2581,
+          "relative_denominator_epsilon": 4.362047730990674e-09,
+          "level_acf": {
+            "1": {
+              "r": -0.04413333764655837,
+              "pair_count": 2581
+            },
+            "5": {
+              "r": 0.016414892947802583,
+              "pair_count": 2577
+            },
+            "20": {
+              "r": 0.009459139610839511,
+              "pair_count": 2562
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.5294075498087086,
+              "pair_count": 2580
+            },
+            "5": {
+              "r": 0.00993386424151773,
+              "pair_count": 2576
+            },
+            "20": {
+              "r": 0.02011353958816369,
+              "pair_count": 2561
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.0051938471814336916,
+              "pair_count": 2580
+            },
+            "5": {
+              "r": -0.00018518862047063725,
+              "pair_count": 2576
+            },
+            "20": {
+              "r": 0.0010578417852515922,
+              "pair_count": 2561
+            }
+          },
+          "first_difference_level_correlation": 0.7224626227389013,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": -0.07466170844725117
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": -0.01663001718475874
+            }
+          }
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2581,
+          "difference_finite": 2580,
+          "relative_change_finite": 611,
+          "relative_denominator_epsilon": 1e-12,
+          "level_acf": {
+            "1": {
+              "r": -0.032135295357729576,
+              "pair_count": 2580
+            },
+            "5": {
+              "r": -0.023522371771864645,
+              "pair_count": 2576
+            },
+            "20": {
+              "r": -0.10146506053121121,
+              "pair_count": 2561
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.5109742137277692,
+              "pair_count": 2579
+            },
+            "5": {
+              "r": -0.0015440895095575138,
+              "pair_count": 2575
+            },
+            "20": {
+              "r": -0.15959381433325615,
+              "pair_count": 2560
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.0015011986225344405,
+              "pair_count": 593
+            },
+            "5": {
+              "r": -0.0009284941910006717,
+              "pair_count": 590
+            },
+            "20": {
+              "r": -0.0017178233835842887,
+              "pair_count": 575
+            }
+          },
+          "first_difference_level_correlation": 0.7183918331485473,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1290,
+              "acf1": -0.0002029872371042001
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": -0.03340248424621989
+            }
+          }
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2562,
+          "difference_finite": 2561,
+          "relative_change_finite": 2561,
+          "relative_denominator_epsilon": 1.351177656266348e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.9143126839242532,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.6389410537250473,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": -0.03473305986820829,
+              "pair_count": 2542
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.05166115464525839,
+              "pair_count": 2560
+            },
+            "5": {
+              "r": 0.0014509366612958858,
+              "pair_count": 2556
+            },
+            "20": {
+              "r": -0.27589058177086084,
+              "pair_count": 2541
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.00411953974599594,
+              "pair_count": 2560
+            },
+            "5": {
+              "r": -0.005687479648222451,
+              "pair_count": 2556
+            },
+            "20": {
+              "r": -0.027743405455343123,
+              "pair_count": 2541
+            }
+          },
+          "first_difference_level_correlation": 0.20619208024641894,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1271,
+              "acf1": 0.8852042187708752
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": 0.93388946962222
+            }
+          }
+        },
+        "close_location_value@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2582,
+          "difference_finite": 2581,
+          "relative_change_finite": 2581,
+          "relative_denominator_epsilon": 5.227267291591562e-09,
+          "level_acf": {
+            "1": {
+              "r": -0.03118819600839016,
+              "pair_count": 2581
+            },
+            "5": {
+              "r": 0.027877153234785533,
+              "pair_count": 2577
+            },
+            "20": {
+              "r": 0.0192615038848134,
+              "pair_count": 2562
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.5266757591039017,
+              "pair_count": 2580
+            },
+            "5": {
+              "r": 0.013049953265615784,
+              "pair_count": 2576
+            },
+            "20": {
+              "r": 0.013246962215941278,
+              "pair_count": 2561
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.0013061218375334655,
+              "pair_count": 2580
+            },
+            "5": {
+              "r": 0.0012179856033387464,
+              "pair_count": 2576
+            },
+            "20": {
+              "r": 0.005439716342153919,
+              "pair_count": 2561
+            }
+          },
+          "first_difference_level_correlation": 0.7180523667466737,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": -0.055095701257060606
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": -0.012031849555788433
+            }
+          }
+        }
+      },
+      "XAUUSD": {
+        "price_path_efficiency_20@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2562,
+          "difference_finite": 2561,
+          "relative_change_finite": 2561,
+          "relative_denominator_epsilon": 2.0476706483731876e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.8764835652527407,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.502272170752676,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": 0.020827694643191265,
+              "pair_count": 2542
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.07135405063046318,
+              "pair_count": 2560
+            },
+            "5": {
+              "r": -0.02064350756830579,
+              "pair_count": 2556
+            },
+            "20": {
+              "r": -0.006375031189762075,
+              "pair_count": 2541
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.018854538226615578,
+              "pair_count": 2560
+            },
+            "5": {
+              "r": -0.0018644342077994422,
+              "pair_count": 2556
+            },
+            "20": {
+              "r": -0.010116426432501645,
+              "pair_count": 2541
+            }
+          },
+          "first_difference_level_correlation": 0.2467911624954521,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1271,
+              "acf1": 0.8731691325999885
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": 0.8795802443657168
+            }
+          }
+        },
+        "price_directional_balance_20@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2562,
+          "difference_finite": 2561,
+          "relative_change_finite": 2094,
+          "relative_denominator_epsilon": 1e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.9357990046658409,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.7296187126432351,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": -0.009548735064231977,
+              "pair_count": 2542
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.09359615681401624,
+              "pair_count": 2560
+            },
+            "5": {
+              "r": 0.0161281597954752,
+              "pair_count": 2556
+            },
+            "20": {
+              "r": -0.5054009432121531,
+              "pair_count": 2541
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.04496638628567978,
+              "pair_count": 1842
+            },
+            "5": {
+              "r": 0.02544649671746663,
+              "pair_count": 1750
+            },
+            "20": {
+              "r": -0.4009749829347656,
+              "pair_count": 1698
+            }
+          },
+          "first_difference_level_correlation": 0.1771719276290438,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1271,
+              "acf1": 0.9345560471024307
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": 0.9367977109327853
+            }
+          }
+        },
+        "realized_volatility_20@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2562,
+          "difference_finite": 2561,
+          "relative_change_finite": 2561,
+          "relative_denominator_epsilon": 3.61535315843333e-10,
+          "level_acf": {
+            "1": {
+              "r": 0.9879785107826549,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.9206578981256855,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": 0.5517415757071032,
+              "pair_count": 2542
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.05780578262094158,
+              "pair_count": 2560
+            },
+            "5": {
+              "r": 0.05282607892398877,
+              "pair_count": 2556
+            },
+            "20": {
+              "r": -0.4661312591583388,
+              "pair_count": 2541
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.014799284655540859,
+              "pair_count": 2560
+            },
+            "5": {
+              "r": 0.02164590679073514,
+              "pair_count": 2556
+            },
+            "20": {
+              "r": -0.40376579264088763,
+              "pair_count": 2541
+            }
+          },
+          "first_difference_level_correlation": 0.07985557482681971,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1271,
+              "acf1": 0.9829143160837455
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": 0.9878750051456807
+            }
+          }
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2563,
+          "difference_finite": 2562,
+          "relative_change_finite": 2562,
+          "relative_denominator_epsilon": 8.343327494797701e-11,
+          "level_acf": {
+            "1": {
+              "r": 0.9932436850993871,
+              "pair_count": 2562
+            },
+            "5": {
+              "r": 0.9304908425450228,
+              "pair_count": 2558
+            },
+            "20": {
+              "r": 0.5806681899479109,
+              "pair_count": 2543
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.38506817215068945,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.1480393739569317,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": -0.4596422638388871,
+              "pair_count": 2542
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.20688485480453392,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.09367982906660305,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": -0.4108107399193155,
+              "pair_count": 2542
+            }
+          },
+          "first_difference_level_correlation": 0.05776867146576832,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1272,
+              "acf1": 0.992620279122301
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": 0.9925540107879218
+            }
+          }
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2563,
+          "difference_finite": 2562,
+          "relative_change_finite": 2562,
+          "relative_denominator_epsilon": 8.3713202294915e-11,
+          "level_acf": {
+            "1": {
+              "r": 0.9930807086862599,
+              "pair_count": 2562
+            },
+            "5": {
+              "r": 0.9261729903916021,
+              "pair_count": 2558
+            },
+            "20": {
+              "r": 0.5684170311519255,
+              "pair_count": 2543
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.42407396512157686,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.13284867642487677,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": -0.4554289120359437,
+              "pair_count": 2542
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.23625972326739944,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.08396656016362765,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": -0.39109208474778345,
+              "pair_count": 2542
+            }
+          },
+          "first_difference_level_correlation": 0.057352926086626704,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1272,
+              "acf1": 0.9929138632715816
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": 0.9922868060530265
+            }
+          }
+        },
+        "candle_body_range_fraction@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2582,
+          "difference_finite": 2581,
+          "relative_change_finite": 2581,
+          "relative_denominator_epsilon": 4.477119839988227e-09,
+          "level_acf": {
+            "1": {
+              "r": -0.017106493053676484,
+              "pair_count": 2581
+            },
+            "5": {
+              "r": 0.014291923071024138,
+              "pair_count": 2577
+            },
+            "20": {
+              "r": -0.018722675976116442,
+              "pair_count": 2562
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.5005437137877446,
+              "pair_count": 2580
+            },
+            "5": {
+              "r": 0.002802939391590055,
+              "pair_count": 2576
+            },
+            "20": {
+              "r": -0.030915716302423832,
+              "pair_count": 2561
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.001664510573403205,
+              "pair_count": 2580
+            },
+            "5": {
+              "r": -0.004485967332276061,
+              "pair_count": 2576
+            },
+            "20": {
+              "r": -0.0011689846346093328,
+              "pair_count": 2561
+            }
+          },
+          "first_difference_level_correlation": 0.712938858231468,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": -0.02208898309007328
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": -0.013616674034855657
+            }
+          }
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2581,
+          "difference_finite": 2580,
+          "relative_change_finite": 622,
+          "relative_denominator_epsilon": 1e-12,
+          "level_acf": {
+            "1": {
+              "r": -0.028974100293544185,
+              "pair_count": 2580
+            },
+            "5": {
+              "r": 0.1486584292645509,
+              "pair_count": 2576
+            },
+            "20": {
+              "r": -0.06877600113250187,
+              "pair_count": 2561
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.5146006139289129,
+              "pair_count": 2579
+            },
+            "5": {
+              "r": 0.11278666978736228,
+              "pair_count": 2575
+            },
+            "20": {
+              "r": -0.15752484535913938,
+              "pair_count": 2560
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.012792405440250967,
+              "pair_count": 608
+            },
+            "5": {
+              "r": 0.04019652901616065,
+              "pair_count": 610
+            },
+            "20": {
+              "r": -0.03679197196650342,
+              "pair_count": 593
+            }
+          },
+          "first_difference_level_correlation": 0.7172788667088507,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1290,
+              "acf1": -0.0018383273945479968
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": -0.033516256705897834
+            }
+          }
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2562,
+          "difference_finite": 2561,
+          "relative_change_finite": 2561,
+          "relative_denominator_epsilon": 1.781991383508981e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.9440368360495495,
+              "pair_count": 2561
+            },
+            "5": {
+              "r": 0.7220586752305834,
+              "pair_count": 2557
+            },
+            "20": {
+              "r": 0.16798964884204678,
+              "pair_count": 2542
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.02549716118644922,
+              "pair_count": 2560
+            },
+            "5": {
+              "r": -0.010581926143974602,
+              "pair_count": 2556
+            },
+            "20": {
+              "r": -0.2168628435792745,
+              "pair_count": 2541
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.0010078470596272886,
+              "pair_count": 2560
+            },
+            "5": {
+              "r": -0.0014599272840739135,
+              "pair_count": 2556
+            },
+            "20": {
+              "r": -0.001562165354985796,
+              "pair_count": 2541
+            }
+          },
+          "first_difference_level_correlation": 0.16691137224177946,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1271,
+              "acf1": 0.9410851410979072
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": 0.9441898843815393
+            }
+          }
+        },
+        "close_location_value@1.0.0": {
+          "n_rows": 2582,
+          "level_finite": 2582,
+          "difference_finite": 2581,
+          "relative_change_finite": 2581,
+          "relative_denominator_epsilon": 5.22759057718778e-09,
+          "level_acf": {
+            "1": {
+              "r": -0.013337794970746825,
+              "pair_count": 2581
+            },
+            "5": {
+              "r": 0.02900202478312896,
+              "pair_count": 2577
+            },
+            "20": {
+              "r": -0.0017458996320437836,
+              "pair_count": 2562
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.4968566276932719,
+              "pair_count": 2580
+            },
+            "5": {
+              "r": 0.017141546860497382,
+              "pair_count": 2576
+            },
+            "20": {
+              "r": -0.029731354734052633,
+              "pair_count": 2561
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.009885415509259768,
+              "pair_count": 2580
+            },
+            "5": {
+              "r": 0.00584738590259592,
+              "pair_count": 2576
+            },
+            "20": {
+              "r": 0.0034711093666623893,
+              "pair_count": 2561
+            }
+          },
+          "first_difference_level_correlation": 0.7116828657473082,
+          "chronological_halves": {
+            "first": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": -0.01960742956827714
+            },
+            "second": {
+              "rows": 1291,
+              "finite": 1291,
+              "acf1": -0.008904922866562626
+            }
+          }
+        }
+      },
+      "^GSPC": {
+        "price_path_efficiency_20@1.0.0": {
+          "n_rows": 2513,
+          "level_finite": 2493,
+          "difference_finite": 2492,
+          "relative_change_finite": 2492,
+          "relative_denominator_epsilon": 2.243567508238311e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.8625274843064806,
+              "pair_count": 2492
+            },
+            "5": {
+              "r": 0.4789152198814953,
+              "pair_count": 2488
+            },
+            "20": {
+              "r": -0.07185459322840416,
+              "pair_count": 2473
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.09442193000604432,
+              "pair_count": 2491
+            },
+            "5": {
+              "r": -0.030947939580028765,
+              "pair_count": 2487
+            },
+            "20": {
+              "r": -0.03645957595290696,
+              "pair_count": 2472
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.0034811049122348155,
+              "pair_count": 2491
+            },
+            "5": {
+              "r": -0.003896730731559076,
+              "pair_count": 2487
+            },
+            "20": {
+              "r": -0.002912290804057605,
+              "pair_count": 2472
+            }
+          },
+          "first_difference_level_correlation": 0.2613009983758407,
+          "chronological_halves": {
+            "first": {
+              "rows": 1256,
+              "finite": 1236,
+              "acf1": 0.8522342006411169
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.8716330109374271
+            }
+          }
+        },
+        "price_directional_balance_20@1.0.0": {
+          "n_rows": 2513,
+          "level_finite": 2493,
+          "difference_finite": 2492,
+          "relative_change_finite": 2086,
+          "relative_denominator_epsilon": 2e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.9478531592288876,
+              "pair_count": 2492
+            },
+            "5": {
+              "r": 0.7492876870474907,
+              "pair_count": 2488
+            },
+            "20": {
+              "r": 0.03938552497108735,
+              "pair_count": 2473
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.02959876610868574,
+              "pair_count": 2491
+            },
+            "5": {
+              "r": -0.00793590975709741,
+              "pair_count": 2487
+            },
+            "20": {
+              "r": -0.4913821362777024,
+              "pair_count": 2472
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.08102139315635595,
+              "pair_count": 1890
+            },
+            "5": {
+              "r": -0.0016845485518680303,
+              "pair_count": 1784
+            },
+            "20": {
+              "r": -0.34748078590897513,
+              "pair_count": 1724
+            }
+          },
+          "first_difference_level_correlation": 0.16105044169206084,
+          "chronological_halves": {
+            "first": {
+              "rows": 1256,
+              "finite": 1236,
+              "acf1": 0.9432211728390193
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.9491975697429103
+            }
+          }
+        },
+        "realized_volatility_20@1.0.0": {
+          "n_rows": 2513,
+          "level_finite": 2493,
+          "difference_finite": 2492,
+          "relative_change_finite": 2492,
+          "relative_denominator_epsilon": 3.5083421787693104e-10,
+          "level_acf": {
+            "1": {
+              "r": 0.992933197914535,
+              "pair_count": 2492
+            },
+            "5": {
+              "r": 0.9365885784878405,
+              "pair_count": 2488
+            },
+            "20": {
+              "r": 0.5215234465527494,
+              "pair_count": 2473
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.21766783780139926,
+              "pair_count": 2491
+            },
+            "5": {
+              "r": 0.12944735752374886,
+              "pair_count": 2487
+            },
+            "20": {
+              "r": -0.4054937948123675,
+              "pair_count": 2472
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.06849814608391368,
+              "pair_count": 2491
+            },
+            "5": {
+              "r": 0.0470546819337011,
+              "pair_count": 2487
+            },
+            "20": {
+              "r": -0.31331442333218185,
+              "pair_count": 2472
+            }
+          },
+          "first_difference_level_correlation": 0.058879609952206674,
+          "chronological_halves": {
+            "first": {
+              "rows": 1256,
+              "finite": 1236,
+              "acf1": 0.9947978735004858
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.9868645592431182
+            }
+          }
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "n_rows": 2513,
+          "level_finite": 2494,
+          "difference_finite": 2493,
+          "relative_change_finite": 2493,
+          "relative_denominator_epsilon": 6.12662260189055e-11,
+          "level_acf": {
+            "1": {
+              "r": 0.995216662171731,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": 0.9352087190947179,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": 0.5155999401246619,
+              "pair_count": 2474
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.5177995997763901,
+              "pair_count": 2492
+            },
+            "5": {
+              "r": 0.2008718626349842,
+              "pair_count": 2488
+            },
+            "20": {
+              "r": -0.41224429922925765,
+              "pair_count": 2473
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.3334174812894419,
+              "pair_count": 2492
+            },
+            "5": {
+              "r": 0.11325799329873658,
+              "pair_count": 2488
+            },
+            "20": {
+              "r": -0.328867725122369,
+              "pair_count": 2473
+            }
+          },
+          "first_difference_level_correlation": 0.048412748960887174,
+          "chronological_halves": {
+            "first": {
+              "rows": 1256,
+              "finite": 1237,
+              "acf1": 0.996376627729992
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.9929391355948978
+            }
+          }
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "n_rows": 2513,
+          "level_finite": 2494,
+          "difference_finite": 2493,
+          "relative_change_finite": 2493,
+          "relative_denominator_epsilon": 6.06658653660195e-11,
+          "level_acf": {
+            "1": {
+              "r": 0.9952440408465623,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": 0.935347045182785,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": 0.5091048652723597,
+              "pair_count": 2474
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.5086674714858317,
+              "pair_count": 2492
+            },
+            "5": {
+              "r": 0.20899709819430928,
+              "pair_count": 2488
+            },
+            "20": {
+              "r": -0.41833381679474624,
+              "pair_count": 2473
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.3593143277410562,
+              "pair_count": 2492
+            },
+            "5": {
+              "r": 0.11143665732011376,
+              "pair_count": 2488
+            },
+            "20": {
+              "r": -0.34327639036759855,
+              "pair_count": 2473
+            }
+          },
+          "first_difference_level_correlation": 0.04815098296512498,
+          "chronological_halves": {
+            "first": {
+              "rows": 1256,
+              "finite": 1237,
+              "acf1": 0.9961656351599074
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.9933208749053328
+            }
+          }
+        },
+        "candle_body_range_fraction@1.0.0": {
+          "n_rows": 2513,
+          "level_finite": 2513,
+          "difference_finite": 2512,
+          "relative_change_finite": 2511,
+          "relative_denominator_epsilon": 5.030196265187688e-09,
+          "level_acf": {
+            "1": {
+              "r": -0.013101194590117412,
+              "pair_count": 2512
+            },
+            "5": {
+              "r": 0.016004796124358386,
+              "pair_count": 2508
+            },
+            "20": {
+              "r": 0.028412767051381606,
+              "pair_count": 2493
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.5023082354239935,
+              "pair_count": 2511
+            },
+            "5": {
+              "r": 0.024368647471665356,
+              "pair_count": 2507
+            },
+            "20": {
+              "r": 0.02386044362624772,
+              "pair_count": 2492
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.0043382744103997095,
+              "pair_count": 2509
+            },
+            "5": {
+              "r": -0.022590394182309875,
+              "pair_count": 2505
+            },
+            "20": {
+              "r": -0.0032704477059994686,
+              "pair_count": 2490
+            }
+          },
+          "first_difference_level_correlation": 0.7117855320767289,
+          "chronological_halves": {
+            "first": {
+              "rows": 1256,
+              "finite": 1256,
+              "acf1": -0.03126088065045012
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.0006793804068914081
+            }
+          }
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "n_rows": 2513,
+          "level_finite": 2512,
+          "difference_finite": 2511,
+          "relative_change_finite": 2510,
+          "relative_denominator_epsilon": 2.29625689811805e-11,
+          "level_acf": {
+            "1": {
+              "r": -0.07849991477231559,
+              "pair_count": 2511
+            },
+            "5": {
+              "r": 0.08283694773793143,
+              "pair_count": 2507
+            },
+            "20": {
+              "r": -0.0013655501363565735,
+              "pair_count": 2492
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.565896232119317,
+              "pair_count": 2510
+            },
+            "5": {
+              "r": 0.15109737334097076,
+              "pair_count": 2506
+            },
+            "20": {
+              "r": -0.014374604392376698,
+              "pair_count": 2491
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.004405268000074375,
+              "pair_count": 2508
+            },
+            "5": {
+              "r": 0.011848134192326425,
+              "pair_count": 2504
+            },
+            "20": {
+              "r": -0.0018929230559834424,
+              "pair_count": 2489
+            }
+          },
+          "first_difference_level_correlation": 0.7343393848491852,
+          "chronological_halves": {
+            "first": {
+              "rows": 1256,
+              "finite": 1255,
+              "acf1": -0.14941231774390806
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.014621874045074762
+            }
+          }
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "n_rows": 2513,
+          "level_finite": 2493,
+          "difference_finite": 2492,
+          "relative_change_finite": 2492,
+          "relative_denominator_epsilon": 2.468359795433807e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.9533010800015999,
+              "pair_count": 2492
+            },
+            "5": {
+              "r": 0.7379580759162749,
+              "pair_count": 2488
+            },
+            "20": {
+              "r": 0.28679758571580716,
+              "pair_count": 2473
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.08034972462539235,
+              "pair_count": 2491
+            },
+            "5": {
+              "r": -0.020427373412828655,
+              "pair_count": 2487
+            },
+            "20": {
+              "r": -0.20962240295813578,
+              "pair_count": 2472
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.0010029615403059956,
+              "pair_count": 2491
+            },
+            "5": {
+              "r": 0.024106585361269618,
+              "pair_count": 2487
+            },
+            "20": {
+              "r": -0.0017602586856833552,
+              "pair_count": 2472
+            }
+          },
+          "first_difference_level_correlation": 0.15109293191088077,
+          "chronological_halves": {
+            "first": {
+              "rows": 1256,
+              "finite": 1236,
+              "acf1": 0.9475953407510874
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.9529770190065394
+            }
+          }
+        },
+        "close_location_value@1.0.0": {
+          "n_rows": 2513,
+          "level_finite": 2513,
+          "difference_finite": 2512,
+          "relative_change_finite": 2512,
+          "relative_denominator_epsilon": 6.067765447501478e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.009938871323668007,
+              "pair_count": 2512
+            },
+            "5": {
+              "r": 0.0416346450731326,
+              "pair_count": 2508
+            },
+            "20": {
+              "r": 0.027184106810821784,
+              "pair_count": 2493
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.49975423875318054,
+              "pair_count": 2511
+            },
+            "5": {
+              "r": 0.03349843959333981,
+              "pair_count": 2507
+            },
+            "20": {
+              "r": 0.028051783432089333,
+              "pair_count": 2492
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.014815591130637363,
+              "pair_count": 2511
+            },
+            "5": {
+              "r": 0.0023091171268432905,
+              "pair_count": 2507
+            },
+            "20": {
+              "r": -0.02473224930401887,
+              "pair_count": 2492
+            }
+          },
+          "first_difference_level_correlation": 0.7036686366290933,
+          "chronological_halves": {
+            "first": {
+              "rows": 1256,
+              "finite": 1256,
+              "acf1": 0.002434649925397461
+            },
+            "second": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.014281861940781777
+            }
+          }
+        }
+      },
+      "^VIX": {
+        "price_path_efficiency_20@1.0.0": {
+          "n_rows": 2515,
+          "level_finite": 2495,
+          "difference_finite": 2494,
+          "relative_change_finite": 2488,
+          "relative_denominator_epsilon": 1.3881942996200562e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.7638960278579384,
+              "pair_count": 2494
+            },
+            "5": {
+              "r": 0.32477340849262765,
+              "pair_count": 2490
+            },
+            "20": {
+              "r": 0.06650229869034727,
+              "pair_count": 2475
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.18764828219771712,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": -0.004708089420078676,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": 0.12500540528728793,
+              "pair_count": 2474
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.018517966374309112,
+              "pair_count": 2481
+            },
+            "5": {
+              "r": 0.09002110778738534,
+              "pair_count": 2477
+            },
+            "20": {
+              "r": -0.0015076292473598387,
+              "pair_count": 2462
+            }
+          },
+          "first_difference_level_correlation": 0.3422851760512521,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1237,
+              "acf1": 0.7352423734452778
+            },
+            "second": {
+              "rows": 1258,
+              "finite": 1258,
+              "acf1": 0.7892175924604815
+            }
+          }
+        },
+        "price_directional_balance_20@1.0.0": {
+          "n_rows": 2515,
+          "level_finite": 2495,
+          "difference_finite": 2494,
+          "relative_change_finite": 2079,
+          "relative_denominator_epsilon": 2e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.9311865758532023,
+              "pair_count": 2494
+            },
+            "5": {
+              "r": 0.7158744391299685,
+              "pair_count": 2490
+            },
+            "20": {
+              "r": -0.023600231282616627,
+              "pair_count": 2475
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.0693272300942373,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": -0.019789988668874308,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": -0.49472599370369214,
+              "pair_count": 2474
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.06633216692971301,
+              "pair_count": 1880
+            },
+            "5": {
+              "r": 0.05863440613215662,
+              "pair_count": 1792
+            },
+            "20": {
+              "r": -0.36943104852124153,
+              "pair_count": 1732
+            }
+          },
+          "first_difference_level_correlation": 0.18564486073174863,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1237,
+              "acf1": 0.9294290333766746
+            },
+            "second": {
+              "rows": 1258,
+              "finite": 1258,
+              "acf1": 0.9328337938498135
+            }
+          }
+        },
+        "realized_volatility_20@1.0.0": {
+          "n_rows": 2515,
+          "level_finite": 2495,
+          "difference_finite": 2494,
+          "relative_change_finite": 2494,
+          "relative_denominator_epsilon": 2.9620978436508462e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.9759581566699926,
+              "pair_count": 2494
+            },
+            "5": {
+              "r": 0.8324020460183267,
+              "pair_count": 2490
+            },
+            "20": {
+              "r": 0.1302318111135585,
+              "pair_count": 2475
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.14823204503553739,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": 0.07078209231936768,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": -0.4347540817826336,
+              "pair_count": 2474
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.07688429955211881,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": 0.04522969895648276,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": -0.27005999972513733,
+              "pair_count": 2474
+            }
+          },
+          "first_difference_level_correlation": 0.11471125485888109,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1237,
+              "acf1": 0.9744844800813494
+            },
+            "second": {
+              "rows": 1258,
+              "finite": 1258,
+              "acf1": 0.9768960691487595
+            }
+          }
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "n_rows": 2515,
+          "level_finite": 2496,
+          "difference_finite": 2495,
+          "relative_change_finite": 2495,
+          "relative_denominator_epsilon": 6.567506608112086e-10,
+          "level_acf": {
+            "1": {
+              "r": 0.9858809297335448,
+              "pair_count": 2495
+            },
+            "5": {
+              "r": 0.86019332765127,
+              "pair_count": 2491
+            },
+            "20": {
+              "r": 0.21972149385982195,
+              "pair_count": 2476
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.356143378672403,
+              "pair_count": 2494
+            },
+            "5": {
+              "r": 0.07361673086903824,
+              "pair_count": 2490
+            },
+            "20": {
+              "r": -0.43556868370904167,
+              "pair_count": 2475
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.2631198074053659,
+              "pair_count": 2494
+            },
+            "5": {
+              "r": 0.06954978909455174,
+              "pair_count": 2490
+            },
+            "20": {
+              "r": -0.3166614373184599,
+              "pair_count": 2475
+            }
+          },
+          "first_difference_level_correlation": 0.08620441318407263,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1238,
+              "acf1": 0.985648287740131
+            },
+            "second": {
+              "rows": 1258,
+              "finite": 1258,
+              "acf1": 0.9851810073572244
+            }
+          }
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "n_rows": 2515,
+          "level_finite": 2496,
+          "difference_finite": 2495,
+          "relative_change_finite": 2495,
+          "relative_denominator_epsilon": 6.788311095727034e-10,
+          "level_acf": {
+            "1": {
+              "r": 0.9857685723340401,
+              "pair_count": 2495
+            },
+            "5": {
+              "r": 0.8620453217135124,
+              "pair_count": 2491
+            },
+            "20": {
+              "r": 0.24222967443870214,
+              "pair_count": 2476
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.3477167641690499,
+              "pair_count": 2494
+            },
+            "5": {
+              "r": 0.05525950691961167,
+              "pair_count": 2490
+            },
+            "20": {
+              "r": -0.44827360801371835,
+              "pair_count": 2475
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.2745154358676931,
+              "pair_count": 2494
+            },
+            "5": {
+              "r": 0.05622311614921321,
+              "pair_count": 2490
+            },
+            "20": {
+              "r": -0.3314084741975301,
+              "pair_count": 2475
+            }
+          },
+          "first_difference_level_correlation": 0.08530539172923635,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1238,
+              "acf1": 0.9850637411474265
+            },
+            "second": {
+              "rows": 1258,
+              "finite": 1258,
+              "acf1": 0.9851758784213502
+            }
+          }
+        },
+        "candle_body_range_fraction@1.0.0": {
+          "n_rows": 2515,
+          "level_finite": 2515,
+          "difference_finite": 2514,
+          "relative_change_finite": 2505,
+          "relative_denominator_epsilon": 4.603195267347056e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.0029157623737306134,
+              "pair_count": 2514
+            },
+            "5": {
+              "r": 0.02298406877210649,
+              "pair_count": 2510
+            },
+            "20": {
+              "r": 0.018626464635735706,
+              "pair_count": 2495
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.4915541807013739,
+              "pair_count": 2513
+            },
+            "5": {
+              "r": 0.01856864963971125,
+              "pair_count": 2509
+            },
+            "20": {
+              "r": 0.018570069093456237,
+              "pair_count": 2494
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.03076221917095645,
+              "pair_count": 2495
+            },
+            "5": {
+              "r": 0.006467277315013485,
+              "pair_count": 2491
+            },
+            "20": {
+              "r": 0.015616206584250353,
+              "pair_count": 2476
+            }
+          },
+          "first_difference_level_correlation": 0.7063225883941703,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": 0.010256431088004395
+            },
+            "second": {
+              "rows": 1258,
+              "finite": 1258,
+              "acf1": -0.009438255382248375
+            }
+          }
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "n_rows": 2515,
+          "level_finite": 2514,
+          "difference_finite": 2513,
+          "relative_change_finite": 2474,
+          "relative_denominator_epsilon": 1.605994625804065e-10,
+          "level_acf": {
+            "1": {
+              "r": -0.07672717154340637,
+              "pair_count": 2513
+            },
+            "5": {
+              "r": 0.06046814314862221,
+              "pair_count": 2509
+            },
+            "20": {
+              "r": 0.017823336035448896,
+              "pair_count": 2494
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.5280305583238136,
+              "pair_count": 2512
+            },
+            "5": {
+              "r": 0.06731793940508214,
+              "pair_count": 2508
+            },
+            "20": {
+              "r": 0.011924547662539886,
+              "pair_count": 2493
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.05105969189432394,
+              "pair_count": 2435
+            },
+            "5": {
+              "r": 0.005903600249000551,
+              "pair_count": 2431
+            },
+            "20": {
+              "r": 0.045992532707778706,
+              "pair_count": 2416
+            }
+          },
+          "first_difference_level_correlation": 0.7337515822644773,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1256,
+              "acf1": -0.10595270877939035
+            },
+            "second": {
+              "rows": 1258,
+              "finite": 1258,
+              "acf1": -0.05687340672164727
+            }
+          }
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "n_rows": 2515,
+          "level_finite": 2495,
+          "difference_finite": 2494,
+          "relative_change_finite": 2494,
+          "relative_denominator_epsilon": 2.29892652848389e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.9285642330603766,
+              "pair_count": 2494
+            },
+            "5": {
+              "r": 0.6427123303587123,
+              "pair_count": 2490
+            },
+            "20": {
+              "r": 0.14487980109352575,
+              "pair_count": 2475
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.03365951870323764,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": -0.024614422413468673,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": -0.16608500355784558,
+              "pair_count": 2474
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.0018560943046091697,
+              "pair_count": 2493
+            },
+            "5": {
+              "r": 0.0029409827794621085,
+              "pair_count": 2489
+            },
+            "20": {
+              "r": -0.010484019458881345,
+              "pair_count": 2474
+            }
+          },
+          "first_difference_level_correlation": 0.18876309529058327,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1237,
+              "acf1": 0.9173819603800274
+            },
+            "second": {
+              "rows": 1258,
+              "finite": 1258,
+              "acf1": 0.937021276505156
+            }
+          }
+        },
+        "close_location_value@1.0.0": {
+          "n_rows": 2515,
+          "level_finite": 2515,
+          "difference_finite": 2514,
+          "relative_change_finite": 2509,
+          "relative_denominator_epsilon": 6.129033581233984e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.011098952760365884,
+              "pair_count": 2514
+            },
+            "5": {
+              "r": 0.029297051944931658,
+              "pair_count": 2510
+            },
+            "20": {
+              "r": 0.021937050113149156,
+              "pair_count": 2495
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.4838942152934645,
+              "pair_count": 2513
+            },
+            "5": {
+              "r": 0.016176091716599193,
+              "pair_count": 2509
+            },
+            "20": {
+              "r": 0.012236376602246324,
+              "pair_count": 2494
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.00035730839871082735,
+              "pair_count": 2503
+            },
+            "5": {
+              "r": -0.000355180380920293,
+              "pair_count": 2499
+            },
+            "20": {
+              "r": -0.0003571691273531346,
+              "pair_count": 2484
+            }
+          },
+          "first_difference_level_correlation": 0.7034604860713521,
+          "chronological_halves": {
+            "first": {
+              "rows": 1257,
+              "finite": 1257,
+              "acf1": -0.004112277887444055
+            },
+            "second": {
+              "rows": 1258,
+              "finite": 1258,
+              "acf1": 0.014569433195175872
+            }
+          }
+        }
+      }
+    },
+    "macro_indicators": {
+      "CPIAUCSL": {
+        "macro_change_acceleration@1.0.0": {
+          "n_rows": 118,
+          "level_finite": 113,
+          "difference_finite": 111,
+          "relative_change_finite": 111,
+          "relative_denominator_epsilon": 1.4998733481157e-11,
+          "level_acf": {
+            "1": {
+              "r": -0.14003909414862395,
+              "pair_count": 111
+            },
+            "5": {
+              "r": 0.06407700131177356,
+              "pair_count": 105
+            },
+            "20": {
+              "r": 0.003189749276571581,
+              "pair_count": 93
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.4202032176277372,
+              "pair_count": 109
+            },
+            "5": {
+              "r": 0.11027259969338753,
+              "pair_count": 102
+            },
+            "20": {
+              "r": 0.04463057238951065,
+              "pair_count": 91
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.012259067017590823,
+              "pair_count": 109
+            },
+            "5": {
+              "r": -0.009580886945694348,
+              "pair_count": 102
+            },
+            "20": {
+              "r": 0.016028639055371666,
+              "pair_count": 91
+            }
+          },
+          "first_difference_level_correlation": 0.754792626717706,
+          "chronological_halves": {
+            "first": {
+              "rows": 59,
+              "finite": 57,
+              "acf1": 0.048746523785659975
+            },
+            "second": {
+              "rows": 59,
+              "finite": 56,
+              "acf1": -0.23296444293658725
+            }
+          }
+        },
+        "macro_change_directional_balance_20@1.0.0": {
+          "n_rows": 118,
+          "level_finite": 86,
+          "difference_finite": 85,
+          "relative_change_finite": 85,
+          "relative_denominator_epsilon": 9.000000000000001e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.9624287064066324,
+              "pair_count": 85
+            },
+            "5": {
+              "r": 0.7174155840453177,
+              "pair_count": 81
+            },
+            "20": {
+              "r": -0.03828795210615198,
+              "pair_count": 66
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.3070577451879009,
+              "pair_count": 84
+            },
+            "5": {
+              "r": -0.0009624639076033882,
+              "pair_count": 80
+            },
+            "20": {
+              "r": -0.4889924605995113,
+              "pair_count": 65
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.2803376425382514,
+              "pair_count": 84
+            },
+            "5": {
+              "r": -0.002951100044747094,
+              "pair_count": 80
+            },
+            "20": {
+              "r": -0.3689560703205032,
+              "pair_count": 65
+            }
+          },
+          "first_difference_level_correlation": 0.1455831682537666,
+          "chronological_halves": {
+            "first": {
+              "rows": 59,
+              "finite": 39,
+              "acf1": 0.9201388784859429
+            },
+            "second": {
+              "rows": 59,
+              "finite": 47,
+              "acf1": 0.68844666263418
+            }
+          }
+        },
+        "macro_change_volatility_20@1.0.0": {
+          "n_rows": 118,
+          "level_finite": 86,
+          "difference_finite": 85,
+          "relative_change_finite": 85,
+          "relative_denominator_epsilon": 2.5822128077605e-11,
+          "level_acf": {
+            "1": {
+              "r": 0.9679970051824216,
+              "pair_count": 85
+            },
+            "5": {
+              "r": 0.7157666621537336,
+              "pair_count": 81
+            },
+            "20": {
+              "r": -0.4784613417312453,
+              "pair_count": 66
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.3802824462955847,
+              "pair_count": 84
+            },
+            "5": {
+              "r": 0.031660967517300784,
+              "pair_count": 80
+            },
+            "20": {
+              "r": -0.4057938622721781,
+              "pair_count": 65
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.42283000860608694,
+              "pair_count": 84
+            },
+            "5": {
+              "r": 0.032086859080773515,
+              "pair_count": 80
+            },
+            "20": {
+              "r": -0.42863061586009726,
+              "pair_count": 65
+            }
+          },
+          "first_difference_level_correlation": 0.14140515276700344,
+          "chronological_halves": {
+            "first": {
+              "rows": 59,
+              "finite": 39,
+              "acf1": 0.9815408220021803
+            },
+            "second": {
+              "rows": 59,
+              "finite": 47,
+              "acf1": 0.9605576333052086
+            }
+          }
+        },
+        "macro_native_change@1.0.0": {
+          "n_rows": 118,
+          "level_finite": 115,
+          "difference_finite": 113,
+          "relative_change_finite": 113,
+          "relative_denominator_epsilon": 2.670030742097e-11,
+          "level_acf": {
+            "1": {
+              "r": 0.513100648702035,
+              "pair_count": 113
+            },
+            "5": {
+              "r": 0.27464143868458324,
+              "pair_count": 108
+            },
+            "20": {
+              "r": -0.10796516018092317,
+              "pair_count": 95
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.14003909414861837,
+              "pair_count": 111
+            },
+            "5": {
+              "r": 0.06407700131176833,
+              "pair_count": 105
+            },
+            "20": {
+              "r": 0.0031897492765689548,
+              "pair_count": 93
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.08645464691561039,
+              "pair_count": 111
+            },
+            "5": {
+              "r": 0.10920443305698001,
+              "pair_count": 105
+            },
+            "20": {
+              "r": 0.005169746399211566,
+              "pair_count": 93
+            }
+          },
+          "first_difference_level_correlation": 0.4983213652510506,
+          "chronological_halves": {
+            "first": {
+              "rows": 59,
+              "finite": 58,
+              "acf1": 0.5980733839069963
+            },
+            "second": {
+              "rows": 59,
+              "finite": 57,
+              "acf1": 0.3604522181208707
+            }
+          }
+        }
+      },
+      "DFF": {
+        "macro_change_acceleration@1.0.0": {
+          "n_rows": 3653,
+          "level_finite": 3651,
+          "difference_finite": 3650,
+          "relative_change_finite": 437,
+          "relative_denominator_epsilon": 1e-12,
+          "level_acf": {
+            "1": {
+              "r": -0.5032347263525851,
+              "pair_count": 3650
+            },
+            "5": {
+              "r": -0.0018695327037790822,
+              "pair_count": 3646
+            },
+            "20": {
+              "r": -0.0034695048781760328,
+              "pair_count": 3631
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.6687519884309473,
+              "pair_count": 3649
+            },
+            "5": {
+              "r": -0.00321908893709329,
+              "pair_count": 3645
+            },
+            "20": {
+              "r": -0.004925524222704267,
+              "pair_count": 3630
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.16776363269836653,
+              "pair_count": 248
+            },
+            "5": {
+              "r": -0.07729241276823927,
+              "pair_count": 85
+            },
+            "20": {
+              "r": -0.14079224942508178,
+              "pair_count": 87
+            }
+          },
+          "first_difference_level_correlation": 0.8669586859685368,
+          "chronological_halves": {
+            "first": {
+              "rows": 1826,
+              "finite": 1824,
+              "acf1": -0.507740993184031
+            },
+            "second": {
+              "rows": 1827,
+              "finite": 1827,
+              "acf1": -0.5007304997159168
+            }
+          }
+        },
+        "macro_change_directional_balance_20@1.0.0": {
+          "n_rows": 3653,
+          "level_finite": 3633,
+          "difference_finite": 3632,
+          "relative_change_finite": 1317,
+          "relative_denominator_epsilon": 1e-12,
+          "level_acf": {
+            "1": {
+              "r": 0.9449034269657672,
+              "pair_count": 3632
+            },
+            "5": {
+              "r": 0.753548156472614,
+              "pair_count": 3628
+            },
+            "20": {
+              "r": 0.056136615982083436,
+              "pair_count": 3613
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.05961538461538474,
+              "pair_count": 3631
+            },
+            "5": {
+              "r": 0.04427337201552578,
+              "pair_count": 3627
+            },
+            "20": {
+              "r": -0.5265211485095386,
+              "pair_count": 3612
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.020662666161122483,
+              "pair_count": 1170
+            },
+            "5": {
+              "r": 0.02807229585958051,
+              "pair_count": 937
+            },
+            "20": {
+              "r": -0.575095191016371,
+              "pair_count": 564
+            }
+          },
+          "first_difference_level_correlation": 0.1659767649917186,
+          "chronological_halves": {
+            "first": {
+              "rows": 1826,
+              "finite": 1806,
+              "acf1": 0.9494004306839537
+            },
+            "second": {
+              "rows": 1827,
+              "finite": 1827,
+              "acf1": 0.9121274518423237
+            }
+          }
+        },
+        "macro_change_volatility_20@1.0.0": {
+          "n_rows": 3653,
+          "level_finite": 3633,
+          "difference_finite": 3632,
+          "relative_change_finite": 2026,
+          "relative_denominator_epsilon": 2.1794494717707998e-11,
+          "level_acf": {
+            "1": {
+              "r": 0.947783510168971,
+              "pair_count": 3632
+            },
+            "5": {
+              "r": 0.7351205785435255,
+              "pair_count": 3628
+            },
+            "20": {
+              "r": -0.07169346024272245,
+              "pair_count": 3613
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.0052457387502808026,
+              "pair_count": 3631
+            },
+            "5": {
+              "r": -0.0030749826580502397,
+              "pair_count": 3627
+            },
+            "20": {
+              "r": -0.4825844075357654,
+              "pair_count": 3612
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.006897703260856126,
+              "pair_count": 1978
+            },
+            "5": {
+              "r": -0.0034314604853386732,
+              "pair_count": 1798
+            },
+            "20": {
+              "r": -0.0488857207309316,
+              "pair_count": 1385
+            }
+          },
+          "first_difference_level_correlation": 0.1615804595720494,
+          "chronological_halves": {
+            "first": {
+              "rows": 1826,
+              "finite": 1806,
+              "acf1": 0.9626532023588491
+            },
+            "second": {
+              "rows": 1827,
+              "finite": 1827,
+              "acf1": 0.9407930668910375
+            }
+          }
+        },
+        "macro_native_change@1.0.0": {
+          "n_rows": 3653,
+          "level_finite": 3652,
+          "difference_finite": 3651,
+          "relative_change_finite": 252,
+          "relative_denominator_epsilon": 1e-12,
+          "level_acf": {
+            "1": {
+              "r": -0.011201806143385605,
+              "pair_count": 3651
+            },
+            "5": {
+              "r": 0.0004569517407289188,
+              "pair_count": 3647
+            },
+            "20": {
+              "r": 0.002635202298829031,
+              "pair_count": 3632
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.503234726352585,
+              "pair_count": 3650
+            },
+            "5": {
+              "r": -0.001869532703779083,
+              "pair_count": 3646
+            },
+            "20": {
+              "r": -0.0034695048781760297,
+              "pair_count": 3631
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.14769947409341927,
+              "pair_count": 58
+            },
+            "5": {
+              "r": -0.11439963788079459,
+              "pair_count": 23
+            },
+            "20": {
+              "r": 0.12283241680367214,
+              "pair_count": 34
+            }
+          },
+          "first_difference_level_correlation": 0.7110561884068612,
+          "chronological_halves": {
+            "first": {
+              "rows": 1826,
+              "finite": 1825,
+              "acf1": -0.027493044565381403
+            },
+            "second": {
+              "rows": 1827,
+              "finite": 1827,
+              "acf1": -0.0036408137316093912
+            }
+          }
+        }
+      },
+      "DFII10": {
+        "macro_change_acceleration@1.0.0": {
+          "n_rows": 2609,
+          "level_finite": 2277,
+          "difference_finite": 2166,
+          "relative_change_finite": 2008,
+          "relative_denominator_epsilon": 3.99999999999999e-10,
+          "level_acf": {
+            "1": {
+              "r": -0.4299234599603267,
+              "pair_count": 2166
+            },
+            "5": {
+              "r": 0.004259152749185179,
+              "pair_count": 1972
+            },
+            "20": {
+              "r": 0.022390658275867958,
+              "pair_count": 1984
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.6135896719069167,
+              "pair_count": 2055
+            },
+            "5": {
+              "r": 0.008472224538770466,
+              "pair_count": 1762
+            },
+            "20": {
+              "r": 0.04151787226775055,
+              "pair_count": 1795
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.3195280821942859,
+              "pair_count": 1767
+            },
+            "5": {
+              "r": -0.04026150546243783,
+              "pair_count": 1519
+            },
+            "20": {
+              "r": -0.01260681398328945,
+              "pair_count": 1543
+            }
+          },
+          "first_difference_level_correlation": 0.8464963856517157,
+          "chronological_halves": {
+            "first": {
+              "rows": 1304,
+              "finite": 1140,
+              "acf1": -0.43216768733694705
+            },
+            "second": {
+              "rows": 1305,
+              "finite": 1137,
+              "acf1": -0.42876999283512757
+            }
+          }
+        },
+        "macro_change_directional_balance_20@1.0.0": {
+          "n_rows": 2609,
+          "level_finite": 719,
+          "difference_finite": 662,
+          "relative_change_finite": 594,
+          "relative_denominator_epsilon": 1.4999999999999992e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.944742251356109,
+              "pair_count": 662
+            },
+            "5": {
+              "r": 0.7006087598303861,
+              "pair_count": 473
+            },
+            "20": {
+              "r": -0.3007572270300422,
+              "pair_count": 126
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.02593026338722445,
+              "pair_count": 610
+            },
+            "5": {
+              "r": 0.10300598735456762,
+              "pair_count": 440
+            },
+            "20": {
+              "r": -0.5024125047776431,
+              "pair_count": 112
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.05619904778490592,
+              "pair_count": 513
+            },
+            "5": {
+              "r": 0.09645250874613369,
+              "pair_count": 360
+            },
+            "20": {
+              "r": -0.32628731686464213,
+              "pair_count": 95
+            }
+          },
+          "first_difference_level_correlation": 0.16552998392382698,
+          "chronological_halves": {
+            "first": {
+              "rows": 1304,
+              "finite": 363,
+              "acf1": 0.9391627764136378
+            },
+            "second": {
+              "rows": 1305,
+              "finite": 356,
+              "acf1": 0.939804149359979
+            }
+          }
+        },
+        "macro_change_volatility_20@1.0.0": {
+          "n_rows": 2609,
+          "level_finite": 719,
+          "difference_finite": 662,
+          "relative_change_finite": 662,
+          "relative_denominator_epsilon": 3.69999999999997e-10,
+          "level_acf": {
+            "1": {
+              "r": 0.9928281200225461,
+              "pair_count": 662
+            },
+            "5": {
+              "r": 0.9558726411558107,
+              "pair_count": 473
+            },
+            "20": {
+              "r": 0.4604893241959538,
+              "pair_count": 126
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.10252147672837918,
+              "pair_count": 610
+            },
+            "5": {
+              "r": 0.05026678698928486,
+              "pair_count": 440
+            },
+            "20": {
+              "r": -0.5030448287164832,
+              "pair_count": 112
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.04433563595648432,
+              "pair_count": 610
+            },
+            "5": {
+              "r": 0.03663647729753173,
+              "pair_count": 440
+            },
+            "20": {
+              "r": -0.4296709323785791,
+              "pair_count": 112
+            }
+          },
+          "first_difference_level_correlation": 0.09501920156912284,
+          "chronological_halves": {
+            "first": {
+              "rows": 1304,
+              "finite": 363,
+              "acf1": 0.9949541367428306
+            },
+            "second": {
+              "rows": 1305,
+              "finite": 356,
+              "acf1": 0.9858346285043303
+            }
+          }
+        },
+        "macro_native_change@1.0.0": {
+          "n_rows": 2609,
+          "level_finite": 2388,
+          "difference_finite": 2277,
+          "relative_change_finite": 2052,
+          "relative_denominator_epsilon": 2.9999999999999896e-10,
+          "level_acf": {
+            "1": {
+              "r": 0.048115105764651875,
+              "pair_count": 2277
+            },
+            "5": {
+              "r": 0.0075585386953147034,
+              "pair_count": 2183
+            },
+            "20": {
+              "r": 0.0024562421584342757,
+              "pair_count": 2178
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.4299234599603268,
+              "pair_count": 2166
+            },
+            "5": {
+              "r": 0.004259152749185205,
+              "pair_count": 1972
+            },
+            "20": {
+              "r": 0.02239065827586796,
+              "pair_count": 1984
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.22448584022766568,
+              "pair_count": 1762
+            },
+            "5": {
+              "r": -0.034813410392213064,
+              "pair_count": 1601
+            },
+            "20": {
+              "r": -0.0159925897301504,
+              "pair_count": 1614
+            }
+          },
+          "first_difference_level_correlation": 0.6916352547811404,
+          "chronological_halves": {
+            "first": {
+              "rows": 1304,
+              "finite": 1195,
+              "acf1": 0.13143745172779916
+            },
+            "second": {
+              "rows": 1305,
+              "finite": 1193,
+              "acf1": 0.004686711421447959
+            }
+          }
+        }
+      }
+    },
+    "cot_positioning": {
+      "GOLD": {
+        "cot_noncommercial_spread_share@1.0.0": {
+          "n_rows": 522,
+          "level_finite": 522,
+          "difference_finite": 521,
+          "relative_change_finite": 521,
+          "relative_denominator_epsilon": 1.4005807363323576e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.8144743976153516,
+              "pair_count": 521
+            },
+            "5": {
+              "r": 0.2518630470987385,
+              "pair_count": 517
+            },
+            "20": {
+              "r": -0.14457941628954013,
+              "pair_count": 502
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.05621923134053756,
+              "pair_count": 520
+            },
+            "5": {
+              "r": -0.15675894959340012,
+              "pair_count": 516
+            },
+            "20": {
+              "r": -0.12624443932157753,
+              "pair_count": 501
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": 0.099244323228018,
+              "pair_count": 520
+            },
+            "5": {
+              "r": -0.17235793581325107,
+              "pair_count": 516
+            },
+            "20": {
+              "r": -0.1279863335607683,
+              "pair_count": 501
+            }
+          },
+          "first_difference_level_correlation": 0.30876750985644946,
+          "chronological_halves": {
+            "first": {
+              "rows": 261,
+              "finite": 261,
+              "acf1": 0.8289080684849812
+            },
+            "second": {
+              "rows": 261,
+              "finite": 261,
+              "acf1": 0.7897436632947437
+            }
+          }
+        },
+        "cot_net_position_change@1.0.0": {
+          "n_rows": 522,
+          "level_finite": 521,
+          "difference_finite": 520,
+          "relative_change_finite": 519,
+          "relative_denominator_epsilon": 0.00011065,
+          "level_acf": {
+            "1": {
+              "r": 0.16212328147963379,
+              "pair_count": 520
+            },
+            "5": {
+              "r": -0.03852375152333822,
+              "pair_count": 516
+            },
+            "20": {
+              "r": -0.008058681176476113,
+              "pair_count": 501
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": -0.38590824796642453,
+              "pair_count": 519
+            },
+            "5": {
+              "r": 0.02937067731411364,
+              "pair_count": 515
+            },
+            "20": {
+              "r": -0.020352054296817006,
+              "pair_count": 500
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.002262711379608567,
+              "pair_count": 517
+            },
+            "5": {
+              "r": 0.002918451622111505,
+              "pair_count": 513
+            },
+            "20": {
+              "r": 0.0010649968160583044,
+              "pair_count": 498
+            }
+          },
+          "first_difference_level_correlation": 0.6453127782761282,
+          "chronological_halves": {
+            "first": {
+              "rows": 261,
+              "finite": 260,
+              "acf1": 0.13870750157367084
+            },
+            "second": {
+              "rows": 261,
+              "finite": 261,
+              "acf1": 0.19989663622249218
+            }
+          }
+        },
+        "cot_net_position_share@1.0.0": {
+          "n_rows": 522,
+          "level_finite": 522,
+          "difference_finite": 521,
+          "relative_change_finite": 521,
+          "relative_denominator_epsilon": 3.956980238130649e-09,
+          "level_acf": {
+            "1": {
+              "r": 0.9639509697780538,
+              "pair_count": 521
+            },
+            "5": {
+              "r": 0.8162955462672785,
+              "pair_count": 517
+            },
+            "20": {
+              "r": 0.5290285343782007,
+              "pair_count": 502
+            }
+          },
+          "difference_acf": {
+            "1": {
+              "r": 0.14817004347091536,
+              "pair_count": 520
+            },
+            "5": {
+              "r": -0.05835463895384602,
+              "pair_count": 516
+            },
+            "20": {
+              "r": -0.04990938470789493,
+              "pair_count": 501
+            }
+          },
+          "relative_change_acf": {
+            "1": {
+              "r": -0.026534122387042558,
+              "pair_count": 520
+            },
+            "5": {
+              "r": -0.015398154208851501,
+              "pair_count": 516
+            },
+            "20": {
+              "r": -0.02302786511417714,
+              "pair_count": 501
+            }
+          },
+          "first_difference_level_correlation": 0.13525719921856263,
+          "chronological_halves": {
+            "first": {
+              "rows": 261,
+              "finite": 261,
+              "acf1": 0.9624412337461772
+            },
+            "second": {
+              "rows": 261,
+              "finite": 261,
+              "acf1": 0.9572960137124967
+            }
+          }
+        }
+      }
+    }
+  },
+  "redundancy": {
+    "market_prices": {
+      "level": {
+        "candle_body_range_fraction@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2515
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.857081011106966,
+            "instrument_count": 5,
+            "median_pair_count": 2515
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.008991631024770798,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 0.0092352018235974,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.00987610608238951,
+            "instrument_count": 5,
+            "median_pair_count": 2514
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.012529588571131199,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.20041672260442506,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.04240518987501203,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.015224720764190779,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          }
+        },
+        "close_location_value@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.857081011106966,
+            "instrument_count": 5,
+            "median_pair_count": 2515
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2515
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.0027169771943760476,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 0.003889747898546828,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.016387866920899503,
+            "instrument_count": 5,
+            "median_pair_count": 2514
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.004990577903106732,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.19475773516639167,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.041503704587878255,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.008294748138555215,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          }
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": -0.008991631024770798,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.0027169771943760476,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 0.25592136562750306,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.004167428595520432,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.9907575617188328,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": -0.01072258619367595,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": -0.0010429702235928812,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.90452572384035,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          }
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.0092352018235974,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.0038897478985468275,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.25592136562750306,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": -0.015977776308153092,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.2658601863564988,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.09996298445725034,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.0549098232569538,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.2586092891973966,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          }
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.00987610608238951,
+            "instrument_count": 5,
+            "median_pair_count": 2514
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.0163878669208995,
+            "instrument_count": 5,
+            "median_pair_count": 2514
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.004167428595520432,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": -0.015977776308153092,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2514
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.0035660109486500267,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.0420832680037756,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": -0.0036881270833031303,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.012275600131056316,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          }
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": -0.012529588571131199,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.004990577903106732,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.9907575617188328,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 0.2658601863564988,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.0035660109486500267,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2496
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": -0.008080614120865985,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": -0.0032744746854850696,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.9514276173051063,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          }
+        },
+        "price_directional_balance_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.20041672260442508,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.19475773516639167,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.01072258619367595,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 0.09996298445725034,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.042083268003775605,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.008080614120865985,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.9999999999999999,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.08015095581329902,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.0017064071188414892,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          }
+        },
+        "price_path_efficiency_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.04240518987501203,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.041503704587878255,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.0010429702235928812,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 0.0549098232569538,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": -0.0036881270833031307,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.0032744746854850696,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.08015095581329902,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.04098245327756592,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          }
+        },
+        "realized_volatility_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": -0.015224720764190779,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": -0.008294748138555214,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.90452572384035,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 0.2586092891973966,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.012275600131056316,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.9514276173051063,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.0017064071188414892,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": -0.04098245327756592,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          }
+        }
+      },
+      "difference": {
+        "candle_body_range_fraction@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2514
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.860763152111242,
+            "instrument_count": 5,
+            "median_pair_count": 2514
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -7.492393242043456e-06,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": -0.007484875621486778,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.037552133843694484,
+            "instrument_count": 5,
+            "median_pair_count": 2513
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.010257531942903271,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.4210252271085491,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.07380761231028563,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.010266406532384238,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          }
+        },
+        "close_location_value@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.8607631521112422,
+            "instrument_count": 5,
+            "median_pair_count": 2514
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2514
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.005727545597701028,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": -0.0073983967138586655,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.02995641345226613,
+            "instrument_count": 5,
+            "median_pair_count": 2513
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.009101654887792623,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.3713110713031771,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.051435819779981365,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.01269308148705979,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          }
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": -7.492393242043456e-06,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.005727545597701028,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": -0.07998919956686819,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.012747225997332207,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.9145182013971972,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": -0.09518319145681844,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": -0.011004622631710995,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.42069069639357104,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          }
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": -0.007484875621486778,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": -0.0073983967138586655,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.07998919956686819,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": -0.00159837524490693,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.08207485166389741,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.021578714112962884,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.031134469271782563,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.05948789612352185,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          }
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.037552133843694484,
+            "instrument_count": 5,
+            "median_pair_count": 2513
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.02995641345226613,
+            "instrument_count": 5,
+            "median_pair_count": 2513
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.012747225997332209,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": -0.0015983752449069302,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2513
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.01718303690450017,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.11458061015664857,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.016242342664575613,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.012677774671423985,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          }
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.010257531942903271,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": -0.009101654887792623,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.9145182013971972,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": -0.08207485166389741,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.01718303690450017,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": -0.08013271574635673,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": -0.0034674969974361034,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.6893274278404423,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          }
+        },
+        "price_directional_balance_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.4210252271085491,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.37131107130317714,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.09518319145681844,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 0.021578714112962884,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.11458061015664857,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.08013271574635673,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.017427612006052015,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -2.5765808257679154e-05,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          }
+        },
+        "price_path_efficiency_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.07380761231028563,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.05143581977998136,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.011004622631710995,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 0.031134469271782563,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.016242342664575613,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.0034674969974361034,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.017427612006052015,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.04688660072452305,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          }
+        },
+        "realized_volatility_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.010266406532384238,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.01269308148705979,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.42069069639357104,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": -0.05948789612352185,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": -0.012677774671423983,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.6893274278404423,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": -2.5765808257679154e-05,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.04688660072452305,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          }
+        }
+      },
+      "relative_change": {
+        "candle_body_range_fraction@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2511
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.7641239958502519,
+            "instrument_count": 5,
+            "median_pair_count": 2511
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.029243079998786954,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 0.004783673564099212,
+            "instrument_count": 5,
+            "median_pair_count": 2491
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.0384505263985844,
+            "instrument_count": 5,
+            "median_pair_count": 2293
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.02038713389942925,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.43720682863440613,
+            "instrument_count": 5,
+            "median_pair_count": 2073
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.0598651989852224,
+            "instrument_count": 5,
+            "median_pair_count": 2491
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.011911638607950584,
+            "instrument_count": 5,
+            "median_pair_count": 2491
+          }
+        },
+        "close_location_value@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.7641239958502519,
+            "instrument_count": 5,
+            "median_pair_count": 2511
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2512
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.001140078693522455,
+            "instrument_count": 5,
+            "median_pair_count": 2493
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 0.008804658430318956,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.05057004846996118,
+            "instrument_count": 5,
+            "median_pair_count": 2310
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.001420845945810185,
+            "instrument_count": 5,
+            "median_pair_count": 2493
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.38759464188765524,
+            "instrument_count": 5,
+            "median_pair_count": 2076
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.033329038772366135,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.025750672959294917,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          }
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": -0.029243079998786954,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.001140078693522455,
+            "instrument_count": 5,
+            "median_pair_count": 2493
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": -0.08570472908834566,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.007316629606067178,
+            "instrument_count": 5,
+            "median_pair_count": 2303
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.9149890892175874,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": -0.10325765376572585,
+            "instrument_count": 5,
+            "median_pair_count": 2079
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": -0.005841805979999042,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.42305671270331063,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          }
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.004783673564099212,
+            "instrument_count": 5,
+            "median_pair_count": 2491
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.008804658430318956,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.08570472908834566,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": -0.011738088265960794,
+            "instrument_count": 5,
+            "median_pair_count": 2303
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.08665038945514002,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.02250459445594042,
+            "instrument_count": 5,
+            "median_pair_count": 2079
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.02977952850906272,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.06451999779779091,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          }
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.03845052639858441,
+            "instrument_count": 5,
+            "median_pair_count": 2293
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.05057004846996118,
+            "instrument_count": 5,
+            "median_pair_count": 2310
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.007316629606067177,
+            "instrument_count": 5,
+            "median_pair_count": 2303
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": -0.011738088265960796,
+            "instrument_count": 5,
+            "median_pair_count": 2303
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2321
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.002010152409100517,
+            "instrument_count": 5,
+            "median_pair_count": 2303
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.09931839308376633,
+            "instrument_count": 5,
+            "median_pair_count": 1890
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.02313648339794213,
+            "instrument_count": 5,
+            "median_pair_count": 2297
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.024281177451156835,
+            "instrument_count": 5,
+            "median_pair_count": 2303
+          }
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": -0.02038713389942925,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.001420845945810185,
+            "instrument_count": 5,
+            "median_pair_count": 2493
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.9149890892175874,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": -0.08665038945514002,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": -0.002010152409100517,
+            "instrument_count": 5,
+            "median_pair_count": 2303
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2495
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": -0.08594486033209998,
+            "instrument_count": 5,
+            "median_pair_count": 2079
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": -0.008981337595049163,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.6927060596070983,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          }
+        },
+        "price_directional_balance_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.4372068286344061,
+            "instrument_count": 5,
+            "median_pair_count": 2073
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.38759464188765524,
+            "instrument_count": 5,
+            "median_pair_count": 2076
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.10325765376572585,
+            "instrument_count": 5,
+            "median_pair_count": 2079
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 0.02250459445594042,
+            "instrument_count": 5,
+            "median_pair_count": 2079
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.09931839308376633,
+            "instrument_count": 5,
+            "median_pair_count": 1890
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.08594486033209997,
+            "instrument_count": 5,
+            "median_pair_count": 2079
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2079
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.025725713335407935,
+            "instrument_count": 5,
+            "median_pair_count": 2073
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.01699875822974181,
+            "instrument_count": 5,
+            "median_pair_count": 2079
+          }
+        },
+        "price_path_efficiency_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.0598651989852224,
+            "instrument_count": 5,
+            "median_pair_count": 2491
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.033329038772366135,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.005841805979999043,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": 0.02977952850906272,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": 0.02313648339794213,
+            "instrument_count": 5,
+            "median_pair_count": 2297
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": -0.008981337595049163,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.025725713335407935,
+            "instrument_count": 5,
+            "median_pair_count": 2073
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.034556391904918035,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          }
+        },
+        "realized_volatility_20@1.0.0": {
+          "candle_body_range_fraction@1.0.0": {
+            "median_within_instrument_spearman": 0.011911638607950584,
+            "instrument_count": 5,
+            "median_pair_count": 2491
+          },
+          "close_location_value@1.0.0": {
+            "median_within_instrument_spearman": 0.025750672959294917,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.42305671270331063,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "median_within_instrument_spearman": -0.06451999779779091,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "median_within_instrument_spearman": -0.024281177451156835,
+            "instrument_count": 5,
+            "median_pair_count": 2303
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.6927060596070983,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          },
+          "price_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.01699875822974181,
+            "instrument_count": 5,
+            "median_pair_count": 2079
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "median_within_instrument_spearman": 0.034556391904918035,
+            "instrument_count": 5,
+            "median_pair_count": 2492
+          },
+          "realized_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 5,
+            "median_pair_count": 2494
+          }
+        }
+      }
+    },
+    "macro_indicators": {
+      "level": {
+        "macro_change_acceleration@1.0.0": {
+          "macro_change_acceleration@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 3,
+            "median_pair_count": 2277
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.006359639233666089,
+            "instrument_count": 3,
+            "median_pair_count": 719
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.014257369543527085,
+            "instrument_count": 3,
+            "median_pair_count": 719
+          },
+          "macro_native_change@1.0.0": {
+            "median_within_instrument_spearman": 0.6525001562467052,
+            "instrument_count": 3,
+            "median_pair_count": 2277
+          }
+        },
+        "macro_change_directional_balance_20@1.0.0": {
+          "macro_change_acceleration@1.0.0": {
+            "median_within_instrument_spearman": 0.0063596392336660885,
+            "instrument_count": 3,
+            "median_pair_count": 719
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 3,
+            "median_pair_count": 719
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.16599112430197308,
+            "instrument_count": 3,
+            "median_pair_count": 719
+          },
+          "macro_native_change@1.0.0": {
+            "median_within_instrument_spearman": 0.20101276954715203,
+            "instrument_count": 3,
+            "median_pair_count": 719
+          }
+        },
+        "macro_change_volatility_20@1.0.0": {
+          "macro_change_acceleration@1.0.0": {
+            "median_within_instrument_spearman": 0.014257369543527085,
+            "instrument_count": 3,
+            "median_pair_count": 719
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.16599112430197308,
+            "instrument_count": 3,
+            "median_pair_count": 719
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 3,
+            "median_pair_count": 719
+          },
+          "macro_native_change@1.0.0": {
+            "median_within_instrument_spearman": 0.03422186977699396,
+            "instrument_count": 3,
+            "median_pair_count": 719
+          }
+        },
+        "macro_native_change@1.0.0": {
+          "macro_change_acceleration@1.0.0": {
+            "median_within_instrument_spearman": 0.6525001562467052,
+            "instrument_count": 3,
+            "median_pair_count": 2277
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.20101276954715205,
+            "instrument_count": 3,
+            "median_pair_count": 719
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.03422186977699396,
+            "instrument_count": 3,
+            "median_pair_count": 719
+          },
+          "macro_native_change@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 3,
+            "median_pair_count": 2388
+          }
+        }
+      },
+      "difference": {
+        "macro_change_acceleration@1.0.0": {
+          "macro_change_acceleration@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 3,
+            "median_pair_count": 2166
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.23057436385636945,
+            "instrument_count": 3,
+            "median_pair_count": 662
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.013452202737027932,
+            "instrument_count": 3,
+            "median_pair_count": 662
+          },
+          "macro_native_change@1.0.0": {
+            "median_within_instrument_spearman": 0.7978869361864364,
+            "instrument_count": 3,
+            "median_pair_count": 2166
+          }
+        },
+        "macro_change_directional_balance_20@1.0.0": {
+          "macro_change_acceleration@1.0.0": {
+            "median_within_instrument_spearman": 0.23057436385636942,
+            "instrument_count": 3,
+            "median_pair_count": 662
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.9999999999999999,
+            "instrument_count": 3,
+            "median_pair_count": 662
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.017225822330691115,
+            "instrument_count": 3,
+            "median_pair_count": 662
+          },
+          "macro_native_change@1.0.0": {
+            "median_within_instrument_spearman": 0.4175633505107256,
+            "instrument_count": 3,
+            "median_pair_count": 662
+          }
+        },
+        "macro_change_volatility_20@1.0.0": {
+          "macro_change_acceleration@1.0.0": {
+            "median_within_instrument_spearman": 0.013452202737027932,
+            "instrument_count": 3,
+            "median_pair_count": 662
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.017225822330691115,
+            "instrument_count": 3,
+            "median_pair_count": 662
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 3,
+            "median_pair_count": 662
+          },
+          "macro_native_change@1.0.0": {
+            "median_within_instrument_spearman": 0.032693315986355255,
+            "instrument_count": 3,
+            "median_pair_count": 662
+          }
+        },
+        "macro_native_change@1.0.0": {
+          "macro_change_acceleration@1.0.0": {
+            "median_within_instrument_spearman": 0.7978869361864364,
+            "instrument_count": 3,
+            "median_pair_count": 2166
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.4175633505107255,
+            "instrument_count": 3,
+            "median_pair_count": 662
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.032693315986355255,
+            "instrument_count": 3,
+            "median_pair_count": 662
+          },
+          "macro_native_change@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 3,
+            "median_pair_count": 2277
+          }
+        }
+      },
+      "relative_change": {
+        "macro_change_acceleration@1.0.0": {
+          "macro_change_acceleration@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 3,
+            "median_pair_count": 437
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.2792696844707748,
+            "instrument_count": 3,
+            "median_pair_count": 322
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.03390835170718959,
+            "instrument_count": 3,
+            "median_pair_count": 437
+          },
+          "macro_native_change@1.0.0": {
+            "median_within_instrument_spearman": 0.8204525454204796,
+            "instrument_count": 3,
+            "median_pair_count": 243
+          }
+        },
+        "macro_change_directional_balance_20@1.0.0": {
+          "macro_change_acceleration@1.0.0": {
+            "median_within_instrument_spearman": 0.2792696844707749,
+            "instrument_count": 3,
+            "median_pair_count": 322
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.9999999999999998,
+            "instrument_count": 3,
+            "median_pair_count": 594
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.029002612661332458,
+            "instrument_count": 3,
+            "median_pair_count": 594
+          },
+          "macro_native_change@1.0.0": {
+            "median_within_instrument_spearman": 0.480818461805563,
+            "instrument_count": 3,
+            "median_pair_count": 191
+          }
+        },
+        "macro_change_volatility_20@1.0.0": {
+          "macro_change_acceleration@1.0.0": {
+            "median_within_instrument_spearman": 0.03390835170718959,
+            "instrument_count": 3,
+            "median_pair_count": 437
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.029002612661332458,
+            "instrument_count": 3,
+            "median_pair_count": 594
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 3,
+            "median_pair_count": 662
+          },
+          "macro_native_change@1.0.0": {
+            "median_within_instrument_spearman": 0.0009851368044637137,
+            "instrument_count": 3,
+            "median_pair_count": 252
+          }
+        },
+        "macro_native_change@1.0.0": {
+          "macro_change_acceleration@1.0.0": {
+            "median_within_instrument_spearman": 0.8204525454204796,
+            "instrument_count": 3,
+            "median_pair_count": 243
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "median_within_instrument_spearman": 0.48081846180556304,
+            "instrument_count": 3,
+            "median_pair_count": 191
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "median_within_instrument_spearman": 0.0009851368044637135,
+            "instrument_count": 3,
+            "median_pair_count": 252
+          },
+          "macro_native_change@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 3,
+            "median_pair_count": 252
+          }
+        }
+      }
+    },
+    "cot_positioning": {
+      "level": {
+        "cot_net_position_change@1.0.0": {
+          "cot_net_position_change@1.0.0": {
+            "median_within_instrument_spearman": 0.9999999999999998,
+            "instrument_count": 1,
+            "median_pair_count": 521
+          },
+          "cot_net_position_share@1.0.0": {
+            "median_within_instrument_spearman": 0.1372046125423175,
+            "instrument_count": 1,
+            "median_pair_count": 521
+          },
+          "cot_noncommercial_spread_share@1.0.0": {
+            "median_within_instrument_spearman": -0.041660517440393736,
+            "instrument_count": 1,
+            "median_pair_count": 521
+          }
+        },
+        "cot_net_position_share@1.0.0": {
+          "cot_net_position_change@1.0.0": {
+            "median_within_instrument_spearman": 0.1372046125423175,
+            "instrument_count": 1,
+            "median_pair_count": 521
+          },
+          "cot_net_position_share@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 1,
+            "median_pair_count": 522
+          },
+          "cot_noncommercial_spread_share@1.0.0": {
+            "median_within_instrument_spearman": -0.4104662271243243,
+            "instrument_count": 1,
+            "median_pair_count": 522
+          }
+        },
+        "cot_noncommercial_spread_share@1.0.0": {
+          "cot_net_position_change@1.0.0": {
+            "median_within_instrument_spearman": -0.04166051744039374,
+            "instrument_count": 1,
+            "median_pair_count": 521
+          },
+          "cot_net_position_share@1.0.0": {
+            "median_within_instrument_spearman": -0.4104662271243243,
+            "instrument_count": 1,
+            "median_pair_count": 522
+          },
+          "cot_noncommercial_spread_share@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 1,
+            "median_pair_count": 522
+          }
+        }
+      },
+      "difference": {
+        "cot_net_position_change@1.0.0": {
+          "cot_net_position_change@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 1,
+            "median_pair_count": 520
+          },
+          "cot_net_position_share@1.0.0": {
+            "median_within_instrument_spearman": 0.5383558005610362,
+            "instrument_count": 1,
+            "median_pair_count": 520
+          },
+          "cot_noncommercial_spread_share@1.0.0": {
+            "median_within_instrument_spearman": -0.09248717856152594,
+            "instrument_count": 1,
+            "median_pair_count": 520
+          }
+        },
+        "cot_net_position_share@1.0.0": {
+          "cot_net_position_change@1.0.0": {
+            "median_within_instrument_spearman": 0.538355800561036,
+            "instrument_count": 1,
+            "median_pair_count": 520
+          },
+          "cot_net_position_share@1.0.0": {
+            "median_within_instrument_spearman": 0.9999999999999998,
+            "instrument_count": 1,
+            "median_pair_count": 521
+          },
+          "cot_noncommercial_spread_share@1.0.0": {
+            "median_within_instrument_spearman": -0.3652435040415714,
+            "instrument_count": 1,
+            "median_pair_count": 521
+          }
+        },
+        "cot_noncommercial_spread_share@1.0.0": {
+          "cot_net_position_change@1.0.0": {
+            "median_within_instrument_spearman": -0.09248717856152594,
+            "instrument_count": 1,
+            "median_pair_count": 520
+          },
+          "cot_net_position_share@1.0.0": {
+            "median_within_instrument_spearman": -0.3652435040415714,
+            "instrument_count": 1,
+            "median_pair_count": 521
+          },
+          "cot_noncommercial_spread_share@1.0.0": {
+            "median_within_instrument_spearman": 0.9999999999999998,
+            "instrument_count": 1,
+            "median_pair_count": 521
+          }
+        }
+      },
+      "relative_change": {
+        "cot_net_position_change@1.0.0": {
+          "cot_net_position_change@1.0.0": {
+            "median_within_instrument_spearman": 1.0,
+            "instrument_count": 1,
+            "median_pair_count": 519
+          },
+          "cot_net_position_share@1.0.0": {
+            "median_within_instrument_spearman": 0.6075232063671371,
+            "instrument_count": 1,
+            "median_pair_count": 519
+          },
+          "cot_noncommercial_spread_share@1.0.0": {
+            "median_within_instrument_spearman": -0.11281444691849318,
+            "instrument_count": 1,
+            "median_pair_count": 519
+          }
+        },
+        "cot_net_position_share@1.0.0": {
+          "cot_net_position_change@1.0.0": {
+            "median_within_instrument_spearman": 0.6075232063671371,
+            "instrument_count": 1,
+            "median_pair_count": 519
+          },
+          "cot_net_position_share@1.0.0": {
+            "median_within_instrument_spearman": 0.9999999999999998,
+            "instrument_count": 1,
+            "median_pair_count": 521
+          },
+          "cot_noncommercial_spread_share@1.0.0": {
+            "median_within_instrument_spearman": -0.3203553324474629,
+            "instrument_count": 1,
+            "median_pair_count": 521
+          }
+        },
+        "cot_noncommercial_spread_share@1.0.0": {
+          "cot_net_position_change@1.0.0": {
+            "median_within_instrument_spearman": -0.11281444691849318,
+            "instrument_count": 1,
+            "median_pair_count": 519
+          },
+          "cot_net_position_share@1.0.0": {
+            "median_within_instrument_spearman": -0.3203553324474629,
+            "instrument_count": 1,
+            "median_pair_count": 521
+          },
+          "cot_noncommercial_spread_share@1.0.0": {
+            "median_within_instrument_spearman": 0.9999999999999998,
+            "instrument_count": 1,
+            "median_pair_count": 521
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Observed rows are HISTORICAL_DESCRIPTIVE_ONLY; no historical first-availability/PIT inference.",
+    "Feature transformations are descriptive representations, not predictive features or stochastic innovations.",
+    "Lag pair counts do not imply independent information; no confidence intervals are estimated here.",
+    "Chronological halves are sensitivity summaries, not significance tests.",
+    "Relative changes can be unstable near zero; threshold is deterministic and reported per series-feature."
+  ],
+  "analysis_script_sha256": "d200f6ee9c6ff9ffa81df55f8a7e7e5b02045a9ec13e3975e3dae8fad2c528e2"
+}

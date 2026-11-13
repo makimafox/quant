@@ -1,0 +1,148 @@
+{
+  "phase": 82,
+  "reviewer_role": "Independent statistical reviewer (Agent E)",
+  "scope": "Read-only audit of frozen protocol, gate evidence, feature candidate outputs, model configuration/guarded execution, and software target helper. No empirical targets/models were computed by reviewer.",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "checks": {
+    "eligibility_and_authorization": {
+      "status": "PASS",
+      "finding": "Phase 82 gate calls the existing operation-scoped eligibility interface and reports public.market_prices as INELIGIBLE. G3 PIT, G4b operation authorization, G5 target permission and G7 model execution remain UNKNOWN; G6 previously exposed evaluation interval is FAIL. Gate code reports no observations, target, model fit, or score."
+    },
+    "snapshot_lineage": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "Market and COT/cross-asset candidate outputs identify snapshot 787:787: and source fingerprints agree with Phase 80. Macro candidate work explicitly uses frozen feature matrix snapshot 783:783:; protocol forbids mixing snapshots and no integrated matrix was built. Candidate artifacts remain separate. No raw source rows were exported according to workstream manifests."
+    },
+    "feature_formula_and_history": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "Static review found market trailing-return/range transforms use current/prior rows only and required-history lengths are stated. COT share/change and relative momentum formulas use adjacent/native/common-date observations as declared. Macro rolling transforms state per-series windows, prior-only scale where relevant, and sparse-support counts. Candidate artifact hashes independently matched manifests."
+    },
+    "leakage_and_cutoff": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "Protocol requires completed-bar cutoff and states observation dates are not availability clocks; COT and macro are barred from predictive integration pending publication/release timing. Cross-asset availability is also unverified. No mixed-frequency or COT-market integration was run. No PIT-valid claim is supported."
+    },
+    "target_and_reconstruction": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "Pure helper implements ln(C[t+h]/C[t]) and C[t]*exp(predicted return), validates finite positive closes, supported horizons and required history, and defaults to a synthetic-only classification that rejects a non-synthetic classification label. The classification is caller-supplied and can be spoofed; it is an accidental-use guard, not authenticated provenance or an operation authorization gate. Empirical use must remain gated before data loading."
+    },
+    "model_fairness_and_execution": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "Five model families are fixed with stated configurations; training-only imputation/scaling and identical-origin/fold fairness are specified. Boosted-tree selection is now concretely frozen to installed LightGBM LGBMRegressor 4.7.0 with conservative parameters. Runtime import verified LightGBM 4.7.0 and XGBoost 3.3.0; XGBoost distribution metadata is absent, so it is not selected. No package was installed. The guarded entrypoint records no observations loaded, target built, fit, or score. Existing price-task adapter gaps are disclosed; no leaderboard or synthetic model score is claimed."
+    },
+    "reproducibility_and_hashes": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "Market, macro, and COT/cross-asset artifact hashes independently matched declared output hashes; input snapshot fingerprints match source manifests. Reviewed artifact hashes are recorded below. Reviewer did not replay candidate builders; their own manifests report reproducible builder executions."
+    },
+    "software_verification": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "The recorded focused software run reports 102 passed, 0 failed. Coverage uses synthetic target fixtures and existing feature, alignment, chronological split/purge, train-only preprocessing, metric, and ablation-integrity tests. Guarded empirical entrypoint is recorded as blocked before data access. This demonstrates software contracts only, not forecasting performance."
+    },
+    "multiple_testing_and_claims": {
+      "status": "PASS",
+      "finding": "Feature iteration is bounded at three hypotheses per family worker; market redundancy screening is descriptive and explicitly not predictive. No causal effect, model ranking, or winner is asserted. Final-holdout tuning is prohibited."
+    },
+    "director_deliverables": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "Warehouse inventory accounts for all five Phase 80 public relations, all five have explicit dispositions, and snapshot 787:787: plus its source manifest are recorded. Feature candidate registry contains 13 descriptive candidates across market, macro, COT and cross-asset families. The integrated matrix manifest correctly records Barrier 2 as fail-closed and preserves the distinct macro matrix snapshot 783:783:. Leaderboard, walk-forward and feature-ablation outputs state no empirical results and contain null results/winners."
+    },
+    "iteration_and_decisions": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "Feature decisions retain, defer or separate candidates without presenting predictive rankings. After director update, the iteration ledger records one completed bounded iteration, independent audit PASS_WITH_LIMITATIONS, and 102 passed/0 failed focused software tests. Further iterations stop at the unresolved eligibility gates."
+    },
+    "scientific_figure_and_report": {
+      "status": "PASS",
+      "finding": "The descriptive-only figure manifest binds its source diagnostics hash and one output basename across PNG/SVG/PDF. Source hash, output hashes, byte counts and 300-DPI PNG metadata verified. The report correctly states no empirical winner, separates 783:783: from 787:787:, and summarizes the blocked evaluation and limitations."
+    },
+    "reproducibility_manifest": {
+      "status": "PASS",
+      "finding": "After LightGBM configuration/protocol/report updates, independent verification of the 47 SHA-256/byte-count entries in reproducibility_manifest.json returned 47 PASS and zero mismatches. Manifest excludes self-reference and the director/worker audits to avoid cycles; reviewed director artifacts are hash-bound in this review."
+    }
+  },
+  "findings": [
+    {
+      "id": "AUD-82-02",
+      "severity": "LIMITATION",
+      "artifact": "research/quant/phase82/agents/models/model_configuration.json",
+      "finding": "No empirical performance or forecast-stability conclusions can be audited because eligibility blocks all fitting and scoring; exact price-task adapters remain unimplemented until eligibility passes.",
+      "required_action": "Retain the no-winner status; after new verified authorization/PIT/exposure evidence, implement and independently verify price-target adapters and frozen walk-forward protocol before running."
+    },
+    {
+      "id": "AUD-82-01",
+      "severity": "LIMITATION",
+      "artifact": "research/quant/phase82/price_targets.py",
+      "finding": "The synthetic-only classification argument is caller-controlled and can be spoofed; the helper cannot independently establish that closes are synthetic or enforce warehouse operation eligibility.",
+      "required_action": "Keep the empirical gate before any observation load, and do not treat the classification label as authorization or provenance evidence."
+    },
+    {
+      "id": "AUD-82-03",
+      "severity": "LIMITATION",
+      "artifact": "research/quant/phase82/model_leaderboard.json",
+      "finding": "All empirical model metrics, feature contributions, price baselines, uncertainty estimates, and chronological performance stability remain unavailable because operation eligibility fails closed.",
+      "required_action": "Report no winner for each horizon; resume only after all required operation-specific gates pass."
+    },
+    {
+      "id": "AUD-82-04",
+      "severity": "LIMITATION",
+      "artifact": "research/quant/phase82/feature_candidate_registry.json",
+      "finding": "Macro candidate outputs use snapshot 783:783: while the warehouse inventory and market/COT outputs use 787:787:.",
+      "required_action": "Keep these candidates unmerged until snapshot identity, lineage, and timing are independently reconciled under a new authorized protocol."
+    }
+  ],
+  "acceptance": {
+    "empirical_winner": null,
+    "feature_set_winner": null,
+    "baseline_comparison": "NOT_AVAILABLE_NO_EMPIRICAL_RUN",
+    "statistical_uncertainty": "NOT_AVAILABLE_NO_EMPIRICAL_RUN",
+    "chronological_stability": "NOT_AVAILABLE_NO_EMPIRICAL_RUN",
+    "conclusion": "Director artifacts consistently document one bounded descriptive candidate iteration and a fail-closed lack of empirical price forecasting eligibility. No empirical model winner is supported.",
+    "warehouse_relations_dispositioned": 5,
+    "feature_candidates_registered": 13,
+    "integrated_predictive_matrix": null,
+    "descriptive_figure_exports_verified": [
+      "png",
+      "svg",
+      "pdf"
+    ],
+    "software_tests_reported": "102 passed, 0 failed"
+  },
+  "evidence_sha256": {
+    "research/quant/phase82/research_protocol.json": "b19070560a016d5af9a19aed05ee6461e07f1e6ec8f4053f8edce4411ef22c4a",
+    "research/quant/phase82/eligibility_result.json": "255685e14b270bcbb306741383e6754cb760d0f1182e089018ac487678f85d4f",
+    "research/quant/phase82/agents/market/hypotheses.json": "838fea689676224f6accee3f6cfe2a42061cc3b7f0df207cb3505c99472ef1cf",
+    "research/quant/phase82/agents/market/candidate_diagnostics.json": "c39c4576eedf4c6420cc37ce3357b7045fe23752141d03eab1cee4acc8b3f8aa",
+    "research/quant/phase82/agents/market/reproducibility_manifest.json": "abf00cc0f87356d47f6248dabea12d619e235975a19c30b4f6e9e459779b00bf",
+    "research/quant/phase82/agents/macro/hypotheses.json": "810b8d69916d6182be0698b987224be57ad9aff75bac740f03c95d03e42dbd3b",
+    "research/quant/phase82/agents/macro/manifest.json": "f9a7109afa7505debb06f451c3d8d3edfe2ce39616533022bfa5f4d32123b989",
+    "research/quant/phase82/agents/cot_cross_asset/candidate_manifest.json": "b38c1a1f7af632823ae881288d5b22c487a43d2c85857d017ba122f24ebed1c3",
+    "research/quant/phase82/agents/models/model_configuration.json": "299d047721a15bd5ccc637490230a1f98ce6818a568a83c9d8752652b4a31b30",
+    "research/quant/phase82/agents/models/run_guarded.py": "fc789c3e6ae9a09b1e6a6a7c98865fa5114ff6eaf0a4d781cf34a2528d3a8d85",
+    "research/quant/phase82/agents/models/run_guarded_output.json": "6b084489e3e39f45aca442a75fa7992547b248bcb81c57ea21c7cca26c3f19b0",
+    "research/quant/phase82/agents/models/verification_manifest.json": "aaadc03ce40bc249063f2ab38e5c8b43d60ded751164639db7586bebdba9a9ab",
+    "research/quant/phase82/price_targets.py": "58516d314fd458f957a834e8d598e37e3ddbc28dc5aa3a25cb83b0f5e50705bf",
+    "tests/eda/test_phase82_price_targets.py": "7464094e8294cc190966ac5f760c110b4b8a7beea98f161edde548ee98acbd15",
+    "research/quant/phase78/dataset_eligibility.json": "82fa6c015bfca73c033b33ec188a0be55c41616a93671001b80d9a7fe8955d8f",
+    "research/quant/phase79/execution_results.json": "5a9be652173a09dbf7826072039497f1e0d53b4814670608bb8abdbec061cf0c",
+    "research/quant/phase80/snapshot_manifest.json": "08633b5b72e45b9c342e86a05f1e9ab455b0e93f893fb79dfaffa9d8a79210df",
+    "research/eligibility/phase73/pit_evidence.json": "a94588e094acb6edd9b1f9826447752d51b71c07c3b8d540682080c4222290c3",
+    "research/features/data_use_authorization.json": "25b445a9bdfc6057c6aeb0fa009bf0f0b5dc8f8a428aabf53c1459c46bc2b96e",
+    "research/methodology/phase74/operation_eligibility.json": "59811f0f7cd9b2f7e92f153d17870d677a37ad8a17df5005e17d11299bb6345d",
+    "research/quant/phase82/warehouse_inventory.json": "de8598c36c529a3618d872ed491bc79882a530a3307791013a71af9383dcc9e9",
+    "research/quant/phase82/feature_candidate_registry.json": "f65b6661df53c939f84c641e352c09bd9b37b8c8c705dd0007b13057e6e702b5",
+    "research/quant/phase82/integrated_feature_matrix_manifest.json": "0e7871924d463ecaed6bd317a5b53d9d276476e16a570c3e9c3a48a13d636362",
+    "research/quant/phase82/model_leaderboard.json": "fa2c83215404253b3efb63e9a367ff4465be404b8a295802d9795920fd2adebb",
+    "research/quant/phase82/feature_ablation.json": "2b68c1880024df3b071dcee347745f6431c3679ee8e01bff328cb5a06e5c84b7",
+    "research/quant/phase82/walk_forward_results.json": "fa2c83215404253b3efb63e9a367ff4465be404b8a295802d9795920fd2adebb",
+    "research/quant/phase82/research_iteration_ledger.json": "30b4d765f25ae7816b95d72342163f778531e6ded88970cb432ed7236fe98891",
+    "research/quant/phase82/feature_decisions.json": "af3ca97fc1e7d65f64d98381a95a8f2f399e921706054ac0f009b43bdfebfd78",
+    "research/quant/phase82/software_verification.json": "f3a6bc8270a97f899d973077059adc6a9a951e21f687ce7750e38b857b5bde17",
+    "research/quant/phase82/reproducibility_manifest.json": "eb448f0aab050aaa88767fd7e7197b8a40608ead5dd1b4eda7d8b9d58d49cebc",
+    "docs/CODEX_QUANT_PHASE82_PARALLEL_GOLD_RESEARCH.md": "30595716ba9f72262b72e5ae8a4e496057286dc537b841667277138120f4e7bc",
+    "reports/figures/phase82/figure_manifest.json": "9d28655f03e3e75ab624bdd1a6eb21b20a28cbb2bc592665b2ad6b39f3e927d8",
+    "research/quant/phase82/agents/market/market_candidate_matrix.csv": "af840bcf67c264c64c72b96a0942466a7575f18f8090c27f2981edd63d6fba7f",
+    "research/quant/phase82/agents/macro/macro_candidate_features_snapshot_783.csv": "4818f22ec2e9c67d5e34e80939292353d109a8f70a0b218c547b402493728de6",
+    "research/quant/phase82/agents/cot_cross_asset/cot_candidates.csv": "31c56d21964401bb89e3dfc33216ebfce0c031883a8651ad10fec70bbfdc2e36",
+    "research/quant/phase82/agents/cot_cross_asset/cross_asset_candidates.csv": "96f3303d580ea966e91d92ae60b7b9072af1bf7942896d313bd4c65cdded3d93",
+    "reports/figures/phase82/2026-11-13_phase82_market_candidate_quality_and_redundancy.png": "aec0ecbc0249f9d461e9cb4310a207b591ad1ca27dbd2cc21a4b9475a17e1671",
+    "reports/figures/phase82/2026-11-13_phase82_market_candidate_quality_and_redundancy.svg": "d2fcdbb971e3b131896f8e950d89a3dc237e3aad985c71d35b192f202cc41cc3",
+    "reports/figures/phase82/2026-11-13_phase82_market_candidate_quality_and_redundancy.pdf": "8e7d9f5d5595ab792f92aff988c61c6290fe7feea0173920a52194963ed9fc2e"
+  }
+}

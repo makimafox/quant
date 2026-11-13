@@ -1,0 +1,855 @@
+{
+  "schema_version": 1,
+  "phase": 75,
+  "generated_at_utc": "2026-11-13T07:14:32.892417+00:00",
+  "figures": [
+    {
+      "figure_id": "feature_temporal_dependence",
+      "generated_at_utc": "2026-11-13T07:01:42.608318+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json"
+      ],
+      "source_sha256": {
+        "market_prices": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "macro_indicators": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "cot_positioning": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "feature_registry.json": "4fb69d114ccdceea5fb8b92f5a4526ec40e444d3eaa8df921cdbc3a14ac04076"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_temporal_dependence.png",
+          "sha256": "44193e2e3205018995b6ae5b8c5014096e8af700ab1e13537ca9bd4141a97d30"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_temporal_dependence.svg",
+          "sha256": "483e8d896a4d423ba1a2525465453c2311b68f43aad3cda032797139eda22076"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_temporal_dependence.pdf",
+          "sha256": "17f02d29d0a08ea1117fa60acfe00239c87ee863eb08a4afb111855a0b92fce6"
+        }
+      ],
+      "dataset_instrument": "Market, macro, and COT features; within-instrument only",
+      "analysis_method": "Pearson autocorrelation of each feature in timestamp order at lags 1, 5, 20 stored rows; cells show median across instruments; no cross-source joins.",
+      "configuration": {
+        "lags": [
+          1,
+          5,
+          20
+        ],
+        "aggregation": "median across instrument series",
+        "sorting": "observation_timestamp ascending",
+        "missing": "drop missing feature values before ACF"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_prices": {
+          "rows": 12706,
+          "instruments": 5
+        },
+        "macro_indicators": {
+          "rows": 6380,
+          "instruments": 3
+        },
+        "cot_positioning": {
+          "rows": 522,
+          "instruments": 1
+        }
+      },
+      "code_revision": {
+        "path": "research/quant/phase75/generate_figures.py",
+        "sha256": "b2c6e5b2395635d660890c137e514ac09dd9caa2b06fe031b8f68f6ed8c6980c"
+      },
+      "interpretation": "Temporal dependence differs across feature families and lag lengths; this figure is descriptive and does not establish predictive value or availability at the historical timestamp.",
+      "limitations": "Dropping missing feature observations can make retained rows non-adjacent in the source sequence. Instrument-level ACFs are summarized by median; unequal histories are not weighted. Historical PIT and provider terms remain unverified. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning.",
+      "superseded_by": "feature_temporal_dependence_v5"
+    },
+    {
+      "figure_id": "conditional_distributions",
+      "generated_at_utc": "2026-11-13T07:01:43.273947+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json"
+      ],
+      "source_sha256": {
+        "market_prices": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "macro_indicators": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "cot_positioning": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "feature_registry.json": "4fb69d114ccdceea5fb8b92f5a4526ec40e444d3eaa8df921cdbc3a14ac04076"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_conditional_distributions.png",
+          "sha256": "c55bdd9a051769622876e36d0ff1d92ceb4b4d9e4cfe592f927470d21b0731b8"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_conditional_distributions.svg",
+          "sha256": "2e18817d14c2a730ba357d5843445b317a74ea80779c8fa4a9e2ce317dc4d7b7"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_conditional_distributions.pdf",
+          "sha256": "d6c1dea84425e874ee58f38cc3165c78724781376e7ef8dc1075bcb02bb6f09a"
+        }
+      ],
+      "dataset_instrument": "Market, macro, and COT features; each condition is within its own source matrix",
+      "analysis_method": "For each source, split a feature by empirical tertiles of a second feature and compare conditional density of the first; no joins.",
+      "configuration": {
+        "market": {
+          "condition": "realized_volatility_20@1.0.0",
+          "value": "close_location_value@1.0.0"
+        },
+        "macro": {
+          "condition": "macro_change_volatility_20@1.0.0",
+          "value": "macro_change_directional_balance_20@1.0.0"
+        },
+        "cot": {
+          "condition": "cot_net_position_change@1.0.0",
+          "value": "cot_net_position_share@1.0.0"
+        },
+        "groups": "source-pooled empirical tertiles; missing paired values excluded",
+        "histogram_bins": 24
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_prices": 12606,
+        "macro_indicators": 4438,
+        "cot_positioning": 521
+      },
+      "code_revision": {
+        "path": "research/quant/phase75/generate_figures.py",
+        "sha256": "b2c6e5b2395635d660890c137e514ac09dd9caa2b06fe031b8f68f6ed8c6980c"
+      },
+      "interpretation": "The distributions describe observed within-source feature co-movement across low, middle, and high values of a second feature.",
+      "limitations": "Unadjusted descriptive conditioning; values are pooled across instruments within source. COT uses report-date rows and macro uses observation dates without release clocks. No causal, predictive, or PIT interpretation. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning.",
+      "superseded_by": "conditional_distributions_v5"
+    },
+    {
+      "figure_id": "feature_temporal_dependence_v2",
+      "generated_at_utc": "2026-11-13T07:03:22.783492+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json"
+      ],
+      "source_sha256": {
+        "market_prices": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "macro_indicators": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "cot_positioning": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "feature_registry.json": "4fb69d114ccdceea5fb8b92f5a4526ec40e444d3eaa8df921cdbc3a14ac04076"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_temporal_dependence_v2.png",
+          "sha256": "cb54f9e0398e67274694edd6124b9c371464cdd4fdc1641475c3fffff4ed6eca"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_temporal_dependence_v2.svg",
+          "sha256": "ded135cc23f68144fd29536334313839f66bbc5faa51b01cd8a0caaa16aaaccd"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_temporal_dependence_v2.pdf",
+          "sha256": "76de2d1a5da9dbfcf76830355a6e78d9bdf7f9c3f340a51b856ccc6111fc20a8"
+        }
+      ],
+      "dataset_instrument": "Market, macro, and COT features; within-instrument only",
+      "analysis_method": "Pearson autocorrelation of each feature in timestamp order at lags 1, 5, 20 stored rows; cells show median across instruments; no cross-source joins.",
+      "configuration": {
+        "lags": [
+          1,
+          5,
+          20
+        ],
+        "aggregation": "median across instrument series",
+        "sorting": "observation_timestamp ascending",
+        "missing": "preserve source-row positions; pairwise finite observations only; never bridge missing rows"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_prices": {
+          "rows": 12706,
+          "instruments": 5
+        },
+        "macro_indicators": {
+          "rows": 6380,
+          "instruments": 3
+        },
+        "cot_positioning": {
+          "rows": 522,
+          "instruments": 1
+        }
+      },
+      "code_revision": {
+        "path": "research/quant/phase75/generate_figures.py",
+        "sha256": "c54773a809def28470e5f1f00cd267aeae25dbcf310d77870e308c15fbee31f2"
+      },
+      "interpretation": "Temporal dependence differs across feature families and lag lengths; this figure is descriptive and does not establish predictive value or availability at the historical timestamp.",
+      "limitations": "Instrument-level ACFs are summarized by median; unequal histories are not weighted. Historical PIT and provider terms remain unverified. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning.",
+      "superseded_by": "feature_temporal_dependence_v5"
+    },
+    {
+      "figure_id": "conditional_distributions_v2",
+      "generated_at_utc": "2026-11-13T07:03:23.191832+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json"
+      ],
+      "source_sha256": {
+        "market_prices": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "macro_indicators": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "cot_positioning": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "feature_registry.json": "4fb69d114ccdceea5fb8b92f5a4526ec40e444d3eaa8df921cdbc3a14ac04076"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_conditional_distributions_v2.png",
+          "sha256": "99a40e5d4627abecd8eb00f84b88fb0d6a44ec0df008dfe472af4e740f7c6f1e"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_conditional_distributions_v2.svg",
+          "sha256": "ca0acbaa249c88791a3e2be4fee2b06e75d3dfc6d1dda739315133d6ef799c1f"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_conditional_distributions_v2.pdf",
+          "sha256": "42452a24c126bf59c7a4ec11376cb02329bd6ea065ad4e4cdd8df2b9c17d94c1"
+        }
+      ],
+      "dataset_instrument": "Market, macro, and COT features; each condition is within its own source matrix",
+      "analysis_method": "For each source, split a feature by empirical tertiles of a second feature and compare conditional density of the first; no joins.",
+      "configuration": {
+        "market": {
+          "condition": "realized_volatility_20@1.0.0",
+          "value": "close_location_value@1.0.0"
+        },
+        "macro": {
+          "condition": "macro_change_volatility_20@1.0.0",
+          "value": "macro_change_directional_balance_20@1.0.0"
+        },
+        "cot": {
+          "condition": "cot_net_position_change@1.0.0",
+          "value": "cot_net_position_share@1.0.0"
+        },
+        "groups": "market and COT source-pooled empirical tertiles; macro zero/nonzero-median groups calculated separately within each series before combining; missing paired values excluded",
+        "histogram_bins": 24
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_prices": 12606,
+        "macro_indicators": 4438,
+        "cot_positioning": 521
+      },
+      "code_revision": {
+        "path": "research/quant/phase75/generate_figures.py",
+        "sha256": "c54773a809def28470e5f1f00cd267aeae25dbcf310d77870e308c15fbee31f2"
+      },
+      "interpretation": "The distributions describe observed within-source feature co-movement across activity groups. Macro conditioning categories are calculated separately within each native series and retain the directional-balance scale.",
+      "limitations": "Unadjusted descriptive conditioning; market/COT values are pooled across instruments within source; macro groups are formed per series before combining.  COT uses report-date rows and macro uses observation dates without release clocks. No causal, predictive, or PIT interpretation. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning.",
+      "superseded_by": "conditional_distributions_v5"
+    },
+    {
+      "figure_id": "feature_temporal_dependence_v3",
+      "generated_at_utc": "2026-11-13T07:08:30.913738+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json"
+      ],
+      "source_sha256": {
+        "market_prices": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "macro_indicators": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "cot_positioning": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "feature_registry.json": "4fb69d114ccdceea5fb8b92f5a4526ec40e444d3eaa8df921cdbc3a14ac04076"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_temporal_dependence_v3.png",
+          "sha256": "cb54f9e0398e67274694edd6124b9c371464cdd4fdc1641475c3fffff4ed6eca"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_temporal_dependence_v3.svg",
+          "sha256": "b0abc456dfe066abeaf18bb77fec8af780362e87fc45ca57155d0c5a7ca6848e"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_temporal_dependence_v3.pdf",
+          "sha256": "b3765902dbb3580b039695e80f78745cae245dac3c0db3580d7337ceab41a1b8"
+        }
+      ],
+      "dataset_instrument": "Market, macro, and COT features; within-instrument only",
+      "analysis_method": "Pearson autocorrelation of each feature in timestamp order at lags 1, 5, 20 stored rows; cells show median across instruments; no cross-source joins.",
+      "configuration": {
+        "lags": [
+          1,
+          5,
+          20
+        ],
+        "aggregation": "median across instrument series",
+        "sorting": "observation_timestamp ascending",
+        "missing": "preserve source-row positions; pairwise finite observations only; never bridge missing rows"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_prices": {
+          "rows": 12706,
+          "instruments": 5
+        },
+        "macro_indicators": {
+          "rows": 6380,
+          "instruments": 3
+        },
+        "cot_positioning": {
+          "rows": 522,
+          "instruments": 1
+        }
+      },
+      "code_revision": {
+        "path": "research/quant/phase75/generate_figures.py",
+        "sha256": "d35df0283a3c22c633e29571efa22aa2472d6e414672c3f1951eb3acd8fb6c35"
+      },
+      "interpretation": "Temporal dependence differs across feature families and lag lengths; this figure is descriptive and does not establish predictive value or availability at the historical timestamp.",
+      "limitations": "Instrument-level ACFs are summarized by median; unequal histories are not weighted. Historical PIT and provider terms remain unverified. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning.",
+      "superseded_by": "feature_temporal_dependence_v5"
+    },
+    {
+      "figure_id": "conditional_distributions_v3",
+      "generated_at_utc": "2026-11-13T07:08:31.373803+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json"
+      ],
+      "source_sha256": {
+        "market_prices": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "macro_indicators": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "cot_positioning": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "feature_registry.json": "4fb69d114ccdceea5fb8b92f5a4526ec40e444d3eaa8df921cdbc3a14ac04076"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_conditional_distributions_v3.png",
+          "sha256": "37a35054f04eeb57992261b743028675d3114abdb19bfb8342983975fdd1e40c"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_conditional_distributions_v3.svg",
+          "sha256": "f32d7bbe12b15c4479f08bed815590c1dfeff938971a5a74751c1dc954485bed"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_conditional_distributions_v3.pdf",
+          "sha256": "362cb5b156e7df10216934134d22ad40245a1b56e01d839fb8093f739d901c70"
+        }
+      ],
+      "dataset_instrument": "Market instruments, macro series, and GOLD COT; groups formed within instrument/series, then equally weighted",
+      "analysis_method": "Condition each outcome feature on within-instrument or within-series activity groups; each contributing instrument/series receives equal total density weight within a condition. No cross-source joins.",
+      "configuration": {
+        "market": {
+          "condition": "realized_volatility_20@1.0.0",
+          "value": "close_location_value@1.0.0",
+          "binning": "within instrument empirical tertiles"
+        },
+        "macro": {
+          "condition": "macro_change_volatility_20@1.0.0",
+          "value": "macro_change_directional_balance_20@1.0.0",
+          "binning": "within-series zero vs lower/higher nonzero split at median"
+        },
+        "cot": {
+          "condition": "cot_net_position_change@1.0.0",
+          "value": "cot_net_position_share@1.0.0",
+          "binning": "within GOLD empirical tertiles"
+        },
+        "missing": "paired finite observations only",
+        "histogram_bins": 24,
+        "density_weighting": "equal total weight per contributing instrument/series"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_prices": 12606,
+        "macro_indicators": 4438,
+        "cot_positioning": 521
+      },
+      "code_revision": {
+        "path": "research/quant/phase75/generate_figures.py",
+        "sha256": "d35df0283a3c22c633e29571efa22aa2472d6e414672c3f1951eb3acd8fb6c35"
+      },
+      "interpretation": "Descriptive conditional distributions after within-instrument/series grouping. Medians summarize group medians; curves assign equal total weight to each contributing instrument/series.",
+      "limitations": "Unadjusted descriptive conditioning; small macro CPI sample and differing native frequencies remain. COT report_date and macro observation dates are not publication clocks. No causal, predictive, or PIT interpretation. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning.",
+      "superseded_by": "conditional_distributions_v5"
+    },
+    {
+      "figure_id": "feature_temporal_dependence_v4",
+      "generated_at_utc": "2026-11-13T07:09:31.415409+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json"
+      ],
+      "source_sha256": {
+        "market_prices": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "macro_indicators": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "cot_positioning": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "feature_registry.json": "4fb69d114ccdceea5fb8b92f5a4526ec40e444d3eaa8df921cdbc3a14ac04076"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_temporal_dependence_v4.png",
+          "sha256": "cb54f9e0398e67274694edd6124b9c371464cdd4fdc1641475c3fffff4ed6eca"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_temporal_dependence_v4.svg",
+          "sha256": "ed92b007390efba08a9829518414053f745dd3d258eee6e0ad89e7124bc3da72"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_temporal_dependence_v4.pdf",
+          "sha256": "83d4227f767b5409f817c555a9c3d898b4df1f27224fe1c3f481af7eefff1f8b"
+        }
+      ],
+      "dataset_instrument": "Market, macro, and COT features; within-instrument only",
+      "analysis_method": "Pearson autocorrelation of each feature in timestamp order at lags 1, 5, 20 stored rows; cells show median across instruments; no cross-source joins.",
+      "configuration": {
+        "lags": [
+          1,
+          5,
+          20
+        ],
+        "aggregation": "median across instrument series",
+        "sorting": "observation_timestamp ascending",
+        "missing": "preserve source-row positions; pairwise finite observations only; never bridge missing rows"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_prices": {
+          "rows": 12706,
+          "instruments": 5
+        },
+        "macro_indicators": {
+          "rows": 6380,
+          "instruments": 3
+        },
+        "cot_positioning": {
+          "rows": 522,
+          "instruments": 1
+        }
+      },
+      "code_revision": {
+        "path": "research/quant/phase75/generate_figures.py",
+        "sha256": "e0460cd84b281d0a1a1247a70c7b923e6166a1d6b61a34584d719c04c305918c"
+      },
+      "interpretation": "Temporal dependence differs across feature families and lag lengths; this figure is descriptive and does not establish predictive value or availability at the historical timestamp.",
+      "limitations": "Instrument-level ACFs are summarized by median; unequal histories are not weighted. Historical PIT and provider terms remain unverified. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning.",
+      "superseded_by": "feature_temporal_dependence_v5"
+    },
+    {
+      "figure_id": "conditional_distributions_v4",
+      "generated_at_utc": "2026-11-13T07:09:32.180158+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json"
+      ],
+      "source_sha256": {
+        "market_prices": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "macro_indicators": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "cot_positioning": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "feature_registry.json": "4fb69d114ccdceea5fb8b92f5a4526ec40e444d3eaa8df921cdbc3a14ac04076"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_conditional_distributions_v4.png",
+          "sha256": "46d1c89eac38fbeff7e89e22a343baf224727766e0dea2a1aab782a22121eba7"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_conditional_distributions_v4.svg",
+          "sha256": "87001b0af4abd97140cb1ff45fe8d062dbb8db2492d2cc90d27a733e1883337b"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_conditional_distributions_v4.pdf",
+          "sha256": "852321bd33f230a52145e630e048538a0ee670c2bf2017f845a0599729a4d04e"
+        }
+      ],
+      "dataset_instrument": "Market instruments, separate CPIAUCSL/DFF/DFII10 panels, and GOLD COT; groups formed within instrument/series",
+      "analysis_method": "Condition each outcome feature on within-instrument or within-series activity groups; each contributing instrument/series receives equal total density weight within a condition. No cross-source joins.",
+      "configuration": {
+        "market": {
+          "condition": "realized_volatility_20@1.0.0",
+          "value": "close_location_value@1.0.0",
+          "binning": "within instrument empirical tertiles"
+        },
+        "macro": {
+          "condition": "macro_change_volatility_20@1.0.0",
+          "value": "macro_change_directional_balance_20@1.0.0",
+          "binning": "within-series zero vs lower/higher nonzero split at median"
+        },
+        "cot": {
+          "condition": "cot_net_position_change@1.0.0",
+          "value": "cot_net_position_share@1.0.0",
+          "binning": "within GOLD empirical tertiles"
+        },
+        "missing": "paired finite observations only",
+        "histogram_bins": 24,
+        "density_weighting": "equal total weight per contributing instrument/series"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_prices": 12606,
+        "macro_indicators": 719,
+        "cot_positioning": 521
+      },
+      "code_revision": {
+        "path": "research/quant/phase75/generate_figures.py",
+        "sha256": "e0460cd84b281d0a1a1247a70c7b923e6166a1d6b61a34584d719c04c305918c"
+      },
+      "interpretation": "Descriptive conditional distributions after within-instrument/series grouping. Each series has a separate panel; medians summarize group medians and curves assign equal total weight to each contributing instrument within that panel.",
+      "limitations": "Unadjusted descriptive conditioning; small macro CPI sample and differing native frequencies remain. Macro series are plotted separately. COT report_date and macro observation dates are not publication clocks. No causal, predictive, or PIT interpretation. Superseded by a corrected figure that preserves source-row positions and series-specific conditioning.",
+      "superseded_by": "conditional_distributions_v5"
+    },
+    {
+      "figure_id": "feature_temporal_dependence_v5",
+      "generated_at_utc": "2026-11-13T07:09:56.487144+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json"
+      ],
+      "source_sha256": {
+        "market_prices": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "macro_indicators": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "cot_positioning": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "feature_registry.json": "4fb69d114ccdceea5fb8b92f5a4526ec40e444d3eaa8df921cdbc3a14ac04076"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_temporal_dependence_v5.png",
+          "sha256": "cb54f9e0398e67274694edd6124b9c371464cdd4fdc1641475c3fffff4ed6eca"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_temporal_dependence_v5.svg",
+          "sha256": "8babd6f4e720ac1a446ecb81f71c5e2f03974bc97723aad0f9352fa9ba44157b"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_temporal_dependence_v5.pdf",
+          "sha256": "b78b756c4e67db7b4cd4e0a3bcb32681934ae26d13c59a8abe73dd033225701b"
+        }
+      ],
+      "dataset_instrument": "Market, macro, and COT features; within-instrument only",
+      "analysis_method": "Pearson autocorrelation of each feature in timestamp order at lags 1, 5, 20 stored rows; cells show median across instruments; no cross-source joins.",
+      "configuration": {
+        "lags": [
+          1,
+          5,
+          20
+        ],
+        "aggregation": "median across instrument series",
+        "sorting": "observation_timestamp ascending",
+        "missing": "preserve source-row positions; pairwise finite observations only; never bridge missing rows"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_prices": {
+          "rows": 12706,
+          "instruments": 5
+        },
+        "macro_indicators": {
+          "rows": 6380,
+          "instruments": 3
+        },
+        "cot_positioning": {
+          "rows": 522,
+          "instruments": 1
+        }
+      },
+      "code_revision": {
+        "path": "research/quant/phase75/generate_figures.py",
+        "sha256": "b00a25edab72b87ade1b40d1cd01765f0353080818065895a711e3781590b340"
+      },
+      "interpretation": "Temporal dependence differs across feature families and lag lengths; this figure is descriptive and does not establish predictive value or availability at the historical timestamp.",
+      "limitations": "Instrument-level ACFs are summarized by median; unequal histories are not weighted. Historical PIT and provider terms remain unverified."
+    },
+    {
+      "figure_id": "conditional_distributions_v5",
+      "generated_at_utc": "2026-11-13T07:09:57.307674+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json"
+      ],
+      "source_sha256": {
+        "market_prices": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "macro_indicators": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "cot_positioning": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "feature_registry.json": "4fb69d114ccdceea5fb8b92f5a4526ec40e444d3eaa8df921cdbc3a14ac04076"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_conditional_distributions_v5.png",
+          "sha256": "46d1c89eac38fbeff7e89e22a343baf224727766e0dea2a1aab782a22121eba7"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_conditional_distributions_v5.svg",
+          "sha256": "e431cdc8260dacf3f8ae2c6e80a6bde458c1cf70503c4e48a7510e85186e98ee"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_conditional_distributions_v5.pdf",
+          "sha256": "b1492cd6a5a2a5f9cdf5472e750b08d9ea9903e575399b4206452edeceb5bbaf"
+        }
+      ],
+      "dataset_instrument": "Market instruments, separate CPIAUCSL/DFF/DFII10 panels, and GOLD COT; groups formed within instrument/series",
+      "analysis_method": "Condition each outcome feature on within-instrument or within-series activity groups; each contributing instrument/series receives equal total density weight within a condition. No cross-source joins.",
+      "configuration": {
+        "market": {
+          "condition": "realized_volatility_20@1.0.0",
+          "value": "close_location_value@1.0.0",
+          "binning": "within instrument empirical tertiles"
+        },
+        "macro": {
+          "condition": "macro_change_volatility_20@1.0.0",
+          "value": "macro_change_directional_balance_20@1.0.0",
+          "binning": "within-series zero vs lower/higher nonzero split at median"
+        },
+        "cot": {
+          "condition": "cot_net_position_change@1.0.0",
+          "value": "cot_net_position_share@1.0.0",
+          "binning": "within GOLD empirical tertiles"
+        },
+        "missing": "paired finite observations only",
+        "histogram_bins": 24,
+        "density_weighting": "equal total weight per contributing instrument/series"
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_prices:all": 12606,
+        "macro_indicators:CPIAUCSL": 86,
+        "macro_indicators:DFF": 3633,
+        "macro_indicators:DFII10": 719,
+        "cot_positioning:all": 521
+      },
+      "code_revision": {
+        "path": "research/quant/phase75/generate_figures.py",
+        "sha256": "b00a25edab72b87ade1b40d1cd01765f0353080818065895a711e3781590b340"
+      },
+      "interpretation": "Descriptive conditional distributions after within-instrument/series grouping. Each series has a separate panel; medians summarize group medians and curves assign equal total weight to each contributing instrument within that panel.",
+      "limitations": "Unadjusted descriptive conditioning; small macro CPI sample and differing native frequencies remain. Macro series are plotted separately. COT report_date and macro observation dates are not publication clocks. No causal, predictive, or PIT interpretation."
+    },
+    {
+      "figure_id": "feature_complementarity",
+      "generated_at_utc": "2026-11-13T07:12:00.744738+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json"
+      ],
+      "source_sha256": {
+        "market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "feature_registry.json": "4fb69d114ccdceea5fb8b92f5a4526ec40e444d3eaa8df921cdbc3a14ac04076"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_complementarity.png",
+          "sha256": "21b1a2e4bfc513a6afbf07bd38fa50df9941bb1018d754bc1c3834c8b6c6422c"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_complementarity.svg",
+          "sha256": "e49e67d6d1bd3a08e381dd7ff62262865d57736e330aceff91472f9995607733"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_complementarity.pdf",
+          "sha256": "a44b7365522ee2d04fc0ac69af39c123ce9cd249cc1839183aa7898d3c326388"
+        }
+      ],
+      "dataset_instrument": "Market, macro, COT; within-instrument correlations summarized by median across instruments/series",
+      "analysis_method": "Pairwise-complete Spearman correlations computed independently within each instrument_id; display the unweighted median correlation across instruments. No cross-source join.",
+      "configuration": {
+        "correlation": "Spearman",
+        "missing": "pairwise complete",
+        "aggregation": "unweighted instrument median",
+        "min_periods": 3
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_prices": {
+          "rows": 12706,
+          "instruments": 5
+        },
+        "macro_indicators": {
+          "rows": 6380,
+          "instruments": 3
+        },
+        "cot_positioning": {
+          "rows": 522,
+          "instruments": 1
+        }
+      },
+      "code_revision": {
+        "path": "research/quant/phase75/generate_complementarity_figure.py",
+        "sha256": "02a8feed3af5ffc84a3866354b04864c5ca631bd2605e0e8922eb3451d5b4fed"
+      },
+      "interpretation": "High absolute association indicates descriptive redundancy in these stored features; low association indicates distinct marginal rank patterns, not predictive complementarity.",
+      "limitations": "Pairwise associations do not establish conditional independence, causal structure, or predictive information gain. Macro series differ in cadence and missingness; COT report timing is not first-availability evidence."
+    },
+    {
+      "figure_id": "feature_complementarity_v2",
+      "generated_at_utc": "2026-11-13T07:12:26.369368+00:00",
+      "source_paths": [
+        "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/cot_positioning.csv",
+        "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json"
+      ],
+      "source_sha256": {
+        "market_prices.csv": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+        "macro_indicators.csv": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+        "cot_positioning.csv": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+        "feature_registry.json": "4fb69d114ccdceea5fb8b92f5a4526ec40e444d3eaa8df921cdbc3a14ac04076"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_complementarity_v2.png",
+          "sha256": "fc85a06af0f074321b8059c7b17fa974cf4929623269e5c3931572b05f855028"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_complementarity_v2.svg",
+          "sha256": "87e7b9a13510976ddcc966c4e2a401bf1355bccbc49ba1077b25c2c4f2011521"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_feature_complementarity_v2.pdf",
+          "sha256": "9ee87d299c3e165759528d26ca55bcf8cdeffee7a11cddbb7e782b03d7f66aad"
+        }
+      ],
+      "dataset_instrument": "Market, macro, COT; within-instrument correlations summarized by median across instruments/series",
+      "analysis_method": "Pairwise-complete Spearman correlations computed independently within each instrument_id; display the unweighted median correlation across instruments. No cross-source join.",
+      "configuration": {
+        "correlation": "Spearman",
+        "missing": "pairwise complete",
+        "aggregation": "unweighted instrument median",
+        "min_periods": 3
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_prices": {
+          "rows": 12706,
+          "instruments": 5
+        },
+        "macro_indicators": {
+          "rows": 6380,
+          "instruments": 3
+        },
+        "cot_positioning": {
+          "rows": 522,
+          "instruments": 1
+        }
+      },
+      "code_revision": {
+        "path": "research/quant/phase75/generate_complementarity_figure.py",
+        "sha256": "a06d3b16e94b98667a2e42a13ba2bebc30d760e4f464fadaf4f9bcc2ba4d8637"
+      },
+      "interpretation": "High absolute association indicates descriptive redundancy in these stored features; low association indicates distinct marginal rank patterns, not predictive complementarity.",
+      "limitations": "Pairwise associations do not establish conditional independence, causal structure, or predictive information gain. Macro series differ in cadence and missingness; COT report timing is not first-availability evidence."
+    },
+    {
+      "figure_id": "research_hypothesis_outcome_summary",
+      "generated_at_utc": "2026-11-13T07:14:15.827463+00:00",
+      "source_paths": [
+        "research/quant/phase75/market_temporal_analysis.json",
+        "research/quant/phase75/macro_cot_analysis.json",
+        "research/quant/phase75/feature_complementarity.json"
+      ],
+      "source_sha256": {
+        "research/quant/phase75/market_temporal_analysis.json": "b1eb52422bb5e0d11fce631154671f1dd65fe7f6560cbb2abcb444f7168db9e5",
+        "research/quant/phase75/macro_cot_analysis.json": "f64fd2c32defedeaac91786e639b44783da398d0c95fcf909cffa27a51fcab10",
+        "research/quant/phase75/feature_complementarity.json": "85e47ff7356c5e227a4a94f508fdbf5e5b5f5b855ed5f6fd73790fd91d2c0238"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_research_hypothesis_outcome_summary.png",
+          "sha256": "4f5f6bb9f25f676272c1175a6a29236e64687e5b27216a31d9510dc25b693c6b"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_research_hypothesis_outcome_summary.svg",
+          "sha256": "adeef3349e133afa9a0119fd05aa910759d03626c8afc46035f02db110e87acd"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_research_hypothesis_outcome_summary.pdf",
+          "sha256": "67a243842d61c40b93e98c47340349874f8cc18dacb46e7e499feb64738a76ee"
+        }
+      ],
+      "dataset_instrument": "Existing market, macro, and COT feature matrices; descriptive only",
+      "analysis_method": "Evidence summary table transcribed from registered descriptive diagnostics and redundancy analysis; no new statistical tests.",
+      "configuration": {
+        "outcome_rows": 6,
+        "predictive_metrics_included": false
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_rows": 12706,
+        "macro_rows": 6380,
+        "cot_rows": 522
+      },
+      "code_revision": {
+        "path": "research/quant/phase75/generate_hypothesis_outcomes_figure.py",
+        "sha256": "355b4b5412aadb8d06fad66ad53b2290a4cbb4949306252cea2f27745ae58a99"
+      },
+      "interpretation": "Summarizes observed descriptive patterns and their caveats, including negative/weak and heterogeneous findings.",
+      "limitations": "Summary is not an inferential test; inherited correlations are descriptive and subject to serial dependence, overlapping windows, multiple comparisons, and historical availability limits.",
+      "superseded_by": "research_hypothesis_outcome_summary_v2"
+    },
+    {
+      "figure_id": "research_hypothesis_outcome_summary_v2",
+      "generated_at_utc": "2026-11-13T07:14:32.892018+00:00",
+      "source_paths": [
+        "research/quant/phase75/market_temporal_analysis.json",
+        "research/quant/phase75/macro_cot_analysis.json",
+        "research/quant/phase75/feature_complementarity.json"
+      ],
+      "source_sha256": {
+        "research/quant/phase75/market_temporal_analysis.json": "b1eb52422bb5e0d11fce631154671f1dd65fe7f6560cbb2abcb444f7168db9e5",
+        "research/quant/phase75/macro_cot_analysis.json": "f64fd2c32defedeaac91786e639b44783da398d0c95fcf909cffa27a51fcab10",
+        "research/quant/phase75/feature_complementarity.json": "85e47ff7356c5e227a4a94f508fdbf5e5b5f5b855ed5f6fd73790fd91d2c0238"
+      },
+      "output_files": [
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_research_hypothesis_outcome_summary_v2.png",
+          "sha256": "4922fe92530c3b554759b6e84ac079d2673178a7fa3fce45ec061a35fb1be437"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_research_hypothesis_outcome_summary_v2.svg",
+          "sha256": "d4ae88c75fa763e0d75df9eae6a6622856359986597d1132659b9e449d9f6918"
+        },
+        {
+          "path": "reports/figures/phase75/2026-11-13_phase75_research_hypothesis_outcome_summary_v2.pdf",
+          "sha256": "bbbd196c51e863ffda86d24419cda4dea0e10dab250a4e58fe0ad5028eacf3a1"
+        }
+      ],
+      "dataset_instrument": "Existing market, macro, and COT feature matrices; descriptive only",
+      "analysis_method": "Evidence summary table transcribed from registered descriptive diagnostics and redundancy analysis; no new statistical tests.",
+      "configuration": {
+        "outcome_rows": 6,
+        "predictive_metrics_included": false
+      },
+      "figure_type": "EMPIRICAL",
+      "sample_size": {
+        "market_rows": 12706,
+        "macro_rows": 6380,
+        "cot_rows": 522
+      },
+      "code_revision": {
+        "path": "research/quant/phase75/generate_hypothesis_outcomes_figure.py",
+        "sha256": "a6e58aee229d2dd93ba46e075cfc437772e5b7500e431a9b50b0b80ef95c938a"
+      },
+      "interpretation": "Summarizes observed descriptive patterns and their caveats, including negative/weak and heterogeneous findings.",
+      "limitations": "Summary is not an inferential test; inherited correlations are descriptive and subject to serial dependence, overlapping windows, multiple comparisons, and historical availability limits."
+    }
+  ]
+}

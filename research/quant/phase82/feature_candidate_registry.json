@@ -1,0 +1,187 @@
+{
+  "phase": 82,
+  "schema_version": 1,
+  "iteration": 1,
+  "candidate_count": 13,
+  "candidates": [
+    {
+      "feature_id": "volatility_scaled_momentum_5_20",
+      "hypothesis_id": "P82-MKT-H1",
+      "family": "market",
+      "source_snapshot_id": "787:787:",
+      "source_dataset": "public.market_prices",
+      "formula": "sum(r[t-4:t]) / sqrt(sum(r[t-19:t]^2)) where r[t]=ln(close[t]/close[t-1])",
+      "lookback": 20,
+      "required_history": 21,
+      "status": "DESCRIPTIVE_OUTPUT_BUILT",
+      "predictive_eligible": false,
+      "retention_decision": "RETAIN_FOR_FUTURE_ELIGIBILITY",
+      "evidence": "research/quant/phase82/agents/market/hypotheses.json"
+    },
+    {
+      "feature_id": "range_expansion_log_5v20",
+      "hypothesis_id": "P82-MKT-H2",
+      "family": "market",
+      "source_snapshot_id": "787:787:",
+      "source_dataset": "public.market_prices",
+      "formula": "ln(mean(q[t-4:t]) / mean(q[t-24:t-5])) where q[i]=ln(high[i]/low[i])",
+      "lookback": 24,
+      "required_history": 25,
+      "status": "DESCRIPTIVE_OUTPUT_BUILT",
+      "predictive_eligible": false,
+      "retention_decision": "RETAIN_FOR_FUTURE_ELIGIBILITY",
+      "evidence": "research/quant/phase82/agents/market/hypotheses.json"
+    },
+    {
+      "feature_id": "trend_volatility_interaction_20",
+      "hypothesis_id": "P82-MKT-H3",
+      "family": "market",
+      "source_snapshot_id": "787:787:",
+      "source_dataset": "public.market_prices",
+      "formula": "mean(sign(r[t-19:t])) * ln(RV5[t] / RV60[t]); RVk=sqrt(sum(r[t-k+1:t]^2))",
+      "lookback": 60,
+      "required_history": 61,
+      "status": "DESCRIPTIVE_OUTPUT_BUILT",
+      "predictive_eligible": false,
+      "retention_decision": "DEFER_REDUNDANT",
+      "evidence": "research/quant/phase82/agents/market/hypotheses.json"
+    },
+    {
+      "feature_id": "macro_change_shock_scale",
+      "hypothesis_id": "P82-M1",
+      "family": "macro",
+      "source_snapshot_id": "783:783:",
+      "source_dataset": "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+      "formula": "delta_t / median(abs(delta_i), i=t-w+1..t); w=12 monthly CPI observations and 60 native observations for DFF/DFII10; zero denominator => NaN",
+      "required_history": {
+        "CPIAUCSL": 12,
+        "DFF": 60,
+        "DFII10": 60
+      },
+      "status": "DESCRIPTIVE_CANDIDATE_OUTPUT_BUILT",
+      "predictive_eligible": false,
+      "retention_decision": "PENDING_NEW_AUTHORIZED_COHORT_AND_RELEASE_TIMING",
+      "evidence": "research/quant/phase82/agents/macro/hypotheses.json"
+    },
+    {
+      "feature_id": "macro_change_magnitude_imbalance",
+      "hypothesis_id": "P82-M2",
+      "family": "macro",
+      "source_snapshot_id": "783:783:",
+      "source_dataset": "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+      "formula": "sum(delta_i, i=t-w+1..t) / sum(abs(delta_i), i=t-w+1..t); zero gross movement => NaN",
+      "required_history": {
+        "CPIAUCSL": 12,
+        "DFF": 60,
+        "DFII10": 60
+      },
+      "status": "DESCRIPTIVE_CANDIDATE_OUTPUT_BUILT",
+      "predictive_eligible": false,
+      "retention_decision": "PENDING_NEW_AUTHORIZED_COHORT_AND_RELEASE_TIMING",
+      "evidence": "research/quant/phase82/agents/macro/hypotheses.json"
+    },
+    {
+      "feature_id": "macro_acceleration_prior_scale",
+      "hypothesis_id": "P82-M3",
+      "family": "macro",
+      "source_snapshot_id": "783:783:",
+      "source_dataset": "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+      "formula": "acceleration_t / population_std(delta_(t-w)..delta_(t-1)); zero denominator => NaN",
+      "required_history": {
+        "CPIAUCSL": 13,
+        "DFF": 61,
+        "DFII10": 61
+      },
+      "status": "DESCRIPTIVE_CANDIDATE_OUTPUT_BUILT",
+      "predictive_eligible": false,
+      "retention_decision": "PENDING_NEW_AUTHORIZED_COHORT_AND_RELEASE_TIMING",
+      "evidence": "research/quant/phase82/agents/macro/hypotheses.json"
+    },
+    {
+      "feature_id": "cot_net_position_change",
+      "family": "cot",
+      "source_snapshot_id": "787:787:",
+      "formula": "net_t - net_(t-1)",
+      "lookback_native_rows": 1,
+      "required_history": 2,
+      "status": "DESCRIPTIVE_CANDIDATE_OUTPUT_BUILT",
+      "predictive_eligible": false,
+      "retention_decision": "COT_PENDING_VERIFIED_AVAILABILITY",
+      "evidence": "research/quant/phase82/agents/cot_cross_asset/candidate_manifest.json"
+    },
+    {
+      "feature_id": "cot_net_position_share",
+      "family": "cot",
+      "source_snapshot_id": "787:787:",
+      "formula": "net_t / open_interest_t",
+      "lookback_native_rows": 0,
+      "required_history": 1,
+      "status": "DESCRIPTIVE_CANDIDATE_OUTPUT_BUILT",
+      "predictive_eligible": false,
+      "retention_decision": "COT_PENDING_VERIFIED_AVAILABILITY",
+      "evidence": "research/quant/phase82/agents/cot_cross_asset/candidate_manifest.json"
+    },
+    {
+      "feature_id": "cot_net_position_share_change",
+      "family": "cot",
+      "source_snapshot_id": "787:787:",
+      "formula": "(net_t/OI_t) - (net_(t-1)/OI_(t-1))",
+      "lookback_native_rows": 1,
+      "required_history": 2,
+      "status": "DESCRIPTIVE_CANDIDATE_OUTPUT_BUILT",
+      "predictive_eligible": false,
+      "retention_decision": "COT_PENDING_VERIFIED_AVAILABILITY",
+      "evidence": "research/quant/phase82/agents/cot_cross_asset/candidate_manifest.json"
+    },
+    {
+      "feature_id": "cot_noncommercial_spread_share",
+      "family": "cot",
+      "source_snapshot_id": "787:787:",
+      "formula": "spread_t / (noncomm_long_t + noncomm_short_t + spread_t)",
+      "lookback_native_rows": 0,
+      "required_history": 1,
+      "status": "DESCRIPTIVE_CANDIDATE_OUTPUT_BUILT",
+      "predictive_eligible": false,
+      "retention_decision": "COT_PENDING_VERIFIED_AVAILABILITY",
+      "evidence": "research/quant/phase82/agents/cot_cross_asset/candidate_manifest.json"
+    },
+    {
+      "feature_id": "silver_minus_gold_momentum_20",
+      "family": "cross_asset",
+      "source_snapshot_id": "787:787:",
+      "formula": "sum silver log returns over 20 common observations - sum gold log returns over 20 common observations",
+      "lookback_native_rows": 20,
+      "required_history": 21,
+      "status": "DESCRIPTIVE_CANDIDATE_OUTPUT_BUILT",
+      "predictive_eligible": false,
+      "retention_decision": "DESCRIPTIVE_ONLY_NO_CUTOFF_VERIFICATION",
+      "evidence": "research/quant/phase82/agents/cot_cross_asset/candidate_manifest.json"
+    },
+    {
+      "feature_id": "silver_minus_gold_momentum_5",
+      "family": "cross_asset",
+      "source_snapshot_id": "787:787:",
+      "formula": "sum silver log returns over 5 common observations - sum gold log returns over 5 common observations",
+      "lookback_native_rows": 5,
+      "required_history": 6,
+      "status": "DESCRIPTIVE_CANDIDATE_OUTPUT_BUILT",
+      "predictive_eligible": false,
+      "retention_decision": "DESCRIPTIVE_ONLY_NO_CUTOFF_VERIFICATION",
+      "evidence": "research/quant/phase82/agents/cot_cross_asset/candidate_manifest.json"
+    },
+    {
+      "feature_id": "silver_minus_gold_return",
+      "family": "cross_asset",
+      "source_snapshot_id": "787:787:",
+      "formula": "log(Silver_t/Silver_prev) - log(Gold_t/Gold_prev) on exact shared trade_date",
+      "lookback_native_rows": 1,
+      "required_history": 2,
+      "status": "DESCRIPTIVE_CANDIDATE_OUTPUT_BUILT",
+      "predictive_eligible": false,
+      "retention_decision": "DESCRIPTIVE_ONLY_NO_CUTOFF_VERIFICATION",
+      "evidence": "research/quant/phase82/agents/cot_cross_asset/candidate_manifest.json"
+    }
+  ],
+  "integration_status": "NO_INTEGRATED_PREDICTIVE_MATRIX",
+  "reason": "Feature sources span distinct snapshots and have unresolved prediction-time availability/operation authorization; feature outputs remain family-local descriptive candidates."
+}

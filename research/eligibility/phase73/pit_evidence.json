@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "phase": 73,
+  "assessment": "Historical source availability is not verified for any current predictive dataset. Existing records support descriptive computation and reproducible snapshot lineage only; they do not establish what was knowable at historical prediction cutoffs.",
+  "evidence_standard": {
+    "status_vocabulary": [
+      "VERIFIED",
+      "PARTIALLY_VERIFIED",
+      "UNVERIFIED",
+      "CONTRADICTED",
+      "NOT_APPLICABLE"
+    ],
+    "timestamp_definitions": {
+      "observation_time": "Time/date assigned to the market bar or economic/report observation; not assumed to be when source data became knowable.",
+      "source_publication_time": "Authenticated provider publication/release timestamp for the specific value or revision.",
+      "source_available_at": "Authenticated earliest time the specific value/version was available to the research process.",
+      "warehouse_ingested_at": "Internal ingestion/batch timestamp; does not prove vendor publication or first availability.",
+      "prediction_cutoff": "Predeclared forecast decision time against which every feature dependency and target interval must be checked."
+    },
+    "verification_method": "Repository audit of recorded read-only schema/metadata query artifacts, source code contracts, snapshot manifests, matrix manifests, and Phase 72 eligibility output. No provider timestamp was reconstructed. No new warehouse query was executed in this worker task.",
+    "database_snapshot": {
+      "snapshot_id": "783:783:",
+      "evidence": [
+        "research/data/snapshot_manifest.json",
+        "research/data/phase46_snapshot_manifest.json",
+        "research/audits/phase59_timestamp_metadata_review.md",
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json"
+      ],
+      "limitation": "Transaction snapshot ID is recorded but the database does not retain an immutable export; it identifies the prior inspection context, not a presently reproducible frozen data image."
+    }
+  },
+  "datasets": [
+    {
+      "dataset_id": "public.market_prices",
+      "instruments": [
+        "XAUUSD",
+        "XAGUSD",
+        "^GSPC",
+        "^VIX",
+        "DX-Y.NYB"
+      ],
+      "source_snapshot_id": "783:783:",
+      "snapshot_evidence": [
+        "research/data/snapshot_manifest.json#/transaction/postgres_snapshot_id",
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json#/database_snapshot_id"
+      ],
+      "timestamp_claims": {
+        "observation_time": {
+          "status": "PARTIALLY_VERIFIED",
+          "fields": [
+            "trade_date",
+            "timestamp",
+            "timestamp_utc",
+            "provider_timestamp_raw",
+            "source_timestamp_th"
+          ],
+          "meaning": "Stored daily bar/date labels exist. XAU/XAG timestamp string alignment is reported, but label does not establish bar end/completion. For yfinance rows, interval/exchange/raw provider timestamps are reported not supplied.",
+          "evidence": [
+            "research/data/opportunity_matrix.md#Integrity findings",
+            "research/data/inventory.md#Internal Database Inventory",
+            "src/quant/data/pipeline/clean_pipeline.py"
+          ],
+          "verification_method": "Reviewed inventory and ingestion transformations; no authenticated bar-completion contract found."
+        },
+        "source_publication_time": {
+          "status": "UNVERIFIED",
+          "fields": [],
+          "evidence": [
+            "research/audits/phase59_timestamp_metadata_review.md#Results",
+            "research/data/opportunity_matrix.md#Integrity findings"
+          ],
+          "verification_method": "Schema/metadata audit states source publication clock is not established."
+        },
+        "source_available_at": {
+          "status": "UNVERIFIED",
+          "fields": [],
+          "evidence": [
+            "research/features/matrices/2026-11-13_snapshot_783/manifest.json#/matrices/market_prices/availability_status",
+            "research/benchmarks/phase72/software_verification.json#/verification/default_specification_dry_run/gates/G3_historical_pit_verified"
+          ],
+          "verification_method": "All 12,706 matrix market rows lack available_at and availability evidence references; Phase72 G3 is UNKNOWN."
+        },
+        "warehouse_ingested_at": {
+          "status": "PARTIALLY_VERIFIED",
+          "fields": [
+            "ingested_at"
+          ],
+          "evidence": [
+            "research/data/phase59_timestamp_metadata.sql",
+            "research/audits/phase59_timestamp_metadata_review.md#Results",
+            "research/data/inventory.md#Internal Database Inventory"
+          ],
+          "verification_method": "Prior read-only metadata query/review confirms one ingest timestamp per source/symbol group; batch ingest is explicitly not historical availability."
+        },
+        "prediction_cutoff": {
+          "status": "UNVERIFIED",
+          "fields": [],
+          "evidence": [
+            "src/quant/eda/pit_contract.py",
+            "research/benchmarks/phase72/benchmark_runner_specification.json"
+          ],
+          "verification_method": "Code requires cutoff comparison but source observations have no authenticated availability clock to compare. No historical cutoff/source-time pairs are verified."
+        }
+      },
+      "revision_history": {
+        "status": "UNVERIFIED",
+        "evidence": [
+          "research/audits/phase59_timestamp_metadata_review.md#Results"
+        ],
+        "gap": "No authenticated historical version/as-of history establishing what value was present at prior cutoffs."
+      },
+      "applicable_operations": {
+        "descriptive_research": "PARTIALLY_VERIFIED",
+        "feature_engineering": "PARTIALLY_VERIFIED",
+        "historical_predictive_model_research": "BLOCKED: historical PIT unavailable",
+        "prospective_research": "POSSIBLE_ONLY_AFTER prospective source availability and immutable-version evidence are captured"
+      },
+      "confidence_limitations": [
+        "OHLC timestamps/date labels do not prove bar completion.",
+        "Ingestion time does not prove provider publication or earliest availability.",
+        "Snapshot ID lacks immutable export.",
+        "Volume semantics are separately unverified."
+      ]
+    },
+    {
+      "dataset_id": "public.macro_indicators",
+      "series": [
+        "CPIAUCSL",
+        "DFF",
+        "DFII10"
+      ],
+      "source_snapshot_id": "783:783:",
+      "snapshot_evidence": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json#/database_snapshot_id",
+        "research/data/phase59_timestamp_metadata.sql"
+      ],
+      "timestamp_claims": {
+        "observation_time": {
+          "status": "PARTIALLY_VERIFIED",
+          "fields": [
+            "obs_date",
+            "source_obs_date",
+            "realtime_start",
+            "realtime_end"
+          ],
+          "meaning": "Economic reference/observation dates and in some ingestion paths date-level vintage fields exist; none alone is intraday publication/availability.",
+          "evidence": [
+            "src/quant/data/sources/fred_fetch.py",
+            "src/quant/eda/supplemental.py",
+            "research/data/opportunity_matrix.md#Integrity findings"
+          ],
+          "verification_method": "Reviewed source adapter semantics and metadata inventory."
+        },
+        "source_publication_time": {
+          "status": "UNVERIFIED",
+          "fields": [],
+          "evidence": [
+            "src/quant/data/sources/fred_fetch.py",
+            "src/quant/eda/supplemental.py#availability_status"
+          ],
+          "verification_method": "Adapter explicitly labels date-level vintage with intraday publication unknown; no release timestamp in current matrix."
+        },
+        "source_available_at": {
+          "status": "UNVERIFIED",
+          "fields": [],
+          "evidence": [
+            "research/features/matrices/2026-11-13_snapshot_783/manifest.json#/matrices/macro_indicators",
+            "src/quant/eda/supplemental.py"
+          ],
+          "verification_method": "6,380 matrix rows lack available_at/evidence references; source code blocks date-level vintage as intraday availability."
+        },
+        "warehouse_ingested_at": {
+          "status": "PARTIALLY_VERIFIED",
+          "fields": [
+            "ingested_at"
+          ],
+          "evidence": [
+            "research/data/phase59_timestamp_metadata.sql",
+            "research/audits/phase59_timestamp_metadata_review.md#Results"
+          ],
+          "verification_method": "Prior metadata review confirms one stored ingestion time per series; it is not publication evidence."
+        },
+        "prediction_cutoff": {
+          "status": "UNVERIFIED",
+          "fields": [],
+          "evidence": [
+            "src/quant/eda/pit_contract.py",
+            "research/benchmarks/phase72/eligibility_results.json"
+          ],
+          "verification_method": "No verified release/available-at timestamps exist to compare against cutoff."
+        }
+      },
+      "revision_history": {
+        "status": "UNVERIFIED",
+        "evidence": [
+          "src/quant/data/sources/fred_fetch.py",
+          "research/data/opportunity_matrix.md#Integrity findings"
+        ],
+        "gap": "Current evidence does not establish historical release/vintage sequence for exact values in the warehouse."
+      },
+      "applicable_operations": {
+        "descriptive_research": "PARTIALLY_VERIFIED",
+        "feature_engineering": "PARTIALLY_VERIFIED",
+        "historical_predictive_model_research": "BLOCKED: release, vintage, and availability clocks unavailable",
+        "prospective_research": "POSSIBLE_ONLY_AFTER recording source release/version and receipt times"
+      },
+      "confidence_limitations": [
+        "Observation date is not release date.",
+        "Date-level vintage does not establish intraday publication.",
+        "Ingest timestamp is batch metadata.",
+        "Snapshot ID lacks immutable export."
+      ]
+    },
+    {
+      "dataset_id": "public.cot_positioning",
+      "instruments": [
+        "GOLD"
+      ],
+      "source_snapshot_id": "783:783:",
+      "snapshot_evidence": [
+        "research/features/matrices/2026-11-13_snapshot_783/manifest.json#/database_snapshot_id",
+        "research/data/phase59_timestamp_metadata.sql"
+      ],
+      "timestamp_claims": {
+        "observation_time": {
+          "status": "PARTIALLY_VERIFIED",
+          "fields": [
+            "report_date"
+          ],
+          "meaning": "Report reference date exists; it is not treated as publication or first availability.",
+          "evidence": [
+            "research/data/opportunity_matrix.md#Macro/COT clocks",
+            "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json#cot_net_position_change"
+          ],
+          "verification_method": "Reviewed source field semantics recorded in inventory and registry."
+        },
+        "source_publication_time": {
+          "status": "UNVERIFIED",
+          "fields": [],
+          "evidence": [
+            "research/data/opportunity_matrix.md#Macro/COT clocks",
+            "research/audits/phase59_timestamp_metadata_review.md#Results"
+          ],
+          "verification_method": "No report release/publication timestamp is present in schema audit."
+        },
+        "source_available_at": {
+          "status": "UNVERIFIED",
+          "fields": [],
+          "evidence": [
+            "research/features/matrices/2026-11-13_snapshot_783/manifest.json#/matrices/cot_positioning",
+            "research/features/matrices/2026-11-13_snapshot_783/feature_registry.json#cot_net_position_share"
+          ],
+          "verification_method": "All 522 matrix rows lack available_at and availability evidence references; registry says report_date only."
+        },
+        "warehouse_ingested_at": {
+          "status": "PARTIALLY_VERIFIED",
+          "fields": [
+            "ingested_at"
+          ],
+          "evidence": [
+            "research/data/phase59_timestamp_metadata.sql",
+            "research/audits/phase59_timestamp_metadata_review.md#Results"
+          ],
+          "verification_method": "Prior metadata review confirms one stored ingestion timestamp for GOLD COT history; it does not prove first vendor availability."
+        },
+        "prediction_cutoff": {
+          "status": "UNVERIFIED",
+          "fields": [],
+          "evidence": [
+            "src/quant/eda/pit_contract.py",
+            "research/benchmarks/phase72/eligibility_results.json"
+          ],
+          "verification_method": "No authenticated report availability time is available for cutoff comparison."
+        }
+      },
+      "revision_history": {
+        "status": "UNVERIFIED",
+        "evidence": [
+          "research/data/opportunity_matrix.md#Macro/COT clocks",
+          "research/audits/phase59_timestamp_metadata_review.md#Results"
+        ],
+        "gap": "No report vintage/revision history demonstrates which value was available at a past forecast time."
+      },
+      "applicable_operations": {
+        "descriptive_research": "PARTIALLY_VERIFIED",
+        "feature_engineering": "PARTIALLY_VERIFIED",
+        "historical_predictive_model_research": "BLOCKED: report publication/availability and revision history missing",
+        "prospective_research": "POSSIBLE_ONLY_AFTER recording actual first-publication/receipt time and revisions"
+      },
+      "confidence_limitations": [
+        "Report date is not publication date.",
+        "Batch ingestion timestamp does not prove first availability.",
+        "Snapshot ID lacks immutable export."
+      ]
+    },
+    {
+      "dataset_id": "public.quant_daily_features",
+      "instruments": [
+        "gold-session aligned features"
+      ],
+      "source_snapshot_id": "783:783:",
+      "snapshot_evidence": [
+        "research/data/snapshot_manifest.json#/transaction/postgres_snapshot_id",
+        "research/audits/phase59_timestamp_metadata_review.md#Results"
+      ],
+      "timestamp_claims": {
+        "observation_time": {
+          "status": "PARTIALLY_VERIFIED",
+          "fields": [
+            "trade_date",
+            "*_obs_date",
+            "*_age_days"
+          ],
+          "meaning": "Gold-session labels and source observation dates/ages are recorded; all rows are explicitly non-PIT and session-label-only, not bar-end.",
+          "evidence": [
+            "research/data/opportunity_matrix.md",
+            "research/audits/phase59_timestamp_metadata_review.md#Results",
+            "research/data/inventory.md#Internal Database Inventory"
+          ],
+          "verification_method": "Prior read-only metadata review confirms status values on all 2,068 rows."
+        },
+        "source_publication_time": {
+          "status": "UNVERIFIED",
+          "fields": [],
+          "evidence": [
+            "research/audits/phase59_timestamp_metadata_review.md#Results",
+            "research/data/opportunity_matrix.md#Macro/COT clocks"
+          ],
+          "verification_method": "Aligned source dates/ages do not record provider publication time."
+        },
+        "source_available_at": {
+          "status": "UNVERIFIED",
+          "fields": [],
+          "evidence": [
+            "research/audits/phase59_timestamp_metadata_review.md#Results",
+            "research/benchmarks/phase72/software_verification.json#/verification/default_specification_dry_run/gates/G3_historical_pit_verified"
+          ],
+          "verification_method": "Every row is recorded as observation-date aligned, not PIT; Phase72 G3 UNKNOWN."
+        },
+        "warehouse_ingested_at": {
+          "status": "UNVERIFIED",
+          "fields": [],
+          "evidence": [
+            "research/data/phase59_timestamp_metadata.sql"
+          ],
+          "verification_method": "No per-dependency ingestion/availability history demonstrated for the derived table."
+        },
+        "prediction_cutoff": {
+          "status": "UNVERIFIED",
+          "fields": [],
+          "evidence": [
+            "research/data/opportunity_matrix.md",
+            "src/quant/eda/pit_contract.py"
+          ],
+          "verification_method": "Session labels and carried ages do not establish that dependencies were known at a defined cutoff."
+        }
+      },
+      "revision_history": {
+        "status": "UNVERIFIED",
+        "evidence": [
+          "research/audits/phase59_timestamp_metadata_review.md#Results"
+        ],
+        "gap": "No source-version as-of record for the joined inputs."
+      },
+      "applicable_operations": {
+        "descriptive_research": "PARTIALLY_VERIFIED",
+        "feature_engineering": "PARTIALLY_VERIFIED",
+        "historical_predictive_model_research": "BLOCKED: derived join is explicitly non-PIT",
+        "prospective_research": "POSSIBLE_ONLY_AFTER every dependency has an evidenced availability clock and join is rebuilt as-of cutoff"
+      },
+      "confidence_limitations": [
+        "Age/carry fields describe reference date age, not release delay.",
+        "Source dependencies may have different clocks.",
+        "Session label does not prove bar completion."
+      ]
+    }
+  ],
+  "overall_findings": {
+    "historical_pit_status": "UNVERIFIED",
+    "historical_predictive_use": "BLOCKED_EVIDENCE",
+    "prospective_path": "A prospective process may establish PIT for newly captured values only by preserving immutable source value/version identity, observation/reference time, authenticated publication/first-seen available_at, warehouse receipt/commit time, bar completion where relevant, and the predeclared prediction_cutoff; accept a feature only when every dependency's verified available_at is no later than cutoff and its value/version is unchanged from the recorded source snapshot.",
+    "required_next_evidence": [
+      "Provider-authenticated bar completion/publication and first receipt times for market bars, including timezone/session semantics.",
+      "Authenticated macro release timestamps and revision/vintage history keyed to exact values.",
+      "Authenticated COT publication and revision/vintage timestamps keyed to exact reports.",
+      "Immutable source snapshot exports or content-addressed value/version records.",
+      "Per-feature dependency availability evidence and predeclared prediction cutoffs.",
+      "Independent verification of timestamp semantics and conflicting/late/revised records."
+    ],
+    "source_hashes": {
+      "research/data/snapshot_manifest.json": "fa98a0c54d05064b030d545874ac4c28a488a1f1b309cef98308fe06665babb9",
+      "research/features/matrices/2026-11-13_snapshot_783/manifest.json": "7f647a81d8dca87cae064f23c7527fe3a529764daaae22874c23622c166b0655"
+    },
+    "generated_by": "Worker A repository evidence review",
+    "generated_at_utc": "2026-11-13"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "phase": 84,
+  "agent": "A_market_feature_engineer",
+  "iteration": 1,
+  "snapshot_id": "787:787:",
+  "source_dataset": "public.market_prices",
+  "hypotheses": [
+    {
+      "hypothesis_id": "P84-MKT-H1",
+      "family": "returns and lags",
+      "question": "What is the descriptive distribution and coverage of current and lagged native log returns?",
+      "features": ["log_return_1", "log_return_lag_1", "log_return_lag_5", "log_return_lag_20"],
+      "status": "DESCRIPTIVE_ENGINEERING_ONLY"
+    },
+    {
+      "hypothesis_id": "P84-MKT-H2",
+      "family": "momentum",
+      "question": "How do trailing 5, 20, and 60 row cumulative log returns vary by instrument?",
+      "features": ["momentum_5", "momentum_20", "momentum_60"],
+      "status": "DESCRIPTIVE_ENGINEERING_ONLY"
+    },
+    {
+      "hypothesis_id": "P84-MKT-H3",
+      "family": "volatility regime",
+      "question": "How does 20 row realized volatility compare with a 60 row baseline?",
+      "features": ["realized_volatility_5", "realized_volatility_20", "realized_volatility_60", "volatility_regime_log_20_60"],
+      "status": "DESCRIPTIVE_ENGINEERING_ONLY"
+    },
+    {
+      "hypothesis_id": "P84-MKT-H4",
+      "family": "efficiency and directional balance",
+      "question": "How do net path efficiency and signed-return balance differ over 5 and 20 row windows?",
+      "features": ["price_path_efficiency_5", "price_path_efficiency_20", "price_directional_balance_5", "price_directional_balance_20"],
+      "status": "DESCRIPTIVE_ENGINEERING_ONLY"
+    },
+    {
+      "hypothesis_id": "P84-MKT-H5",
+      "family": "range expansion",
+      "question": "How does recent mean log high-low range compare with its preceding non-overlapping baseline?",
+      "features": ["range_expansion_log_5v20", "range_expansion_log_20v60"],
+      "status": "DESCRIPTIVE_ENGINEERING_ONLY"
+    }
+  ],
+  "limits": [
+    "These questions are descriptive and do not authorize or imply target construction or model fitting.",
+    "Stored trade dates do not verify historical bar completion or first availability.",
+    "Predictive eligibility is false for every feature."
+  ]
+}

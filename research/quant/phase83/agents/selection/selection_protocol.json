@@ -1,0 +1,106 @@
+{
+  "phase": 83,
+  "agent": "E_WALK_FORWARD_AND_FEATURE_SELECTION_SCIENTIST",
+  "status": "FROZEN_DESIGN_NOT_EXECUTED_GATE_BLOCKED",
+  "parent_protocol": "research/quant/phase83/research_protocol.json",
+  "cohort_snapshot_id": "787:787:",
+  "outer_evaluation": {
+    "method": "Expanding chronological rolling-origin folds using existing benchmark split utilities/runner.",
+    "fold_count": 4,
+    "purge_rows": "h rows before each evaluation origin; label intervals must also be explicitly disjoint.",
+    "embargo_rows": "h native observations; apply the stricter of time-based label overlap and row-count gap.",
+    "identical_origins": "Freeze the outer origin/date set after complete-case/cutoff checks; every model, ablation and family uses those same origins. Report any unavailable group on the common comparison set rather than changing its dates silently.",
+    "holdout": "No unexposed final holdout is certified. Previously examined periods cannot be described as untouched."
+  },
+  "nested_selection": {
+    "outer_training_only": true,
+    "inner_method": "Chronological development folds wholly contained within each outer training interval, using existing purged split utilities.",
+    "selection_metric": "price_MAE (frozen before outcomes)",
+    "selection_rule": "Choose the development candidate with the smallest mean inner-validation price MAE; ties prefer fewer features, then lexicographically sorted feature IDs for deterministic resolution.",
+    "preprocessing": "Fit imputation, scaling and any transforms separately within each inner training fold; never fit on the outer evaluation fold.",
+    "hyperparameters": "Any tuning only within inner development folds; selected configuration is refit on the full outer training window before outer prediction.",
+    "permutation_importance": "Calculate only on inner development-validation folds, grouped for correlated features; aggregate ranks and magnitude across development folds. Never use outer-evaluation or final-test values to select features.",
+    "implementation_boundary": "Selection helpers define eligible candidate groups and deterministic development-only choices; all fit/split/metric execution must use the existing quant.eda.features.benchmark runner and adapters. No second training framework."
+  },
+  "ablation_groups": [
+    {
+      "id": "no_engineered_features",
+      "families": []
+    },
+    {
+      "id": "market_only",
+      "families": [
+        "market"
+      ]
+    },
+    {
+      "id": "market_macro",
+      "families": [
+        "market",
+        "macro"
+      ]
+    },
+    {
+      "id": "market_cot",
+      "families": [
+        "market",
+        "cot"
+      ]
+    },
+    {
+      "id": "market_cross_asset",
+      "families": [
+        "market",
+        "cross_asset"
+      ]
+    },
+    {
+      "id": "market_macro_cot",
+      "families": [
+        "market",
+        "macro",
+        "cot"
+      ]
+    },
+    {
+      "id": "full_eligible",
+      "families": [
+        "market",
+        "macro",
+        "cot",
+        "cross_asset"
+      ]
+    },
+    {
+      "id": "development_selected",
+      "families": [
+        "market",
+        "macro",
+        "cot",
+        "cross_asset"
+      ],
+      "selection": "nested development only"
+    }
+  ],
+  "ranking_and_stability": {
+    "primary_rank_metric": "price_MAE",
+    "secondary": "price_RMSE; return MAE/RMSE; directional accuracy; bias; baseline-relative change",
+    "stability": "Report foldwise rank, paired loss differences, and sign/dispersion of development-fold grouped importance. Do not infer causal contribution.",
+    "uncertainty": "Paired moving-block bootstrap of chronological outer-fold loss differences, 2000 replicates, seed 83, block lengths 20/40/80; report effective origins and sensitivity."
+  },
+  "execution": {
+    "status": "NOT_RUN",
+    "reason": "The existing Phase82/Phase74 model_execution gate remains INELIGIBLE and target construction is not authorized. No target, prediction, metric, selected feature subset, or importance score was produced.",
+    "synthetic_tournament": false,
+    "no_empty_prediction_artifact": true
+  },
+  "known_runner_capability": {
+    "reused_modules": [
+      "quant.eda.features.benchmark.runner.run_experiment",
+      "quant.eda.features.benchmark.splits",
+      "quant.eda.features.benchmark.preprocessing.TrainOnlyPreprocessor"
+    ],
+    "test_semantics": "Existing runner records validation folds and a final test and requires the final test be attested unexposed. It must not be run against exposed historical data by weakening that requirement.",
+    "price_task_adapters": "Implemented in the existing benchmark runner and synthetic software-tested for the Phase83 price-return contracts; empirical execution remains blocked by authorization, PIT, target, and exposed-holdout gates."
+  }
+}

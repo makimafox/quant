@@ -1,0 +1,84 @@
+{
+  "phase": 86,
+  "artifact": "independent_audit",
+  "reviewed_at_utc": "2026-11-13T13:14:32Z",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "actual_status": "EMPIRICAL_ML_BLOCKED",
+  "authorization_resolution": {
+    "decision": "RESTRICTED",
+    "independent_conclusion": "No source-specific authority for the mixed-source Phase84 cohort supports predictive target construction, model training, evaluation, scoring, or ablation. The owner's broader mission attestation is distinct from provider/license evidence and the structured authorization only grants feature engineering, descriptive statistics, and reproducibility analysis.",
+    "source_findings": {
+      "TradingView": "RESTRICTED for descriptive/feature processing and ML operations when content is governed by the reviewed terms; warehouse source labels do not prove the applicable account/license or separate permission.",
+      "Yahoo_Finance": "UNVERIFIED; prior express collection permission, acquisition basis, upstream licenses, and predictive-use rights are absent.",
+      "FRED": "RESTRICTED for target/model operations absent series-owner or applicable institutional permission; series-level rights evidence is absent. Descriptive processing remains UNVERIFIED.",
+      "CFTC": "UNVERIFIED for this cohort; favorable general public-domain language does not establish row-level provenance, applicable dataset notice, or attribution.",
+      "derived_relations": "UNVERIFIED lineage and no independent model-use grant for public.quant_daily_features and public.view_gold_eda_daily."
+    },
+    "source_record": "research/quant/phase86/authorization_resolution.json",
+    "gate_effect_appropriate": true,
+    "authorization_controls_changed": false
+  },
+  "lineage_and_hash_audit": {
+    "source_record_relation_scope": "Five Phase84 relations are listed, but source labels and symbol/series mappings do not establish row-level source-to-observation lineage or acquisition/license terms.",
+    "cohort_snapshot_claim": "Artifacts consistently assert snapshot 787:787:; cohort artifact explicitly says source relations were not reread or independently rehashed.",
+    "matrix_hashes_independently_recomputed": true,
+    "matrices": [
+      {
+        "path": "research/quant/phase84/feature_matrices/xauusd_features_primary_assumption.csv",
+        "bytes": 4437447,
+        "sha256": "6459eeece95eace395353f113cae09d40d5d6ae2a901a231dbe901532a78ba3c",
+        "manifest_matches": true
+      },
+      {
+        "path": "research/quant/phase84/feature_matrices/xauusd_features_sensitivity_lag_plus.csv",
+        "bytes": 4437174,
+        "sha256": "72b81aa29e2d6a4f35ea7dc72bb7e730ad3ababed0d1ed710265df0786b6b55e",
+        "manifest_matches": true
+      }
+    ],
+    "matrix_shape_and_readiness": "Both matrices report 2,582 unique XAUUSD origins from 2016-11-06 through 2026-11-05, 129 features (85 market, 7 cross_asset, 25 macro, 12 COT); all predictive_eligible flags are false. No all-129-feature-complete rows exist because macro has zero complete rows (24 of 25 populated). No eligible modeling cohort was computed.",
+    "timing_and_exposure": "Feature presence is not point-in-time validity. Bar completion and macro/COT availability lags remain assumptions; PIT is UNKNOWN and evaluation exposure is EXPOSED. Historical intervals cannot be described as untouched holdout."
+  },
+  "protocol_and_claim_audit": {
+    "frozen_protocol_reference": "research/quant/phase84/experiment_specification.json",
+    "protocol_fidelity": "model_execution.json carries the frozen Phase84 specification hash and reports the existing horizons, chronological folds, purge/embargo, train-only preprocessing, ranking metric, and ablation sequence; no new empirical protocol or performance claim was introduced.",
+    "readiness_wording": "Existing runner/config availability is operational readiness only; source-operation authorization and empirical eligibility remain blocked.",
+    "evidence_claims": "Authorization resolution provides official terms URLs and scopes its conclusions to those terms, while explicitly recording account/license, lineage, and row-provenance limitations. Claims are appropriately qualified; this audit did not independently adjudicate provider terms beyond reviewing the recorded evidence.",
+    "owner_actionability": "Missing evidence is listed by source and operation, including source-to-row provenance, applicable permission/license, FRED series rights, verified CFTC retrieval/notice, and reconciliation into structured authorization with evidence hashes."
+  },
+  "no_empirical_execution": {
+    "source_or_data_supplier_invoked_for_research": false,
+    "targets_constructed": false,
+    "models_fitted": false,
+    "predictions_or_scores_generated": false,
+    "metrics_or_ablation_results_computed": false,
+    "basis": "Authorization and model execution artifacts record STOPPED_BEFORE_EMPIRICAL_SUPPLIERS; cohort review was limited to existing artifacts and local CSVs."
+  },
+  "limitations": [
+    "This is an evidence/artifact audit, not a legal opinion or independent verification of upstream licenses, account terms, reviewer identity, or source acquisition history.",
+    "Source warehouse relations and original vendor data were not accessed or rehashed; snapshot consistency is an artifact-level assertion.",
+    "The audit verifies matrix hashes against the Phase84 manifest but does not independently regenerate cohort transformations or validate every field-level claim in source artifacts.",
+    "No empirical ML work was performed, and no predictive readiness or model result is implied."
+  ],
+  "final_artifact_review": {
+    "reviewed_artifacts": [
+      "research/quant/phase86/experiment_specification.json",
+      "research/quant/phase86/final_decision.json",
+      "docs/CODEX_QUANT_PHASE86_AUTHORIZATION_REQUEST.md",
+      "research/quant/phase86/cohort_readiness.json",
+      "research/quant/phase86/model_execution.json"
+    ],
+    "json_parse_status": "ALL_PHASE86_JSON_ARTIFACTS_PARSE",
+    "final_decision_consistency": "RESTRICTED and EMPIRICAL_ML_BLOCKED; referenced phase86 artifacts and request document exist; no source suppliers, targets, model fits, predictions/scores, metrics, ablations, or authorization changes are reported.",
+    "experiment_specification": "The Phase86 wrapper references the frozen Phase84 protocol and model configuration. Their independently recomputed SHA-256 values match the wrapper. The model execution record carries the Phase84 specification SHA-256 (34fe021ea200c9c7834a7a1070c617d7149784efb53d9e0781e9f9f33dc62394), which is correctly the frozen underlying protocol hash, not a hash of the Phase86 wrapper.",
+    "status_and_timestamp_corrections": "Cohort readiness is timestamped 2026-11-13T13:13:12Z and retains descriptive verification/predictive block status. Model execution remains EMPIRICAL_ML_BLOCKED and now references the completed authorization review as RESTRICTED. The runner preparation decision predates that bounded review; no execution readiness wording overrides the block. Final_decision adopts RESTRICTED.",
+    "owner_provider_request": "The document is an actionable evidence request that distinguishes provider/owner evidence needs by source and operation and states it is not an authorization or record of communication. No communication or authorization is claimed.",
+    "file_sha256": {
+      "experiment_specification.json": "0108fe881b1a5c1544e90858575b5aed4b62358311c5cb8cd25fd2b8b17f949d",
+      "final_decision.json": "23b88f9b5da13b29e8510216460b68d0bab9d90d44fec9ececf5091f1585b6e6",
+      "CODEX_QUANT_PHASE86_AUTHORIZATION_REQUEST.md": "ed3e5d136d948e1e62a66b5b06b15f1d768717c7983bbbd4caf4cf049f37b836",
+      "cohort_readiness.json": "59634c1269c9be11beda3a96f40ad2e38f5deb0856f522709e9bc5e923ff458e",
+      "model_execution.json": "70a4568615436c1896ab6a216eb3c39f40d3a2a2d743e86a51513e0834ea76ed"
+    }
+  }
+}

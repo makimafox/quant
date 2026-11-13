@@ -62,6 +62,20 @@ def get_engine() -> Engine:
     return _cached_engine
 
 
+def commit_snapshot_transaction(connection) -> None:
+    """Commit an explicitly opened snapshot transaction across SQLAlchemy 1.4/2.x.
+
+    SQLAlchemy 2 connections expose ``Connection.commit`` by default. The
+    legacy 1.4 API used by the Airflow image does not; issue COMMIT through its
+    driver SQL interface in that case.
+    """
+    commit = getattr(connection, "commit", None)
+    if callable(commit):
+        commit()
+    else:
+        connection.exec_driver_sql("COMMIT")
+
+
 def test_connection() -> bool:
     """Test connection to PostgreSQL Warehouse."""
     try:

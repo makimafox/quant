@@ -1,0 +1,169 @@
+{
+  "phase": 77,
+  "generated_at_utc": "2026-11-13T07:59:50.816979+00:00",
+  "comparison_granularity": "SOURCE_AGGREGATE",
+  "snapshots": [
+    {
+      "role": "frozen_research_baseline",
+      "snapshot_id": "783:783:",
+      "database": "quant_warehouse",
+      "dataset": "public.market_prices",
+      "row_count": 12706,
+      "instrument_count": 5,
+      "fingerprint": "2c542148781c1166988611a8ec85858ca7fe6910048c1c5c0afddca16680efc9",
+      "evidence": "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+      "raw_ohlc_archived": false,
+      "coverage_proxy": "research/features/matrices/2026-11-13_snapshot_783/market_prices.csv"
+    },
+    {
+      "role": "phase77_current_cohort",
+      "snapshot_id": "787:787:",
+      "database": "quant_warehouse",
+      "dataset": "public.market_prices",
+      "row_count": 12706,
+      "instrument_count": 5,
+      "fingerprint": "fa84bb9e1c77d22d0e0048f1cfc9e9c126df25f5e2e44c3a385a81186851089c",
+      "evidence": "research/quant/phase77/raw_cohort_manifest.json",
+      "retained_rows": false,
+      "read_only": true,
+      "coverage_by_instrument": {
+        "DX-Y.NYB": {
+          "row_count": 2514,
+          "first_trade_date": "2016-11-07",
+          "last_trade_date": "2026-11-05"
+        },
+        "XAGUSD": {
+          "row_count": 2582,
+          "first_trade_date": "2016-11-06",
+          "last_trade_date": "2026-11-05"
+        },
+        "XAUUSD": {
+          "row_count": 2582,
+          "first_trade_date": "2016-11-06",
+          "last_trade_date": "2026-11-05"
+        },
+        "^GSPC": {
+          "row_count": 2513,
+          "first_trade_date": "2016-11-07",
+          "last_trade_date": "2026-11-05"
+        },
+        "^VIX": {
+          "row_count": 2515,
+          "first_trade_date": "2016-11-07",
+          "last_trade_date": "2026-11-05"
+        }
+      }
+    },
+    {
+      "role": "prior_phase76_live_check",
+      "snapshot_id": "787:787:",
+      "database": "quant_warehouse",
+      "dataset": "public.market_prices",
+      "row_count": 12706,
+      "fingerprint": "fa84bb9e1c77d22d0e0048f1cfc9e9c126df25f5e2e44c3a385a81186851089c",
+      "evidence": "research/quant/phase76/current_source_fingerprint_check.json",
+      "retained_rows": false,
+      "read_only": true,
+      "same_identity_as_phase77_cohort": true
+    }
+  ],
+  "hash_verification": {
+    "phase76_manifest_path": "research/quant/phase76/reproducibility_manifest.json",
+    "phase76_manifest_sha256": "fa0b8050cd84670c1444444f5b25321fe61efb82c8134363b7236fed69e64c6e",
+    "verified_phase76_artifact_count": 16,
+    "phase76_artifact_count": 16,
+    "verified_frozen_input_count": 16,
+    "frozen_input_count": 16
+  },
+  "row_level_comparison_possible": false,
+  "claims_supported": [
+    "The verified frozen and current snapshots have equal per-instrument row counts and date bounds, using the frozen matrix timestamp index as a coverage proxy.",
+    "The full source fingerprints differ.",
+    "Phase76 prior live check and Phase77 cohort identify the same snapshot ID and source fingerprint.",
+    "Differences cannot be classified as added, modified, or removed observations from retained evidence."
+  ],
+  "claims_not_supported": [
+    "Exact row-level delta",
+    "Exact count of additions, corrections, or removals",
+    "Value-level difference attribution"
+  ],
+  "aggregate_coverage_comparison": {
+    "DX-Y.NYB": {
+      "phase75_feature_matrix_observation_index": {
+        "row_count": 2514,
+        "first_timestamp": "2016-11-07",
+        "last_timestamp": "2026-11-05"
+      },
+      "phase77_raw_cohort": {
+        "row_count": 2514,
+        "first_trade_date": "2016-11-07",
+        "last_trade_date": "2026-11-05"
+      },
+      "row_count_equal": true,
+      "date_bounds_equal": true,
+      "interpretation": "Aggregate coverage agrees; exact raw row equality is unverified."
+    },
+    "XAGUSD": {
+      "phase75_feature_matrix_observation_index": {
+        "row_count": 2582,
+        "first_timestamp": "2016-11-06",
+        "last_timestamp": "2026-11-05"
+      },
+      "phase77_raw_cohort": {
+        "row_count": 2582,
+        "first_trade_date": "2016-11-06",
+        "last_trade_date": "2026-11-05"
+      },
+      "row_count_equal": true,
+      "date_bounds_equal": true,
+      "interpretation": "Aggregate coverage agrees; exact raw row equality is unverified."
+    },
+    "XAUUSD": {
+      "phase75_feature_matrix_observation_index": {
+        "row_count": 2582,
+        "first_timestamp": "2016-11-06",
+        "last_timestamp": "2026-11-05"
+      },
+      "phase77_raw_cohort": {
+        "row_count": 2582,
+        "first_trade_date": "2016-11-06",
+        "last_trade_date": "2026-11-05"
+      },
+      "row_count_equal": true,
+      "date_bounds_equal": true,
+      "interpretation": "Aggregate coverage agrees; exact raw row equality is unverified."
+    },
+    "^GSPC": {
+      "phase75_feature_matrix_observation_index": {
+        "row_count": 2513,
+        "first_timestamp": "2016-11-07",
+        "last_timestamp": "2026-11-05"
+      },
+      "phase77_raw_cohort": {
+        "row_count": 2513,
+        "first_trade_date": "2016-11-07",
+        "last_trade_date": "2026-11-05"
+      },
+      "row_count_equal": true,
+      "date_bounds_equal": true,
+      "interpretation": "Aggregate coverage agrees; exact raw row equality is unverified."
+    },
+    "^VIX": {
+      "phase75_feature_matrix_observation_index": {
+        "row_count": 2515,
+        "first_timestamp": "2016-11-07",
+        "last_timestamp": "2026-11-05"
+      },
+      "phase77_raw_cohort": {
+        "row_count": 2515,
+        "first_trade_date": "2016-11-07",
+        "last_trade_date": "2026-11-05"
+      },
+      "row_count_equal": true,
+      "date_bounds_equal": true,
+      "interpretation": "Aggregate coverage agrees; exact raw row equality is unverified."
+    }
+  },
+  "aggregate_row_counts_and_date_bounds_match": true,
+  "full_source_fingerprints_match": false
+}

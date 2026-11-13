@@ -1,0 +1,218 @@
+{
+  "phase": 80,
+  "generated_at_utc": "2026-11-13T09:49:34.296882+00:00",
+  "status_vocabulary": [
+    "EXECUTED",
+    "EXECUTED_WITH_LIMITATIONS",
+    "BLOCKED_WITH_EVIDENCE",
+    "NOT_APPLICABLE"
+  ],
+  "warehouse_datasets": [
+    {
+      "dataset_id": "public.market_prices",
+      "disposition": "FEATURE_ENGINEERED",
+      "reason": "Historical PIT/first-availability unverified; target and ML permissions unverified; evaluation interval integrity fails.",
+      "evidence": "research/quant/phase80/descriptive_results.json"
+    },
+    {
+      "dataset_id": "public.macro_indicators",
+      "disposition": "FEATURE_ENGINEERED",
+      "reason": "No release/vintage/first-available clock; owner attestation is descriptive/feature engineering only; ML and target rights unverified; holdout integrity fails.",
+      "evidence": "research/quant/phase80/worker_macro_cot.json; research/quant/phase80/macro_cot_extended_analysis.json"
+    },
+    {
+      "dataset_id": "public.cot_positioning",
+      "disposition": "FEATURE_ENGINEERED",
+      "reason": "Report/ingestion dates do not establish release/first availability; operation-specific predictive and target rights unverified; holdout integrity fails.",
+      "evidence": "research/quant/phase80/worker_macro_cot.json; research/quant/phase80/macro_cot_extended_analysis.json"
+    },
+    {
+      "dataset_id": "public.quant_daily_features",
+      "disposition": "BLOCKED_WITH_REASON",
+      "reason": "Multi-source derived table has inherited/partial lineage, source availability and separate operation authorization are not established. No join to market snapshot was made.",
+      "evidence": "research/quant/phase80/warehouse_inventory.json"
+    },
+    {
+      "dataset_id": "public.view_gold_eda_daily",
+      "disposition": "NOT_APPLICABLE",
+      "reason": "Duplicate projection over public.quant_daily_features; not an independent source or observation set and inherits its limits.",
+      "evidence": "research/quant/phase80/warehouse_inventory.json"
+    }
+  ],
+  "required_stages": [
+    {
+      "stage": "warehouse_catalog_discovery",
+      "status": "EXECUTED",
+      "evidence_artifacts": [
+        "research/quant/phase80/warehouse_inventory.json",
+        "research/quant/phase80/snapshot_manifest.json"
+      ],
+      "limitation_reason": null
+    },
+    {
+      "stage": "hypothesis_and_preregistration",
+      "status": "EXECUTED_WITH_LIMITATIONS",
+      "evidence_artifacts": [
+        "research/quant/phase80/descriptive_results.json",
+        "research/quant/phase80/worker_macro_cot.json"
+      ],
+      "limitation_reason": "Hypotheses are falsifiable but analyses are secondary/post hoc to prior phase work, not prospectively frozen before Phase77 cohort results."
+    },
+    {
+      "stage": "feature_specification",
+      "status": "EXECUTED",
+      "evidence_artifacts": [
+        "research/quant/phase80/submission_report.md"
+      ],
+      "limitation_reason": null
+    },
+    {
+      "stage": "feature_implementation",
+      "status": "EXECUTED",
+      "evidence_artifacts": [
+        "research/quant/phase80/analyze_directional_balance.py",
+        "research/quant/phase80/analyze_macro_cot_sensitivity.py",
+        "research/quant/phase80/worker_macro_cot.json"
+      ],
+      "limitation_reason": "Market, macro, and COT use registered feature implementations; no feature values were fabricated."
+    },
+    {
+      "stage": "formula_verification",
+      "status": "EXECUTED",
+      "evidence_artifacts": [
+        "research/quant/phase80/descriptive_results.json",
+        "research/quant/phase80/macro_cot_extended_analysis.json"
+      ],
+      "limitation_reason": "Direct formulas and missing masks match for all tested market, macro, and COT feature/window cells."
+    },
+    {
+      "stage": "descriptive_evaluation",
+      "status": "EXECUTED",
+      "evidence_artifacts": [
+        "research/quant/phase80/descriptive_results.json",
+        "research/quant/phase80/worker_macro_cot.json",
+        "research/quant/phase80/macro_cot_extended_analysis.json"
+      ],
+      "limitation_reason": null
+    },
+    {
+      "stage": "model_eligibility_check",
+      "status": "EXECUTED",
+      "evidence_artifacts": [
+        "research/quant/phase80/worker_integration.json",
+        "research/quant/phase78/dataset_eligibility.json"
+      ],
+      "limitation_reason": "G3 PIT=UNKNOWN; G4 ML authorization=UNKNOWN for ML; G5 target=UNKNOWN; fail-closed, no targets permitted; G6 holdout=FAIL; G7 execution=UNKNOWN / BLOCKED"
+    },
+    {
+      "stage": "model_experiment",
+      "status": "BLOCKED_WITH_EVIDENCE",
+      "evidence_artifacts": [
+        "research/quant/phase80/worker_integration.json",
+        "research/quant/phase79/software_verification.json"
+      ],
+      "limitation_reason": "No dataset passed operation-specific gates; do not construct targets, train, score, ablate, or describe synthetic software evidence as empirical."
+    },
+    {
+      "stage": "statistical_review",
+      "status": "EXECUTED_WITH_LIMITATIONS",
+      "evidence_artifacts": [
+        "research/quant/phase80/descriptive_results.json",
+        "research/quant/phase80/worker_macro_cot.json",
+        "research/quant/phase80/macro_cot_extended_analysis.json"
+      ],
+      "limitation_reason": "Market and macro/COT moving-block intervals are conditional sensitivities. No p-values, causal attribution, guaranteed coverage under nonstationarity, or pooled estimates."
+    },
+    {
+      "stage": "feature_decision",
+      "status": "EXECUTED",
+      "evidence_artifacts": [
+        "research/quant/phase80/submission_report.md"
+      ],
+      "limitation_reason": "Retain market directional balance only as descriptively distinct; no new predictor acceptance. Macro/COT findings remain descriptive; no predictive selection."
+    },
+    {
+      "stage": "research_memory_update",
+      "status": "EXECUTED",
+      "evidence_artifacts": [
+        "research/quant/phase80/submission_report.md",
+        "research/quant/phase80/dataset_coverage_matrix.json"
+      ],
+      "limitation_reason": null
+    },
+    {
+      "stage": "scientific_figure_generation_and_hash_verification",
+      "status": "EXECUTED",
+      "evidence_artifacts": [
+        "reports/figures/phase80/figure_manifest_v3.json"
+      ],
+      "limitation_reason": "PNG, SVG and PDF created with current UTC date; PNG exported at 300 DPI; all hashes verified."
+    },
+    {
+      "stage": "independent_audit",
+      "status": "EXECUTED_WITH_LIMITATIONS",
+      "evidence_artifacts": [
+        "research/quant/phase80/worker_final_audit.json"
+      ],
+      "limitation_reason": "Independent final audit verdict PASS_WITH_LIMITATIONS. Source rights, historical PIT, and empirical predictive eligibility remain unresolved."
+    }
+  ],
+  "research_iterations": [
+    {
+      "iteration": 1,
+      "domain": "market OHLCV",
+      "hypotheses": [
+        "P80-DIRECTIONAL-BALANCE-DISTINCT-01",
+        "P80-MARKET-MARKET-RETURN-CO-MOVEMENT"
+      ],
+      "status": "EXECUTED_WITH_LIMITATIONS"
+    },
+    {
+      "iteration": 2,
+      "domain": "macro indicators",
+      "hypotheses": [
+        "P80-MACRO-NATIVE-CHANGE-STRUCTURE"
+      ],
+      "status": "EXECUTED_WITH_LIMITATIONS"
+    },
+    {
+      "iteration": 3,
+      "domain": "COT positioning",
+      "hypotheses": [
+        "P80-COT-SPREAD-COMPOSITION"
+      ],
+      "status": "EXECUTED_WITH_LIMITATIONS"
+    }
+  ],
+  "model_stage_detail": {
+    "target_construction": "BLOCKED_WITH_EVIDENCE; no empirical target generated",
+    "chronological_training": "BLOCKED_WITH_EVIDENCE; no model fit",
+    "baseline_evaluation": "BLOCKED_WITH_EVIDENCE; no predictions or scores",
+    "feature_ablation": "BLOCKED_WITH_EVIDENCE; no empirical ablation",
+    "walk_forward_validation": "BLOCKED_WITH_EVIDENCE; no empirical folds",
+    "statistical_uncertainty_for_models": "BLOCKED_WITH_EVIDENCE; no model estimates exist",
+    "synthetic_software_verification": "EXECUTED; classification SYNTHETIC_SOFTWARE_TEST only"
+  },
+  "cross_domain_stages": [
+    {
+      "stage": "Market \u00d7 Market",
+      "status": "EXECUTED",
+      "reason": null
+    },
+    {
+      "stage": "Market \u00d7 Macro",
+      "status": "BLOCKED_WITH_EVIDENCE",
+      "reason": "Macro obs_date/source_obs_date are not release, vintage, or first-availability clocks; no valid historical feature-time alignment can be established for a claimed cross-source feature. No join/feature constructed."
+    },
+    {
+      "stage": "Market \u00d7 COT",
+      "status": "BLOCKED_WITH_EVIDENCE",
+      "reason": "COT report_date/ingested_at do not establish publication, revision, or first availability; no valid historical feature-time alignment can be established. No join/feature constructed."
+    },
+    {
+      "stage": "Macro \u00d7 COT",
+      "status": "BLOCKED_WITH_EVIDENCE",
+      "reason": "Both macro release/vintage and COT publication/availability clocks are unknown; cross-source alignment and operation permissions for model use remain unmet. No join/feature constructed."
+    }
+  ]
+}

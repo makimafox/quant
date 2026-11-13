@@ -1,0 +1,84 @@
+{
+  "phase": 87,
+  "schema_version": 1,
+  "decision": "NO_ELIGIBLE_DATASET",
+  "empirical_execution_eligible": false,
+  "scope": "Read existing authorization and eligibility records only; no database query, source supplier, data retrieval, or empirical computation.",
+  "existing_candidate_datasets": [
+    {
+      "dataset_id": "public.market_prices",
+      "observations": "Existing warehouse; Phase77 inventory records 12,706 rows across five instruments, snapshot 787:787:.",
+      "predictive_eligibility": "INELIGIBLE",
+      "reason": "Registry omits predictive operations; mixed source lineage includes TradingView/Yahoo and source-specific predictive permission is absent/unverified. Phase86 mixed cohort decision RESTRICTED."
+    },
+    {
+      "dataset_id": "public.macro_indicators",
+      "observations": "Existing warehouse / Phase84 matrix; FRED-labeled series.",
+      "predictive_eligibility": "INELIGIBLE",
+      "reason": "Target/model operations not authorized in registry; Phase86 records FRED-derived predictive use restricted pending applicable series-owner/institutional permission."
+    },
+    {
+      "dataset_id": "public.cot_positioning",
+      "observations": "Existing warehouse / Phase84 matrix; CFTC-labeled GOLD COT.",
+      "predictive_eligibility": "INELIGIBLE",
+      "reason": "Target/model operations absent from registry; Phase86 does not establish row-level CFTC provenance or dataset-specific reuse notice/attribution."
+    },
+    {
+      "dataset_id": "public.quant_daily_features",
+      "observations": "Existing derived warehouse relation.",
+      "predictive_eligibility": "INELIGIBLE",
+      "reason": "No dataset-specific predictive-use grant; lineage/source authorization unverified."
+    },
+    {
+      "dataset_id": "public.view_gold_eda_daily",
+      "observations": "Existing derived warehouse relation.",
+      "predictive_eligibility": "INELIGIBLE",
+      "reason": "No dataset-specific predictive-use grant; lineage/source authorization unverified."
+    }
+  ],
+  "preferred_available_cohort": {
+    "path": "research/quant/phase84/feature_matrices/xauusd_features_primary_assumption.csv",
+    "snapshot_id": "787:787:",
+    "observations": 2582,
+    "feature_columns": 129,
+    "predictive_eligible": false,
+    "hash_sha256": "6459eeece95eace395353f113cae09d40d5d6ae2a901a231dbe901532a78ba3c",
+    "use_decision": "NOT_USED for predictive research; existing cohort contains source-restricted/unverified observations."
+  },
+  "temporal_assumptions": {
+    "frozen_protocol_cutoff": "After completion of the origin market bar.",
+    "historical_PIT": "UNKNOWN; no PIT claim made.",
+    "evaluation_exposure": "EXPOSED; existing historical intervals are not an untouched final holdout."
+  },
+  "authoritative_records": [
+    {
+      "path": "research/features/data_use_authorization.json",
+      "sha256": "25b445a9bdfc6057c6aeb0fa009bf0f0b5dc8f8a428aabf53c1459c46bc2b96e"
+    },
+    {
+      "path": "research/quant/phase78/dataset_eligibility.json",
+      "sha256": "82fa6c015bfca73c033b33ec188a0be55c41616a93671001b80d9a7fe8955d8f"
+    },
+    {
+      "path": "research/quant/phase82/eligibility_result.json",
+      "sha256": "255685e14b270bcbb306741383e6754cb760d0f1182e089018ac487678f85d4f"
+    },
+    {
+      "path": "research/quant/phase83/execution_eligibility.json",
+      "sha256": "4703d2c597a721ad9c74f8d9fd3907fac2abc13dd095e962ee73a11666ecd2c6"
+    },
+    {
+      "path": "research/quant/phase86/authorization_resolution.json",
+      "sha256": "224db790a90ade6b1211ade62f0e703c6db7db4ed78a860ed0c7eb906ca34fbb"
+    },
+    {
+      "path": "research/quant/phase86/final_decision.json",
+      "sha256": "23b88f9b5da13b29e8510216460b68d0bab9d90d44fec9ececf5091f1585b6e6"
+    },
+    {
+      "path": "research/quant/phase84/reproducibility_manifest.json",
+      "sha256": "c0e6d53b795d7aaa7f3a4709d1760ebc6a61c1d0124e3d690f926251275b7a71"
+    }
+  ],
+  "result": "No existing dataset is recorded as authorized for predictive target construction, model training, and model evaluation. A separately authorized source-specific dataset or rights evidence is required before execution."
+}

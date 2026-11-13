@@ -1,0 +1,145 @@
+{
+  "artifact": "raw_source_inventory",
+  "authorization": {
+    "path": "research/features/data_use_authorization.json",
+    "provider_terms_independently_verified": false,
+    "purpose": "descriptive_statistics and reproducibility_analysis",
+    "scope": "internal PostgreSQL source tables read only",
+    "status": "OWNER_ATTESTED"
+  },
+  "current_source": {
+    "per_instrument": {
+      "DX-Y.NYB": {
+        "first_row_sha256": "a8d2f647625f438ccc0f2bba2ea340cd98034f43b8981d69221045e05e3c53db",
+        "first_trade_date": "2016-11-07",
+        "last_row_sha256": "b122cc3b67b1fb60bf1ead714f1376beec3bb1e85ccce7dd3fe8508fa0e20629",
+        "last_trade_date": "2026-11-05",
+        "ordered_row_content_sha256": "1936e6404b2f869fceef8725b64679ef499bebb68a9ad52916930b8b918b9f7e",
+        "row_count": 2514,
+        "source_identity": {
+          "provider_symbol": "not_supplied",
+          "source": "yfinance",
+          "source_exchange": "not_supplied",
+          "source_interval": "not_supplied"
+        }
+      },
+      "XAGUSD": {
+        "first_row_sha256": "1938d656fe837172eddda1ed2b984d4eb006a90f5a3b064719f62d1bc47ee4bd",
+        "first_trade_date": "2016-11-06",
+        "last_row_sha256": "39de4a1dedaa1934a129028bb03e316d2ca59251f025d93166a90b525f5c6b1a",
+        "last_trade_date": "2026-11-05",
+        "ordered_row_content_sha256": "6598b726987463b4d339db0c7ba84ccc72415232201272e1dc17c0b89d6de0d2",
+        "row_count": 2582,
+        "source_identity": {
+          "provider_symbol": "OANDA:XAGUSD",
+          "source": "tradingview",
+          "source_exchange": "OANDA",
+          "source_interval": "1d"
+        }
+      },
+      "XAUUSD": {
+        "first_row_sha256": "5e9c605df9d60a2a48a6ed4302aa94716bcfdaa746db7ea039804f150a8e24cd",
+        "first_trade_date": "2016-11-06",
+        "last_row_sha256": "9d29bf13d52f3caaf23d20d99e02238959f4b03655e6663564de7e8c07b40116",
+        "last_trade_date": "2026-11-05",
+        "ordered_row_content_sha256": "2301958a40b83e760f7e58a5d6c38e580f1dcb6221b30b7b95e4e7f7f768b922",
+        "row_count": 2582,
+        "source_identity": {
+          "provider_symbol": "OANDA:XAUUSD",
+          "source": "tradingview",
+          "source_exchange": "OANDA",
+          "source_interval": "1d"
+        }
+      },
+      "^GSPC": {
+        "first_row_sha256": "8dee6a00efb60b697ab0004036303963208d022d6b84ed52c46735818cc15737",
+        "first_trade_date": "2016-11-07",
+        "last_row_sha256": "e6cf30a1f7c5f939792b7d6c0ededdc00ce9d55e107ea0516c46c8342870399d",
+        "last_trade_date": "2026-11-05",
+        "ordered_row_content_sha256": "38979504b46dc12e4c1f442bc59f82f063e40c16c897589ace114308e351b6ee",
+        "row_count": 2513,
+        "source_identity": {
+          "provider_symbol": "not_supplied",
+          "source": "yfinance",
+          "source_exchange": "not_supplied",
+          "source_interval": "not_supplied"
+        }
+      },
+      "^VIX": {
+        "first_row_sha256": "9db7c9d7238d0d7bd8187f513c37f7041261affd67924317534186bea3b338df",
+        "first_trade_date": "2016-11-07",
+        "last_row_sha256": "9aec8277175e13fb046aa3a86ee2c83d5aa72338507daa92d95e189a7291888a",
+        "last_trade_date": "2026-11-05",
+        "ordered_row_content_sha256": "c5cc6b0469c5657b8b395c36f385642880c863110566a85b9b771487452543dd",
+        "row_count": 2515,
+        "source_identity": {
+          "provider_symbol": "not_supplied",
+          "source": "yfinance",
+          "source_exchange": "not_supplied",
+          "source_interval": "not_supplied"
+        }
+      }
+    },
+    "registered_input_columns": [
+      "close",
+      "high",
+      "low",
+      "ohlc_valid",
+      "open",
+      "price_status",
+      "symbol",
+      "trade_date"
+    ],
+    "registered_source_fingerprint_sha256": "fa84bb9e1c77d22d0e0048f1cfc9e9c126df25f5e2e44c3a385a81186851089c",
+    "row_count": 12706
+  },
+  "eligible_raw_fields": [
+    "open",
+    "high",
+    "low",
+    "close",
+    "trade_date",
+    "symbol",
+    "price_status",
+    "ohlc_valid"
+  ],
+  "frozen_phase76_source_rows": "FROZEN_RAW_SOURCE_UNAVAILABLE",
+  "generated_at_utc": "2026-11-13T07:59:50.816979+00:00",
+  "phase": 77,
+  "provenance_fields": [
+    "source",
+    "provider_symbol",
+    "source_exchange",
+    "source_interval",
+    "source_timestamp_th",
+    "provider_timestamp_raw",
+    "ingested_at"
+  ],
+  "reason": "Frozen Phase75 matrix directory contains market feature matrix and registry/diagnostics but no raw OHLC. The frozen source fingerprint is distinct from this current warehouse source; Phase76 verification states current rows were discarded.",
+  "schema_columns": [
+    "symbol",
+    "trade_date",
+    "open",
+    "high",
+    "low",
+    "close",
+    "price_status",
+    "ohlc_valid",
+    "source",
+    "provider_symbol",
+    "source_exchange",
+    "source_interval",
+    "source_timestamp_th",
+    "provider_timestamp_raw",
+    "ingested_at"
+  ],
+  "source": {
+    "database": "quant_warehouse",
+    "database_role": "quant",
+    "schema": "public",
+    "snapshot_id": "787:787:",
+    "snapshot_started_at_utc": "2026-11-13T07:59:50.638518+00:00",
+    "table": "market_prices",
+    "transaction_read_only": true
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "schema_version": 1,
+  "phase": 74,
+  "evidence_scope": "Repository-local Phase 72/73 artifacts only; no external terms checked, no warehouse query performed.",
+  "classification_vocabularies": {
+    "authorization": [
+      "AUTHORIZED",
+      "UNVERIFIED",
+      "RESTRICTED",
+      "PROHIBITED",
+      "NOT_APPLICABLE"
+    ],
+    "pit_evidence": [
+      "VERIFIED",
+      "PARTIAL",
+      "UNKNOWN",
+      "CONTRADICTED"
+    ],
+    "output_claim_level": [
+      "DESCRIPTIVE_ONLY",
+      "EXPLORATORY_ASSOCIATION",
+      "EXPLORATORY_MODEL_RESULT",
+      "HISTORICAL_PIT_VALID_RESULT",
+      "PROSPECTIVE_VALIDATED_RESULT"
+    ]
+  },
+  "evidence_references": [
+    "research/features/data_use_authorization.json",
+    "research/eligibility/phase73/dataset_eligibility_matrix.json",
+    "research/eligibility/phase73/rights_target_eligibility.json",
+    "research/eligibility/phase73/pit_evidence.json",
+    "research/eligibility/phase73/evaluation_integrity.json",
+    "research/benchmarks/phase72/eligibility_results.json"
+  ],
+  "title": "Phase 74 Research Mode Specification",
+  "contract": {
+    "required_fields": [
+      "mode",
+      "dataset_id",
+      "intended_operation",
+      "authorization_evidence",
+      "pit_evidence",
+      "evaluation_protocol",
+      "output_claim_level"
+    ],
+    "authorization_evidence_must_bind": [
+      "dataset_id",
+      "source_or_dataset_scope",
+      "intended_operation",
+      "authority",
+      "authority_type=SOURCE_RIGHTS_HOLDER_OR_AUTHORIZED_LICENSEE",
+      "evidence_path",
+      "evidence_sha256",
+      "review_status=APPROVED",
+      "independent_reviewer",
+      "authorization_owner_distinct_from_reviewer",
+      "exact_source_and_instrument_scope_for_model_operations",
+      "frozen_protocol_id_and_sha256_for_model_operations",
+      "reviewed_evidence_sha256_matches_evidence_sha256",
+      "validity_or_recorded_at"
+    ],
+    "pit_evidence_must_bind": [
+      "dataset_id",
+      "observation_version_or_snapshot",
+      "source_availability_or_publication_time",
+      "revision_history",
+      "verification_method"
+    ],
+    "fail_closed_rule": "Unknown, absent, contradictory, hash-mismatched, or out-of-scope authorization blocks the requested operation. A mode name never changes this result.",
+    "pit_rule": "Unknown historical source availability remains UNKNOWN. Observation time and chronological ordering are not source availability evidence.",
+    "claim_ceiling_rule": "The result claim level must be no stronger than the minimum of authorization, PIT, target, evaluation-integrity, prospective-sealing, and audit evidence."
+  },
+  "modes": [
+    {
+      "mode": "DESCRIPTIVE",
+      "code": "A",
+      "purpose": "Authorized descriptive transformations, feature engineering, distribution summaries, and diagnostics.",
+      "required_authorization": [
+        "dataset use",
+        "descriptive_research or feature_engineering operation"
+      ],
+      "pit_requirement": "None for descriptive-only computations; record PIT status as UNKNOWN/PARTIAL/VERIFIED independently.",
+      "evaluation_requirements": [
+        "read-only inputs",
+        "reproducible snapshot and lineage",
+        "no predictive target/model operation"
+      ],
+      "allowed_claim_levels": [
+        "DESCRIPTIVE_ONLY"
+      ],
+      "forbidden_claims": [
+        "historical predictive availability",
+        "leakage-free backtest",
+        "trading performance",
+        "forecast validity"
+      ],
+      "current_state": "Existing registry records owner-attested descriptive_statistics and feature_engineering for three raw tables; it does not independently verify provider terms. Derived quant_daily_features has no dataset-specific authorization record.",
+      "mode_id": "DESCRIPTIVE",
+      "permissions": {
+        "allowed_operations": [
+          "descriptive_statistics",
+          "feature_engineering",
+          "distribution_analysis",
+          "diagnostics"
+        ],
+        "explicitly_not_granted_by_mode": [
+          "source/vendor rights",
+          "publication/export rights",
+          "any operation absent matching authorization evidence"
+        ]
+      },
+      "required_evidence": [
+        "dataset-scoped authorization for descriptive operation",
+        "read-only source snapshot and lineage",
+        "recorded PIT classification; PIT proof not required for DESCRIPTIVE_ONLY claim"
+      ],
+      "limitations": [
+        "historical predictive availability",
+        "leakage-free backtest",
+        "trading performance",
+        "forecast validity"
+      ],
+      "readiness": "AVAILABLE_WITHIN_OWNER_ATTESTED_SCOPE; provider terms not independently authenticated"
+    },
+    {
+      "mode": "RETROSPECTIVE_EXPLORATORY",
+      "code": "B",
+      "purpose": "Authorized historical association exploration; empirical ML only when explicit, operation-scoped authorization covers target construction, training, and evaluation.",
+      "required_authorization": [
+        "dataset use",
+        "target construction if labels are formed",
+        "model training if fitted",
+        "model evaluation if scored",
+        "publication/export if performed"
+      ],
+      "pit_requirement": "Historical PIT may be UNKNOWN only if the output is explicitly exploratory and no historical execution or PIT-valid claim is made.",
+      "evaluation_requirements": [
+        "chronological development splits",
+        "training-fold-only preprocessing",
+        "causal mathematical transformations",
+        "exposure tracking",
+        "previously exposed intervals remain exposed"
+      ],
+      "allowed_claim_levels": [
+        "EXPLORATORY_ASSOCIATION",
+        "EXPLORATORY_MODEL_RESULT"
+      ],
+      "forbidden_claims": [
+        "unbiased historical out-of-sample",
+        "sealed holdout",
+        "historical execution realism",
+        "prospective profitability"
+      ],
+      "current_state": "Empirical predictive ML is blocked: the authorization registry omits targets/training/evaluation; Phase 72 operation authorization is UNKNOWN. Do not construct targets, fit, or score.",
+      "mode_id": "RETROSPECTIVE_EXPLORATORY",
+      "permissions": {
+        "allowed_operations": [
+          "authorized_historical_association_analysis",
+          "authorized_target_construction",
+          "authorized_model_training",
+          "authorized_model_evaluation"
+        ],
+        "explicitly_not_granted_by_mode": [
+          "source/vendor rights",
+          "publication/export rights",
+          "any operation absent matching authorization evidence"
+        ]
+      },
+      "required_evidence": [
+        "dataset and operation-specific authorization",
+        "target-construction authorization before labels",
+        "training authorization before fit",
+        "evaluation authorization before scoring",
+        "chronological split and training-only learned preprocessing",
+        "exposure record and exploratory limitations"
+      ],
+      "limitations": [
+        "unbiased historical out-of-sample",
+        "sealed holdout",
+        "historical execution realism",
+        "prospective profitability"
+      ],
+      "readiness": "BLOCKED_FOR_EMPIRICAL_ML_BY_UNVERIFIED_OPERATION_RIGHTS"
+    },
+    {
+      "mode": "HISTORICAL_PIT_VALID",
+      "code": "C",
+      "purpose": "Historical predictive evaluation with defensible prediction-time information sets.",
+      "required_authorization": [
+        "dataset use",
+        "target construction",
+        "training",
+        "evaluation",
+        "any publication/export"
+      ],
+      "pit_requirement": "VERIFIED historical source availability and revision/vintage history for each value and exact immutable snapshot; verified decision cutoff.",
+      "evaluation_requirements": [
+        "valid target contract",
+        "chronological splits and horizon purge",
+        "training-only preprocessing",
+        "complete exposure history and untouched interval for confirmatory claims",
+        "independent audit"
+      ],
+      "allowed_claim_levels": [
+        "HISTORICAL_PIT_VALID_RESULT"
+      ],
+      "forbidden_claims": [
+        "prospective validation absent future cohort"
+      ],
+      "current_state": "Blocked by unknown PIT, authorization and target gates; Phase 72 G6 exposure gate fails. Existing rows cannot be called sealed holdout.",
+      "mode_id": "HISTORICAL_PIT_VALID",
+      "permissions": {
+        "allowed_operations": [
+          "target_construction",
+          "model_training",
+          "model_evaluation"
+        ],
+        "explicitly_not_granted_by_mode": [
+          "source/vendor rights",
+          "publication/export rights",
+          "any operation absent matching authorization evidence"
+        ]
+      },
+      "required_evidence": [
+        "verified source availability and vintage evidence",
+        "dataset and operation-specific rights",
+        "valid target specification and authorization",
+        "chronological split with horizon purge",
+        "complete exposure history and eligible evaluation interval",
+        "independent audit"
+      ],
+      "limitations": [
+        "prospective validation absent future cohort"
+      ],
+      "readiness": "BLOCKED_BY_UNKNOWN_PIT_RIGHTS_TARGET_AND_EXPOSURE"
+    },
+    {
+      "mode": "PROSPECTIVE_VALIDATION",
+      "code": "D",
+      "purpose": "Preregistered validation on genuinely future observations.",
+      "required_authorization": [
+        "verified dataset and operation-specific rights before any target/model operation"
+      ],
+      "pit_requirement": "Capture and verify source availability, ingestion, observation, revision, snapshot, and prediction cutoff per observation.",
+      "evaluation_requirements": [
+        "timestamped preregistration before observations",
+        "frozen and hashed feature/target/model/evaluation definitions",
+        "sealed future evaluation interval",
+        "forecast-before-outcome and immutable access logs",
+        "mature eligible future observations",
+        "independent audit"
+      ],
+      "allowed_claim_levels": [
+        "PROSPECTIVE_VALIDATED_RESULT"
+      ],
+      "forbidden_claims": [
+        "completion before eligible future observations and matured outcomes exist"
+      ],
+      "current_state": "Protocol-only, not ready. Phase 73 records zero current prospective forecasts and zero matured targets.",
+      "mode_id": "PROSPECTIVE_VALIDATION",
+      "permissions": {
+        "allowed_operations": [
+          "preregistered_target_construction",
+          "frozen_model_training",
+          "prospective_forecasting",
+          "sealed_evaluation"
+        ],
+        "explicitly_not_granted_by_mode": [
+          "source/vendor rights",
+          "publication/export rights",
+          "any operation absent matching authorization evidence"
+        ]
+      },
+      "required_evidence": [
+        "verified dataset and operation rights",
+        "timestamped preregistration",
+        "frozen and hashed features/model/evaluation",
+        "per-observation availability and revision evidence",
+        "future sealed cohort and immutable access/forecast logs",
+        "mature outcomes",
+        "independent audit"
+      ],
+      "limitations": [
+        "completion before eligible future observations and matured outcomes exist"
+      ],
+      "readiness": "PROTOCOL_ONLY; NO_ELIGIBLE_FUTURE_COHORT"
+    }
+  ],
+  "result_classification_policy": {
+    "descriptive": "DESCRIPTIVE_ONLY",
+    "historical exploratory association": "EXPLORATORY_ASSOCIATION",
+    "authorized exploratory ML": "EXPLORATORY_MODEL_RESULT",
+    "PIT-valid historical": "HISTORICAL_PIT_VALID_RESULT",
+    "prospective validated": "PROSPECTIVE_VALIDATED_RESULT",
+    "promotion": "Requires all evidence gates for the higher claim; manual mode selection cannot promote."
+  }
+}

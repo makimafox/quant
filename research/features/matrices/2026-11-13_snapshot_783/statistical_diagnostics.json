@@ -1,0 +1,2306 @@
+{
+  "analysis_code_path": "src/quant/eda/features/matrix_diagnostics.py",
+  "analysis_code_sha256": "0a54dc7080d9d4883ae7e8846a5fe0f090a0c7cfa4a3d3f680483153c3c1ce38",
+  "bundle_artifact_verification": {
+    "status": "PASS",
+    "verified_sha256": {
+      "bundle_feature_registry": "4fb69d114ccdceea5fb8b92f5a4526ec40e444d3eaa8df921cdbc3a14ac04076",
+      "data_use_authorization": "25b445a9bdfc6057c6aeb0fa009bf0f0b5dc8f8a428aabf53c1459c46bc2b96e",
+      "dataset_inventory": "ee96131d2278a35ee21358eb3802dc49d295dbe6c08bbbe8f61d299769345b50",
+      "global_feature_registry": "dfe70f6b010834be372e89ec3e1ea22abbc6cd8e4701c9e45c2eabc9602edcef",
+      "hypothesis_registry": "b709615ccef4c1ffb242171ee72062213f46fad9663a001386c167f084f47fb5",
+      "implementation:src/quant/eda/features/contracts.py": "34b6a614ab62262e448aebc61dd438d0b9af5e64d2a780136853f72b8b9dd3b1",
+      "implementation:src/quant/eda/features/cot_dynamics.py": "14f8253b62a54f1c197be0b0bff6a45b99102adb7df8d4f55abe8d62004da5d1",
+      "implementation:src/quant/eda/features/dataset_catalog.py": "39a1ce17476a1e05e523600f47273a891f7deecc17ab2db328e453f17e8825db",
+      "implementation:src/quant/eda/features/feature_matrix.py": "c6914acf6dea03fa93e643ab31e533647df3b362e10fa412b97e6acd31c984f9",
+      "implementation:src/quant/eda/features/macro_cot_features.py": "2d9e53224927de2ff3d29796c4b32afd6c20cc5927740a1df44119dd10d55db3",
+      "implementation:src/quant/eda/features/macro_dynamics.py": "90142eccd15c59fd948a42e87e85e6948ac311f82ab29b56a4c4eedca59bfad0",
+      "implementation:src/quant/eda/features/market_dynamics.py": "e22368201a4166c366481c716b3c0cfc892d1662395bc4c9e3c7fa0de888d960",
+      "implementation:src/quant/eda/features/price_structure.py": "1e912ba5bf71f08db4dfabcc856d79ef200f9847b52fddc8c33ba61936013096",
+      "implementation:src/quant/eda/features/volatility_dynamics.py": "1e5a73c61cf618a331d98ceb4f33bba4e306d4dd902c31a9c97d7ee934029b59",
+      "implementation:src/quant/eda/features/volatility_features.py": "9184b30d5f6397f0b335e3185aa1192bcad46aa112c6d6ba9c4d76fde1dc1e39",
+      "phase68_screening": "ae4a0b34aa2b42f3a090d82c9fe2fc9c6d2ea5b8aa5ef87febbd34742036aeb5"
+    }
+  },
+  "database_snapshot_id": "783:783:",
+  "diagnostic_version": 1,
+  "groups": {
+    "cot_positioning": {
+      "features": [
+        "cot_noncommercial_spread_share@1.0.0",
+        "cot_net_position_change@1.0.0",
+        "cot_net_position_share@1.0.0"
+      ],
+      "instruments": {
+        "GOLD": {
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "feature_stats": {
+            "cot_net_position_change@1.0.0": {
+              "coverage": 0.9980842911877394,
+              "finite_count": 521,
+              "mean": -72.34165067178503,
+              "quantiles": {
+                "q05": -29442.0,
+                "q50": -97.0,
+                "q95": 31542.0
+              },
+              "std": 18414.725504396774,
+              "unique_count": 518
+            },
+            "cot_net_position_share@1.0.0": {
+              "coverage": 1.0,
+              "finite_count": 522,
+              "mean": 0.37316026437929906,
+              "quantiles": {
+                "q05": 0.13838313007238168,
+                "q50": 0.39569802381306485,
+                "q95": 0.5346226337744814
+              },
+              "std": 0.12460281135012544,
+              "unique_count": 522
+            },
+            "cot_noncommercial_spread_share@1.0.0": {
+              "coverage": 1.0,
+              "finite_count": 522,
+              "mean": 0.1411643023076295,
+              "quantiles": {
+                "q05": 0.08958756393786144,
+                "q50": 0.14005807363323575,
+                "q95": 0.20603137323603504
+              },
+              "std": 0.035584461387806826,
+              "unique_count": 522
+            }
+          },
+          "row_count": 522,
+          "within_instrument_feature_correlations": [
+            {
+              "feature_a": "cot_noncommercial_spread_share@1.0.0",
+              "feature_b": "cot_net_position_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 521,
+              "spearman_rho": -0.041660517440393736
+            },
+            {
+              "feature_a": "cot_noncommercial_spread_share@1.0.0",
+              "feature_b": "cot_net_position_share@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 522,
+              "spearman_rho": -0.4104662271243243
+            },
+            {
+              "feature_a": "cot_net_position_change@1.0.0",
+              "feature_b": "cot_net_position_share@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 521,
+              "spearman_rho": 0.1372046125423175
+            }
+          ]
+        }
+      },
+      "matrix_sha256": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b",
+      "row_count": 522
+    },
+    "macro_indicators": {
+      "features": [
+        "macro_change_acceleration@1.0.0",
+        "macro_change_directional_balance_20@1.0.0",
+        "macro_change_volatility_20@1.0.0",
+        "macro_native_change@1.0.0"
+      ],
+      "instruments": {
+        "CPIAUCSL": {
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "feature_stats": {
+            "macro_change_acceleration@1.0.0": {
+              "coverage": 0.9576271186440678,
+              "finite_count": 113,
+              "mean": 2.137540781428632e-05,
+              "quantiles": {
+                "q05": -0.0036465236063828797,
+                "q50": 0.0001021330250448,
+                "q95": 0.005021978730473858
+              },
+              "std": 0.0028526221422548333,
+              "unique_count": 113
+            },
+            "macro_change_directional_balance_20@1.0.0": {
+              "coverage": 0.7288135593220338,
+              "finite_count": 86,
+              "mean": 0.8093023255813959,
+              "quantiles": {
+                "q05": 0.5249999999999999,
+                "q50": 0.9,
+                "q95": 1.0
+              },
+              "std": 0.14276917361848293,
+              "unique_count": 7
+            },
+            "macro_change_volatility_20@1.0.0": {
+              "coverage": 0.7288135593220338,
+              "finite_count": 86,
+              "mean": 0.0023682567531013473,
+              "quantiles": {
+                "q05": 0.0012850345637701,
+                "q50": 0.0025822128077605,
+                "q95": 0.003677262836222975
+              },
+              "std": 0.000926600475398889,
+              "unique_count": 86
+            },
+            "macro_native_change@1.0.0": {
+              "coverage": 0.9745762711864406,
+              "finite_count": 115,
+              "mean": 0.0028246812620512695,
+              "quantiles": {
+                "q05": -0.00072512773201063,
+                "q50": 0.0026140325562822,
+                "q95": 0.00849313033729018
+              },
+              "std": 0.0028767536258613264,
+              "unique_count": 115
+            }
+          },
+          "row_count": 118,
+          "within_instrument_feature_correlations": [
+            {
+              "feature_a": "macro_change_acceleration@1.0.0",
+              "feature_b": "macro_change_directional_balance_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 86,
+              "spearman_rho": -0.01294263759309093
+            },
+            {
+              "feature_a": "macro_change_acceleration@1.0.0",
+              "feature_b": "macro_change_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 86,
+              "spearman_rho": 0.02172743997358366
+            },
+            {
+              "feature_a": "macro_change_acceleration@1.0.0",
+              "feature_b": "macro_native_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 113,
+              "spearman_rho": 0.48833921085900595
+            },
+            {
+              "feature_a": "macro_change_directional_balance_20@1.0.0",
+              "feature_b": "macro_change_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 86,
+              "spearman_rho": -0.12297981351843632
+            },
+            {
+              "feature_a": "macro_change_directional_balance_20@1.0.0",
+              "feature_b": "macro_native_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 86,
+              "spearman_rho": 0.11233456836727125
+            },
+            {
+              "feature_a": "macro_change_volatility_20@1.0.0",
+              "feature_b": "macro_native_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 86,
+              "spearman_rho": 0.3015142223689797
+            }
+          ]
+        },
+        "DFF": {
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "feature_stats": {
+            "macro_change_acceleration@1.0.0": {
+              "coverage": 0.9994525047905831,
+              "finite_count": 3651,
+              "mean": 3.7488272323903064e-19,
+              "quantiles": {
+                "q05": -0.0099999999999999,
+                "q50": 0.0,
+                "q95": 0.0099999999999997
+              },
+              "std": 0.05613145041799113,
+              "unique_count": 84
+            },
+            "macro_change_directional_balance_20@1.0.0": {
+              "coverage": 0.9945250479058309,
+              "finite_count": 3633,
+              "mean": 0.00275254610514726,
+              "quantiles": {
+                "q05": -0.05,
+                "q50": 0.0,
+                "q95": 0.1
+              },
+              "std": 0.056993011345440506,
+              "unique_count": 14
+            },
+            "macro_change_volatility_20@1.0.0": {
+              "coverage": 0.9945250479058309,
+              "finite_count": 3633,
+              "mean": 0.01725972378414692,
+              "quantiles": {
+                "q05": 0.0,
+                "q50": 0.0021794494717708,
+                "q95": 0.0829435617834252
+              },
+              "std": 0.0344469134818097,
+              "unique_count": 193
+            },
+            "macro_native_change@1.0.0": {
+              "coverage": 0.9997262523952916,
+              "finite_count": 3652,
+              "mean": 0.0009501642935377875,
+              "quantiles": {
+                "q05": 0.0,
+                "q50": 0.0,
+                "q95": 0.0
+              },
+              "std": 0.039465071909500965,
+              "unique_count": 56
+            }
+          },
+          "row_count": 3653,
+          "within_instrument_feature_correlations": [
+            {
+              "feature_a": "macro_change_acceleration@1.0.0",
+              "feature_b": "macro_change_directional_balance_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 3633,
+              "spearman_rho": 0.01807554539868408
+            },
+            {
+              "feature_a": "macro_change_acceleration@1.0.0",
+              "feature_b": "macro_change_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 3633,
+              "spearman_rho": 0.0010661230354791153
+            },
+            {
+              "feature_a": "macro_change_acceleration@1.0.0",
+              "feature_b": "macro_native_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 3651,
+              "spearman_rho": 0.6722292772237073
+            },
+            {
+              "feature_a": "macro_change_directional_balance_20@1.0.0",
+              "feature_b": "macro_change_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 3633,
+              "spearman_rho": 0.19593263774431605
+            },
+            {
+              "feature_a": "macro_change_directional_balance_20@1.0.0",
+              "feature_b": "macro_native_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 3633,
+              "spearman_rho": 0.24083975659127616
+            },
+            {
+              "feature_a": "macro_change_volatility_20@1.0.0",
+              "feature_b": "macro_native_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 3633,
+              "spearman_rho": 0.005119172304129177
+            }
+          ]
+        },
+        "DFII10": {
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "feature_stats": {
+            "macro_change_acceleration@1.0.0": {
+              "coverage": 0.8727481793790725,
+              "finite_count": 2277,
+              "mean": -0.0003162055335968368,
+              "quantiles": {
+                "q05": -0.1,
+                "q50": 0.0,
+                "q95": 0.10000000000000006
+              },
+              "std": 0.06785365057472043,
+              "unique_count": 229
+            },
+            "macro_change_directional_balance_20@1.0.0": {
+              "coverage": 0.27558451513990034,
+              "finite_count": 719,
+              "mean": -0.02197496522948539,
+              "quantiles": {
+                "q05": -0.2999999999999999,
+                "q50": -0.05,
+                "q95": 0.3499999999999999
+              },
+              "std": 0.2076623959256455,
+              "unique_count": 23
+            },
+            "macro_change_volatility_20@1.0.0": {
+              "coverage": 0.27558451513990034,
+              "finite_count": 719,
+              "mean": 0.044568180419977996,
+              "quantiles": {
+                "q05": 0.02219797288042297,
+                "q50": 0.0369999999999997,
+                "q95": 0.08473115729142153
+              },
+              "std": 0.02598450026596341,
+              "unique_count": 630
+            },
+            "macro_native_change@1.0.0": {
+              "coverage": 0.915293215791491,
+              "finite_count": 2388,
+              "mean": 0.0009882747068676717,
+              "quantiles": {
+                "q05": -0.07,
+                "q50": 0.0,
+                "q95": 0.0799999999999998
+              },
+              "std": 0.048811031840803834,
+              "unique_count": 127
+            }
+          },
+          "row_count": 2609,
+          "within_instrument_feature_correlations": [
+            {
+              "feature_a": "macro_change_acceleration@1.0.0",
+              "feature_b": "macro_change_directional_balance_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 719,
+              "spearman_rho": 0.0063596392336660885
+            },
+            {
+              "feature_a": "macro_change_acceleration@1.0.0",
+              "feature_b": "macro_change_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 719,
+              "spearman_rho": 0.014257369543527085
+            },
+            {
+              "feature_a": "macro_change_acceleration@1.0.0",
+              "feature_b": "macro_native_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2277,
+              "spearman_rho": 0.6525001562467052
+            },
+            {
+              "feature_a": "macro_change_directional_balance_20@1.0.0",
+              "feature_b": "macro_change_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 719,
+              "spearman_rho": 0.16599112430197308
+            },
+            {
+              "feature_a": "macro_change_directional_balance_20@1.0.0",
+              "feature_b": "macro_native_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 719,
+              "spearman_rho": 0.20101276954715205
+            },
+            {
+              "feature_a": "macro_change_volatility_20@1.0.0",
+              "feature_b": "macro_native_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 719,
+              "spearman_rho": 0.03422186977699396
+            }
+          ]
+        }
+      },
+      "matrix_sha256": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+      "row_count": 6380
+    },
+    "market_prices": {
+      "features": [
+        "price_path_efficiency_20@1.0.0",
+        "price_directional_balance_20@1.0.0",
+        "realized_volatility_20@1.0.0",
+        "parkinson_volatility_20@1.0.0",
+        "garman_klass_volatility_20@1.0.0",
+        "candle_body_range_fraction@1.0.0",
+        "open_to_prior_close_log_change@1.0.0",
+        "log_range_autocorrelation_1_20@1.0.0",
+        "close_location_value@1.0.0"
+      ],
+      "instruments": {
+        "DX-Y.NYB": {
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "feature_stats": {
+            "candle_body_range_fraction@1.0.0": {
+              "coverage": 1.0,
+              "finite_count": 2514,
+              "mean": 0.02399716625708695,
+              "quantiles": {
+                "q05": -0.8148128002700601,
+                "q50": 0.04495874496350545,
+                "q95": 0.8157893768174417
+              },
+              "std": 0.5349217996765258,
+              "unique_count": 2447
+            },
+            "close_location_value@1.0.0": {
+              "coverage": 1.0,
+              "finite_count": 2514,
+              "mean": 0.020505658487012513,
+              "quantiles": {
+                "q05": -0.8783058652738829,
+                "q50": 0.043473693805402,
+                "q95": 0.8709498397194185
+              },
+              "std": 0.5918021833978429,
+              "unique_count": 2380
+            },
+            "garman_klass_volatility_20@1.0.0": {
+              "coverage": 0.992442322991249,
+              "finite_count": 2495,
+              "mean": 0.00380866159838012,
+              "quantiles": {
+                "q05": 0.0024357868444338303,
+                "q50": 0.0036292897924105,
+                "q95": 0.0060750131192720885
+              },
+              "std": 0.0011489590811345819,
+              "unique_count": 2495
+            },
+            "log_range_autocorrelation_1_20@1.0.0": {
+              "coverage": 0.9920445505171042,
+              "finite_count": 2494,
+              "mean": 0.019647905140146995,
+              "quantiles": {
+                "q05": -0.36301021603325745,
+                "q50": 0.00986900815812845,
+                "q95": 0.4545611952463948
+              },
+              "std": 0.24762562846451663,
+              "unique_count": 2494
+            },
+            "open_to_prior_close_log_change@1.0.0": {
+              "coverage": 0.9996022275258553,
+              "finite_count": 2513,
+              "mean": -8.915963375958023e-05,
+              "quantiles": {
+                "q05": -0.0016012990361571199,
+                "q50": -9.39211825734192e-05,
+                "q95": 0.0013754408460545607
+              },
+              "std": 0.0011913763406484106,
+              "unique_count": 2253
+            },
+            "parkinson_volatility_20@1.0.0": {
+              "coverage": 0.992442322991249,
+              "finite_count": 2495,
+              "mean": 0.003802830985906784,
+              "quantiles": {
+                "q05": 0.0024628461957181,
+                "q50": 0.0035910178776651,
+                "q95": 0.0058762804933000104
+              },
+              "std": 0.0011431031725056555,
+              "unique_count": 2495
+            },
+            "price_directional_balance_20@1.0.0": {
+              "coverage": 0.9920445505171042,
+              "finite_count": 2494,
+              "mean": 0.014595028067361664,
+              "quantiles": {
+                "q05": -0.2999999999999999,
+                "q50": 0.0,
+                "q95": 0.4
+              },
+              "std": 0.20301946636162782,
+              "unique_count": 27
+            },
+            "price_path_efficiency_20@1.0.0": {
+              "coverage": 0.9920445505171042,
+              "finite_count": 2494,
+              "mean": 0.2240460484778607,
+              "quantiles": {
+                "q05": 0.02035463463096029,
+                "q50": 0.20019107041892675,
+                "q95": 0.5158012776064714
+              },
+              "std": 0.15086189778149783,
+              "unique_count": 2488
+            },
+            "realized_volatility_20@1.0.0": {
+              "coverage": 0.9920445505171042,
+              "finite_count": 2494,
+              "mean": 0.017464521703777394,
+              "quantiles": {
+                "q05": 0.01081030529400985,
+                "q50": 0.01609793206888905,
+                "q95": 0.027790038792670144
+              },
+              "std": 0.005796544965992079,
+              "unique_count": 2494
+            }
+          },
+          "row_count": 2514,
+          "within_instrument_feature_correlations": [
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "price_directional_balance_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.06988676696552384
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "realized_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.0496060353351574
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "parkinson_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.06184144159809428
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.06305385121219381
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.018818469227305568
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.017087536483059572
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.09907992906180106
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.01117660947768648
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "realized_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": -0.08611519717612226
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "parkinson_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": -0.08290379340228599
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": -0.06886136014910262
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.20774081625891486
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.05975959732500979
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.09996298445725034
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.19475773516639167
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "parkinson_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.9051068070266914
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.8499107618599492
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": -0.020599273262650836
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": -0.030239644483519266
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.04493615929179584
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": -0.03195095868201585
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": true,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.9848522425765724
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.012529588571131199
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.05075778642450424
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.060526358737119944
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.018053427065775673
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.008991631024770798
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.05026044712462242
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.052457324910983046
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.01168987131888969
+            },
+            {
+              "feature_a": "candle_body_range_fraction@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2513,
+              "spearman_rho": 0.0226542815561282
+            },
+            {
+              "feature_a": "candle_body_range_fraction@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.007234799062159148
+            },
+            {
+              "feature_a": "candle_body_range_fraction@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2514,
+              "spearman_rho": 0.8632698989959524
+            },
+            {
+              "feature_a": "open_to_prior_close_log_change@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": -0.015977776308153092
+            },
+            {
+              "feature_a": "open_to_prior_close_log_change@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2513,
+              "spearman_rho": 0.02857993738458325
+            },
+            {
+              "feature_a": "log_range_autocorrelation_1_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": -0.009711762193913625
+            }
+          ]
+        },
+        "XAGUSD": {
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "feature_stats": {
+            "candle_body_range_fraction@1.0.0": {
+              "coverage": 1.0,
+              "finite_count": 2582,
+              "mean": 0.0302336263934874,
+              "quantiles": {
+                "q05": -0.7818293150770214,
+                "q50": 0.0377668842278403,
+                "q95": 0.8257140907888624
+              },
+              "std": 0.5119726877181995,
+              "unique_count": 2582
+            },
+            "close_location_value@1.0.0": {
+              "coverage": 1.0,
+              "finite_count": 2582,
+              "mean": 0.05526981139412913,
+              "quantiles": {
+                "q05": -0.8513816523168191,
+                "q50": 0.0704583619177855,
+                "q95": 0.9185565902138169
+              },
+              "std": 0.5792510671233876,
+              "unique_count": 2570
+            },
+            "garman_klass_volatility_20@1.0.0": {
+              "coverage": 0.9926413632842758,
+              "finite_count": 2563,
+              "mean": 0.018134128480642626,
+              "quantiles": {
+                "q05": 0.00921353749013297,
+                "q50": 0.0158962093290613,
+                "q95": 0.03577894852160794
+              },
+              "std": 0.010414836249906093,
+              "unique_count": 2563
+            },
+            "log_range_autocorrelation_1_20@1.0.0": {
+              "coverage": 0.9922540666150271,
+              "finite_count": 2562,
+              "mean": 0.0043096930941402415,
+              "quantiles": {
+                "q05": -0.3475473323432252,
+                "q50": -0.0086857234255334,
+                "q95": 0.4053504825765469
+              },
+              "std": 0.22305282876800636,
+              "unique_count": 2562
+            },
+            "open_to_prior_close_log_change@1.0.0": {
+              "coverage": 0.9996127033307514,
+              "finite_count": 2581,
+              "mean": 7.517655407708764e-05,
+              "quantiles": {
+                "q05": -0.0007058720017797,
+                "q50": 0.0,
+                "q95": 0.0012584909452347
+              },
+              "std": 0.0021681214767082803,
+              "unique_count": 613
+            },
+            "parkinson_volatility_20@1.0.0": {
+              "coverage": 0.9926413632842758,
+              "finite_count": 2563,
+              "mean": 0.01805506250158144,
+              "quantiles": {
+                "q05": 0.00918101057444514,
+                "q50": 0.0154868692486836,
+                "q95": 0.035559566430406205
+              },
+              "std": 0.010526358955406755,
+              "unique_count": 2563
+            },
+            "price_directional_balance_20@1.0.0": {
+              "coverage": 0.9922540666150271,
+              "finite_count": 2562,
+              "mean": 0.0518735362997658,
+              "quantiles": {
+                "q05": -0.2999999999999999,
+                "q50": 0.1,
+                "q95": 0.4
+              },
+              "std": 0.19597273577970303,
+              "unique_count": 15
+            },
+            "price_path_efficiency_20@1.0.0": {
+              "coverage": 0.9922540666150271,
+              "finite_count": 2562,
+              "mean": 0.2350089864907732,
+              "quantiles": {
+                "q05": 0.01868973058478557,
+                "q50": 0.2080024807224817,
+                "q95": 0.5430006701873363
+              },
+              "std": 0.1658306744368409,
+              "unique_count": 2562
+            },
+            "realized_volatility_20@1.0.0": {
+              "coverage": 0.9922540666150271,
+              "finite_count": 2562,
+              "mean": 0.07888941261368697,
+              "quantiles": {
+                "q05": 0.03806962272834085,
+                "q50": 0.0658423465354165,
+                "q95": 0.16353060047912485
+              },
+              "std": 0.04902967569275198,
+              "unique_count": 2562
+            }
+          },
+          "row_count": 2582,
+          "within_instrument_feature_correlations": [
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "price_directional_balance_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.08015095581329902
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "realized_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.00992756335170033
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "parkinson_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.021268108778970538
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.026609849372737856
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.038555222690644576
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": -0.01853977227566313
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.1327723242110621
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.041503704587878255
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "realized_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.08057157995120905
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "parkinson_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.08490497440186542
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.08354354071047948
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.20041672260442506
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.0420832680037756
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.11130119963552366
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.20774634365511632
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "parkinson_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.9562215973080267
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.917579292271297
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.027190808656336215
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.07295335902855067
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.23458817292981413
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.03776681918024571
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": true,
+              "paired_finite_n": 2563,
+              "spearman_rho": 0.9928624516117918
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2563,
+              "spearman_rho": 0.022014289294699785
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2563,
+              "spearman_rho": 0.07834727868669131
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.2154116392375425
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2563,
+              "spearman_rho": 0.042545991484027816
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2563,
+              "spearman_rho": 0.019828987980247632
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2563,
+              "spearman_rho": 0.07996683223390509
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.20464146282220178
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2563,
+              "spearman_rho": 0.043080749666379
+            },
+            {
+              "feature_a": "candle_body_range_fraction@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2581,
+              "spearman_rho": -0.011334087643110955
+            },
+            {
+              "feature_a": "candle_body_range_fraction@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.013810635847514218
+            },
+            {
+              "feature_a": "candle_body_range_fraction@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2582,
+              "spearman_rho": 0.8413349448089538
+            },
+            {
+              "feature_a": "open_to_prior_close_log_change@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": -0.016852263232709597
+            },
+            {
+              "feature_a": "open_to_prior_close_log_change@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2581,
+              "spearman_rho": 0.009429023444134543
+            },
+            {
+              "feature_a": "log_range_autocorrelation_1_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.003889747898546828
+            }
+          ]
+        },
+        "XAUUSD": {
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "feature_stats": {
+            "candle_body_range_fraction@1.0.0": {
+              "coverage": 1.0,
+              "finite_count": 2582,
+              "mean": 0.0491833239727312,
+              "quantiles": {
+                "q05": -0.7796950863289199,
+                "q50": 0.0756473038063161,
+                "q95": 0.8419161677581225
+              },
+              "std": 0.5195211232271459,
+              "unique_count": 2582
+            },
+            "close_location_value@1.0.0": {
+              "coverage": 1.0,
+              "finite_count": 2582,
+              "mean": 0.04929464374147395,
+              "quantiles": {
+                "q05": -0.8373208753722188,
+                "q50": 0.0603735128132326,
+                "q95": 0.9075478007058099
+              },
+              "std": 0.5795944392180207,
+              "unique_count": 2582
+            },
+            "garman_klass_volatility_20@1.0.0": {
+              "coverage": 0.9926413632842758,
+              "finite_count": 2563,
+              "mean": 0.009373158846445268,
+              "quantiles": {
+                "q05": 0.0054610518217569105,
+                "q50": 0.0083713202294915,
+                "q95": 0.016620241685974355
+              },
+              "std": 0.004231958194483315,
+              "unique_count": 2563
+            },
+            "log_range_autocorrelation_1_20@1.0.0": {
+              "coverage": 0.9922540666150271,
+              "finite_count": 2562,
+              "mean": 0.001568742692891116,
+              "quantiles": {
+                "q05": -0.3824686337457584,
+                "q50": -0.032306974294953744,
+                "q95": 0.44924316850801144
+              },
+              "std": 0.2545249888819131,
+              "unique_count": 2562
+            },
+            "open_to_prior_close_log_change@1.0.0": {
+              "coverage": 0.9996127033307514,
+              "finite_count": 2581,
+              "mean": 8.226836181382537e-05,
+              "quantiles": {
+                "q05": -0.0003103503880763,
+                "q50": 0.0,
+                "q95": 0.0010046760322559
+              },
+              "std": 0.0011881084547946447,
+              "unique_count": 624
+            },
+            "parkinson_volatility_20@1.0.0": {
+              "coverage": 0.9926413632842758,
+              "finite_count": 2563,
+              "mean": 0.009328267295525288,
+              "quantiles": {
+                "q05": 0.0053788215286337294,
+                "q50": 0.0083433274947977,
+                "q95": 0.016877167222449183
+              },
+              "std": 0.004184325670526694,
+              "unique_count": 2563
+            },
+            "price_directional_balance_20@1.0.0": {
+              "coverage": 0.9922540666150271,
+              "finite_count": 2562,
+              "mean": 0.07466822794691645,
+              "quantiles": {
+                "q05": -0.2999999999999999,
+                "q50": 0.1,
+                "q95": 0.4
+              },
+              "std": 0.19928216354762246,
+              "unique_count": 13
+            },
+            "price_path_efficiency_20@1.0.0": {
+              "coverage": 0.9922540666150271,
+              "finite_count": 2562,
+              "mean": 0.23970207935527485,
+              "quantiles": {
+                "q05": 0.01851574967296903,
+                "q50": 0.20476706483731877,
+                "q95": 0.5825128664896484
+              },
+              "std": 0.1777643883430016,
+              "unique_count": 2562
+            },
+            "realized_volatility_20@1.0.0": {
+              "coverage": 0.9922540666150271,
+              "finite_count": 2562,
+              "mean": 0.041042300591635245,
+              "quantiles": {
+                "q05": 0.021890538619541003,
+                "q50": 0.0361535315843333,
+                "q95": 0.08269335775364804
+              },
+              "std": 0.019095245358955737,
+              "unique_count": 2562
+            }
+          },
+          "row_count": 2582,
+          "within_instrument_feature_correlations": [
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "price_directional_balance_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.20302716374506935
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "realized_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": -0.06968743239891304
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "parkinson_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": -0.05948515100642577
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": -0.053078578969118155
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.07484776686954861
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": -0.0036881270833031303
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.0549098232569538
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.07572365034093965
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "realized_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.0017064071188414892
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "parkinson_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": -0.008080614120865985
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": -0.01072258619367595
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.20453651865505004
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.0007692404539492392
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.10271230055276905
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.21571249287132932
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "parkinson_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.9514276173051063
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.90452572384035
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": -0.015224720764190779
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.15145054607082248
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.2808510143937316
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.01034830133699725
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": true,
+              "paired_finite_n": 2563,
+              "spearman_rho": 0.9907575617188328
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2563,
+              "spearman_rho": -0.021131363775641565
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2563,
+              "spearman_rho": 0.15974421110294226
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.32612047039283704
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2563,
+              "spearman_rho": 0.004990577903106732
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2563,
+              "spearman_rho": -0.024184509592059294
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2563,
+              "spearman_rho": 0.1610594820320559
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.3353788789268069
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2563,
+              "spearman_rho": 0.0027169771943760476
+            },
+            {
+              "feature_a": "candle_body_range_fraction@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2581,
+              "spearman_rho": 0.00987610608238951
+            },
+            {
+              "feature_a": "candle_body_range_fraction@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.027327374708641806
+            },
+            {
+              "feature_a": "candle_body_range_fraction@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2582,
+              "spearman_rho": 0.8576829442522427
+            },
+            {
+              "feature_a": "open_to_prior_close_log_change@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.04895098567571
+            },
+            {
+              "feature_a": "open_to_prior_close_log_change@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2581,
+              "spearman_rho": 0.016387866920899503
+            },
+            {
+              "feature_a": "log_range_autocorrelation_1_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2562,
+              "spearman_rho": 0.031503981334353975
+            }
+          ]
+        },
+        "^GSPC": {
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "feature_stats": {
+            "candle_body_range_fraction@1.0.0": {
+              "coverage": 1.0,
+              "finite_count": 2513,
+              "mean": 0.07217406799893143,
+              "quantiles": {
+                "q05": -0.8251000219100739,
+                "q50": 0.0819480964902252,
+                "q95": 0.8862009776743396
+              },
+              "std": 0.5579312177501217,
+              "unique_count": 2512
+            },
+            "close_location_value@1.0.0": {
+              "coverage": 1.0,
+              "finite_count": 2513,
+              "mean": 0.11632449583141391,
+              "quantiles": {
+                "q05": -0.935907992888564,
+                "q50": 0.1933598987272307,
+                "q95": 0.9687522022418883
+              },
+              "std": 0.6326648919618423,
+              "unique_count": 2477
+            },
+            "garman_klass_volatility_20@1.0.0": {
+              "coverage": 0.9924393155590927,
+              "finite_count": 2494,
+              "mean": 0.007171107141090836,
+              "quantiles": {
+                "q05": 0.003305261004160915,
+                "q50": 0.00606658653660195,
+                "q95": 0.013488687799398725
+              },
+              "std": 0.003977108290908783,
+              "unique_count": 2494
+            },
+            "log_range_autocorrelation_1_20@1.0.0": {
+              "coverage": 0.9920413847990449,
+              "finite_count": 2493,
+              "mean": 0.19811705549849312,
+              "quantiles": {
+                "q05": -0.2798273430657021,
+                "q50": 0.1971149706291955,
+                "q95": 0.6452920114252412
+              },
+              "std": 0.28216837372572445,
+              "unique_count": 2493
+            },
+            "open_to_prior_close_log_change@1.0.0": {
+              "coverage": 0.9996020692399522,
+              "finite_count": 2512,
+              "mean": 0.00033627990414172615,
+              "quantiles": {
+                "q05": -0.00760715659757703,
+                "q50": 0.00059779626667405,
+                "q95": 0.0074096147331437715
+              },
+              "std": 0.005530029021974953,
+              "unique_count": 2512
+            },
+            "parkinson_volatility_20@1.0.0": {
+              "coverage": 0.9924393155590927,
+              "finite_count": 2494,
+              "mean": 0.0072895758722635855,
+              "quantiles": {
+                "q05": 0.003267250839939745,
+                "q50": 0.0061266226018905495,
+                "q95": 0.013878673718998789
+              },
+              "std": 0.004135996992077405,
+              "unique_count": 2494
+            },
+            "price_directional_balance_20@1.0.0": {
+              "coverage": 0.9920413847990449,
+              "finite_count": 2493,
+              "mean": 0.09634977938227035,
+              "quantiles": {
+                "q05": -0.2999999999999999,
+                "q50": 0.1,
+                "q95": 0.4
+              },
+              "std": 0.21485444603846449,
+              "unique_count": 16
+            },
+            "price_path_efficiency_20@1.0.0": {
+              "coverage": 0.9920413847990449,
+              "finite_count": 2493,
+              "mean": 0.2504662645244146,
+              "quantiles": {
+                "q05": 0.023097239333540444,
+                "q50": 0.2243567508238311,
+                "q95": 0.5658336267037163
+              },
+              "std": 0.1677156284400593,
+              "unique_count": 2493
+            },
+            "realized_volatility_20@1.0.0": {
+              "coverage": 0.9920413847990449,
+              "finite_count": 2493,
+              "mean": 0.04220715047440064,
+              "quantiles": {
+                "q05": 0.01731771300161018,
+                "q50": 0.0350834217876931,
+                "q95": 0.0823115936012529
+              },
+              "std": 0.029064535246577292,
+              "unique_count": 2493
+            }
+          },
+          "row_count": 2513,
+          "within_instrument_feature_correlations": [
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "price_directional_balance_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.39856913309942393
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "realized_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": -0.2547250765589145
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "parkinson_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": -0.27538029197071134
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": -0.27006191723378875
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.07751060257675656
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": -0.005033570855210498
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": -0.00673769610357648
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.09998643536650485
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "realized_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": -0.3641428570290843
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "parkinson_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": -0.40671284029605526
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": -0.4060454769091079
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.172282700928798
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.07315337475935366
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.055872218735059244
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.1810487529189953
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "parkinson_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.9573786086962187
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.94245674236092
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": -0.015864142052021152
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.012275600131056316
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.2586092891973966
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": -0.030696034908867784
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": true,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.9954621202855678
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": -0.023403997185856066
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.0035660109486500267
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.2658601863564988
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": -0.035615377823187994
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": -0.01937521503295883
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": 0.004167428595520432
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.25592136562750306
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2494,
+              "spearman_rho": -0.031099210745040833
+            },
+            {
+              "feature_a": "candle_body_range_fraction@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2512,
+              "spearman_rho": 0.18109821920804756
+            },
+            {
+              "feature_a": "candle_body_range_fraction@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.0092352018235974
+            },
+            {
+              "feature_a": "candle_body_range_fraction@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2513,
+              "spearman_rho": 0.857081011106966
+            },
+            {
+              "feature_a": "open_to_prior_close_log_change@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.0049921171798035175
+            },
+            {
+              "feature_a": "open_to_prior_close_log_change@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2512,
+              "spearman_rho": 0.06188286791677319
+            },
+            {
+              "feature_a": "log_range_autocorrelation_1_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2493,
+              "spearman_rho": 0.015264545854882568
+            }
+          ]
+        },
+        "^VIX": {
+          "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+          "feature_stats": {
+            "candle_body_range_fraction@1.0.0": {
+              "coverage": 1.0,
+              "finite_count": 2515,
+              "mean": -0.16567053481553615,
+              "quantiles": {
+                "q05": -0.8823520963995996,
+                "q50": -0.2307702465176195,
+                "q95": 0.716988943655011
+              },
+              "std": 0.5132291055217149,
+              "unique_count": 2498
+            },
+            "close_location_value@1.0.0": {
+              "coverage": 1.0,
+              "finite_count": 2515,
+              "mean": -0.25856548577333477,
+              "quantiles": {
+                "q05": -0.9761899355588756,
+                "q50": -0.3846137723170295,
+                "q95": 0.8492532441037468
+              },
+              "std": 0.5919584347289278,
+              "unique_count": 2388
+            },
+            "garman_klass_volatility_20@1.0.0": {
+              "coverage": 0.9924453280318092,
+              "finite_count": 2496,
+              "mean": 0.07238027014947788,
+              "quantiles": {
+                "q05": 0.040653982768997725,
+                "q50": 0.06788311095727034,
+                "q95": 0.11574983710662076
+              },
+              "std": 0.027617230023575613,
+              "unique_count": 2496
+            },
+            "log_range_autocorrelation_1_20@1.0.0": {
+              "coverage": 0.9920477137176938,
+              "finite_count": 2495,
+              "mean": 0.21310961597419484,
+              "quantiles": {
+                "q05": -0.18359938015257615,
+                "q50": 0.2145666694584739,
+                "q95": 0.6047102247141332
+              },
+              "std": 0.2405301570772482,
+              "unique_count": 2495
+            },
+            "open_to_prior_close_log_change@1.0.0": {
+              "coverage": 0.9996023856858847,
+              "finite_count": 2514,
+              "mean": 0.009309200073351188,
+              "quantiles": {
+                "q05": -0.04026167531637081,
+                "q50": 0.0049389748913313495,
+                "q95": 0.077691243073881
+              },
+              "std": 0.04004067515141525,
+              "unique_count": 2465
+            },
+            "parkinson_volatility_20@1.0.0": {
+              "coverage": 0.9924453280318092,
+              "finite_count": 2496,
+              "mean": 0.07107311782002836,
+              "quantiles": {
+                "q05": 0.04044605810739145,
+                "q50": 0.06567506608112085,
+                "q95": 0.11606021179253002
+              },
+              "std": 0.027178324110950502,
+              "unique_count": 2496
+            },
+            "price_directional_balance_20@1.0.0": {
+              "coverage": 0.9920477137176938,
+              "finite_count": 2495,
+              "mean": -0.10344689378757514,
+              "quantiles": {
+                "q05": -0.4,
+                "q50": -0.1,
+                "q95": 0.2
+              },
+              "std": 0.19011282337295593,
+              "unique_count": 24
+            },
+            "price_path_efficiency_20@1.0.0": {
+              "coverage": 0.9920477137176938,
+              "finite_count": 2495,
+              "mean": 0.16689675574619922,
+              "quantiles": {
+                "q05": 0.01182110454818664,
+                "q50": 0.1388194299620056,
+                "q95": 0.43299613139525506
+              },
+              "std": 0.13118167405875533,
+              "unique_count": 2490
+            },
+            "realized_volatility_20@1.0.0": {
+              "coverage": 0.9920477137176938,
+              "finite_count": 2495,
+              "mean": 0.32690680835668656,
+              "quantiles": {
+                "q05": 0.16893632983819268,
+                "q50": 0.2962097843650846,
+                "q95": 0.6138667562554582
+              },
+              "std": 0.14197779118542103,
+              "unique_count": 2495
+            }
+          },
+          "row_count": 2515,
+          "within_instrument_feature_correlations": [
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "price_directional_balance_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.1295051064213982
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "realized_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.04098245327756592
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "parkinson_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.0032744746854850696
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.0010429702235928812
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.04240518987501203
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.007704319037097822
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.045529706317811836
+            },
+            {
+              "feature_a": "price_path_efficiency_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.03543850082487972
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "realized_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.08947847885367671
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "parkinson_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.07184207468367426
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.07359682344735312
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.18100227329508084
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.0161316447759688
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.06330342194573856
+            },
+            {
+              "feature_a": "price_directional_balance_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.1637042328653228
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "parkinson_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.8555791947537046
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.8058571719034887
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.009673280090499862
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.0757458055032861
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.35939528569816204
+            },
+            {
+              "feature_a": "realized_volatility_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.008294748138555215
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "garman_klass_volatility_20@1.0.0",
+              "high_redundancy_flag": true,
+              "paired_finite_n": 2496,
+              "spearman_rho": 0.9881498116839947
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2496,
+              "spearman_rho": 0.017701445665523428
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2496,
+              "spearman_rho": -0.08524274588439457
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.3815204571749137
+            },
+            {
+              "feature_a": "parkinson_volatility_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2496,
+              "spearman_rho": 0.014836062464740061
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "candle_body_range_fraction@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2496,
+              "spearman_rho": 0.02856267310770424
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2496,
+              "spearman_rho": -0.08961842009406179
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": 0.3682433470049098
+            },
+            {
+              "feature_a": "garman_klass_volatility_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2496,
+              "spearman_rho": 0.022885338267670693
+            },
+            {
+              "feature_a": "candle_body_range_fraction@1.0.0",
+              "feature_b": "open_to_prior_close_log_change@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2514,
+              "spearman_rho": -0.07808818128809379
+            },
+            {
+              "feature_a": "candle_body_range_fraction@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.014518835860830817
+            },
+            {
+              "feature_a": "candle_body_range_fraction@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2515,
+              "spearman_rho": 0.8166110356227954
+            },
+            {
+              "feature_a": "open_to_prior_close_log_change@1.0.0",
+              "feature_b": "log_range_autocorrelation_1_20@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.032868348948287905
+            },
+            {
+              "feature_a": "open_to_prior_close_log_change@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2514,
+              "spearman_rho": -0.0625658292587093
+            },
+            {
+              "feature_a": "log_range_autocorrelation_1_20@1.0.0",
+              "feature_b": "close_location_value@1.0.0",
+              "high_redundancy_flag": false,
+              "paired_finite_n": 2495,
+              "spearman_rho": -0.023879111506908763
+            }
+          ]
+        }
+      },
+      "matrix_sha256": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911",
+      "row_count": 12706
+    }
+  },
+  "input_manifest_sha256": "7f647a81d8dca87cae064f23c7527fe3a529764daaae22874c23622c166b0655",
+  "input_verification": {
+    "matrices": {
+      "cot_positioning": {
+        "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+        "path": "cot_positioning.csv",
+        "rows": 522,
+        "sha256": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b"
+      },
+      "macro_indicators": {
+        "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+        "path": "macro_indicators.csv",
+        "rows": 6380,
+        "sha256": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+      },
+      "market_prices": {
+        "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+        "path": "market_prices.csv",
+        "rows": 12706,
+        "sha256": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+      }
+    },
+    "status": "PASS",
+    "summary": "Matrix file hashes, row counts, descriptive-only status, null available_at values, and feature columns verified."
+  },
+  "limitations": [
+    "Feature rows are temporally dependent; summaries and correlations are not independent-sample inference.",
+    "Inputs are HISTORICAL_DESCRIPTIVE_ONLY and have no verified historical availability timestamps.",
+    "Macro statistics are computed separately by series; market and COT statistics are computed separately by instrument/commodity.",
+    "No target association, alpha, model usefulness, or feature stability claim is tested."
+  ],
+  "redundancy_rule": {
+    "flag_threshold_abs_rho": 0.98,
+    "interpretation": "Descriptive redundancy flag only; no inferential or predictive meaning.",
+    "metric": "Spearman rank correlation",
+    "minimum_paired_finite_rows": 30
+  },
+  "research_scope": "Descriptive feature coverage, distributions, and within-instrument redundancy only; no targets, model fits, predictive tests, or cross-dataset joins."
+}

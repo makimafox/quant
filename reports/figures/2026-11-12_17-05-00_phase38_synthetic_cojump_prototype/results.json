@@ -1,0 +1,54 @@
+{
+  "all_pairs": 799,
+  "bars_per_day": 96,
+  "classification": "NOT_EMPIRICAL_NOT_A_NOVEL_FEATURE_CLAIM_NOT_A_MARKET_HOLDOUT",
+  "days": 800,
+  "feature": {
+    "all_pair_distinct_values": [
+      0.0,
+      1.0,
+      2.0
+    ],
+    "name": "cojump_intensity",
+    "train_mean": 0.33214285714285713,
+    "train_sd": 0.580268010022222
+  },
+  "interpretation": "The planted synthetic relationship is designed to exercise feature construction, chronological fit, forecast scoring and EWMA comparison. Its output cannot support empirical or market claims.",
+  "model": {
+    "alpha": 1.0,
+    "family": "one_feature_ridge",
+    "feature_mean_train_only": 0.33214285714285713,
+    "feature_sd_train_only": 0.580268010022222,
+    "intercept": 1.939033354259708e-05,
+    "standardized_feature_slope": 2.8643150634132063e-05
+  },
+  "outputs": [
+    "feature_target_pairs.csv",
+    "keyed_test_results.csv"
+  ],
+  "provenance": {
+    "contract": "contract.json",
+    "contract_sha256": "68c8dc78e5d431bd3274cc541c39e55185b004744f3b7babc00b35dc12e00179",
+    "random_generator": "random.Random MT19937; explicit seed; Python standard library only",
+    "script": "prototype.py",
+    "script_sha256": "ebe9f256e722d9738119767bd219c6ed4181d3f3e9a1c7e120ea0c29e27bdac4"
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+    "utc_completed_at": "2026-11-12T10:07:42.533507+00:00"
+  },
+  "schema": "phase38-synthetic-cojump-results.v1",
+  "seed": 38001,
+  "status": "COMPLETED_SYNTHETIC_PIPELINE_DEMONSTRATION",
+  "test": {
+    "ewma_094_mean_qlike": -9.854181209336994,
+    "ewma_positive_forecast_count": 239,
+    "mean_paired_ridge_minus_ewma": -0.6400427568752024,
+    "ridge_mean_qlike": -10.494223966212198,
+    "ridge_positive_forecast_count": 239
+  },
+  "test_pairs": 239,
+  "train_pairs": 560
+}

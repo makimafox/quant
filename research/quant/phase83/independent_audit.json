@@ -1,0 +1,86 @@
+{
+  "phase": 83,
+  "auditor": "independent_auditor",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "scope": "Independent artifact, protocol, source lineage, gate, and output review. No target construction or empirical model work performed.",
+  "reviewed_at_utc": "2026-11-13",
+  "snapshot_id": "787:787:",
+  "findings": [],
+  "evidence": {
+    "warehouse": {
+      "transaction": "REPEATABLE READ READ ONLY; transaction_read_only=on",
+      "source_relations": 5,
+      "source_row_persistence": false,
+      "relation_hashes_match_phase80": true,
+      "relation_hashes": {
+        "public.cot_positioning": "315751a3db54bb5f4e0dca31d661cdf6ed9e87bc34a15f4436d0b588edd6fad5",
+        "public.macro_indicators": "4e93ddb89fb862ef61cf218ab98c39b8ab744c879e94e2d24e066e5d5484a4f9",
+        "public.market_prices": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936",
+        "public.quant_daily_features": "eee407091452311e62d5f35fc5ec6643e5723a303f58df395c180a83c7490a28",
+        "public.view_gold_eda_daily": "8cfe670780df301e003f009742d392d76c1175abe0d9caf16bd5996ab86520c9"
+      }
+    },
+    "protocol": {
+      "target": "y(t,h)=ln(C[t+h]/C[t]); horizons 1, 5, 20; quoted price reconstructed as C[t]*exp(y_hat)",
+      "freeze_timing": "After descriptive feature screening and before model outcomes; no preregistration-before-feature-screening claim",
+      "primary_metric": "price_MAE",
+      "secondary_metrics": ["price_RMSE", "return_MAE", "return_RMSE", "directional_accuracy", "baseline_relative_improvement", "forecast_bias", "chronological_fold_stability"],
+      "selection": "Nested chronological development-only selection by inner-validation price_MAE; deterministic tie-break; train-fold-only preprocessing; grouped importance limited to development validation",
+      "uncertainty": "Paired moving-block bootstrap, 2000 replicates, seed 83, block lengths 20/40/80; no empirical interval when ineligible",
+      "ablation_group_count": 8,
+      "model_families": ["random_walk", "training_mean", "regularized_linear", "random_forest", "boosted_tree"]
+    },
+    "features": {
+      "candidate_count": 9,
+      "all_snapshot_ids_consistent": true,
+      "all_predictive_eligible_flags_false": true,
+      "market_lookbacks": {
+        "log_downside_upside_semivariance_ratio_20": "20 returns / 21 closes",
+        "sign_transition_persistence_20": "20 adjacent transitions / 22 closes",
+        "top2_absolute_return_share_20": "20 returns / 21 closes"
+      },
+      "macro_lookbacks": {
+        "macro_cpi_yoy_12": "13 consecutive finite monthly observations",
+        "macro_level_zscore_prior_60": "60 prior native observations plus current / 61 rows",
+        "macro_real_yield_minus_fed_funds": "exact common observation date, no carry"
+      },
+      "cot_cross_asset_lookbacks": {
+        "cot_commercial_net_share_change_4reports": "four-report difference",
+        "cot_speculative_share_robust_z_prior52": "52 prior reports plus current",
+        "xau_xag_return_correlation_60": "60 common-date returns"
+      },
+      "availability_limitation": "Macro release/vintage timing, COT publication timing, and market historical bar completion/first availability remain unverified; feature outputs are descriptive only.",
+      "redundancy_decision": "Market H1 deferred because XAUUSD same-cohort Pearson correlation with existing momentum_20 is -0.8519769955514217 (n=2562)."
+    },
+    "execution_and_selection": {
+      "operation_gate": "INELIGIBLE",
+      "eligible_datasets": [],
+      "dry_run_horizons": [1, 5, 20],
+      "data_supplier_invoked": false,
+      "empirical_targets_constructed": false,
+      "models_fitted": false,
+      "empirical_scores_or_synthetic_tournament_scores": false,
+      "feature_selection_ablation_or_importance_executed": false,
+      "leaderboard_metrics_uncertainty": "null / not evaluated",
+      "walk_forward_prediction_artifact": "NOT_MATERIALIZED; status explains the gate; no empty parquet created"
+    },
+    "verification": {
+      "reported_focused_suite": "98 passed in 3.17s, no empirical data or synthetic tournament scores",
+      "independently_rerun_relevant_suite": "25 passed in 1.26s",
+      "reproducibility_manifest_entries": 60,
+      "manifest_missing_paths": 0,
+      "independently_checked_manifest_hash_or_byte_mismatches": 0,
+      "figure_exports_checked": ["png", "svg", "pdf"],
+      "figure_hash_or_byte_mismatches": 0,
+      "figure_classification": "Descriptive-only candidate coverage/redundancy; no predictive figure"
+    }
+  },
+  "limitations": [
+    "The existing operation gate blocks empirical target construction, training, scoring, ablation, selection, and importance; no tournament winner or predictive conclusion is available.",
+    "Source row hashes establish snapshot identity, not point-in-time availability or source operation permission.",
+    "Candidate formula checks and synthetic software tests establish implementation behavior, not market predictiveness.",
+    "The outer evaluation history is exposed; no unexposed final holdout is certified.",
+    "The figure and full-snapshot redundancy diagnostics are descriptive and may reflect exposed historical observations."
+  ],
+  "audit_artifact_exclusion": "Independent audit output is excluded from reproducibility_manifest.json to avoid circular hashing."
+}

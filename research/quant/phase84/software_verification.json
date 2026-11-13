@@ -1,0 +1,41 @@
+{
+  "phase": 84,
+  "status": "FEATURE_HELPER_CHECKS_PASS; EMPIRICAL_RUNNER_BLOCKED_BY_EXISTING_CONTROLS",
+  "checks": [
+    {
+      "scope": "market feature formulas/contracts",
+      "result": "5 passed",
+      "source": "agents/market/test_market_features.py"
+    },
+    {
+      "scope": "macro feature formulas/contracts",
+      "result": "5 passed",
+      "source": "agents/macro/test_macro_candidates.py"
+    },
+    {
+      "scope": "COT and cross-asset feature formulas/contracts",
+      "result": "5 passed",
+      "source": "agents/cot_cross_asset/test_candidates.py"
+    },
+    {
+      "scope": "frozen specification syntax",
+      "result": "JSON parsed successfully; no empirical execution",
+      "source": "experiment_specification.json and agents/selection/selection_protocol.json"
+    },
+    {
+      "scope": "existing model runner guard dry-run",
+      "result": "horizons 1/5/20 blocked before data supplier, target, fit, score or prediction",
+      "source": "agents/models/dry_run_results.json"
+    },
+    {
+      "scope": "independent statistical review",
+      "result": "PASS_WITH_LIMITATIONS; no unresolved findings; 67 reproducibility entries verified; figure v3 passed visual/hash checks",
+      "source": "agents/audit/independent_review.json and independent_audit.json"
+    }
+  ],
+  "empirical_targets_constructed": false,
+  "empirical_models_fitted": false,
+  "empirical_predictions_created": false,
+  "synthetic_predictive_scores_created": false,
+  "note": "Feature formula checks use isolated software fixtures; they do not provide market performance evidence."
+}

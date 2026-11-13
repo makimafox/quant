@@ -1,0 +1,85 @@
+{
+  "phase": 82,
+  "status": "NOT_EXECUTED_BLOCKED_BY_ELIGIBILITY",
+  "eligibility": {
+    "dataset_id": "public.market_prices",
+    "operation": "model_execution",
+    "gates": {
+      "G1_feature_engineering_verified": {
+        "status": "PASS",
+        "reason": null
+      },
+      "G2_source_lineage_verified": {
+        "status": "PASS",
+        "reason": null
+      },
+      "G3_historical_pit_verified": {
+        "status": "UNKNOWN",
+        "reason": "Required evidence has not been verified."
+      },
+      "G4_dataset_and_operation_authorized": {
+        "status": "UNKNOWN",
+        "reason": "Required evidence has not been verified."
+      },
+      "G4a_dataset_authorized": {
+        "status": "PASS",
+        "reason": null
+      },
+      "G4b_operation_authorized": {
+        "status": "UNKNOWN",
+        "reason": "Required evidence has not been verified."
+      },
+      "G5_target_construction_eligible": {
+        "status": "UNKNOWN",
+        "reason": "Required evidence has not been verified."
+      },
+      "G6_evaluation_interval_integrity_verified": {
+        "status": "FAIL",
+        "reason": "The evaluation interval was previously exposed and cannot be represented as an unexposed holdout."
+      },
+      "G7_model_execution_eligible": {
+        "status": "UNKNOWN",
+        "reason": "Required evidence has not been verified."
+      },
+      "G8_independent_research_audit": {
+        "status": "NOT_APPLICABLE",
+        "reason": "This gate is outside the requested operation scope."
+      }
+    },
+    "required_gates": [
+      "G1_feature_engineering_verified",
+      "G2_source_lineage_verified",
+      "G4_dataset_and_operation_authorized",
+      "G3_historical_pit_verified",
+      "G5_target_construction_eligible",
+      "G6_evaluation_interval_integrity_verified",
+      "G7_model_execution_eligible"
+    ],
+    "status": "INELIGIBLE",
+    "eligibility_state": "PREDICTIVE_EVALUATION_NOT_ELIGIBLE",
+    "evidence_refs": {
+      "research/quant/phase78/dataset_eligibility.json": "research/quant/phase78/dataset_eligibility.json",
+      "research/quant/phase79/execution_results.json": "research/quant/phase79/execution_results.json",
+      "research/methodology/phase74/operation_eligibility.json": "research/methodology/phase74/operation_eligibility.json",
+      "research/features/data_use_authorization.json": "research/features/data_use_authorization.json"
+    },
+    "evidence_hashes": {
+      "research/quant/phase78/dataset_eligibility.json": "82fa6c015bfca73c033b33ec188a0be55c41616a93671001b80d9a7fe8955d8f",
+      "research/quant/phase79/execution_results.json": "5a9be652173a09dbf7826072039497f1e0d53b4814670608bb8abdbec061cf0c",
+      "research/methodology/phase74/operation_eligibility.json": "59811f0f7cd9b2f7e92f153d17870d677a37ad8a17df5005e17d11299bb6345d",
+      "research/features/data_use_authorization.json": "25b445a9bdfc6057c6aeb0fa009bf0f0b5dc8f8a428aabf53c1459c46bc2b96e"
+    },
+    "evidence_records": {},
+    "interpretation": "Gate results are scoped to this dataset and operation; unknown evidence is not a pass.",
+    "phase": 82,
+    "observations_loaded": false,
+    "target_constructed": false,
+    "model_fit": false,
+    "evidence_note": "Feature/lineage gates follow existing verified Phase 72/78 records; unknown operation authorization, PIT, target rights and model execution remain fail-closed; prior evaluation exposure is a hard failure."
+  },
+  "observations_loaded": false,
+  "target_constructed": false,
+  "model_fit": false,
+  "scoring_performed": false,
+  "model_configuration": "research/quant/phase82/agents/models/model_configuration.json"
+}

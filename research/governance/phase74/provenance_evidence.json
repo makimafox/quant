@@ -1,0 +1,236 @@
+{
+  "assessment_scope": "Repository-local evidence only. No external websites, source terms, warehouse queries, or external data were accessed for this assessment.",
+  "datasets": [
+    {
+      "dataset_id": "public.market_prices",
+      "evidence_refs": [
+        "src/quant/data/sources/tradingview_fetch.py",
+        "src/quant/data/sources/yfinance_fetch.py",
+        "src/quant/data/pipeline/raw_ingestion.py",
+        "src/quant/data/docs/data_sources.md",
+        "research/features/dataset_inventory.json",
+        "research/features/data_use_authorization.json",
+        "research/eligibility/phase73/rights_target_eligibility.json",
+        "docs/source_use/README.md"
+      ],
+      "pit_evidence": "UNKNOWN",
+      "rights_summary": {
+        "authorization_interpretation": "AUTHORIZED denotes only the explicit owner-attested internal academic-research scope for existing warehouse observations. It is not independent verification of source/vendor terms and grants no unstated operation.",
+        "internal_owner_attested_scope": {
+          "descriptive_research": "AUTHORIZED",
+          "feature_engineering": "AUTHORIZED",
+          "reproducibility_analysis": "AUTHORIZED"
+        },
+        "source_or_vendor_terms": {
+          "descriptive_research": "UNVERIFIED",
+          "evaluation": "UNVERIFIED",
+          "exploratory_ml": "UNVERIFIED",
+          "feature_engineering": "UNVERIFIED",
+          "publication_or_export": "UNVERIFIED",
+          "target_construction": "UNVERIFIED",
+          "training": "UNVERIFIED"
+        }
+      },
+      "source_summary": "PARTIAL: source field and adapter/config labels identify TradingView/tvDatafeed for OANDA XAUUSD/XAGUSD and yfinance for the remaining symbols; exact upstream provider identity for yfinance symbols is absent."
+    },
+    {
+      "dataset_id": "public.macro_indicators",
+      "evidence_refs": [
+        "src/quant/data/sources/fred_fetch.py",
+        "src/quant/data/pipeline/raw_ingestion.py",
+        "src/quant/data/docs/data_sources.md",
+        "research/features/dataset_inventory.json",
+        "research/features/data_use_authorization.json",
+        "research/eligibility/phase73/rights_target_eligibility.json"
+      ],
+      "pit_evidence": "UNKNOWN",
+      "rights_summary": {
+        "authorization_interpretation": "AUTHORIZED denotes only the explicit owner-attested internal academic-research scope for existing warehouse observations. It is not independent verification of source/vendor terms and grants no unstated operation.",
+        "internal_owner_attested_scope": {
+          "descriptive_research": "AUTHORIZED",
+          "feature_engineering": "AUTHORIZED",
+          "reproducibility_analysis": "AUTHORIZED"
+        },
+        "source_or_vendor_terms": {
+          "descriptive_research": "UNVERIFIED",
+          "evaluation": "UNVERIFIED",
+          "exploratory_ml": "UNVERIFIED",
+          "feature_engineering": "UNVERIFIED",
+          "publication_or_export": "UNVERIFIED",
+          "target_construction": "UNVERIFIED",
+          "training": "UNVERIFIED"
+        }
+      },
+      "source_summary": "PARTIAL: rows and adapter identify FRED series, but no source terms evidence or historical release/vintage clock is recorded."
+    },
+    {
+      "dataset_id": "public.cot_positioning",
+      "evidence_refs": [
+        "src/quant/data/sources/cftc_fetch.py",
+        "src/quant/data/pipeline/raw_ingestion.py",
+        "src/quant/data/docs/data_sources.md",
+        "research/features/dataset_inventory.json",
+        "research/features/data_use_authorization.json",
+        "research/eligibility/phase73/rights_target_eligibility.json"
+      ],
+      "pit_evidence": "UNKNOWN",
+      "rights_summary": {
+        "authorization_interpretation": "AUTHORIZED denotes only the explicit owner-attested internal academic-research scope for existing warehouse observations. It is not independent verification of source/vendor terms and grants no unstated operation.",
+        "internal_owner_attested_scope": {
+          "descriptive_research": "AUTHORIZED",
+          "feature_engineering": "AUTHORIZED",
+          "reproducibility_analysis": "AUTHORIZED"
+        },
+        "source_or_vendor_terms": {
+          "descriptive_research": "UNVERIFIED",
+          "evaluation": "UNVERIFIED",
+          "exploratory_ml": "UNVERIFIED",
+          "feature_engineering": "UNVERIFIED",
+          "publication_or_export": "UNVERIFIED",
+          "target_construction": "UNVERIFIED",
+          "training": "UNVERIFIED"
+        }
+      },
+      "source_summary": "PARTIAL: warehouse source label and adapter attribute records to CFTC, but exact source dataset/program, source terms, publication clock, and revisions are not verified."
+    },
+    {
+      "dataset_id": "public.quant_daily_features",
+      "evidence_refs": [
+        "research/eligibility/phase73/dataset_eligibility_matrix.json",
+        "research/eligibility/phase73/pit_evidence.json",
+        "research/data/snapshot_manifest.json",
+        "research/eligibility/phase73/rights_target_eligibility.json"
+      ],
+      "pit_evidence": "UNKNOWN",
+      "rights_summary": {
+        "descriptive_research": "UNVERIFIED",
+        "evaluation": "UNVERIFIED",
+        "exploratory_ml": "UNVERIFIED",
+        "feature_engineering": "UNVERIFIED",
+        "publication_or_export": "UNVERIFIED",
+        "target_construction": "UNVERIFIED",
+        "training": "UNVERIFIED"
+      },
+      "source_summary": "PARTIAL: derived table and source dependencies are documented, but dependency-level PIT clocks and dataset-specific rights evidence are absent."
+    },
+    {
+      "dataset_id": "public.view_gold_eda_daily",
+      "evidence_refs": [
+        "research/features/dataset_inventory.json",
+        "research/eligibility/phase73/dataset_eligibility_matrix.json",
+        "research/eligibility/phase73/pit_evidence.json"
+      ],
+      "pit_evidence": "UNKNOWN",
+      "rights_summary": {
+        "descriptive_research": "UNVERIFIED",
+        "evaluation": "UNVERIFIED",
+        "exploratory_ml": "UNVERIFIED",
+        "feature_engineering": "UNVERIFIED",
+        "publication_or_export": "UNVERIFIED",
+        "target_construction": "UNVERIFIED",
+        "training": "UNVERIFIED"
+      },
+      "source_summary": "Derived PostgreSQL view over public.quant_daily_features; duplicate derived surface, not independent observations."
+    }
+  ],
+  "evidence_files": {
+    "EDA_MISSION.md": {
+      "evidence_role": "repository evidence",
+      "sha256": "912b4b157bb9878e18163f14fe30cb3347ed57b67c7c8b4fb1fdd8c15965dd9f"
+    },
+    "docs/CODEX_QUANT_PHASE57_RIGHTS_AND_PIT_AUDIT.md": {
+      "evidence_role": "repository evidence",
+      "sha256": "419b62d0273cf55756cbed05ed6656f3665d448f2f0e9506dacd63a7b032c6e3"
+    },
+    "docs/CODEX_QUANT_PHASE58_SOURCE_USE_ATTESTATION_AUDIT.md": {
+      "evidence_role": "repository evidence",
+      "sha256": "ab40d1c2b3c738715da57616131b6ab49a06bc33b04a22c64c151e0ed41a65b8"
+    },
+    "docs/source_use/README.md": {
+      "evidence_role": "repository evidence",
+      "sha256": "5ec6168013f023805e740b5a152cf816f59401316bad58f6b9667b96ff394121"
+    },
+    "research/benchmarks/phase72/eligibility_results.json": {
+      "evidence_role": "repository evidence",
+      "sha256": "4724f9b44e276b5eff2429f942d07425650c81dfa57e0f6accba4d461c0bb1be"
+    },
+    "research/data/snapshot_manifest.json": {
+      "evidence_role": "repository evidence",
+      "sha256": "fa98a0c54d05064b030d545874ac4c28a488a1f1b309cef98308fe06665babb9"
+    },
+    "research/eligibility/phase73/dataset_eligibility_matrix.json": {
+      "evidence_role": "repository evidence",
+      "sha256": "935e45d553d2da81a1961c43c753f8ba75300cfcc7679cfc7a872d53a48afbff"
+    },
+    "research/eligibility/phase73/pit_evidence.json": {
+      "evidence_role": "repository evidence",
+      "sha256": "a94588e094acb6edd9b1f9826447752d51b71c07c3b8d540682080c4222290c3"
+    },
+    "research/eligibility/phase73/rights_target_eligibility.json": {
+      "evidence_role": "repository evidence",
+      "sha256": "bf4ab283cae975e99fc66f1b67f03a4c8487830b48d8be2b4767436e867128ae"
+    },
+    "research/features/data_use_authorization.json": {
+      "evidence_role": "repository evidence",
+      "sha256": "25b445a9bdfc6057c6aeb0fa009bf0f0b5dc8f8a428aabf53c1459c46bc2b96e"
+    },
+    "research/features/dataset_inventory.json": {
+      "evidence_role": "repository evidence",
+      "sha256": "ee96131d2278a35ee21358eb3802dc49d295dbe6c08bbbe8f61d299769345b50"
+    },
+    "research/features/matrices/2026-11-13_snapshot_783/manifest.json": {
+      "evidence_role": "repository evidence",
+      "sha256": "7f647a81d8dca87cae064f23c7527fe3a529764daaae22874c23622c166b0655"
+    },
+    "research/features/registry.json": {
+      "evidence_role": "repository evidence",
+      "sha256": "dfe70f6b010834be372e89ec3e1ea22abbc6cd8e4701c9e45c2eabc9602edcef"
+    },
+    "src/quant/data/docs/data_sources.md": {
+      "evidence_role": "repository evidence",
+      "sha256": "c8ffb6fb84a8568730e0368c8168df40a1cdaccc74020bd468cd211b99fc0f13"
+    },
+    "src/quant/data/docs/database_schema.md": {
+      "evidence_role": "repository evidence",
+      "sha256": "c5d46c0a742c01b95f98fbf5071ab0f6ee0d69fa49b8a517507e0a019536e7c3"
+    },
+    "src/quant/data/pipeline/raw_ingestion.py": {
+      "evidence_role": "adapter/configuration",
+      "sha256": "c56033566e4b4521861e89b605b0840e9042994a91bd78a8ae89e9a70982c41b"
+    },
+    "src/quant/data/sources/cftc_fetch.py": {
+      "evidence_role": "adapter/configuration",
+      "sha256": "7e72b16da07f014c214e0be06518f3403a7ad6570e27949446e89c47536cd9c5"
+    },
+    "src/quant/data/sources/fred_fetch.py": {
+      "evidence_role": "adapter/configuration",
+      "sha256": "4ea8e51061aff1835ddca771028ac5850e9df72e662ec9154cda338200c5f56e"
+    },
+    "src/quant/data/sources/tradingview_fetch.py": {
+      "evidence_role": "adapter/configuration",
+      "sha256": "902ae49743b74b140919640beba8336e958675e90d03954a4bf51615ed31f888"
+    },
+    "src/quant/data/sources/yfinance_fetch.py": {
+      "evidence_role": "adapter/configuration",
+      "sha256": "3a9b77003cbaec357d132a09bb48a4c8d8566f6120f7a2270fa4d123811a8214"
+    }
+  },
+  "findings": [
+    "Scraper/fetcher adapters exist for TradingView, yfinance, FRED, and CFTC-labeled records; they use tvDatafeed, yfinance history, FRED CSV endpoint, and a CFTC fetcher respectively.",
+    "No source terms/license or independently reviewed vendor grant was found in the inspected repository evidence.",
+    "Internal data_use_authorization.json explicitly records owner-attested descriptive statistics, feature engineering, and reproducibility for three base tables; it disclaims independent vendor verification and does not grant predictive/model use.",
+    "The local source-use README explicitly blocks H49 TradingView OANDA:XAUUSD model training/testing absent a reviewer-approved, protocol-bound, hash-verified written authorization.",
+    "Historical source publication/first availability and revision/vintage clocks remain unknown; observation labels and ingested_at are not treated as availability evidence.",
+    "public.view_gold_eda_daily is an inventoried derived view, not an independent dataset; it inherits the underlying dataset and source-dependency restrictions."
+  ],
+  "generated_at_utc": "2026-11-13T05:20:27Z",
+  "phase": 74,
+  "schema_version": 1,
+  "snapshot_context": {
+    "id": "783:783:",
+    "immutable_export": false,
+    "note": "Phase 73 evidence identifies prior internal read-only snapshot; this worker did not query the warehouse and does not claim the snapshot is currently reproducible."
+  },
+  "source_classification_limit": "Repository source labels and adapter code show documented attribution and implemented collection mechanism, but do not independently prove historical extraction path, provider terms, data license, or permission. Where row-level source or provider identity is missing, attribution remains partial.",
+  "verification_method": "Read-only inspection of source adapter code/configuration, warehouse inventory and manifests, phase 72/73 eligibility and rights records, source-use policy, and owner-attested authorization registry. SHA-256 values identify inspected local evidence bytes."
+}

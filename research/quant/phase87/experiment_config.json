@@ -1,0 +1,29 @@
+{
+  "phase": 87,
+  "schema_version": 1,
+  "status": "PRESERVED_NOT_EXECUTED_NO_ELIGIBLE_DATASET",
+  "objective": "Compare XAUUSD forecasting models and feature groups only after an eligible real dataset is identified.",
+  "frozen_protocol": {
+    "path": "research/quant/phase84/experiment_specification.json",
+    "sha256": "34fe021ea200c9c7834a7a1070c617d7149784efb53d9e0781e9f9f33dc62394",
+    "model_configuration_path": "research/quant/phase84/agents/models/model_tournament_configuration.json",
+    "model_configuration_sha256": "735fae163645ee86f818b2a1b5992be8ece74bf0f964d381075b096175131893"
+  },
+  "runner": "quant.eda.features.benchmark.runner.run_experiment",
+  "forecast_horizons_native_observations": [
+    1,
+    5,
+    20
+  ],
+  "target": "log(close[t+h] / close[t]); target not constructed",
+  "evaluation": "Existing Phase84 expanding chronological rolling-origin protocol; four outer folds; horizon-aware purge/embargo; train-only preprocessing; price_MAE primary; exposed historical intervals remain exploratory.",
+  "execution_flags": {
+    "data_supplier_invoked": false,
+    "target_constructed": false,
+    "model_fit_performed": false,
+    "predictions_generated": false,
+    "metrics_computed": false,
+    "feature_ablation_scored": false
+  },
+  "execution_condition": "Use only observations covered by current source-specific authorization for target construction, training, testing/evaluation, and model selection. No such dataset is currently recorded."
+}

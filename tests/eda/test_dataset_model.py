@@ -16,6 +16,7 @@ import pandas as pd
 from quant.eda.datasets import export_dataset
 from quant.eda.datasets import inspect_dataset_readiness
 from quant.eda.datasets.contract import _validate_feature_readiness_rows, load_dataset
+from quant.eda.features.registry import FEATURE_REGISTRY_VERSION
 from quant.models.baseline import (
     _block_bootstrap_metric_intervals,
     _block_bootstrap_block_length_sensitivity,
@@ -65,7 +66,7 @@ class DatasetModelContractTests(unittest.TestCase):
         self.assertEqual(contract["research_classification"], "SYNTHETIC_TEST")
         self.assertIn("event_start_time", contract["row_metadata_schema"]["required_per_row"])
         self.assertIn("target_horizon_observations", contract["row_metadata_schema"]["required_per_row"])
-        self.assertEqual(contract["feature_registry"]["version"], "1.4.0")
+        self.assertEqual(contract["feature_registry"]["version"], FEATURE_REGISTRY_VERSION)
         self.assertEqual(contract["feature_registry"]["feature_columns"], list(self.x.columns))
         self.assertEqual(contract["feature_registry"]["unregistered_feature_columns"],
                          ["lag_return", "volatility"])

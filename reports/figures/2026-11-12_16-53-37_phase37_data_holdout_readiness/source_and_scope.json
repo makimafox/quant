@@ -1,0 +1,73 @@
+{
+  "schema": "phase37-source-and-scope.v1",
+  "head": "2c8aba2fe1d6b5accc4eb35b7aaf56c2fedf5afe",
+  "initial_status_snapshot": [
+    "?? .DS_Store",
+    "?? docs/CODEX_QUANT_PHASE37_DATA_AND_HOLDOUT_READINESS_PLAN.md",
+    "?? output/.DS_Store",
+    "?? tmp/"
+  ],
+  "final_status_snapshot": [
+    " M EDA_MISSION.md",
+    "?? .DS_Store",
+    "?? EDA/Final_Report/Phase37_Data_and_Holdout_Readiness.md",
+    "?? docs/CODEX_QUANT_PHASE37_DATA_AND_HOLDOUT_READINESS_PLAN.md",
+    "?? output/.DS_Store",
+    "?? reports/figures/2026-11-12_16-53-37_phase37_data_holdout_readiness/",
+    "?? tmp/"
+  ],
+  "reviewed_file_hashes": {
+    "docs/CODEX_QUANT_PHASE37_DATA_AND_HOLDOUT_READINESS_PLAN.md": {
+      "sha256": "8712ed338c37d2aef97b456f8d855dd4e7527e73329f0a234d3e61d1fbc44dfe",
+      "size_bytes": 9747
+    },
+    "EDA/Final_Report/Phase17_New_Evidence_Readiness.md": {
+      "sha256": "80d969cb926eff8c084cf36f81184878b775c25d85407b1431852bbc4b4b5cae",
+      "size_bytes": 13303
+    },
+    "EDA/Final_Report/Phase36_ML_Integration_Acceptance.md": {
+      "sha256": "d13f443c80e4a75e224ec1bd8eb9f5d51b6cc9fddc6d5267eaaee8314e19cf62",
+      "size_bytes": 6575
+    },
+    "EDA/Final_Report/Phase36_1_ML_Integration_Remediation_and_Acceptance_Replay.md": {
+      "sha256": "ea6cba287d505af966b1bec2b09cd21894b1b7ce6f7fd2c17c10dd1281843d5c",
+      "size_bytes": 9444
+    },
+    "reports/figures/2026-11-07_11-25-32_phase17_evidence_readiness/candidate_sources.json": {
+      "sha256": "650a7fcfcf7c2d8925ac39fb4bf7fb15654c55b68733b41612408c7720d5f600",
+      "size_bytes": 148895
+    },
+    "EDA/Final_Report/Phase37_Data_and_Holdout_Readiness.md": {
+      "sha256": "ed849436f0026f4cbb6900d076674c129ca50ad4c0a70c578b4409b0c2ff41e7",
+      "size_bytes": 3930
+    },
+    "EDA_MISSION.md": {
+      "sha256": "2ab078cb32635d190b5c76e153616fee6fb7c611294c20ccca156a688fe4c0ef",
+      "size_bytes": 385065
+    }
+  },
+  "tools_and_access_performed": [
+    "git rev-parse HEAD",
+    "git status --short",
+    "sed documentation reads of Phase 37 plan and Phase 17/36 reports",
+    "rg --files documentation inventory",
+    "rg metadata text search over docs and EDA; inadvertent traversal included Phase 21/24 ledger paths, see disclosure",
+    "no PostgreSQL connection/query",
+    "no provider access/retrieval",
+    "no intentional observation or protected-label access",
+    "no fit, target construction, score, comparison or forecast commitment"
+  ],
+  "attestations": {
+    "no_database_access": true,
+    "no_provider_access": true,
+    "no_market_observations_intentionally_accessed": true,
+    "no_protected_labels_intentionally_accessed": true,
+    "phase21_24_ledgers_zero_access": false,
+    "ledger_access_disclosure": "Broad rg traversal may have read Phase 21/24 ledger text. No ledger intentionally opened or cited; further access stopped.",
+    "empirical_execution_authorized": false,
+    "prospective_ready": false,
+    "model_superiority_established": false,
+    "phase34_decision_unchanged": true
+  },
+  "decision": "DATA_HOLDOUT_NOT_READY"
+}

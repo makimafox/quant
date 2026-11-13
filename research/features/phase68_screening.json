@@ -1,0 +1,88 @@
+{
+  "phase": 68,
+  "review_date": "2026-11-13",
+  "source_snapshot_id": "783:783:",
+  "data_scope": [
+    "public.market_prices",
+    "public.macro_indicators",
+    "public.cot_positioning"
+  ],
+  "authorization": "OWNER_ATTESTED feature-engineering scope; historical values remain descriptive and source/vendor terms are not independently verified.",
+  "workers": [
+    {
+      "family": "market_structure",
+      "status": "implemented",
+      "features": [
+        "candle_body_range_fraction",
+        "open_to_prior_close_log_change"
+      ],
+      "rejected": [
+        {
+          "candidate": "candle_wick_imbalance",
+          "reason": "Exact algebraic dependence: wick imbalance = candle body/range fraction - existing close_location_value."
+        },
+        {
+          "candidate": "return skew, return autocorrelation, drawdown, and return-volatility variants",
+          "reason": "Already implemented or screened in the prior generic feature registry."
+        },
+        {
+          "candidate": "overnight gap interpretation",
+          "reason": "Session and bar timing semantics are not authenticated; open/prior stored close is retained only as a descriptive ratio."
+        }
+      ]
+    },
+    {
+      "family": "volatility_dynamics",
+      "status": "implemented",
+      "features": ["log_range_autocorrelation_1_20"],
+      "rejected": [
+        {
+          "candidate": "downside semivolatility, EWMA volatility, return autocorrelation, volatility-of-variance, and regime ratios",
+          "reason": "Already implemented in the prior generic feature registry."
+        }
+      ]
+    },
+    {
+      "family": "macro_dynamics",
+      "status": "implemented",
+      "features": [
+        "macro_change_acceleration",
+        "macro_change_directional_balance_20",
+        "macro_change_volatility_20"
+      ],
+      "rejected": [
+        {
+          "candidate": "DFF/DFII10 yield spread",
+          "reason": "Would align separate native series; release and historical availability timing is not verified."
+        },
+        {
+          "candidate": "macro-market interactions",
+          "reason": "No common verified decision-time information set or release clock."
+        }
+      ]
+    },
+    {
+      "family": "cot_positioning",
+      "status": "implemented",
+      "features": ["cot_noncommercial_spread_share"],
+      "rejected": [
+        {
+          "candidate": "net-position change and net/open-interest crowding",
+          "reason": "Repeated existing feature definitions and previously screened H46-3 mechanism."
+        },
+        {
+          "candidate": "COT vintage change",
+          "reason": "Publication, first-available, and vintage clocks are absent."
+        }
+      ]
+    }
+  ],
+  "non_goals": [
+    "No cross-dataset joins",
+    "No external observations",
+    "No production warehouse writes",
+    "No synthetic empirical claims",
+    "No predictive targets or model fitting"
+  ],
+  "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY"
+}

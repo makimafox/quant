@@ -1,0 +1,10 @@
+{
+  "classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+  "status": "FAILED_ACCEPTANCE_REVIEW",
+  "execution": "The command exited 0 and wrote synthetic outputs.",
+  "failure": "The required planted feature-to-next-session-RV relationship was absent.",
+  "cause": "The feature for origin t uses latent_jumps[t], while target RV for session t+1 uses latent_jumps[t+1]; these independently generated counts break the intended link.",
+  "observed_diagnostic": "Ridge-minus-EWMA mean QLIKE was +0.028638337773222302; this is not predictive evidence.",
+  "action": "No tuning or retry performed, per the frozen one-run contract.",
+  "reproducibility": "See synthetic_result.json and the runtime/source hashes in manifest.json."
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "ablation",
+  "claim_level": "SOFTWARE_TEST_ONLY",
+  "empirical_ablation_performed": false,
+  "leakage_controls": [
+    "Development feature selection accepts DEVELOPMENT_VALIDATION only.",
+    "Outer and final-test partitions are rejected for feature selection.",
+    "All arms preserve the same target, temporal columns, split, model, and preprocessing design.",
+    "Synthetic software checks are not market evidence or empirical results.",
+    "Empirical runs require a separate non-overwriting artifact directory per arm.",
+    "Comparison fails closed unless target artifact hashes and exact prediction-origin identities match across arms.",
+    "Feature selection accepts empirical single-feature runner artifacts, revalidates evidence and hashes, recomputes metrics from VALIDATION prediction rows, and returns a tagged record that the planner revalidates from source manifests; FINAL_TEST metrics are ignored."
+  ],
+  "module": "src/quant/eda/features/benchmark/ablation.py",
+  "phase": "85",
+  "reason": "Current authorization does not permit empirical warehouse feature scoring or model execution.",
+  "scope": {
+    "combinations": [
+      "market_macro",
+      "market_cot",
+      "market_crossasset"
+    ],
+    "development_selected": true,
+    "families": [
+      "market",
+      "macro",
+      "cot",
+      "crossasset"
+    ],
+    "full_library": true,
+    "max_iterations": 3,
+    "max_new_candidates_per_iteration": 3
+  },
+  "status": "SOFTWARE_TEST_ONLY",
+  "tests": "tests/eda/test_phase85_ablation.py"
+}

@@ -1,0 +1,2326 @@
+{
+  "_metadata": {
+    "code_revision": "2c8aba2fe1d6b5accc4eb35b7aaf56c2fedf5afe",
+    "cohort_manifest_sha256": "dd79556f3f8091ee331b3eaceeb56568812b8a138c9a31b9c02ed8d2e4fb9468",
+    "database_source_mutated": false,
+    "generated_at_utc": "2026-11-13T08:13:49.994400+00:00",
+    "input_rows_persisted": false,
+    "method": {
+      "block_lengths_source_rows": [
+        20,
+        40,
+        80
+      ],
+      "minimum_source_rows": 160,
+      "minimum_valid_pairs": 80,
+      "p_values": false,
+      "pooling": false,
+      "replicates": 300
+    },
+    "phase": 77,
+    "predictive_targets_or_models_used": false,
+    "protocol_path": "research/quant/phase77/research_protocol.json",
+    "protocol_sha256": "b322703e02977064fd532b3fddc82242fb2c3429305c55d4870b769704f5e7d4",
+    "research_classification": "HISTORICAL_DESCRIPTIVE_ONLY",
+    "verified_cohort": {
+      "fingerprint_matches_cohort_manifest": true,
+      "fingerprint_sha256": "fa84bb9e1c77d22d0e0048f1cfc9e9c126df25f5e2e44c3a385a81186851089c",
+      "row_count": 12706,
+      "snapshot_id": "787:787:",
+      "snapshot_started_at_utc": "2026-11-13T08:13:43.517745+00:00",
+      "transaction_read_only": true
+    }
+  },
+  "limitations": [
+    "Intervals are conditional block-resampling sensitivity summaries, not coverage guarantees under nonstationarity.",
+    "Chronological halves are descriptive.",
+    "No significance tests or inferential decisions were used."
+  ],
+  "per_instrument": {
+    "DX-Y.NYB": {
+      "absolute_log_return": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.03906794808421927,
+            "median": 0.1270625629367802,
+            "replicates": 300,
+            "upper_97_5": 0.1956253921375949,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.04382548964027226,
+            "median": 0.12585349219042796,
+            "replicates": 300,
+            "upper_97_5": 0.19989038896338385,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.040926370116369286,
+            "median": 0.13156435945117173,
+            "replicates": 300,
+            "upper_97_5": 0.2131415824897252,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.1352711468536397,
+          "pairwise_n": 2512
+        }
+      },
+      "feature_change__garman_klass_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.06262189993212697,
+            "median": 0.15248669716615662,
+            "replicates": 300,
+            "upper_97_5": 0.22818910229648834,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.05473842525952837,
+            "median": 0.16126808616018998,
+            "replicates": 300,
+            "upper_97_5": 0.2551019625815928,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.06241880339278427,
+            "median": 0.16046212244861785,
+            "replicates": 300,
+            "upper_97_5": 0.26092039786867294,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.16626610871874797,
+          "pairwise_n": 2493
+        }
+      },
+      "feature_change__log_range_autocorrelation_1_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.0913499844385628,
+            "median": -0.02956548970167537,
+            "replicates": 300,
+            "upper_97_5": 0.03022699979913433,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.09834796927153414,
+            "median": -0.029979151188793567,
+            "replicates": 300,
+            "upper_97_5": 0.03584150407810379,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.10628141939020638,
+            "median": -0.02678503865244651,
+            "replicates": 300,
+            "upper_97_5": 0.03143317151802242,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": -0.031012398371160745,
+          "pairwise_n": 2492
+        }
+      },
+      "feature_change__parkinson_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.0700412789294898,
+            "median": 0.1768960011989591,
+            "replicates": 300,
+            "upper_97_5": 0.26709470875458524,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.05148668520500782,
+            "median": 0.1750887139595001,
+            "replicates": 300,
+            "upper_97_5": 0.2925573273423124,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.05952810915845368,
+            "median": 0.17414786997742326,
+            "replicates": 300,
+            "upper_97_5": 0.2957671880976092,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.18692809188563123,
+          "pairwise_n": 2493
+        }
+      },
+      "feature_change__price_directional_balance_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.05137529230976698,
+            "median": -0.01939339222442358,
+            "replicates": 300,
+            "upper_97_5": 0.022730473341463504,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.06085825855290685,
+            "median": -0.020238397012632206,
+            "replicates": 300,
+            "upper_97_5": 0.02346343359762935,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.05823536598210616,
+            "median": -0.0158826317176111,
+            "replicates": 300,
+            "upper_97_5": 0.023463278889552425,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": -0.018050475148223225,
+          "pairwise_n": 2492
+        }
+      },
+      "feature_change__price_path_efficiency_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.12205693984409487,
+            "median": -0.0853422104138298,
+            "replicates": 300,
+            "upper_97_5": -0.04891647141540317,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.12178714548618061,
+            "median": -0.08845613091629709,
+            "replicates": 300,
+            "upper_97_5": -0.05762484747369046,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.1236566577877602,
+            "median": -0.08667207584567563,
+            "replicates": 300,
+            "upper_97_5": -0.05289918192562928,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": -0.09147169037480204,
+          "pairwise_n": 2492
+        }
+      },
+      "feature_change__realized_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.026469171713982,
+            "median": 0.05147284231529377,
+            "replicates": 300,
+            "upper_97_5": 0.12703023066711172,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.019271552241816398,
+            "median": 0.058443270001352014,
+            "replicates": 300,
+            "upper_97_5": 0.14409101020724155,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.02624727653686795,
+            "median": 0.05654127347141622,
+            "replicates": 300,
+            "upper_97_5": 0.14216408369080893,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.06222231488111422,
+          "pairwise_n": 2492
+        }
+      },
+      "garman_klass_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9322864894569886,
+            "median": 0.9448459058980209,
+            "replicates": 300,
+            "upper_97_5": 0.9542734525604464,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9584490315484182,
+            "median": 0.9702550917481457,
+            "replicates": 300,
+            "upper_97_5": 0.9784298178822859,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9721335136243899,
+            "median": 0.981718248974182,
+            "replicates": 300,
+            "upper_97_5": 0.9878460292898207,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.9939891560568422,
+          "pairwise_n": 2494
+        }
+      },
+      "log_high_low_range": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.2828614294670161,
+            "median": 0.3736688420527131,
+            "replicates": 300,
+            "upper_97_5": 0.4649772651274339,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.26504440471113216,
+            "median": 0.38588939316346543,
+            "replicates": 300,
+            "upper_97_5": 0.48110121649912885,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.25068513417853966,
+            "median": 0.38425153862807293,
+            "replicates": 300,
+            "upper_97_5": 0.48502756208528447,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.39939796971446695,
+          "pairwise_n": 2513
+        }
+      },
+      "log_return": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.03467626826509485,
+            "median": 0.014145885712171378,
+            "replicates": 300,
+            "upper_97_5": 0.057707120196384805,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.029540243073024282,
+            "median": 0.013995139314852165,
+            "replicates": 300,
+            "upper_97_5": 0.066129612064007,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.0338003353943228,
+            "median": 0.011347043959512488,
+            "replicates": 300,
+            "upper_97_5": 0.054064581697640834,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.016049432247546975,
+          "pairwise_n": 2512
+        }
+      },
+      "parkinson_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9291851483612106,
+            "median": 0.943826070825317,
+            "replicates": 300,
+            "upper_97_5": 0.9538810372738687,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9574870612031106,
+            "median": 0.9681037300590702,
+            "replicates": 300,
+            "upper_97_5": 0.9770725995208104,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.970739315337544,
+            "median": 0.9801902613296996,
+            "replicates": 300,
+            "upper_97_5": 0.9873716395041086,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.9934004991462703,
+          "pairwise_n": 2494
+        }
+      },
+      "realized_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9200458817836059,
+            "median": 0.9359111542893568,
+            "replicates": 300,
+            "upper_97_5": 0.9492390024738033,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9450809685688986,
+            "median": 0.9609748913922185,
+            "replicates": 300,
+            "upper_97_5": 0.9734336633738959,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9552902969914538,
+            "median": 0.9724140225445783,
+            "replicates": 300,
+            "upper_97_5": 0.9811747136485442,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.985665822635328,
+          "pairwise_n": 2493
+        }
+      },
+      "squared_log_return": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.07723308193128946,
+            "median": 0.2071343164953517,
+            "replicates": 300,
+            "upper_97_5": 0.3130632084274127,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.05848412778200228,
+            "median": 0.2074948462808751,
+            "replicates": 300,
+            "upper_97_5": 0.32588860480498705,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.065262504536223,
+            "median": 0.21338166604938158,
+            "replicates": 300,
+            "upper_97_5": 0.31697576558230284,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.22400237736588455,
+          "pairwise_n": 2512
+        }
+      }
+    },
+    "XAGUSD": {
+      "absolute_log_return": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.11431245296716293,
+            "median": 0.19650650760288657,
+            "replicates": 300,
+            "upper_97_5": 0.2641966664160739,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.09693128534535264,
+            "median": 0.20720258054528826,
+            "replicates": 300,
+            "upper_97_5": 0.2706907762263812,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.10207296790164269,
+            "median": 0.20015420513796206,
+            "replicates": 300,
+            "upper_97_5": 0.2738354651378579,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.2152345906950344,
+          "pairwise_n": 2580
+        }
+      },
+      "feature_change__garman_klass_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.1954165385664297,
+            "median": 0.252699178077506,
+            "replicates": 300,
+            "upper_97_5": 0.2847716935314152,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.19449148992706436,
+            "median": 0.25829172758854246,
+            "replicates": 300,
+            "upper_97_5": 0.28635199874689093,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.19755117032062092,
+            "median": 0.2618417479232206,
+            "replicates": 300,
+            "upper_97_5": 0.2877160588600855,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.2681699999886221,
+          "pairwise_n": 2561
+        }
+      },
+      "feature_change__log_range_autocorrelation_1_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.1113720443252978,
+            "median": -0.0497387422748643,
+            "replicates": 300,
+            "upper_97_5": 0.0031947142494323003,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.11521112770288357,
+            "median": -0.05050000165111858,
+            "replicates": 300,
+            "upper_97_5": 0.011127057664981408,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.1162266412314757,
+            "median": -0.047379159660305245,
+            "replicates": 300,
+            "upper_97_5": 0.013909627436608646,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": -0.05166115464525843,
+          "pairwise_n": 2560
+        }
+      },
+      "feature_change__parkinson_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.16823633329249188,
+            "median": 0.22352577613197272,
+            "replicates": 300,
+            "upper_97_5": 0.2682466137487142,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.18030910273339634,
+            "median": 0.22881341611479356,
+            "replicates": 300,
+            "upper_97_5": 0.2687801430095304,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.14812270868744792,
+            "median": 0.22986131228834233,
+            "replicates": 300,
+            "upper_97_5": 0.2782744023850305,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.23347313510955398,
+          "pairwise_n": 2561
+        }
+      },
+      "feature_change__price_directional_balance_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.09626017053952951,
+            "median": -0.05911170899337463,
+            "replicates": 300,
+            "upper_97_5": -0.019731148363682748,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.10776913542971131,
+            "median": -0.057377964577710425,
+            "replicates": 300,
+            "upper_97_5": -0.014375435759511798,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.10719593040800479,
+            "median": -0.05899002649859415,
+            "replicates": 300,
+            "upper_97_5": -0.00862781299188058,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": -0.05857141215366851,
+          "pairwise_n": 2560
+        }
+      },
+      "feature_change__price_path_efficiency_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.11682654464066376,
+            "median": -0.07865899927090317,
+            "replicates": 300,
+            "upper_97_5": -0.038511980609954456,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.12194930060149164,
+            "median": -0.08023692631991688,
+            "replicates": 300,
+            "upper_97_5": -0.03797310962493074,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.12687815260517823,
+            "median": -0.08298948066437327,
+            "replicates": 300,
+            "upper_97_5": -0.03698298071364832,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": -0.08319069309192308,
+          "pairwise_n": 2560
+        }
+      },
+      "feature_change__realized_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.004388138656067569,
+            "median": 0.039163635663015825,
+            "replicates": 300,
+            "upper_97_5": 0.09095775565121969,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.008425956436590696,
+            "median": 0.04400559767610708,
+            "replicates": 300,
+            "upper_97_5": 0.09903359599398082,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.0036730902126116804,
+            "median": 0.04004239351900905,
+            "replicates": 300,
+            "upper_97_5": 0.10597284769506007,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.04410627412858643,
+          "pairwise_n": 2560
+        }
+      },
+      "garman_klass_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.923568734471152,
+            "median": 0.9435527375083339,
+            "replicates": 300,
+            "upper_97_5": 0.9580969573126523,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9512680520364087,
+            "median": 0.9678815444134162,
+            "replicates": 300,
+            "upper_97_5": 0.9806804709497127,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9615950319868453,
+            "median": 0.9815038855997471,
+            "replicates": 300,
+            "upper_97_5": 0.9895420631968869,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.9931335658980945,
+          "pairwise_n": 2562
+        }
+      },
+      "log_high_low_range": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.4313888619556208,
+            "median": 0.5316542998092206,
+            "replicates": 300,
+            "upper_97_5": 0.5863143119534879,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.42870873069306153,
+            "median": 0.5424116534062646,
+            "replicates": 300,
+            "upper_97_5": 0.5970483517100972,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.3985908488928655,
+            "median": 0.5437212216346067,
+            "replicates": 300,
+            "upper_97_5": 0.6004299611887707,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.5622165600370468,
+          "pairwise_n": 2581
+        }
+      },
+      "log_return": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.06630481031818106,
+            "median": -0.007815816623373259,
+            "replicates": 300,
+            "upper_97_5": 0.06790122370532826,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.057319079674199316,
+            "median": -0.00928470960606303,
+            "replicates": 300,
+            "upper_97_5": 0.06340804512806902,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.055365138680227445,
+            "median": -0.006205957419717104,
+            "replicates": 300,
+            "upper_97_5": 0.06056655128273992,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": -0.0059766950283077925,
+          "pairwise_n": 2580
+        }
+      },
+      "parkinson_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9218400793966998,
+            "median": 0.9433596797586563,
+            "replicates": 300,
+            "upper_97_5": 0.957706563397498,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9541296342527498,
+            "median": 0.9686671396845341,
+            "replicates": 300,
+            "upper_97_5": 0.9796569296851528,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9607152471864303,
+            "median": 0.980287433599477,
+            "replicates": 300,
+            "upper_97_5": 0.9887441166344003,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.9928837441978338,
+          "pairwise_n": 2562
+        }
+      },
+      "realized_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9190297981961315,
+            "median": 0.9386767063188993,
+            "replicates": 300,
+            "upper_97_5": 0.9547902415401274,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9443253912889779,
+            "median": 0.9635240342652593,
+            "replicates": 300,
+            "upper_97_5": 0.9774989619606952,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9536633453971709,
+            "median": 0.9750619894727868,
+            "replicates": 300,
+            "upper_97_5": 0.9851883507543462,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.9887417971533264,
+          "pairwise_n": 2561
+        }
+      },
+      "squared_log_return": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.055329512769915996,
+            "median": 0.09734232680249268,
+            "replicates": 300,
+            "upper_97_5": 0.2221707660023224,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.0613234829308084,
+            "median": 0.09630176982769034,
+            "replicates": 300,
+            "upper_97_5": 0.2110251207949509,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.06980532683284499,
+            "median": 0.09855201122569678,
+            "replicates": 300,
+            "upper_97_5": 0.19512731430085004,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.09929351947321294,
+          "pairwise_n": 2580
+        }
+      }
+    },
+    "XAUUSD": {
+      "absolute_log_return": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.057722957318938214,
+            "median": 0.13605999429919485,
+            "replicates": 300,
+            "upper_97_5": 0.22787236932810925,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.04369420375415282,
+            "median": 0.14422324296956435,
+            "replicates": 300,
+            "upper_97_5": 0.2490924091817622,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.04537512299622677,
+            "median": 0.13802017018707316,
+            "replicates": 300,
+            "upper_97_5": 0.24413215027044127,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.1541553209618878,
+          "pairwise_n": 2580
+        }
+      },
+      "feature_change__garman_klass_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.24266017216345767,
+            "median": 0.3830886011383999,
+            "replicates": 300,
+            "upper_97_5": 0.5048174074188078,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.21944457093954006,
+            "median": 0.4017995635557523,
+            "replicates": 300,
+            "upper_97_5": 0.5246501480829875,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.20612871826183618,
+            "median": 0.40940984892438614,
+            "replicates": 300,
+            "upper_97_5": 0.5283286158492217,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.42407396512157475,
+          "pairwise_n": 2561
+        }
+      },
+      "feature_change__log_range_autocorrelation_1_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.03912546512167476,
+            "median": 0.026167754613464652,
+            "replicates": 300,
+            "upper_97_5": 0.08665629310229189,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.03672924127359785,
+            "median": 0.025617542979244186,
+            "replicates": 300,
+            "upper_97_5": 0.0942897955293127,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.03595484640206472,
+            "median": 0.02343303715128655,
+            "replicates": 300,
+            "upper_97_5": 0.09836349204866215,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.025497161186449208,
+          "pairwise_n": 2560
+        }
+      },
+      "feature_change__parkinson_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.21633851717855052,
+            "median": 0.36167535063053136,
+            "replicates": 300,
+            "upper_97_5": 0.46265411085656805,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.1903753786117188,
+            "median": 0.357473601324252,
+            "replicates": 300,
+            "upper_97_5": 0.49371097301178213,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.16751850206968902,
+            "median": 0.3732553135265356,
+            "replicates": 300,
+            "upper_97_5": 0.4862603935746107,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.3850681721506889,
+          "pairwise_n": 2561
+        }
+      },
+      "feature_change__price_directional_balance_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.12874858893894525,
+            "median": -0.08987884317282664,
+            "replicates": 300,
+            "upper_97_5": -0.05197310391018036,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.13189831361281582,
+            "median": -0.09180013733540204,
+            "replicates": 300,
+            "upper_97_5": -0.055021941109105084,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.1344901524208101,
+            "median": -0.09191895479172145,
+            "replicates": 300,
+            "upper_97_5": -0.04782346702225394,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": -0.0935961568140163,
+          "pairwise_n": 2560
+        }
+      },
+      "feature_change__price_path_efficiency_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.11047143751369512,
+            "median": -0.06971684304492215,
+            "replicates": 300,
+            "upper_97_5": -0.03155976807998053,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.10520137947708127,
+            "median": -0.07092197903653893,
+            "replicates": 300,
+            "upper_97_5": -0.03249088311783874,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.10380610850404608,
+            "median": -0.0689520961342046,
+            "replicates": 300,
+            "upper_97_5": -0.034477573207386474,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": -0.07135405063046317,
+          "pairwise_n": 2560
+        }
+      },
+      "feature_change__realized_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.015091471671924879,
+            "median": 0.04971885726082896,
+            "replicates": 300,
+            "upper_97_5": 0.10841191278533974,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.016624500703546947,
+            "median": 0.05373575922415444,
+            "replicates": 300,
+            "upper_97_5": 0.11262624726622184,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.024514269228337836,
+            "median": 0.053584578807709324,
+            "replicates": 300,
+            "upper_97_5": 0.12474217606994756,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.05780578262094174,
+          "pairwise_n": 2560
+        }
+      },
+      "garman_klass_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9236555189762056,
+            "median": 0.9428029615491644,
+            "replicates": 300,
+            "upper_97_5": 0.9571586058771017,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9527954908568842,
+            "median": 0.9681645305697228,
+            "replicates": 300,
+            "upper_97_5": 0.9802885529524827,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9660473204928334,
+            "median": 0.9804895799942488,
+            "replicates": 300,
+            "upper_97_5": 0.988767853797308,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.9930807086862599,
+          "pairwise_n": 2562
+        }
+      },
+      "log_high_low_range": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.3743255407183194,
+            "median": 0.515954447667752,
+            "replicates": 300,
+            "upper_97_5": 0.6266743469905908,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.3698703524197514,
+            "median": 0.5251203781439868,
+            "replicates": 300,
+            "upper_97_5": 0.636330111249733,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.3665425911432336,
+            "median": 0.5302223839834489,
+            "replicates": 300,
+            "upper_97_5": 0.6473277570609645,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.5507228092225392,
+          "pairwise_n": 2581
+        }
+      },
+      "log_return": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.051506098421531796,
+            "median": 0.006467348563082564,
+            "replicates": 300,
+            "upper_97_5": 0.052256592925034664,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.03944877371347822,
+            "median": 0.006428021500949665,
+            "replicates": 300,
+            "upper_97_5": 0.05655870687917684,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.04314455287055977,
+            "median": 0.005923523548658881,
+            "replicates": 300,
+            "upper_97_5": 0.05185085385826307,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.007529993591299133,
+          "pairwise_n": 2580
+        }
+      },
+      "parkinson_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9254838534743755,
+            "median": 0.9430107185180823,
+            "replicates": 300,
+            "upper_97_5": 0.9579545534588642,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9533846450778078,
+            "median": 0.9680793971229811,
+            "replicates": 300,
+            "upper_97_5": 0.9788811270137325,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9664750483586939,
+            "median": 0.9810892771698279,
+            "replicates": 300,
+            "upper_97_5": 0.9875414831914847,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.9932436850993874,
+          "pairwise_n": 2562
+        }
+      },
+      "realized_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.922820958542548,
+            "median": 0.9381661594022315,
+            "replicates": 300,
+            "upper_97_5": 0.9512669251672369,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.94203617353539,
+            "median": 0.9637085553652665,
+            "replicates": 300,
+            "upper_97_5": 0.9748173846744834,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9615114063961772,
+            "median": 0.974917952676724,
+            "replicates": 300,
+            "upper_97_5": 0.984651811773123,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.987978510782655,
+          "pairwise_n": 2561
+        }
+      },
+      "squared_log_return": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.0670331838088886,
+            "median": 0.1997754181787869,
+            "replicates": 300,
+            "upper_97_5": 0.2698891961860887,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.055742530352056965,
+            "median": 0.19800945256526759,
+            "replicates": 300,
+            "upper_97_5": 0.2656680558729451,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.04669258238412118,
+            "median": 0.19536251448905312,
+            "replicates": 300,
+            "upper_97_5": 0.27280241810512806,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.2075414249659189,
+          "pairwise_n": 2580
+        }
+      }
+    },
+    "^GSPC": {
+      "absolute_log_return": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.17168799889006162,
+            "median": 0.3469007439251044,
+            "replicates": 300,
+            "upper_97_5": 0.5130628024509859,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.16439557600804977,
+            "median": 0.3566969974459216,
+            "replicates": 300,
+            "upper_97_5": 0.49996277565771047,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.16266797594942523,
+            "median": 0.3624019224489675,
+            "replicates": 300,
+            "upper_97_5": 0.49435345534937236,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.37070505967150147,
+          "pairwise_n": 2511
+        }
+      },
+      "feature_change__garman_klass_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.37459347602148385,
+            "median": 0.4749571862670089,
+            "replicates": 300,
+            "upper_97_5": 0.5564769377626878,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.37414987106292474,
+            "median": 0.48905071664946287,
+            "replicates": 300,
+            "upper_97_5": 0.5801397113322507,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.3494998269439023,
+            "median": 0.4937073407309135,
+            "replicates": 300,
+            "upper_97_5": 0.5979808629137028,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.5086674714858357,
+          "pairwise_n": 2492
+        }
+      },
+      "feature_change__log_range_autocorrelation_1_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.012436723661312453,
+            "median": 0.07305192250148679,
+            "replicates": 300,
+            "upper_97_5": 0.13983084340313878,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.015332954104748504,
+            "median": 0.07950587740288362,
+            "replicates": 300,
+            "upper_97_5": 0.1382875355310966,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.02075228247249247,
+            "median": 0.07567329137544933,
+            "replicates": 300,
+            "upper_97_5": 0.1410735720602606,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.08034972462539232,
+          "pairwise_n": 2491
+        }
+      },
+      "feature_change__parkinson_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.38450892130981906,
+            "median": 0.48193117618101977,
+            "replicates": 300,
+            "upper_97_5": 0.5610677110322516,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.3309900560725512,
+            "median": 0.49805632955535073,
+            "replicates": 300,
+            "upper_97_5": 0.5905631658939458,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.3123634664767487,
+            "median": 0.4898533973454515,
+            "replicates": 300,
+            "upper_97_5": 0.6137577238370633,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.51779959977639,
+          "pairwise_n": 2492
+        }
+      },
+      "feature_change__price_directional_balance_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.06397917384029808,
+            "median": -0.02692821859333424,
+            "replicates": 300,
+            "upper_97_5": 0.0071924803535610765,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.07143159888143431,
+            "median": -0.030749583683161115,
+            "replicates": 300,
+            "upper_97_5": 0.011042160816134652,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.07881814354727192,
+            "median": -0.03027373068781579,
+            "replicates": 300,
+            "upper_97_5": 0.012385959085666587,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": -0.029598766108685736,
+          "pairwise_n": 2491
+        }
+      },
+      "feature_change__price_path_efficiency_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.1269743072383265,
+            "median": -0.090745225107166,
+            "replicates": 300,
+            "upper_97_5": -0.04932974167741592,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.14006994755129024,
+            "median": -0.09373054381887697,
+            "replicates": 300,
+            "upper_97_5": -0.05885225764832422,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.1397844947118519,
+            "median": -0.09289730736098854,
+            "replicates": 300,
+            "upper_97_5": -0.054269944074894695,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": -0.09442193000604433,
+          "pairwise_n": 2491
+        }
+      },
+      "feature_change__realized_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.07697134308728981,
+            "median": 0.19650500870529858,
+            "replicates": 300,
+            "upper_97_5": 0.31554195679977415,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.06553525361531151,
+            "median": 0.20986452030110508,
+            "replicates": 300,
+            "upper_97_5": 0.3373894059262137,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.07694978529269841,
+            "median": 0.20933802609666075,
+            "replicates": 300,
+            "upper_97_5": 0.3117278341007021,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.21766783780139928,
+          "pairwise_n": 2491
+        }
+      },
+      "garman_klass_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9318381418650529,
+            "median": 0.9450622360535508,
+            "replicates": 300,
+            "upper_97_5": 0.9582635954276456,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9545405912736462,
+            "median": 0.9699102601850225,
+            "replicates": 300,
+            "upper_97_5": 0.9826255184389632,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9689047164307405,
+            "median": 0.9837344885953061,
+            "replicates": 300,
+            "upper_97_5": 0.9913930780980011,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.9952440408465623,
+          "pairwise_n": 2493
+        }
+      },
+      "log_high_low_range": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.55432035641701,
+            "median": 0.6665766944883684,
+            "replicates": 300,
+            "upper_97_5": 0.7624377201092449,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.5524764835605436,
+            "median": 0.6841165629905219,
+            "replicates": 300,
+            "upper_97_5": 0.7879773213507449,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.5587805081619988,
+            "median": 0.7000502530407758,
+            "replicates": 300,
+            "upper_97_5": 0.8135141407191219,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.7146193925209373,
+          "pairwise_n": 2512
+        }
+      },
+      "log_return": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.25881649072420687,
+            "median": -0.1323689305926137,
+            "replicates": 300,
+            "upper_97_5": -0.009253450172148042,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.2619510261043974,
+            "median": -0.13728328696607284,
+            "replicates": 300,
+            "upper_97_5": -0.01494358376571857,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.2645371372001951,
+            "median": -0.13242060536259095,
+            "replicates": 300,
+            "upper_97_5": -0.00669615894896963,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": -0.144400929714959,
+          "pairwise_n": 2511
+        }
+      },
+      "parkinson_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9316254665250561,
+            "median": 0.9442072305776796,
+            "replicates": 300,
+            "upper_97_5": 0.9570392346196638,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9563102347377542,
+            "median": 0.9707431208174705,
+            "replicates": 300,
+            "upper_97_5": 0.9836775768533271,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.967782327050867,
+            "median": 0.982564891827882,
+            "replicates": 300,
+            "upper_97_5": 0.9906922359450032,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.9952166621717312,
+          "pairwise_n": 2493
+        }
+      },
+      "realized_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9233466054547739,
+            "median": 0.9416768614999544,
+            "replicates": 300,
+            "upper_97_5": 0.956513000261203,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9440334775973743,
+            "median": 0.9670975463115715,
+            "replicates": 300,
+            "upper_97_5": 0.9821990788557599,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9530942868797332,
+            "median": 0.9795771335307293,
+            "replicates": 300,
+            "upper_97_5": 0.9912363897239633,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.9929331979145354,
+          "pairwise_n": 2492
+        }
+      },
+      "squared_log_return": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.11260130588755088,
+            "median": 0.40379004314000977,
+            "replicates": 300,
+            "upper_97_5": 0.5425322448883304,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.1047657869643723,
+            "median": 0.43479738758738956,
+            "replicates": 300,
+            "upper_97_5": 0.5299184563628156,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.12549042537781152,
+            "median": 0.43629034537598704,
+            "replicates": 300,
+            "upper_97_5": 0.5288659171208842,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.45194260589163715,
+          "pairwise_n": 2511
+        }
+      }
+    },
+    "^VIX": {
+      "absolute_log_return": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.1418060493380683,
+            "median": 0.20300273195778973,
+            "replicates": 300,
+            "upper_97_5": 0.2559560884324226,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.1492132280343053,
+            "median": 0.2082323432591846,
+            "replicates": 300,
+            "upper_97_5": 0.2618981979429318,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.1631455771015605,
+            "median": 0.2148007903976944,
+            "replicates": 300,
+            "upper_97_5": 0.26572952566102914,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.21888719429884376,
+          "pairwise_n": 2513
+        }
+      },
+      "feature_change__garman_klass_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.24131639554136883,
+            "median": 0.3299987483356919,
+            "replicates": 300,
+            "upper_97_5": 0.4248356893827672,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.24907727348272243,
+            "median": 0.3372200799628843,
+            "replicates": 300,
+            "upper_97_5": 0.43516064578107005,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.24821456504584455,
+            "median": 0.34327707358120874,
+            "replicates": 300,
+            "upper_97_5": 0.43738791432097995,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.3477167641690496,
+          "pairwise_n": 2494
+        }
+      },
+      "feature_change__log_range_autocorrelation_1_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.02607249486105712,
+            "median": 0.03348340428607084,
+            "replicates": 300,
+            "upper_97_5": 0.10009785320685648,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.023603578643653506,
+            "median": 0.03387649505977913,
+            "replicates": 300,
+            "upper_97_5": 0.10286697257117507,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.03289570811950409,
+            "median": 0.03156910130262003,
+            "replicates": 300,
+            "upper_97_5": 0.10226634387654876,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.033659518703237606,
+          "pairwise_n": 2493
+        }
+      },
+      "feature_change__parkinson_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.25194535028730675,
+            "median": 0.3393828181157738,
+            "replicates": 300,
+            "upper_97_5": 0.42320751053984945,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.24915722079374977,
+            "median": 0.3419818262616413,
+            "replicates": 300,
+            "upper_97_5": 0.4429439942095523,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.2502909500598964,
+            "median": 0.3483257770492373,
+            "replicates": 300,
+            "upper_97_5": 0.46147960139082406,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.3561433786724024,
+          "pairwise_n": 2494
+        }
+      },
+      "feature_change__price_directional_balance_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.1041825211163656,
+            "median": -0.06711647826590345,
+            "replicates": 300,
+            "upper_97_5": -0.03404172146726511,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.10986871325892433,
+            "median": -0.06745321848235467,
+            "replicates": 300,
+            "upper_97_5": -0.026121831914947442,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.11504194509351914,
+            "median": -0.07135264521885228,
+            "replicates": 300,
+            "upper_97_5": -0.02138907876951708,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": -0.06932723009423729,
+          "pairwise_n": 2493
+        }
+      },
+      "feature_change__price_path_efficiency_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.21759230341778962,
+            "median": -0.1796379938223046,
+            "replicates": 300,
+            "upper_97_5": -0.14240674185423435,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.22444293847139643,
+            "median": -0.18355585705874752,
+            "replicates": 300,
+            "upper_97_5": -0.146788323597006,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.22270464464478762,
+            "median": -0.18464367829160644,
+            "replicates": 300,
+            "upper_97_5": -0.14761953294202804,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": -0.18764828219771718,
+          "pairwise_n": 2493
+        }
+      },
+      "feature_change__realized_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.09337561836938481,
+            "median": 0.1371507495983208,
+            "replicates": 300,
+            "upper_97_5": 0.17780655222735062,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.0973496994985671,
+            "median": 0.14198121328282326,
+            "replicates": 300,
+            "upper_97_5": 0.19547228755575333,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.09919207674118445,
+            "median": 0.1493395281009297,
+            "replicates": 300,
+            "upper_97_5": 0.20386928026431286,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.14823204503553733,
+          "pairwise_n": 2493
+        }
+      },
+      "garman_klass_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9156322510910854,
+            "median": 0.9360569603189135,
+            "replicates": 300,
+            "upper_97_5": 0.9506039276631537,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9445224296917555,
+            "median": 0.9615726160299132,
+            "replicates": 300,
+            "upper_97_5": 0.9716011011926964,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9612077988150641,
+            "median": 0.9736374517999682,
+            "replicates": 300,
+            "upper_97_5": 0.9816701894014068,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.9857685723340397,
+          "pairwise_n": 2495
+        }
+      },
+      "log_high_low_range": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.3936683974055999,
+            "median": 0.4802457764533349,
+            "replicates": 300,
+            "upper_97_5": 0.5596481849672329,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.39382437877718685,
+            "median": 0.48596274830368974,
+            "replicates": 300,
+            "upper_97_5": 0.5677532353211753,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.4228249460062588,
+            "median": 0.49428232558682517,
+            "replicates": 300,
+            "upper_97_5": 0.5704049828673073,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.5095725602914476,
+          "pairwise_n": 2514
+        }
+      },
+      "log_return": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.12952761604402174,
+            "median": -0.08704638711638785,
+            "replicates": 300,
+            "upper_97_5": -0.046097405365862876,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.13568752958041952,
+            "median": -0.09000751351088643,
+            "replicates": 300,
+            "upper_97_5": -0.049670975698863085,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": -0.12487829443406387,
+            "median": -0.08835381910397239,
+            "replicates": 300,
+            "upper_97_5": -0.048178435347019204,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": -0.09087018505720479,
+          "pairwise_n": 2513
+        }
+      },
+      "parkinson_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.91812517662516,
+            "median": 0.9366010728680585,
+            "replicates": 300,
+            "upper_97_5": 0.9507862000463347,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9448216936522805,
+            "median": 0.9616849121514315,
+            "replicates": 300,
+            "upper_97_5": 0.9731320981767924,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9616715714934906,
+            "median": 0.9739906714276642,
+            "replicates": 300,
+            "upper_97_5": 0.9816497421932721,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.9858809297335449,
+          "pairwise_n": 2495
+        }
+      },
+      "realized_volatility_20": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9093239818527478,
+            "median": 0.9268886334496494,
+            "replicates": 300,
+            "upper_97_5": 0.941638556987825,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9361812878772554,
+            "median": 0.9512707291090173,
+            "replicates": 300,
+            "upper_97_5": 0.964034814690282,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.9516382056700368,
+            "median": 0.9640269115936208,
+            "replicates": 300,
+            "upper_97_5": 0.9724549668573536,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.9759581566699923,
+          "pairwise_n": 2494
+        }
+      },
+      "squared_log_return": {
+        "moving_block_bootstrap": {
+          "20": {
+            "block_length_source_rows": 20,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.10603656388876283,
+            "median": 0.1634915247220108,
+            "replicates": 300,
+            "upper_97_5": 0.2254592131439501,
+            "valid_replicates": 300
+          },
+          "40": {
+            "block_length_source_rows": 40,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.10578962041964496,
+            "median": 0.16623945094966672,
+            "replicates": 300,
+            "upper_97_5": 0.2485514866268809,
+            "valid_replicates": 300
+          },
+          "80": {
+            "block_length_source_rows": 80,
+            "interpretation": "Conditional circular moving-block percentile sensitivity interval; not guaranteed coverage under nonstationarity.",
+            "lower_2_5": 0.12417916197166275,
+            "median": 0.16972985501426757,
+            "replicates": 300,
+            "upper_97_5": 0.23927753325226017,
+            "valid_replicates": 300
+          }
+        },
+        "observed_lag1": {
+          "estimate": 0.17448631300667858,
+          "pairwise_n": 2513
+        }
+      }
+    }
+  }
+}

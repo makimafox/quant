@@ -1,0 +1,40 @@
+{
+  "blockers": [
+    {
+      "evidence": "Fresh Phase59 repeatable-read metadata query at snapshot 783:783: confirms market, macro, and COT histories each have one batch ingested_at per source history; macro has obs_date/source_obs_date but no release/vintage clock; COT has report_date but no publication/receipt/vintage clock; quant_daily_features rows are explicitly non-PIT and session-label-only. Phase61 re-executed the same schema inventory at 783:783:; no separate source release/publication/receipt/vintage fields appear in inspected table schemas.",
+      "id": "historical_vendor_availability",
+      "impact": "Prevents historical row-wise PIT and predictive validation claims. A prospective project first-seen ledger can support future internal decision-time evaluation, but cannot authenticate historical vendor release/bar-completion times.",
+      "status": "open"
+    },
+    {
+      "evidence": "Phase59 read-only metadata query at snapshot 783:783: found XAUUSD latest trade date 2026-11-05 and no post-2026-11-12 origin. H49 v8 still has 0 forecast origins and 0 matured targets; latest scheduled warehouse load failed before prospective tasks. Phase63 reconciliation finds newer symbol/date keys in the cleaned pipeline artifact, but the live database still has no post-cutoff rows; local cleaned keys are not treated as warehouse or prospective observations. H49 remains at 0 forecasts and 0 mature targets.",
+      "id": "fresh_evaluation_data",
+      "impact": "Cannot fit the frozen prospective model, mature targets, or run the predeclared 252-origin evaluation yet.",
+      "status": "open"
+    },
+    {
+      "evidence": "XAU/XAG volume values are populated; internal source documentation conflicts on units, and three recent Airflow loads reported historical volume-only conflicts. A local audit path now records such revisions while preserving stored rows.",
+      "id": "reported_volume_semantics",
+      "impact": "H49 uses only the dimensionless reported-field ratio; no economic unit interpretation or trade-count claim is allowed. Revisions must remain auditable.",
+      "status": "open"
+    },
+    {
+      "evidence": "Live research warehouse contains four application tables; no intraday synchronized event table.",
+      "id": "intraday_cojump_observations",
+      "impact": "Co-jump feature family cannot be computed from current internal observations.",
+      "status": "open"
+    },
+    {
+      "evidence": "The 2026-11-11T23:00Z scheduled run failed at load_warehouse on XAGUSD 2026-11-05 volume-only revision before current policy changes. The current scheduler bind mounts now match host loader/DAG hashes and load_all enables KEEP_STORED_VOLUME_APPEND_NEW_KEYS; the current 8-task DAG is loaded. No successful run has exercised the updated path; no DAG was triggered. Phase61 re-executed the read-only metadata inventory directly against live Docker postgres-warehouse at 2026-11-12T14:16:46Z; snapshot remains 783:783: and latest market date remains 2026-11-05. The scheduled 2026-11-12T23:00:00Z run was still in the future at query time. Phase62 live Airflow metadata at 2026-11-12T14:19:53Z reports the DAG unpaused, not stale, and without import errors; next normal run is 2026-11-12T23:00:00Z. Latest run remains the Nov11 scheduled failure; no post-policy success is recorded. Phase63 directly compared cleaned symbol/date keys with live warehouse snapshot 783:783: in a REPEATABLE READ READ ONLY transaction. The cleaned artifact contains newer date labels (XAU/XAG/^GSPC through 2026-11-11; DXY/VIX through 2026-11-12), while warehouse histories still end 2026-11-05. The Nov11 scheduled run failed at load_warehouse on XAGUSD 2026-11-05 volume-only conflict before the current loader policy; next normal run is 2026-11-12T23:00:00Z. The Phase63 read-only freshness baseline is saved.",
+      "id": "warehouse_feed_advance",
+      "impact": "Prospective observations remain unavailable until a later normal internal ingestion run successfully appends a new XAUUSD bar.",
+      "status": "awaiting_next_normal_scheduled_run_after_loader_policy_revision"
+    },
+    {
+      "evidence": "EDA_MISSION Phase15 source-rights review records TradingView-labeled XAUUSD market data and no scoped written ML train/test authorization; current live warehouse still labels XAUUSD tradingview. Phase56 H49 v8 runtime returns BLOCKED_SOURCE_RIGHTS before market DB access or ledger writes. Phase63 found the earlier owner-provided broad PostgreSQL academic/ML authorization statement at EDA_MISSION.md:116-118. It is explicitly not vendor verification and does not satisfy the active H49 source/protocol-specific hash-bound human-review manifest contract. Neither host nor Airflow manifest/evidence file is present; no override was made.",
+      "id": "tradingview_xau_ml_use_rights",
+      "impact": "H49 must not fit, forecast, mature targets, or evaluate ML results until hash-verified authorization or a separately eligible source and frozen protocol are available.",
+      "status": "open"
+    }
+  ]
+}

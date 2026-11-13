@@ -1,0 +1,102 @@
+{
+  "agent": "C_COT_CROSS_ASSET_SCIENTIST",
+  "alignment": {
+    "availability": "Historical publication, receipt, and bar-completion clocks remain unverified.",
+    "cot": "Native ordered reports grouped by commodity and market name; no COT-market join.",
+    "gold_silver": "Exact shared trade_date rows from XAUUSD/XAGUSD after observed-status and positive-close validation."
+  },
+  "candidate_quality": {
+    "cot_commercial_net_share_change_4reports": {
+      "finite_max": 0.27677839161416395,
+      "finite_min": -0.2593555902123572,
+      "missing": 4,
+      "nonmissing": 518,
+      "rows": 522
+    },
+    "cot_speculative_share_robust_z_prior52": {
+      "finite_max": 3.854357806954924,
+      "finite_min": -5.698227640084747,
+      "missing": 52,
+      "nonmissing": 470,
+      "rows": 522
+    },
+    "xau_xag_return_correlation_60": {
+      "finite_max": 0.9343134448385556,
+      "finite_min": 0.4629558053961307,
+      "missing": 60,
+      "nonmissing": 2522,
+      "rows": 2582
+    }
+  },
+  "classification": "DESCRIPTIVE_FEATURE_ENGINEERING_ONLY; AVAILABILITY_UNVERIFIED",
+  "code_sha256": {
+    "build_candidates.py": "c1e2ecc46e6f50cba33a446af68b74c2eb18798ef8ba5c0f2f6d95d045d7222c",
+    "candidates.py": "65dfd168adefa8b151e1bf54100619de7bac3deae0e0c739671df0a28f771dea",
+    "test_candidates.py": "0908471b9671cd2a5b01577b6f4e5c6190f8d75e5a43baf0cc33a105783a349c"
+  },
+  "generated_at_utc": "2026-11-13T11:04:46.894267+00:00",
+  "hypotheses": [
+    {
+      "availability_assumption": "Current stored report row only; publication time is not verified. Descriptive-only, not a predictive input.",
+      "claim": "Four-report change in commercial net positioning scaled by open interest represents a distinct commercial positioning pressure dynamic.",
+      "feature": "cot_commercial_net_share_change_4reports",
+      "formula": "((comm_long_t - comm_short_t)/OI_t) - ((comm_long_(t-4) - comm_short_(t-4))/OI_(t-4))",
+      "id": "P83-COT-COMMERCIAL-PRESSURE-CHANGE",
+      "lookback_native_reports": 4,
+      "required_history": 5
+    },
+    {
+      "availability_assumption": "Current stored report row only; publication time is not verified. Descriptive-only, not a predictive input.",
+      "claim": "Current speculative net/OI share relative to the preceding 52-report median and MAD measures positioning extremes without including the current report in its reference scale.",
+      "feature": "cot_speculative_share_robust_z_prior52",
+      "formula": "(share_t - median(share_(t-52:t-1))) / (1.4826 * MAD(share_(t-52:t-1)))",
+      "id": "P83-COT-SPECULATIVE-EXTREME",
+      "lookback_native_reports": 52,
+      "required_history": 53
+    },
+    {
+      "availability_assumption": "Exact observation-date labels only; source clocks are not verified synchronized at decision time. Descriptive-only.",
+      "claim": "Trailing correlation between gold and silver returns on exact common trading dates represents a cross-asset dependence regime.",
+      "feature": "xau_xag_return_correlation_60",
+      "formula": "corr(r_XAUUSD, r_XAGUSD) over trailing 60 exact common-date return observations, including current completed labeled return",
+      "id": "P83-GOLD-SILVER-CORRELATION-REGIME",
+      "lookback_common_return_rows": 60,
+      "required_history": 61
+    }
+  ],
+  "limitations": [
+    "Owner attestation covers feature engineering/descriptive statistics only and is not vendor-term verification.",
+    "COT report_date and ingested_at do not establish release, publication, revision, or first availability.",
+    "Market trade_date does not authenticate bar completion or first availability.",
+    "No target, cross-source joined matrix, model, score, or predictive claim was created."
+  ],
+  "outputs": {
+    "cot_candidates.csv": {
+      "rows": 522,
+      "sha256": "ee518eddad29eed020f85a1a79d68c2afb4a7d447d3547d662408c8f066a5561"
+    },
+    "gold_silver_correlation_regime.csv": {
+      "rows": 2582,
+      "sha256": "0818c26b5ec6061714edad9cb0bf3d5acf8b3d6f91706cab2b9f9801111f2312"
+    }
+  },
+  "phase": 83,
+  "rejected_or_deferred": [
+    "COT net-position change, net/OI share, and noncommercial spread share repeat existing Phase82 and registry features.",
+    "Silver-minus-gold daily and 5/20-row relative momentum repeat existing Phase82 cross-asset candidates."
+  ],
+  "warehouse": {
+    "database": "quant_warehouse",
+    "inventory_path": "research/quant/phase83/warehouse_inventory.json",
+    "inventory_sha256": "ba284183181d21f315a5a71611754ff014393fa2bbd56c109eff149e402983a3",
+    "raw_rows_exported": false,
+    "read_only": true,
+    "snapshot_id": "787:787:",
+    "snapshot_manifest_sha256": "116fd1c34b460aeff7a2597117d5f02668af33de243c1aa9106fa1253db41540",
+    "source_relation_hashes": {
+      "public.cot_positioning": "315751a3db54bb5f4e0dca31d661cdf6ed9e87bc34a15f4436d0b588edd6fad5",
+      "public.market_prices": "4d2408083d56783c6bb5accf54673a76598c577a0681cbb470646b0a468a9936"
+    },
+    "transaction_started_at_utc": "2026-11-13T11:04:46.782237+00:00"
+  }
+}

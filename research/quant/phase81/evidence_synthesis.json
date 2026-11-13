@@ -1,0 +1,339 @@
+{
+  "phase": 81,
+  "artifact": "evidence_synthesis",
+  "created_by": "Worker A; source artifacts independently inspected in current worktree",
+  "research_status_context": {
+    "phase80_status": "SUBMISSION_READY_WITH_LIMITATIONS",
+    "predictive_status": "EMPIRICAL_ML_BLOCKED"
+  },
+  "snapshot_policy": "Phase 69–80 outputs are kept at their actual source snapshot identities; no pooling or cross-snapshot aggregation is implied.",
+  "source_artifacts": {
+    "research/quant/phase80/descriptive_results_v3.json": {
+      "sha256": "c79b2e239b236b43b50d21b4f032fab9aa73d1c50aedb3f311420dd039cb249f"
+    },
+    "research/quant/phase80/snapshot_manifest.json": {
+      "sha256": "08633b5b72e45b9c342e86a05f1e9ab455b0e93f893fb79dfaffa9d8a79210df"
+    },
+    "research/quant/phase80/warehouse_inventory.json": {
+      "sha256": "03ff74fdaa5d4aab41eefc9d6ea2bcd9fd8aab70e9023d060e41a9d65522ba2d"
+    },
+    "research/quant/phase80/worker_market.json": {
+      "sha256": "e31da144548675a9028600903f07aa37e8bf624b64476fc6714e6aa42316e9c0"
+    },
+    "research/quant/phase80/worker_macro_cot.json": {
+      "sha256": "3d74292198b72b92b1faec6553ece819a4a6c98685c4b2ac928c2ef713bce461"
+    },
+    "research/quant/phase80/macro_cot_extended_analysis.json": {
+      "sha256": "c1bc1774870d8fc2f4aee4de695c5eb0cd62362ce3745702717909d0cd57eb12"
+    },
+    "research/quant/phase80/cross_dataset_feasibility.json": {
+      "sha256": "2093e0ea1c14571ba780d1b7e01da2de15180168d4a999834e823e41d213e528"
+    },
+    "research/quant/phase80/worker_final_audit.json": {
+      "sha256": "4de65314ba8fd70d6938950f66f45f3cc1d3e1066be994f3d172b3806a0a019c"
+    },
+    "research/quant/phase80/submission_readiness.json": {
+      "sha256": "ffad9cf7105622d3fd3161bd5d6e679e4443515392f055a3aa97aa1848aa9f66"
+    },
+    "research/quant/phase77/raw_dependence_analysis.json": {
+      "sha256": "848abe45cbe42eebf21c8fac85808f778eb8557dab1715d8725212106b6d8f2f"
+    },
+    "research/quant/phase77/statistical_uncertainty.json": {
+      "sha256": "ca031ec719e6c08b8277b011efe090b0f852543b17ec4836944000b6bf45c617"
+    },
+    "research/quant/phase77/snapshot_evolution.json": {
+      "sha256": "fd4683ef927476c95698c493271de4007bfdaac29fe3af72ec5d287ddc17e998"
+    },
+    "research/quant/phase76/overlap_analysis.json": {
+      "sha256": "3b4a5314f22cd584c4bfaf3891a8a77b1dc3f36a2c3230dc196c0e32481db98f"
+    },
+    "research/quant/phase76/dependence_validation.json": {
+      "sha256": "e771bf587dbabe3747de80be5f66200b855808cec1d6705cde18e4f63f7c3c9a"
+    },
+    "research/quant/phase75/market_temporal_analysis.json": {
+      "sha256": "b1eb52422bb5e0d11fce631154671f1dd65fe7f6560cbb2abcb444f7168db9e5"
+    },
+    "research/quant/phase75/macro_cot_analysis.json": {
+      "sha256": "f64fd2c32defedeaac91786e639b44783da398d0c95fcf909cffa27a51fcab10"
+    },
+    "research/quant/phase75/feature_complementarity.json": {
+      "sha256": "85e47ff7356c5e227a4a94f508fdbf5e5b5f5b855ed5f6fd73790fd91d2c0238"
+    },
+    "research/quant/phase78/model_experiment.json": {
+      "sha256": "4b3a225c61eefb901bd653256d00bdd3164201f4f4a3e908e6e377ac086018a4"
+    },
+    "research/quant/phase78/evaluation_audit.json": {
+      "sha256": "f3948a9656bd9f9768bd12d0a1dd5902c944b19be339807a9030de6183c00f23"
+    },
+    "research/quant/phase79/software_verification.json": {
+      "sha256": "64591cd0af3094f7d1f12e7c21dc7f0c3d535a9519ae975420123072643f4603"
+    },
+    "research/governance/phase74/source_rights_matrix.json": {
+      "sha256": "20c2a290efc1eff27c326d1671cf3f68db6801405137f4cb55931167d214eb57"
+    },
+    "research/methodology/phase74/operation_eligibility.json": {
+      "sha256": "59811f0f7cd9b2f7e92f153d17870d677a37ad8a17df5005e17d11299bb6345d"
+    }
+  },
+  "claims": [
+    {
+      "claim_id": "E01",
+      "classification": "SOFTWARE_VERIFICATION",
+      "claim": "Phase 80 inventories five public research relations in one read-only repeatable-read snapshot; market_prices has 12,706 rows, macro_indicators 6,380, cot_positioning 522, quant_daily_features 2,068, and view_gold_eda_daily 2,068.",
+      "source_artifact": "research/quant/phase80/snapshot_manifest.json",
+      "source_sha256": "08633b5b72e45b9c342e86a05f1e9ab455b0e93f893fb79dfaffa9d8a79210df",
+      "source_locator": "relation_row_counts; catalog_scope; transaction_read_only",
+      "source_snapshot": "787:787:",
+      "method": "Single ordered inventory of each relation in a read-only REPEATABLE READ transaction; relation content hashes recorded.",
+      "assumptions": "Catalog relations and declared natural keys are complete for the public research scope.",
+      "limitation": "Counts describe this warehouse snapshot only; derived tables are not interchangeable raw cohorts."
+    },
+    {
+      "claim_id": "E02",
+      "classification": "SOFTWARE_VERIFICATION",
+      "claim": "Phase 80 market descriptive results use the same 12,706-row market cohort fingerprint as Phase 77: fa84bb9e1c77d22d0e0048f1cfc9e9c126df25f5e2e44c3a385a81186851089c.",
+      "source_artifact": "research/quant/phase80/descriptive_results_v3.json",
+      "source_sha256": "c79b2e239b236b43b50d21b4f032fab9aa73d1c50aedb3f311420dd039cb249f",
+      "source_locator": "cohort",
+      "source_snapshot": "787:787:",
+      "method": "Cohort row count and SHA-256 compared to Phase 77 cohort manifest.",
+      "assumptions": "Fingerprint covers the ordered current market input as defined by Phase 77.",
+      "limitation": "Source rows are not persisted in the research artifact, limiting exact raw replay."
+    },
+    {
+      "claim_id": "E03",
+      "classification": "DIRECT_EMPIRICAL_OBSERVATION",
+      "claim": "Same-date daily log returns for XAGUSD and XAUUSD have Pearson r=0.796743 over n=1989 exact shared date endpoints.",
+      "source_artifact": "research/quant/phase80/descriptive_results_v3.json",
+      "source_sha256": "c79b2e239b236b43b50d21b4f032fab9aa73d1c50aedb3f311420dd039cb249f",
+      "source_locator": "market_market_co_movement.pairs.XAGUSD__vs__XAUUSD",
+      "source_snapshot": "787:787:",
+      "method": "Pearson correlation on endpoint log returns, exact common trade_date; each endpoint return uses each instrument’s prior native row.",
+      "assumptions": "No pooling across instrument pairs; dates are exact shared endpoints.",
+      "limitation": "Descriptive association only; does not establish causality or prediction. Block resampling intervals are sensitivity summaries, not guaranteed coverage."
+    },
+    {
+      "claim_id": "E04",
+      "classification": "STATISTICAL_INFERENCE",
+      "claim": "For the XAGUSD/XAUUSD return correlation, conditional circular moving-block percentile sensitivity intervals were {\"20\": {\"lower_2_5\": 0.7611949101639423, \"median\": 0.7993653334101662, \"upper_97_5\": 0.8214263289760152, \"valid_replicates\": 300}, \"40\": {\"lower_2_5\": 0.7547045371781271, \"median\": 0.7968861567433256, \"upper_97_5\": 0.8255102975967268, \"valid_replicates\": 300}, \"80\": {\"lower_2_5\": 0.7576316717513919, \"median\": 0.7996525123969046, \"upper_97_5\": 0.8335515341390445, \"valid_replicates\": 300}}.",
+      "source_artifact": "research/quant/phase80/descriptive_results_v3.json",
+      "source_sha256": "c79b2e239b236b43b50d21b4f032fab9aa73d1c50aedb3f311420dd039cb249f",
+      "source_locator": "market_market_co_movement.pairs.XAGUSD__vs__XAUUSD.moving_block_sensitivity",
+      "source_snapshot": "787:787:",
+      "method": "Circular moving-block percentile sensitivity at lengths 20, 40, and 80 rows; 300 valid replicates each.",
+      "assumptions": "Block length is measured in source rows; reported intervals are conditional on this resampling scheme.",
+      "limitation": "Not formal coverage guarantees under nonstationarity; no p-values or multiplicity adjustment; purely descriptive context."
+    },
+    {
+      "claim_id": "E05",
+      "classification": "DIRECT_EMPIRICAL_OBSERVATION",
+      "claim": "For 20-row windows, directional-balance/path-efficiency correlations across five instruments are {\"DX-Y.NYB\": {\"n\": 2494, \"r\": 0.10342121990500802}, \"XAGUSD\": {\"n\": 2562, \"r\": 0.07098984738622191}, \"XAUUSD\": {\"n\": 2562, \"r\": 0.2532719564090666}, \"^GSPC\": {\"n\": 2493, \"r\": 0.4212851444414293}, \"^VIX\": {\"n\": 2495, \"r\": -0.13742191905412712}}; all absolute correlations are below the predeclared descriptive 0.90 criterion.",
+      "source_artifact": "research/quant/phase80/descriptive_results_v3.json",
+      "source_sha256": "c79b2e239b236b43b50d21b4f032fab9aa73d1c50aedb3f311420dd039cb249f",
+      "source_locator": "per_instrument.*.20.redundancy.directional_balance_vs_path_efficiency; decision_rule",
+      "source_snapshot": "787:787:",
+      "method": "Within-instrument Pearson correlation on pairwise complete feature values. Window 10/20/40 values also recorded in source.",
+      "assumptions": "Only descriptive criterion stated in the analysis; no inferential test.",
+      "limitation": "Suggests non-duplication under a single linear correlation criterion, not statistical independence, incremental utility, or predictive value. Overlapping windows induce temporal dependence."
+    },
+    {
+      "claim_id": "E06",
+      "classification": "DIRECT_EMPIRICAL_OBSERVATION",
+      "claim": "Directional-balance lag-1 autocorrelations increase with window length in each of the five instruments (windows 10/20/40): {\"DX-Y.NYB\": {\"10\": 0.8822900555778969, \"20\": 0.9413382115767462, \"40\": 0.9699456035660114}, \"XAGUSD\": {\"10\": 0.8792035471604729, \"20\": 0.9357160552604016, \"40\": 0.9665909308781894}, \"XAUUSD\": {\"10\": 0.8792489363015039, \"20\": 0.9357990046658411, \"40\": 0.9675452813704535}, \"^GSPC\": {\"10\": 0.8915690050659616, \"20\": 0.9478531592288877, \"40\": 0.9745477441937808}, \"^VIX\": {\"10\": 0.868210564706094, \"20\": 0.931186575853202, \"40\": 0.9642385250916892}}.",
+      "source_artifact": "research/quant/phase80/descriptive_results_v3.json",
+      "source_sha256": "c79b2e239b236b43b50d21b4f032fab9aa73d1c50aedb3f311420dd039cb249f",
+      "source_locator": "per_instrument.*.*.directional_balance.lag1_acf",
+      "source_snapshot": "787:787:",
+      "method": "Pearson lag-1 autocorrelation over pairwise available feature rows.",
+      "assumptions": "Rows are native source-observation order; reported results are by instrument.",
+      "limitation": "Overlapping rolling windows mechanically induce serial dependence; this does not isolate market memory or forecastability."
+    },
+    {
+      "claim_id": "E07",
+      "classification": "SOFTWARE_VERIFICATION",
+      "claim": "Independent direct formula checks for directional balance across five instruments and windows 10/20/40 compared finite values with maximum absolute error 0.0 (all checks pass tolerance 1e-12); finite comparisons range from 2473 to 2572.",
+      "source_artifact": "research/quant/phase80/descriptive_results_v3.json",
+      "source_sha256": "c79b2e239b236b43b50d21b4f032fab9aa73d1c50aedb3f311420dd039cb249f",
+      "source_locator": "formula_verification",
+      "source_snapshot": "787:787:",
+      "method": "Direct formula recomputation and comparison, including finite-value counts and missingness by series/window.",
+      "assumptions": "Implementation/formula oracle in the phase analysis is correct for tested observations.",
+      "limitation": "Verifies software formula agreement, not feature construct validity or predictive usefulness."
+    },
+    {
+      "claim_id": "E08",
+      "classification": "DIRECT_EMPIRICAL_OBSERVATION",
+      "claim": "Macro analysis covers 6,380 observations from the public.macro_indicators relation; COT covers 522 observations from public.cot_positioning, both at snapshot 787:787:. The analysis reports feature-wise temporal patterns and parameter sensitivity without cross-source joins.",
+      "source_artifact": "research/quant/phase80/macro_cot_extended_analysis.json",
+      "source_sha256": "c1bc1774870d8fc2f4aee4de695c5eb0cd62362ce3745702717909d0cd57eb12",
+      "source_locator": "snapshot; macro; cot",
+      "source_snapshot": "787:787:",
+      "method": "Read-only relation observations; macro and COT are analyzed within source and feature series, with reported temporal summaries and window variants.",
+      "assumptions": "Observation dates are used as recorded; COT reporting cadence and macro native cadence differ.",
+      "limitation": "Database observation dates do not by themselves establish release/publication timing or historical point-in-time availability; provider terms unverified."
+    },
+    {
+      "claim_id": "E09",
+      "classification": "SOFTWARE_VERIFICATION",
+      "claim": "Phase 80 macro checks independently recompute native changes and 10/20/40 directional and volatility features for analyzed series with exact finite-value equality and preserved missing masks.",
+      "source_artifact": "research/quant/phase80/macro_cot_extended_analysis.json",
+      "source_sha256": "c1bc1774870d8fc2f4aee4de695c5eb0cd62362ce3745702717909d0cd57eb12",
+      "source_locator": "macro.feature_formula_verification",
+      "source_snapshot": "787:787:",
+      "method": "Direct recomputation using each series native frequency; method named in artifact (e.g., adjacent-month percent change for CPIAUCSL; adjacent-native-observation difference for DFF).",
+      "assumptions": "Native observation ordering and source rows are correct as queried.",
+      "limitation": "Formula agreement alone does not validate that observation timestamp is historically available or suitable for forecasting."
+    },
+    {
+      "claim_id": "E10",
+      "classification": "DIRECT_EMPIRICAL_OBSERVATION",
+      "claim": "Phase 77 evaluates dependence in close log returns, absolute returns, squared returns, log(high/low), and range/close at source-row lags 1, 5, 20, 21, 40, and 42, separately by instrument and chronological half.",
+      "source_artifact": "research/quant/phase77/raw_dependence_analysis.json",
+      "source_sha256": "848abe45cbe42eebf21c8fac85808f778eb8557dab1715d8725212106b6d8f2f",
+      "source_locator": "_metadata.methods; per_instrument",
+      "source_snapshot": "787:787:",
+      "method": "Lagged Pearson autocorrelation diagnostics on raw transformations; observations ordered within instrument.",
+      "assumptions": "The analysis uses current 787:787: cohort, 12,706 market rows, five instruments.",
+      "limitation": "Lags count source observations, not calendar time; descriptive dependence cannot be attributed solely to market mechanisms or used as predictive evidence."
+    },
+    {
+      "claim_id": "E11",
+      "classification": "STATISTICAL_INFERENCE",
+      "claim": "Phase 77 uncertainty analysis reports 300-replicate circular moving-block percentile sensitivity summaries at row block lengths 20/40/80, only when minimum sample requirements are met; it uses no p-values and no pooling.",
+      "source_artifact": "research/quant/phase77/statistical_uncertainty.json",
+      "source_sha256": "ca031ec719e6c08b8277b011efe090b0f852543b17ec4836944000b6bf45c617",
+      "source_locator": "_metadata.method; limitations",
+      "source_snapshot": "787:787:",
+      "method": "Moving-block resampling; block lengths 20, 40, 80 source rows; thresholds 160 source rows and 80 valid pairs.",
+      "assumptions": "Dependence may persist beyond selected block lengths and may vary over time.",
+      "limitation": "Intervals are conditional sensitivity summaries and not guaranteed coverage under nonstationarity; halves are descriptive."
+    },
+    {
+      "claim_id": "E12",
+      "classification": "SOFTWARE_VERIFICATION",
+      "claim": "Phase 76 uses frozen feature matrices at snapshot 783:783:, while Phase 77 and 80 current market analyses use 787:787:; Phase 77 documents different fingerprints and no retained raw OHLC rows for exact replay of the frozen matrix.",
+      "source_artifact": "research/quant/phase76/overlap_analysis.json",
+      "source_sha256": "3b4a5314f22cd584c4bfaf3891a8a77b1dc3f36a2c3230dc196c0e32481db98f",
+      "source_locator": "snapshot_id; input_hashes_sha256; phase75_source_verification",
+      "source_snapshot": "783:783: / 787:787:",
+      "method": "Hashes and snapshot IDs in matrix manifests, cohort manifests, and comparison audit.",
+      "assumptions": "Snapshot ID is an identity of the transaction state, not proof of publication rights.",
+      "limitation": "Do not treat Phase 76 and Phase 77/80 measurements as one identical dataset; Phase 77 snapshot evolution has only source-aggregate comparison granularity."
+    },
+    {
+      "claim_id": "E13",
+      "classification": "PROTOCOL_ONLY",
+      "claim": "Phase 78 selected no eligible empirical dataset; its experiment status is BLOCKED / NOT_EXECUTED, with actual_results null. No authorized empirical target construction, fitting, scoring, or model performance plot is evidenced.",
+      "source_artifact": "research/quant/phase78/model_experiment.json",
+      "source_sha256": "4b3a225c61eefb901bd653256d00bdd3164201f4f4a3e908e6e377ac086018a4",
+      "source_locator": "status; execution_status; actual_results; reason",
+      "source_snapshot": "",
+      "method": "Eligibility gate review; protocol and runner safeguards, no empirical experiment execution.",
+      "assumptions": "Repository evidence reviewed through Phase 80; source rights, PIT, target permission, and untouched evaluation interval remain unresolved.",
+      "limitation": "No predictive conclusion is possible from this study."
+    },
+    {
+      "claim_id": "E14",
+      "classification": "SOFTWARE_VERIFICATION",
+      "claim": "Phase 79 verifies synthetic-fixture pipeline behavior for training mean, persistence, EWMA, Ridge, horizons 1/5/20, chronological folds, train-only preprocessing, feature ablation, and alignment safeguards; all recorded checks pass.",
+      "source_artifact": "research/quant/phase79/software_verification.json",
+      "source_sha256": "64591cd0af3094f7d1f12e7c21dc7f0c3d535a9519ae975420123072643f4603",
+      "source_locator": "status; checks; limitations",
+      "source_snapshot": "",
+      "method": "Software verification on synthetic fixtures with deterministic replay and independent oracles.",
+      "assumptions": "Fixtures test the implementation contract only.",
+      "limitation": "Synthetic scores, if present in separate artifacts, are not market forecasting results; no empirical predictive model was trained/evaluated."
+    },
+    {
+      "claim_id": "E15",
+      "classification": "LIMITATION",
+      "claim": "External distribution permissions, provider/vendor terms, historical point-in-time availability, and rights to publish restricted provider observations remain unresolved in Phase 80 readiness evidence.",
+      "source_artifact": "research/quant/phase80/submission_readiness.json",
+      "source_sha256": "ffad9cf7105622d3fd3161bd5d6e679e4443515392f055a3aa97aa1848aa9f66",
+      "source_locator": "limitations; checks.reproducibility_verified; checks.final_report_complete",
+      "source_snapshot": "",
+      "method": "Rights/status review in readiness, governance, and operation eligibility records.",
+      "assumptions": "Internal submission candidate only until rights review is completed.",
+      "limitation": "Do not publish provider-derived records or represent internal research readiness as public-sharing clearance."
+    },
+    {
+      "claim_id": "E16",
+      "classification": "METHODOLOGICAL_FINDING",
+      "claim": "Cross-dataset feature combinations were not constructed because frequency, observation-time availability, and rights alignment could not be verified; results therefore characterize source-specific descriptive representations.",
+      "source_artifact": "research/quant/phase80/cross_dataset_feasibility.json",
+      "source_sha256": "2093e0ea1c14571ba780d1b7e01da2de15180168d4a999834e823e41d213e528",
+      "source_locator": "combinations; prohibition",
+      "source_snapshot": "",
+      "method": "Feasibility review of potential market/macro/COT alignments; no joins or combined feature analyses.",
+      "assumptions": "Joining requires historically valid availability conventions and authorized use.",
+      "limitation": "No claim of cross-source incremental information or multimodal predictive value is supported."
+    },
+    {
+      "claim_id": "E17",
+      "classification": "DIRECT_EMPIRICAL_OBSERVATION",
+      "claim": "Macro native-change lag-one Pearson correlations were CPIAUCSL r=0.513 (n=113), DFF r=-0.011 (n=3651), and DFII10 r=0.048 (n=2277). Window-20 directional-balance coverage was 72.9%, 99.5%, and 27.6%, respectively; at windows 10/20/40 coverage was CPIAUCSL 82.2/72.9/55.9%, DFF 99.7/99.5/98.9%, and DFII10 56.2/27.6/4.8%.",
+      "source_artifact": "research/quant/phase80/macro_cot_extended_analysis.json",
+      "source_sha256": "c1bc1774870d8fc2f4aee4de695c5eb0cd62362ce3745702717909d0cd57eb12",
+      "source_locator": "macro.per_series.{CPIAUCSL,DFF,DFII10}.native_change.lag1_acf; feature_parameters.{10,20,40}.direction_coverage",
+      "source_snapshot": "787:787:",
+      "method": "Pearson lag-one correlation on adjacent native changes; coverage is observed feature rows divided by source row count for each series/window.",
+      "assumptions": "Native observation order; row windows are not equal calendar durations across series.",
+      "limitation": "Descriptive only; monthly CPI and daily series differ in cadence, and windows overlap. Does not imply prediction."
+    },
+    {
+      "claim_id": "E18",
+      "classification": "DIRECT_EMPIRICAL_OBSERVATION",
+      "claim": "For GOLD COT, spread share mean=0.141, SD=0.036, median=0.140, q10=0.101, q90=0.185 (n=522); lag-one r=0.814 (n=521). Native net-position change mean=-72.3 contracts, SD=18414.7, lag-one r=0.162 (n=520).",
+      "source_artifact": "research/quant/phase80/worker_macro_cot.json",
+      "source_sha256": "3d74292198b72b92b1faec6553ece819a4a6c98685c4b2ac928c2ef713bce461",
+      "source_locator": "datasets.public.cot_positioning.series.GOLD.spread_share; spread_share_lag1; net_position_change; net_position_change_lag1",
+      "source_snapshot": "787:787:",
+      "method": "Within-series descriptive summaries and pairwise Pearson lag-one correlations.",
+      "assumptions": "Report rows are in native weekly ordering; the share is a report-composition statistic.",
+      "limitation": "Describes weekly report aggregates only; does not establish participant-level concentration, publication-time availability, or forecastability."
+    },
+    {
+      "claim_id": "E19",
+      "classification": "DIRECT_EMPIRICAL_OBSERVATION",
+      "claim": "Phase 75 diagnostics reported Pearson correlations 0.898–0.997 and Spearman rho 0.806–0.995 across realized, Parkinson, and Garman–Klass volatility estimators in all inspected instruments; in XAUUSD, Parkinson/Garman–Klass r=0.995 (n=2563). XAUUSD candle-body fraction/close-location value correlation was r=0.858 (n=2582).",
+      "source_artifact": "research/quant/phase75/feature_complementarity.json",
+      "source_sha256": "85e47ff7356c5e227a4a94f508fdbf5e5b5f5b855ed5f6fd73790fd91d2c0238",
+      "source_locator": "findings[F75-COMP-01].evidence; findings[F75-COMP-02].evidence",
+      "source_snapshot": "783:783:",
+      "method": "Pairwise Pearson correlation on finite feature-matrix rows.",
+      "assumptions": "Phase 75 findings summarize existing pairwise-complete diagnostics; snapshot identity is supported by the underlying feature matrix manifest.",
+      "limitation": "Earlier snapshot and descriptive linear association only; no claim of exact raw replay or predictive value.",
+      "supporting_artifact": "research/features/quality/redundancy_analysis.json",
+      "supporting_artifact_sha256": "5b11ea84b35ba3151e61a0e401de97a713785fc744e435f30beccc1c5ffc6dc3"
+    },
+    {
+      "claim_id": "E20",
+      "classification": "DIRECT_EMPIRICAL_OBSERVATION",
+      "claim": "For GOLD COT, same-row spread-share/net-position-change correlation was r=-0.032 (n=521), spread-share change/net-position-change correlation was r=-0.148; spread-share lag-one moving-block sensitivity intervals at 4/8/16 weekly rows were [0.547,0.665], [0.646,0.761], and [0.700,0.813].",
+      "source_artifact": "research/quant/phase80/macro_cot_extended_analysis.json",
+      "source_sha256": "c1bc1774870d8fc2f4aee4de695c5eb0cd62362ce3745702717909d0cd57eb12",
+      "source_locator": "cot.per_series.GOLD.redundancy; cot.per_series.GOLD.spread_share.lag1_uncertainty",
+      "source_snapshot": "787:787:",
+      "method": "Pairwise Pearson correlations and 300-replicate circular moving-block percentile sensitivity summaries.",
+      "assumptions": "Report rows are in native weekly order; intervals are conditional on block length.",
+      "limitation": "Correlation is descriptive; intervals are not guaranteed coverage under nonstationarity and do not establish forecastability."
+    }
+  ],
+  "synthesis": {
+    "descriptive_findings": [
+      "Within the stated |r|<0.90 criterion, 20-row directional balance is not a near-duplicate of path efficiency across all five Phase 80 instruments; the result is descriptive, not independence or prediction.",
+      "Rolling-window features exhibit persistence that is partly mechanically induced by overlap; Phase 77 raw-input diagnostics also show temporal dependence in several transforms.",
+      "Market, macro, and COT descriptive analyses are source-specific; disparate native frequencies and uncertain historical availability prevented defensible cross-source joining.",
+      "Phase 79 establishes software behavior on synthetic fixtures only; Phase 78 empirical predictive work was blocked and has null results."
+    ],
+    "limits": [
+      "No frozen source rows for exact raw replay of all analyses; Phase 77/80 source fingerprints and code/artifact hashes support provenance but not reconstruction of missing rows.",
+      "No inferential p-values, no causal claims, and moving-block intervals are sensitivity summaries only.",
+      "Provider rights and point-in-time availability remain unverified; external sharing is not cleared."
+    ],
+    "known_evidence_gaps": [
+      "Phase 69–74 source material is represented indirectly by later audited manifests and eligibility/governance records; a literature review still needs externally verifiable sources if manuscript is to claim broader novelty or related-work positioning.",
+      "Phase 80 descriptive results are read-only warehouse observations; the raw observations are not embedded in repository artifacts."
+    ]
+  }
+}

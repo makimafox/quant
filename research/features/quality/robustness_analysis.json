@@ -1,0 +1,1486 @@
+{
+  "analysis": "finite coverage, actual-tail influence, timestamp regularity, and duplicate timestamps",
+  "analysis_code_hashes": {
+    "diagnostics.py": "c88cad40c5a09ff28b82f97bc860e7ed1d2ac83cebe13da35417d07ae40c126c",
+    "research.py": "6efb41911e859f2cd291647a660782aabe2fa4b4dfd52e593017fdfdb4a20416"
+  },
+  "groups": [
+    {
+      "dataset": "cot_positioning",
+      "duplicate_timestamp_count": 0,
+      "feature_diagnostics": {
+        "cot_net_position_change@1.0.0": {
+          "constant": false,
+          "coverage": 0.9980842911877394,
+          "missing_n": 1,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": -72.34165067178503,
+            "full_std": 18414.725504396774,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -218.70689301753538,
+            "quantile": 0.99,
+            "tail_n": 6,
+            "tail_threshold_abs": 49550.59999999998,
+            "trimmed_mean": -291.0485436893204,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 521
+          },
+          "valid_n": 521
+        },
+        "cot_net_position_share@1.0.0": {
+          "constant": false,
+          "coverage": 1.0,
+          "missing_n": 0,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.37316026437929906,
+            "full_std": 0.12460281135012544,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.002262665593913027,
+            "quantile": 0.99,
+            "tail_n": 6,
+            "tail_threshold_abs": 0.5626044894423234,
+            "trimmed_mean": 0.37089759878538603,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 522
+          },
+          "valid_n": 522
+        },
+        "cot_noncommercial_spread_share@1.0.0": {
+          "constant": false,
+          "coverage": 1.0,
+          "missing_n": 0,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.1411643023076295,
+            "full_std": 0.035584461387806826,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.001361817804385268,
+            "quantile": 0.99,
+            "tail_n": 6,
+            "tail_threshold_abs": 0.244338746651282,
+            "trimmed_mean": 0.13980248450324423,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 522
+          },
+          "valid_n": 522
+        }
+      },
+      "instrument": "GOLD",
+      "invalid_timestamp_count": 0,
+      "irregular_intervals": true,
+      "median_interval_days": 7.0,
+      "provenance_integrity": {
+        "computation_hash": {
+          "missing_count": 0,
+          "row_count": 522
+        },
+        "feature_versions": {
+          "missing_count": 0,
+          "row_count": 522
+        },
+        "lineage_ref": {
+          "missing_count": 0,
+          "row_count": 522
+        },
+        "source_lineage": {
+          "missing_count": 0,
+          "row_count": 522
+        }
+      },
+      "row_count": 522,
+      "source_matrix_hash": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b"
+    },
+    {
+      "dataset": "macro_indicators",
+      "duplicate_timestamp_count": 0,
+      "feature_diagnostics": {
+        "macro_change_acceleration@1.0.0": {
+          "constant": false,
+          "coverage": 0.9576271186440678,
+          "missing_n": 5,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 2.137540781428632e-05,
+            "full_std": 0.0028526221422548333,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.00019555769284009165,
+            "quantile": 0.99,
+            "tail_n": 2,
+            "tail_threshold_abs": 0.008848251375090876,
+            "trimmed_mean": 0.00021693310065437797,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 113
+          },
+          "valid_n": 113
+        },
+        "macro_change_directional_balance_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.7288135593220338,
+          "missing_n": 32,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.8093023255813959,
+            "full_std": 0.14276917361848293,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0,
+            "quantile": 0.99,
+            "tail_n": 0,
+            "tail_threshold_abs": 1.0,
+            "trimmed_mean": 0.8093023255813959,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 86
+          },
+          "valid_n": 86
+        },
+        "macro_change_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.7288135593220338,
+          "missing_n": 32,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0023682567531013473,
+            "full_std": 0.000926600475398889,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -1.8598962820207555e-05,
+            "quantile": 0.99,
+            "tail_n": 1,
+            "tail_threshold_abs": 0.0037413035456092614,
+            "trimmed_mean": 0.00234965779028114,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 86
+          },
+          "valid_n": 86
+        },
+        "macro_native_change@1.0.0": {
+          "constant": false,
+          "coverage": 0.9745762711864406,
+          "missing_n": 3,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0028246812620512695,
+            "full_std": 0.0028767536258613264,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.00015989444446942204,
+            "quantile": 0.99,
+            "tail_n": 2,
+            "tail_threshold_abs": 0.010943865022050256,
+            "trimmed_mean": 0.0026647868175818474,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 115
+          },
+          "valid_n": 115
+        }
+      },
+      "instrument": "CPIAUCSL",
+      "invalid_timestamp_count": 0,
+      "irregular_intervals": true,
+      "median_interval_days": 31.0,
+      "provenance_integrity": {
+        "computation_hash": {
+          "missing_count": 0,
+          "row_count": 118
+        },
+        "feature_versions": {
+          "missing_count": 0,
+          "row_count": 118
+        },
+        "lineage_ref": {
+          "missing_count": 0,
+          "row_count": 118
+        },
+        "source_lineage": {
+          "missing_count": 0,
+          "row_count": 118
+        }
+      },
+      "row_count": 118,
+      "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+    },
+    {
+      "dataset": "macro_indicators",
+      "duplicate_timestamp_count": 0,
+      "feature_diagnostics": {
+        "macro_change_acceleration@1.0.0": {
+          "constant": false,
+          "coverage": 0.9994525047905831,
+          "missing_n": 2,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 3.7488272323903064e-19,
+            "full_std": 0.05613145041799113,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -8.271298593879124e-06,
+            "quantile": 0.99,
+            "tail_n": 24,
+            "tail_threshold_abs": 0.25,
+            "trimmed_mean": -8.27129859387875e-06,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 3651
+          },
+          "valid_n": 3651
+        },
+        "macro_change_directional_balance_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9945250479058309,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.00275254610514726,
+            "full_std": 0.056993011345440506,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.002445679567156592,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.25,
+            "trimmed_mean": 0.005198225672303852,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 3633
+          },
+          "valid_n": 3633
+        },
+        "macro_change_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9945250479058309,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.01725972378414692,
+            "full_std": 0.0344469134818097,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0011025925351782553,
+            "quantile": 0.99,
+            "tail_n": 23,
+            "tail_threshold_abs": 0.1634892962857202,
+            "trimmed_mean": 0.016157131248968663,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 3633
+          },
+          "valid_n": 3633
+        },
+        "macro_native_change@1.0.0": {
+          "constant": false,
+          "coverage": 0.9997262523952916,
+          "missing_n": 1,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0009501642935377875,
+            "full_std": 0.039465071909500965,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0009695119994526576,
+            "quantile": 0.99,
+            "tail_n": 34,
+            "tail_threshold_abs": 0.0999999999999999,
+            "trimmed_mean": -1.9347705914870106e-05,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 3652
+          },
+          "valid_n": 3652
+        }
+      },
+      "instrument": "DFF",
+      "invalid_timestamp_count": 0,
+      "irregular_intervals": false,
+      "median_interval_days": 1.0,
+      "provenance_integrity": {
+        "computation_hash": {
+          "missing_count": 0,
+          "row_count": 3653
+        },
+        "feature_versions": {
+          "missing_count": 0,
+          "row_count": 3653
+        },
+        "lineage_ref": {
+          "missing_count": 0,
+          "row_count": 3653
+        },
+        "source_lineage": {
+          "missing_count": 0,
+          "row_count": 3653
+        }
+      },
+      "row_count": 3653,
+      "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+    },
+    {
+      "dataset": "macro_indicators",
+      "duplicate_timestamp_count": 0,
+      "feature_diagnostics": {
+        "macro_change_acceleration@1.0.0": {
+          "constant": false,
+          "coverage": 0.8727481793790725,
+          "missing_n": 332,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": -0.0003162055335968368,
+            "full_std": 0.06785365057472043,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.00121642726308686,
+            "quantile": 0.99,
+            "tail_n": 22,
+            "tail_threshold_abs": 0.2199999999999997,
+            "trimmed_mean": 0.0009002217294900231,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2277
+          },
+          "valid_n": 2277
+        },
+        "macro_change_directional_balance_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.27558451513990034,
+          "missing_n": 1890,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": -0.02197496522948539,
+            "full_std": 0.2076623959256455,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.004864165790495215,
+            "quantile": 0.99,
+            "tail_n": 6,
+            "tail_threshold_abs": 0.5,
+            "trimmed_mean": -0.017110799438990177,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 719
+          },
+          "valid_n": 719
+        },
+        "macro_change_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.27558451513990034,
+          "missing_n": 1890,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.044568180419977996,
+            "full_std": 0.02598450026596341,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0013804909493665071,
+            "quantile": 0.99,
+            "tail_n": 8,
+            "tail_threshold_abs": 0.1662933103393103,
+            "trimmed_mean": 0.04318768947061149,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 719
+          },
+          "valid_n": 719
+        },
+        "macro_native_change@1.0.0": {
+          "constant": false,
+          "coverage": 0.915293215791491,
+          "missing_n": 221,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0009882747068676717,
+            "full_std": 0.048811031840803834,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.00010125232015935543,
+            "quantile": 0.99,
+            "tail_n": 20,
+            "tail_threshold_abs": 0.1600000000000001,
+            "trimmed_mean": 0.0010895270270270272,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2388
+          },
+          "valid_n": 2388
+        }
+      },
+      "instrument": "DFII10",
+      "invalid_timestamp_count": 0,
+      "irregular_intervals": true,
+      "median_interval_days": 1.0,
+      "provenance_integrity": {
+        "computation_hash": {
+          "missing_count": 0,
+          "row_count": 2609
+        },
+        "feature_versions": {
+          "missing_count": 0,
+          "row_count": 2609
+        },
+        "lineage_ref": {
+          "missing_count": 0,
+          "row_count": 2609
+        },
+        "source_lineage": {
+          "missing_count": 0,
+          "row_count": 2609
+        }
+      },
+      "row_count": 2609,
+      "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+    },
+    {
+      "dataset": "market_prices",
+      "duplicate_timestamp_count": 0,
+      "feature_diagnostics": {
+        "candle_body_range_fraction@1.0.0": {
+          "constant": false,
+          "coverage": 1.0,
+          "missing_n": 0,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.02399716625708695,
+            "full_std": 0.5349217996765258,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0025853797610715483,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.9397781431629392,
+            "trimmed_mean": 0.026582546018158498,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2514
+          },
+          "valid_n": 2514
+        },
+        "close_location_value@1.0.0": {
+          "constant": false,
+          "coverage": 1.0,
+          "missing_n": 0,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.020505658487012513,
+            "full_std": 0.5918021833978429,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0018093236270276744,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.9877566950094221,
+            "trimmed_mean": 0.022314982114040188,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2514
+          },
+          "valid_n": 2514
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.992442322991249,
+          "missing_n": 19,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.00380866159838012,
+            "full_std": 0.0011489590811345819,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -4.4549870756727204e-05,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.007778462272196083,
+            "trimmed_mean": 0.0037641117276233926,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2495
+          },
+          "valid_n": 2495
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9920445505171042,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.019647905140146995,
+            "full_std": 0.24762562846451663,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.001880343276664427,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.6362551359024147,
+            "trimmed_mean": 0.017767561863482568,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2494
+          },
+          "valid_n": 2494
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "constant": false,
+          "coverage": 0.9996022275258553,
+          "missing_n": 1,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": -8.915963375958023e-05,
+            "full_std": 0.0011913763406484106,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 2.5340819259630904e-05,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.004256823782151395,
+            "trimmed_mean": -6.381881449994933e-05,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2513
+          },
+          "valid_n": 2513
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.992442322991249,
+          "missing_n": 19,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.003802830985906784,
+            "full_std": 0.0011431031725056555,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -4.797278834259592e-05,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.008127043813730899,
+            "trimmed_mean": 0.003754858197564188,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2495
+          },
+          "valid_n": 2495
+        },
+        "price_directional_balance_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9920445505171042,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.014595028067361664,
+            "full_std": 0.20301946636162782,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.004153911110663974,
+            "quantile": 0.99,
+            "tail_n": 23,
+            "tail_threshold_abs": 0.5,
+            "trimmed_mean": 0.01044111695669769,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2494
+          },
+          "valid_n": 2494
+        },
+        "price_path_efficiency_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9920445505171042,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.2240460484778607,
+            "full_std": 0.15086189778149783,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.004600566128896921,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.6372009940615877,
+            "trimmed_mean": 0.21944548234896377,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2494
+          },
+          "valid_n": 2494
+        },
+        "realized_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9920445505171042,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.017464521703777394,
+            "full_std": 0.005796544965992079,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0002662369632364346,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.04155320630861752,
+            "trimmed_mean": 0.01719828474054096,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2494
+          },
+          "valid_n": 2494
+        }
+      },
+      "instrument": "DX-Y.NYB",
+      "invalid_timestamp_count": 0,
+      "irregular_intervals": true,
+      "median_interval_days": 1.0,
+      "provenance_integrity": {
+        "computation_hash": {
+          "missing_count": 0,
+          "row_count": 2514
+        },
+        "feature_versions": {
+          "missing_count": 0,
+          "row_count": 2514
+        },
+        "lineage_ref": {
+          "missing_count": 0,
+          "row_count": 2514
+        },
+        "source_lineage": {
+          "missing_count": 0,
+          "row_count": 2514
+        }
+      },
+      "row_count": 2514,
+      "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+    },
+    {
+      "dataset": "market_prices",
+      "duplicate_timestamp_count": 0,
+      "feature_diagnostics": {
+        "candle_body_range_fraction@1.0.0": {
+          "constant": false,
+          "coverage": 1.0,
+          "missing_n": 0,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0302336263934874,
+            "full_std": 0.5119726877181995,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.00425581301252383,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.947131815889977,
+            "trimmed_mean": 0.02597781338096357,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2582
+          },
+          "valid_n": 2582
+        },
+        "close_location_value@1.0.0": {
+          "constant": false,
+          "coverage": 1.0,
+          "missing_n": 0,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.05526981139412913,
+            "full_std": 0.5792510671233876,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.007236067733030906,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.9876783312054744,
+            "trimmed_mean": 0.04803374366109822,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2582
+          },
+          "valid_n": 2582
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9926413632842758,
+          "missing_n": 19,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.018134128480642626,
+            "full_std": 0.010414836249906093,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0006539843020355145,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.055557821899484244,
+            "trimmed_mean": 0.01748014417860711,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2563
+          },
+          "valid_n": 2563
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9922540666150271,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0043096930941402415,
+            "full_std": 0.22305282876800636,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.001519252718322255,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.5854875061038576,
+            "trimmed_mean": 0.0027904403758179865,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "valid_n": 2562
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "constant": false,
+          "coverage": 0.9996127033307514,
+          "missing_n": 1,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 7.517655407708764e-05,
+            "full_std": 0.0021681214767082803,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -6.051815725513694e-06,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.008747619986111704,
+            "trimmed_mean": 6.912473835157394e-05,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2581
+          },
+          "valid_n": 2581
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9926413632842758,
+          "missing_n": 19,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.01805506250158144,
+            "full_std": 0.010526358955406755,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0006727338308683585,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.05239504823484991,
+            "trimmed_mean": 0.01738232867071308,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2563
+          },
+          "valid_n": 2563
+        },
+        "price_directional_balance_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9922540666150271,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0518735362997658,
+            "full_std": 0.19597273577970303,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0010930648790161215,
+            "quantile": 0.99,
+            "tail_n": 17,
+            "tail_threshold_abs": 0.5,
+            "trimmed_mean": 0.05296660117878192,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "valid_n": 2562
+        },
+        "price_path_efficiency_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9922540666150271,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.2350089864907732,
+            "full_std": 0.1658306744368409,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.005279031287574926,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.7043518017997681,
+            "trimmed_mean": 0.22972995520319828,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "valid_n": 2562
+        },
+        "realized_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9922540666150271,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.07888941261368697,
+            "full_std": 0.04902967569275198,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0032512287536131113,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.25509959517062747,
+            "trimmed_mean": 0.07563818386007386,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "valid_n": 2562
+        }
+      },
+      "instrument": "XAGUSD",
+      "invalid_timestamp_count": 0,
+      "irregular_intervals": true,
+      "median_interval_days": 1.0,
+      "provenance_integrity": {
+        "computation_hash": {
+          "missing_count": 0,
+          "row_count": 2582
+        },
+        "feature_versions": {
+          "missing_count": 0,
+          "row_count": 2582
+        },
+        "lineage_ref": {
+          "missing_count": 0,
+          "row_count": 2582
+        },
+        "source_lineage": {
+          "missing_count": 0,
+          "row_count": 2582
+        }
+      },
+      "row_count": 2582,
+      "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+    },
+    {
+      "dataset": "market_prices",
+      "duplicate_timestamp_count": 0,
+      "feature_diagnostics": {
+        "candle_body_range_fraction@1.0.0": {
+          "constant": false,
+          "coverage": 1.0,
+          "missing_n": 0,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0491833239727312,
+            "full_std": 0.5195211232271459,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.004873177931119493,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.957926771254146,
+            "trimmed_mean": 0.04431014604161171,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2582
+          },
+          "valid_n": 2582
+        },
+        "close_location_value@1.0.0": {
+          "constant": false,
+          "coverage": 1.0,
+          "missing_n": 0,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.04929464374147395,
+            "full_std": 0.5795944392180207,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.006495020806891447,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.9864019690616944,
+            "trimmed_mean": 0.042799622934582504,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2582
+          },
+          "valid_n": 2582
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9926413632842758,
+          "missing_n": 19,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.009373158846445268,
+            "full_std": 0.004231958194483315,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.00023767032518837335,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.028095765494123147,
+            "trimmed_mean": 0.009135488521256894,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2563
+          },
+          "valid_n": 2563
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9922540666150271,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.001568742692891116,
+            "full_std": 0.2545249888819131,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.00768060337717338,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.6786968945500659,
+            "trimmed_mean": -0.006111860684282264,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "valid_n": 2562
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "constant": false,
+          "coverage": 0.9996127033307514,
+          "missing_n": 1,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 8.226836181382537e-05,
+            "full_std": 0.0011881084547946447,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -7.3240853424110484e-06,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.005365728487131975,
+            "trimmed_mean": 7.494427647141432e-05,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2581
+          },
+          "valid_n": 2581
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9926413632842758,
+          "missing_n": 19,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.009328267295525288,
+            "full_std": 0.004184325670526694,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.00023258039097322214,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.026293817590729206,
+            "trimmed_mean": 0.009095686904552066,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2563
+          },
+          "valid_n": 2563
+        },
+        "price_directional_balance_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9922540666150271,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.07466822794691645,
+            "full_std": 0.19928216354762246,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.004082305807710795,
+            "quantile": 0.99,
+            "tail_n": 19,
+            "tail_threshold_abs": 0.5,
+            "trimmed_mean": 0.07058592213920566,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "valid_n": 2562
+        },
+        "price_path_efficiency_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9922540666150271,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.23970207935527485,
+            "full_std": 0.1777643883430016,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.005371633985836594,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.714001257638379,
+            "trimmed_mean": 0.23433044536943826,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "valid_n": 2562
+        },
+        "realized_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9922540666150271,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.041042300591635245,
+            "full_std": 0.019095245358955737,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0009981986855619879,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.09906336391837807,
+            "trimmed_mean": 0.04004410190607326,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2562
+          },
+          "valid_n": 2562
+        }
+      },
+      "instrument": "XAUUSD",
+      "invalid_timestamp_count": 0,
+      "irregular_intervals": true,
+      "median_interval_days": 1.0,
+      "provenance_integrity": {
+        "computation_hash": {
+          "missing_count": 0,
+          "row_count": 2582
+        },
+        "feature_versions": {
+          "missing_count": 0,
+          "row_count": 2582
+        },
+        "lineage_ref": {
+          "missing_count": 0,
+          "row_count": 2582
+        },
+        "source_lineage": {
+          "missing_count": 0,
+          "row_count": 2582
+        }
+      },
+      "row_count": 2582,
+      "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+    },
+    {
+      "dataset": "market_prices",
+      "duplicate_timestamp_count": 0,
+      "feature_diagnostics": {
+        "candle_body_range_fraction@1.0.0": {
+          "constant": false,
+          "coverage": 1.0,
+          "missing_n": 0,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.07217406799893143,
+            "full_std": 0.5579312177501217,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.003232663229643218,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.9848574910134303,
+            "trimmed_mean": 0.06894140476928821,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2513
+          },
+          "valid_n": 2513
+        },
+        "close_location_value@1.0.0": {
+          "constant": false,
+          "coverage": 1.0,
+          "missing_n": 0,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.11632449583141391,
+            "full_std": 0.6326648919618423,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0,
+            "quantile": 0.99,
+            "tail_n": 0,
+            "tail_threshold_abs": 1.0,
+            "trimmed_mean": 0.11632449583141391,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2513
+          },
+          "valid_n": 2513
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9924393155590927,
+          "missing_n": 19,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.007171107141090836,
+            "full_std": 0.003977108290908783,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.00023024885930594905,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.02261742546616434,
+            "trimmed_mean": 0.006940858281784887,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2494
+          },
+          "valid_n": 2494
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9920413847990449,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.19811705549849312,
+            "full_std": 0.28216837372572445,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.006387424518330104,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.7929807229189593,
+            "trimmed_mean": 0.19172963098016302,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2493
+          },
+          "valid_n": 2493
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "constant": false,
+          "coverage": 0.9996020692399522,
+          "missing_n": 1,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.00033627990414172615,
+            "full_std": 0.005530029021974953,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 5.4205998902878585e-05,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.020533524565767347,
+            "trimmed_mean": 0.00039048590304460474,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2512
+          },
+          "valid_n": 2512
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9924393155590927,
+          "missing_n": 19,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.0072895758722635855,
+            "full_std": 0.004135996992077405,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.00023545051227991456,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.024181836444579087,
+            "trimmed_mean": 0.007054125359983671,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2494
+          },
+          "valid_n": 2494
+        },
+        "price_directional_balance_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9920413847990449,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.09634977938227035,
+            "full_std": 0.21485444603846449,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0007272894224310128,
+            "quantile": 0.99,
+            "tail_n": 3,
+            "tail_threshold_abs": 0.5999999999999999,
+            "trimmed_mean": 0.09562248995983934,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2493
+          },
+          "valid_n": 2493
+        },
+        "price_path_efficiency_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9920413847990449,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.2504662645244146,
+            "full_std": 0.1677156284400593,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.004962972323219295,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.6881449046308546,
+            "trimmed_mean": 0.24550329220119532,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2493
+          },
+          "valid_n": 2493
+        },
+        "realized_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9920413847990449,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.04220715047440064,
+            "full_std": 0.029064535246577292,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.002016590999520361,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.1660048890696436,
+            "trimmed_mean": 0.04019055947488028,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2493
+          },
+          "valid_n": 2493
+        }
+      },
+      "instrument": "^GSPC",
+      "invalid_timestamp_count": 0,
+      "irregular_intervals": true,
+      "median_interval_days": 1.0,
+      "provenance_integrity": {
+        "computation_hash": {
+          "missing_count": 0,
+          "row_count": 2513
+        },
+        "feature_versions": {
+          "missing_count": 0,
+          "row_count": 2513
+        },
+        "lineage_ref": {
+          "missing_count": 0,
+          "row_count": 2513
+        },
+        "source_lineage": {
+          "missing_count": 0,
+          "row_count": 2513
+        }
+      },
+      "row_count": 2513,
+      "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+    },
+    {
+      "dataset": "market_prices",
+      "duplicate_timestamp_count": 0,
+      "feature_diagnostics": {
+        "candle_body_range_fraction@1.0.0": {
+          "constant": false,
+          "coverage": 1.0,
+          "missing_n": 0,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": -0.16567053481553615,
+            "full_std": 0.5132291055217149,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0038196091738110505,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.972398124374937,
+            "trimmed_mean": -0.1618509256417251,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2515
+          },
+          "valid_n": 2515
+        },
+        "close_location_value@1.0.0": {
+          "constant": false,
+          "coverage": 1.0,
+          "missing_n": 0,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": -0.25856548577333477,
+            "full_std": 0.5919584347289278,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0,
+            "quantile": 0.99,
+            "tail_n": 0,
+            "tail_threshold_abs": 1.0,
+            "trimmed_mean": -0.25856548577333477,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2515
+          },
+          "valid_n": 2515
+        },
+        "garman_klass_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9924453280318092,
+          "missing_n": 19,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.07238027014947788,
+            "full_std": 0.027617230023575613,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0013099613595696502,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.18804378254217896,
+            "trimmed_mean": 0.07107030878990823,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2496
+          },
+          "valid_n": 2496
+        },
+        "log_range_autocorrelation_1_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9920477137176938,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.21310961597419484,
+            "full_std": 0.2405301570772482,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.006276232677964566,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.7980709146619936,
+            "trimmed_mean": 0.20683338329623027,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2495
+          },
+          "valid_n": 2495
+        },
+        "open_to_prior_close_log_change@1.0.0": {
+          "constant": false,
+          "coverage": 0.9996023856858847,
+          "missing_n": 1,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.009309200073351188,
+            "full_std": 0.04004067515141525,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.001333624897504701,
+            "quantile": 0.99,
+            "tail_n": 26,
+            "tail_threshold_abs": 0.1513999954066702,
+            "trimmed_mean": 0.007975575175846487,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2514
+          },
+          "valid_n": 2514
+        },
+        "parkinson_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9924453280318092,
+          "missing_n": 19,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.07107311782002836,
+            "full_std": 0.027178324110950502,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0012652343388638854,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.1792548119540339,
+            "trimmed_mean": 0.06980788348116447,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2496
+          },
+          "valid_n": 2496
+        },
+        "price_directional_balance_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9920477137176938,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": -0.10344689378757514,
+            "full_std": 0.19011282337295593,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": 0.0026609203897517003,
+            "quantile": 0.99,
+            "tail_n": 14,
+            "tail_threshold_abs": 0.5,
+            "trimmed_mean": -0.10078597339782344,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2495
+          },
+          "valid_n": 2495
+        },
+        "price_path_efficiency_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9920477137176938,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.16689675574619922,
+            "full_std": 0.13118167405875533,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.004619573563335672,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.5685798054500183,
+            "trimmed_mean": 0.16227718218286355,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2495
+          },
+          "valid_n": 2495
+        },
+        "realized_volatility_20@1.0.0": {
+          "constant": false,
+          "coverage": 0.9920477137176938,
+          "missing_n": 20,
+          "outlier_sensitivity": {
+            "analysis_method": "Compare full sample with actual observations beyond absolute-value quantile 0.99 excluded from sensitivity calculation",
+            "full_mean": 0.32690680835668656,
+            "full_std": 0.14197779118542103,
+            "interpretation": "Sensitivity diagnostic only; actual observations retained in the source matrix and analysis.",
+            "mean_shift_after_tail_exclusion": -0.0061483968392986865,
+            "quantile": 0.99,
+            "tail_n": 25,
+            "tail_threshold_abs": 0.8417319498462336,
+            "trimmed_mean": 0.3207584115173879,
+            "uncertainty_or_limitation": "Descriptive influence measure; quantile tail is not an outlier or error label.",
+            "valid_n": 2495
+          },
+          "valid_n": 2495
+        }
+      },
+      "instrument": "^VIX",
+      "invalid_timestamp_count": 0,
+      "irregular_intervals": true,
+      "median_interval_days": 1.0,
+      "provenance_integrity": {
+        "computation_hash": {
+          "missing_count": 0,
+          "row_count": 2515
+        },
+        "feature_versions": {
+          "missing_count": 0,
+          "row_count": 2515
+        },
+        "lineage_ref": {
+          "missing_count": 0,
+          "row_count": 2515
+        },
+        "source_lineage": {
+          "missing_count": 0,
+          "row_count": 2515
+        }
+      },
+      "row_count": 2515,
+      "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+    }
+  ],
+  "phase": 69,
+  "replay": {
+    "method": "All calculations are deterministic functions of verified CSV bytes and fixed parameters.",
+    "source_hashes_verified": true
+  },
+  "scope": "Historical descriptive only; no targets, models, warehouse reads, or cross-source joins.",
+  "skipped_diagnostics": [
+    {
+      "diagnostic": "conditional or multivariate redundancy",
+      "reason": "No prespecified conditioning design; pairwise analysis is the justified descriptive scope."
+    },
+    {
+      "diagnostic": "cross-source temporal comparison",
+      "reason": "Source availability clocks are unverified; cross-source PIT joins are unauthorized."
+    },
+    {
+      "diagnostic": "regime-dependent descriptive behavior",
+      "reason": "No preregistered regime labels or definitions exist in the stored matrices; regimes are not inferred after observing the feature series."
+    },
+    {
+      "diagnostic": "zero-denominator and constant source-window reconstruction",
+      "reason": "Stored matrices contain derived features, not the full source dependencies needed to distinguish zero denominators from invalid or missing source values."
+    },
+    {
+      "diagnostic": "warm-up versus source-missing attribution",
+      "reason": "A feature NaN is retained but the matrix does not encode a per-value reason code separating warm-up from source missingness."
+    },
+    {
+      "diagnostic": "numerical precision sensitivity",
+      "reason": "Original source precision and an independent source-level feature recomputation are unavailable in the stored feature matrix."
+    },
+    {
+      "diagnostic": "source dependency lineage re-derivation",
+      "reason": "Lineage hashes are checked for presence, but original dependency rows are not included for re-hashing."
+    },
+    {
+      "diagnostic": "parameter sensitivity of the registered lookbacks",
+      "reason": "The source dependency values required to recompute alternative windows are not in the feature matrices; changing registered formulas is outside this audit."
+    },
+    {
+      "diagnostic": "feature-level deterministic replay from source rows",
+      "reason": "The source dependency rows are not part of this immutable feature-matrix bundle; only diagnostic replay from the stored feature values is performed."
+    },
+    {
+      "diagnostic": "predictive or causal evaluation",
+      "reason": "Targets and predictive evaluation are outside the authorization and evidence scope."
+    }
+  ],
+  "source_manifest_sha256": "7f647a81d8dca87cae064f23c7527fe3a529764daaae22874c23622c166b0655",
+  "source_matrices": {
+    "cot_positioning": {
+      "path": "cot_positioning.csv",
+      "row_count": 522,
+      "sha256": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b"
+    },
+    "macro_indicators": {
+      "path": "macro_indicators.csv",
+      "row_count": 6380,
+      "sha256": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+    },
+    "market_prices": {
+      "path": "market_prices.csv",
+      "row_count": 12706,
+      "sha256": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+    }
+  },
+  "source_snapshot_id": "783:783:"
+}

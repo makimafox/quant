@@ -1,0 +1,90 @@
+{
+  "baseline_provenance": {
+    "ewma_algorithm": "recursive EWMA of squared close log returns, initialized to the first finite squared return and updated through the origin",
+    "reproduction_scope": "Forecast event stores the resulting baseline state and full-history source fingerprint; reproducing the state requires the same unchanged database history. The event does not archive all historical close rows."
+  },
+  "baseline_snapshot": {
+    "database_snapshot_id": "783:783:",
+    "latest_ingested_at": "2026-11-07T23:12:00.676808+00:00",
+    "latest_trade_date": "2026-11-05",
+    "row_count": 2582,
+    "source_fingerprint": "30b01a44da9035afb3fb4eb821350245edaa8d3802b0a0776fce0f412ab75ed9",
+    "source_identity": {
+      "provider_symbol": "OANDA:XAUUSD",
+      "source": "tradingview",
+      "source_exchange": "OANDA",
+      "source_interval": "1d"
+    }
+  },
+  "budgets": {
+    "candidate_models": 1,
+    "hypotheses": 1,
+    "prospective_test_origins": 252
+  },
+  "candidate_model": {
+    "fit_rule": "Fit once at the first eligible prospective origin using only labeled pairs whose target trade_date is no later than the frozen baseline latest_trade_date. Standardize each predictor using that training set; Ridge alpha=1.0; intercept unpenalized; response log(max(next_squared_return,1e-12)). Freeze coefficients for the entire prospective sample.",
+    "minimum_training_origins": 250,
+    "model_id": "ridge_log_next_squared_return_ewma_plus_reported_volume_surprise_v1",
+    "predictors": [
+      "log_ewma_variance_094",
+      "log_reported_volume_ratio_20"
+    ]
+  },
+  "created_at": "2026-11-12T13:57:53.266841+00:00",
+  "database": "quant_warehouse",
+  "eligible_origin_trade_date_strictly_after": "2026-11-12",
+  "evaluation": {
+    "failure_rule": "Any invalidated/revised origin, target visible at commit, changed protocol/code hash, or invalid source quality invalidates the protocol; no replacements or re-labeling.",
+    "interim_scoring": "No aggregate scores or intervals are computed/reported before exactly 252 mature prospective targets; no tuning or protocol edits after the first forecast commit.",
+    "primary_metric": "paired QLIKE difference: candidate model minus EWMA(0.94) baseline",
+    "qlike": "ln(max(forecast_variance,1e-12)) + actual_squared_return/max(forecast_variance,1e-12)",
+    "sample": "first 252 eligible forecast origins strictly after protocol_start_date; only origins committed before their next native row is present",
+    "sample_size": 252,
+    "success_rule": "upper endpoint of the 95% interval is below zero",
+    "uncertainty": "circular moving-block bootstrap of paired differences; 10000 replicates; block length 20; RNG seed 49048; two-sided 95% percentile interval"
+  },
+  "features": {
+    "baseline_state_feature": "EWMA variance with decay 0.94, update through the origin close",
+    "candidate": "xauusd_reported_volume_log_ratio_20",
+    "comparison_feature": "realized_volatility_20 retained as a duplicate-history comparator, not a new hypothesis"
+  },
+  "hypothesis": {
+    "candidate_feature_id": "xauusd_reported_volume_log_ratio_20",
+    "formula": "ln(volume_t / median(volume_{t-20},...,volume_{t-1}))",
+    "horizon_native_rows": 1,
+    "hypothesis_id": "H49-XAU-REPORTED-VOLUME-SHOCK",
+    "prior_work": "Distinct from the prior price-only volatility feature families; Phase46 retained a reported-volume lead but did not compute it. This is a prospective falsification protocol, not a claim of novelty beyond the reviewed catalog.",
+    "source_semantics": "Uses the stored provider-reported numeric field only; economic unit is unverified and no trade-count interpretation is assumed.",
+    "statement": "A positive shock in the provider-reported XAUUSD volume field adds information about the next native XAUUSD squared return beyond the fixed EWMA(0.94) variance state.",
+    "target": "(ln(close_{t+1}/close_t))^2 for the next native XAUUSD row"
+  },
+  "implementation_sha256": "bbe380886e1b351ec7b68fce8d8f3c07d0c9298669bbc9c4ed8c15049fe39b54",
+  "protocol_id": "quant_xau_reported_volume_incremental_v1",
+  "protocol_sha256": "9ccbe54cc5bd1d923657751d50d8d8145a560e24debb872cfec9e8203d25a65f",
+  "protocol_start_date_utc": "2026-11-12",
+  "protocol_version": "1.7.0",
+  "source_filter": "symbol = 'XAUUSD'",
+  "source_policy": "Read-only PostgreSQL; output ledgers are local append-only files. No target query at feature-observation time.",
+  "source_table": "public.market_prices",
+  "source_use_gate": {
+    "authorization_binding": "Manifest must name this protocol_id and protocol_sha256.",
+    "authorization_path": "docs/source_use/xauusd_ml_authorization.json",
+    "event_provenance": "Record authorization manifest and evidence SHA-256 in every model-fit, forecast, and matured-target event; evaluation requires unchanged provenance.",
+    "human_review_attestation": "Require APPROVED status, reviewer, timezone-aware review time, and reviewed evidence hash matching the evidence file.",
+    "instrument": "XAUUSD",
+    "required_evidence": "Written authorization artifact whose SHA-256 is recorded in the authorization manifest.",
+    "required_permitted_uses": [
+      "machine_learning_training",
+      "machine_learning_testing"
+    ],
+    "source": "tradingview"
+  },
+  "status": "BLOCKED_SOURCE_RIGHTS",
+  "timing_contract": {
+    "feature_available_at": "Database clock_timestamp sampled after feature computation inside the read-only repeatable-read transaction.",
+    "origin_guard": "Forecast only the latest unique XAUUSD trade_date visible in the origin snapshot; reject if any later trade_date is visible.",
+    "revision_guard": "Recompute the historical source prefix hash at maturity; if any committed input changed, invalidate the origin.",
+    "target_guard": "At a separate later read, target must be the next native row, have trade_date strictly after the UTC decision date, and have been absent from the origin snapshot. Record later snapshot ID and read time; ingested_at is retained as fetch-time provenance, not treated as database first-seen time."
+  },
+  "transform_sha256": "2ed215495fff0e5adf173adb1a1721aab6d43fe25aac2df2e7dd0154857bb880"
+}

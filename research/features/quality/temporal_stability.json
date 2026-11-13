@@ -1,0 +1,3828 @@
+{
+  "analysis": "time-ordered equal-row quarter summaries and first-half/second-half comparisons",
+  "analysis_code_hashes": {
+    "diagnostics.py": "c88cad40c5a09ff28b82f97bc860e7ed1d2ac83cebe13da35417d07ae40c126c",
+    "research.py": "6efb41911e859f2cd291647a660782aabe2fa4b4dfd52e593017fdfdb4a20416"
+  },
+  "groups": [
+    {
+      "dataset": "cot_positioning",
+      "features": {
+        "half_comparison": {
+          "cot_net_position_change@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -8.111538461538462,
+            "first_half_valid_n": 260,
+            "pooled_standardized_mean_difference": -0.006955931411957914,
+            "second_half_mean": -136.3256704980843,
+            "second_half_valid_n": 261,
+            "variance_ratio_second_over_first": 0.6373499351073287
+          },
+          "cot_net_position_share@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.33682050592237106,
+            "first_half_valid_n": 261,
+            "pooled_standardized_mean_difference": 0.6092683998231854,
+            "second_half_mean": 0.4095000228362272,
+            "second_half_valid_n": 261,
+            "variance_ratio_second_over_first": 0.5649445695453401
+          },
+          "cot_noncommercial_spread_share@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.1418389922566212,
+            "first_half_valid_n": 261,
+            "pooled_standardized_mean_difference": -0.03789089607342924,
+            "second_half_mean": 0.1404896123586378,
+            "second_half_valid_n": 261,
+            "variance_ratio_second_over_first": 0.5323204951239712
+          }
+        },
+        "invalid_timestamp_n": 0,
+        "irregular_intervals": true,
+        "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+        "quarter_median_time_rank_spearman": {
+          "cot_net_position_change@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.19999999999999998,
+            "valid_quarter_count": 4
+          },
+          "cot_net_position_share@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "cot_noncommercial_spread_share@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.39999999999999997,
+            "valid_quarter_count": 4
+          }
+        },
+        "row_count": 522,
+        "unique_timestamp_n": 522,
+        "windows": [
+          {
+            "end": "2019-04-30T00:00:00+00:00",
+            "feature_stats": {
+              "cot_net_position_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -1170.6899224806202,
+                "median": -2006.0,
+                "missing_n": 1,
+                "q10": -27772.2,
+                "q90": 29197.800000000007,
+                "valid_n": 129,
+                "variance": 518136869.5281007
+              },
+              "cot_net_position_share@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.24896915217854357,
+                "median": 0.2702691175471258,
+                "missing_n": 0,
+                "q10": 0.02776368193061712,
+                "q90": 0.3886625848200161,
+                "valid_n": 130,
+                "variance": 0.017430811974132796
+              },
+              "cot_noncommercial_spread_share@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.15419540452897348,
+                "median": 0.1556185935367263,
+                "missing_n": 0,
+                "q10": 0.1073005808621633,
+                "q90": 0.20377193276754776,
+                "valid_n": 130,
+                "variance": 0.0014857307722448763
+              }
+            },
+            "row_count": 130,
+            "start": "2016-11-08T00:00:00+00:00",
+            "window_index": 0
+          },
+          {
+            "end": "2021-11-02T00:00:00+00:00",
+            "feature_stats": {
+              "cot_net_position_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 1136.7175572519084,
+                "median": 738.0,
+                "missing_n": 0,
+                "q10": -20113.0,
+                "q90": 21514.0,
+                "valid_n": 131,
+                "variance": 314336300.97345865
+              },
+              "cot_net_position_share@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.42400123864525324,
+                "median": 0.4241995346726294,
+                "missing_n": 0,
+                "q10": 0.3696427930808173,
+                "q90": 0.4912070392472884,
+                "valid_n": 131,
+                "variance": 0.0036985162089718253
+              },
+              "cot_noncommercial_spread_share@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.1295769037420731,
+                "median": 0.1219619811008567,
+                "missing_n": 0,
+                "q10": 0.0922666045845586,
+                "q90": 0.1935372101881089,
+                "valid_n": 131,
+                "variance": 0.001532119803542122
+              }
+            },
+            "row_count": 131,
+            "start": "2019-05-07T00:00:00+00:00",
+            "window_index": 1
+          },
+          {
+            "end": "2024-04-30T00:00:00+00:00",
+            "feature_stats": {
+              "cot_net_position_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -83.99230769230769,
+                "median": -34.5,
+                "missing_n": 0,
+                "q10": -20771.3,
+                "q90": 23316.900000000023,
+                "valid_n": 130,
+                "variance": 311410390.82939774
+              },
+              "cot_net_position_share@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.33314733162013943,
+                "median": 0.34395904371867425,
+                "missing_n": 0,
+                "q10": 0.21744227892622792,
+                "q90": 0.41851269267093844,
+                "valid_n": 130,
+                "variance": 0.0059249177353726265
+              },
+              "cot_noncommercial_spread_share@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.1448717910465556,
+                "median": 0.1449461150967228,
+                "missing_n": 0,
+                "q10": 0.11326341462389725,
+                "q90": 0.17864647270239378,
+                "valid_n": 130,
+                "variance": 0.0006738761061221544
+              }
+            },
+            "row_count": 130,
+            "start": "2021-11-09T00:00:00+00:00",
+            "window_index": 2
+          },
+          {
+            "end": "2026-11-03T00:00:00+00:00",
+            "feature_stats": {
+              "cot_net_position_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -188.25954198473283,
+                "median": -424.0,
+                "missing_n": 0,
+                "q10": -18004.0,
+                "q90": 21145.0,
+                "valid_n": 131,
+                "variance": 220207867.08596593
+              },
+              "cot_net_position_share@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.4852698690811998,
+                "median": 0.4883769125795238,
+                "missing_n": 0,
+                "q10": 0.3956863530592916,
+                "q90": 0.5494368924556113,
+                "valid_n": 131,
+                "variance": 0.0030538859845275867
+              },
+              "cot_noncommercial_spread_share@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.1361408854164293,
+                "median": 0.137473857693385,
+                "missing_n": 0,
+                "q10": 0.0908168684788076,
+                "q90": 0.177371979605409,
+                "valid_n": 131,
+                "variance": 0.0010553570991756226
+              }
+            },
+            "row_count": 131,
+            "start": "2024-05-07T00:00:00+00:00",
+            "window_index": 3
+          }
+        ]
+      },
+      "instrument": "GOLD",
+      "source_matrix_hash": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b"
+    },
+    {
+      "dataset": "macro_indicators",
+      "features": {
+        "half_comparison": {
+          "macro_change_acceleration@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 9.816009884941278e-05,
+            "first_half_valid_n": 57,
+            "pooled_standardized_mean_difference": -0.05409223392192007,
+            "second_half_mean": -5.6780438417895936e-05,
+            "second_half_valid_n": 56,
+            "variance_ratio_second_over_first": 1.8656908473788034
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.6794871794871793,
+            "first_half_valid_n": 39,
+            "pooled_standardized_mean_difference": 2.990465829028657,
+            "second_half_mean": 0.9170212765957445,
+            "second_half_valid_n": 47,
+            "variance_ratio_second_over_first": 0.1608690304952061
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.0023293396625535226,
+            "first_half_valid_n": 39,
+            "pooled_standardized_mean_difference": 0.07645404069244888,
+            "second_half_mean": 0.002400549658024011,
+            "second_half_valid_n": 47,
+            "variance_ratio_second_over_first": 1.062333850794248
+          },
+          "macro_native_change@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.0022618368364479705,
+            "first_half_valid_n": 58,
+            "pooled_standardized_mean_difference": 0.40095907838701017,
+            "second_half_mean": 0.003397400151261644,
+            "second_half_valid_n": 57,
+            "variance_ratio_second_over_first": 1.1375045021793677
+          }
+        },
+        "invalid_timestamp_n": 0,
+        "irregular_intervals": true,
+        "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+        "quarter_median_time_rank_spearman": {
+          "macro_change_acceleration@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7378647873726218,
+            "valid_quarter_count": 4
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.19999999999999998,
+            "valid_quarter_count": 4
+          },
+          "macro_native_change@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          }
+        },
+        "row_count": 118,
+        "unique_timestamp_n": 118,
+        "windows": [
+          {
+            "end": "2019-04-01T00:00:00+00:00",
+            "feature_stats": {
+              "macro_change_acceleration@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -1.0496195928587198e-05,
+                "median": -2.2113512487154097e-05,
+                "missing_n": 2,
+                "q10": -0.00247022167861428,
+                "q90": 0.0022526907693658006,
+                "valid_n": 27,
+                "variance": 4.108338436021279e-06
+              },
+              "macro_change_directional_balance_20@1.0.0": {
+                "evidence_status": "INSUFFICIENT_SAMPLE",
+                "mean": 0.8,
+                "median": 0.8,
+                "missing_n": 20,
+                "q10": 0.8,
+                "q90": 0.8,
+                "valid_n": 9,
+                "variance": 0.0
+              },
+              "macro_change_volatility_20@1.0.0": {
+                "evidence_status": "INSUFFICIENT_SAMPLE",
+                "mean": 0.0015337905099261002,
+                "median": 0.0015365574292501,
+                "missing_n": 20,
+                "q10": 0.00149960704975436,
+                "q90": 0.00155840734545736,
+                "valid_n": 9,
+                "variance": 6.684699729410477e-10
+              },
+              "macro_native_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0018104606896028714,
+                "median": 0.0019248012362283499,
+                "missing_n": 1,
+                "q10": -0.0005382987143299799,
+                "q90": 0.00390696132274635,
+                "valid_n": 28,
+                "variance": 2.729533605815862e-06
+              }
+            },
+            "row_count": 29,
+            "start": "2016-12-01T00:00:00+00:00",
+            "window_index": 0
+          },
+          {
+            "end": "2021-10-01T00:00:00+00:00",
+            "feature_stats": {
+              "macro_change_acceleration@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.00019595076414961272,
+                "median": 0.00017287003057364454,
+                "missing_n": 0,
+                "q10": -0.00340381470990217,
+                "q90": 0.0028809585652979234,
+                "valid_n": 30,
+                "variance": 7.383299945469807e-06
+              },
+              "macro_change_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.6433333333333331,
+                "median": 0.6999999999999998,
+                "missing_n": 0,
+                "q10": 0.5,
+                "q90": 0.6999999999999998,
+                "valid_n": 30,
+                "variance": 0.009436781609195392
+              },
+              "macro_change_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.00256800440834175,
+                "median": 0.0030024541818789996,
+                "missing_n": 0,
+                "q10": 0.0013530080297669501,
+                "q90": 0.00368689083478282,
+                "valid_n": 30,
+                "variance": 8.437056598222856e-07
+              },
+              "macro_native_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.002683121240170063,
+                "median": 0.00282135245215325,
+                "missing_n": 0,
+                "q10": -0.0003824340501400698,
+                "q90": 0.0062782946339718605,
+                "valid_n": 30,
+                "variance": 1.1837829522384022e-05
+              }
+            },
+            "row_count": 30,
+            "start": "2019-05-01T00:00:00+00:00",
+            "window_index": 1
+          },
+          {
+            "end": "2024-03-01T00:00:00+00:00",
+            "feature_stats": {
+              "macro_change_acceleration@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.00017954703295540686,
+                "median": 0.0003337981892166,
+                "missing_n": 0,
+                "q10": -0.00262339733037518,
+                "q90": 0.0037410150296882795,
+                "valid_n": 29,
+                "variance": 1.3986190947647115e-05
+              },
+              "macro_change_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.9206896551724136,
+                "median": 0.9,
+                "missing_n": 0,
+                "q10": 0.9,
+                "q90": 1.0,
+                "valid_n": 29,
+                "variance": 0.0024137931034482747
+              },
+              "macro_change_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0030443524523905007,
+                "median": 0.0032363104322187,
+                "missing_n": 0,
+                "q10": 0.00225175029027838,
+                "q90": 0.0035771568258610403,
+                "valid_n": 29,
+                "variance": 3.369069770190832e-07
+              },
+              "macro_native_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.004210857561545214,
+                "median": 0.0034285333865919,
+                "missing_n": 0,
+                "q10": 0.0011093571193043202,
+                "q90": 0.008750009553543039,
+                "valid_n": 29,
+                "variance": 1.0232804121166697e-05
+              }
+            },
+            "row_count": 29,
+            "start": "2021-11-01T00:00:00+00:00",
+            "window_index": 2
+          },
+          {
+            "end": "2026-09-01T00:00:00+00:00",
+            "feature_stats": {
+              "macro_change_acceleration@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 7.507997793720843e-05,
+                "median": -1.4472286356870256e-05,
+                "missing_n": 3,
+                "q10": -0.00211335858311924,
+                "q90": 0.0028045752012696612,
+                "valid_n": 27,
+                "variance": 7.563791549893659e-06
+              },
+              "macro_change_directional_balance_20@1.0.0": {
+                "evidence_status": "INSUFFICIENT_SAMPLE",
+                "mean": 0.9111111111111112,
+                "median": 0.9,
+                "missing_n": 12,
+                "q10": 0.9,
+                "q90": 0.93,
+                "valid_n": 18,
+                "variance": 0.0010457516339869276
+              },
+              "macro_change_volatility_20@1.0.0": {
+                "evidence_status": "INSUFFICIENT_SAMPLE",
+                "mean": 0.0013633118226557778,
+                "median": 0.00131614156810325,
+                "missing_n": 12,
+                "q10": 0.00128030108371755,
+                "q90": 0.00153322336342249,
+                "valid_n": 18,
+                "variance": 1.0312775352748043e-08
+              },
+              "macro_native_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.002554890690610803,
+                "median": 0.00241272992864355,
+                "missing_n": 2,
+                "q10": 0.00043938591038596,
+                "q90": 0.005230512954390651,
+                "valid_n": 28,
+                "variance": 5.657549627818909e-06
+              }
+            },
+            "row_count": 30,
+            "start": "2024-04-01T00:00:00+00:00",
+            "window_index": 3
+          }
+        ]
+      },
+      "instrument": "CPIAUCSL",
+      "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+    },
+    {
+      "dataset": "macro_indicators",
+      "features": {
+        "half_comparison": {
+          "macro_change_acceleration@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 6.115280674633153e-19,
+            "first_half_valid_n": 1824,
+            "pooled_standardized_mean_difference": -8.423750307094273e-18,
+            "second_half_mean": 1.386259592187268e-19,
+            "second_half_valid_n": 1827,
+            "variance_ratio_second_over_first": 1.7965080557691524
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.0006367663344407543,
+            "first_half_valid_n": 1806,
+            "pooled_standardized_mean_difference": 0.11844526974552647,
+            "second_half_mean": 0.006102900930487137,
+            "second_half_valid_n": 1827,
+            "variance_ratio_second_over_first": 0.14230526357217807
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.016794954799569817,
+            "first_half_valid_n": 1806,
+            "pooled_standardized_mean_difference": 0.026828288590489233,
+            "second_half_mean": 0.017719150596487498,
+            "second_half_valid_n": 1827,
+            "variance_ratio_second_over_first": 2.107745952862086
+          },
+          "macro_native_change@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.00018082191780821908,
+            "first_half_valid_n": 1825,
+            "pooled_standardized_mean_difference": 0.05730010441600651,
+            "second_half_mean": 0.0020799124247400107,
+            "second_half_valid_n": 1827,
+            "variance_ratio_second_over_first": 1.8402143560858915
+          }
+        },
+        "invalid_timestamp_n": 0,
+        "irregular_intervals": false,
+        "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+        "quarter_median_time_rank_spearman": {
+          "macro_change_acceleration@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": null,
+            "valid_quarter_count": 4
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": null,
+            "valid_quarter_count": 4
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.9486832980505139,
+            "valid_quarter_count": 4
+          },
+          "macro_native_change@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": null,
+            "valid_quarter_count": 4
+          }
+        },
+        "row_count": 3653,
+        "unique_timestamp_n": 3653,
+        "windows": [
+          {
+            "end": "2019-05-06T00:00:00+00:00",
+            "feature_stats": {
+              "macro_change_acceleration@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 1.0415957643900257e-18,
+                "median": 0.0,
+                "missing_n": 2,
+                "q10": 0.0,
+                "q90": 0.0,
+                "valid_n": 911,
+                "variance": 0.0017468131868131848
+              },
+              "macro_change_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.025531914893617016,
+                "median": 0.0,
+                "missing_n": 20,
+                "q10": 0.0,
+                "q90": 0.1,
+                "valid_n": 893,
+                "variance": 0.002122054193302165
+              },
+              "macro_change_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.01974114637126099,
+                "median": 0.019615045245933,
+                "missing_n": 20,
+                "q10": 0.0,
+                "q90": 0.0544150714416512,
+                "valid_n": 893,
+                "variance": 0.00038555455826677545
+              },
+              "macro_native_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.002182017543859648,
+                "median": 0.0,
+                "missing_n": 1,
+                "q10": 0.0,
+                "q90": 0.0,
+                "valid_n": 912,
+                "variance": 0.0007823905434552344
+              }
+            },
+            "row_count": 913,
+            "start": "2016-11-05T00:00:00+00:00",
+            "window_index": 0
+          },
+          {
+            "end": "2021-11-04T00:00:00+00:00",
+            "feature_stats": {
+              "macro_change_acceleration@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 3.002040626553511e-19,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": -0.0099999999999997,
+                "q90": 0.0099999999999997,
+                "valid_n": 913,
+                "variance": 0.0027614035087719277
+              },
+              "macro_change_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.026232201533406347,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": -0.1499999999999999,
+                "q90": 0.05,
+                "valid_n": 913,
+                "variance": 0.007866489882976882
+              },
+              "macro_change_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.013913301926053697,
+                "median": 0.0038405728739345,
+                "missing_n": 0,
+                "q10": 0.0,
+                "q90": 0.047302193139940475,
+                "valid_n": 913,
+                "variance": 0.0011144813453363065
+              },
+              "macro_native_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.002541073384446877,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": 0.0,
+                "q90": 0.0,
+                "valid_n": 913,
+                "variance": 0.00139923762033781
+              }
+            },
+            "row_count": 913,
+            "start": "2019-05-07T00:00:00+00:00",
+            "window_index": 1
+          },
+          {
+            "end": "2024-05-05T00:00:00+00:00",
+            "feature_stats": {
+              "macro_change_acceleration@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 2.4700334269111165e-19,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": 0.0,
+                "q90": 0.0,
+                "valid_n": 913,
+                "variance": 0.0067375
+              },
+              "macro_change_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.01221248630887185,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": 0.0,
+                "q90": 0.05,
+                "valid_n": 913,
+                "variance": 0.00067580129128956
+              },
+              "macro_change_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.025559535898595172,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": 0.0,
+                "q90": 0.1089724735885168,
+                "valid_n": 913,
+                "variance": 0.002538198567767555
+              },
+              "macro_native_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.005750273822562979,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": 0.0,
+                "q90": 0.0,
+                "valid_n": 913,
+                "variance": 0.0033268761649468694
+              }
+            },
+            "row_count": 913,
+            "start": "2021-11-05T00:00:00+00:00",
+            "window_index": 2
+          },
+          {
+            "end": "2026-11-05T00:00:00+00:00",
+            "feature_stats": {
+              "macro_change_acceleration@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -4.1754832025699953e-20,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": 0.0,
+                "q90": 0.0,
+                "valid_n": 914,
+                "variance": 0.001366484118291347
+              },
+              "macro_change_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": -0.05,
+                "q90": 0.05,
+                "valid_n": 914,
+                "variance": 0.0008707557502738226
+              },
+              "macro_change_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.009887343396460907,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": 0.0,
+                "q90": 0.0544862367942584,
+                "valid_n": 914,
+                "variance": 0.0005544811201229584
+              },
+              "macro_native_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.0015864332603938737,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": 0.0,
+                "q90": 0.0,
+                "valid_n": 914,
+                "variance": 0.0006834607576915979
+              }
+            },
+            "row_count": 914,
+            "start": "2024-05-06T00:00:00+00:00",
+            "window_index": 3
+          }
+        ]
+      },
+      "instrument": "DFF",
+      "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+    },
+    {
+      "dataset": "macro_indicators",
+      "features": {
+        "half_comparison": {
+          "macro_change_acceleration@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.00025438596491227837,
+            "first_half_valid_n": 1140,
+            "pooled_standardized_mean_difference": -0.0018241479986474628,
+            "second_half_mean": -0.00037818821459982435,
+            "second_half_valid_n": 1137,
+            "variance_ratio_second_over_first": 2.3715477438138524
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.08030303030303029,
+            "first_half_valid_n": 363,
+            "pooled_standardized_mean_difference": 0.5911986446477095,
+            "second_half_mean": 0.03749999999999999,
+            "second_half_valid_n": 356,
+            "variance_ratio_second_over_first": 1.076050660841478
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.036903624826454484,
+            "first_half_valid_n": 363,
+            "pooled_standardized_mean_difference": 0.6236650756758807,
+            "second_half_mean": 0.05238344356730674,
+            "second_half_valid_n": 356,
+            "variance_ratio_second_over_first": 0.4487980713711712
+          },
+          "macro_native_change@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.0006527196652719656,
+            "first_half_valid_n": 1195,
+            "pooled_standardized_mean_difference": 0.0673190655038059,
+            "second_half_mean": 0.002632020117351215,
+            "second_half_valid_n": 1193,
+            "variance_ratio_second_over_first": 2.091318723181466
+          }
+        },
+        "invalid_timestamp_n": 0,
+        "irregular_intervals": true,
+        "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+        "quarter_median_time_rank_spearman": {
+          "macro_change_acceleration@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7745966692414834,
+            "valid_quarter_count": 4
+          },
+          "macro_change_directional_balance_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.6000000000000001,
+            "valid_quarter_count": 4
+          },
+          "macro_change_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "macro_native_change@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.316227766016838,
+            "valid_quarter_count": 4
+          }
+        },
+        "row_count": 2609,
+        "unique_timestamp_n": 2609,
+        "windows": [
+          {
+            "end": "2019-05-07T00:00:00+00:00",
+            "feature_stats": {
+              "macro_change_acceleration@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.0006216696269982228,
+                "median": -5.551115123125783e-17,
+                "missing_n": 89,
+                "q10": -0.05,
+                "q90": 0.05,
+                "valid_n": 563,
+                "variance": 0.001748901095428023
+              },
+              "macro_change_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.02278106508875739,
+                "median": -0.05,
+                "missing_n": 483,
+                "q10": -0.25,
+                "q90": 0.25,
+                "valid_n": 169,
+                "variance": 0.03473091011552549
+              },
+              "macro_change_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.027556616332956613,
+                "median": 0.0262488094968133,
+                "missing_n": 483,
+                "q10": 0.0214843729299314,
+                "q90": 0.033162511888848965,
+                "valid_n": 169,
+                "variance": 3.138815161321541e-05
+              },
+              "macro_native_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0010623946037099476,
+                "median": 0.0,
+                "missing_n": 59,
+                "q10": -0.0399999999999999,
+                "q90": 0.0399999999999999,
+                "valid_n": 593,
+                "variance": 0.0008875518435805098
+              }
+            },
+            "row_count": 652,
+            "start": "2016-11-07T00:00:00+00:00",
+            "window_index": 0
+          },
+          {
+            "end": "2021-11-04T00:00:00+00:00",
+            "feature_stats": {
+              "macro_change_acceleration@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.00010398613518197938,
+                "median": 0.0,
+                "missing_n": 75,
+                "q10": -0.0599999999999999,
+                "q90": 0.06,
+                "valid_n": 577,
+                "variance": 0.0036992947236664706
+              },
+              "macro_change_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.1304123711340206,
+                "median": -0.1499999999999999,
+                "missing_n": 458,
+                "q10": -0.2999999999999999,
+                "q90": 0.1,
+                "valid_n": 194,
+                "variance": 0.03611692751455584
+              },
+              "macro_change_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.04504612191615107,
+                "median": 0.031533711558344446,
+                "missing_n": 458,
+                "q10": 0.02359712456371555,
+                "q90": 0.07143205225976575,
+                "valid_n": 194,
+                "variance": 0.0014187813402132452
+              },
+              "macro_native_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.0023421926910298973,
+                "median": -0.0049999999999999,
+                "missing_n": 50,
+                "q10": -0.04,
+                "q90": 0.04,
+                "valid_n": 602,
+                "variance": 0.0021810274680626397
+              }
+            },
+            "row_count": 652,
+            "start": "2019-05-08T00:00:00+00:00",
+            "window_index": 1
+          },
+          {
+            "end": "2024-05-06T00:00:00+00:00",
+            "feature_stats": {
+              "macro_change_acceleration@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 1.7605633802815988e-05,
+                "median": 0.0,
+                "missing_n": 84,
+                "q10": -0.12,
+                "q90": 0.1100000000000001,
+                "valid_n": 568,
+                "variance": 0.009759258948754249
+              },
+              "macro_change_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.06694915254237287,
+                "median": 0.05,
+                "missing_n": 475,
+                "q10": -0.2,
+                "q90": 0.3499999999999999,
+                "valid_n": 177,
+                "variance": 0.04553495762711863
+              },
+              "macro_change_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.06681318093945243,
+                "median": 0.0653758365147246,
+                "missing_n": 475,
+                "q10": 0.04898638943206224,
+                "q90": 0.08480851397422505,
+                "valid_n": 177,
+                "variance": 0.0002576295280517044
+              },
+              "macro_native_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.004697986577181206,
+                "median": 0.01,
+                "missing_n": 56,
+                "q10": -0.07,
+                "q90": 0.08,
+                "valid_n": 596,
+                "variance": 0.0048185640967796485
+              }
+            },
+            "row_count": 652,
+            "start": "2021-11-05T00:00:00+00:00",
+            "window_index": 2
+          },
+          {
+            "end": "2026-11-05T00:00:00+00:00",
+            "feature_stats": {
+              "macro_change_acceleration@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.0007732864674868184,
+                "median": 0.0,
+                "missing_n": 84,
+                "q10": -0.0700000000000002,
+                "q90": 0.07,
+                "valid_n": 569,
+                "variance": 0.003224400975271662
+              },
+              "macro_change_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.008379888268156414,
+                "median": 0.0,
+                "missing_n": 474,
+                "q10": -0.25,
+                "q90": 0.25,
+                "valid_n": 179,
+                "variance": 0.03537882116627957
+              },
+              "macro_change_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.03811493231105093,
+                "median": 0.0388458491991099,
+                "missing_n": 474,
+                "q10": 0.02690340651934028,
+                "q90": 0.048989678026088584,
+                "valid_n": 179,
+                "variance": 9.188677725503284e-05
+              },
+              "macro_native_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0005695142378559471,
+                "median": 0.0,
+                "missing_n": 56,
+                "q10": -0.049999999999999885,
+                "q90": 0.05,
+                "valid_n": 597,
+                "variance": 0.0016255140355018922
+              }
+            },
+            "row_count": 653,
+            "start": "2024-05-07T00:00:00+00:00",
+            "window_index": 3
+          }
+        ]
+      },
+      "instrument": "DFII10",
+      "source_matrix_hash": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+    },
+    {
+      "dataset": "market_prices",
+      "features": {
+        "half_comparison": {
+          "candle_body_range_fraction@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.01242152598934502,
+            "first_half_valid_n": 1257,
+            "pooled_standardized_mean_difference": 0.04328127487094264,
+            "second_half_mean": 0.03557280652482887,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.966386581466539
+          },
+          "close_location_value@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.0045750709655453916,
+            "first_half_valid_n": 1257,
+            "pooled_standardized_mean_difference": 0.053846349740152843,
+            "second_half_mean": 0.036436246008479646,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.9504210922369507
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.00350002789700067,
+            "first_half_valid_n": 1238,
+            "pooled_standardized_mean_difference": 0.5530969257719931,
+            "second_half_mean": 0.004112630192101489,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.2804095209288842
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.017369071920285382,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": 0.018256146320618966,
+            "second_half_mean": 0.02189048007488749,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.7458550240592038
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.00011694947401750222,
+            "first_half_valid_n": 1256,
+            "pooled_standardized_mean_difference": 0.04663650136547103,
+            "second_half_mean": -6.139190156868922e-05,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.2213066447475518
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.003497466532999307,
+            "first_half_valid_n": 1238,
+            "pooled_standardized_mean_difference": 0.5498098009596111,
+            "second_half_mean": 0.004103579747004204,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.364736191465592
+          },
+          "price_directional_balance_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.014632174616006462,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": 0.2885360220879786,
+            "second_half_mean": 0.04335719968178201,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.110089288501722
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.20908910546955725,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": 0.19762817638682795,
+            "second_half_mean": 0.23876501307712197,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.8241048647669308
+          },
+          "realized_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.01581512295267462,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": 0.5883943965436897,
+            "second_half_mean": 0.019087677037997075,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.7441789493893216
+          }
+        },
+        "invalid_timestamp_n": 0,
+        "irregular_intervals": true,
+        "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+        "quarter_median_time_rank_spearman": {
+          "candle_body_range_fraction@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "close_location_value@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.6000000000000001,
+            "valid_quarter_count": 4
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.632455532033676,
+            "valid_quarter_count": 4
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.6000000000000001,
+            "valid_quarter_count": 4
+          },
+          "price_directional_balance_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.2581988897471611,
+            "valid_quarter_count": 4
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.6000000000000001,
+            "valid_quarter_count": 4
+          },
+          "realized_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.0,
+            "valid_quarter_count": 4
+          }
+        },
+        "row_count": 2514,
+        "unique_timestamp_n": 2514,
+        "windows": [
+          {
+            "end": "2019-05-09T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.018188643498767965,
+                "median": 0.04306438138199835,
+                "missing_n": 0,
+                "q10": -0.7174898102884296,
+                "q90": 0.7112451799295534,
+                "valid_n": 628,
+                "variance": 0.2783000584606261
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.008213450874923905,
+                "median": 0.01711695612387525,
+                "missing_n": 0,
+                "q10": -0.7820611446922368,
+                "q90": 0.7979695930957116,
+                "valid_n": 628,
+                "variance": 0.3478542001626862
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0037227878939100276,
+                "median": 0.0035376022391971,
+                "missing_n": 19,
+                "q10": 0.00280979814887234,
+                "q90": 0.0050198148098451025,
+                "valid_n": 609,
+                "variance": 6.973953617197915e-07
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.022117345525056478,
+                "median": -0.05387521736816535,
+                "missing_n": 20,
+                "q10": -0.30558530130078315,
+                "q90": 0.3644527626797448,
+                "valid_n": 608,
+                "variance": 0.058258355930401906
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.00013976905046988444,
+                "median": -0.0001026966085758,
+                "missing_n": 1,
+                "q10": -0.00107677208000524,
+                "q90": 0.0008703192900727194,
+                "valid_n": 627,
+                "variance": 1.7370667307393762e-06
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0037082926356695797,
+                "median": 0.0035562806363465,
+                "missing_n": 19,
+                "q10": 0.00293042557958886,
+                "q90": 0.004780842021044641,
+                "valid_n": 609,
+                "variance": 5.572280955740204e-07
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.002796052631578948,
+                "median": 0.0,
+                "missing_n": 20,
+                "q10": -0.2,
+                "q90": 0.2,
+                "valid_n": 608,
+                "variance": 0.029333190626896724
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.20923170331223762,
+                "median": 0.18165042051441785,
+                "missing_n": 20,
+                "q10": 0.03178191002650116,
+                "q90": 0.41491113520268047,
+                "valid_n": 608,
+                "variance": 0.023764481181300586
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.016521268395051414,
+                "median": 0.01621866489055045,
+                "missing_n": 20,
+                "q10": 0.013510945508315109,
+                "q90": 0.01985921218222569,
+                "valid_n": 608,
+                "variance": 7.180590963775893e-06
+              }
+            },
+            "row_count": 628,
+            "start": "2016-11-07T00:00:00+00:00",
+            "window_index": 0
+          },
+          {
+            "end": "2021-11-04T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.006663577188204147,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": -0.725564165796258,
+                "q90": 0.7592794745992744,
+                "valid_n": 629,
+                "variance": 0.3041008182433983
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0009424754439401324,
+                "median": 4.7684898281558166e-05,
+                "missing_n": 0,
+                "q10": -0.7948746038577393,
+                "q90": 0.8080494441255962,
+                "valid_n": 629,
+                "variance": 0.3707033497915238
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0032843508888642644,
+                "median": 0.002986924056455,
+                "missing_n": 0,
+                "q10": 0.00217321648728032,
+                "q90": 0.00428713909594708,
+                "valid_n": 629,
+                "variance": 1.3473679703173295e-06
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0555371829008384,
+                "median": 0.0645423966935284,
+                "missing_n": 0,
+                "q10": -0.31650751641985714,
+                "q90": 0.45223443406353175,
+                "valid_n": 629,
+                "variance": 0.07917896374234253
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -9.42024558368287e-05,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": -0.00083344016964456,
+                "q90": 0.0006985127300177004,
+                "valid_n": 629,
+                "variance": 8.208511286293867e-07
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0032933439630053545,
+                "median": 0.0030763191950554,
+                "missing_n": 0,
+                "q10": 0.00227309771697762,
+                "q90": 0.00417778970904704,
+                "valid_n": 629,
+                "variance": 1.397908732999692e-06
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.03147853736089029,
+                "median": -0.05,
+                "missing_n": 0,
+                "q10": -0.2999999999999999,
+                "q90": 0.2999999999999999,
+                "valid_n": 629,
+                "variance": 0.04638809707046874
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.20895126844515394,
+                "median": 0.1676084946151519,
+                "missing_n": 0,
+                "q10": 0.03355701619143549,
+                "q90": 0.4361718876048513,
+                "valid_n": 629,
+                "variance": 0.025725284167782452
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.015132553113302456,
+                "median": 0.0142092928757965,
+                "missing_n": 0,
+                "q10": 0.010208210645101,
+                "q90": 0.018593048706534422,
+                "valid_n": 629,
+                "variance": 3.6386164185251725e-05
+              }
+            },
+            "row_count": 629,
+            "start": "2019-05-10T00:00:00+00:00",
+            "window_index": 1
+          },
+          {
+            "end": "2024-05-07T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.03988455932223427,
+                "median": 0.044963195474873,
+                "missing_n": 0,
+                "q10": -0.698683082860435,
+                "q90": 0.7452449599860981,
+                "valid_n": 628,
+                "variance": 0.2814877073865354
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.03641865795916343,
+                "median": 0.0588358490283782,
+                "missing_n": 0,
+                "q10": -0.8114590353460752,
+                "q90": 0.8284156224013866,
+                "valid_n": 628,
+                "variance": 0.3592058935951317
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.004495362483876916,
+                "median": 0.00402857977682365,
+                "missing_n": 0,
+                "q10": 0.0031355216980367803,
+                "q90": 0.00621495237057907,
+                "valid_n": 628,
+                "variance": 1.6009556948733249e-06
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.013724470630382454,
+                "median": 0.005458580446392251,
+                "missing_n": 0,
+                "q10": -0.29424278439342233,
+                "q90": 0.247814227245113,
+                "valid_n": 628,
+                "variance": 0.04372696577929272
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -5.4889073156572226e-05,
+                "median": -9.47037590658946e-05,
+                "missing_n": 0,
+                "q10": -0.00113470827009512,
+                "q90": 0.0008968866004301122,
+                "valid_n": 628,
+                "variance": 1.041730177256151e-06
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0045020083095527064,
+                "median": 0.00406728761698855,
+                "missing_n": 0,
+                "q10": 0.0032573321498485398,
+                "q90": 0.0060289699980717905,
+                "valid_n": 628,
+                "variance": 1.6296422562421045e-06
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.03495222929936305,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": -0.25,
+                "q90": 0.2999999999999999,
+                "valid_n": 628,
+                "variance": 0.04696219867125833
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.24127648094998047,
+                "median": 0.22859332311691188,
+                "missing_n": 0,
+                "q10": 0.056337663309494614,
+                "q90": 0.42518442025634773,
+                "valid_n": 628,
+                "variance": 0.0197265208747995
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.020903513465661293,
+                "median": 0.0197999918147617,
+                "missing_n": 0,
+                "q10": 0.01419846562882195,
+                "q90": 0.028608701343586233,
+                "valid_n": 628,
+                "variance": 4.347928311284748e-05
+              }
+            },
+            "row_count": 628,
+            "start": "2021-11-05T00:00:00+00:00",
+            "window_index": 2
+          },
+          {
+            "end": "2026-11-05T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.03126790866032873,
+                "median": 0.0794672541153226,
+                "missing_n": 0,
+                "q10": -0.6984890957057387,
+                "q90": 0.7056688634030549,
+                "valid_n": 629,
+                "variance": 0.2813837360353699
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.036453806095873266,
+                "median": 0.1063891955067518,
+                "missing_n": 0,
+                "q10": -0.7741927544792282,
+                "q90": 0.7897862798727904,
+                "valid_n": 629,
+                "variance": 0.3237970383281817
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0037305063777374695,
+                "median": 0.0035584533736549,
+                "missing_n": 0,
+                "q10": 0.00271375617920194,
+                "q90": 0.00467101104708488,
+                "valid_n": 629,
+                "variance": 8.614640101427945e-07
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.05744880923690581,
+                "median": 0.0372200800076207,
+                "missing_n": 0,
+                "q10": -0.24855925272696128,
+                "q90": 0.3845073087809637,
+                "valid_n": 629,
+                "variance": 0.05874833012839924
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -6.788439162085055e-05,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": -0.00121622969173862,
+                "q90": 0.0008867282253852602,
+                "valid_n": 629,
+                "variance": 2.080842636175102e-06
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0037057846161926613,
+                "median": 0.0035933804937132,
+                "missing_n": 0,
+                "q10": 0.0026827942400995597,
+                "q90": 0.004742845631135981,
+                "valid_n": 629,
+                "variance": 8.579093178310681e-07
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.05174880763116057,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": -0.2,
+                "q90": 0.2999999999999999,
+                "valid_n": 629,
+                "variance": 0.03793483489109191
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.2362575379989739,
+                "median": 0.2233401002439076,
+                "missing_n": 0,
+                "q10": 0.05801176604900976,
+                "q90": 0.44181247305211996,
+                "valid_n": 629,
+                "variance": 0.021071532030853143
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.017274727472697985,
+                "median": 0.0158132655447663,
+                "missing_n": 0,
+                "q10": 0.01179302747738334,
+                "q90": 0.024159309245511743,
+                "valid_n": 629,
+                "variance": 2.847561527045697e-05
+              }
+            },
+            "row_count": 629,
+            "start": "2024-05-08T00:00:00+00:00",
+            "window_index": 3
+          }
+        ]
+      },
+      "instrument": "DX-Y.NYB",
+      "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+    },
+    {
+      "dataset": "market_prices",
+      "features": {
+        "half_comparison": {
+          "candle_body_range_fraction@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.028326567055132847,
+            "first_half_valid_n": 1291,
+            "pooled_standardized_mean_difference": 0.00744845629204103,
+            "second_half_mean": 0.03214068573184195,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.0615205834113335
+          },
+          "close_location_value@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.041392006212338774,
+            "first_half_valid_n": 1291,
+            "pooled_standardized_mean_difference": 0.047920850335834375,
+            "second_half_mean": 0.06914761657591947,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.0952562426396997
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.015299779517474254,
+            "first_half_valid_n": 1272,
+            "pooled_standardized_mean_difference": 0.5610466328544199,
+            "second_half_mean": 0.020926763555119913,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.9546578827608427
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.031054728035407125,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": -0.2396074226907131,
+            "second_half_mean": -0.022021011329058992,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.3210480122255475
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 2.3187812509141862e-06,
+            "first_half_valid_n": 1290,
+            "pooled_standardized_mean_difference": 0.06720709352219874,
+            "second_half_mean": 0.00014797789175777215,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 352.98363101515304
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.015126527896185602,
+            "first_half_valid_n": 1272,
+            "pooled_standardized_mean_difference": 0.5745690730784951,
+            "second_half_mean": 0.020940497062436208,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 2.0294792781091853
+          },
+          "price_directional_balance_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.03328088119590873,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": 0.18908080179472386,
+            "second_half_mean": 0.07017815646785436,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 0.9091205942703195
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.2324732131888252,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": 0.030343358466282354,
+            "second_half_mean": 0.23750547593056867,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.0625072857463935
+          },
+          "realized_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.06509250493388978,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": 0.5814639636734457,
+            "second_half_mean": 0.09247258043787147,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 2.182116267806255
+          }
+        },
+        "invalid_timestamp_n": 0,
+        "irregular_intervals": true,
+        "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+        "quarter_median_time_rank_spearman": {
+          "candle_body_range_fraction@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "close_location_value@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.0,
+            "valid_quarter_count": 4
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7745966692414834,
+            "valid_quarter_count": 4
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "price_directional_balance_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.4472135954999579,
+            "valid_quarter_count": 4
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "realized_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          }
+        },
+        "row_count": 2582,
+        "unique_timestamp_n": 2582,
+        "windows": [
+          {
+            "end": "2019-05-07T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.002240597193533971,
+                "median": -0.0054334091483522,
+                "missing_n": 0,
+                "q10": -0.6972252112057878,
+                "q90": 0.6892339902237077,
+                "valid_n": 645,
+                "variance": 0.25672275346036627
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.005506852238768277,
+                "median": 0.0101597141504285,
+                "missing_n": 0,
+                "q10": -0.7819329194393996,
+                "q90": 0.7893853699070237,
+                "valid_n": 645,
+                "variance": 0.3431851747878691
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.010861655717701488,
+                "median": 0.010373141403485352,
+                "missing_n": 19,
+                "q10": 0.00879539189571505,
+                "q90": 0.01327947259383715,
+                "valid_n": 626,
+                "variance": 4.183698828179128e-06
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.020172963885131942,
+                "median": -0.0231603439729277,
+                "missing_n": 20,
+                "q10": -0.22147896670384623,
+                "q90": 0.18753551870096705,
+                "valid_n": 625,
+                "variance": 0.025140864521210986
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0,
+                "median": 0.0,
+                "missing_n": 1,
+                "q10": 0.0,
+                "q90": 0.0,
+                "valid_n": 644,
+                "variance": 0.0
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.01075408470120011,
+                "median": 0.01044332879965665,
+                "missing_n": 19,
+                "q10": 0.0085631114710834,
+                "q90": 0.01305791214175805,
+                "valid_n": 626,
+                "variance": 3.6985925826611173e-06
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.00512,
+                "median": 0.0,
+                "missing_n": 20,
+                "q10": -0.2999999999999999,
+                "q90": 0.2,
+                "valid_n": 625,
+                "variance": 0.03827502564102563
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.22736650460915797,
+                "median": 0.2087974869799651,
+                "missing_n": 20,
+                "q10": 0.03764529885149078,
+                "q90": 0.4549490360267233,
+                "valid_n": 625,
+                "variance": 0.025926758139337265
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0463790481586501,
+                "median": 0.0454138519516166,
+                "missing_n": 20,
+                "q10": 0.036492227494958576,
+                "q90": 0.05893684146693838,
+                "valid_n": 625,
+                "variance": 8.299189399730604e-05
+              }
+            },
+            "row_count": 645,
+            "start": "2016-11-06T00:00:00+00:00",
+            "window_index": 0
+          },
+          {
+            "end": "2021-11-04T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.05884641371208347,
+                "median": 0.05117474074931685,
+                "missing_n": 0,
+                "q10": -0.6295069193251044,
+                "q90": 0.7257455962599948,
+                "valid_n": 646,
+                "variance": 0.2505858326398788
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.08821826581135433,
+                "median": 0.0885872605146488,
+                "missing_n": 0,
+                "q10": -0.645288831542624,
+                "q90": 0.7976009718571073,
+                "valid_n": 646,
+                "variance": 0.29338676982440365
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.019600500103631763,
+                "median": 0.016859868539834552,
+                "missing_n": 0,
+                "q10": 0.010437527598921699,
+                "q90": 0.031137053275333948,
+                "valid_n": 646,
+                "variance": 9.215563435244343e-05
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.08061712346936521,
+                "median": 0.046909510144377,
+                "missing_n": 0,
+                "q10": -0.1803905233826956,
+                "q90": 0.42473845450944053,
+                "valid_n": 646,
+                "variance": 0.053834132115999925
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 4.630383612506656e-06,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": 0.0,
+                "q90": 0.0,
+                "valid_n": 646,
+                "variance": 5.300658933223797e-08
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.01936360133281241,
+                "median": 0.0167797702657091,
+                "missing_n": 0,
+                "q10": 0.01014202043960545,
+                "q90": 0.030784109612701553,
+                "valid_n": 646,
+                "variance": 9.274681297142601e-05
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.07043343653250773,
+                "median": 0.1,
+                "missing_n": 0,
+                "q10": -0.2,
+                "q90": 0.2999999999999999,
+                "valid_n": 646,
+                "variance": 0.03873686610507115
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.23741391421404506,
+                "median": 0.20537065888649297,
+                "missing_n": 0,
+                "q10": 0.04706161492219505,
+                "q90": 0.4535756070556694,
+                "valid_n": 646,
+                "variance": 0.02736955013858522
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.08319762952293748,
+                "median": 0.070005010312686,
+                "missing_n": 0,
+                "q10": 0.0412606429131569,
+                "q90": 0.13744602853535254,
+                "valid_n": 646,
+                "variance": 0.0019881153607723264
+              }
+            },
+            "row_count": 646,
+            "start": "2019-05-08T00:00:00+00:00",
+            "window_index": 1
+          },
+          {
+            "end": "2024-05-07T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0026856660438842987,
+                "median": 0.0088028169014088,
+                "missing_n": 0,
+                "q10": -0.6993667761301834,
+                "q90": 0.7088294020761072,
+                "valid_n": 645,
+                "variance": 0.2608762054363352
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.030485851224847062,
+                "median": 0.0465052435073798,
+                "missing_n": 0,
+                "q10": -0.7885137098988014,
+                "q90": 0.8504908172407436,
+                "valid_n": 645,
+                "variance": 0.3615535631525297
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.016921148323457768,
+                "median": 0.0162739655013926,
+                "missing_n": 0,
+                "q10": 0.013618477473620421,
+                "q90": 0.021303443270459122,
+                "valid_n": 645,
+                "variance": 8.287515545119465e-06
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.01927356394023814,
+                "median": -0.0266584834844556,
+                "missing_n": 0,
+                "q10": -0.27111871209615124,
+                "q90": 0.2698267727908396,
+                "valid_n": 645,
+                "variance": 0.04582218031003851
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": 0.0,
+                "q90": 0.0,
+                "valid_n": 645,
+                "variance": 0.0
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.016770611069752344,
+                "median": 0.015994614875522,
+                "missing_n": 0,
+                "q10": 0.01358488186187814,
+                "q90": 0.02092724915211334,
+                "valid_n": 645,
+                "variance": 8.387566051536274e-06
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.008062015503875967,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": -0.2,
+                "q90": 0.2,
+                "valid_n": 645,
+                "variance": 0.03518335018537243
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.2424030270267646,
+                "median": 0.21936392597793,
+                "missing_n": 0,
+                "q10": 0.04074982199523171,
+                "q90": 0.4776973484857335,
+                "valid_n": 645,
+                "variance": 0.029434076447886762
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.07248986064322059,
+                "median": 0.0692889222618882,
+                "missing_n": 0,
+                "q10": 0.05500053333305996,
+                "q90": 0.09627121697493256,
+                "valid_n": 645,
+                "variance": 0.00028079590459256863
+              }
+            },
+            "row_count": 645,
+            "start": "2021-11-07T00:00:00+00:00",
+            "window_index": 2
+          },
+          {
+            "end": "2026-11-05T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.061550109414090684,
+                "median": 0.1085878900567942,
+                "missing_n": 0,
+                "q10": -0.6565856841159319,
+                "q90": 0.7678498641666527,
+                "valid_n": 646,
+                "variance": 0.2778725319808983
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.10774953399301192,
+                "median": 0.1308751670421005,
+                "missing_n": 0,
+                "q10": -0.7293242879866051,
+                "q90": 0.8777773530886546,
+                "valid_n": 646,
+                "variance": 0.337460787313238
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.024926178144008587,
+                "median": 0.02056704937717455,
+                "missing_n": 0,
+                "q10": 0.01374351434123305,
+                "q90": 0.04263519435836955,
+                "valid_n": 646,
+                "variance": 0.0002252046920131581
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.02476420570334607,
+                "median": -0.0157693865191307,
+                "missing_n": 0,
+                "q10": -0.3399913134586183,
+                "q90": 0.3419982477522566,
+                "valid_n": 646,
+                "variance": 0.06582164510776982
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0002957267155716469,
+                "median": 0.00013822898968425,
+                "missing_n": 0,
+                "q10": -0.00168405305455785,
+                "q90": 0.00270493599996825,
+                "valid_n": 646,
+                "variance": 1.868499982884862e-05
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.025103928123242848,
+                "median": 0.02127007332315355,
+                "missing_n": 0,
+                "q10": 0.0134992029484408,
+                "q90": 0.0430906991844029,
+                "valid_n": 646,
+                "variance": 0.00023055708042156215
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.13219814241486066,
+                "median": 0.1,
+                "missing_n": 0,
+                "q10": -0.1,
+                "q90": 0.4,
+                "valid_n": 646,
+                "variance": 0.029721362229102162
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.2326155061828188,
+                "median": 0.2048695171158649,
+                "missing_n": 0,
+                "q10": 0.04083664369568775,
+                "q90": 0.4545649847694782,
+                "valid_n": 646,
+                "variance": 0.02722575629589717
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.11242436722974423,
+                "median": 0.0980547375513964,
+                "missing_n": 0,
+                "q10": 0.0560656820147361,
+                "q90": 0.17206899815940518,
+                "valid_n": 646,
+                "variance": 0.004986026335582705
+              }
+            },
+            "row_count": 646,
+            "start": "2024-05-08T00:00:00+00:00",
+            "window_index": 3
+          }
+        ]
+      },
+      "instrument": "XAGUSD",
+      "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+    },
+    {
+      "dataset": "market_prices",
+      "features": {
+        "half_comparison": {
+          "candle_body_range_fraction@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.043014070213277515,
+            "first_half_valid_n": 1291,
+            "pooled_standardized_mean_difference": 0.02374684432159423,
+            "second_half_mean": 0.05535257773218488,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.0914608294628378
+          },
+          "close_location_value@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.04771001356880035,
+            "first_half_valid_n": 1291,
+            "pooled_standardized_mean_difference": 0.005467026525887145,
+            "second_half_mean": 0.05087927391414753,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.086903202937666
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.008167857248301179,
+            "first_half_valid_n": 1272,
+            "pooled_standardized_mean_difference": 0.5893687907279648,
+            "second_half_mean": 0.010560721691402108,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 2.238051906103847
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.0379540888237983,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": 0.31182052354522866,
+            "second_half_mean": 0.04047929176935297,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 0.9675716911954942
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 1.2848219881850003e-05,
+            "first_half_valid_n": 1290,
+            "pooled_standardized_mean_difference": 0.11699015169950457,
+            "second_half_mean": 0.0001516347313663027,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 30.28463104611293
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.00806326252527065,
+            "first_half_valid_n": 1272,
+            "pooled_standardized_mean_difference": 0.6290778862512652,
+            "second_half_mean": 0.010574654644684,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 2.2667278096947268
+          },
+          "price_directional_balance_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.08284815106215576,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": -0.08150973882513594,
+            "second_half_mean": 0.06661502711076685,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.013720763609784
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.23914074923508377,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": 0.006265327722630096,
+            "second_half_mean": 0.24025471342403,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 1.054253934176536
+          },
+          "realized_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.03455173259726326,
+            "first_half_valid_n": 1271,
+            "pooled_standardized_mean_difference": 0.7164026664647666,
+            "second_half_mean": 0.04743231757137714,
+            "second_half_valid_n": 1291,
+            "variance_ratio_second_over_first": 2.4090192026181865
+          }
+        },
+        "invalid_timestamp_n": 0,
+        "irregular_intervals": true,
+        "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+        "quarter_median_time_rank_spearman": {
+          "candle_body_range_fraction@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "close_location_value@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.19999999999999998,
+            "valid_quarter_count": 4
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7745966692414834,
+            "valid_quarter_count": 4
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "price_directional_balance_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": null,
+            "valid_quarter_count": 4
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "realized_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          }
+        },
+        "row_count": 2582,
+        "unique_timestamp_n": 2582,
+        "windows": [
+          {
+            "end": "2019-05-07T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.01861772905666192,
+                "median": 0.0405010946241616,
+                "missing_n": 0,
+                "q10": -0.677198775719886,
+                "q90": 0.6954865453816852,
+                "valid_n": 645,
+                "variance": 0.26152974459131834
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.012973508140994466,
+                "median": 0.00835240274598,
+                "missing_n": 0,
+                "q10": -0.7379310687723145,
+                "q90": 0.7812822800790531,
+                "valid_n": 645,
+                "variance": 0.32593131803218656
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.006431649707542463,
+                "median": 0.00630451245124605,
+                "missing_n": 19,
+                "q10": 0.0053666394035596,
+                "q90": 0.0075831333853151,
+                "valid_n": 626,
+                "variance": 1.161590042683322e-06
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.1250550886161151,
+                "median": -0.1298597947875262,
+                "missing_n": 20,
+                "q10": -0.3557799349269572,
+                "q90": 0.1195541056294786,
+                "valid_n": 625,
+                "variance": 0.031044842351703048
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0,
+                "median": 0.0,
+                "missing_n": 1,
+                "q10": 0.0,
+                "q90": 0.0,
+                "valid_n": 644,
+                "variance": 0.0
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.006358780911761444,
+                "median": 0.00622857795788165,
+                "missing_n": 19,
+                "q10": 0.00529666672708855,
+                "q90": 0.0074466862478112,
+                "valid_n": 626,
+                "variance": 9.873840848813517e-07
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.05375999999999999,
+                "median": 0.1,
+                "missing_n": 20,
+                "q10": -0.2,
+                "q90": 0.2999999999999999,
+                "valid_n": 625,
+                "variance": 0.03995779487179486
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.24398777475074881,
+                "median": 0.2090950997138321,
+                "missing_n": 20,
+                "q10": 0.04682430783311616,
+                "q90": 0.4902000347955593,
+                "valid_n": 625,
+                "variance": 0.028485558182911958
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.027377916508594502,
+                "median": 0.0267593692676829,
+                "missing_n": 20,
+                "q10": 0.0219676233717678,
+                "q90": 0.03371012625031738,
+                "valid_n": 625,
+                "variance": 1.949253621818218e-05
+              }
+            },
+            "row_count": 645,
+            "start": "2016-11-06T00:00:00+00:00",
+            "window_index": 0
+          },
+          {
+            "end": "2021-11-04T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.06737264613590453,
+                "median": 0.08791807131797011,
+                "missing_n": 0,
+                "q10": -0.6513434754332232,
+                "q90": 0.7391036833112112,
+                "valid_n": 646,
+                "variance": 0.2540119429520883
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.08239274731637744,
+                "median": 0.12053773288969616,
+                "missing_n": 0,
+                "q10": -0.6939358179986317,
+                "q90": 0.8344773828641019,
+                "valid_n": 646,
+                "variance": 0.3162891053071596
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.009850312233618451,
+                "median": 0.00939682775396395,
+                "missing_n": 0,
+                "q10": 0.00634751048441445,
+                "q90": 0.012414344936019651,
+                "valid_n": 646,
+                "variance": 1.3119926503213633e-05
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.046315454318923054,
+                "median": 0.049000075201586196,
+                "missing_n": 0,
+                "q10": -0.3458798111100658,
+                "q90": 0.4312377922166467,
+                "valid_n": 646,
+                "variance": 0.08214831742101737
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 2.5656661993167958e-05,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": 0.0,
+                "q90": 0.0,
+                "valid_n": 646,
+                "variance": 1.7940496366558074e-07
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.009714973810188241,
+                "median": 0.009258676161890099,
+                "missing_n": 0,
+                "q10": 0.00630724416508425,
+                "q90": 0.01241804570245565,
+                "valid_n": 646,
+                "variance": 1.2663532969301587e-05
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.11099071207430339,
+                "median": 0.1,
+                "missing_n": 0,
+                "q10": -0.1,
+                "q90": 0.4,
+                "valid_n": 646,
+                "variance": 0.037289869681042545
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.23445128956435526,
+                "median": 0.1990258480244624,
+                "missing_n": 0,
+                "q10": 0.027894784648763347,
+                "q90": 0.47784845182661906,
+                "valid_n": 646,
+                "variance": 0.0329848834933529
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.04149234413815796,
+                "median": 0.03882276401454695,
+                "missing_n": 0,
+                "q10": 0.0239618820002827,
+                "q90": 0.06057735788450705,
+                "valid_n": 646,
+                "variance": 0.0002552487748513449
+              }
+            },
+            "row_count": 646,
+            "start": "2019-05-08T00:00:00+00:00",
+            "window_index": 1
+          },
+          {
+            "end": "2024-05-07T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.025649396623677028,
+                "median": 0.029170206740293,
+                "missing_n": 0,
+                "q10": -0.6660920073210481,
+                "q90": 0.7218164466986029,
+                "valid_n": 645,
+                "variance": 0.26841749701068407
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.0072493254940092094,
+                "median": -0.0139258652467946,
+                "missing_n": 0,
+                "q10": -0.7904988519631154,
+                "q90": 0.8202621634093714,
+                "valid_n": 645,
+                "variance": 0.35124367099531656
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.008561592435992244,
+                "median": 0.008292516954319,
+                "missing_n": 0,
+                "q10": 0.006262323082614801,
+                "q90": 0.011293259185817505,
+                "valid_n": 645,
+                "variance": 3.813155314570662e-06
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.03159567195909748,
+                "median": 0.0279330990682383,
+                "missing_n": 0,
+                "q10": -0.2563904087765226,
+                "q90": 0.3301805564045801,
+                "valid_n": 645,
+                "variance": 0.05311708268452169
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": 0.0,
+                "q90": 0.0,
+                "valid_n": 645,
+                "variance": 0.0
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.008514621870477112,
+                "median": 0.0084267969929514,
+                "missing_n": 0,
+                "q10": 0.0062713184748252595,
+                "q90": 0.0112239915713569,
+                "valid_n": 645,
+                "variance": 3.7968039487905093e-06
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.03844961240310077,
+                "median": 0.1,
+                "missing_n": 0,
+                "q10": -0.2,
+                "q90": 0.2999999999999999,
+                "valid_n": 645,
+                "variance": 0.039575232317396104
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.24038126703145155,
+                "median": 0.2013881283844937,
+                "missing_n": 0,
+                "q10": 0.0333729306505093,
+                "q90": 0.5050086391046332,
+                "valid_n": 645,
+                "variance": 0.03147854841509492
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.037185413352566275,
+                "median": 0.0361820497965238,
+                "missing_n": 0,
+                "q10": 0.02463403722970656,
+                "q90": 0.05097737859039772,
+                "valid_n": 645,
+                "variance": 0.0001008232943937125
+              }
+            },
+            "row_count": 645,
+            "start": "2021-11-07T00:00:00+00:00",
+            "window_index": 2
+          },
+          {
+            "end": "2026-11-05T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.08500977868417803,
+                "median": 0.11996613709775325,
+                "missing_n": 0,
+                "q10": -0.6808985750073938,
+                "q90": 0.8087226770886358,
+                "valid_n": 646,
+                "variance": 0.2937846914609455
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.10891789097027926,
+                "median": 0.1346619251422325,
+                "missing_n": 0,
+                "q10": -0.7286742469341538,
+                "q90": 0.8800633862127705,
+                "valid_n": 646,
+                "variance": 0.34265139515506615
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.012556756319481617,
+                "median": 0.01083707715254385,
+                "missing_n": 0,
+                "q10": 0.007667819200311701,
+                "q90": 0.017869509508239997,
+                "valid_n": 646,
+                "variance": 3.365006801926268e-05
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.04934915984615605,
+                "median": 0.015585850604279649,
+                "missing_n": 0,
+                "q10": -0.24321592762071226,
+                "q90": 0.43782391465297477,
+                "valid_n": 646,
+                "variance": 0.07127649057711671
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0003030347340462798,
+                "median": 0.0001624705355554,
+                "missing_n": 0,
+                "q10": -0.0007966830592317,
+                "q90": 0.00169111309256075,
+                "valid_n": 646,
+                "variance": 5.401452957248555e-06
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.012631498513667657,
+                "median": 0.01099143801031325,
+                "missing_n": 0,
+                "q10": 0.00772423835754385,
+                "q90": 0.018090666297004447,
+                "valid_n": 646,
+                "variance": 3.183635105526528e-05
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.09473684210526315,
+                "median": 0.1,
+                "missing_n": 0,
+                "q10": -0.2,
+                "q90": 0.4,
+                "valid_n": 646,
+                "variance": 0.038762953896368836
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.24012835572002547,
+                "median": 0.2009113139716634,
+                "missing_n": 0,
+                "q10": 0.03578636794181625,
+                "q90": 0.5020107589387526,
+                "valid_n": 646,
+                "variance": 0.03345104925204662
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.05766335970935395,
+                "median": 0.05208752389732495,
+                "missing_n": 0,
+                "q10": 0.0341874715452988,
+                "q90": 0.0864635363126564,
+                "valid_n": 646,
+                "variance": 0.0006003068243769582
+              }
+            },
+            "row_count": 646,
+            "start": "2024-05-08T00:00:00+00:00",
+            "window_index": 3
+          }
+        ]
+      },
+      "instrument": "XAUUSD",
+      "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+    },
+    {
+      "dataset": "market_prices",
+      "features": {
+        "half_comparison": {
+          "candle_body_range_fraction@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.09064508767498043,
+            "first_half_valid_n": 1256,
+            "pooled_standardized_mean_difference": -0.06620929952028484,
+            "second_half_mean": 0.05371774284927548,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.0677363868252159
+          },
+          "close_location_value@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.1381498908851417,
+            "first_half_valid_n": 1256,
+            "pooled_standardized_mean_difference": -0.06899499730061424,
+            "second_half_mean": 0.09451646386046553,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.030191259638034
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.006799800993867053,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": 0.1859988058306844,
+            "second_half_mean": 0.007536505473720763,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.5020614458653051
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.2661616640733923,
+            "first_half_valid_n": 1236,
+            "pooled_standardized_mean_difference": -0.49246619017803317,
+            "second_half_mean": 0.1312092303604061,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.2355381262107294
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.00042101420153483823,
+            "first_half_valid_n": 1255,
+            "pooled_standardized_mean_difference": -0.030618267372441752,
+            "second_half_mean": 0.00025168042663308997,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.7555085500668934
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.00688886382185252,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": 0.19308218234096328,
+            "second_half_mean": 0.007683912233726187,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.5300341529712935
+          },
+          "price_directional_balance_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.13220064724919092,
+            "first_half_valid_n": 1236,
+            "pooled_standardized_mean_difference": -0.3354945515145175,
+            "second_half_mean": 0.061097852028639606,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 1.053347322687044
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.2602784200265867,
+            "first_half_valid_n": 1236,
+            "pooled_standardized_mean_difference": -0.11620453998020623,
+            "second_half_mean": 0.2408180352478158,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.9465765012997391
+          },
+          "realized_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.04091686193727827,
+            "first_half_valid_n": 1236,
+            "pooled_standardized_mean_difference": 0.0881139535162093,
+            "second_half_mean": 0.0434758828784446,
+            "second_half_valid_n": 1257,
+            "variance_ratio_second_over_first": 0.305214211087048
+          }
+        },
+        "invalid_timestamp_n": 0,
+        "irregular_intervals": true,
+        "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+        "quarter_median_time_rank_spearman": {
+          "candle_body_range_fraction@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.6000000000000001,
+            "valid_quarter_count": 4
+          },
+          "close_location_value@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.0,
+            "valid_quarter_count": 4
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.0,
+            "valid_quarter_count": 4
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          },
+          "price_directional_balance_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.316227766016838,
+            "valid_quarter_count": 4
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "realized_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.39999999999999997,
+            "valid_quarter_count": 4
+          }
+        },
+        "row_count": 2513,
+        "unique_timestamp_n": 2513,
+        "windows": [
+          {
+            "end": "2019-05-08T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.09076794328083937,
+                "median": 0.092027434391817,
+                "missing_n": 0,
+                "q10": -0.6271831481105019,
+                "q90": 0.8128311327591334,
+                "valid_n": 628,
+                "variance": 0.28730441342919305
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.1449610923558603,
+                "median": 0.19975684165016125,
+                "missing_n": 0,
+                "q10": -0.7497782821416592,
+                "q90": 0.9370493241174659,
+                "valid_n": 628,
+                "variance": 0.38004815060411595
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.005566668068809488,
+                "median": 0.0041449675575549,
+                "missing_n": 19,
+                "q10": 0.00303075066104324,
+                "q90": 0.01113461844834852,
+                "valid_n": 609,
+                "variance": 1.036038296513751e-05
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.1786011919410776,
+                "median": 0.15370937989174,
+                "missing_n": 20,
+                "q10": -0.1491687864975792,
+                "q90": 0.5137211620380369,
+                "valid_n": 608,
+                "variance": 0.0639202938053068
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0003384220994786887,
+                "median": 0.0005120205546052,
+                "missing_n": 1,
+                "q10": -0.00344152193481732,
+                "q90": 0.00400057948322112,
+                "valid_n": 627,
+                "variance": 1.1489515245519544e-05
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.005647870320723555,
+                "median": 0.0041131455118083,
+                "missing_n": 19,
+                "q10": 0.00295870656065324,
+                "q90": 0.01144381033650868,
+                "valid_n": 609,
+                "variance": 1.1471241395188585e-05
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.12302631578947368,
+                "median": 0.1,
+                "missing_n": 20,
+                "q10": -0.2,
+                "q90": 0.4,
+                "valid_n": 608,
+                "variance": 0.051297580854938005
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.2728507246321175,
+                "median": 0.24142801812940565,
+                "missing_n": 20,
+                "q10": 0.052907389728680795,
+                "q90": 0.5371081154443086,
+                "valid_n": 608,
+                "variance": 0.03113500281048703
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.030802135492045756,
+                "median": 0.02296682186608395,
+                "missing_n": 20,
+                "q10": 0.0160014443911345,
+                "q90": 0.06305701811651525,
+                "valid_n": 608,
+                "variance": 0.00034181110522537623
+              }
+            },
+            "row_count": 628,
+            "start": "2016-11-07T00:00:00+00:00",
+            "window_index": 0
+          },
+          {
+            "end": "2021-11-02T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.09052223206912148,
+                "median": 0.11860845597008984,
+                "missing_n": 0,
+                "q10": -0.70516267409963,
+                "q90": 0.7931267904740541,
+                "valid_n": 628,
+                "variance": 0.31492713146175577
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.13133868941442314,
+                "median": 0.21468922209449948,
+                "missing_n": 0,
+                "q10": -0.8368919017714822,
+                "q90": 0.9273331626230139,
+                "valid_n": 628,
+                "variance": 0.4084831160564006
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.007995625757179244,
+                "median": 0.0066664884408907995,
+                "missing_n": 0,
+                "q10": 0.00383613837995518,
+                "q90": 0.01172659718059053,
+                "valid_n": 628,
+                "variance": 2.8331632636135024e-05
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.35093358613779896,
+                "median": 0.35652601964663533,
+                "missing_n": 0,
+                "q10": 0.038947432751822504,
+                "q90": 0.6458918029220294,
+                "valid_n": 628,
+                "variance": 0.055698223891553766
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0005034747875049113,
+                "median": 0.0009391570226447499,
+                "missing_n": 0,
+                "q10": -0.00519471026274079,
+                "q90": 0.006298939649040432,
+                "valid_n": 628,
+                "variance": 5.821492365141675e-05
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.008092311341259432,
+                "median": 0.0067241403021988,
+                "missing_n": 0,
+                "q10": 0.00387870652105005,
+                "q90": 0.01193099549931109,
+                "valid_n": 628,
+                "variance": 2.9727944321509106e-05
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.1410828025477707,
+                "median": 0.2,
+                "missing_n": 0,
+                "q10": -0.1,
+                "q90": 0.4,
+                "valid_n": 628,
+                "variance": 0.036331840022755205
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.2481065072874741,
+                "median": 0.22393706407164235,
+                "missing_n": 0,
+                "q10": 0.04276096479497011,
+                "q90": 0.48194705432693874,
+                "valid_n": 628,
+                "variance": 0.02632597646122031
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.05070946333648427,
+                "median": 0.0380739191736503,
+                "missing_n": 0,
+                "q10": 0.02234873969649409,
+                "q90": 0.07955960841704293,
+                "valid_n": 628,
+                "variance": 0.0020310044617185825
+              }
+            },
+            "row_count": 628,
+            "start": "2019-05-09T00:00:00+00:00",
+            "window_index": 1
+          },
+          {
+            "end": "2024-05-03T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.04489326001399422,
+                "median": 0.0484272240809411,
+                "missing_n": 0,
+                "q10": -0.7596096245202891,
+                "q90": 0.8156652965739987,
+                "valid_n": 628,
+                "variance": 0.34122340156197495
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.08338183406003216,
+                "median": 0.1708127647268144,
+                "missing_n": 0,
+                "q10": -0.8808759045819815,
+                "q90": 0.9249630623261764,
+                "valid_n": 628,
+                "variance": 0.4477088283903519
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.008207643022477635,
+                "median": 0.0077826225199050005,
+                "missing_n": 0,
+                "q10": 0.0046546452283978195,
+                "q90": 0.01277211018905373,
+                "valid_n": 628,
+                "variance": 9.591859709890099e-06
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.08010627524746301,
+                "median": 0.07289998575062095,
+                "missing_n": 0,
+                "q10": -0.2903891750118478,
+                "q90": 0.4720042445357643,
+                "valid_n": 628,
+                "variance": 0.07756132794911383
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 6.202708321945884e-05,
+                "median": 0.00016103895031785,
+                "missing_n": 0,
+                "q10": -0.0057434298652026,
+                "q90": 0.005581211642341603,
+                "valid_n": 628,
+                "variance": 2.400801706169157e-05
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.008472345667727017,
+                "median": 0.00807090534334265,
+                "missing_n": 0,
+                "q10": 0.00481264010728417,
+                "q90": 0.013325389635789352,
+                "valid_n": 628,
+                "variance": 1.0158079931134521e-05
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0017515923566879003,
+                "median": 0.0,
+                "missing_n": 0,
+                "q10": -0.2999999999999999,
+                "q90": 0.2999999999999999,
+                "valid_n": 628,
+                "variance": 0.0459777882749723
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.24859488329249557,
+                "median": 0.23801069948932002,
+                "missing_n": 0,
+                "q10": 0.04838887735405766,
+                "q90": 0.4511467695692367,
+                "valid_n": 628,
+                "variance": 0.026405595128225007
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.04810919547673041,
+                "median": 0.0442334202003458,
+                "missing_n": 0,
+                "q10": 0.027745042433688902,
+                "q90": 0.07774326772464583,
+                "valid_n": 628,
+                "variance": 0.0003448648913853303
+              }
+            },
+            "row_count": 628,
+            "start": "2021-11-03T00:00:00+00:00",
+            "window_index": 2
+          },
+          {
+            "end": "2026-11-05T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.06252819630008094,
+                "median": 0.0680484396832789,
+                "missing_n": 0,
+                "q10": -0.6633168618548011,
+                "q90": 0.7907864967092737,
+                "valid_n": 629,
+                "variance": 0.3016765244960486
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.10563339154674878,
+                "median": 0.1364982889830941,
+                "missing_n": 0,
+                "q10": -0.753619464503152,
+                "q90": 0.8673936379693299,
+                "valid_n": 629,
+                "variance": 0.3645427208659214
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.006866434916297367,
+                "median": 0.0061067203283153,
+                "missing_n": 0,
+                "q10": 0.00454831241502546,
+                "q90": 0.009320046314161282,
+                "valid_n": 629,
+                "variance": 1.0553918030801252e-05
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.18223094071164345,
+                "median": 0.1801825045937331,
+                "missing_n": 0,
+                "q10": -0.16257096975374072,
+                "q90": 0.5698693843918593,
+                "valid_n": 629,
+                "variance": 0.08320919486785185
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0004410322543974149,
+                "median": 0.0007434779479002,
+                "missing_n": 0,
+                "q10": -0.00508523389185618,
+                "q90": 0.00563233343283666,
+                "valid_n": 629,
+                "variance": 2.8617086979180762e-05
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.006896732271003577,
+                "median": 0.0060030268091762,
+                "missing_n": 0,
+                "q10": 0.00450761957282188,
+                "q90": 0.009064472947699543,
+                "valid_n": 629,
+                "variance": 1.2168350302992308e-05
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.1203497615262321,
+                "median": 0.1,
+                "missing_n": 0,
+                "q10": -0.1,
+                "q90": 0.4,
+                "valid_n": 629,
+                "variance": 0.03920306218545259
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.23305355103150593,
+                "median": 0.2004420886092512,
+                "missing_n": 0,
+                "q10": 0.036319189120955844,
+                "q90": 0.46606231186620767,
+                "valid_n": 629,
+                "variance": 0.028078984150040943
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.038849936436912806,
+                "median": 0.0351138525868209,
+                "missing_n": 0,
+                "q10": 0.02388839504802524,
+                "q90": 0.05569775655078792,
+                "valid_n": 629,
+                "variance": 0.00040527465778037163
+              }
+            },
+            "row_count": 629,
+            "start": "2024-05-06T00:00:00+00:00",
+            "window_index": 3
+          }
+        ]
+      },
+      "instrument": "^GSPC",
+      "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+    },
+    {
+      "dataset": "market_prices",
+      "features": {
+        "half_comparison": {
+          "candle_body_range_fraction@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.1363362810028132,
+            "first_half_valid_n": 1257,
+            "pooled_standardized_mean_difference": -0.1144313408748412,
+            "second_half_mean": -0.19498147046147632,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 1.1179060362854691
+          },
+          "close_location_value@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.21287004929527786,
+            "first_half_valid_n": 1257,
+            "pooled_standardized_mean_difference": -0.15475684818460334,
+            "second_half_mean": -0.304224598375018,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 0.9922642055640162
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.0781575552290382,
+            "first_half_valid_n": 1238,
+            "pooled_standardized_mean_difference": -0.42421237488348373,
+            "second_half_mean": 0.06669483379932233,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 1.1352080627540069
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.2249299651421871,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": -0.09756186112720282,
+            "second_half_mean": 0.2014865858304695,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 1.2520781287448266
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.00700039911500216,
+            "first_half_valid_n": 1256,
+            "pooled_standardized_mean_difference": 0.11539995133700277,
+            "second_half_mean": 0.011614330441941316,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 1.0912487987292558
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.07602787384495595,
+            "first_half_valid_n": 1238,
+            "pooled_standardized_mean_difference": -0.3677057196951692,
+            "second_half_mean": 0.06619713375098198,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 1.1201164587727843
+          },
+          "price_directional_balance_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": -0.09708973322554565,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": -0.06634276556019926,
+            "second_half_mean": -0.10969793322734497,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 0.967309444992449
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.16377365545986028,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": 0.04722116424237472,
+            "second_half_mean": 0.16996772160804438,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 1.0843114531094478
+          },
+          "realized_volatility_20@1.0.0": {
+            "analysis_method": "chronological first/second half means, pooled standardized mean difference, and sample variance ratio",
+            "evidence_status": "DESCRIPTIVE_COMPARISON",
+            "first_half_mean": 0.3445201837793786,
+            "first_half_valid_n": 1237,
+            "pooled_standardized_mean_difference": -0.24787778663119764,
+            "second_half_mean": 0.3095874558941508,
+            "second_half_valid_n": 1258,
+            "variance_ratio_second_over_first": 0.8212986753667595
+          }
+        },
+        "invalid_timestamp_n": 0,
+        "irregular_intervals": true,
+        "limitation": "Equal-row windows characterize stored observation order; they do not establish stationarity or predictive stability.",
+        "quarter_median_time_rank_spearman": {
+          "candle_body_range_fraction@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "close_location_value@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "garman_klass_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.6000000000000001,
+            "valid_quarter_count": 4
+          },
+          "log_range_autocorrelation_1_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.0,
+            "valid_quarter_count": 4
+          },
+          "open_to_prior_close_log_change@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.7999999999999999,
+            "valid_quarter_count": 4
+          },
+          "parkinson_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.6000000000000001,
+            "valid_quarter_count": 4
+          },
+          "price_directional_balance_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": null,
+            "valid_quarter_count": 4
+          },
+          "price_path_efficiency_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": -0.19999999999999998,
+            "valid_quarter_count": 4
+          },
+          "realized_volatility_20@1.0.0": {
+            "interpretation": "descriptive rank trend across quarter medians; not inferential",
+            "spearman_rho": 0.0,
+            "valid_quarter_count": 4
+          }
+        },
+        "row_count": 2515,
+        "unique_timestamp_n": 2515,
+        "windows": [
+          {
+            "end": "2019-05-08T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.11203572956832712,
+                "median": -0.13571491308352224,
+                "missing_n": 0,
+                "q10": -0.7768078639345296,
+                "q90": 0.5509362176563357,
+                "valid_n": 628,
+                "variance": 0.24578997680887635
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.2043772867442251,
+                "median": -0.2987580309693767,
+                "missing_n": 0,
+                "q10": -0.9190189132156653,
+                "q90": 0.6841694025864999,
+                "valid_n": 628,
+                "variance": 0.34373408976518655
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0774532777577876,
+                "median": 0.0696290493589708,
+                "missing_n": 19,
+                "q10": 0.05174138854078462,
+                "q90": 0.10427883692749289,
+                "valid_n": 609,
+                "variance": 0.0009054585207383753
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.17083356446880552,
+                "median": 0.16475628551792554,
+                "missing_n": 20,
+                "q10": -0.08288915838842086,
+                "q90": 0.42690636835289747,
+                "valid_n": 608,
+                "variance": 0.040426277015855244
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.004851818963921031,
+                "median": 0.0024010165132301,
+                "missing_n": 1,
+                "q10": -0.02692305549198106,
+                "q90": 0.04514182895910277,
+                "valid_n": 627,
+                "variance": 0.0012177887437336192
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.07476162975257411,
+                "median": 0.0672741738784865,
+                "missing_n": 19,
+                "q10": 0.04987874852198132,
+                "q90": 0.10223042648567118,
+                "valid_n": 609,
+                "variance": 0.0008683246046325319
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.08618421052631578,
+                "median": -0.1,
+                "missing_n": 20,
+                "q10": -0.4,
+                "q90": 0.2,
+                "valid_n": 608,
+                "variance": 0.041423307031995135
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.15807862096893655,
+                "median": 0.12862284600375806,
+                "missing_n": 20,
+                "q10": 0.021090774476421322,
+                "q90": 0.34579293736525185,
+                "valid_n": 608,
+                "variance": 0.0159542881302547
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.33158483479326073,
+                "median": 0.2817523173709059,
+                "missing_n": 20,
+                "q10": 0.20299116541897289,
+                "q90": 0.49284156365230525,
+                "valid_n": 608,
+                "variance": 0.023792980002045647
+              }
+            },
+            "row_count": 628,
+            "start": "2016-11-07T00:00:00+00:00",
+            "window_index": 0
+          },
+          {
+            "end": "2021-11-03T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.16059819881021742,
+                "median": -0.2314055188579241,
+                "missing_n": 0,
+                "q10": -0.7769100467893102,
+                "q90": 0.5870199047095859,
+                "valid_n": 629,
+                "variance": 0.24946336611963732
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.22134930983909518,
+                "median": -0.3333324315147711,
+                "missing_n": 0,
+                "q10": -0.9194168401324695,
+                "q90": 0.6839479053226316,
+                "valid_n": 629,
+                "variance": 0.35630864015277486
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.07883943913999464,
+                "median": 0.0759489426089579,
+                "missing_n": 0,
+                "q10": 0.05698902916439634,
+                "q90": 0.09775047986058252,
+                "valid_n": 629,
+                "variance": 0.00046887467425181626
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.27722028566590096,
+                "median": 0.3370997030765702,
+                "missing_n": 0,
+                "q10": -0.09057846313551587,
+                "q90": 0.545816073233944,
+                "valid_n": 629,
+                "variance": 0.05618058997300772
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.009142147532693526,
+                "median": 0.0035970943027542,
+                "missing_n": 0,
+                "q10": -0.03378997212212839,
+                "q90": 0.06029624864821414,
+                "valid_n": 629,
+                "variance": 0.0018319780874940235
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.0772538558040347,
+                "median": 0.0733265918313101,
+                "missing_n": 0,
+                "q10": 0.0544919120838115,
+                "q90": 0.10058660392245852,
+                "valid_n": 629,
+                "variance": 0.0004838304766373698
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.10763116057233703,
+                "median": -0.1,
+                "missing_n": 0,
+                "q10": -0.2999999999999999,
+                "q90": 0.1,
+                "valid_n": 629,
+                "variance": 0.032011736352313344
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.1692785536641236,
+                "median": 0.1420374963029877,
+                "missing_n": 0,
+                "q10": 0.027864908129786523,
+                "q90": 0.3464908926281072,
+                "valid_n": 629,
+                "variance": 0.017000493670621418
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.3570236689678677,
+                "median": 0.3294231946773908,
+                "missing_n": 0,
+                "q10": 0.19957050238218663,
+                "q90": 0.5545247894078972,
+                "valid_n": 629,
+                "variance": 0.019643298363187817
+              }
+            },
+            "row_count": 629,
+            "start": "2019-05-09T00:00:00+00:00",
+            "window_index": 1
+          },
+          {
+            "end": "2024-05-07T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.22165981110020347,
+                "median": -0.3333323700257149,
+                "missing_n": 0,
+                "q10": -0.8449568094689938,
+                "q90": 0.562096557397645,
+                "valid_n": 629,
+                "variance": 0.2772531396356225
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.33239753215770546,
+                "median": -0.5567023688500244,
+                "missing_n": 0,
+                "q10": -0.9475490489417648,
+                "q90": 0.6250543303832141,
+                "valid_n": 629,
+                "variance": 0.3506259340904475
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.05944376554886902,
+                "median": 0.0551503379705056,
+                "missing_n": 0,
+                "q10": 0.03979907615375902,
+                "q90": 0.08898854019336512,
+                "valid_n": 629,
+                "variance": 0.0003722922250594861
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.14222076670464073,
+                "median": 0.1205412050250757,
+                "missing_n": 0,
+                "q10": -0.17640787533439084,
+                "q90": 0.4446122409019734,
+                "valid_n": 629,
+                "variance": 0.05972311141735495
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.01306102877201634,
+                "median": 0.007834471963476,
+                "missing_n": 0,
+                "q10": -0.0167558838199463,
+                "q90": 0.05019377245000006,
+                "valid_n": 629,
+                "variance": 0.0011882948515656534
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.05890571039397894,
+                "median": 0.0536896184650898,
+                "missing_n": 0,
+                "q10": 0.0397742063767119,
+                "q90": 0.09080023385377237,
+                "valid_n": 629,
+                "variance": 0.00034679263399905184
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.1241653418124006,
+                "median": -0.1,
+                "missing_n": 0,
+                "q10": -0.3499999999999999,
+                "q90": 0.1,
+                "valid_n": 629,
+                "variance": 0.030712877077152083
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.18424583803296676,
+                "median": 0.160522459928904,
+                "missing_n": 0,
+                "q10": 0.02522425287557952,
+                "q90": 0.37082313198653705,
+                "valid_n": 629,
+                "variance": 0.019685666309375585
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.2679688578132952,
+                "median": 0.2489129125450534,
+                "missing_n": 0,
+                "q10": 0.17116210890218556,
+                "q90": 0.38972675922188926,
+                "valid_n": 629,
+                "variance": 0.009965373899534571
+              }
+            },
+            "row_count": 629,
+            "start": "2021-11-04T00:00:00+00:00",
+            "window_index": 2
+          },
+          {
+            "end": "2026-11-05T00:00:00+00:00",
+            "feature_stats": {
+              "candle_body_range_fraction@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.16830312982274917,
+                "median": -0.2528733553226538,
+                "missing_n": 0,
+                "q10": -0.821987597866953,
+                "q90": 0.6264826201629463,
+                "valid_n": 629,
+                "variance": 0.2762910341101601
+              },
+              "close_location_value@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.27605166459233055,
+                "median": -0.4322570959556838,
+                "missing_n": 0,
+                "q10": -0.9256363726967701,
+                "q90": 0.6564453333875537,
+                "valid_n": 629,
+                "variance": 0.34256409294919254
+              },
+              "garman_klass_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.07394590204977564,
+                "median": 0.065095058407492,
+                "missing_n": 0,
+                "q10": 0.044407959454146585,
+                "q90": 0.10540053923843054,
+                "valid_n": 629,
+                "variance": 0.0010755909398621655
+              },
+              "log_range_autocorrelation_1_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.2607524049562983,
+                "median": 0.2710998849631708,
+                "missing_n": 0,
+                "q10": -0.015024978160269558,
+                "q90": 0.5520274576562768,
+                "valid_n": 629,
+                "variance": 0.06162887544819487
+              },
+              "open_to_prior_close_log_change@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.010167632111866292,
+                "median": 0.0056947977982344,
+                "missing_n": 0,
+                "q10": -0.027148022059658397,
+                "q90": 0.05229151212428279,
+                "valid_n": 629,
+                "variance": 0.002146690974581058
+              },
+              "parkinson_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.073488557107985,
+                "median": 0.0636845652770604,
+                "missing_n": 0,
+                "q10": 0.04374758183388824,
+                "q90": 0.1147001261252306,
+                "valid_n": 629,
+                "variance": 0.0010577744966165186
+              },
+              "price_directional_balance_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": -0.09523052464228933,
+                "median": -0.1,
+                "missing_n": 0,
+                "q10": -0.2999999999999999,
+                "q90": 0.2,
+                "valid_n": 629,
+                "variance": 0.03996925409860966
+              },
+              "price_path_efficiency_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.155689605183122,
+                "median": 0.1262799707130878,
+                "missing_n": 0,
+                "q10": 0.02077555242382946,
+                "q90": 0.33287118421249595,
+                "valid_n": 629,
+                "variance": 0.01572610531410646
+              },
+              "realized_volatility_20@1.0.0": {
+                "evidence_status": "SUFFICIENT_FOR_DESCRIPTION",
+                "mean": 0.35120605397500637,
+                "median": 0.3198759151804692,
+                "missing_n": 0,
+                "q10": 0.1987195151319931,
+                "q90": 0.5924140301733426,
+                "valid_n": 629,
+                "variance": 0.022446713849409296
+              }
+            },
+            "row_count": 629,
+            "start": "2024-05-08T00:00:00+00:00",
+            "window_index": 3
+          }
+        ]
+      },
+      "instrument": "^VIX",
+      "source_matrix_hash": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+    }
+  ],
+  "limitations": [
+    "Unequal calendar spacing can make equal-row windows cover different durations.",
+    "Temporal description does not establish long-run stationarity or predictive stability."
+  ],
+  "method": "Each instrument is sorted by observation_timestamp; windows contain equal row counts. No series are pooled.",
+  "minimum_window_n": 20,
+  "phase": 69,
+  "scope": "Historical descriptive only; no targets, models, warehouse reads, or cross-source joins.",
+  "skipped_diagnostics": [
+    {
+      "diagnostic": "conditional or multivariate redundancy",
+      "reason": "No prespecified conditioning design; pairwise analysis is the justified descriptive scope."
+    },
+    {
+      "diagnostic": "cross-source temporal comparison",
+      "reason": "Source availability clocks are unverified; cross-source PIT joins are unauthorized."
+    },
+    {
+      "diagnostic": "regime-dependent descriptive behavior",
+      "reason": "No preregistered regime labels or definitions exist in the stored matrices; regimes are not inferred after observing the feature series."
+    },
+    {
+      "diagnostic": "zero-denominator and constant source-window reconstruction",
+      "reason": "Stored matrices contain derived features, not the full source dependencies needed to distinguish zero denominators from invalid or missing source values."
+    },
+    {
+      "diagnostic": "warm-up versus source-missing attribution",
+      "reason": "A feature NaN is retained but the matrix does not encode a per-value reason code separating warm-up from source missingness."
+    },
+    {
+      "diagnostic": "numerical precision sensitivity",
+      "reason": "Original source precision and an independent source-level feature recomputation are unavailable in the stored feature matrix."
+    },
+    {
+      "diagnostic": "source dependency lineage re-derivation",
+      "reason": "Lineage hashes are checked for presence, but original dependency rows are not included for re-hashing."
+    },
+    {
+      "diagnostic": "parameter sensitivity of the registered lookbacks",
+      "reason": "The source dependency values required to recompute alternative windows are not in the feature matrices; changing registered formulas is outside this audit."
+    },
+    {
+      "diagnostic": "feature-level deterministic replay from source rows",
+      "reason": "The source dependency rows are not part of this immutable feature-matrix bundle; only diagnostic replay from the stored feature values is performed."
+    },
+    {
+      "diagnostic": "predictive or causal evaluation",
+      "reason": "Targets and predictive evaluation are outside the authorization and evidence scope."
+    }
+  ],
+  "source_manifest_sha256": "7f647a81d8dca87cae064f23c7527fe3a529764daaae22874c23622c166b0655",
+  "source_matrices": {
+    "cot_positioning": {
+      "path": "cot_positioning.csv",
+      "row_count": 522,
+      "sha256": "206956fac8e9a8f0df584338a8c9ac1e8aee10eb08ca26da1234dce78cfd775b"
+    },
+    "macro_indicators": {
+      "path": "macro_indicators.csv",
+      "row_count": 6380,
+      "sha256": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5"
+    },
+    "market_prices": {
+      "path": "market_prices.csv",
+      "row_count": 12706,
+      "sha256": "f50fe51100255c4b52559c10f394bf1cc2a7a4ab0a1fabab8ae8336f274ac911"
+    }
+  },
+  "source_snapshot_id": "783:783:"
+}

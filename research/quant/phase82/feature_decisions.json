@@ -1,0 +1,46 @@
+{
+  "phase": 82,
+  "iteration": 1,
+  "decisions": [
+    {
+      "candidate": "P82-MKT-H1 volatility_scaled_momentum_5_20",
+      "decision": "RETAIN_DESCRIPTIVE_CANDIDATE",
+      "reason": "formula/coverage/redundancy checks done at snapshot 787; predictive eligibility false"
+    },
+    {
+      "candidate": "P82-MKT-H2 range_expansion_log_5v20",
+      "decision": "RETAIN_DESCRIPTIVE_CANDIDATE",
+      "reason": "formula/coverage/redundancy checks done at snapshot 787; predictive eligibility false"
+    },
+    {
+      "candidate": "P82-MKT-H3 trend_volatility_interaction_20",
+      "decision": "DEFER_AS_REDUNDANT",
+      "reason": "candidate diagnostics report Pearson r=-0.946 with existing 20-row directional balance in the same cohort"
+    },
+    {
+      "candidate": "macro candidates",
+      "decision": "RETAIN_SEPARATELY_DESCRIPTIVE_ONLY",
+      "reason": "matrix source snapshot 783; do not combine with 787; release-time availability unverified"
+    },
+    {
+      "candidate": "COT candidates",
+      "decision": "RETAIN_SEPARATELY_DESCRIPTIVE_ONLY",
+      "reason": "publication/revision availability is unverified; no market join"
+    },
+    {
+      "candidate": "cross-asset silver/gold candidates",
+      "decision": "RETAIN_SEPARATELY_DESCRIPTIVE_ONLY",
+      "reason": "common date labels and exact alignment do not establish synchronized decision-time availability"
+    }
+  ],
+  "model_decisions": {
+    "all_horizons": [
+      1,
+      5,
+      20
+    ],
+    "empirical_winner": null,
+    "feature_family_contributions": null,
+    "reason": "No eligible model evaluation occurred."
+  }
+}

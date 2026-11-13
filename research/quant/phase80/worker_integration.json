@@ -1,0 +1,175 @@
+{
+  "phase": 80,
+  "worker": "C_FEATURE_MODEL_INTEGRATION",
+  "classification": "REPOSITORY_AND_WAREHOUSE_EVIDENCE_REVIEW",
+  "generated_at_utc": "2026-11-13T09:25:00Z",
+  "discovery": {
+    "database": "quant_warehouse",
+    "snapshot_id": "787:787:",
+    "transaction_read_only": true,
+    "method": "Queried pg_catalog.pg_class joined to pg_namespace for all non-system ordinary/partitioned tables, views, materialized views and foreign tables; enumerated information_schema.columns; ran exact COUNT(*) and date min/max aggregates per discovered relation. No source rows persisted and no writes issued.",
+    "application_schemas": [
+      "public"
+    ],
+    "research_relevant_relation_count": 5,
+    "relations": [
+      "public.market_prices",
+      "public.macro_indicators",
+      "public.cot_positioning",
+      "public.quant_daily_features",
+      "public.view_gold_eda_daily"
+    ],
+    "scope_limit": "Catalog discovery covers the connected quant_warehouse database only; no external sources, other database instances, or unattached systems were scanned."
+  },
+  "relations": [
+    {
+      "dataset_id": "public.market_prices",
+      "kind": "TABLE",
+      "rows": 12706,
+      "date_field": "trade_date",
+      "date_range": [
+        "2016-11-06",
+        "2026-11-05"
+      ],
+      "distinct_dates": 3106,
+      "instrument_count": 5,
+      "role": "Raw market OHLCV source",
+      "disposition": "ANALYZED",
+      "reason": "Phase 80 descriptive cohort hash-matches Phase 77 snapshot 787:787:.",
+      "predictive_model": "BLOCKED_WITH_REASON",
+      "blocking_reasons": [
+        "predictive/training/target permissions unverified",
+        "PIT/source publication and revision clock unknown",
+        "historical evaluation interval integrity FAIL"
+      ]
+    },
+    {
+      "dataset_id": "public.macro_indicators",
+      "kind": "TABLE",
+      "rows": 6380,
+      "date_field": "obs_date",
+      "temporal_range": "Not queried in this independent review; prior inventory identifies observations across Phase 75\u201377 history.",
+      "disposition": "BLOCKED_WITH_REASON",
+      "reason": "Macro/COT specialist workstream is separately inventorying/analyzing; operation gate permits descriptive use but does not authorize target construction or ML. Existing derived feature matrices are from snapshot 783:783:, and cannot be silently joined to market snapshot 787:787:.",
+      "predictive_model": "BLOCKED_WITH_REASON",
+      "blocking_reasons": [
+        "source publication/revision/vintage timing unknown",
+        "predictive permissions and target construction unverified",
+        "evaluation interval integrity FAIL"
+      ]
+    },
+    {
+      "dataset_id": "public.cot_positioning",
+      "kind": "TABLE",
+      "rows": 522,
+      "date_field": "report_date",
+      "date_range": [
+        "2016-11-08",
+        "2026-11-03"
+      ],
+      "distinct_dates": 522,
+      "disposition": "BLOCKED_WITH_REASON",
+      "reason": "Macro/COT specialist workstream is separately inventorying/analyzing; descriptive scope exists, but report_date is not publication/first-availability time. Existing derived feature matrices are snapshot 783:783:, not joined to 787:787:.",
+      "predictive_model": "BLOCKED_WITH_REASON",
+      "blocking_reasons": [
+        "publication/revision clock unknown",
+        "predictive permissions and target construction unverified",
+        "evaluation interval integrity FAIL"
+      ]
+    },
+    {
+      "dataset_id": "public.quant_daily_features",
+      "kind": "TABLE",
+      "rows": 2068,
+      "date_field": "trade_date",
+      "date_range": [
+        "2016-11-07",
+        "2026-11-05"
+      ],
+      "distinct_dates": 2068,
+      "role": "Derived daily feature table with source observation-date and carried-value metadata",
+      "disposition": "NOT_APPLICABLE",
+      "reason": "Derived relation depends on market, macro, and positioning sources and has partial lineage/PIT; Phase 78 marks it predictive-ineligible. Avoid double-counting it as a new independent dataset. Descriptive feature review can be scoped by its own snapshot and lineage."
+    },
+    {
+      "dataset_id": "public.view_gold_eda_daily",
+      "kind": "VIEW",
+      "rows": 2068,
+      "date_field": "trade_date",
+      "date_range": [
+        "2016-11-07",
+        "2026-11-05"
+      ],
+      "distinct_dates": 2068,
+      "role": "Projection/derived gold EDA view over quant_daily_features",
+      "disposition": "NOT_APPLICABLE",
+      "reason": "Duplicate derived view, no independent observations; inherits all underlying lineage, PIT, and rights restrictions."
+    }
+  ],
+  "cross_dataset_feasibility": [
+    {
+      "combination": "Market \u00d7 Market",
+      "descriptive": "FEASIBLE_WITH_SCOPE",
+      "reason": "Market instruments can be analyzed separately or aligned on native trade_date within a single verified market snapshot; descriptive co-movement does not imply forecasting. Phase 75/77 already evaluated market dependence.",
+      "predictive": "BLOCKED_WITH_REASON",
+      "reason_blocked": "Predictive rights, historical PIT, targets, and sealed evaluation gates fail/unknown."
+    },
+    {
+      "combination": "Market \u00d7 Macro",
+      "descriptive": "NOT_EXECUTED",
+      "reason_blocked": "Unknown macro release/revision availability and ML rights; target construction and untouched interval blocked.",
+      "predictive": "BLOCKED_WITH_REASON"
+    },
+    {
+      "combination": "Market \u00d7 COT",
+      "descriptive": "NOT_EXECUTED",
+      "reason_blocked": "Unknown release/revision timing and ML rights; target construction and untouched interval blocked.",
+      "predictive": "BLOCKED_WITH_REASON"
+    },
+    {
+      "combination": "Macro \u00d7 COT",
+      "descriptive": "NOT_EXECUTED",
+      "reason_blocked": "Unknown clocks, operation permissions, target construction, evaluation integrity.",
+      "predictive": "BLOCKED_WITH_REASON"
+    }
+  ],
+  "phase74_gates": {
+    "G1_feature_engineering": "PASS for earlier registered matrices only",
+    "G2_source_lineage": "PASS for earlier matrices only",
+    "G3_historical_pit": "UNKNOWN",
+    "G4_dataset_operation_authorized": "UNKNOWN for ML",
+    "G5_target_construction": "UNKNOWN; fail-closed, no targets permitted",
+    "G6_evaluation_interval_integrity": "FAIL",
+    "G7_model_execution": "UNKNOWN / BLOCKED"
+  },
+  "phase79_pipeline": {
+    "software_status": "ML_PIPELINE_VERIFIED",
+    "evidence": "research/quant/phase79/software_verification.json and independent_audit.json classify Phase 79 only as SYNTHETIC_SOFTWARE_TEST",
+    "empirical_model_run": "NOT_PERFORMED",
+    "reason": "No dataset passed operation-specific eligibility. Reuse runner only after Phase 74 gates pass."
+  },
+  "independent_review_of_phase80_market_analysis": {
+    "artifact": "research/quant/phase80/descriptive_results.json",
+    "snapshot": "787:787:",
+    "hash_match": "yes; matches Phase 77 raw cohort fingerprint",
+    "formula_verification": "all reported formula comparisons have max absolute error 0 and pass tolerance 1e-12",
+    "scope": "read-only real OHLC observations, descriptive-only, no target/model",
+    "finding": "20-row directional balance is weakly correlated with path efficiency in each of five series; exact estimates range -0.137 to 0.421 (n 2,493\u20132,562), supporting descriptive nonredundancy under the predeclared 0.90 threshold. Not evidence of predictive value.",
+    "limitation": "The current artifact reports point estimates and first/second chronological-half ACF, but does not report interval estimates for correlations; present uncertainty as descriptive/stability sensitivity only unless block bootstrap is added."
+  },
+  "evidence": {
+    "research/quant/phase78/dataset_eligibility.json": "82fa6c015bfca73c033b33ec188a0be55c41616a93671001b80d9a7fe8955d8f",
+    "research/quant/phase78/research_decisions.json": "5124a293e5b43c39451e66610213fb151de3503d2d71872906843cc1d176d8b2",
+    "research/quant/phase79/software_verification.json": "64591cd0af3094f7d1f12e7c21dc7f0c3d535a9519ae975420123072643f4603",
+    "research/quant/phase79/independent_audit.json": "cefff9b958204652828e3f05db04a0b1f9a13836bb374a665a4ebb60c960f286",
+    "research/methodology/phase74/operation_eligibility.json": "59811f0f7cd9b2f7e92f153d17870d677a37ad8a17df5005e17d11299bb6345d",
+    "research/quant/phase80/descriptive_results.json": "dffd0722fe4dadac88b259d35bc43859f49a37f122eb14042eeefcff2978cd50",
+    "research/quant/phase77/raw_cohort_manifest.json": "dd79556f3f8091ee331b3eaceeb56568812b8a138c9a31b9c02ed8d2e4fb9468"
+  },
+  "limitations": [
+    "This review did not independently verify external source/vendor terms.",
+    "The catalogue scan covered only the connected quant_warehouse database.",
+    "No empirical predictive targets or model results were produced.",
+    "Dataset-specific detailed macro/COT descriptive measurements are assigned to the separate Worker B inventory."
+  ]
+}

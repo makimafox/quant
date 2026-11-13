@@ -1,0 +1,946 @@
+{
+  "phase": 80,
+  "classification": "EMPIRICAL_DESCRIPTIVE",
+  "generated_at_utc": "2026-11-13T09:39:02.864212+00:00",
+  "snapshot": {
+    "snapshot_id": "787:787:",
+    "transaction_read_only": true,
+    "worker_snapshot_id": "787:787:",
+    "source_rows_persisted": false,
+    "macro_indicators_row_count": 6380,
+    "macro_indicators_ordered_input_sha256": "4e93ddb89fb862ef61cf218ab98c39b8ab744c879e94e2d24e066e5d5484a4f9",
+    "cot_positioning_row_count": 522,
+    "cot_positioning_ordered_input_sha256": "315751a3db54bb5f4e0dca31d661cdf6ed9e87bc34a15f4436d0b588edd6fad5",
+    "matches_worker_macro_cot_snapshot_and_hashes": true
+  },
+  "macro": {
+    "feature_formula_verification": {
+      "CPIAUCSL": {
+        "native_change_finite": 115,
+        "missing_mask_preserved": true,
+        "direct_formula": "adjacent-month percent change",
+        "10": {
+          "direction_finite_compared": 97,
+          "direction_max_abs_error": 0.0,
+          "direction_missing_mask_equal": true,
+          "volatility_finite_compared": 97,
+          "volatility_max_abs_error": 0.0,
+          "volatility_missing_mask_equal": true,
+          "pass_tolerance_1e_12": true
+        },
+        "20": {
+          "direction_finite_compared": 86,
+          "direction_max_abs_error": 0.0,
+          "direction_missing_mask_equal": true,
+          "volatility_finite_compared": 86,
+          "volatility_max_abs_error": 0.0,
+          "volatility_missing_mask_equal": true,
+          "pass_tolerance_1e_12": true
+        },
+        "40": {
+          "direction_finite_compared": 66,
+          "direction_max_abs_error": 0.0,
+          "direction_missing_mask_equal": true,
+          "volatility_finite_compared": 66,
+          "volatility_max_abs_error": 0.0,
+          "volatility_missing_mask_equal": true,
+          "pass_tolerance_1e_12": true
+        }
+      },
+      "DFF": {
+        "native_change_finite": 3652,
+        "missing_mask_preserved": true,
+        "direct_formula": "adjacent native observation difference",
+        "10": {
+          "direction_finite_compared": 3643,
+          "direction_max_abs_error": 0.0,
+          "direction_missing_mask_equal": true,
+          "volatility_finite_compared": 3643,
+          "volatility_max_abs_error": 0.0,
+          "volatility_missing_mask_equal": true,
+          "pass_tolerance_1e_12": true
+        },
+        "20": {
+          "direction_finite_compared": 3633,
+          "direction_max_abs_error": 0.0,
+          "direction_missing_mask_equal": true,
+          "volatility_finite_compared": 3633,
+          "volatility_max_abs_error": 0.0,
+          "volatility_missing_mask_equal": true,
+          "pass_tolerance_1e_12": true
+        },
+        "40": {
+          "direction_finite_compared": 3613,
+          "direction_max_abs_error": 0.0,
+          "direction_missing_mask_equal": true,
+          "volatility_finite_compared": 3613,
+          "volatility_max_abs_error": 0.0,
+          "volatility_missing_mask_equal": true,
+          "pass_tolerance_1e_12": true
+        }
+      },
+      "DFII10": {
+        "native_change_finite": 2388,
+        "missing_mask_preserved": true,
+        "direct_formula": "adjacent native observation difference",
+        "10": {
+          "direction_finite_compared": 1465,
+          "direction_max_abs_error": 0.0,
+          "direction_missing_mask_equal": true,
+          "volatility_finite_compared": 1465,
+          "volatility_max_abs_error": 0.0,
+          "volatility_missing_mask_equal": true,
+          "pass_tolerance_1e_12": true
+        },
+        "20": {
+          "direction_finite_compared": 719,
+          "direction_max_abs_error": 0.0,
+          "direction_missing_mask_equal": true,
+          "volatility_finite_compared": 719,
+          "volatility_max_abs_error": 0.0,
+          "volatility_missing_mask_equal": true,
+          "pass_tolerance_1e_12": true
+        },
+        "40": {
+          "direction_finite_compared": 126,
+          "direction_max_abs_error": 0.0,
+          "direction_missing_mask_equal": true,
+          "volatility_finite_compared": 126,
+          "volatility_max_abs_error": 0.0,
+          "volatility_missing_mask_equal": true,
+          "pass_tolerance_1e_12": true
+        }
+      }
+    },
+    "per_series": {
+      "CPIAUCSL": {
+        "rows": 118,
+        "native_change": {
+          "observed": 115,
+          "lag1_acf": {
+            "pearson_r": 0.5131006487020314,
+            "n": 113
+          },
+          "chronological_half_lag1": [
+            {
+              "pearson_r": 0.5980733839069925,
+              "n": 57
+            },
+            {
+              "pearson_r": 0.3604522181208655,
+              "n": 55
+            }
+          ]
+        },
+        "feature_parameters": {
+          "10": {
+            "direction_observed": 97,
+            "direction_coverage": 0.8220338983050848,
+            "direction_lag1": {
+              "pearson_r": 0.9188450312974322,
+              "n": 95
+            },
+            "volatility_observed": 97,
+            "volatility_coverage": 0.8220338983050848,
+            "volatility_lag1": {
+              "pearson_r": 0.9348887239069306,
+              "n": 95
+            },
+            "direction_vs_volatility": {
+              "pearson_r": -0.45408279135969304,
+              "n": 97
+            },
+            "direction_vs_native_change": {
+              "pearson_r": 0.3138337256094989,
+              "n": 97
+            }
+          },
+          "20": {
+            "direction_observed": 86,
+            "direction_coverage": 0.7288135593220338,
+            "direction_lag1": {
+              "pearson_r": 0.9624287064066316,
+              "n": 85
+            },
+            "volatility_observed": 86,
+            "volatility_coverage": 0.7288135593220338,
+            "volatility_lag1": {
+              "pearson_r": 0.9679970051824217,
+              "n": 85
+            },
+            "direction_vs_volatility": {
+              "pearson_r": -0.15481140536859492,
+              "n": 86
+            },
+            "direction_vs_native_change": {
+              "pearson_r": 0.224907895595858,
+              "n": 86
+            }
+          },
+          "40": {
+            "direction_observed": 66,
+            "direction_coverage": 0.559322033898305,
+            "direction_lag1": {
+              "pearson_r": 0.9810333188860727,
+              "n": 65
+            },
+            "volatility_observed": 66,
+            "volatility_coverage": 0.559322033898305,
+            "volatility_lag1": {
+              "pearson_r": 0.9746579932739508,
+              "n": 65
+            },
+            "direction_vs_volatility": {
+              "pearson_r": 0.15991118130765086,
+              "n": 66
+            },
+            "direction_vs_native_change": {
+              "pearson_r": -0.20890943610554988,
+              "n": 66
+            }
+          }
+        },
+        "window20_chronological_half_lag1": {
+          "direction_half_lag1": [
+            {
+              "pearson_r": 0.9201388784859424,
+              "n": 38
+            },
+            {
+              "pearson_r": 0.68844666263418,
+              "n": 46
+            }
+          ],
+          "volatility_half_lag1": [
+            {
+              "pearson_r": 0.9815408220021811,
+              "n": 38
+            },
+            {
+              "pearson_r": 0.9605576333052086,
+              "n": 46
+            }
+          ]
+        },
+        "uncertainty_sensitivity": {
+          "native_change_lag1": {
+            "2": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 2,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.07675623591565844,
+              "median": 0.2501400712196288,
+              "upper_97_5": 0.4056552526555131,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "4": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 4,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.19625092664050756,
+              "median": 0.3715571852788788,
+              "upper_97_5": 0.5502123587167337,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "8": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 8,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.25628038183066065,
+              "median": 0.43221564645333943,
+              "upper_97_5": 0.58723891138388,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            }
+          },
+          "directional_balance_20_lag1": {
+            "20": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 20,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.7583489102616693,
+              "median": 0.9275251250221905,
+              "upper_97_5": 0.9634305969146091,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "40": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 40,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.630109649122807,
+              "median": 0.9454441567065204,
+              "upper_97_5": 0.966591518967841,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "80": {
+              "status": "NOT_ESTIMATED",
+              "reason": "fewer than two blocks"
+            }
+          },
+          "volatility_20_lag1": {
+            "20": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 20,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.8468715784325118,
+              "median": 0.9330766109251445,
+              "upper_97_5": 0.977935740510939,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "40": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 40,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.8187440843410154,
+              "median": 0.9535203137174578,
+              "upper_97_5": 0.9782750098718446,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "80": {
+              "status": "NOT_ESTIMATED",
+              "reason": "fewer than two blocks"
+            }
+          },
+          "directional_balance_vs_volatility_20": {
+            "20": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 20,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.7174852409339749,
+              "median": -0.19620196334104495,
+              "upper_97_5": 0.417639587607314,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "40": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 40,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.7242221804100832,
+              "median": -0.16272966506014555,
+              "upper_97_5": 0.2073020059312003,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "80": {
+              "status": "NOT_ESTIMATED",
+              "reason": "insufficient aligned rows"
+            }
+          }
+        }
+      },
+      "DFF": {
+        "rows": 3653,
+        "native_change": {
+          "observed": 3652,
+          "lag1_acf": {
+            "pearson_r": -0.011201806143385633,
+            "n": 3651
+          },
+          "chronological_half_lag1": [
+            {
+              "pearson_r": -0.02749304456538144,
+              "n": 1824
+            },
+            {
+              "pearson_r": -0.0036408137316093995,
+              "n": 1826
+            }
+          ]
+        },
+        "feature_parameters": {
+          "10": {
+            "direction_observed": 3643,
+            "direction_coverage": 0.9972625239529154,
+            "direction_lag1": {
+              "pearson_r": 0.8841295126422541,
+              "n": 3642
+            },
+            "volatility_observed": 3643,
+            "volatility_coverage": 0.9972625239529154,
+            "volatility_lag1": {
+              "pearson_r": 0.8942235245247419,
+              "n": 3642
+            },
+            "direction_vs_volatility": {
+              "pearson_r": 0.07503764850764165,
+              "n": 3643
+            },
+            "direction_vs_native_change": {
+              "pearson_r": 0.13158250661628518,
+              "n": 3643
+            }
+          },
+          "20": {
+            "direction_observed": 3633,
+            "direction_coverage": 0.9945250479058309,
+            "direction_lag1": {
+              "pearson_r": 0.9449034269657671,
+              "n": 3632
+            },
+            "volatility_observed": 3633,
+            "volatility_coverage": 0.9945250479058309,
+            "volatility_lag1": {
+              "pearson_r": 0.9477835101689704,
+              "n": 3632
+            },
+            "direction_vs_volatility": {
+              "pearson_r": 0.021290696060343742,
+              "n": 3633
+            },
+            "direction_vs_native_change": {
+              "pearson_r": 0.08448141802941836,
+              "n": 3633
+            }
+          },
+          "40": {
+            "direction_observed": 3613,
+            "direction_coverage": 0.9890500958116617,
+            "direction_lag1": {
+              "pearson_r": 0.9753664880871491,
+              "n": 3612
+            },
+            "volatility_observed": 3613,
+            "volatility_coverage": 0.9890500958116617,
+            "volatility_lag1": {
+              "pearson_r": 0.969553665705267,
+              "n": 3612
+            },
+            "direction_vs_volatility": {
+              "pearson_r": -0.04979155261377654,
+              "n": 3613
+            },
+            "direction_vs_native_change": {
+              "pearson_r": 0.06356140177651594,
+              "n": 3613
+            }
+          }
+        },
+        "window20_chronological_half_lag1": {
+          "direction_half_lag1": [
+            {
+              "pearson_r": 0.949400430683954,
+              "n": 1805
+            },
+            {
+              "pearson_r": 0.9121274518423237,
+              "n": 1826
+            }
+          ],
+          "volatility_half_lag1": [
+            {
+              "pearson_r": 0.9626532023588491,
+              "n": 1805
+            },
+            {
+              "pearson_r": 0.9407930668910377,
+              "n": 1826
+            }
+          ]
+        },
+        "uncertainty_sensitivity": {
+          "native_change_lag1": {
+            "20": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 20,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.026826891020726003,
+              "median": -0.011178392776886037,
+              "upper_97_5": 0.0006773795693678599,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "40": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 40,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.02920393473351916,
+              "median": -0.011209508240017233,
+              "upper_97_5": 0.002220161779359058,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "80": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 80,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.032610908525434176,
+              "median": -0.011515822558201235,
+              "upper_97_5": 0.000809976853785156,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            }
+          },
+          "directional_balance_20_lag1": {
+            "20": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 20,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.8642700416116452,
+              "median": 0.8979583015863838,
+              "upper_97_5": 0.9224349577214866,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "40": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 40,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.8843133080402868,
+              "median": 0.9178842534469119,
+              "upper_97_5": 0.9433346891478565,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "80": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 80,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.8987615471344537,
+              "median": 0.9318862266243444,
+              "upper_97_5": 0.9526376444772364,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            }
+          },
+          "volatility_20_lag1": {
+            "20": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 20,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.8781742450844183,
+              "median": 0.9006512590893483,
+              "upper_97_5": 0.9185142172478322,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "40": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 40,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.9047996543414657,
+              "median": 0.9258005199841776,
+              "upper_97_5": 0.9412906118958759,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "80": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 80,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.9220629199307635,
+              "median": 0.9359222495815155,
+              "upper_97_5": 0.9481184607584382,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            }
+          },
+          "directional_balance_vs_volatility_20": {
+            "20": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 20,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.13542072299134864,
+              "median": 0.04752083943158251,
+              "upper_97_5": 0.21843641105014855,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "40": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 40,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.1767970603416431,
+              "median": 0.02418444155343744,
+              "upper_97_5": 0.2506526032906887,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "80": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 80,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.1687421529985591,
+              "median": 0.018071723811323468,
+              "upper_97_5": 0.282883457924535,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            }
+          }
+        }
+      },
+      "DFII10": {
+        "rows": 2609,
+        "native_change": {
+          "observed": 2388,
+          "lag1_acf": {
+            "pearson_r": 0.04811510576465186,
+            "n": 2277
+          },
+          "chronological_half_lag1": [
+            {
+              "pearson_r": 0.13143745172779914,
+              "n": 1140
+            },
+            {
+              "pearson_r": 0.0046867114214479725,
+              "n": 1136
+            }
+          ]
+        },
+        "feature_parameters": {
+          "10": {
+            "direction_observed": 1465,
+            "direction_coverage": 0.5615178229206592,
+            "direction_lag1": {
+              "pearson_r": 0.902986669557499,
+              "n": 1380
+            },
+            "volatility_observed": 1465,
+            "volatility_coverage": 0.5615178229206592,
+            "volatility_lag1": {
+              "pearson_r": 0.9695812181372989,
+              "n": 1380
+            },
+            "direction_vs_volatility": {
+              "pearson_r": 0.12656199034159024,
+              "n": 1465
+            },
+            "direction_vs_native_change": {
+              "pearson_r": 0.2140132672329992,
+              "n": 1465
+            }
+          },
+          "20": {
+            "direction_observed": 719,
+            "direction_coverage": 0.27558451513990034,
+            "direction_lag1": {
+              "pearson_r": 0.9447422513561088,
+              "n": 662
+            },
+            "volatility_observed": 719,
+            "volatility_coverage": 0.27558451513990034,
+            "volatility_lag1": {
+              "pearson_r": 0.9928281200225463,
+              "n": 662
+            },
+            "direction_vs_volatility": {
+              "pearson_r": 0.1066424522727003,
+              "n": 719
+            },
+            "direction_vs_native_change": {
+              "pearson_r": 0.16717003802912384,
+              "n": 719
+            }
+          },
+          "40": {
+            "direction_observed": 126,
+            "direction_coverage": 0.04829436565733998,
+            "direction_lag1": {
+              "pearson_r": 0.9636451986411091,
+              "n": 112
+            },
+            "volatility_observed": 126,
+            "volatility_coverage": 0.04829436565733998,
+            "volatility_lag1": {
+              "pearson_r": 0.9937747389421877,
+              "n": 112
+            },
+            "direction_vs_volatility": {
+              "pearson_r": 0.17391481539724515,
+              "n": 126
+            },
+            "direction_vs_native_change": {
+              "pearson_r": 0.24883177679737367,
+              "n": 126
+            }
+          }
+        },
+        "window20_chronological_half_lag1": {
+          "direction_half_lag1": [
+            {
+              "pearson_r": 0.9391627764136375,
+              "n": 332
+            },
+            {
+              "pearson_r": 0.9398041493599792,
+              "n": 330
+            }
+          ],
+          "volatility_half_lag1": [
+            {
+              "pearson_r": 0.9949541367428302,
+              "n": 332
+            },
+            {
+              "pearson_r": 0.9858346285043301,
+              "n": 330
+            }
+          ]
+        },
+        "uncertainty_sensitivity": {
+          "native_change_lag1": {
+            "20": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 20,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.019255245025160673,
+              "median": 0.04332198393026798,
+              "upper_97_5": 0.11710758963585396,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "40": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 40,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.016828734339673305,
+              "median": 0.04416952029803799,
+              "upper_97_5": 0.11255063411683268,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "80": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 80,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.02165869990117593,
+              "median": 0.045887785640401677,
+              "upper_97_5": 0.12367564562479688,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            }
+          },
+          "directional_balance_20_lag1": {
+            "20": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 20,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.9057913024096802,
+              "median": 0.9299538408360581,
+              "upper_97_5": 0.9458596521403771,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "40": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 40,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.9172165779031225,
+              "median": 0.9363640105248233,
+              "upper_97_5": 0.952653813037389,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "80": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 80,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.9178335264991319,
+              "median": 0.9413165761093176,
+              "upper_97_5": 0.9544669476492793,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            }
+          },
+          "volatility_20_lag1": {
+            "20": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 20,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.9485125884865939,
+              "median": 0.9779284681354794,
+              "upper_97_5": 0.9924038850684486,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "40": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 40,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.961025259910649,
+              "median": 0.9864290740725701,
+              "upper_97_5": 0.9941361228992682,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "80": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 80,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.9719551951867705,
+              "median": 0.9897460592918392,
+              "upper_97_5": 0.9945370643426261,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            }
+          },
+          "directional_balance_vs_volatility_20": {
+            "20": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 20,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.0767368578728667,
+              "median": 0.10010603510078947,
+              "upper_97_5": 0.331435057015727,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "40": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 40,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.06807145176403384,
+              "median": 0.10867842586634392,
+              "upper_97_5": 0.3414721620731391,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "80": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 80,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.058757201984622226,
+              "median": 0.11718697856472748,
+              "upper_97_5": 0.3468844161651951,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            }
+          }
+        }
+      }
+    }
+  },
+  "cot": {
+    "per_series": {
+      "GOLD": {
+        "formula_verification": {
+          "finite_values_compared": 522,
+          "max_absolute_error": 0.0,
+          "missing_mask_equal": true,
+          "pass_tolerance_1e_12": true
+        },
+        "feature_parameter_sensitivity": "NOT_APPLICABLE: same-report-row ratio; no lookback/window parameter",
+        "spread_share": {
+          "observed": 522,
+          "coverage": 1.0,
+          "lag1_acf": {
+            "pearson_r": 0.8144743976153516,
+            "n": 521
+          },
+          "chronological_half_lag1": [
+            {
+              "pearson_r": 0.8289080684849812,
+              "n": 260
+            },
+            {
+              "pearson_r": 0.7897436632947439,
+              "n": 260
+            }
+          ],
+          "lag1_uncertainty": {
+            "4": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 4,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.5468636490222267,
+              "median": 0.6086336013514289,
+              "upper_97_5": 0.664772454132518,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "8": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 8,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.6462366562730943,
+              "median": 0.7095521509835298,
+              "upper_97_5": 0.7606655576686546,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "16": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 16,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": 0.6997639452365526,
+              "median": 0.7601814513161695,
+              "upper_97_5": 0.8130986454195266,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            }
+          }
+        },
+        "native_net_position_change": {
+          "observed": 521,
+          "lag1_acf": {
+            "pearson_r": 0.16212328147963379,
+            "n": 520
+          }
+        },
+        "redundancy": {
+          "share_vs_native_net_position_change": {
+            "pearson_r": -0.03195531901358103,
+            "n": 521
+          },
+          "share_change_vs_net_position_change": {
+            "pearson_r": -0.14812032831915087,
+            "n": 521
+          },
+          "share_vs_net_change_block_sensitivity": {
+            "4": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 4,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.11656616890529362,
+              "median": -0.03149039219497077,
+              "upper_97_5": 0.03875892595401798,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "8": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 8,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.12361322622187473,
+              "median": -0.03131953315712833,
+              "upper_97_5": 0.049430192670153514,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            },
+            "16": {
+              "method": "circular_moving_block_percentile_sensitivity",
+              "block_length_native_rows": 16,
+              "replicates_requested": 300,
+              "valid_replicates": 300,
+              "lower_2_5": -0.1069897617859698,
+              "median": -0.0350630250032255,
+              "upper_97_5": 0.040535733957264786,
+              "interpretation": "Conditional sensitivity interval; not guaranteed coverage under nonstationarity."
+            }
+          }
+        }
+      }
+    }
+  },
+  "statistical_method": {
+    "replicates": 300,
+    "macro_native_change_blocks": "20/40/80 daily rows; 2/4/8 monthly rows for CPIAUCSL",
+    "macro_20_row_feature_blocks": "20/40/80 rows",
+    "cot_blocks": "4/8/16 weekly report rows",
+    "seed_rule": "Fixed deterministic seeds per series, metric, and block length.",
+    "limitation": "Circular moving-block percentile intervals are conditional sensitivity summaries and do not guarantee coverage under nonstationarity."
+  },
+  "limitations": [
+    "No pooling across source series or cadences.",
+    "No p-values or model performance estimates.",
+    "Observation/report dates do not establish publication or first availability.",
+    "COT ratio is a same-row composition; its parameter sensitivity is not applicable."
+  ]
+}

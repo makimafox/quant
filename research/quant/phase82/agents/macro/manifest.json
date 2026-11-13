@@ -1,0 +1,71 @@
+{
+  "phase": 82,
+  "agent": "B_MACRO_FEATURE_ENGINEER",
+  "generated_at_utc": "2026-11-13",
+  "status": "DESCRIPTIVE_CANDIDATES_BUILT; PREDICTIVE_USE_BLOCKED",
+  "warehouse_access": "NONE_IN_THIS_WORKSTREAM; used frozen existing feature matrix only",
+  "source_snapshot_id": "783:783:",
+  "source_matrix": "research/features/matrices/2026-11-13_snapshot_783/macro_indicators.csv",
+  "source_matrix_sha256": "0a5b6b3a2eed1b80eefe79ac0e7098c8a8ad99fc076d4fb3011d9f8588cc5cd5",
+  "candidate_builder": "research/quant/phase82/agents/macro/build_candidates.py",
+  "candidate_builder_sha256": "2434d07bda8ff0e36356dae08bb52efd77199b6d535b890e8c71d54aabc42a40",
+  "candidate_output": "research/quant/phase82/agents/macro/macro_candidate_features_snapshot_783.csv",
+  "candidate_output_sha256": "4818f22ec2e9c67d5e34e80939292353d109a8f70a0b218c547b402493728de6",
+  "output_rows": 6380,
+  "candidate_nonmissing_rows": {
+    "macro_change_shock_scale": 126,
+    "macro_change_magnitude_imbalance": 2988,
+    "macro_acceleration_prior_scale": 2983
+  },
+  "source_evidence": {
+    "authorization_registry": {
+      "path": "research/features/data_use_authorization.json",
+      "sha256": "25b445a9bdfc6057c6aeb0fa009bf0f0b5dc8f8a428aabf53c1459c46bc2b96e",
+      "scope": "feature engineering, descriptive statistics, reproducibility analysis; predictive/model use not granted"
+    },
+    "phase80_snapshot_manifest": {
+      "path": "research/quant/phase80/snapshot_manifest.json",
+      "sha256": "08633b5b72e45b9c342e86a05f1e9ab455b0e93f893fb79dfaffa9d8a79210df",
+      "macro_ordered_input_sha256": "4e93ddb89fb862ef61cf218ab98c39b8ab744c879e94e2d24e066e5d5484a4f9"
+    },
+    "phase80_macro_worker": {
+      "path": "research/quant/phase80/worker_macro_cot.json",
+      "sha256": "3d74292198b72b92b1faec6553ece819a4a6c98685c4b2ac928c2ef713bce461",
+      "macro_rows": 6380,
+      "macro_ordered_input_sha256": "4e93ddb89fb862ef61cf218ab98c39b8ab744c879e94e2d24e066e5d5484a4f9"
+    },
+    "phase78_eligibility": {
+      "path": "research/quant/phase78/dataset_eligibility.json",
+      "sha256": "82fa6c015bfca73c033b33ec188a0be55c41616a93671001b80d9a7fe8955d8f"
+    },
+    "phase73_pit_evidence": {
+      "path": "research/eligibility/phase73/pit_evidence.json",
+      "sha256": "a94588e094acb6edd9b1f9826447752d51b71c07c3b8d540682080c4222290c3",
+      "finding": "Macro observation date and ingestion time do not establish release, revision/vintage, or historical first-availability time."
+    }
+  },
+  "eligibility_decision": {
+    "predictive_target_or_model": "NOT PERMITTED BY CURRENT EVIDENCE",
+    "reason": "The authorization registry does not authorize predictive/model operations; target construction is unverified; historical release/first-availability and vintage clocks are absent; the Phase 78 gate records no eligible dataset and no verified untouched evaluation interval.",
+    "no_ml_action_taken": true
+  },
+  "formula_reproducibility": {
+    "command": ".venv/bin/python research/quant/phase82/agents/macro/build_candidates.py",
+    "result": "completed; input snapshot and availability classifications checked by builder",
+    "feature_formulas_and_observations": "hypotheses.json"
+  },
+  "prior_implementation_review": [
+    "src/quant/eda/features/macro_dynamics.py",
+    "src/quant/eda/features/macro_cot_features.py",
+    "research/quant/phase80/worker_macro_cot.json",
+    "research/quant/phase80/macro_cot_extended_analysis.json",
+    "research/eligibility/phase73/pit_evidence.json",
+    "research/quant/phase78/dataset_eligibility.json"
+  ],
+  "limitations": [
+    "The source is an engineered matrix, not the full frozen raw warehouse export; raw source values are not persisted with the matrix.",
+    "Snapshot 783 has no immutable raw export, and the matrix's features retain HISTORICAL_DESCRIPTIVE_ONLY status.",
+    "These candidates have no empirical gold-return associations, ablations, causal interpretation, or forecasting performance evidence.",
+    "No figure produced because this workstream generated feature candidates only; plotting a predictive relationship is ineligible."
+  ]
+}

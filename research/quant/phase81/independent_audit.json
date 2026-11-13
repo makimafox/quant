@@ -1,0 +1,93 @@
+{
+  "phase": 81,
+  "audited_at_utc": "2026-11-13T10:12:30Z",
+  "reviewer_role": "Independent scientific and artifact audit",
+  "verdict": "PASS_WITH_LIMITATIONS",
+  "audit_scope": [
+    "research/quant/phase81/manuscript.md",
+    "research/quant/phase81/evidence_synthesis.json",
+    "research/quant/phase81/claim_evidence_matrix.json",
+    "research/quant/phase81/figure_selection.json",
+    "reports/figures/phase81/figure_manifest.json",
+    "research/quant/phase81/reproducibility_appendix.md",
+    "research/quant/phase81/submission_checklist.json",
+    "research/quant/phase81/final_submission_manifest.json",
+    "Phase 75–80 source reports, manifests, results, eligibility, and software-verification artifacts"
+  ],
+  "checks": {
+    "snapshot_identity_and_boundaries": {
+      "status": "PASS",
+      "finding": "Phase 80/77 findings use snapshot 787:787: and Phase 75/76 matrix findings use snapshot 783:783:. The manuscript keeps their estimates separate. Phase 80 relation counts and recorded market fingerprint agree with the archived snapshot manifest."
+    },
+    "pair_specific_market_counts": {
+      "status": "PASS",
+      "finding": "Direct inspection confirms XAGUSD/XAUUSD Pearson r=0.7967428745, n=1,989, and ^GSPC/^VIX r=-0.7303868814, n=1,988. Manuscript and figure metadata state those pair-specific counts."
+    },
+    "market_macro_cot_numerics": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "Market feature correlations and window sensitivities, macro native-change and coverage figures, and COT descriptive values were checked against their archived Phase 80 source JSON. Point estimates and sensitivity intervals are described as source-specific descriptive results; no causal, predictive, significance, or guaranteed interval-coverage interpretation is made."
+    },
+    "claim_traceability_and_hashes": {
+      "status": "PASS",
+      "finding": "All 22 claim-matrix entries' source hashes resolve to current artifacts; all 20 evidence-synthesis claims and 22 listed source-artifact hashes resolve. COT summary claim E18 now points to worker_macro_cot.json for values it contains. COT association/interval claim E20 points to macro_cot_extended_analysis.json at cot.per_series.GOLD.redundancy and cot.per_series.GOLD.spread_share.lag1_uncertainty. The Phase 75 complementarity claim points to the Phase 69 source matrix at snapshot 783:783: and retains the Phase 75 synthesis as supporting evidence."
+    },
+    "evidence_classifications": {
+      "status": "PASS",
+      "finding": "All six curated figure families use one or more allowed Phase 81 evidence classifications in both the selection record and figure manifest."
+    },
+    "feature_definitions": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "The manuscript formulas for log returns, directional balance, path efficiency, realized volatility, native macro changes, and COT share agree with the Phase 80 definitions. Formula checks are correctly labeled software verification and do not imply construct or predictive validity."
+    },
+    "figure_provenance_and_exports": {
+      "status": "PASS",
+      "finding": "All 18 submission figure exports match their listed output hashes; their source hashes and source-artifact hashes resolve. Each selected family has PNG, SVG, and PDF. Source and copied PNG exports are recorded at 300 DPI. Captions distinguish Phase 76 snapshot 783:783: from Phase 77/80 snapshot 787:787: and state relevant limits."
+    },
+    "model_readiness": {
+      "status": "PASS",
+      "finding": "The Phase 79 model pipeline is described as synthetic software verification only. The manuscript states no authorized empirical target or model was run and identifies the Phase 78 blocked/no-eligible-dataset status. No synthetic performance is presented as market evidence."
+    },
+    "reproducibility_and_source_replay": {
+      "status": "PASS_WITH_LIMITATIONS",
+      "finding": "The appendix records snapshot IDs, feature definitions, procedures, commands, figure provenance, hashes, and environment identity gaps. It does not claim exact replay where frozen raw observations are unavailable."
+    },
+    "final_package_inventory": {
+      "status": "PASS_WITH_HASH_REFRESH_REQUIRED",
+      "finding": "All required Phase 81 deliverables and 18 figure exports are present in the final manifest; paths, byte counts, and hashes matched when audited. The manifest deliberately excludes its own self-hash. It currently records the pre-final-review hash of independent_audit.json and must be refreshed after this audit update. Its submission status also still says SUBMISSION_INCOMPLETE_PENDING_CORRECTIONS_AND_REAUDIT, so the package status must be updated to SUBMISSION_READY_WITH_LIMITATIONS after the final manifest refresh."
+    }
+  },
+  "findings": [
+    {
+      "id": "LIT-01",
+      "severity": "LIMITATION",
+      "artifact": "research/quant/phase81/manuscript.md",
+      "finding": "The related-work section explicitly reports that no external scholarly bibliography was independently verified. This is an acceptable internal-candidate limitation, but a venue-specific literature review remains necessary before external submission.",
+      "required_action": "Retain the gap statement for this internal candidate; complete a source-verified literature review before external submission."
+    },
+    {
+      "id": "RIGHTS-01",
+      "severity": "LIMITATION",
+      "artifact": "research/quant/phase81/submission_checklist.json",
+      "finding": "Source/provider external-sharing rights remain unverified. The manuscript and package correctly state that results are for internal review only.",
+      "required_action": "Keep distribution internal until source-specific sharing permission has been reviewed."
+    },
+    {
+      "id": "PKG-01",
+      "severity": "ADMINISTRATIVE",
+      "artifact": "research/quant/phase81/final_submission_manifest.json",
+      "finding": "The package manifest was complete and hash-consistent at audit time, but its audit hash/status are necessarily stale after this audit file is updated.",
+      "required_action": "Refresh independent_audit.json's hash and status in final_submission_manifest.json, update submission_status to SUBMISSION_READY_WITH_LIMITATIONS, and refresh the final manifest's hash/bytes in docs/CODEX_QUANT_PHASE81_SUBMISSION_FINALIZATION.md if that note records them."
+    }
+  ],
+  "external_sharing": {
+    "status": "UNVERIFIED",
+    "decision": "INTERNAL_SUBMISSION_CANDIDATE_ONLY",
+    "details": "Source/provider terms and rights to distribute provider-derived observations or results were not established by the reviewed records. This audit does not clear public distribution."
+  },
+  "acceptance_assessment": {
+    "scientific_submission": "PASS_WITH_LIMITATIONS",
+    "unresolved_material_scientific_defects": [],
+    "remaining_limitations": ["External source/provider sharing rights are unverified.", "External scholarly literature review remains incomplete."],
+    "package_administration": "Refresh final manifest hashes and status after incorporating this audit."
+  }
+}

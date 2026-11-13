@@ -1,0 +1,30 @@
+{
+  "version": "phase42-synthetic-cojump-dgp-v1",
+  "classification": "SYNTHETIC_SOFTWARE_VALIDATION",
+  "status": "PRE-EXECUTION CONTRACT — NOT EXECUTED",
+  "relationship_to_phase40": "New independently specified software-validation run; not a retry, retune, or replacement of the failed Phase 40 run.",
+  "interpretation": "Generated data only; never empirical or predictive evidence.",
+  "execution_count": 1,
+  "seed": 4012,
+  "session_count": 800,
+  "paired_bins_per_session": 80,
+  "minimum_coverage": 0.95,
+  "chronological_origins": {"train": 560, "test": 239},
+  "temporal_dgp": {
+    "latent_state": "J_t is independently drawn as an integer from 1 through 8 for each origin session t.",
+    "feature_origin_t": "Session t has J_t paired GC/VX jump bins; co-jump fraction is intended to be J_t/80.",
+    "target_session_t_plus_1": "Session t+1 contains J_t GC-only jumps of fixed magnitude 0.025, making next-session GC RV depend on the same origin state J_t. It also contains its own paired jumps, which add independent variation.",
+    "causal_link": "J_t -> paired-return co-jump feature_t and J_t -> GC-only target-session return jumps -> RV_(t+1). No outcome or score feeds the generator."
+  },
+  "pre_scoring_invariant": {
+    "measure": "Pearson correlation computed directly from generator-known J_t, reconstructed feature_t, and generated target RV_(t+1), before model fit/scoring.",
+    "required": "Both corr(J_t, RV_(t+1)) and corr(feature_t, RV_(t+1)) must be finite and >= 0.70; otherwise stop and preserve the exact failure, without retry.",
+    "purpose": "Checks that the planned temporal relation exists in the synthetic inputs; it is not a model-performance gate or empirical claim."
+  },
+  "failure_preservation": "Persist synthetic_paired_returns.csv and synthetic_session_dgp.csv before evaluating the invariant; if it fails, preserve exact_failure.json and do not retry.",
+  "feature": "Session co-jump fraction; 1.4826*MAD scales; both absolute returns strictly greater than 4x scale.",
+  "model": "Single-feature Ridge on log(max(next-session GC RV, 1e-12)); training-only sample SD ddof=1; unpenalized intercept; SSE + 1.0*slope^2; exponentiate.",
+  "baseline": "EWMA(0.94), initialized with first eligible training target and updated only with target history mature at each origin.",
+  "score": "Row-wise QLIKE on exact shared origin_session/target_session/contract keys.",
+  "prohibited": ["DB", "provider", "market data", "ledger", "test suite", "retuning", "repeat execution", "score-conditioned generator changes"]
+}
