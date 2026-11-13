@@ -1,5 +1,7 @@
 # quant
 
+Find your way around the repository with the [project navigation index](docs/PROJECT_INDEX.md).
+
 Python project managed with [uv](https://docs.astral.sh/uv/).
 
 ## Setup
