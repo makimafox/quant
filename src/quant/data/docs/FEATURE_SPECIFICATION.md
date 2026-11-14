@@ -10,6 +10,43 @@
 - feature ทุกตัวต้องใช้ข้อมูลไม่เกิน `t`
 - `forward_log_return` เป็น target ภายนอก feature file ไม่ใช่ feature
 
+## ขอบเขตและกติกาที่ทีมต้องใช้ร่วมกัน
+
+- แหล่งข้อมูลที่อนุมัติคือไฟล์ใน `src/quant/data/cleaned/` ทั้ง 4 ไฟล์เท่านั้น
+- `h=1`, `h=5`, `h=20` หมายถึงจำนวน native observations ไม่ใช่จำนวนวันปฏิทิน
+- สูตร rolling, lag และ diff ต้องใช้ข้อมูลย้อนหลังถึง `t` เท่านั้น
+- target ใช้สำหรับ screening และ validation ภายนอก feature file ห้ามนำมาเป็น input
+- ค่า missing จาก source macro/COT ห้ามเติมเป็นศูนย์โดยไม่มี policy ที่อนุมัติ
+- การเลือก feature สุดท้ายต้องทำด้วย chronological walk-forward validation ไม่ใช่
+  full-sample correlation เพียงอย่างเดียว
+
+## สถานะและเกณฑ์การคัดแยก
+
+| สถานะ | ความหมาย | การใช้งาน |
+|---|---|---|
+| `KEEP` | ผ่าน coverage, finite-value, non-constant และ low-signal gate | candidate สำหรับ validation |
+| `REVIEW_LOW_SIGNAL` | มีข้อมูลและสูตรถูกต้อง แต่ `abs(Spearman rho) < 0.02` | เก็บไว้เพื่อทดสอบ stability เพิ่ม |
+| `REVIEW_LOW_COVERAGE` | coverage ต่ำกว่า 80% | ตรวจ source และ missingness ก่อนใช้ |
+| `KEEP_AUDIT_ONLY` | เป็น metadata หรือ availability field | ใช้ตรวจ provenance/leakage ไม่ส่งเข้าโมเดลโดยอัตโนมัติ |
+| `DROP_HARD_INVALID` | constant, non-finite, non-numeric ที่ไม่ใช่ metadata หรือมี structural leakage | ไม่ใช้จนกว่าจะแก้ source/logic |
+
+`abs(Spearman rho) >= 0.05` ใน selected files เป็นเพียง descriptive screen
+ส่วน `abs(Spearman rho) >= 0.02` ใน model-ready เป็น quality gate ต่ำเพื่อรักษา
+candidate ไว้ให้มากที่สุด ไม่ใช่เกณฑ์พิสูจน์ predictive power
+
+## ฟิลด์ที่ต้องรายงานต่อทีมก่อน train
+
+สำหรับทุก feature ให้ตรวจจาก `timeframe_feature_quality_report.csv` และรายงาน:
+
+- `horizon` และชื่อ feature
+- `coverage`, `non_null`, `finite_rate` และ `nunique`
+- `spearman_rho`, `abs_spearman_rho` และ `n_target_pairs`
+- `status` และ `reason`
+- `structural_leakage_check`
+- source column และสูตรจากตารางด้านล่าง
+
+ค่าดังกล่าวเป็นหลักฐานประกอบการตัดสินใจ ไม่ใช่การรับรองว่า feature จะทำกำไร
+
 ## Source fields ที่ใช้ร่วมกัน
 
 | Field | สูตร/ที่มา | Source | สถานะ |
