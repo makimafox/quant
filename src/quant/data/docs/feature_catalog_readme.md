@@ -369,7 +369,7 @@ PYTHONPATH=src python src/quant/eda/screen_timeframe_features.py
 
 ## สถานะ
 
-รายการนี้เป็นเอกสารสำหรับ review ก่อนลงมือคำนวณจริง ยังไม่มีการคัดเลือกด้วย
-correlation, feature importance หรือผลการทดสอบโมเดล การเพิ่ม feature ลงใน
-pipeline ต้องระบุสูตร หน่วย เวลา availability และ missing-value policy ให้ครบก่อน
-ใช้งาน
+รายการนี้เป็น feature catalog และผล descriptive screening จาก cleaned data
+พร้อม scripts สำหรับสร้าง candidate, screen และ audit แล้ว แต่ยังไม่มีการ
+รับรอง feature importance, out-of-sample performance หรือความพร้อมใช้งานจริง
+สำหรับคู่มือเริ่มต้นและคำสั่งรัน ให้ดู [FEATURE_HANDOFF.md](FEATURE_HANDOFF.md)
