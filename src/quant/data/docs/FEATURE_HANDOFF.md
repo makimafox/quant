@@ -84,3 +84,6 @@ python src\quant\eda\audit_timeframe_features.py
 
 เอกสาร feature catalog และสูตรทั้งหมดอยู่ที่
 [feature_catalog_readme.md](feature_catalog_readme.md)
+
+ตารางสูตรราย feature แยกตาม timeframe อยู่ที่
+[FEATURE_SPECIFICATION.md](FEATURE_SPECIFICATION.md)
