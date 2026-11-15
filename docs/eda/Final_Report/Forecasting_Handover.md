@@ -1,6 +1,6 @@
 # Forecasting handover: TradingView XAUUSD daily close
 
-Classroom handout: [XAUUSD Volatility Baselines](../../output/pdf/XAUUSD_Volatility_Baselines_Classroom_Handout.pdf) (nine pages; includes the completed Phase 15.3 fair-cutoff comparison).
+Classroom handout: [XAUUSD Volatility Baselines](../output/pdf/XAUUSD_Volatility_Baselines_Classroom_Handout.pdf) (nine pages; includes the completed Phase 15.3 fair-cutoff comparison).
 
 ## Academic volatility baseline update — 2026-11-07
 
@@ -143,7 +143,7 @@ PYTHONPATH=src ./.venv/bin/python src/quant/eda/phase15_2_real_ridge.py \
 
 ### Current interpretation — Phase 16 synthesis complete
 
-Phase 15.3 is the latest saved empirical comparison and Phase 16 has synthesized its findings with the earlier EDA/model work. See [Phase 16 research synthesis](Phase16_Research_Synthesis.md), the editable [classroom deck](../../output/presentations/Phase16_Quant_Research_Synthesis.pptx), and [PDF handout](../../output/pdf/Phase16_Quant_Research_Synthesis.pdf). No new warehouse query, feature score, model fit, or holdout result was produced during Phase 16.
+Phase 15.3 is the latest saved empirical comparison and Phase 16 has synthesized its findings with the earlier EDA/model work. See [Phase 16 research synthesis](Phase16_Research_Synthesis.md), the editable [classroom deck](../output/presentations/Phase16_Quant_Research_Synthesis.pptx), and [PDF handout](../output/pdf/Phase16_Quant_Research_Synthesis.pdf). No new warehouse query, feature score, model fit, or holdout result was produced during Phase 16.
 
 Classification remains `UNVERIFIED_EXPLORATORY_REAL`; point-in-time availability, independent validation and trading readiness remain unverified/not established. Phase 15.3 found EWMA(0.94) had the lowest pooled QLIKE among the seven tested configurations at h=1/5/20; some adjusted paired intervals cross zero. Treat this as a negative result for these configurations and development sample, not as a deployable forecast or universal model ranking. The source-use basis is the user's stated academic research position, not an independent vendor authorization determination. Continue to preserve the stop on candidate search unless genuinely new evidence motivates a pre-specified hypothesis.
 

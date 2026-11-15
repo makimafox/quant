@@ -4,7 +4,7 @@
 
 ## Evidence base and rules
 
-Use this catalog with the [Complete EDA Compendium](../../output/pdf/Complete_EDA_Compendium.pdf), the [forecasting handover](Forecasting_Handover.md), the [final findings](EDA_Findings_and_Recommendations.md), [financial EDA knowledge](../../docs/01_EDA_AND_STATISTICS.md), [model and trading knowledge](../../docs/02_MODELS_AND_TRADING.md), and the active source/schema documents in `src/quant/data/docs/`.
+Use this catalog with the [Complete EDA Compendium](../output/pdf/Complete_EDA_Compendium.pdf), the [forecasting handover](Forecasting_Handover.md), the [final findings](EDA_Findings_and_Recommendations.md), [financial EDA knowledge](../../01_EDA_AND_STATISTICS.md), [model and trading knowledge](../../02_MODELS_AND_TRADING.md), and the active source/schema documents in `../../../src/quant/data/docs/`.
 
 The primary descriptive series is native `market_prices` XAUUSD `close` by `trade_date` (2,581 bars, 2,580 native-observation returns). The instrument's unit/quote basis and historical feed identity remain unverified. `quant_daily_features` is an exploratory alignment table: it drops 514 Sunday gold labels and must not define the gold sample or horizon. Macro and COT features must remain at their native observation frequencies; repeated values in a daily join are not new observations.
 

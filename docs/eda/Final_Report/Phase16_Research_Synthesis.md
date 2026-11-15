@@ -40,9 +40,9 @@ These scores cannot be placed in one ranking. Different units, targets, horizons
 
 ## Stylized facts: heavy tails and volatility clustering
 
-Heavy tails mean that extreme returns appear more often than a normal reference would suggest. In the earlier audited EDA sample, the return distribution had negative skew and excess kurtosis near 6; its Q–Q plot showed tail departures from the normal line. The figure and statistics describe that earlier sample, which extends beyond the Phase 15.3 window. They are not Phase 15.3 sample statistics. See the [compendium, p. 13](../../output/pdf/Complete_EDA_Compendium.pdf) and the saved [return distribution figure](../Time_Series/figures/03_return_distribution.png).
+Heavy tails mean that extreme returns appear more often than a normal reference would suggest. In the earlier audited EDA sample, the return distribution had negative skew and excess kurtosis near 6; its Q–Q plot showed tail departures from the normal line. The figure and statistics describe that earlier sample, which extends beyond the Phase 15.3 window. They are not Phase 15.3 sample statistics. See the [compendium, p. 13](../output/pdf/Complete_EDA_Compendium.pdf) and the saved [return distribution figure](../Time_Series/figures/03_return_distribution.png).
 
-Volatility clustering means that large absolute returns tend to occur near other large absolute returns, and quiet periods near quiet periods. It does not mean return direction is predictable. In the earlier EDA, squared-return autocorrelation and ARCH-LM diagnostics supported conditional variance dependence. The report cautions that changing variance, outliers and omitted mean dynamics can affect classical tests. These diagnostics do not establish a profitable forecast or select EWMA, GARCH, or any other model. See the [compendium, pp. 17–18](../../output/pdf/Complete_EDA_Compendium.pdf) and [rolling volatility figure](../Time_Series/figures/05_rolling_return_volatility.png).
+Volatility clustering means that large absolute returns tend to occur near other large absolute returns, and quiet periods near quiet periods. It does not mean return direction is predictable. In the earlier EDA, squared-return autocorrelation and ARCH-LM diagnostics supported conditional variance dependence. The report cautions that changing variance, outliers and omitted mean dynamics can affect classical tests. These diagnostics do not establish a profitable forecast or select EWMA, GARCH, or any other model. See the [compendium, pp. 17–18](../output/pdf/Complete_EDA_Compendium.pdf) and [rolling volatility figure](../Time_Series/figures/05_rolling_return_volatility.png).
 
 ## What the volatility models encode
 
@@ -104,6 +104,6 @@ The next project step is synthesis and explanation only. A negative result does 
 - Full fair-cutoff metrics, intervals, protocols, source fingerprints and model cards: [Phase 15.3 canonical run](../../reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff/) and [reproducibility copy](../../reports/figures/2026-11-07_10-26-13_xauusd_phase15_3_fair_cutoff_repro/).
 - Current methods: [EDA and statistics](../../docs/01_EDA_AND_STATISTICS.md) and [models and trading](../../docs/02_MODELS_AND_TRADING.md).
 - Earlier phase findings and target limits: `EDA_MISSION.md`, dated Phase 9–15.2 sections.
-- Conceptual heavy-tail and dependence evidence: [Complete EDA Compendium, pp. 13 and 17–18](../../output/pdf/Complete_EDA_Compendium.pdf).
+- Conceptual heavy-tail and dependence evidence: [Complete EDA Compendium, pp. 13 and 17–18](../output/pdf/Complete_EDA_Compendium.pdf).
 
 **Decision:** `RESEARCH_NEGATIVE_RESULT`. Classification stays `UNVERIFIED_EXPLORATORY_REAL`; independent validation and trading evidence remain absent.

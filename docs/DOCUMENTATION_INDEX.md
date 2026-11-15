@@ -1,11 +1,11 @@
 # Project navigation
 
-Use this index to find code, research, reports and phase documents. Existing files remain in their original locations so references continue to work.
+Use this index to find the project’s code, research, reports, and phase documents.
 
 ## Main areas
 
 - [Project setup and pipeline](../README.md)
-- [EDA overview](../EDA/README.md) and [final reports](../EDA/Final_Report/README.md)
+- [EDA overview](eda/README.md) and [final reports](eda/Final_Report/README.md)
 - [Research](../research/) — experiments, data, evaluations, governance and methodology
 - [Source code](../src/quant/) and [tests](../tests/)
 - [Figures and reports](../reports/)
@@ -14,7 +14,9 @@ Use this index to find code, research, reports and phase documents. Existing fil
 
 ## Phase documents
 
-Ordered by phase number; use your editor’s search to find a topic.
+Phase files remain in `docs/` so existing references keep working. Use the groups below to scan by work area, or search this page for a topic.
+
+### EDA foundations and early research (EDA–18)
 
 - [Eda Goal](CODEX_QUANT_EDA_GOAL.md)
 - [Eda Phase2 Goal](CODEX_QUANT_EDA_PHASE2_GOAL.md)
@@ -33,6 +35,9 @@ Ordered by phase number; use your editor’s search to find a topic.
 - [Phase16 Research Synthesis Goal](CODEX_QUANT_PHASE16_RESEARCH_SYNTHESIS_GOAL.md)
 - [Phase17 New Evidence Readiness Goal](CODEX_QUANT_PHASE17_NEW_EVIDENCE_READINESS_GOAL.md)
 - [Phase18 Intraday Cojump Feature Goal](CODEX_QUANT_PHASE18_INTRADAY_COJUMP_FEATURE_GOAL.md)
+
+### Model research and evaluation (19–36)
+
 - [Phase19 1 Warehouse Training Goal](CODEX_QUANT_PHASE19_1_WAREHOUSE_TRAINING_GOAL.md)
 - [Phase19 2 Feature Model Evolution Goal](CODEX_QUANT_PHASE19_2_FEATURE_MODEL_EVOLUTION_GOAL.md)
 - [Phase19 3 Plan](CODEX_QUANT_PHASE19_3_PLAN.md)
@@ -63,6 +68,9 @@ Ordered by phase number; use your editor’s search to find a topic.
 - [Phase35 Ml Research Infrastructure](CODEX_QUANT_PHASE35_ML_RESEARCH_INFRASTRUCTURE.md)
 - [Phase36 1 Integration Remediation Acceptance Replay](CODEX_QUANT_PHASE36_1_INTEGRATION_REMEDIATION_ACCEPTANCE_REPLAY.md)
 - [Phase36 Integration Acceptance Master Goal](CODEX_QUANT_PHASE36_INTEGRATION_ACCEPTANCE_MASTER_GOAL.md)
+
+### Data readiness and pipeline operations (37–65)
+
 - [Phase37 Data And Holdout Readiness Plan](CODEX_QUANT_PHASE37_DATA_AND_HOLDOUT_READINESS_PLAN.md)
 - [Phase39 Intraday Source Options](CODEX_QUANT_PHASE39_INTRADAY_SOURCE_OPTIONS.md)
 - [Phase40 Cojump Model Protocol Draft](CODEX_QUANT_PHASE40_COJUMP_MODEL_PROTOCOL_DRAFT.md)
@@ -90,6 +98,9 @@ Ordered by phase number; use your editor’s search to find a topic.
 - [Phase63 Autonomous Blocker Recovery](CODEX_QUANT_PHASE63_AUTONOMOUS_BLOCKER_RECOVERY.md)
 - [Phase64 Live Docker Recheck](CODEX_QUANT_PHASE64_LIVE_DOCKER_RECHECK.md)
 - [Phase65 Event Driven Research Resumption](CODEX_QUANT_PHASE65_EVENT_DRIVEN_RESEARCH_RESUMPTION.md)
+
+### Feature systems and predictive research (66–81)
+
 - [Phase66 Close Location Snapshot Feature](CODEX_QUANT_PHASE66_CLOSE_LOCATION_SNAPSHOT_FEATURE.md)
 - [Phase67 Reproducible Multi Dataset Feature System](CODEX_QUANT_PHASE67_REPRODUCIBLE_MULTI_DATASET_FEATURE_SYSTEM.md)
 - [Phase68 Parallel Feature Family Expansion](CODEX_QUANT_PHASE68_PARALLEL_FEATURE_FAMILY_EXPANSION.md)
@@ -105,6 +116,9 @@ Ordered by phase number; use your editor’s search to find a topic.
 - [Phase78 First Predictive Experiment](CODEX_QUANT_PHASE78_FIRST_PREDICTIVE_EXPERIMENT.md)
 - [Phase79 Ml Execution](CODEX_QUANT_PHASE79_ML_EXECUTION.md)
 - [Phase81 Submission Finalization](CODEX_QUANT_PHASE81_SUBMISSION_FINALIZATION.md)
+
+### Gold forecasting experiments (82–87)
+
 - [Phase82 Parallel Gold Research](CODEX_QUANT_PHASE82_PARALLEL_GOLD_RESEARCH.md)
 - [Phase83 Gold Forecasting Tournament](CODEX_QUANT_PHASE83_GOLD_FORECASTING_TOURNAMENT.md)
 - [Phase84 Exploratory Gold Forecasting](CODEX_QUANT_PHASE84_EXPLORATORY_GOLD_FORECASTING.md)

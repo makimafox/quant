@@ -85,7 +85,7 @@ No feature may acquire `VERIFIED_PIT` status by editing a flag. For unauthentica
 
 Implement typed, deterministic, bounded operators as appropriate:
 
-1. **Seed:** existing registry + vetted hypotheses from docs/EDA.
+1. **Seed:** existing registry + vetted hypotheses from docs/eda.
 2. **Mutate:** vary lag, window, normalization, robustification, threshold, smoothing or scale within an explicitly enumerated search space.
 3. **Compose:** safe interactions/ratios/differences of causally available parents; guard divide-by-zero and units/semantic incompatibilities.
 4. **Prune:** remove exact duplicates, unstable/missing features, high redundancy (using train folds only), invalid known-at dependencies, or excessive computational complexity.

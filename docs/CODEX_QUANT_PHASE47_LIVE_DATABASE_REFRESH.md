@@ -44,5 +44,5 @@ No feature was computed, no target was constructed, and no model was fit. The Ph
 ## Reproducibility
 
 - Exact warehouse query: [`phase47_live_database_refresh.sql`](../research/data/phase47_live_database_refresh.sql)
-- Phase 46 inventory: [Phase 46 report](../EDA/Final_Report/Phase46_Database_Opportunity_Screen.md)
+- Phase 46 inventory: [Phase 46 report](eda/Final_Report/Phase46_Database_Opportunity_Screen.md)
 - Phase 46 manifest: [`phase46_snapshot_manifest.json`](../research/data/phase46_snapshot_manifest.json)

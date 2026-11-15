@@ -34,7 +34,7 @@ On the synthetic test split, mean QLIKE was `−4.555377493433388` for Ridge and
 
 ## Artifacts
 
-- Research summary: [Phase 42 final report](../EDA/Final_Report/Phase42_Synthetic_CoJump_DGP_Validation.md)
+- Research summary: [Phase 42 final report](eda/Final_Report/Phase42_Synthetic_CoJump_DGP_Validation.md)
 - Evidence bundle: [`reports/figures/2026-11-12_17-45-00_phase42_cojump_synthetic_dgp_v1/`](../reports/figures/2026-11-12_17-45-00_phase42_cojump_synthetic_dgp_v1/)
 - Feature: [`src/quant/eda/features/intraday_cojump.py`](../src/quant/eda/features/intraday_cojump.py)
 - Model: [`src/quant/models/cojump_variance.py`](../src/quant/models/cojump_variance.py)
