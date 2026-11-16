@@ -47,6 +47,166 @@ candidate ไว้ให้มากที่สุด ไม่ใช่เก
 
 ค่าดังกล่าวเป็นหลักฐานประกอบการตัดสินใจ ไม่ใช่การรับรองว่า feature จะทำกำไร
 
+## Feature ใหม่รอบ Macro-specific
+
+รายการนี้เป็น **candidate ใหม่ที่เสนอเพิ่มจากรอบก่อน** ยังไม่ได้สร้างลงใน
+`h*_feature.csv` จนกว่าจะผ่าน source, PIT, quality และ walk-forward gates
+เครื่องหมาย `★ NEW` ใช้แยก feature รอบนี้ให้เห็นชัดเจน
+
+### `h=1` — Daily shock และ event reaction
+
+| Feature | สูตร | ความหมาย | สถานะข้อมูล |
+|---|---|---|---|
+| `★ NEW fed_rate_acceleration_1` | `ΔFED_t - ΔFED_{t-1}` | Fed กำลังเร่งหรือชะลอการเปลี่ยนแปลง | สร้างจาก `DFF` |
+| `★ NEW fed_rate_percentile_60` | `percentile(FED_t, window=60)` | ระดับ policy เทียบกับช่วงล่าสุด | สร้างจาก `DFF` |
+| `★ NEW days_since_rate_change` | `t - วันที่ FED เปลี่ยนครั้งล่าสุด` | อายุของ policy action | ต้องระบุ event rule |
+| `★ NEW policy_reversal_flag` | `1[sign(ΔFED_t) != sign(ΔFED_{t-1})]` | จุดกลับทิศของ policy | สร้างจาก `DFF` |
+| `★ NEW real_yield_zscore_20` | `(RY_t - mean_{20}) / std_{20}` | real yield สูง/ต่ำผิดปกติ | สร้างจาก `DFII10` |
+| `★ NEW real_yield_rolling_std_5` | `std(RY_{t-4},...,RY_t)` | ความผันผวนของ real yield | สร้างจาก `DFII10` |
+| `★ NEW real_yield_shock_1` | `abs(ΔRY_t) > Q_{rolling}` | เหตุการณ์ real-yield shock | สร้างจาก `DFII10` |
+| `★ NEW us10y_change_1` | `DGS10_t - DGS10_{t-1}` | nominal 10Y shock | ต้องเพิ่ม `DGS10` |
+| `★ NEW us10y_zscore_20` | `(DGS10_t - mean_{20}) / std_{20}` | nominal yield ผิดจาก regime ล่าสุด | ต้องเพิ่ม `DGS10` |
+| `★ NEW us10y_rolling_std_5` | `std(DGS10_{t-4},...,DGS10_t)` | ความผันผวนของ nominal 10Y | ต้องเพิ่ม `DGS10` |
+| `★ NEW policy_surprise_1` | `actual_rate_change - expected_rate_change` | Fed hawkish/dovish surprise | ต้องมี futures/OIS expectation |
+| `★ NEW policy_shock_abs_1` | `abs(policy_surprise_1)` | ขนาดของ policy surprise | ต้องมี futures/OIS expectation |
+| `★ NEW policy_shock_direction_1` | `sign(policy_surprise_1)` | ทิศทาง hawkish/dovish | ต้องมี futures/OIS expectation |
+| `★ NEW days_since_fomc` | `t - วันที่ FOMC ล่าสุด` | อายุของ policy event | ต้องมี FOMC dates |
+| `★ NEW cpi_release_flag_1` | `1` เมื่อมี CPI release ณ `t` | ปฏิกิริยารอบประกาศ CPI | ต้องมี release timestamp |
+| `★ NEW cpi_surprise_1` | `actual_CPI - expected_CPI` | CPI สูง/ต่ำกว่าที่ตลาดคาด | ต้องมี consensus และ vintage |
+
+### `h=5` — Multi-session transmission
+
+| Feature | สูตร | ความหมาย | สถานะข้อมูล |
+|---|---|---|---|
+| `★ NEW fed_rate_acceleration_5` | `ΔFED_t - ΔFED_{t-5}` | ความเร็วการเปลี่ยน policy ในรอบสั้น | สร้างจาก `DFF` |
+| `★ NEW us10y_change_5` | `DGS10_t - DGS10_{t-5}` | nominal yield trend | ต้องเพิ่ม `DGS10` |
+| `★ NEW us10y_return_5` | `DGS10_t / DGS10_{t-5} - 1` | การเปลี่ยนแปลงเชิงสัดส่วนของ yield | ต้องเพิ่ม `DGS10` |
+| `★ NEW real_yield_zscore_60` | `(RY_t - mean_{60}) / std_{60}` | real-yield regime ระยะกลาง | สร้างจาก `DFII10` |
+| `★ NEW us10y_rolling_std_20` | `std(DGS10_{t-19},...,DGS10_t)` | bond volatility ระยะกลาง | ต้องเพิ่ม `DGS10` |
+| `★ NEW yield_policy_ratio` | `DGS10_t / FED_t` | relative level ของ long yield ต่อ policy | ต้องเพิ่ม `DGS10` |
+| `★ NEW term_policy_spread` | `DGS10_t - FED_t` | long yield เทียบ policy rate | ต้องเพิ่ม `DGS10` |
+| `★ NEW term_policy_spread_change_5` | `spread_t - spread_{t-5}` | curve steepening/flattening | ต้องเพิ่ม `DGS10` |
+| `★ NEW policy_curve_inversion` | `1[DGS10_t < FED_t]` | policy rate สูงกว่า long yield | ต้องเพิ่ม `DGS10` |
+| `★ NEW breakeven_10y_change_5` | `Δ(DGS10 - DFII10)_{5}` | inflation expectation เปลี่ยน | ต้องมี `DGS10` |
+| `★ NEW cpi_mom` | `CPI_t / CPI_{t-1} - 1` | เงินเฟ้อรายเดือน | สร้างจาก monthly CPI |
+| `★ NEW cpi_yoy_change` | `CPI_YoY_t - CPI_YoY_{t-1}` | เงินเฟ้อเร่งหรือชะลอ | สร้างจาก monthly CPI |
+| `★ NEW real_yield_x_cpi` | `RY_t × CPI_YoY_t` | interaction ระหว่างต้นทุนจริงกับเงินเฟ้อ | ต้องสร้าง `CPI_YoY` |
+| `★ NEW post_fomc_drift_5` | `gold_return` หลัง FOMC 5 observations | การตอบสนองหลัง policy event | ต้องมี FOMC dates |
+
+### `h=20` — Structural macro regime
+
+| Feature | สูตร | ความหมาย | สถานะข้อมูล |
+|---|---|---|---|
+| `★ NEW fed_rate_percentile_60` | `percentile(FED_t, window=60)` | policy regime ระยะกลาง | สร้างจาก `DFF` |
+| `★ NEW fed_policy_regime` | `easing / neutral / tightening` จาก `ΔFED` | state ของนโยบาย Fed | ต้องกำหนด threshold |
+| `★ NEW real_policy_rate` | `FED_t - CPI_YoY_t` | ex-post real policy rate | ต้องสร้าง `CPI_YoY` |
+| `★ NEW real_policy_rate_change_20` | `Δ(FED - CPI_YoY)_{20}` | การเปลี่ยนต้นทุนจริงเชิง policy | ต้องสร้าง `CPI_YoY` |
+| `★ NEW us10y_level` | `DGS10_t` | ระดับ nominal 10Y | ต้องเพิ่ม `DGS10` |
+| `★ NEW us10y_change_20` | `DGS10_t - DGS10_{t-20}` | nominal yield trend | ต้องเพิ่ม `DGS10` |
+| `★ NEW real_yield_duration_20` | จำนวน observations ที่ `sign(ΔRY)` เดิม | persistence ของ real-yield trend | สร้างจาก `DFII10` |
+| `★ NEW real_yield_drawdown` | `RY_t / rolling_max(RY) - 1` | ระยะห่างจาก real-yield peak | สร้างจาก `DFII10` |
+| `★ NEW real_yield_regime` | `falling / neutral / rising` จาก `ΔRY` | state ของ real yield | ต้องกำหนด threshold |
+| `★ NEW breakeven_10y` | `DGS10_t - DFII10_t` | inflation expectation จากตลาดพันธบัตร | ต้องเพิ่ม `DGS10` |
+| `★ NEW breakeven_10y_change_20` | `Δ(DGS10 - DFII10)_{20}` | inflation expectation trend | ต้องเพิ่ม `DGS10` |
+| `★ NEW cpi_yoy` | `CPI_t / CPI_{t-12} - 1` | เงินเฟ้อรายปี | สร้างจาก monthly CPI |
+| `★ NEW cpi_mom_annualized` | `12 × ln(CPI_t / CPI_{t-1})` | เงินเฟ้อรายเดือนแบบ annualized | สร้างจาก monthly CPI |
+| `★ NEW cpi_3m_annualized` | `4 × ln(CPI_t / CPI_{t-3})` | เงินเฟ้อระยะสั้นแบบลด noise | สร้างจาก monthly CPI |
+| `★ NEW cpi_6m_annualized` | `2 × ln(CPI_t / CPI_{t-6})` | เงินเฟ้อระยะกลางแบบลด noise | สร้างจาก monthly CPI |
+| `★ NEW cpi_trend_slope_6` | slope ของ `CPI_YoY` ใน 6 เดือน | แนวโน้มเงินเฟ้อ | สร้างจาก monthly CPI |
+| `★ NEW cpi_acceleration` | `ΔCPI_YoY_t - ΔCPI_YoY_{t-1}` | จุดเร่ง/ชะลอของเงินเฟ้อ | สร้างจาก monthly CPI |
+| `★ NEW cpi_mom_acceleration` | `CPI_MoM_t - CPI_MoM_{t-1}` | การเร่ง/ชะลอของเงินเฟ้อรายเดือน | สร้างจาก monthly CPI |
+| `★ NEW cpi_high_regime` | `1[CPI_YoY > training_quantile]` | state เงินเฟ้อสูง | ต้อง fit ใน training fold |
+| `★ NEW cpi_direction` | `accelerating / stable / decelerating` | ทิศทางเงินเฟ้อ | ต้องกำหนด threshold |
+| `★ NEW inflation_regime` | `low / normal / high` จาก training quantile | state เงินเฟ้อ | ต้อง fit ใน training fold |
+| `★ NEW tightening_high_inflation` | `1[ΔFED>0 AND CPI_YoY high]` | tightening ขณะเงินเฟ้อสูง | ต้องสร้าง `CPI_YoY` |
+
+### Features ใหม่ที่ใช้ได้หลาย timeframe
+
+| Feature | สูตร | ความหมาย | สถานะข้อมูล |
+|---|---|---|---|
+| `★ NEW fed_cpi_gap` | `FED_t - CPI_YoY_t` | policy rate เทียบเงินเฟ้อ | ต้องสร้าง `CPI_YoY` |
+| `★ NEW fed_minus_cpi_change` | `ΔFED - ΔCPI_YoY` | policy ตอบสนองทันเงินเฟ้อหรือไม่ | ต้องสร้าง `CPI_YoY` |
+| `★ NEW real_policy_rate_zscore` | `zscore(FED - CPI_YoY)` | real policy rate ผิดจาก regime ล่าสุดหรือไม่ | ต้องสร้าง `CPI_YoY` |
+| `★ NEW real_policy_rate_regime` | `negative / neutral / positive` | state ของ ex-post real policy rate | ต้องสร้าง `CPI_YoY` |
+| `★ NEW fed_vs_bond_divergence` | `ΔFED - ΔDGS10` | Fed กับ bond market เคลื่อนสวนกัน | ต้องเพิ่ม `DGS10` |
+| `★ NEW nominal_real_yield_decomposition` | `ΔDGS10 - ΔDFII10` | ส่วนของ yield ที่มาจาก inflation expectation | ต้องเพิ่ม `DGS10` |
+| `★ NEW real_share_of_yield_move` | `ΔDFII10 / ΔDGS10` | สัดส่วน real-yield ใน yield shock | ต้องเพิ่ม `DGS10` |
+| `★ NEW yield_shock_x_gold_volatility` | `abs(ΔRY) × gold_volatility` | gold sensitivity ใน bond shock | ใช้ source ปัจจุบันได้ |
+| `★ NEW macro_regime_state` | คู่สถานะ Fed × CPI × real yield | จำแนก regime เศรษฐกิจ | ต้องสร้าง state variables |
+| `★ NEW cpi_observation_age_bucket` | bucket ของ `cpi_age_days` | แยก CPI ใหม่/เก่า | มี source metadata แล้ว |
+| `★ NEW policy_inaction_high_inflation` | `1[CPI สูง AND ΔFED=0]` | Fed ยังไม่ตอบสนองขณะเงินเฟ้อสูง | ต้องสร้าง `CPI_YoY` |
+
+Feature ที่มีคำว่า `DGS10`, `policy_surprise`, `cpi_surprise`, `FOMC` หรือ
+`breakeven` จะยังไม่ถูกสร้างลง CSV จนกว่าจะมี source และ release timing ที่ยืนยัน
+ส่วน feature ที่อาศัย `DFF`, `DFII10` และ `CPIAUCSL` สามารถนำไปทำ candidate
+เพิ่มได้ แต่ต้องรักษา observation date และ availability metadata ไว้เสมอ
+
+## Macro enrichment ที่สร้างแล้ว
+
+สคริปต์ `src/quant/data/pipeline/macro_enrichment.py` ดึงเฉพาะ FRED public CSV
+ที่ยังไม่มีใน raw inventory (`DGS10`, `DFEDTARU`, `DFEDTARL`) และทำความสะอาด
+ร่วมกับ `DFF`, `DFII10`, `CPIAUCSL` โดยไม่ interpolate หรือแก้ค่า source-null
+ไฟล์ raw ที่เพิ่มจะถูกเก็บแยกใน `src/quant/data/raw/macro_enrichment/` เพื่อไม่
+รบกวน strict inventory ของ baseline clean pipeline
+
+ผลลัพธ์:
+
+- `cleaned_macro_enrichment.csv`: native observations พร้อม `source_obs_date`,
+  `value_status` และ `availability_status`
+- `macro_specific_features.csv`: 2,528 gold sessions และ 50 columns
+- `macro_model_ready_conservative.csv`: 1,809 แถวที่ตัด warm-up แล้ว
+  และไม่มีค่า missing ใน feature columns
+- `h1_feature.csv`, `h5_feature.csv`, `h20_feature.csv`: รวม macro features
+  ที่ prefix `macro_` เข้าไปกับ feature เดิมแล้ว พร้อม source-date และ
+  availability metadata ของ macro source
+- `h1_feature_model_ready.csv`, `h5_feature_model_ready.csv`,
+  `h20_feature_model_ready.csv`: complete-case exports สำหรับ train โดย
+  ตัดเฉพาะ rows ที่มีค่าใน training columns ไม่ครบ
+- `macro_model_ready_train.csv` และ `h1_feature_train.csv`,
+  `h5_feature_train.csv`, `h20_feature_train.csv`: train matrices ที่ตัด
+  status/provenance columns ออกจาก input แล้ว เหลือเฉพาะ key และ feature values
+- ไฟล์ `h*_feature_train.csv` ถูกคัดด้วย EDA gate: coverage อย่างน้อย 80%,
+  numeric/finite/non-constant และ `abs(Spearman rho) >= 0.02` กับ target
+  ของ horizon นั้น ๆ; feature ที่ไม่ผ่านถูกตัดออกจาก train matrix
+- ก่อนประเมินผลจริง ให้ใช้ `prepare_modeling_data.py` สร้าง
+  `h1/h5/h20_modeling_manifest.json` และ `h*_feature_fold_safe_train.csv`
+  ซึ่งคัด correlation ภายใน training fold เท่านั้น พร้อม purge และ embargo
+  ไม่ควรใช้ full-sample `h*_feature_train.csv` เป็นผล OOS สุดท้าย
+- `macro_modeling_handoff.json`: manifest สำหรับทีม modeling ระบุ feature,
+  warm-up rows, blockers และสถานะ readiness
+- ใน feature CSV มี metadata `row_status`, `warmup_features`,
+  `warmup_feature_count` และ `source_missing_feature_count` เพื่อแยก
+  warm-up จาก missing source อย่างชัดเจน
+- ฟีเจอร์ที่สร้าง ได้แก่ `yield_curve_breakeven_10y`, `term_policy_spread`,
+  `fed_target_mid`, `fed_target_width`, `fed_target_gap`, `cpi_yoy`,
+  `cpi_mom`, `real_policy_rate_ex_post`, rolling real-yield z-score และ
+  horizon changes สำหรับ `h=1`, `h=5`, `h=20`
+
+การ align ใช้ lag 1 วันสำหรับ daily series และ lag 2 เดือนสำหรับ CPI จึงมีสถานะ
+`PIT_CONSERVATIVE` และพร้อมใช้เป็น training candidate แบบ conservative เท่านั้น
+ยังไม่ใช่ `PIT_VERIFIED` เพราะ FRED public observation CSV ไม่มี intraday
+publication timestamp และ first-release vintage หลักฐานสำหรับทุก observation
+ฟีเจอร์ `policy_surprise`, `cpi_surprise` และ event-time features จึงยังถูก block
+จนกว่าจะมี expectation และ release-clock source ที่ตรวจสอบได้
+
+`row_status=READY` หมายถึง feature ที่สร้างแล้วไม่มีค่า warm-up หาย,
+`row_status=WARMUP` หมายถึงค่าหายเฉพาะเพราะ rolling/lag window ยังไม่ครบ
+และไม่ใช่ missing source, ส่วน `row_status=SOURCE_MISSING` ใช้เมื่อ source
+ที่ align แล้วไม่มีค่า ทีม modeling ควรใช้ `row_status` และเลือก feature subset
+ก่อนตัดแถว ไม่ควรใช้ `fillna` แบบ global
+
+ไฟล์ `macro_model_ready_conservative.csv` เป็นไฟล์ที่ส่งให้ทีม modeling
+เริ่มทดลองได้ทันที แต่สถานะยังเป็น `READY_FOR_MODELING_CONSERVATIVE_ONLY`
+ไม่ใช่ `VERIFIED_PIT_TRAINABLE` โดย manifest จะ block การ promote จนกว่า
+release/vintage evidence จะผ่าน gate ครบ
+
+`PIT_VERIFIED` จะเลื่อนสถานะได้ต่อเมื่อมีหลักฐานครบต่อ observation ได้แก่
+`published_at`, `available_at`, vintage/revision identity, source identity,
+revision policy และ evidence artifact ที่ตรวจสอบ hash ได้ จากนั้นต้องรัน
+`pit_contract`, row-level availability audit และ feature readiness gate ให้ผ่าน
+ก่อนสร้าง dataset classification `VERIFIED_PIT_TRAINABLE`; ห้ามเปลี่ยน status
+ด้วยการแก้ manifest หรือใช้ observation date แทนเวลาประกาศ
+
 ## Source fields ที่ใช้ร่วมกัน
 
 | Field | สูตร/ที่มา | Source | สถานะ |
