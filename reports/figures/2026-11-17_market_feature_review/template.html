@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>รายงานฟีเจอร์ภาวะตลาดการเงิน</title>
+  <style>
+    :root { color-scheme: light; --ink:#172433; --muted:#5d6b78; --line:#dce4ea; --paper:#fff; --wash:#f3f7fa; --blue:#1666a8; --teal:#078477; --red:#bd4e4e; --gold:#a77310; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--wash); color:var(--ink); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif; }
+    main { max-width:1160px; margin:0 auto; padding:28px 20px 60px; }
+    header { background:linear-gradient(130deg,#123f63,#157e86); color:white; padding:34px; border-radius:18px; box-shadow:0 12px 34px #142f451a; }
+    h1 { margin:0 0 8px; line-height:1.25; font-size:clamp(28px,4vw,42px); }
+    h2 { margin:0 0 14px; font-size:24px; }
+    h3 { margin:18px 0 8px; font-size:18px; }
+    p { margin:8px 0 12px; }
+    .subtitle { max-width:850px; color:#e0f1f5; font-size:17px; }
+    .meta { display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; }
+    .chip { display:inline-block; border:1px solid #ffffff50; background:#ffffff12; border-radius:999px; padding:4px 11px; font-size:13px; }
+    section, .card { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:22px; margin-top:18px; box-shadow:0 4px 16px #1a30420a; }
+    .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:18px; }
+    .metric { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; }
+    .metric b { display:block; color:var(--blue); font-size:26px; line-height:1.25; }
+    .metric span { color:var(--muted); font-size:13px; }
+    .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .three { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .note { border-left:4px solid var(--gold); background:#fff8e8; padding:12px 15px; border-radius:6px; }
+    .info { border-left:4px solid var(--blue); background:#eef7ff; padding:12px 15px; border-radius:6px; }
+    .danger { border-left:4px solid var(--red); background:#fff0ef; padding:12px 15px; border-radius:6px; }
+    .good { border-left:4px solid var(--teal); background:#eaf8f5; padding:12px 15px; border-radius:6px; }
+    .muted { color:var(--muted); }
+    .small { font-size:13px; color:var(--muted); }
+    .chart { width:100%; overflow-x:auto; }
+    svg { max-width:100%; height:auto; display:block; }
+    .chart-title { font-weight:700; margin-bottom:4px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th,td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:#f3f7fa; color:#30485c; }
+    .scroll { overflow-x:auto; }
+    .step { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed var(--line); }
+    .step:last-child { border:0; }
+    .num { flex:0 0 30px; height:30px; border-radius:50%; display:grid; place-items:center; color:white; background:var(--blue); font-weight:700; }
+    code { background:#eff3f6; padding:2px 5px; border-radius:4px; color:#263b4b; font-size:12px; overflow-wrap:anywhere; }
+    .feature-group { margin-top:15px; border:1px solid var(--line); border-radius:11px; overflow:hidden; }
+    .feature-group h3 { background:#f0f6fa; padding:11px 14px; margin:0; }
+    .feature-group table { margin:0; }
+    .feature-group td:first-child { width:245px; }
+    .tag { display:inline-block; border-radius:999px; padding:2px 8px; font-size:12px; background:#e6f2fa; color:#155d8a; }
+    .tag.base { background:#eef0f2; color:#59636c; }
+    .footer { text-align:center; color:var(--muted); padding:25px 0 0; font-size:13px; }
+    input { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font:inherit; }
+    @media (max-width:820px) { .grid { grid-template-columns:repeat(2,1fr); } .two,.three { grid-template-columns:1fr; } header { padding:25px; } section { padding:17px; } }
+    @media (max-width:480px) { .grid { grid-template-columns:1fr 1fr; } main { padding:14px 10px 40px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>S&amp;P 500, VIX และดอลลาร์ ช่วยบอกทองวันพรุ่งนี้ได้แค่ไหน</h1>
+    <div class="subtitle">รายงานนี้ทดสอบ 24 ฟีเจอร์จากภาวะตลาดการเงินกับผลตอบแทนทองวันถัดไป (h=1) แล้วเลือกไว้ 4 ตัวที่สัญญาณไปทางเดียวกันทุกช่วงเวลา ฟีเจอร์ทั้ง 4 อยู่ใน <code>src/quant/features/market.py</code> และตัวเลขทุกตัวในหน้านี้คำนวณจากโมดูลนั้นโดยตรง</div>
+    <div class="meta">
+      <span class="chip">เป้าหมาย: ผลตอบแทนทองวันถัดไป</span>
+      <span class="chip">ข้อมูล $sample_from ถึง $sample_to</span>
+      <span class="chip">$n วันทำการของทอง</span>
+      <span class="chip">สร้างรายงาน 2026-11-17</span>
+    </div>
+  </header>
+
+  <div class="grid">
+    <div class="metric"><b>4</b><span>ฟีเจอร์ที่เลือก จาก 24 ตัวที่ทดสอบ</span></div>
+    <div class="metric"><b>$ic_dxy</b><span>IC ของ <code>dxy_return_1d</code> กับผลตอบแทนทองพรุ่งนี้</span></div>
+    <div class="metric"><b>$ic_vz_abs</b><span>IC ของ <code>vix_zscore_252d</code> กับขนาดการขยับของทองพรุ่งนี้</span></div>
+    <div class="metric"><b>$corr</b><span>correlation ระหว่าง <code>dxy_return_1d</code> กับ spread (ซ้ำซ้อนกันบางส่วน)</span></div>
+  </div>
+
+  <section>
+    <h2>สรุปให้เข้าใจก่อน</h2>
+    <p>ถ้าดูแค่ราคาวันเดียวกัน ทองกับดอลลาร์สวนทางกันชัดเจน แต่โมเดลของเราต้องทาย<b>วันพรุ่งนี้</b> ซึ่งสัญญาณจะอ่อนกว่ามาก ฟีเจอร์ที่ยังเหลือสัญญาณมีสองแบบ แบบแรกบอก<b>ทิศทาง</b>อ่อน ๆ คือ ดอลลาร์วันนี้ และส่วนต่างระหว่างทองกับดอลลาร์วันนี้ แบบที่สองบอก<b>ขนาด</b>การขยับ คือ VIX ที่สูงกว่าปกติ</p>
+    <div class="two">
+      <div class="good"><b>สิ่งที่มีหลักฐาน</b><br>เมื่อแบ่งข้อมูลเป็น 3 ช่วง <code>dxy_return_1d</code> และ <code>gold_dxy_return_spread</code> มี IC ไปทางเดียวกันทั้ง 3 ช่วง และ |t| รายปีมากกว่า 3 ส่วน VIX z-score ช่วยบอกว่าพรุ่งนี้ทองจะขยับแรงหรือเบา</div>
+      <div class="danger"><b>สิ่งที่ยังพูดไม่ได้</b><br>IC ประมาณ 0.04 ถือว่าเล็ก ผลชุดนี้มาจาก EDA ยังไม่ได้ทดสอบแบบ walk-forward และยังไม่ได้หักค่าธรรมเนียม จึงยังสรุปไม่ได้ว่าฟีเจอร์เหล่านี้ช่วยให้ทำกำไรได้</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>หลักฐาน 1: IC กับผลตอบแทนทองวันถัดไป</h2>
+    <p class="small">IC คือ Spearman correlation ระหว่างค่าฟีเจอร์ ณ วัน t กับผลตอบแทน log ของทองจาก t ไป t+1 ข้อมูลแบ่งเป็น 3 ช่วงเท่า ๆ กันตามเวลา ส่วน t รายปีคำนวณจาก IC เฉลี่ยของแต่ละปี หารด้วย standard error</p>
+    <div class="scroll"><table><thead><tr><th>ฟีเจอร์</th><th>IC ทั้งช่วง</th><th>IC 3 ช่วง (เก่า / กลาง / ใหม่)</th><th>t รายปี</th><th>ปีที่ IC เครื่องหมายเดียวกัน</th><th>จำนวนวัน</th></tr></thead><tbody>
+    $rows
+    </tbody></table></div>
+    <div class="note" style="margin-top:12px"><code>vix_zscore_252d</code> และ <code>vix_ratio_20d</code> บอกทิศทางได้น้อยมาก (|t| &lt; 2) โดยเฉพาะ <code>vix_ratio_20d</code> ที่ยังติดสถานะ <b>REVIEW</b> และจะเก็บไว้ต่อเมื่อผล ablation แสดงว่ามันช่วยได้จริง</div>
+  </section>
+
+  <section>
+    <h2>หลักฐาน 2: สัญญาณดอลลาร์อยู่มาทุกปีหรือเปล่า</h2>
+    <div class="two">
+      <div><div class="chart-title">IC รายปีของ <code>dxy_return_1d</code></div><div class="chart">$dxy_chart</div></div>
+      <div><div class="chart-title">IC รายปีของ <code>gold_dxy_return_spread</code></div><div class="chart">$spread_chart</div></div>
+    </div>
+    <p class="small">แท่งสีน้ำเงินคือปีที่ IC เป็นบวก แท่งสีแดงคือปีที่ IC เป็นลบ ส่วนใหญ่ของปีชี้ไปทางเดียวกัน แต่มีบางปีที่กลับทิศ เช่นเดียวกับสัญญาณที่อ่อน ทั้งสองฟีเจอร์มี correlation กัน $corr จึงควรใช้ ablation ตัดสินว่าจะเก็บทั้งคู่หรือเลือกตัวเดียว</p>
+  </section>
+
+  <section>
+    <h2>หลักฐาน 3: VIX สูงกว่าปกติ ทองพรุ่งนี้ขยับแรงขึ้น</h2>
+    <div class="chart-title">ขนาดการขยับเฉลี่ยของทองวันถัดไป |ผลตอบแทน| (%) แบ่งตาม quintile ของ <code>vix_zscore_252d</code></div>
+    <div class="chart">$q_chart</div>
+    <div class="scroll"><table><thead><tr><th>ฟีเจอร์</th><th>IC กับ |ผลตอบแทนพรุ่งนี้|</th><th>IC 3 ช่วง</th><th>t รายปี</th></tr></thead><tbody>
+    $abs_rows
+    </tbody></table></div>
+    <p class="small">ฟีเจอร์ VIX จึงเหมาะกับการปรับขนาด position หรือตั้ง threshold มากกว่าการทายว่าทองจะขึ้นหรือลง ทั้งนี้ความผันผวนของทองเองยังเป็นตัวทำนายหลัก จากการทดสอบ OOS ก่อนหน้านี้ การเพิ่ม VIX ช่วยได้เล็กน้อย</p>
+  </section>
+
+  <section>
+    <h2>ฟีเจอร์ที่ใส่ไว้ใน <code>src/quant/features/market.py</code></h2>
+    <div class="feature-group"><table><thead><tr><th>ชื่อในไฟล์</th><th>สูตร</th><th>มันบอกอะไร / ทำไมถึงมี</th></tr></thead><tbody>
+      <tr><td><code>dxy_return_1d</code></td><td>log(DXY<sub>t</sub> / DXY<sub>t-1</sub>)</td><td>ดอลลาร์วันนี้ขึ้นหรือลง เป็นตัวที่ IC ทิศทางนิ่งที่สุด</td></tr>
+      <tr><td><code>gold_dxy_return_spread</code></td><td>gold log return − DXY log return (วันเดียวกัน)</td><td>วันนี้ทองแรงกว่าหรืออ่อนกว่าที่ดอลลาร์อธิบายได้ ถ้าทองวิ่งเกินไปมาก พรุ่งนี้มักย่อลงบ้าง</td></tr>
+      <tr><td><code>vix_zscore_252d</code></td><td>(VIX − mean<sub>252</sub>) / std<sub>252</sub></td><td>ตลาดกังวลมากกว่าปกติของปีที่ผ่านมาแค่ไหน ใช้บอกขนาดการขยับของทองพรุ่งนี้</td></tr>
+      <tr><td><code>vix_ratio_20d</code></td><td>VIX / mean<sub>20</sub>(VIX)</td><td>ความกังวลเพิ่งพุ่งขึ้นในระยะสั้นหรือไม่ สัญญาณอ่อน และติดสถานะ REVIEW</td></tr>
+    </tbody></table></div>
+    <p class="small">rolling ทุกตัวใช้ข้อมูลถึงวัน t เท่านั้น คำนวณจากแถวของแต่ละ symbol เอง แล้วจับคู่กับทองด้วย <code>trade_date</code> ที่ตรงกันพอดี ไม่มี forward-fill มี test อยู่ใน <code>tests/features/test_market.py</code> ครอบคลุมสูตร, การไม่รั่วข้อมูลอนาคต และการไม่ forward-fill</p>
+  </section>
+
+  <section>
+    <h2>ปัญหาข้อมูลที่ต้องแก้ก่อนใช้จริง</h2>
+    <div class="danger"><b>วันที่ของทองเลื่อนไปหนึ่งวัน</b><br>แท่งรายวันของ OANDA ที่ดึงจาก TradingView เปิดเวลา 22:00 UTC ของเย็นวันก่อน ไฟล์ <code>cleaned_market_prices.csv</code> ($c_from ถึง $c_to) จึงมีวันที่ของทองเป็น $wk ซึ่งเกินมาเป็นวันอาทิตย์และขาดวันศุกร์ ทองทั้งหมด $gold_rows แถว แต่จับคู่กับ DXY ได้แค่ $nn_dxy แถว และแถวที่จับคู่ได้ก็อาจเป็นคนละวันกันจริง</div>
+    <p>หลักฐานในหน้านี้ใช้ไฟล์ raw โดยเลื่อนเวลาเปิดแท่งของทอง +6 ชั่วโมง เพื่อให้ได้วันปิดจริง (จันทร์–ศุกร์) ส่วน coverage จาก cleaned CSV ในตอนนี้เป็นดังนี้ <code>dxy_return_1d</code> $nn_dxy, <code>gold_dxy_return_spread</code> $nn_spread, <code>vix_zscore_252d</code> $nn_vz และ <code>vix_ratio_20d</code> $nn_vr แถว ฟีเจอร์ที่ได้รับผลกระทบโดยตรงคือ <code>gold_dxy_return_spread</code> ส่วนอีก 3 ตัวใช้ข้อมูลดอลลาร์หรือ VIX เท่านั้น แต่ก็ยังถูกจับคู่กับวันที่ของทองที่เลื่อนอยู่</p>
+    <div class="note">ยังต้องตรวจสอบเพิ่ม: เวลาปิดของ <code>DX-Y.NYB</code> เทียบกับเวลาปิดทอง (5pm NY), เวลาที่ใช้ตัดสินใจเทรด และต้องแก้ leak ของ CPI/COT ก่อนทำ walk-forward และ ablation ของทั้งโมเดล</div>
+  </section>
+
+  <section>
+    <h2>ฟีเจอร์ที่ทดสอบแล้วไม่ได้เลือก</h2>
+    <p><code>sp500_return_1d</code> และ <code>vix_change_1d</code> มี IC ใกล้ 0 ส่วนฟีเจอร์ที่เลื่อนไป 1 วัน (lag 1) ทุกตัวก็มี IC ใกล้ 0 ฟีเจอร์ return แบบ 5 และ 20 วันกับ correlation แบบ rolling เครื่องหมายกลับไปกลับมาในแต่ละช่วง ส่วนราคาดิบอย่าง VIX level และ DXY level เป็นข้อมูลที่ไม่ stationary โดย VIX level บอกขนาดการขยับได้ดีในช่วงแรก แต่ IC ลดลงเรื่อย ๆ จาก 0.18 เหลือ 0.12 และ 0.07 ในช่วงล่าสุด เกณฑ์ที่ใช้เลือกคือ IC ต้องมีเครื่องหมายเดียวกันทั้ง 3 ช่วง และ |t| ≥ 2 เพราะทดสอบไปทั้งหมด 24 ตัว จึงต้องระวังการได้ผลดีโดยบังเอิญ</p>
+  </section>
+
+  <div class="footer">สร้างใหม่ได้ด้วยคำสั่ง <code>PYTHONPATH=src uv run python reports/figures/2026-11-17_market_feature_review/build_report.py</code> และตัวเลขทั้งหมดอยู่ใน <code>summary.json</code></div>
+</main>
+</body>
+</html>
