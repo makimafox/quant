@@ -1,0 +1,57 @@
+{
+  "client_analysis_date": "2026-11-17",
+  "executed_utc": "2026-11-16T17:31:36.514954+00:00",
+  "classification": "DESCRIPTIVE_EXPLORATION_NOT_CAUSAL_NOT_PREDICTIVE_VALIDATION",
+  "gold_prices": 2581,
+  "daily_returns": 2580,
+  "gold_start": "2016-09-26",
+  "gold_end": "2026-09-24",
+  "full_years": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "partial_years": [
+    2016,
+    2026
+  ],
+  "features": 54,
+  "forward_screen_rows": 5184,
+  "figures": [
+    "01_price_and_yearly_distribution.png",
+    "02_yearly_risk_and_tails.png",
+    "03_daily_relationships_by_year.png",
+    "04_daily_factor_scatter.png",
+    "05_absolute_move_joint_associations.png",
+    "06_cot_native_weekly.png",
+    "07_cpi_native_monthly.png",
+    "08_feature_return20_by_year.png",
+    "09_feature_risk5_by_year.png",
+    "10_risk_persistence_and_year_effect.png",
+    "11_calendar_month_patterns.png",
+    "12_four_episodes.png",
+    "13_horizons_and_outcomes.png"
+  ],
+  "risk_pooled_r": 0.5365634435150746,
+  "risk_year_mean_removed_r": 0.2549995192297452,
+  "native_cpi_months_nonmissing": 118,
+  "cot_reports": 522,
+  "annual_forward_endpoint_rule": "Origin and final target date are in the same calendar year; pooled unrestricted",
+  "limitations": [
+    "Latest-vintage CPI; no historical first-release values or consensus.",
+    "Market bar closes and feed first-seen times unverified; timing matrices are scenarios, not certified PIT.",
+    "COT reference date differs from publication; exceptions and evidence status preserved in prior timing audit.",
+    "No FOMC-surprise or intraday event study.",
+    "Overlapping forward returns, serially dependent observations and multiple exploratory comparisons.",
+    "Annual n counts daily rows, not independent macro/COT releases.",
+    "Joint model uses simultaneous absolute factor moves; delta R2 is descriptive unique linear association, not causal attribution or out-of-sample importance.",
+    "Source data end Sep24,2026, not current market data.",
+    "No model training or untouched test evaluation."
+  ]
+}

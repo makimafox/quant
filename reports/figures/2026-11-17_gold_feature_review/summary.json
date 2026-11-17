@@ -1,0 +1,42 @@
+{
+  "classification": "DESCRIPTIVE_ONLY",
+  "claim_limit": "No future labels, predictive relevance, PIT validity, or training benefit were measured.",
+  "snapshot": "859:859:",
+  "gold_rows": 2581,
+  "gold_first_date": "2016-09-26",
+  "gold_last_date": "2026-09-24",
+  "market_source_rows": 12703,
+  "macro_source_rows": 6381,
+  "cot_source_rows": 522,
+  "candidate_feature_count": 75,
+  "core_feature_count": 28,
+  "experimental_feature_count": 47,
+  "features_with_at_least_one_value": 75,
+  "redundant_pairs_abs_r_ge_085_min_n_200": 8,
+  "same_session_association_pairs": 39,
+  "same_session_excluded_gold_dependent_features": [
+    "gold_cot_gold_momentum_4w_at_report",
+    "gold_cot_position_price_divergence_4w",
+    "gold_gold_minus_sp500_momentum20_lagged",
+    "gold_resilience_during_joint_headwind",
+    "gold_silver_ratio_z252_lagged",
+    "gold_silver_relative_momentum_20_lagged",
+    "gold_silver_return_beta_120_lagged",
+    "gold_silver_return_correlation_60_lagged"
+  ],
+  "comparison_scope_note": "This live local snapshot ends 2026-09-24 and differs from some earlier EDA snapshots; do not combine row-level conclusions across snapshots without reconciliation.",
+  "timing": {
+    "market_and_macro_daily_delay": "one calendar day proxy",
+    "CPI_delay": "45 calendar day proxy; latest vintage, not first release",
+    "COT_delay": "report date plus seven calendar days when release date is absent",
+    "bar_close_and_historical_first_available": "UNKNOWN"
+  },
+  "inputs": [
+    "market_prices",
+    "macro_indicators",
+    "cot_positioning"
+  ],
+  "query_mode": "REPEATABLE READ READ ONLY",
+  "code_sha256": "3a289853bd81398738f68fdf0584b2ee19e41dce53ce1b048bf11536d911786f",
+  "git_head_at_analysis": "a7d7bb13253c7fd8b759ce450f53a94d99a640d6"
+}

@@ -1,0 +1,259 @@
+{
+  "inputs": [
+    {
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "sha256": "e7662cdaa753883553dd66f2a5e335126d8e61c25e1ccc1053c06cb7ec3bb05e"
+    },
+    {
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "sha256": "37bbb646c0f1a47c8bcdaaef6e9d6a01c2ff96af9ab51b60b05d6bf06c3f7e01"
+    },
+    {
+      "path": "src/quant/data/cleaned/cleaned_cot_positioning.csv",
+      "sha256": "28f2e2c2ea5b8f2ecfaaa9932cb3ecf9bcdd6668739d7958be3de2a6e2d53003"
+    },
+    {
+      "path": "reports/figures/2026-11-16_gold_deep_feature_study/feature_catalog.csv",
+      "sha256": "60d74469b366d9cdb00a8885fbe94967310fb03992a9ca6678e741a4749bb250"
+    },
+    {
+      "path": "reports/figures/2026-11-16_gold_timing_audit/features_calendar_same_label_gold17.csv",
+      "sha256": "831629e00831c3ee2fac8e684cac0185e789eba20d52599ef94a4a972d59a171"
+    },
+    {
+      "path": "reports/figures/2026-11-16_gold_timing_audit/features_late_vendor_buffer60min.csv",
+      "sha256": "83b2289626f21f2f53161d086eebbce13ca3544d199a81e607acd9d67582b99a"
+    },
+    {
+      "path": "reports/figures/2026-11-16_gold_timing_audit/features_calendar_next_gold_label17.csv",
+      "sha256": "286867053a5814b30accfedab8b4df86e438947d4b2fd9e8ca0ea6ccc78578fd"
+    },
+    {
+      "path": "reports/figures/2026-11-16_gold_timing_audit/cpi_release_calendar.csv",
+      "sha256": "28923007db4f882eb563fb2228ae66183c73e34c132286495cb14f68d2dde7de"
+    },
+    {
+      "path": "reports/figures/2026-11-16_gold_timing_audit/cot_release_calendar_with_evidence.csv",
+      "sha256": "8e24666b0f1f91c6e4680fd4fe2a63787ee9462a3da00c58dea89bfa813deea7"
+    }
+  ],
+  "python": "3.13.15",
+  "numpy": "2.3.5",
+  "pandas": "2.3.3",
+  "git_head": "8c3649a97345ff5562d2399dfbbb1a0f4ea2dde3",
+  "branch": "gold_feature",
+  "command": "MPLCONFIGDIR=/private/tmp/quant_matplotlib .venv/bin/python -B reports/figures/2026-11-17_gold_yearly_distribution/analyze.py",
+  "parameters": {
+    "horizons_gold_rows": [
+      1,
+      5,
+      20,
+      60
+    ],
+    "correlation_min_n_daily": 30,
+    "correlation_min_n_native": 8,
+    "same_label_pair_max_gap_calendar_days": 4,
+    "joint_response": "absolute daily gold log return %",
+    "joint_factors": [
+      "abs Silver log%",
+      "abs DXY log%",
+      "abs SP500 log%",
+      "abs VIX points",
+      "abs real yield bp",
+      "prior Gold20-row std %"
+    ],
+    "no_threshold_or_window_optimisation": true
+  },
+  "outputs": [
+    {
+      "path": "01_price_and_yearly_distribution.png",
+      "sha256": "73872813da1bb57ee417422cbf01c7a9f02dd9548c0e91904c1abdef58e84cce",
+      "bytes": 116658
+    },
+    {
+      "path": "02_yearly_risk_and_tails.png",
+      "sha256": "410cbe21385981d02b58f202a2408f17f366c2af1dfb351aa79264827d02f641",
+      "bytes": 118059
+    },
+    {
+      "path": "03_daily_relationships_by_year.png",
+      "sha256": "5623522ccd5a11168207f316686d41566d998a412da06a96aeae19df310e7d15",
+      "bytes": 208741
+    },
+    {
+      "path": "04_daily_factor_scatter.png",
+      "sha256": "89975f7273fd06e5e50006f17053056d6136db40067f7caccd1c771889f74dbb",
+      "bytes": 537402
+    },
+    {
+      "path": "05_absolute_move_joint_associations.png",
+      "sha256": "80714c84ae1320b31f5f78a93ed5347115200ba7c0e86f3abbb15ef943a0e93e",
+      "bytes": 102505
+    },
+    {
+      "path": "06_cot_native_weekly.png",
+      "sha256": "7a6d3f56a599314d50c553321cbaddb0ba6e54d27ef301648f09724203c5ed46",
+      "bytes": 282899
+    },
+    {
+      "path": "07_cpi_native_monthly.png",
+      "sha256": "4f2226d8ac45c8c3ee9b629684d823e86a238d33eb665d91461e0204549be54a",
+      "bytes": 191825
+    },
+    {
+      "path": "08_feature_return20_by_year.png",
+      "sha256": "f68a93ef36ef14bb6d066d21d9481e4a545b4c11f830606fce33c611a5214464",
+      "bytes": 541745
+    },
+    {
+      "path": "09_feature_risk5_by_year.png",
+      "sha256": "2b9298031dda45845ef189b4b4ce7a2541cc45efea54c55154b2cbabcc211719",
+      "bytes": 544471
+    },
+    {
+      "path": "10_risk_persistence_and_year_effect.png",
+      "sha256": "422714355b44a6deb1d48150dee57518f748431fc0b345cfde16697ccf4b588c",
+      "bytes": 135946
+    },
+    {
+      "path": "11_calendar_month_patterns.png",
+      "sha256": "7d933757af9cc9adec5b398687eb553b66a973ce3e3692c6069bc5299793e0af",
+      "bytes": 166270
+    },
+    {
+      "path": "12_four_episodes.png",
+      "sha256": "d60ce352d9535728de8b8cf005b28d895dd032a2d7ea6eae7d96dea140de7ebc",
+      "bytes": 500692
+    },
+    {
+      "path": "13_horizons_and_outcomes.png",
+      "sha256": "696e80d0f9f15004fabc0ed2c58f2af0e6e7c4181c502aa215dbc6263a9c4e82",
+      "bytes": 257676
+    },
+    {
+      "path": "Gold_Yearly_Distribution_Features_TH.html",
+      "sha256": "52151c9105ee298469ef529189a3a1d18a28750ac19be8f20881de037eb480c7",
+      "bytes": 11087734
+    },
+    {
+      "path": "Gold_Yearly_Distribution_Features_TH.md",
+      "sha256": "e181ac30624153b17acbbd3e9ee53d70ad98e79c9ded91bc85107a557cd44a13",
+      "bytes": 181848
+    },
+    {
+      "path": "README.md",
+      "sha256": "efa4c0dd15c3a66103a5a61db833530f93631186664d099f14f63d8d952752da",
+      "bytes": 5716
+    },
+    {
+      "path": "absolute_change_joint_descriptive.csv",
+      "sha256": "59607bc8c2ee53d0eb7ec700f4169d047ba92d361f7003af6b30ace0735624bf",
+      "bytes": 8238
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "87e9c7008fabf44f38b4ff9486e0b42a83a1d506e9449c2430e1956b95baa502",
+      "bytes": 26133
+    },
+    {
+      "path": "build_report.py",
+      "sha256": "b901dc2936b09c07ca7d2035544b0b01f440590c3704114fd4b086e26dd32c32",
+      "bytes": 91692
+    },
+    {
+      "path": "calendar_month_descriptive.csv",
+      "sha256": "2f45c475d8753538d94758f65f62cc73fe00f27de0ff953df2ad141fe19f19b0",
+      "bytes": 812
+    },
+    {
+      "path": "daily_pairs_DFF.csv",
+      "sha256": "4ecb61ffb85bd7eea5cf34ae6ed94ecf101de4f93add898d0925948c687fc92d",
+      "bytes": 131760
+    },
+    {
+      "path": "daily_pairs_DXY.csv",
+      "sha256": "2aa016ed5d2958d37150f613765c83ddb15d9294734b2aefffbd2293305d08f6",
+      "bytes": 164741
+    },
+    {
+      "path": "daily_pairs_RealYield.csv",
+      "sha256": "6e5fbc111109c5f9bf076e84dd245fc726437d1878bf2584b23b474502b9f250",
+      "bytes": 156653
+    },
+    {
+      "path": "daily_pairs_SP500.csv",
+      "sha256": "4bd5bd9a4cd0be9b1db2eb2e8dee41d59ead19455cbff0ddbea76657188d8162",
+      "bytes": 164271
+    },
+    {
+      "path": "daily_pairs_Silver.csv",
+      "sha256": "3c6a3a3786388b4b193234a7e2e680ea8e5185d8ae88525a6b11574c98edc32a",
+      "bytes": 168126
+    },
+    {
+      "path": "daily_pairs_VIX.csv",
+      "sha256": "a4c54177ac5335e35203f52ad3690dece0b5593e21539b1728367de4096286c0",
+      "bytes": 163181
+    },
+    {
+      "path": "daily_relationships_by_year.csv",
+      "sha256": "561d2cd02800f576d2dcb1d701417be79127ad548541a4fb7007a981ae5df6c9",
+      "bytes": 9662
+    },
+    {
+      "path": "feature_forward_relationships_all54.csv",
+      "sha256": "2f06f921bef7ac321f91639d1643ca40f8a37681b5171af0f54380fd9e3a502c",
+      "bytes": 595773
+    },
+    {
+      "path": "gold_annual_distribution.csv",
+      "sha256": "701a4a9a32e54e00b05aaab997b88521ea4db782331efc368da422323ff51693",
+      "bytes": 3645
+    },
+    {
+      "path": "gold_complete_month_returns.csv",
+      "sha256": "93a369e67f2d1fbacde90fc42bd6654fa97a7cdc43eb932650b057cd65a43298",
+      "bytes": 4473
+    },
+    {
+      "path": "gold_features_54_explained_TH.csv",
+      "sha256": "1af8b4e0bc70a30bedf9964c37c049f0d80442f88248f12647e73e43117370b1",
+      "bytes": 54554
+    },
+    {
+      "path": "native_cot_weekly.csv",
+      "sha256": "361265498c604a440216c5d2404bd7d93f7a2197d0ca9c42d7e10e0cce5c285d",
+      "bytes": 77153
+    },
+    {
+      "path": "native_cpi_monthly.csv",
+      "sha256": "fbf641b320e87dcd116def2982b04bdca5c146f717066d2f8931504847d4dc63",
+      "bytes": 12168
+    },
+    {
+      "path": "native_frequency_relationships.csv",
+      "sha256": "3bfb6229efc7a18699ca6484286b6e9d67eb372d2b8bd777598e398a1cdff809",
+      "bytes": 10630
+    },
+    {
+      "path": "risk_states_by_year.csv",
+      "sha256": "d09d7018082380644a2b95934cea3e910320b6a6819faab8e951ea60bfe1c024",
+      "bytes": 1171
+    },
+    {
+      "path": "summary.json",
+      "sha256": "aead074f26d771a8f478e5a9320b3a681bcc8dec9e66163f7d7d1c1e08db50bb",
+      "bytes": 2103
+    },
+    {
+      "path": "three_clock_scenarios_same_sample.csv",
+      "sha256": "567e834d19e31c3f6acc0c0b2b8ed5ff2499279d0d7ba13ed453477f77a5b827",
+      "bytes": 44330
+    },
+    {
+      "path": "verify.py",
+      "sha256": "e40f3e24eed7b1c973bb82e79ad0245319b377b19d839e4a62ab05208bead704",
+      "bytes": 6052
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 # Gold EDA
 
+## Additional feature exploration, November 2026
+
+- [Actual cleaned-data inspection and external research review (Thai HTML)](../../reports/figures/2026-11-17_gold_data_research_review/Gold_Data_Research_Review_TH.html) — actual sample rows, source gaps, 22 external pages/documents, and 12 project-only exploratory prototypes; [methods](../../reports/figures/2026-11-17_gold_data_research_review/README.md).
+- [Gold yearly distributions, relationships, units, and 54 explained features (Thai HTML)](../../reports/figures/2026-11-17_gold_yearly_distribution/Gold_Yearly_Distribution_Features_TH.html) — 13 new figures and a 10-step explanation; [methods and artifacts](../../reports/figures/2026-11-17_gold_yearly_distribution/README.md).
+- [Gold feature timing audit (Thai HTML)](../../reports/figures/2026-11-16_gold_timing_audit/Gold_Feature_Timing_Audit_TH.html) — release-calendar evidence and conditional clock scenarios.
+- [Gold feature code and correlation review (Thai HTML)](../../reports/figures/2026-11-17_gold_feature_review/index.html) — explains all 75 features in `gold.py`, their data coverage, same-session factor correlations, redundant pairs, and timing limits.
+
+These additions use the current cleaned snapshot through 24 September 2026. They are descriptive explorations and conditional timing sensitivity analyses; they do not certify historical availability, establish causation, or provide model training results. The historical audit context below is preserved.
+
 **UNVERIFIED provenance: TradingView XAUUSD (OANDA-configured) daily close.** Historical external availability remains **NOT TESTABLE**; CPI/COT predictive availability is **FAIL**. Forecasting clearance remains **NOT CLEARED**.
 
 Open [Gold_EDA_Final.ipynb](Final_Report/Gold_EDA_Final.ipynb) first for the audited synthesis. For the analytical workflow, follow Data Quality, Time Series, then Relationships.
