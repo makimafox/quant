@@ -1,0 +1,62 @@
+{
+  "report": "feature_year_period_stability",
+  "generated_at_local": "2026-11-17 Asia/Bangkok",
+  "database_snapshot": "859:859:",
+  "date_range": {
+    "gold": "2016-09-26..2026-09-24",
+    "silver": "2016-09-26..2026-09-24"
+  },
+  "row_count": 8136,
+  "feature_counts": {
+    "gold": 75,
+    "silver": 38
+  },
+  "periods": {
+    "1_session": {
+      "label": "1 วันซื้อขาย",
+      "definition": "ราคาปิด t เทียบแถวซื้อขายก่อนหน้า"
+    },
+    "5_sessions": {
+      "label": "5 วันซื้อขาย",
+      "definition": "ราคาปิด t เทียบแถวก่อนหน้า 5 แถว"
+    },
+    "7_calendar_days": {
+      "label": "7 วันปฏิทิน",
+      "definition": "ราคาปิด t เทียบราคาปิดล่าสุด ณ/ก่อน t−7 วัน"
+    },
+    "20_sessions": {
+      "label": "20 วันซื้อขาย",
+      "definition": "ราคาปิด t เทียบแถวก่อนหน้า 20 แถว"
+    },
+    "1_calendar_month": {
+      "label": "1 เดือนปฏิทิน",
+      "definition": "ราคาปิด t เทียบราคาปิดล่าสุด ณ/ก่อนวันเดียวกันของเดือนก่อน"
+    },
+    "60_sessions": {
+      "label": "60 วันซื้อขาย",
+      "definition": "ราคาปิด t เทียบแถวก่อนหน้า 60 แถว"
+    }
+  },
+  "method": "Pearson and Spearman correlations between feature value at date t and trailing return ending at t, computed within endpoint year and full sample. No forward returns or target.",
+  "min_pairs_for_correlation": 30,
+  "full_year_sign_consistency_years": "2017-2025; partial 2016 and 2026 excluded",
+  "gold_source": {
+    "ref": "gold_feature",
+    "commit": "64d8a6f7616e3ef41c1507eebfc58beb03584698",
+    "sha256": "3a289853bd81398738f68fdf0584b2ee19e41dce53ce1b048bf11536d911786f"
+  },
+  "silver_source": {
+    "path": "src/quant/features/silver.py",
+    "sha256": "b39264bc91151d4bb747ce321095c72569d0e97aff0cfb566a121d933e50c60e"
+  },
+  "matrix_csv_sha256": "969932ed134aa896321da9eaf39877b1723b7d770160486cf43b67fbd34ae724",
+  "html_sha256": "e6e43b81487933a1710238ea7407f99aa4ca5e1eb1819a8a9e5cead50ace5832",
+  "source_rights_note": "Repository owner attestation permits feature engineering and descriptive statistics, but provider terms are not independently verified; target/model use remains gated.",
+  "known_limitations": [
+    "Same-date trailing associations are descriptive, not predictive.",
+    "Overlapping formulas create mechanical correlations.",
+    "Serial dependence and multiple comparisons are not adjusted.",
+    "Macro/COT event availability and daily bar completion timestamps are unverified.",
+    "XAGUSD extreme return on 2026-01-30 remains unresolved and is retained."
+  ]
+}
