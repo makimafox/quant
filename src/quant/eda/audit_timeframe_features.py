@@ -16,8 +16,16 @@ MIN_ABS_SPEARMAN = 0.02
 
 def _is_metadata(column: str) -> bool:
     return (
-        column in {"trade_date", "horizon_observations", "source_report_date"}
-        or column.endswith(("_source", "_age_days", "_is_carried"))
+        column in {
+            "trade_date", "horizon_observations", "source_report_date",
+            "availability_status", "macro_availability_status",
+            "macro_row_status", "macro_warmup_features",
+            "macro_warmup_feature_count", "macro_source_missing_feature_count",
+        }
+        or column.endswith((
+            "_source", "_source_obs_date", "_age_days", "_age_months",
+            "_is_carried", "_availability_status",
+        ))
     )
 
 
@@ -134,6 +142,12 @@ def audit_and_consolidate() -> pd.DataFrame:
     ready.sort_values("trade_date").to_csv(
         CLEANED / "timeframe_features_model_ready.csv", index=False
     )
+    for horizon, frame in frames.items():
+        columns = keep.loc[keep["horizon"].eq(horizon), "feature"].tolist()
+        train = frame[["trade_date", *columns]].dropna().reset_index(drop=True)
+        if train.empty:
+            raise ValueError(f"h={horizon} has no rows after EDA feature screening")
+        train.to_csv(CLEANED / f"h{horizon}_feature_train.csv", index=False)
     return report
 
 

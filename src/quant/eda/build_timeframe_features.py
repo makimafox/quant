@@ -10,6 +10,16 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[3]
 CLEANED = ROOT / "src" / "quant" / "data" / "cleaned"
 TIMEFRAMES = {1: "h1_feature.csv", 5: "h5_feature.csv", 20: "h20_feature.csv"}
+MODEL_READY_TIMEFRAMES = {
+    1: "h1_feature_model_ready.csv",
+    5: "h5_feature_model_ready.csv",
+    20: "h20_feature_model_ready.csv",
+}
+TRAIN_TIMEFRAMES = {
+    1: "h1_feature_train.csv",
+    5: "h5_feature_train.csv",
+    20: "h20_feature_train.csv",
+}
 
 
 def _require_columns(frame: pd.DataFrame, columns: set[str], name: str) -> None:
@@ -92,6 +102,52 @@ def _load_base() -> pd.DataFrame:
     return frame
 
 
+def _load_macro_features() -> pd.DataFrame:
+    path = CLEANED / "macro_specific_features.csv"
+    if not path.exists():
+        raise FileNotFoundError(
+            f"{path} is missing; run quant.data.pipeline.macro_enrichment first"
+        )
+    macro = pd.read_csv(path, parse_dates=["trade_date"])
+    if macro["trade_date"].duplicated().any():
+        raise ValueError("macro_specific_features.csv contains duplicate trade_date values")
+    if not macro["trade_date"].equals(macro["trade_date"].sort_values().reset_index(drop=True)):
+        raise ValueError("macro_specific_features.csv must be sorted by trade_date")
+    return macro
+
+
+def _merge_macro_features(frame: pd.DataFrame) -> pd.DataFrame:
+    macro = _load_macro_features().copy()
+    macro = macro.rename(
+        columns={column: f"macro_{column}" for column in macro.columns if column != "trade_date"}
+    )
+    result = frame.merge(macro, on="trade_date", how="left", validate="one_to_one")
+    if len(result) != len(frame):
+        raise ValueError("macro feature merge changed the gold-session row count")
+    return result
+
+
+def _training_columns(frame: pd.DataFrame) -> list[str]:
+    metadata = {
+        "trade_date",
+        "horizon_observations",
+        "source_report_date",
+        "cot_age_days",
+        "gold_ohlc_valid_source",
+        "macro_availability_status",
+        "macro_row_status",
+        "macro_warmup_features",
+        "macro_warmup_feature_count",
+        "macro_source_missing_feature_count",
+    }
+    return [
+        column
+        for column in frame.columns
+        if column not in metadata
+        and not column.endswith(("_obs_date", "_age_days", "_age_months", "_availability_status"))
+    ]
+
+
 def _add_common_features(frame: pd.DataFrame) -> pd.DataFrame:
     close = frame["gold_close"].astype(float)
     frame["gold_log_return"] = np.log(close).diff()
@@ -139,7 +195,7 @@ def _add_horizon_features(frame: pd.DataFrame, horizon: int) -> pd.DataFrame:
 
 
 def build_timeframe_features() -> dict[int, Path]:
-    base = _add_common_features(_load_base())
+    base = _merge_macro_features(_add_common_features(_load_base()))
     outputs: dict[int, Path] = {}
     source_columns = {
         "trade_date",
@@ -174,6 +230,12 @@ def build_timeframe_features() -> dict[int, Path]:
         "vix_change",
         "cot_net_oi_ratio",
     }
+    macro_columns = {
+        column
+        for column in base.columns
+        if column.startswith("macro_")
+        and not any(column.endswith(f"_{candidate}") for candidate in (1, 5, 20))
+    }
     for horizon, filename in TIMEFRAMES.items():
         frame = _add_horizon_features(base.copy(), horizon)
         horizon_columns = [
@@ -186,11 +248,30 @@ def build_timeframe_features() -> dict[int, Path]:
             or column.startswith(f"gold_range_mean_{horizon}")
             or column.startswith(f"gold_drawdown_{horizon}")
         ]
-        selected = sorted(source_columns | derived_columns | set(horizon_columns))
+        macro_horizon_columns = {
+            column for column in base.columns
+            if column.startswith("macro_") and column.endswith(f"_{horizon}")
+        }
+        selected = sorted(
+            source_columns
+            | derived_columns
+            | set(horizon_columns)
+            | macro_columns
+            | macro_horizon_columns
+        )
         output = frame[selected].copy()
         output.insert(1, "horizon_observations", horizon)
         path = CLEANED / filename
         output.to_csv(path, index=False)
+        training_columns = _training_columns(output)
+        model_ready = output.loc[output[training_columns].notna().all(axis=1)].reset_index(drop=True)
+        if model_ready.empty:
+            raise ValueError(f"h={horizon} has no complete rows for model-ready export")
+        if model_ready[training_columns].isna().any().any():
+            raise ValueError(f"h={horizon} model-ready feature columns contain missing values")
+        model_ready.to_csv(CLEANED / MODEL_READY_TIMEFRAMES[horizon], index=False)
+        train_matrix = model_ready[["trade_date", "horizon_observations", *training_columns]]
+        train_matrix.to_csv(CLEANED / TRAIN_TIMEFRAMES[horizon], index=False)
         outputs[horizon] = path
     return outputs
 
