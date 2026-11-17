@@ -43,7 +43,6 @@ GOLD_PRICE_FEATURES = (
     "gold_sessions_since_rolling_peak_60",
     "gold_failed_high_breakout_20",
     "gold_ohlc_gap_return",
-    "gold_ohlc_body_return",
     "gold_ohlc_log_range",
     "gold_ohlc_close_location",
     "gold_ohlc_upper_wick_fraction",
@@ -62,7 +61,6 @@ GOLD_RISK_FEATURES = (
     "gold_return_past_q95",
     "gold_is_downside_tail_252",
     "gold_is_upside_tail_252",
-    "gold_momentum20_per_volatility20",
 )
 
 GOLD_CROSS_ASSET_FEATURES = (
@@ -102,8 +100,6 @@ GOLD_MACRO_FEATURES = (
 
 GOLD_COT_FEATURES = (
     "gold_cot_net_spec_share_of_oi",
-    "gold_cot_noncomm_net_share_of_oi",
-    "gold_cot_commercial_net_share_of_oi",
     "gold_cot_noncomm_gross_share_of_oi",
     "gold_cot_net_spec_share_change_1w",
     "gold_cot_net_spec_share_change_4w",
@@ -350,11 +346,6 @@ def _cot_panel(
         "source_obs_date": rows["report_date"],
     })
     panel["gold_cot_net_spec_share_of_oi"] = rows["net_speculative_position"] / oi
-    noncomm_net = rows["noncomm_long"] - rows["noncomm_short"]
-    panel["gold_cot_noncomm_net_share_of_oi"] = noncomm_net / oi
-    panel["gold_cot_commercial_net_share_of_oi"] = (
-        rows["comm_long"] - rows["comm_short"]
-    ) / oi
     panel["gold_cot_noncomm_gross_share_of_oi"] = (
         rows["noncomm_long"] + rows["noncomm_short"]
     ) / oi
@@ -510,7 +501,7 @@ def build_gold_features(
         / returns.abs().rolling(20, min_periods=15).sum().replace(0, np.nan)
     )
     base["gold_path_efficiency_20"] = (
-        base["gold_momentum_20"]
+        base["gold_momentum_20"].abs()
         / returns.abs().rolling(20, min_periods=15).sum().replace(0, np.nan)
     )
     gains = returns.clip(lower=0).rolling(14, min_periods=10).mean()
@@ -538,7 +529,6 @@ def build_gold_features(
         base["gold_atr14_pct"] = (atr14 / close).where(ohlc_valid)
         bar_range = (gold["high"] - gold["low"]).replace(0, np.nan)
         base["gold_ohlc_gap_return"] = np.log(gold["open"] / previous_close).where(ohlc_valid)
-        base["gold_ohlc_body_return"] = np.log(gold["close"] / gold["open"]).where(ohlc_valid)
         base["gold_ohlc_log_range"] = np.log(gold["high"] / gold["low"]).where(ohlc_valid)
         base["gold_ohlc_close_location"] = (
             (2 * gold["close"] - gold["high"] - gold["low"]) / bar_range
@@ -573,11 +563,6 @@ def build_gold_features(
     base["gold_return_past_q95"] = q95
     base["gold_is_downside_tail_252"] = returns.le(q05).astype(float).where(q05.notna())
     base["gold_is_upside_tail_252"] = returns.ge(q95).astype(float).where(q95.notna())
-    base["gold_momentum20_per_volatility20"] = (
-        base["gold_momentum_20"]
-        / base["gold_realized_volatility_20"].replace(0, np.nan)
-    )
-
     # Cross-market features are from the previous available source date.  The
     # one-day delay avoids treating an observation-date label as a bar-close.
     market_specs = (
@@ -711,6 +696,10 @@ def build_gold_features(
         "gold_features_after_session; cross_market_and_macro_delayed; "
         "cot_release_date_proxied_when_missing"
     )
+
+    # A plain copy defragments the wide frame after staged source joins and
+    # avoids repeated-column-insert overhead during conditional features.
+    base = base.copy()
 
     # Conditional states are intentionally explicit candidate inputs: they let
     # a model distinguish joint conditions from a fixed one-factor rule.
