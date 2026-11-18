@@ -1,0 +1,182 @@
+{
+  "created_utc": "2026-11-16T17:00:24.183637+00:00",
+  "git_head": "8c3649a97345ff5562d2399dfbbb1a0f4ea2dde3",
+  "inputs": [
+    {
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "sha256": "e7662cdaa753883553dd66f2a5e335126d8e61c25e1ccc1053c06cb7ec3bb05e"
+    },
+    {
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "sha256": "37bbb646c0f1a47c8bcdaaef6e9d6a01c2ff96af9ab51b60b05d6bf06c3f7e01"
+    },
+    {
+      "path": "src/quant/data/cleaned/cleaned_cot_positioning.csv",
+      "sha256": "28f2e2c2ea5b8f2ecfaaa9932cb3ecf9bcdd6668739d7958be3de2a6e2d53003"
+    },
+    {
+      "path": "reports/figures/2026-11-16_gold_deep_feature_study/exploratory_feature_matrix.csv",
+      "sha256": "6b900a820e3e9783ad26f0a330fc1986771131d1b6a25ca3c47ba1982e2dfc31"
+    },
+    {
+      "path": "reports/figures/2026-11-16_gold_deep_feature_study/feature_catalog.csv",
+      "sha256": "60d74469b366d9cdb00a8885fbe94967310fb03992a9ca6678e741a4749bb250"
+    },
+    {
+      "path": "reports/figures/2026-11-16_gold_timing_audit/cpi_release_clock_evidence.json",
+      "sha256": "dcfcff9b9cf1a13758aea087483573adbc124c0a83f1b3fce0ef6d57a2b34f82"
+    },
+    {
+      "path": "reports/figures/2026-11-16_gold_timing_audit/source_evidence.json",
+      "sha256": "1837e3f059764ee62b5dd0b50f423cd2a23a527bb0a5e92b4b9981935046dd2f"
+    }
+  ],
+  "script_sha256": "fec687a5258e5fa2e1cb10d1f676afa0e02d28b4b4b8d3d506eb64df1c03a2bb",
+  "independent_audit": "not performed",
+  "models_trained": false,
+  "parameters": {
+    "timezone": "America/New_York, UTC, Asia/Bangkok; date-specific DST",
+    "decision_proxy": "17:05NY",
+    "source_latency_minutes": [
+      5,
+      60
+    ],
+    "gold_clock_scenarios": [
+      "same_label17:00",
+      "next_stored_gold_label17:00"
+    ],
+    "DXY_clock_proxy": "23:59 label day; not historical vendor close"
+  },
+  "outputs": [
+    {
+      "path": "Gold_Feature_Timing_Audit_TH.html",
+      "sha256": "8fcffb958878fa127b57b33c8c97113825876bc550c7a1f2054108915200ce8d",
+      "bytes": 51054
+    },
+    {
+      "path": "Gold_Feature_Timing_Audit_TH.md",
+      "sha256": "c612badc7ec50a8896c1d296e01de409df5129e7baf284eb6ef68bbc4165eda9",
+      "bytes": 45495
+    },
+    {
+      "path": "audit_timing.py",
+      "sha256": "fec687a5258e5fa2e1cb10d1f676afa0e02d28b4b4b8d3d506eb64df1c03a2bb",
+      "bytes": 26165
+    },
+    {
+      "path": "build_timing_report.py",
+      "sha256": "19b4871608bc759208188f61d3b01b8645f4a44da644e4985c63ab0d86c3b480",
+      "bytes": 30983
+    },
+    {
+      "path": "cot_old_assumption_vs_schedule.csv",
+      "sha256": "89b0c210e29216514a57e30243d91da9b4780d835443887de92955ea61cd3e42",
+      "bytes": 46482
+    },
+    {
+      "path": "cot_release_calendar_with_evidence.csv",
+      "sha256": "8e24666b0f1f91c6e4680fd4fe2a63787ee9462a3da00c58dea89bfa813deea7",
+      "bytes": 168327
+    },
+    {
+      "path": "cpi_archive_dates.json",
+      "sha256": "760f1c1deed81e9076e382cbab0940b2c460d06f0ccb5c776dd640b5f8f2c5a3",
+      "bytes": 31509
+    },
+    {
+      "path": "cpi_old_assumption_vs_archive.csv",
+      "sha256": "325bfdf48d6776c12dca14e5ef5c1e7b94dbf7ba9acceaa02379fe857d952c84",
+      "bytes": 10526
+    },
+    {
+      "path": "cpi_release_calendar.csv",
+      "sha256": "28923007db4f882eb563fb2228ae66183c73e34c132286495cb14f68d2dde7de",
+      "bytes": 41536
+    },
+    {
+      "path": "cpi_release_clock_evidence.json",
+      "sha256": "dcfcff9b9cf1a13758aea087483573adbc124c0a83f1b3fce0ef6d57a2b34f82",
+      "bytes": 46075
+    },
+    {
+      "path": "feature_timing_contracts_54.csv",
+      "sha256": "7f58d577747289fe82a677ad38a97f8b08d4bf478a680fbd811f97d0f2437340",
+      "bytes": 36058
+    },
+    {
+      "path": "features_calendar_next_gold_label17.csv",
+      "sha256": "286867053a5814b30accfedab8b4df86e438947d4b2fd9e8ca0ea6ccc78578fd",
+      "bytes": 2274182
+    },
+    {
+      "path": "features_calendar_same_label_gold17.csv",
+      "sha256": "831629e00831c3ee2fac8e684cac0185e789eba20d52599ef94a4a972d59a171",
+      "bytes": 2273392
+    },
+    {
+      "path": "features_late_vendor_buffer60min.csv",
+      "sha256": "83b2289626f21f2f53161d086eebbce13ca3544d199a81e607acd9d67582b99a",
+      "bytes": 2272334
+    },
+    {
+      "path": "features_old_lags_plus_discovered_floors.csv",
+      "sha256": "0e3023603389f548cd377627df1df381d52da08bf702da750c971c1973317639",
+      "bytes": 2177432
+    },
+    {
+      "path": "fomc_announcement_vs_dff_examples.csv",
+      "sha256": "bcfe3816320acdc7d041695cd72535b1a90a188117ba3946fd2ef4e9ea417327",
+      "bytes": 546
+    },
+    {
+      "path": "input_availability_PROXY_calendar_next_gold_label17.csv",
+      "sha256": "bb299ff72eaf8539d816a4c097e00e9677ac622fd3a86a77ee7f995711606252",
+      "bytes": 3649626
+    },
+    {
+      "path": "input_availability_PROXY_calendar_same_label_gold17.csv",
+      "sha256": "dbbabe718ccd193ee713b2b2cf45c7747364e5d7ba1191c3f588e049471fcdcd",
+      "bytes": 3648976
+    },
+    {
+      "path": "input_availability_PROXY_late_vendor_buffer60min.csv",
+      "sha256": "110ca67ae5e9153b1ec8eca59f48e642134f0fd3037c783b7e6f5d2091dee0d8",
+      "bytes": 3648201
+    },
+    {
+      "path": "old_selections_before_discovered_release.csv",
+      "sha256": "e4df6a62e0375fa170cdd49ba323c72e47f7c1e6268416f690da6bcd58f72a73",
+      "bytes": 457790
+    },
+    {
+      "path": "source_asof_join_audit.csv",
+      "sha256": "93b6494610ac70b6cd599bf2d9ea2db8e23a3a426b2d1f1e91521ff8dd68a295",
+      "bytes": 10276636
+    },
+    {
+      "path": "source_evidence.json",
+      "sha256": "1837e3f059764ee62b5dd0b50f423cd2a23a527bb0a5e92b4b9981935046dd2f",
+      "bytes": 3352
+    },
+    {
+      "path": "summary.json",
+      "sha256": "08b6a6ed1076cd627c1fe521d52175e97f21e1ad92bedfc14e35e8b47524d68f",
+      "bytes": 1523
+    },
+    {
+      "path": "timestamp_inventory.json",
+      "sha256": "4707ece9d9fbf6c4342e0e4ebdae4890a43d2fe7641414f82bc57e6f6992b511",
+      "bytes": 1632
+    },
+    {
+      "path": "timing_sensitivity_same_sample.csv",
+      "sha256": "f38f0bd185c82f473bbd4b1ec251f9dad6ffa0213d3ec299f5b476f02d1a8092",
+      "bytes": 106800
+    },
+    {
+      "path": "verification.json",
+      "sha256": "db7c3be0ecc574d066e59f9a0e857f7739f0e1bcf0d11593ced4b314915eeb43",
+      "bytes": 257
+    }
+  ]
+}

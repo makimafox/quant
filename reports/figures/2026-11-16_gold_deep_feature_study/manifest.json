@@ -1,0 +1,206 @@
+{
+  "created_utc": "2026-11-16T16:33:37.390687+00:00",
+  "classification": "EXPLORATORY_DESCRIPTIVE_FEATURE_RESEARCH",
+  "git_head": "8c3649a97345ff5562d2399dfbbb1a0f4ea2dde3",
+  "python": "3.13.15 (main, Aug  5 2026, 12:25:43) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "pandas": "2.3.3",
+  "numpy": "2.3.5",
+  "statsmodels": "0.15.0",
+  "input_files": [
+    {
+      "path": "src/quant/data/cleaned/cleaned_market_prices.csv",
+      "sha256": "e7662cdaa753883553dd66f2a5e335126d8e61c25e1ccc1053c06cb7ec3bb05e"
+    },
+    {
+      "path": "src/quant/data/cleaned/cleaned_macro_indicators.csv",
+      "sha256": "37bbb646c0f1a47c8bcdaaef6e9d6a01c2ff96af9ab51b60b05d6bf06c3f7e01"
+    },
+    {
+      "path": "src/quant/data/cleaned/cleaned_cot_positioning.csv",
+      "sha256": "28f2e2c2ea5b8f2ecfaaa9932cb3ecf9bcdd6668739d7958be3de2a6e2d53003"
+    },
+    {
+      "path": "src/quant/data/cleaned/quality/clean_run_manifest.json",
+      "sha256": "ef97105ee72b13cc5ddfe9f12e22867a5ec95fd92bc22358ed1c842af46f6f8f"
+    }
+  ],
+  "analysis_script_sha256": "9a2a7434b667ad2b5026dd4594d31880ce986c6e717fc986e1fbfc8a098ad261",
+  "parameters": {
+    "price_windows": [
+      5,
+      20,
+      60
+    ],
+    "outcome_horizons": [
+      1,
+      5,
+      20
+    ],
+    "era_split_years": [
+      2019,
+      2022
+    ],
+    "DFF_major_step_bps": 10,
+    "daily_macro_delay_days": [
+      3,
+      5
+    ],
+    "cot_delay_days": [
+      7,
+      10
+    ],
+    "cpi_assumed_publication": "next month20 / following month20",
+    "cross_market_lag_gold_rows": [
+      1,
+      2
+    ],
+    "bootstrap_blocks": [
+      10,
+      20,
+      60
+    ],
+    "bootstrap_resamples": 600,
+    "seed": 20261116
+  },
+  "models_trained": false,
+  "independent_audit": "not performed",
+  "additional_raw_history_inventory": {
+    "XAUUSD": {
+      "path": "src/quant/data/raw/XAUUSD_raw.csv",
+      "sha256": "cdf7ea82e00d98d748e1de01994e4056625a206243796dee93c88a0f9b8627a4",
+      "used_in_empirical_feature_values": false
+    },
+    "XAGUSD": {
+      "path": "src/quant/data/raw/XAGUSD_raw.csv",
+      "sha256": "7be572453da100558ac5ec1f172cf9d88bcac248ecd72460858de924a2217fdc",
+      "used_in_empirical_feature_values": false
+    },
+    "CPIAUCSL": {
+      "path": "src/quant/data/raw/CPIAUCSL_raw.csv",
+      "sha256": "b55ba6ecb42e0b7795f1f19fff7312d696c2b3c5625b29ca7467dd603c911b7e",
+      "used_in_empirical_feature_values": false
+    },
+    "GOLD_COT": {
+      "path": "src/quant/data/raw/GOLD_COT_raw.csv",
+      "sha256": "634c02dc49600da95915abd325282e56c74fd07a5fc4e430a2e7ed74223cf5d8",
+      "used_in_empirical_feature_values": false
+    }
+  },
+  "outputs": [
+    {
+      "path": "01_gold_history.png",
+      "sha256": "c000e46e7e103d50edd7bf0651f66013d879c5c6ce9d192430f65e72768dd5f0",
+      "bytes": 212352
+    },
+    {
+      "path": "02_screen.png",
+      "sha256": "3ebbf706664908c840fd217cce3ffb1b70cc9a5bbcb55d3846a2578123a752bc",
+      "bytes": 68709
+    },
+    {
+      "path": "03_screen.png",
+      "sha256": "66dc920571c83dbc26e1a4fe7918f29bebe2a147a24279c870845f952f98b92d",
+      "bytes": 67977
+    },
+    {
+      "path": "04_dff_step_proxy_paths.png",
+      "sha256": "115f4ef2fe6de7abd9d03e73da210b9d351734fb143f3884af1cb285b78d230f",
+      "bytes": 83291
+    },
+    {
+      "path": "Gold_Deep_Feature_Report_TH.html",
+      "sha256": "dd65eacab2ebf7e61e514b55f0ea000b1fb6e5399186ae360b7cc38c36631551",
+      "bytes": 651678
+    },
+    {
+      "path": "Gold_Deep_Feature_Report_TH.md",
+      "sha256": "c5e4578d04a3058fa4fcc8ca688bc10946a39645d6d75dac1da4cb272a18e0b9",
+      "bytes": 67042
+    },
+    {
+      "path": "analyze.py",
+      "sha256": "9a2a7434b667ad2b5026dd4594d31880ce986c6e717fc986e1fbfc8a098ad261",
+      "bytes": 36413
+    },
+    {
+      "path": "annual_history.csv",
+      "sha256": "9d58dc83003df34bbab6de0a1bb112114d29a224a877c9c8ae1a0c6c316e1976",
+      "bytes": 1527
+    },
+    {
+      "path": "block_bootstrap_fixed_contrasts.csv",
+      "sha256": "f2e97755fe8be34ba50e1bc81e111cd2629e4d7de94f78f5023b9fb6ad31c050",
+      "bytes": 668
+    },
+    {
+      "path": "build_report.py",
+      "sha256": "723fb12e7ebe3e66b9ad8378454f06c710824f88e68f9031d9819f106ac26f3e",
+      "bytes": 60061
+    },
+    {
+      "path": "channels_by_lag_and_era.csv",
+      "sha256": "d0be50ce27e96edbccea6037ff4ad6d545ff0800b026ed223ec6217f801116e4",
+      "bytes": 5182
+    },
+    {
+      "path": "conditional_states.csv",
+      "sha256": "c4a06c6fa70f6fc6af88a7249db3565ae47290f082874a682457985797d4611a",
+      "bytes": 19844
+    },
+    {
+      "path": "cot_native_weekly.csv",
+      "sha256": "0e7ede065b4e843cc1d7b1b3dead16753efd9b5eed1b62f805d2c65b5369bc3a",
+      "bytes": 1261
+    },
+    {
+      "path": "cot_rank_window_sensitivity.csv",
+      "sha256": "5f5b9c9130ef4be0d721206691b59622eafa7f50a909f36cc930d2ee994f72d5",
+      "bytes": 1035
+    },
+    {
+      "path": "cpi_native_monthly.csv",
+      "sha256": "8acddb98956d9c5abc44c2b426b6e8ea421c4f1c55b80447c2a9aeedc5adaede",
+      "bytes": 374
+    },
+    {
+      "path": "drawdown_episodes_descriptive.csv",
+      "sha256": "250ec2b674855ddfaea137f9394f3d131badce3b6e2118465590bad306d06182",
+      "bytes": 10351
+    },
+    {
+      "path": "exploratory_feature_matrix.csv",
+      "sha256": "6b900a820e3e9783ad26f0a330fc1986771131d1b6a25ca3c47ba1982e2dfc31",
+      "bytes": 2319793
+    },
+    {
+      "path": "feature_catalog.csv",
+      "sha256": "60d74469b366d9cdb00a8885fbe94967310fb03992a9ca6678e741a4749bb250",
+      "bytes": 18772
+    },
+    {
+      "path": "feature_outcome_screen.csv",
+      "sha256": "df0e72d77ddbdc6d36d5e3b637c1a7e3e5a44d275ff347bb91a3e3a852acffb2",
+      "bytes": 81858
+    },
+    {
+      "path": "large_dff_change_event_paths.csv",
+      "sha256": "a13eb526a74890fad9ae8a08ed4af7b8494a9fef64aa954e39195a1df182eb83",
+      "bytes": 53478
+    },
+    {
+      "path": "large_dff_change_events_NOT_FOMC.csv",
+      "sha256": "8d71bb74bca92667d5c0ae8d02163b913513d4c76c6b8819582099705a1e0528",
+      "bytes": 4431
+    },
+    {
+      "path": "redundancy_abs_r_ge085.csv",
+      "sha256": "bfdc545c8d650f609849cb407c28f9e32b46ab4d3e6f6e719fb4bf1bb147fbdd",
+      "bytes": 563
+    },
+    {
+      "path": "summary.json",
+      "sha256": "95102bd56c64d2edea8a31aa6abc3fea8d839a74a9c6ecff64566506cec11d97",
+      "bytes": 2337
+    }
+  ]
+}

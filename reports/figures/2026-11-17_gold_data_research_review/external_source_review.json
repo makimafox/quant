@@ -1,0 +1,222 @@
+[
+  {
+    "id": "R01",
+    "title": "Chicago Fed: What Drives Gold Prices? (2021)",
+    "url": "https://www.chicagofed.org/publications/chicago-fed-letter/2021/464",
+    "review_depth": "PRIMARY_RESEARCH_FULL_PAGE",
+    "observed": "วิเคราะห์ความคาดหวังเงินเฟ้อ ผลตอบแทนจริง และความกังวล ใช้หลายความถี่",
+    "application_to_project": "สนับสนุนว่าต้องแยก CPI ที่เกิดแล้วออกจากเงินเฟ้อที่ตลาดคาด และให้ความสัมพันธ์เปลี่ยนตามช่วง",
+    "limitation": "ไม่มีผลทดสอบโมเดลของเรา; ความสัมพันธ์ในงานไม่ใช่สาเหตุที่ยืนยันแล้ว",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R02",
+    "title": "Forecasting gold price using machine learning methodologies (2023)",
+    "url": "https://doi.org/10.1016/j.chaos.2023.114079",
+    "review_depth": "PUBLISHER_ABSTRACT_ONLY_FULLTEXT403",
+    "observed": "ใช้ตลาดหุ้นหลายประเทศ VIX สินค้าโภคภัณฑ์ พันธบัตร และค่าหน่วงย้อนหลัง",
+    "application_to_project": "เทียบกับ G17–G32 ของเรา: มีหลายหมวดแล้ว ควรตรวจเวลาและข้อมูลเพิ่มจริงก่อนเพิ่มหุ้นทุกประเทศ",
+    "limitation": "อ่านบทคัดย่อ/ส่วนสรุปผู้พิมพ์ที่ค้นพบ; full page403 ไม่ได้ตรวจ protocol หรือทำซ้ำคะแนน",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R03",
+    "title": "The asymmetric volatility in the gold market revisited (2017)",
+    "url": "https://doi.org/10.1016/j.econlet.2016.11.027",
+    "review_depth": "PUBLISHER_ABSTRACT_AND_METHOD_EXCERPT",
+    "observed": "ใช้ intraday gold futures และแยกความแปรปรวนขาขึ้น/ขาลงใน rolling HAR",
+    "application_to_project": "G09–G13 มีแนวคิดใกล้เคียง แต่ daily close-to-close ของเราไม่เท่ากับ realized intraday variance",
+    "limitation": "ไม่ยืมผลกำไรหรือผลทดสอบมาอ้างกับ XAUUSD; ไม่ได้ทำซ้ำงาน",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R04",
+    "title": "Microsoft Qlib: Alpha158 source code",
+    "url": "https://github.com/microsoft/qlib/blob/main/qlib/contrib/data/loader.py",
+    "review_depth": "PRIMARY_CODE_INSPECTED",
+    "observed": "มีสัดส่วนแท่งราคา แนวโน้ม rolling R² และค่าที่เหลือจากเส้นแนวโน้ม",
+    "application_to_project": "ใช้ตรวจแนวคิด P10–P12 และการปรับสเกล ราคา/OHLC ของเราพอคำนวณบางส่วน",
+    "limitation": "เป็นโครงงานข้อมูลหุ้น ไม่ใช่หลักฐานว่าทุกสูตรใช้กับทองได้; ไม่คัดลอก volume/VWAP ที่ไม่มีความหมายตรง",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R05",
+    "title": "Microsoft Qlib: data and fit-period documentation",
+    "url": "https://github.com/microsoft/qlib/blob/main/docs/component/data.rst",
+    "review_depth": "PRIMARY_DOCUMENTATION",
+    "observed": "แยกช่วง fit preprocessing และนิยาม label ตามเวลาที่ซื้อขายได้",
+    "application_to_project": "ใช้เป็นแนวทางแยกเวลารู้ข้อมูลกับเป้าหมายจริงก่อนเลือกฟีเจอร์",
+    "limitation": "label ซื้อขายหุ้นจีนของ Qlib ใช้แทนแท่ง XAUUSD ของเราไม่ได้",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R06",
+    "title": "Gold Price Prediction Project: Random Forest GLD example",
+    "url": "https://github.com/jigyasaG18/Gold-Price-Prediction-Project-using-Machine-Learning/blob/main/README.md",
+    "review_depth": "AUTHOR_README_CODE_INSPECTED_NOT_EXECUTED",
+    "observed": "ใช้ SPX/USO/SLV/EURUSD แถวเดียวกันประมาณ GLD และ train_test_split โดยไม่กำหนด shuffle=False รายงาน R² ราว0.989",
+    "application_to_project": "ใช้เป็นตัวอย่างว่าคะแนนสูงต้องถามว่าวัดอะไร: GLD ETF หรือทอง spot, ราคาเวลาเดียวกันหรือราคาอนาคต",
+    "limitation": "target ไม่ได้เลื่อนไปอนาคตในโค้ดที่แสดง และสุ่มปะปนเวลา จึงเทียบกับการพยากรณ์อนาคตของเราไม่ได้",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R07",
+    "title": "scikit-learn train_test_split documentation",
+    "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html",
+    "review_depth": "PRIMARY_API_DOCUMENTATION",
+    "observed": "ค่าเริ่มต้น shuffle=True",
+    "application_to_project": "ช่วยยืนยันวิธีแบ่งข้อมูลในตัวอย่าง GitHub",
+    "limitation": "เอกสาร API ไม่ใช่บททดสอบการพยากรณ์ทอง",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R08",
+    "title": "Hugging Face: historical-gold-prices",
+    "url": "https://huggingface.co/datasets/ismailtasdelen/historical-gold-prices",
+    "review_depth": "DATASET_CARD_AND_VIEWER_INSPECTED",
+    "observed": "การ์ดผสมประวัติ annual/monthly กับ Yahoo GC=F daily futures; viewer มี annual_derived ซ้ำข้ามเดือน",
+    "application_to_project": "เป็นบทเรียนเรื่องหน่วย ความถี่ และ futures/spot; รายการ indicator หลายตัวคำนวณจากข้อมูลเราได้อยู่แล้ว",
+    "limitation": "ไม่ใช่ข้อมูล XAUUSD ของโปรเจกต์ ไม่ได้นำมาใช้หรือถือข้อมูลปี1833เป็น daily history; ไม่ได้ตรวจไฟล์ทั้งชุด",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R09",
+    "title": "Hugging Face: FinGPT/fingpt-headline",
+    "url": "https://huggingface.co/datasets/FinGPT/fingpt-headline",
+    "review_depth": "DATASET_CARD_AND_VIEWER_INSPECTED",
+    "observed": "viewer มี input/instruction/output สำหรับจำแนกพาดหัว รวมถึงข่าวว่าทองขึ้นหรือลงไปแล้ว",
+    "application_to_project": "ใช้แนวคิดแยกข่าวรายงานอดีตจากข่าวมองอนาคต หากภายหลังเรามีข่าวที่เก็บเวลาจริง",
+    "limitation": "ไม่ใช่ target ผลตอบแทนทองในอนาคต; schema ที่เห็นไม่มีเวลาข่าวพร้อม join จึงไม่ได้เอามาเติมแถวราคาทอง",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R10",
+    "title": "FinGPT Sentiment Analysis v3 methodology README",
+    "url": "https://github.com/AI4Finance-Foundation/FinGPT/blob/master/fingpt/FinGPT_Sentiment_Analysis_v3/README.md",
+    "review_depth": "PRIMARY_AUTHOR_DOCUMENTATION",
+    "observed": "คะแนน sentiment จำแนกภาษา และต้องแยกจากการสูง/ต่ำกว่าคาด",
+    "application_to_project": "ช่วยออกแบบข้อมูลข่าวให้ตอบเรื่อง event/expectations ไม่ใช่เพียงบวก/ลบของภาษา",
+    "limitation": "คะแนน F1 จำแนกข้อความไม่ใช่ความแม่นยำทำนายทอง",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R11",
+    "title": "FRED T10YIE",
+    "url": "https://fred.stlouisfed.org/series/T10YIE",
+    "review_depth": "PRIMARY_SERIES_METADATA",
+    "observed": "อัตรา breakeven inflation10ปี รายวัน คำนวณจาก DGS10 และ DFII10",
+    "application_to_project": "เพิ่มมุมเงินเฟ้อที่สะท้อนในราคาพันธบัตรเพื่อเทียบกับ CPI ที่เกิดแล้ว",
+    "limitation": "มี inflation-risk/liquidity premia และมีข้อมูลซ้ำทางพีชคณิตกับ nominal/real yield; ไม่ใช่ความคาดหวังบริสุทธิ์",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R12",
+    "title": "FRED DGS2",
+    "url": "https://fred.stlouisfed.org/series/DGS2",
+    "review_depth": "PRIMARY_SERIES_METADATA",
+    "observed": "ผลตอบแทนพันธบัตรรัฐบาลสหรัฐอายุ2ปี %ต่อปี รายวัน",
+    "application_to_project": "ทดลองมุมคาดหมายเส้นทางดอกเบี้ยเพิ่มเติมจาก DFF ที่เกิดจริง",
+    "limitation": "ผลตอบแทน2ปีมีปัจจัยอื่นด้วย ไม่เท่ากับความคาดหวังอัตรา Fed ล้วน",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R13",
+    "title": "FRED GVZCLS",
+    "url": "https://fred.stlouisfed.org/series/GVZCLS",
+    "review_depth": "PRIMARY_SERIES_METADATA",
+    "observed": "Cboe Gold ETF Volatility Index มีค่าปิดรายวัน",
+    "application_to_project": "มีเป้าหมายตรงกับความเสี่ยงทองมากกว่า VIX หุ้น",
+    "limitation": "เป็นทองผ่าน GLD options และหน่วยดัชนี annualized ไม่ใช่ daily Gold return %",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R14",
+    "title": "Cboe: GVZ product definition",
+    "url": "https://cdn.cboe.com/resources/regulation/circulars/regulatory/RG11-048.pdf",
+    "review_depth": "PRIMARY_EXCHANGE_DESCRIPTION",
+    "observed": "GVZ ประเมินความผันผวนคาดหมาย30วันจาก GLD options ตามวิธี VIX",
+    "application_to_project": "ตรวจ implied-versus-past volatility โดยปรับหน่วยให้ตรงก่อน",
+    "limitation": "ETF options ไม่ใช่ความผันผวน spot ที่รับประกันว่าจะเกิดจริง",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R15",
+    "title": "World Gold Council: Gold ETFs holdings and flows",
+    "url": "https://www.gold.org/goldhub/data/gold-etfs-holdings-and-flows",
+    "review_depth": "PRIMARY_DATA_METHODOLOGY_PAGE",
+    "observed": "แยกทองที่ถือหน่วยตันกับ flow USD มีอัปเดตรายสัปดาห์/เดือน",
+    "application_to_project": "เพิ่มข้อมูลความต้องการผ่านกองทุนที่ไม่ได้อยู่ใน COT ของเรา",
+    "limitation": "ต้องใช้เวลาที่เผยแพร่; AUM เพิ่มอาจเกิดจากราคาทองขึ้น ไม่ใช่เงินไหลเข้า",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R16",
+    "title": "SPDR Gold Shares: historical data",
+    "url": "https://www.spdrgoldshares.com/usa/gld/",
+    "review_depth": "PRIMARY_FUND_PAGE",
+    "observed": "มี historical archive และทองที่กองทุนถือ; trade-date และ settlement-date มีความต่าง",
+    "application_to_project": "เริ่มตรวจ holdings รายกอง เช่น GLD ก่อนขยายหลายกอง",
+    "limitation": "GLD กองเดียวไม่เท่ากับความต้องการทั้งโลก และเวลาปิด benchmark ไม่เท่ากับ feed ของเรา",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R17",
+    "title": "CFTC: Disaggregated COT explanatory notes",
+    "url": "https://www.cftc.gov/MarketReports/CommitmentsofTraders/DisaggregatedExplanatoryNotes/index.htm",
+    "review_depth": "PRIMARY_REGULATOR_DEFINITIONS",
+    "observed": "แยก Producer/Merchant/Processor/User, Swap Dealers, Managed Money, Other Reportables",
+    "application_to_project": "ช่วยตอบว่าภายใต้ยอด non-commercial รวม ใครถืออะไร และความหนาแน่นของ managed money",
+    "limitation": "ยังเป็นยอดคงค้างและการจัดกลุ่มคน ไม่ได้บอกทุกธุรกรรมเป็น hedge/speculation; ใช้ report type เดียวกัน",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R18",
+    "title": "SF Fed: US Monetary Policy Event-Study Database",
+    "url": "https://www.frbsf.org/research-and-insights/data-and-indicators/us-monetary-policy-event-study-database/",
+    "review_depth": "PRIMARY_RESEARCH_DATA_PAGE",
+    "observed": "มีการเปลี่ยนราคา/อัตราในหน้าต่างแคบรอบ statement/press conference/minutes พร้อมเวลาและโค้ดสร้าง surprise",
+    "application_to_project": "ตอบช่องว่าง DFF: แยกส่วนที่ตลาดไม่คาดไว้จากการเปลี่ยนอัตราที่ทราบแล้ว",
+    "limitation": "derived surprise อาจเป็นงานวิจัยย้อนหลัง/แก้เวอร์ชัน; ต้องตรวจเผยแพร่จริง และ daily Gold ไม่พอวัด intraday effect",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R19",
+    "title": "ALFRED: historical vintages",
+    "url": "https://alfred.stlouisfed.org/",
+    "review_depth": "PRIMARY_DATA_ARCHIVE",
+    "observed": "เรียกเวอร์ชันข้อมูลเศรษฐกิจที่มี ณ วันในอดีตได้",
+    "application_to_project": "แก้ปัญหา CPI latest-vintage ในโปรเจกต์โดยตรวจความครอบคลุมแต่ละ series",
+    "limitation": "vintage date อย่างเดียวไม่รับรองเวลาได้รับ feed ระหว่างวัน",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R20",
+    "title": "Caldara/Iacoviello: Geopolitical Risk index and replication",
+    "url": "https://www.matteoiacoviello.com/gpr.htm",
+    "review_depth": "AUTHOR_DATA_AND_REPLICATION_PAGE",
+    "observed": "มี monthly และ daily index; daily file อัปเดตรายสัปดาห์และมี archived vintages",
+    "application_to_project": "เพิ่มบริบทข่าวความเสี่ยงที่อาจต่างจากความกลัวหุ้นของ VIX",
+    "limitation": "daily observation ไม่ได้แปลว่ารู้ค่าได้วันนั้น ต้องใช้เวลาปล่อยชุดและระวัง revised/text source effects",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R21",
+    "title": "World Gold Council: official gold reserves",
+    "url": "https://www.gold.org/goldhub/data/gold-reserves-by-country",
+    "review_depth": "PRIMARY_DATA_METHODOLOGY_PAGE",
+    "observed": "เปลี่ยนทองสำรองหน่วยตัน รายเดือน/ไตรมาส; เอกสารระบุ monthly data ล่าช้าสองเดือน",
+    "application_to_project": "ใช้บริบทอุปสงค์ระยะหลายสัปดาห์/เดือนที่ COT ไม่ครอบคลุม",
+    "limitation": "ไม่เหมาะใช้เป็นข่าวซื้อรายวัน ต้องไม่ย้อนใส่ข้อมูลที่ตอนนั้นยังไม่ประกาศ",
+    "access_date": "2026-11-17"
+  },
+  {
+    "id": "R22",
+    "title": "Federal Reserve: inflation compensation and premiums",
+    "url": "https://www.federalreserve.gov/data/yield-curve-tables/feds200805_1.html",
+    "review_depth": "PRIMARY_RESEARCH_DATA_NOTES",
+    "observed": "breakeven rates มี inflation risk premium และส่วนต่างสภาพคล่องของพันธบัตร",
+    "application_to_project": "กำกับการตีความT10YIE/nominal-real decompositionให้เป็น inflation compensation",
+    "limitation": "ไม่ใช้breakevenเป็นความคาดหมายเงินเฟ้อบริสุทธิ์ และงานประมาณโครงสร้างอาจแก้ย้อนหลัง",
+    "access_date": "2026-11-17"
+  }
+]

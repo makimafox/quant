@@ -1,0 +1,70 @@
+{
+  "gold_sessions": 2581,
+  "date_start": "2016-09-26",
+  "date_end": "2026-09-24",
+  "feature_concepts": 54,
+  "native_cpi_months": 119,
+  "valid_cpi_months": 118,
+  "cot_reports": 522,
+  "rate_steps": {
+    "('gold_after1_pct', 'count')": {
+      "cut": 13,
+      "rise": 23
+    },
+    "('gold_after1_pct', 'mean')": {
+      "cut": 0.41495844583450636,
+      "rise": -0.15915822803244348
+    },
+    "('gold_after1_pct', 'median')": {
+      "cut": 0.6249912139616676,
+      "rise": 0.19462710303201902
+    },
+    "('gold_after5_pct', 'count')": {
+      "cut": 13,
+      "rise": 23
+    },
+    "('gold_after5_pct', 'mean')": {
+      "cut": 0.31808779994727787,
+      "rise": 0.017802704466089905
+    },
+    "('gold_after5_pct', 'median')": {
+      "cut": 1.0537642665374491,
+      "rise": -0.26930781451772745
+    },
+    "('gold_after20_pct', 'count')": {
+      "cut": 13,
+      "rise": 22
+    },
+    "('gold_after20_pct', 'mean')": {
+      "cut": 3.5521429400119016,
+      "rise": 0.7642572055873326
+    },
+    "('gold_after20_pct', 'median')": {
+      "cut": 3.729396104071281,
+      "rise": -0.11046930545184352
+    }
+  },
+  "rate_steps_overlapping": 9,
+  "cot_accounting": {
+    "spec_net_stored_vs_recomputed_max_contracts": 0.0,
+    "three_group_net_sum_max_abs": 9.71445146547012e-17,
+    "spec_vs_commercial_share_correlation": -0.9933689589935117,
+    "note": "Legacy category shares are constrained by clearing/accounting; not independent investor votes."
+  },
+  "data_quality": {
+    "macro_missing": {
+      "CPIAUCSL": 1,
+      "DFII10": 110
+    },
+    "source_ohlc_invalid": 0,
+    "volume_semantics": "Observed provider volume, not independently verified global spot market volume"
+  },
+  "limitations": [
+    "Exploratory full history; no untouched test period, no model training, no feature importance.",
+    "Source dates are not verified publication timestamps. Delay assumptions only permit sensitivity analysis.",
+    "No FOMC calendar, no forecast consensus, no intraday windows: DFF steps do not identify policy surprises.",
+    "Return windows overlap, state rows cluster. HAC t values descriptive; no multiple-testing adjusted discoveries.",
+    "CPI latest-vintage seasonally adjusted values may differ from historically published values.",
+    "Daily conditional results do not establish a causal chain."
+  ]
+}
