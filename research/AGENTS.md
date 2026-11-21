@@ -23,7 +23,7 @@ Use this file to navigate `research/` and preserve the context behind its eviden
 
 ### Phase work and reporting
 
-- [`quant/`](quant/) — detailed quant research bundles, currently Phase 75 onward. Each `phaseNN/` directory holds that phase’s protocols, analysis, results, audits, and reproducibility records.
+- [`quant/`](quant/) — detailed quant research bundles, currently Phase 75 onward, plus the frozen [`benchmarks/`](quant/benchmarks/) contracts and input audit. Each `phaseNN/` directory holds that phase’s protocols, analysis, results, audits, and reproducibility records.
 - [`benchmarks/`](benchmarks/) — benchmark definitions and execution evidence, including Phases 71, 72, and 74.
 - [`reports/`](reports/) — final research summaries and cross-phase reproducibility manifests.
 

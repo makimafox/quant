@@ -1,0 +1,63 @@
+{
+  "status": "EXPLORATORY_UNVERIFIED_TIMING",
+  "settings": {
+    "protocol": "gold-full-causal-attention-delta-v1",
+    "benchmark_sha256": "9d2c36890ec77401f566fb7ce1b770cbcf925e048557bd256f12666d5872ceeb",
+    "models": [
+      "attention_deltanet2",
+      "attention_delta_rule",
+      "attention_gdn",
+      "attention_kda"
+    ],
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "trials": 30,
+    "epochs": 50,
+    "patience": 5,
+    "seed": 1729,
+    "device": "cpu",
+    "feature_count": 117,
+    "lookback": 8,
+    "source_sha256": {
+      "src/quant/models/gold_full_attention_optuna.py": "c683964a8b13b8c2837aad0f01a2f2c2cce6abd9e0b6f0fd8fcdc2c6b6963662",
+      "src/quant/models/full_attention_delta.py": "c77f0c414f170f2c7e9fcc41301db50eb64b2d10bf771b1f76f2ea5f6543e389",
+      "src/quant/models/gold_optuna_early.py": "1627cde151a428b41517a12edebd975f83516de04b8c0a1d84e81692c1978478",
+      "src/quant/models/gold_benchmark_data.py": "d03cb88a7759e5d3cbbb9e91e98f783b73ca933c15ec98ceb4191fb06b118006",
+      "src/quant/models/gated_deltanet2.py": "63cf36009a5c857c104058bd5b180caaa4846a99dbc13a5840397e47104c8357",
+      "src/quant/models/delta_variants.py": "2391a36fe2b73bf2502285b440427b8922b713ca7baec920f3711441780bd048",
+      "src/quant/models/metrics.py": "3a00d48fc14a3567db1754446815b9c1618bfd99e6ba37220d61d7056306b118"
+    },
+    "runtime": {
+      "python": "3.13.9",
+      "numpy": "2.3.5",
+      "torch": "2.10.0",
+      "optuna": "5.0.0",
+      "pandas": "2.3.3",
+      "scipy": "1.18.1",
+      "scikit-learn": "1.9.1",
+      "hmmlearn": "0.3.3",
+      "autogluon.tabular": "1.6.1"
+    }
+  },
+  "artifacts": {
+    "attention_delta_rule_h1.pt": "a0062b030aa01f7c697e7e2f38edc43ea4da3ee0c5f97b86961c78eb532b36f9",
+    "attention_delta_rule_h20.pt": "0e36a7130c4647175d15ce201a5c8eab5bd56f12743bfc451fecedd52da19803",
+    "attention_delta_rule_h5.pt": "407ba6feb79c2bafe977e4e0b8642f514667a6a868eb5f8d5166c5b15bee35b7",
+    "attention_deltanet2_h1.pt": "004b47acd4f5770246ba062d3768e04636712fded256c6f93c58410e3794a892",
+    "attention_deltanet2_h20.pt": "a2481ff1387e3eea958d8e634185c1a7a0b1580efa1d93abb65cb1dfdb061e07",
+    "attention_deltanet2_h5.pt": "f0c9638311ffe5581b60896b1323d49f655355bb4f06887aaae254db04f4dec6",
+    "attention_gdn_h1.pt": "be66a717e5acc77e32f80c578d39b09747f22bb1be527531fa49b2e20ae23a7f",
+    "attention_gdn_h20.pt": "1355075109ebc0769465ed722924cf21c6d74972e852902ebd20b0ac5721f1d1",
+    "attention_gdn_h5.pt": "e22ce67eeeff14ffa594d93ee625b791bde751b3f3b7b7e87f579bb4897cc77a",
+    "attention_kda_h1.pt": "3efba53f26339e258b6b469969e9537dc827d2b86eb0ba2fe56af6623eeec442",
+    "attention_kda_h20.pt": "d50561ccafa4025b2cc1b0a9e9a15b92002df77e623de8db4b3afc0089bc8279",
+    "attention_kda_h5.pt": "c315db432e82172b34c1b272be2b650652eb67dc2edf973be23901e203472141",
+    "predictions.csv": "6f400ca45c4ea5723db78db8648d9ce3359026ed480456714eb39575a057cf15",
+    "results.csv": "1bfd1e344c9b6636572397dc85221190af225b00bbd4637d875e02a038a35d96",
+    "settings.json": "45ff20d9ef53586ca7fae3c4e1f9984ff1be745956321174a183b64561683ffe",
+    "trials.csv": "95743f4bdf84b0862b729a5b04c8fc678cac737424af8738113664741024ac59"
+  }
+}

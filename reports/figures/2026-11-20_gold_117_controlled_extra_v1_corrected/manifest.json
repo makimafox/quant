@@ -1,0 +1,125 @@
+{
+  "mode": "CONTROLLED_ARCHITECTURE",
+  "status": "EXPLORATORY_UNVERIFIED_TIMING",
+  "contract_sha256": "9d2c36890ec77401f566fb7ce1b770cbcf925e048557bd256f12666d5872ceeb",
+  "registry_sha256": "fe7f2204a11254ced98ada3af29e96da86a1a0d1bddfd2a735f6015939b60343",
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "autogluon_tabular": "1.6.1"
+  },
+  "source_sha256": {
+    "/Users/taechin_kittikraisak/Documents/GitHub/quant/src/quant/models/gold_benchmark_extra.py": "2185ff029f9430f1df228f005f9664ca471440f9b54db179ec184083eef060bb",
+    "src/quant/models/gold_benchmark_data.py": "54b4ec69ba38223eb20669276b55fb6b0ace8f359ebb447c8728b1ae1cbab0ed",
+    "src/quant/models/kernel_regression.py": "fda55bf3bf0a45118a7db360d066c838898e63f656a6d5aeeb18204fff7a216f"
+  },
+  "timings": {
+    "nadaraya_watson_h1": {
+      "seconds": 0.632091749983374,
+      "bandwidth_candidates": [
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "validation_rmse": [
+        0.008742786094340028,
+        0.0082603202508343,
+        0.008257678861497933,
+        0.008257883778636966
+      ],
+      "selected_bandwidth": 32.0
+    },
+    "autogluon_h1": {
+      "seconds": 7.995894250023412,
+      "time_limit_seconds": 20,
+      "best_model": "LightGBM",
+      "generator": "identity",
+      "input_columns_verified": 936
+    },
+    "nadaraya_watson_h5": {
+      "seconds": 0.6225215830199886,
+      "bandwidth_candidates": [
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "validation_rmse": [
+        0.01877581093862077,
+        0.017967224211003767,
+        0.017973749003332658,
+        0.01797345119269287
+      ],
+      "selected_bandwidth": 16.0
+    },
+    "autogluon_h5": {
+      "seconds": 7.303704999998445,
+      "time_limit_seconds": 20,
+      "best_model": "LightGBM",
+      "generator": "identity",
+      "input_columns_verified": 936
+    },
+    "nadaraya_watson_h20": {
+      "seconds": 0.5962734589993488,
+      "bandwidth_candidates": [
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "validation_rmse": [
+        0.03642673983673921,
+        0.034411956249611755,
+        0.03433705266058359,
+        0.03432818098389418
+      ],
+      "selected_bandwidth": 64.0
+    },
+    "autogluon_h20": {
+      "seconds": 7.368569957994623,
+      "time_limit_seconds": 20,
+      "best_model": "LightGBM",
+      "generator": "identity",
+      "input_columns_verified": 936
+    }
+  },
+  "artifacts": {
+    "autogluon_h1/learner.pkl": "36cb7b6136e7ed8668887a471947904808c2756c2c33966f68549b2d058db08d",
+    "autogluon_h1/metadata.json": "c6e1db9ca1689177f0301f52e8db0da755605aa6311e914f10da76cee70a530d",
+    "autogluon_h1/models/LightGBM/model.pkl": "b2cffe201a98dca08b0d47fec39ed152191be1a3f30b68ccd2ee6864b89a9afc",
+    "autogluon_h1/models/trainer.pkl": "f39c4b635b841ac826d69316523754dbafa1d78f1c3d0170307719565ebca4ef",
+    "autogluon_h1/predictor.pkl": "00d46639b3596c6d0af86a6183a94854fcb0d1166f68436b33bbb14ae02a0994",
+    "autogluon_h1/utils/attr/LightGBM/y_pred_proba_val.pkl": "3d9717576c99c7bd75377aa22c5b124748a24ee7b630f6b05cae4c6eff98ecd0",
+    "autogluon_h1/utils/data/X.pkl": "14d22db6f5c906291a5227aeafe3c57665a277b581569ad140817cc6b8f7e0d8",
+    "autogluon_h1/utils/data/X_val.pkl": "6423435127037355211746aa686e94e52bf1cd1b263bc636e6f2599557745426",
+    "autogluon_h1/utils/data/y.pkl": "715c244f9316866656e8df966adee836882f2ed821bcf754062aea0ef185f81d",
+    "autogluon_h1/utils/data/y_val.pkl": "2bb234d35b5c290d341421aa801d7d1d81131ebf648ee7a80476309081a1456f",
+    "autogluon_h1/version.txt": "fdfe13d50cc583494b0bcd54861b89449ecc2337b3f763041f8334ccbd57d167",
+    "autogluon_h20/learner.pkl": "dd5d3b52706fb8ab1086ddb047bc5379c4b468272bfc9bc69d23f29859e3241e",
+    "autogluon_h20/metadata.json": "c6e1db9ca1689177f0301f52e8db0da755605aa6311e914f10da76cee70a530d",
+    "autogluon_h20/models/LightGBM/model.pkl": "30ec1234fad9b57b65b45f87b016d5aa716748c34e409727b0f1bb920c212e8b",
+    "autogluon_h20/models/trainer.pkl": "c20151d63fd27fcb397dd3b993e157e8f8bf94a77c19f291c7954e4565404fe5",
+    "autogluon_h20/predictor.pkl": "00d46639b3596c6d0af86a6183a94854fcb0d1166f68436b33bbb14ae02a0994",
+    "autogluon_h20/utils/attr/LightGBM/y_pred_proba_val.pkl": "ba1b83b87d5fb0d5a8f700fd8113afeb0336c6da56e2b64e6e27b4fce9e9ce18",
+    "autogluon_h20/utils/data/X.pkl": "956e3609a6f2cbcd94cc6bdbfa4ecb661b076c8ea1854c33c7c049990e9baf9b",
+    "autogluon_h20/utils/data/X_val.pkl": "8d5ecb5eca91947a49328d21daac19b3cbce25782b09c4ed1b0bebfbb6ccebfb",
+    "autogluon_h20/utils/data/y.pkl": "eeec0eea13ab3224b67fa07db6876eae1381cac290ec5ab15b2648d7527bce52",
+    "autogluon_h20/utils/data/y_val.pkl": "6fe0a055ea04d2fd5674f1abe5ff4ecd6786648590e3820df0e702ca80aa285d",
+    "autogluon_h20/version.txt": "fdfe13d50cc583494b0bcd54861b89449ecc2337b3f763041f8334ccbd57d167",
+    "autogluon_h5/learner.pkl": "5c4b66f0a43e368e4c45a4ad88af7c13c42b2d727ed3954e2af5c59b246c41b7",
+    "autogluon_h5/metadata.json": "c6e1db9ca1689177f0301f52e8db0da755605aa6311e914f10da76cee70a530d",
+    "autogluon_h5/models/LightGBM/model.pkl": "eb33ece5a50bf70a55822b67f68963eb7362458f1113be90c45b6e87a296b3ed",
+    "autogluon_h5/models/trainer.pkl": "7f7eb548839018b13a394bd13ee62415e72a370cfe77e2dda8beaed1baa1202a",
+    "autogluon_h5/predictor.pkl": "00d46639b3596c6d0af86a6183a94854fcb0d1166f68436b33bbb14ae02a0994",
+    "autogluon_h5/utils/attr/LightGBM/y_pred_proba_val.pkl": "e30bfed2814b42d7dea887c16f749992e3291213d1489201a67bbe5417a5a5df",
+    "autogluon_h5/utils/data/X.pkl": "da42eea831ba7c186ae898ee8dee20ed27dcd9331340456d62fe8219234b36ce",
+    "autogluon_h5/utils/data/X_val.pkl": "beac6da2155f2b2a87a13a106c6854e70bd989f4cb0c742b98632b020a6be1a1",
+    "autogluon_h5/utils/data/y.pkl": "cd62a0ca4af35539adb645ba35632492a2ce1bf2ba8af020db3b81d70d77077d",
+    "autogluon_h5/utils/data/y_val.pkl": "579ec4fec8c65d14678684e105a92ad9bc4747882638d7a8ce34082a51718170",
+    "autogluon_h5/version.txt": "fdfe13d50cc583494b0bcd54861b89449ecc2337b3f763041f8334ccbd57d167",
+    "predictions.csv": "959f9e587456f5b67b06c23c6bbc487f1c330ccc0f4b5bc210ff37e381fc8acf",
+    "results.csv": "2b305b9a0dc8bb01eaf087355fb648784faec62e02c72255c7462ed3166d0288"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "status": "EXPLORATORY_UNVERIFIED",
+  "figure_manifest": {
+    "forecast_comparison.png": {
+      "sha256": "12ed1c9614499e93b2f7dbf1c50ed1558afda313be26522e363f1d4fd4569b11",
+      "interpretation": "RMSE and MAE for six models by horizon."
+    },
+    "predicted_vs_realized.png": {
+      "sha256": "ff8de9fc7a78617acb7c19c4d05af18a0e01072f334ff9b1a060322dbb0c37b1",
+      "interpretation": "Neural predictions against realized returns."
+    },
+    "neural_residuals.png": {
+      "sha256": "f2b64376ec5030331f4a8d4e4a739606a06462b3b2a502aa4bad753069f7968c",
+      "interpretation": "Neural residual distribution by horizon."
+    },
+    "training_validation_loss.png": {
+      "sha256": "3087227019c835484b99bec30e5c58b83c0d5bb81d7c96b8c44cf94a1153013b",
+      "interpretation": "Training and validation scaled MSE by epoch."
+    }
+  },
+  "source_sha256": {
+    "src/quant/models/neural_delta_experiment.py": "03b5952bee3242f076e5bce7a50a0b1468e76c55db84c18c3f9f7d5ad015e482",
+    "src/quant/models/gated_deltanet2.py": "63cf36009a5c857c104058bd5b180caaa4846a99dbc13a5840397e47104c8357",
+    "src/quant/models/delta_pipeline.py": "15fa5e73166cafa9effef87eefb1fc83aa2bb05c76e59a94e502f7b9288457f2",
+    "src/quant/models/unified_research_pipeline.py": "88b20012a73835a52e528e0e615c470c7aaa912075421283a1d7cbe3e71ee17b",
+    "src/quant/models/ridge.py": "1626ef3d9545f0f54fd860005ff6c802b8b33322eafaea6d8d4d50be8c52a4ce"
+  },
+  "artifacts": {
+    "predictions.csv": "e011ca59365f97b9d5f2d343ce02c74a82774670e15d87634b4f2bbdaeb63cc2",
+    "training_loss.csv": "9b576bd97f2a64e24d691f977150447eeb19e3530fbbfae9ee3f9e794bb2cff7",
+    "summary.json": "a630603376613d8e9bba436a9dee359223e4a86d9416b739188f3e81c4156bd7",
+    "diagnostics.json": "1689e817cbd5c8cd3a2ebc23619a38123e1549417877bfb5a64cc914f5eb62b9",
+    "generate_figures.py": "29462abc20e41934d27ed4d84000eafe5bd8c6e9bfc04e4a84fa00f46f680fd9"
+  },
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "torch": "2.10.0"
+  },
+  "execution": "CPU; seed 1729; 5 epochs",
+  "independent_audit": "NOT_PERFORMED"
+}

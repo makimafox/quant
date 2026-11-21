@@ -1,0 +1,57 @@
+{
+  "phase": "gold_target_research",
+  "schema_version": 1,
+  "status": "BLOCKED_BY_VALIDATION_NO_EMPIRICAL_DATASET_EXECUTION",
+  "created_date": "2026-11-19",
+  "repository_head": "b247733b5eed144a2451ed2b6e8186b4817da3fa",
+  "dataset_path": "data/processed/gold-model-dataset-all-features",
+  "dataset_loaded": false,
+  "dataset_fingerprint": null,
+  "source_timing_status": "SOURCE_TIMING_UNVERIFIED",
+  "point_in_time_validation_performed": false,
+  "authorization_basis": {
+    "decision_path": "research/quant/phase86/final_decision.json",
+    "decision": "RESTRICTED",
+    "eligibility_path": "research/quant/phase87/dataset_manifest.json",
+    "eligibility": "NO_ELIGIBLE_DATASET"
+  },
+  "empirical_actions": {
+    "target_construction": false,
+    "model_training": false,
+    "predictions": false,
+    "calibration_fitting": false,
+    "metrics": false,
+    "market_regime_analysis": false,
+    "figures": false
+  },
+  "implemented_helpers": "src/quant/models/target_research.py",
+  "source_hashes_sha256": {
+    "src/quant/models/target_research.py": "d2f134d508097b8fd361911dc22cae7036841f5f0b36ea628e652be8398ea3e3",
+    "tests/models/test_gold_target_research.py": "fcf9e8eee74cea4678ce570b0c0534dc8ba5aad413f74a48585c8cecadb6d4e8"
+  },
+  "focused_synthetic_tests": {
+    "command": "PYTHONPATH=src MPLCONFIGDIR=/private/tmp/mplconfig python -m pytest tests/models/test_gold_target_research.py -q",
+    "result": "9 passed"
+  },
+  "unavailable_empirical_outputs": [
+    "target_distribution_summary.csv",
+    "target_autocorrelation.csv",
+    "target_comparison.csv",
+    "forecast_calibration.csv",
+    "prediction_dispersion.csv",
+    "direction_classification_metrics.csv",
+    "volatility_forecast_metrics.csv",
+    "probabilistic_forecast_metrics.csv",
+    "regime_performance.csv",
+    "walk_forward_target_comparison.csv",
+    "prediction_outputs.csv",
+    "temporal_validation_audit.csv",
+    "empirical_research_figures"
+  ],
+  "required_next_evidence": [
+    "Source-to-row provenance and acquisition/license terms for the included source data.",
+    "Written source-specific authorization for transformation, target construction, ML training, testing/evaluation, model selection, and retention.",
+    "FRED series-owner rights, Yahoo collection/upstream rights, and CFTC retrieval/reuse/attribution evidence.",
+    "Authorized reviewer reconciliation into the structured source-scoped registry."
+  ]
+}

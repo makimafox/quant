@@ -1,0 +1,88 @@
+{
+  "analysis": "stable30_autogluon_development_oof_backtest",
+  "source_model_run": "reports/figures/gold_feature_importance/2026-11-19_stable30_autogluon_optimization",
+  "source_model_manifest_sha256": "eaef40c1a32ded045f3304deb908d56bb447847d14b909e34c1bfbb6c7dcb7d1",
+  "source_predictions_sha256": "743917685f491577daf108cbd62a9c54f5a2968ca2a64db70283d159120e9b6e",
+  "dataset_path": "data/processed/gold-model-dataset-all-features",
+  "input_sha256": {
+    "reports/figures/gold_feature_importance/2026-11-19_stable30_autogluon_optimization/outer_predictions.csv": "743917685f491577daf108cbd62a9c54f5a2968ca2a64db70283d159120e9b6e",
+    "reports/figures/gold_feature_importance/2026-11-19_stable30_autogluon_optimization/manifest.json": "eaef40c1a32ded045f3304deb908d56bb447847d14b909e34c1bfbb6c7dcb7d1",
+    "data/processed/gold-model-dataset-all-features/X.csv": "45bbaccb6f878442b8c55bce1e2b263a56911859113288a574ce6fd2c3a4f9b1",
+    "data/processed/gold-model-dataset-all-features/metadata.csv": "77d697b46e831874e0e2eea8b5475df9d74308d93548416c6db2bdbb11b11a0b",
+    "data/processed/gold-model-dataset-all-features/contract.json": "454c9f9ec1691e9a31ebc3e5251996d37320a5d1da2c36899126f6b42df2604f",
+    "data/processed/gold-model-dataset-all-features/development_split.json": "ae083cdb9dfb2c68daecea640cd1ecc96cba6da379dec198878d6d98530c9a9b",
+    "/Users/taechin_kittikraisak/Documents/GitHub/quant/scripts/backtest_stable30_autogluon.py": "56606ed752e5f9f43d62158e242698fb3af28d4d02b149473c03f033db9195c0",
+    "src/quant/models/backtest.py": "b4e6b0ad891d8e63105c0e74959949d89a5e8b8adc270a0c9e7b7734061a7ad1"
+  },
+  "output_sha256": {
+    "equity_curves.csv": "6f33f3fcbd26012052ed1aa41b46498a32863a7b8a42c2b9de4128b3b0afa544",
+    "report.md": "c6c44d18ec23de35c07ca44e61fe30f92280cbf2c9e876eefdddb2b411fd5831",
+    "trades.csv": "584f01acf492a400cb21dba0032ff73b2731cb9477718c702888ce0672a3a96a",
+    "trading_metrics.csv": "4d175fbcec5dbb66ca337000ffb24934744e3f75652a9f2d8cd26ba05a8bb288"
+  },
+  "development_boundary_exclusive": 2064,
+  "holdout_rows_used": 0,
+  "strategy_configuration": {
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "signal": "sign of predicted return; threshold 0; long-short",
+    "position_size": 1.0,
+    "max_leverage": 1.0,
+    "execution": "next observed close, represented by origin Gold close because feature_observation_date precedes observation_date",
+    "exit": "fixed H observed rows, no take-profit or stop-loss",
+    "overlap": "ignore new signals while a trade is open",
+    "cost_bps_per_side_scenarios": [
+      0.0,
+      5.0,
+      10.0
+    ],
+    "financing_bps_per_observation": 0.0,
+    "annualization_observations_per_year": 252
+  },
+  "evaluation_windows": [
+    {
+      "horizon": 1,
+      "evaluation_origins": 1031,
+      "first_origin_index": 1032,
+      "last_origin_index": 2062,
+      "last_trade_exit_index": 2063,
+      "first_origin_date": "2020-11-05",
+      "last_exit_date": "2024-11-04",
+      "all_target_ends_before_boundary": true
+    },
+    {
+      "horizon": 5,
+      "evaluation_origins": 1027,
+      "first_origin_index": 1032,
+      "last_origin_index": 2058,
+      "last_trade_exit_index": 2063,
+      "first_origin_date": "2020-11-05",
+      "last_exit_date": "2024-11-04",
+      "all_target_ends_before_boundary": true
+    },
+    {
+      "horizon": 20,
+      "evaluation_origins": 1012,
+      "first_origin_index": 1032,
+      "last_origin_index": 2043,
+      "last_trade_exit_index": 2063,
+      "first_origin_date": "2020-11-05",
+      "last_exit_date": "2024-11-04",
+      "all_target_ends_before_boundary": true
+    }
+  ],
+  "validation_status": {
+    "source_predictions_hash_verified": true,
+    "all_forecast_targets_before_boundary": true,
+    "all_simulated_trade_exits_before_boundary": true,
+    "autogluon_and_ridge_same_origins": true
+  },
+  "code_version": {
+    "git_commit": "b247733b5eed144a2451ed2b6e8186b4817da3fa",
+    "backtest_script_sha256": "56606ed752e5f9f43d62158e242698fb3af28d4d02b149473c03f033db9195c0",
+    "backtest_module_sha256": "b4e6b0ad891d8e63105c0e74959949d89a5e8b8adc270a0c9e7b7734061a7ad1"
+  }
+}

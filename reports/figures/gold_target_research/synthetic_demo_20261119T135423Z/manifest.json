@@ -1,0 +1,434 @@
+{
+  "classification": "SOFTWARE_VALIDATION_ONLY",
+  "configuration": {
+    "autogluon_enabled": true,
+    "autogluon_time_limit_seconds": 5,
+    "boundary": 2064,
+    "calibrators": [
+      "linear",
+      "shrinkage",
+      "variance_scaling"
+    ],
+    "feature_configs": {
+      "full117": 117,
+      "gold_only": 8,
+      "stable30": 30
+    },
+    "folds": [
+      "walk_forward_1",
+      "walk_forward_2",
+      "walk_forward_3"
+    ],
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "n_rows": 2064,
+    "quantiles": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "ridge_alpha_candidates": [
+      0.1,
+      10.0,
+      100.0
+    ],
+    "seed": 1729,
+    "synthetic_only": true
+  },
+  "configuration_sha256": "56e390ea2e96014eeb16387d0e2125ce04f1a0d7816ca647c6e04c9b6fc4d3c9",
+  "dataset_fingerprint_sha256": "10fac26ae598cef550fe50431fddee49f28e63f12fa7f10178b326cc83b83901",
+  "dataset_type": "deterministic_synthetic_market; not Gold observations",
+  "evaluation_periods": [
+    {
+      "fold": "walk_forward_1",
+      "horizon": 1,
+      "n": 344,
+      "origin_end_inclusive": 1375,
+      "origin_start": 1032,
+      "task": "direction"
+    },
+    {
+      "fold": "walk_forward_2",
+      "horizon": 1,
+      "n": 344,
+      "origin_end_inclusive": 1719,
+      "origin_start": 1376,
+      "task": "direction"
+    },
+    {
+      "fold": "walk_forward_3",
+      "horizon": 1,
+      "n": 343,
+      "origin_end_inclusive": 2062,
+      "origin_start": 1720,
+      "task": "direction"
+    },
+    {
+      "fold": "walk_forward_1",
+      "horizon": 5,
+      "n": 344,
+      "origin_end_inclusive": 1375,
+      "origin_start": 1032,
+      "task": "direction"
+    },
+    {
+      "fold": "walk_forward_2",
+      "horizon": 5,
+      "n": 344,
+      "origin_end_inclusive": 1719,
+      "origin_start": 1376,
+      "task": "direction"
+    },
+    {
+      "fold": "walk_forward_3",
+      "horizon": 5,
+      "n": 339,
+      "origin_end_inclusive": 2058,
+      "origin_start": 1720,
+      "task": "direction"
+    },
+    {
+      "fold": "walk_forward_1",
+      "horizon": 20,
+      "n": 344,
+      "origin_end_inclusive": 1375,
+      "origin_start": 1032,
+      "task": "direction"
+    },
+    {
+      "fold": "walk_forward_2",
+      "horizon": 20,
+      "n": 344,
+      "origin_end_inclusive": 1719,
+      "origin_start": 1376,
+      "task": "direction"
+    },
+    {
+      "fold": "walk_forward_3",
+      "horizon": 20,
+      "n": 324,
+      "origin_end_inclusive": 2043,
+      "origin_start": 1720,
+      "task": "direction"
+    },
+    {
+      "fold": "walk_forward_1",
+      "horizon": 1,
+      "n": 344,
+      "origin_end_inclusive": 1375,
+      "origin_start": 1032,
+      "task": "probabilistic"
+    },
+    {
+      "fold": "walk_forward_2",
+      "horizon": 1,
+      "n": 344,
+      "origin_end_inclusive": 1719,
+      "origin_start": 1376,
+      "task": "probabilistic"
+    },
+    {
+      "fold": "walk_forward_3",
+      "horizon": 1,
+      "n": 343,
+      "origin_end_inclusive": 2062,
+      "origin_start": 1720,
+      "task": "probabilistic"
+    },
+    {
+      "fold": "walk_forward_1",
+      "horizon": 5,
+      "n": 344,
+      "origin_end_inclusive": 1375,
+      "origin_start": 1032,
+      "task": "probabilistic"
+    },
+    {
+      "fold": "walk_forward_2",
+      "horizon": 5,
+      "n": 344,
+      "origin_end_inclusive": 1719,
+      "origin_start": 1376,
+      "task": "probabilistic"
+    },
+    {
+      "fold": "walk_forward_3",
+      "horizon": 5,
+      "n": 339,
+      "origin_end_inclusive": 2058,
+      "origin_start": 1720,
+      "task": "probabilistic"
+    },
+    {
+      "fold": "walk_forward_1",
+      "horizon": 20,
+      "n": 344,
+      "origin_end_inclusive": 1375,
+      "origin_start": 1032,
+      "task": "probabilistic"
+    },
+    {
+      "fold": "walk_forward_2",
+      "horizon": 20,
+      "n": 344,
+      "origin_end_inclusive": 1719,
+      "origin_start": 1376,
+      "task": "probabilistic"
+    },
+    {
+      "fold": "walk_forward_3",
+      "horizon": 20,
+      "n": 324,
+      "origin_end_inclusive": 2043,
+      "origin_start": 1720,
+      "task": "probabilistic"
+    },
+    {
+      "fold": "walk_forward_1",
+      "horizon": 1,
+      "n": 344,
+      "origin_end_inclusive": 1375,
+      "origin_start": 1032,
+      "task": "return"
+    },
+    {
+      "fold": "walk_forward_2",
+      "horizon": 1,
+      "n": 344,
+      "origin_end_inclusive": 1719,
+      "origin_start": 1376,
+      "task": "return"
+    },
+    {
+      "fold": "walk_forward_3",
+      "horizon": 1,
+      "n": 343,
+      "origin_end_inclusive": 2062,
+      "origin_start": 1720,
+      "task": "return"
+    },
+    {
+      "fold": "walk_forward_1",
+      "horizon": 5,
+      "n": 344,
+      "origin_end_inclusive": 1375,
+      "origin_start": 1032,
+      "task": "return"
+    },
+    {
+      "fold": "walk_forward_2",
+      "horizon": 5,
+      "n": 344,
+      "origin_end_inclusive": 1719,
+      "origin_start": 1376,
+      "task": "return"
+    },
+    {
+      "fold": "walk_forward_3",
+      "horizon": 5,
+      "n": 339,
+      "origin_end_inclusive": 2058,
+      "origin_start": 1720,
+      "task": "return"
+    },
+    {
+      "fold": "walk_forward_1",
+      "horizon": 20,
+      "n": 344,
+      "origin_end_inclusive": 1375,
+      "origin_start": 1032,
+      "task": "return"
+    },
+    {
+      "fold": "walk_forward_2",
+      "horizon": 20,
+      "n": 344,
+      "origin_end_inclusive": 1719,
+      "origin_start": 1376,
+      "task": "return"
+    },
+    {
+      "fold": "walk_forward_3",
+      "horizon": 20,
+      "n": 324,
+      "origin_end_inclusive": 2043,
+      "origin_start": 1720,
+      "task": "return"
+    },
+    {
+      "fold": "walk_forward_1",
+      "horizon": 1,
+      "n": 344,
+      "origin_end_inclusive": 1375,
+      "origin_start": 1032,
+      "task": "volatility"
+    },
+    {
+      "fold": "walk_forward_2",
+      "horizon": 1,
+      "n": 344,
+      "origin_end_inclusive": 1719,
+      "origin_start": 1376,
+      "task": "volatility"
+    },
+    {
+      "fold": "walk_forward_3",
+      "horizon": 1,
+      "n": 343,
+      "origin_end_inclusive": 2062,
+      "origin_start": 1720,
+      "task": "volatility"
+    },
+    {
+      "fold": "walk_forward_1",
+      "horizon": 5,
+      "n": 344,
+      "origin_end_inclusive": 1375,
+      "origin_start": 1032,
+      "task": "volatility"
+    },
+    {
+      "fold": "walk_forward_2",
+      "horizon": 5,
+      "n": 344,
+      "origin_end_inclusive": 1719,
+      "origin_start": 1376,
+      "task": "volatility"
+    },
+    {
+      "fold": "walk_forward_3",
+      "horizon": 5,
+      "n": 339,
+      "origin_end_inclusive": 2058,
+      "origin_start": 1720,
+      "task": "volatility"
+    },
+    {
+      "fold": "walk_forward_1",
+      "horizon": 20,
+      "n": 344,
+      "origin_end_inclusive": 1375,
+      "origin_start": 1032,
+      "task": "volatility"
+    },
+    {
+      "fold": "walk_forward_2",
+      "horizon": 20,
+      "n": 344,
+      "origin_end_inclusive": 1719,
+      "origin_start": 1376,
+      "task": "volatility"
+    },
+    {
+      "fold": "walk_forward_3",
+      "horizon": 20,
+      "n": 324,
+      "origin_end_inclusive": 2043,
+      "origin_start": 1720,
+      "task": "volatility"
+    }
+  ],
+  "figure_exports_each": [
+    "PNG 300 DPI",
+    "SVG",
+    "PDF"
+  ],
+  "files_sha256": {
+    "direction_classification_metrics.csv": "5c13c1b30109c7118ea758f476234af8c2c392f758744aea0096499f1b69325a",
+    "direction_reliability.csv": "83d21e05ccd19312b50bf7f40ef0a11147d15c5943e068b44d9bb18469994072",
+    "figures/01_target_distribution_by_horizon.pdf": "7721838ab683573e5a9ec321960d246670ac7b432e7101c439080118df58a05e",
+    "figures/01_target_distribution_by_horizon.png": "35eb75c7248e98d97cf9f2d0fe32f65aedd833429b6b2559b572ba3cc1428c9e",
+    "figures/01_target_distribution_by_horizon.svg": "2339538821db3d3d5375f65259ace0add11369258a8173bdb42a0cd85e8655c2",
+    "figures/02_return_autocorrelation.pdf": "6ef47861e57dc47b8ed6b1413f12b89010d3bc73f472bfa48f48c58f881e8226",
+    "figures/02_return_autocorrelation.png": "fedf1f77dbdd1a0f340a5ce3e3ceb4bfd8efc311fdee5a92cfda603e9a191cdc",
+    "figures/02_return_autocorrelation.svg": "db81aa20ce3c869e6ea4ec8c5b5cc37c53e1bced1ab7cef4afcde25c1029efb7",
+    "figures/03_target_noise_and_dispersion.pdf": "b7660dcdf9e6c20a3ee5606d8e28d0fecf29e2c21f08cf85001902c01df6aba6",
+    "figures/03_target_noise_and_dispersion.png": "cb25adfac7689a8911d42ebeb29a9d095495c0783d887449428da0a2e4a3b414",
+    "figures/03_target_noise_and_dispersion.svg": "a6df8c20793af2b3d27c99e2fa71f59251847afc3ab4d9f9585d1e3f4b11223d",
+    "figures/04_raw_vs_volatility-normalized_forecasts.pdf": "8c9592e2bdfd522fb502dc169abee5d993cea7da73ea1d0a51dbe81ff9978622",
+    "figures/04_raw_vs_volatility-normalized_forecasts.png": "dcf1e37057463f88df0d850908cede81361f03eed4c5f55d701b24b68225f61b",
+    "figures/04_raw_vs_volatility-normalized_forecasts.svg": "90ba32effea8db2061cac224cce73b7e302b6c8f7b3498e142099703cd0c85ad",
+    "figures/05_direction_classification_calibration.pdf": "0a305b4876e07e6052a134271993cbe9f22847766e9e02b26d802ef915c9f61e",
+    "figures/05_direction_classification_calibration.png": "aba946b1aafada1925b2f27047cc612d5c80edba84cc211a2b4f121ea92049fd",
+    "figures/05_direction_classification_calibration.svg": "1a017b3356769076ecae970c6ca782bd1b68f8fed393e0e38f1981f96aac0b63",
+    "figures/06_volatility_forecast_comparison.pdf": "826d0fc310a7f3b538a793243f8b30ce1a1d3f0b56ad049cc738a983a8964b4b",
+    "figures/06_volatility_forecast_comparison.png": "861d8048b775e68f7955f1e9676272288b1a359e711fff4ed4e7a02d218d4bec",
+    "figures/06_volatility_forecast_comparison.svg": "2d27a750a272324e5c4631632a8dcd9a2518fa8af1559949bc8c031eeeafc260",
+    "figures/07_quantile_forecast_coverage.pdf": "89efd64c38094a018f0cd83d5c10f375dc8042fc8f35f4e367ded12058748dae",
+    "figures/07_quantile_forecast_coverage.png": "c29c41b6d5b0d64f57677eb07dfb12a17c08d0250f9bc4ea50bb0cee23f12ea2",
+    "figures/07_quantile_forecast_coverage.svg": "f000aec94284fe3d316435a54f4d7a75270c08024b41695ab117852a732ad1d6",
+    "figures/08_prediction_compression.pdf": "c4c4315387818325787e25fe7174a21f7947d5ebd958202ac4eaccf0b61d6d03",
+    "figures/08_prediction_compression.png": "ae50a3dd41190115e36b0e7dedd0fc8181e64268aeaa18be04e968b0d6f5dd2b",
+    "figures/08_prediction_compression.svg": "77278489dcf5e5a70b72ae39b1ed4223be8a6c69d02880dae0b15e409d622101",
+    "figures/09_forecast_calibration_before_after.pdf": "ce418fb1a07e6c308207fcd49c8c54faec2b82fac60187143752c669f1cecbad",
+    "figures/09_forecast_calibration_before_after.png": "4166623799a1fa35beb89c08665f3070a674c3346e4a3a994dae7f51bd0a22e5",
+    "figures/09_forecast_calibration_before_after.svg": "1f2a2f445105e53c9d77665e04c0cb7b91394803a828502848e3485a0cf4e1e5",
+    "figures/10_walk-forward_performance.pdf": "93c8dceaaa1243152972772487a5bd1f3979da73ac78c6dd197399d1d67fe29e",
+    "figures/10_walk-forward_performance.png": "de801fe28bbdc95142d14f96981d67110173f048d649895144a2a01eb110bc52",
+    "figures/10_walk-forward_performance.svg": "d8a3ed49c0eb0e27ac8b6a73cf170ce76ae2ffc159e7f7b4416ac3dc540cb7d0",
+    "figures/11_forecast_performance_by_regime.pdf": "43c177a4d4894374953a04b8d6609545b07ceaa89e871d95059c6b18e86e59bb",
+    "figures/11_forecast_performance_by_regime.png": "526422b2e83a3d416c763a4549a7c335335d43bd0c32c3c2f48f3348f2f44a4c",
+    "figures/11_forecast_performance_by_regime.svg": "0fce5fed899936de5b44a1b4a63e1a7cfff3b8065f78777f82c0460c5edc5262",
+    "figures/12_baseline_comparison.pdf": "b82244af0d3ee24e5a6c86f7b8e3eed787f733f049c6b70901452cca61b7164c",
+    "figures/12_baseline_comparison.png": "9644b731d11c3f8afa380b0c4abf48efde84d0f6cb4c714ddd257520ec595cdb",
+    "figures/12_baseline_comparison.svg": "ef689b202cf7bc844033c19299e7772df9ccf01ee9d15e55fbbd68692fcb19de",
+    "forecast_calibration.csv": "53a60a8ce718b1b0c3c773c778b57b341666d5c249e242fbe5905478bb6dc738",
+    "inner_model_selection.csv": "d65a134a73d4bfef52604f71c5b987ad434bc7f8e08b30229edcde6cb3245ac3",
+    "paired_target_comparison.csv": "88a1419c7e3d315b3d8a596d096a08f4f680c56506ef8af20097bb4c80398db7",
+    "prediction_dispersion.csv": "b0a87332ec3e33aefe9e62904d7114106210b2ca3e817c9bfd270c3e4516c466",
+    "prediction_outputs.csv": "dfa217fb64e8615753f133eb245c59243397dbb0256994c5109bea3ecc64af8e",
+    "probabilistic_forecast_metrics.csv": "2244285d55d5227cc0455d188c0a18bf8cdeb3094cb7eff0ddfbb95dfd3facc3",
+    "regime_performance.csv": "d36319bcb4188803d8f0ae85e6df036f2a33d11329a691f91cf47b200c9d9d2b",
+    "report.md": "e9f2881b997433f6b0d26410b981ede04b2dffab12363a9c4e52677f7480c40b",
+    "target_autocorrelation.csv": "902a53eab57ae38d2e4082243b3ac84cb5d7437e748b2ed5138471f54a6b015c",
+    "target_comparison.csv": "8bcfa28ab21b3052ab2606059277e00005a54137257521ff9eb7289a70bfbac8",
+    "target_distribution_summary.csv": "920b7802170208552d04592d000b6a58fce158ef9ecbb640ab5b6a853e32674d",
+    "volatility_forecast_metrics.csv": "d721d5a314573b851d480e2d3b9eed8e219aa6bef2db899af955f7c30bccd61c",
+    "walk_forward_target_comparison.csv": "d346f81f3de78996ce8ebe24ef639fd24b987121af6683655afcfade1bc54a01"
+  },
+  "model_identifiers": [
+    "AutoGluon:WeightedEnsemble_L2",
+    "EWMA_volatility",
+    "GradientBoostingRegressor(loss=quantile, levels=0.05/0.50/0.95)",
+    "LogisticRegression(C=1.0)",
+    "Ridge(alpha=100)",
+    "Ridge(volatility, alpha=10)",
+    "persistence_volatility",
+    "rolling_volatility"
+  ],
+  "package_versions": {
+    "autogluon": "1.6.1",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.1"
+  },
+  "python_version": "3.13.9",
+  "repository_head": "b247733b5eed144a2451ed2b6e8186b4817da3fa",
+  "sample_sizes": {
+    "by_task": {
+      "direction": 6140,
+      "probabilistic": 3070,
+      "return": 82890,
+      "volatility": 12280
+    },
+    "prediction_rows": 104380,
+    "regression_rows": 82890,
+    "unique_origins": 1031
+  },
+  "temporal_protocol": {
+    "boundary": 2064,
+    "holdout_used": false,
+    "point_in_time_validation_performed": false,
+    "rule": "origin + horizon < boundary",
+    "source_timing_status": "SOURCE_TIMING_UNVERIFIED"
+  },
+  "training_actions": {
+    "autogluon": true,
+    "direction_logistic": true,
+    "quantile_gradient_boosting": true,
+    "ridge": true
+  }
+}

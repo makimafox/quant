@@ -1,0 +1,91 @@
+{
+  "mode": "CONTROLLED_ARCHITECTURE",
+  "status": "EXPLORATORY_UNVERIFIED_TIMING",
+  "contract_sha256": "9d2c36890ec77401f566fb7ce1b770cbcf925e048557bd256f12666d5872ceeb",
+  "registry_sha256": "fe7f2204a11254ced98ada3af29e96da86a1a0d1bddfd2a735f6015939b60343",
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3"
+  },
+  "source_sha256": {
+    "/Users/taechin_kittikraisak/Documents/GitHub/quant/src/quant/models/gold_benchmark_extra.py": "ea107ba1a1e1df727c1caff5ee3455cd880847f4661c46bfcf70457bec23ebb9",
+    "src/quant/models/gold_benchmark_data.py": "54b4ec69ba38223eb20669276b55fb6b0ace8f359ebb447c8728b1ae1cbab0ed",
+    "src/quant/models/kernel_regression.py": "fda55bf3bf0a45118a7db360d066c838898e63f656a6d5aeeb18204fff7a216f"
+  },
+  "timings": {
+    "nadaraya_watson_h1": {
+      "seconds": 0.6991087500064168,
+      "bandwidth_candidates": [
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "validation_rmse": [
+        0.008742786094340028,
+        0.0082603202508343,
+        0.008257678861497933,
+        0.008257883778636966
+      ],
+      "selected_bandwidth": 32.0
+    },
+    "autogluon_h1": {
+      "seconds": 8.250386958010495,
+      "time_limit_seconds": 20,
+      "best_model": "LightGBM",
+      "generator": "identity",
+      "input_columns_verified": 936
+    },
+    "nadaraya_watson_h5": {
+      "seconds": 0.6464296669873875,
+      "bandwidth_candidates": [
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "validation_rmse": [
+        0.01877581093862077,
+        0.017967224211003767,
+        0.017973749003332658,
+        0.01797345119269287
+      ],
+      "selected_bandwidth": 16.0
+    },
+    "autogluon_h5": {
+      "seconds": 7.32103770802496,
+      "time_limit_seconds": 20,
+      "best_model": "LightGBM",
+      "generator": "identity",
+      "input_columns_verified": 936
+    },
+    "nadaraya_watson_h20": {
+      "seconds": 0.6260611670149956,
+      "bandwidth_candidates": [
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "validation_rmse": [
+        0.03642673983673921,
+        0.034411956249611755,
+        0.03433705266058359,
+        0.03432818098389418
+      ],
+      "selected_bandwidth": 64.0
+    },
+    "autogluon_h20": {
+      "seconds": 7.357878709008219,
+      "time_limit_seconds": 20,
+      "best_model": "LightGBM",
+      "generator": "identity",
+      "input_columns_verified": 936
+    }
+  },
+  "artifacts": {
+    "predictions.csv": "959f9e587456f5b67b06c23c6bbc487f1c330ccc0f4b5bc210ff37e381fc8acf",
+    "results.csv": "69e3bb041636ea088cd86432928911eff5f2a4ed1091f95382c2fafbd4ead8bc"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "protocol": "gold-full-attention-kernel-linear-hmm-delta-v1",
+  "benchmark_sha256": "9d2c36890ec77401f566fb7ce1b770cbcf925e048557bd256f12666d5872ceeb",
+  "models": [
+    "attention_kernel_deltanet2",
+    "attention_kernel_delta_rule",
+    "attention_kernel_gdn",
+    "attention_kernel_kda",
+    "attention_linear_deltanet2",
+    "attention_linear_delta_rule",
+    "attention_linear_gdn",
+    "attention_linear_kda",
+    "attention_hmm_deltanet2",
+    "attention_hmm_delta_rule",
+    "attention_hmm_gdn",
+    "attention_hmm_kda"
+  ],
+  "horizons": [
+    1,
+    5,
+    20
+  ],
+  "trials": 30,
+  "epochs": 50,
+  "patience": 5,
+  "seed": 1729,
+  "device": "cpu",
+  "feature_count": 117,
+  "lookback": 8,
+  "hmm_states": 2,
+  "source_sha256": {
+    "src/quant/models/gold_attention_classical_optuna.py": "a8aa8d7cc4ca3476fecac1c8593f9ffb08d90b3b607731b23b1ded1c99b05adf",
+    "src/quant/models/attention_classical_delta.py": "8d0efa69a392d37ac67e74cc0eba3100d5678251b2f1e594d6287ba378a3a638",
+    "src/quant/models/full_attention_delta.py": "c77f0c414f170f2c7e9fcc41301db50eb64b2d10bf771b1f76f2ea5f6543e389",
+    "src/quant/models/gated_deltanet2.py": "63cf36009a5c857c104058bd5b180caaa4846a99dbc13a5840397e47104c8357",
+    "src/quant/models/delta_variants.py": "2391a36fe2b73bf2502285b440427b8922b713ca7baec920f3711441780bd048",
+    "src/quant/models/gold_optuna_early.py": "1627cde151a428b41517a12edebd975f83516de04b8c0a1d84e81692c1978478",
+    "src/quant/models/gold_full_attention_optuna.py": "c683964a8b13b8c2837aad0f01a2f2c2cce6abd9e0b6f0fd8fcdc2c6b6963662",
+    "src/quant/models/gold_benchmark_data.py": "d03cb88a7759e5d3cbbb9e91e98f783b73ca933c15ec98ceb4191fb06b118006",
+    "src/quant/models/hmm_deltanet2.py": "ec31c5ce8a20dc1360324fcb3398ad633c8fa703be48fbd2fcd92bf925c6cde5",
+    "src/quant/models/gold_hmm.py": "134d8195b5aab6426727da6a242975c6e110c0bdca2e30967af2155e395b530c",
+    "src/quant/models/metrics.py": "3a00d48fc14a3567db1754446815b9c1618bfd99e6ba37220d61d7056306b118"
+  },
+  "runtime": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "torch": "2.10.0",
+    "optuna": "5.0.0",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "hmmlearn": "0.3.3",
+    "autogluon.tabular": "1.6.1"
+  }
+}

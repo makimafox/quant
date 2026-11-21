@@ -1,0 +1,112 @@
+{
+  "protocol": "gold-117-controlled-v1",
+  "feature_selection": "reports/figures/gold_permutation_top30_v4/selected_features.json",
+  "feature_selection_sha256": "3bfaab373ef241486b5c89d1a0e7d5ffb48b3fd2ad7406c4321b7c0e25062ec6",
+  "benchmark_sha256": "9d2c36890ec77401f566fb7ce1b770cbcf925e048557bd256f12666d5872ceeb",
+  "source_sha256": "304ea0f0aa53babf6c4ef5c32f69e972673d5550f8f7d4c7564eff6001a80f7a",
+  "autogluon_version": "1.6.1",
+  "hyperparameters": "AutoGluon default portfolio",
+  "time_limit_seconds_per_horizon": 120,
+  "evaluation_policy": "individual leaderboard candidates and weighted ensembles scored on frozen evaluation partition",
+  "fit_summary": {
+    "1": {
+      "train_samples": 1643,
+      "validation_samples": 405,
+      "evaluation_samples": 509,
+      "selected_feature_count": 30,
+      "model_names": [
+        "LightGBMXT",
+        "LightGBM",
+        "RandomForestMSE",
+        "CatBoost",
+        "ExtraTreesMSE",
+        "NeuralNetFastAI",
+        "XGBoost",
+        "NeuralNetTorch",
+        "LightGBMLarge",
+        "WeightedEnsemble_L2"
+      ],
+      "leaderboard_models": [
+        "WeightedEnsemble_L2",
+        "LightGBMXT",
+        "LightGBM",
+        "LightGBMLarge",
+        "CatBoost",
+        "XGBoost",
+        "NeuralNetTorch",
+        "ExtraTreesMSE",
+        "NeuralNetFastAI",
+        "RandomForestMSE"
+      ],
+      "best_model": "WeightedEnsemble_L2"
+    },
+    "5": {
+      "train_samples": 1639,
+      "validation_samples": 401,
+      "evaluation_samples": 505,
+      "selected_feature_count": 30,
+      "model_names": [
+        "LightGBMXT",
+        "LightGBM",
+        "RandomForestMSE",
+        "CatBoost",
+        "ExtraTreesMSE",
+        "NeuralNetFastAI",
+        "XGBoost",
+        "NeuralNetTorch",
+        "LightGBMLarge",
+        "WeightedEnsemble_L2"
+      ],
+      "leaderboard_models": [
+        "WeightedEnsemble_L2",
+        "LightGBMXT",
+        "XGBoost",
+        "LightGBMLarge",
+        "CatBoost",
+        "NeuralNetTorch",
+        "LightGBM",
+        "NeuralNetFastAI",
+        "ExtraTreesMSE",
+        "RandomForestMSE"
+      ],
+      "best_model": "WeightedEnsemble_L2"
+    },
+    "20": {
+      "train_samples": 1624,
+      "validation_samples": 386,
+      "evaluation_samples": 490,
+      "selected_feature_count": 30,
+      "model_names": [
+        "LightGBMXT",
+        "LightGBM",
+        "RandomForestMSE",
+        "CatBoost",
+        "ExtraTreesMSE",
+        "NeuralNetFastAI",
+        "XGBoost",
+        "NeuralNetTorch",
+        "LightGBMLarge",
+        "WeightedEnsemble_L2"
+      ],
+      "leaderboard_models": [
+        "WeightedEnsemble_L2",
+        "XGBoost",
+        "LightGBM",
+        "CatBoost",
+        "LightGBMXT",
+        "NeuralNetFastAI",
+        "NeuralNetTorch",
+        "LightGBMLarge",
+        "ExtraTreesMSE",
+        "RandomForestMSE"
+      ],
+      "best_model": "WeightedEnsemble_L2"
+    }
+  },
+  "artifacts_sha256": {
+    "leaderboards.csv": "3f1044f8fc6f209a605d5a2095205406410f1e974c174641f786fdec5fc4b858",
+    "candidate_metrics.csv": "03901e25145e21c4474c087b7e9a5ab464d5bb4d286ef7adede711eb16020016",
+    "fit_summary.json": "b8c6d13834219124ab9950596f41ad744df9ecabb37972cb996f5731a126fe91",
+    "candidate_predictions.csv": "ce63d1438af976b41dc308f47323fdd9bd066377a73af0884509f8365e82e3af"
+  }
+}

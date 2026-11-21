@@ -1,0 +1,128 @@
+{
+  "mode": "CONTROLLED_ARCHITECTURE",
+  "status": "EXPLORATORY_UNVERIFIED_TIMING",
+  "contract_sha256": "9d2c36890ec77401f566fb7ce1b770cbcf925e048557bd256f12666d5872ceeb",
+  "registry_sha256": "fe7f2204a11254ced98ada3af29e96da86a1a0d1bddfd2a735f6015939b60343",
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "pandas": "2.3.3",
+    "autogluon_tabular": "1.6.1"
+  },
+  "source_sha256": {
+    "/Users/taechin_kittikraisak/Documents/GitHub/quant/src/quant/models/gold_benchmark_extra.py": "5eedc1eb983f0fb7fee8454c89f397316ebc09794d87b0c1fb286671bbd6756b",
+    "src/quant/models/gold_benchmark_data.py": "d03cb88a7759e5d3cbbb9e91e98f783b73ca933c15ec98ceb4191fb06b118006",
+    "src/quant/models/kernel_regression.py": "fda55bf3bf0a45118a7db360d066c838898e63f656a6d5aeeb18204fff7a216f",
+    "src/quant/models/unified_research_pipeline.py": "cb96a07f813001ac9441b201a7e59b20ae79c8cf5cc0977c6ad25361545444cf",
+    "src/quant/eda/datasets/contract.py": "e62a58ee7dbe551432781c6da67ad2a2cfd0d5acf0051949a99c972b0c6e9f2b",
+    "src/quant/models/metrics.py": "3a00d48fc14a3567db1754446815b9c1618bfd99e6ba37220d61d7056306b118"
+  },
+  "timings": {
+    "nadaraya_watson_h1": {
+      "seconds": 0.6606752919906285,
+      "bandwidth_candidates": [
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "validation_rmse": [
+        0.008742786094340028,
+        0.0082603202508343,
+        0.008257678861497933,
+        0.008257883778636966
+      ],
+      "selected_bandwidth": 32.0
+    },
+    "autogluon_h1": {
+      "seconds": 7.787075917003676,
+      "time_limit_seconds": 20,
+      "best_model": "LightGBM",
+      "generator": "identity",
+      "input_columns_verified": 936
+    },
+    "nadaraya_watson_h5": {
+      "seconds": 0.6543309999979101,
+      "bandwidth_candidates": [
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "validation_rmse": [
+        0.01877581093862077,
+        0.017967224211003767,
+        0.017973749003332658,
+        0.01797345119269287
+      ],
+      "selected_bandwidth": 16.0
+    },
+    "autogluon_h5": {
+      "seconds": 7.3039261670201086,
+      "time_limit_seconds": 20,
+      "best_model": "LightGBM",
+      "generator": "identity",
+      "input_columns_verified": 936
+    },
+    "nadaraya_watson_h20": {
+      "seconds": 0.5981422920012847,
+      "bandwidth_candidates": [
+        8.0,
+        16.0,
+        32.0,
+        64.0
+      ],
+      "validation_rmse": [
+        0.03642673983673921,
+        0.034411956249611755,
+        0.03433705266058359,
+        0.03432818098389418
+      ],
+      "selected_bandwidth": 64.0
+    },
+    "autogluon_h20": {
+      "seconds": 7.3301532919867896,
+      "time_limit_seconds": 20,
+      "best_model": "LightGBM",
+      "generator": "identity",
+      "input_columns_verified": 936
+    }
+  },
+  "artifacts": {
+    "autogluon_h1/learner.pkl": "bef6806ef9d239e6d5ee68fbf76456fa7f75195bcac9b384cd0492e179ec137d",
+    "autogluon_h1/metadata.json": "c6e1db9ca1689177f0301f52e8db0da755605aa6311e914f10da76cee70a530d",
+    "autogluon_h1/models/LightGBM/model.pkl": "9206882aa404da46c7aa0a6ac39dd69bd267fc46d88c331dbd7615c981f7ae85",
+    "autogluon_h1/models/trainer.pkl": "659717e57efc34876c5954c9ae559930ef27d6b01df37165378c1b7213590abc",
+    "autogluon_h1/predictor.pkl": "00d46639b3596c6d0af86a6183a94854fcb0d1166f68436b33bbb14ae02a0994",
+    "autogluon_h1/utils/attr/LightGBM/y_pred_proba_val.pkl": "3d9717576c99c7bd75377aa22c5b124748a24ee7b630f6b05cae4c6eff98ecd0",
+    "autogluon_h1/utils/data/X.pkl": "14d22db6f5c906291a5227aeafe3c57665a277b581569ad140817cc6b8f7e0d8",
+    "autogluon_h1/utils/data/X_val.pkl": "6423435127037355211746aa686e94e52bf1cd1b263bc636e6f2599557745426",
+    "autogluon_h1/utils/data/y.pkl": "715c244f9316866656e8df966adee836882f2ed821bcf754062aea0ef185f81d",
+    "autogluon_h1/utils/data/y_val.pkl": "2bb234d35b5c290d341421aa801d7d1d81131ebf648ee7a80476309081a1456f",
+    "autogluon_h1/version.txt": "fdfe13d50cc583494b0bcd54861b89449ecc2337b3f763041f8334ccbd57d167",
+    "autogluon_h20/learner.pkl": "7f2f8268239337bda03751e97f2f860cdbfc44dba2ee289086e07755eceda760",
+    "autogluon_h20/metadata.json": "c6e1db9ca1689177f0301f52e8db0da755605aa6311e914f10da76cee70a530d",
+    "autogluon_h20/models/LightGBM/model.pkl": "99d21b87e951b8a61d2a657d1ab1bf118e00bb91cb1bd976cb5d1c709a29e576",
+    "autogluon_h20/models/trainer.pkl": "00244ad4ac82d67f406dc88a8694edc1b5e6e66f45eb41747df3f948acc9fd06",
+    "autogluon_h20/predictor.pkl": "00d46639b3596c6d0af86a6183a94854fcb0d1166f68436b33bbb14ae02a0994",
+    "autogluon_h20/utils/attr/LightGBM/y_pred_proba_val.pkl": "ba1b83b87d5fb0d5a8f700fd8113afeb0336c6da56e2b64e6e27b4fce9e9ce18",
+    "autogluon_h20/utils/data/X.pkl": "956e3609a6f2cbcd94cc6bdbfa4ecb661b076c8ea1854c33c7c049990e9baf9b",
+    "autogluon_h20/utils/data/X_val.pkl": "8d5ecb5eca91947a49328d21daac19b3cbce25782b09c4ed1b0bebfbb6ccebfb",
+    "autogluon_h20/utils/data/y.pkl": "eeec0eea13ab3224b67fa07db6876eae1381cac290ec5ab15b2648d7527bce52",
+    "autogluon_h20/utils/data/y_val.pkl": "6fe0a055ea04d2fd5674f1abe5ff4ecd6786648590e3820df0e702ca80aa285d",
+    "autogluon_h20/version.txt": "fdfe13d50cc583494b0bcd54861b89449ecc2337b3f763041f8334ccbd57d167",
+    "autogluon_h5/learner.pkl": "dcb6525239cdaa7c6a875f1e1fb383f08e78fff4fdb15797d56d7a919c980673",
+    "autogluon_h5/metadata.json": "c6e1db9ca1689177f0301f52e8db0da755605aa6311e914f10da76cee70a530d",
+    "autogluon_h5/models/LightGBM/model.pkl": "95858abfed3be74d4b4b1b4efe92dda3710b26bfeae5240be2f9a4de3a6eb5fe",
+    "autogluon_h5/models/trainer.pkl": "e3b80aa8bfb90c5383dabe0b5c07421d77de510f257b0ef7bb5a0b25ac18d204",
+    "autogluon_h5/predictor.pkl": "00d46639b3596c6d0af86a6183a94854fcb0d1166f68436b33bbb14ae02a0994",
+    "autogluon_h5/utils/attr/LightGBM/y_pred_proba_val.pkl": "e30bfed2814b42d7dea887c16f749992e3291213d1489201a67bbe5417a5a5df",
+    "autogluon_h5/utils/data/X.pkl": "da42eea831ba7c186ae898ee8dee20ed27dcd9331340456d62fe8219234b36ce",
+    "autogluon_h5/utils/data/X_val.pkl": "beac6da2155f2b2a87a13a106c6854e70bd989f4cb0c742b98632b020a6be1a1",
+    "autogluon_h5/utils/data/y.pkl": "cd62a0ca4af35539adb645ba35632492a2ce1bf2ba8af020db3b81d70d77077d",
+    "autogluon_h5/utils/data/y_val.pkl": "579ec4fec8c65d14678684e105a92ad9bc4747882638d7a8ce34082a51718170",
+    "autogluon_h5/version.txt": "fdfe13d50cc583494b0bcd54861b89449ecc2337b3f763041f8334ccbd57d167",
+    "predictions.csv": "959f9e587456f5b67b06c23c6bbc487f1c330ccc0f4b5bc210ff37e381fc8acf",
+    "results.csv": "94772e1ca84b6bdbe2678d3e2830377dd1989ccf421818968e4a82ddf546ca0d"
+  }
+}

@@ -86,6 +86,60 @@ Post-clean EDA gate: inspect yearly/source coverage, 111 preserved macro source-
 
 ## Project Structure
 
+## Gold return research pipeline
+
+Large generated AutoGluon model binaries (`.pkl`, `.ubj`, and `.joblib`) are kept locally rather than in Git. Run manifests may reference these omitted files; reproducing or inspecting them requires the original local artifacts or a fresh run.
+
+The AutoGluon trainer builds the frozen Gold, Silver, and market feature snapshot. Run the walk-forward model comparison and costed backtest on that snapshot with:
+
+```sh
+uv run quant-gold-research \
+  --dataset data/processed/gold-model-dataset-all-features \
+  --output reports/models/gold/research \
+  --horizons 1 5 20
+```
+
+The unified multi-target runner compares Ridge, Gaussian Nadaraya-Watson kernel regression, and optional AutoGluon for raw and volatility-normalized return forecasts. It also evaluates direction probabilities, future-volatility baselines, quantile forecasts, calibration, nested walk-forward metrics, statistical comparisons, and costed strategy backtests:
+
+```sh
+PYTHONPATH=src uv run python -m quant.models.unified_research_pipeline \
+  --dataset data/processed/gold-model-dataset-all-features \
+  --horizons 1 5 20 \
+  --feature-sets gold_only full_117 stable_30 \
+  --run-all
+```
+
+The exploratory online comparison combines fixed random Fourier kernel features with a delta-rule learner and retains zero-return, static Ridge, and online recursive least squares (RLS) baselines:
+
+```sh
+PYTHONPATH=src uv run python -m quant.models.delta_pipeline \
+  --dataset data/processed/gold-model-dataset-all-features-timeline \
+  --output reports/models/gold/delta-comparison \
+  --horizon 1
+```
+
+The output directory must be new. The runner uses the dataset's frozen chronological split, fits median imputation and scaling on training rows, and updates the online models only after each label matures on the original observation timeline. Hyperparameters are fixed, not selected on the holdout. This is a fixed-feature delta-rule model, not a neural DeltaNet implementation; results retain the dataset's exploratory, unverified-timing status.
+
+Use `--config experiment.json` to load horizons, feature sets, kernel bandwidth candidates, AutoGluon settings, and bootstrap repetitions from JSON; command-line values override the matching settings. Kernel bandwidth is selected using only inner tuning rows.
+
+AutoGluon is trained separately for each horizon and expanding fold; Ridge runs the Gold-only, Gold+Silver, Gold+market, and all-feature ablations. Use `--time-limit` to bound each AutoGluon fit, `--cost-bps-per-side` and `--financing-bps-per-observation` to state execution-cost scenarios, and `--skip-autogluon` for a quicker linear-baseline run. Outputs include chronological predictions, fold and holdout metrics, trade and equity ledgers, cost and threshold sensitivity, bootstrap comparisons with Holm correction, plots, a report, and a hash manifest.
+
+The PyTorch `GatedDeltaNet2` model is a single-head forecasting adaptation of the Gated DeltaNet-2 token mixer. The controlled benchmark trains it on eight consecutive rows of 117 features. To reproduce evaluation predictions from a saved tuning checkpoint, use its matching horizon and a new output directory:
+
+```sh
+MPLCONFIGDIR=/private/tmp/quant_mpl python -m quant.models.deltanet2_inference \
+  --checkpoint reports/figures/2026-11-20_gold_delta_validation_tuning_verified/neural_deltanet2_h1.pt \
+  --horizon 1 --output reports/models/gold/deltanet2-h1-inference
+```
+
+The command checks the checkpoint and frozen benchmark hashes, reloads the trained model, and produces `predictions.csv` and `metrics.json`. Use `--device cuda` where supported. See the [delta tuning report](research/quant/benchmarks/gold_delta_validation_tuning_report.md) for the evaluation results and limitations.
+
+For the frozen 117-feature comparison, [the Optuna early-stopping guide](research/quant/benchmarks/gold_optuna_early_stopping.md) documents resumable 30-trial searches, neural early stopping, trial pruning, and the separate evaluation step. The full longer search has not yet been executed.
+
+The model runner excludes rows until all 117 features are present and never median-imputes model inputs. It writes the no-null matrix used for fitting as `complete_case_features.csv` in each run output. Later rows with any missing feature are also excluded from predictions; their original Gold observation indices are retained so forecast horizons and simulated holding periods still count the original observations. This complete-case rule reduces the 2,580-row snapshot to about 1,406 usable rows for the saved all-feature dataset.
+
+The model runners do not verify source-use rights. Existing records describe unresolved source permissions and timing; warehouse observation labels lack verified source-availability and bar-close timestamps. The existing holdout is exploratory if prior experiments inspected it, and simulated trading returns cannot establish live profitability.
+
 ```text
 .
 ├── configs/              # Configuration files for experiments and pipelines

@@ -1,0 +1,161 @@
+{
+  "status": "EXPLORATORY_ONLY_UNVERIFIED_TIMING",
+  "dataset": "data/processed/gold-model-dataset-all-features-timeline",
+  "contract_sha256": "3a4d7577fced314058e30b5f21d7e6905d505e3e0e745cef654421ef1fad8af5",
+  "split_sha256": "ae083cdb9dfb2c68daecea640cd1ecc96cba6da379dec198878d6d98530c9a9b",
+  "seed": 1729,
+  "sequence_length": 8,
+  "epochs": 5,
+  "device": "cpu",
+  "preprocessing": "fit-partition median imputation and standardization; each sequence stays within its own partition",
+  "warning": "single-seed pilot; no hyperparameter ablation, independent audit, or confirmatory inference",
+  "results": {
+    "1": {
+      "train_windows": 1643,
+      "validation_windows": 405,
+      "evaluation_windows": 509,
+      "models": {
+        "zero_return": {
+          "n": 509,
+          "return_mae": 0.010864469913597668,
+          "return_rmse": 0.015028675788216523,
+          "prediction_bias": -0.0009086909066508783,
+          "directional_accuracy": null
+        },
+        "ridge": {
+          "n": 509,
+          "return_mae": 0.016408844524742717,
+          "return_rmse": 0.022935528575950482,
+          "prediction_bias": -0.0004840161472445234,
+          "directional_accuracy": 0.5166994106090373
+        },
+        "online_rls": {
+          "n": 509,
+          "return_mae": 0.011478625193717753,
+          "return_rmse": 0.015898696215052632,
+          "prediction_bias": 0.0008714603088132575,
+          "directional_accuracy": 0.5206286836935167
+        },
+        "linear_delta": {
+          "n": 509,
+          "return_mae": 0.01166938777158122,
+          "return_rmse": 0.01600461496633421,
+          "prediction_bias": -0.0004597203330207856,
+          "directional_accuracy": 0.5009823182711198
+        },
+        "kernel_delta": {
+          "n": 509,
+          "return_mae": 0.01138314498512392,
+          "return_rmse": 0.01581342485326871,
+          "prediction_bias": 3.970463867786006e-05,
+          "directional_accuracy": 0.481335952848723
+        },
+        "neural_deltanet2": {
+          "n": 509,
+          "return_mae": 0.012927915637202513,
+          "return_rmse": 0.019106408054518124,
+          "prediction_bias": -0.0008660201794142974,
+          "directional_accuracy": 0.5127701375245579
+        }
+      }
+    },
+    "5": {
+      "train_windows": 1639,
+      "validation_windows": 401,
+      "evaluation_windows": 505,
+      "models": {
+        "zero_return": {
+          "n": 505,
+          "return_mae": 0.02429881689195827,
+          "return_rmse": 0.03186274883822214,
+          "prediction_bias": -0.00421564159108038,
+          "directional_accuracy": null
+        },
+        "ridge": {
+          "n": 505,
+          "return_mae": 0.038400132931380046,
+          "return_rmse": 0.04861574679071078,
+          "prediction_bias": 0.014122853400642843,
+          "directional_accuracy": 0.5821782178217821
+        },
+        "online_rls": {
+          "n": 505,
+          "return_mae": 0.02907472415389055,
+          "return_rmse": 0.037964888255526366,
+          "prediction_bias": 0.004119904550468866,
+          "directional_accuracy": 0.5445544554455446
+        },
+        "linear_delta": {
+          "n": 505,
+          "return_mae": 0.02556081454813878,
+          "return_rmse": 0.0340311655727931,
+          "prediction_bias": 0.00029468163551631224,
+          "directional_accuracy": 0.5227722772277228
+        },
+        "kernel_delta": {
+          "n": 505,
+          "return_mae": 0.025798352158124593,
+          "return_rmse": 0.0351416247091953,
+          "prediction_bias": 0.00046531395382221557,
+          "directional_accuracy": 0.5564356435643565
+        },
+        "neural_deltanet2": {
+          "n": 505,
+          "return_mae": 0.02949680385432886,
+          "return_rmse": 0.04402085986243445,
+          "prediction_bias": -0.004284580319400515,
+          "directional_accuracy": 0.5643564356435643
+        }
+      }
+    },
+    "20": {
+      "train_windows": 1624,
+      "validation_windows": 386,
+      "evaluation_windows": 490,
+      "models": {
+        "zero_return": {
+          "n": 490,
+          "return_mae": 0.05013963256344087,
+          "return_rmse": 0.06316946045905433,
+          "prediction_bias": -0.0174943752152861,
+          "directional_accuracy": null
+        },
+        "ridge": {
+          "n": 490,
+          "return_mae": 0.10116807048153127,
+          "return_rmse": 0.12649558884283518,
+          "prediction_bias": 0.07910715782422469,
+          "directional_accuracy": 0.6755102040816326
+        },
+        "online_rls": {
+          "n": 490,
+          "return_mae": 0.08018952359143165,
+          "return_rmse": 0.101618376307602,
+          "prediction_bias": 0.018648074151170375,
+          "directional_accuracy": 0.5693877551020409
+        },
+        "linear_delta": {
+          "n": 490,
+          "return_mae": 0.06449482483124883,
+          "return_rmse": 0.079116828301973,
+          "prediction_bias": 0.01046375753716281,
+          "directional_accuracy": 0.5857142857142857
+        },
+        "kernel_delta": {
+          "n": 490,
+          "return_mae": 0.058281701223857944,
+          "return_rmse": 0.0733839125137448,
+          "prediction_bias": 0.005351761995392666,
+          "directional_accuracy": 0.6673469387755102
+        },
+        "neural_deltanet2": {
+          "n": 490,
+          "return_mae": 0.0724103651075068,
+          "return_rmse": 0.10914098983780206,
+          "prediction_bias": -0.014679102821097316,
+          "directional_accuracy": 0.5836734693877551
+        }
+      }
+    }
+  }
+}
