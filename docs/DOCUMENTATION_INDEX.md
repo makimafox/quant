@@ -126,3 +126,5 @@ Phase files remain in `docs/` so existing references keep working. Use the group
 - [Phase86 Authorization Request](CODEX_QUANT_PHASE86_AUTHORIZATION_REQUEST.md)
 - [Phase87 Gold Forecasting Results](CODEX_QUANT_PHASE87_GOLD_FORECASTING_RESULTS.md)
 - [Gold Feature Correlation, Permutation Selection, and Model Results](../research/quant/benchmarks/gold_feature_correlation_selection_model_report.md)
+- [Feature Selection Research Story and A/B Evidence](../research/quant/benchmarks/feature_selection_research_story.md)
+- [Feature Selection Evidence and A/B Analysis](../research/quant/benchmarks/feature_selection_evidence.md)

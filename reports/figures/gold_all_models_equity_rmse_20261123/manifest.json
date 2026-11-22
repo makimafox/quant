@@ -1,0 +1,47 @@
+{
+  "protocol": "gold-all-models-equity-rmse-v1",
+  "source_run": "reports/models/gold/ab-suite-2026-11-23-skip-delta-capped-v1/runs/baseline/report",
+  "selection": "all models in saved capped-v1 baseline report; no RMSE ranking filter",
+  "excluded_model_name_terms": [
+    "attention",
+    "delta"
+  ],
+  "included_model_count": 17,
+  "included_models": [
+    "autogluon",
+    "autogluon_catboost",
+    "autogluon_extra_trees",
+    "autogluon_gbm",
+    "autogluon_knn",
+    "autogluon_random_forest",
+    "autogluon_xgboost",
+    "elastic_net",
+    "historical_mean_return",
+    "hmm",
+    "kernel_ridge",
+    "nadaraya_watson",
+    "ols",
+    "online_rls",
+    "rbf_svr",
+    "ridge",
+    "zero_return"
+  ],
+  "horizons": [
+    1,
+    5,
+    20
+  ],
+  "equity_source": "equity_curves_5bps.csv and monthly_backtest_returns_5bps.csv",
+  "rmse_source": "test_and_backtest_metrics.csv:return_rmse; selected at 5 bps per side row",
+  "input_sha256": {
+    "equity_curves_5bps.csv": "f610758145b8d4bc54db539ed8f820ea3fa780460eb7257cce0bb4530ab0ed4f",
+    "monthly_backtest_returns_5bps.csv": "d808602989583d8fa3ac9ce164c252c6e5321356c7c1129384d74c750e72f8c0",
+    "test_and_backtest_metrics.csv": "3a6a547a1159507fe25a49586cd34bf7e3b4808376029e01ca3eaf26f466f510"
+  },
+  "output_sha256": {
+    "all_models_equity_rmse_h1.png": "f5f7d669bf67c1a7dbbdd6f8e9e948b9325adac6e1f28535f06d4816b9736a5c",
+    "all_models_equity_rmse_h1_h5_h20.png": "2732c23fd5e06ac7fcff605c9b9462ee2e9d7564202e2bc75a2bf54dcf5dbbe8",
+    "all_models_equity_rmse_h20.png": "4206953f318fd0399744cb7ce15b7d644fdf222338b5e55b3ba4a40c3bd56687",
+    "all_models_equity_rmse_h5.png": "282a5a0558d80735393951439e798fba1ca30230fb3fa39b4b36ef81386486a1"
+  }
+}

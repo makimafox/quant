@@ -236,6 +236,8 @@ Complete index of repository Markdown files, grouped by top-level folder. Paths 
 - [`research/quant/phase81/manuscript.md`](../research/quant/phase81/manuscript.md)
 - [`research/quant/phase81/reproducibility_appendix.md`](../research/quant/phase81/reproducibility_appendix.md)
 - [`research/quant/benchmarks/gold_feature_correlation_selection_model_report.md`](../research/quant/benchmarks/gold_feature_correlation_selection_model_report.md)
+- [`research/quant/benchmarks/feature_selection_research_story.md`](../research/quant/benchmarks/feature_selection_research_story.md)
+- [`research/quant/benchmarks/feature_selection_evidence.md`](../research/quant/benchmarks/feature_selection_evidence.md)
 - [`research/reports/final_research_report.md`](../research/reports/final_research_report.md)
 
 ## src
