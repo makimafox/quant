@@ -130,6 +130,7 @@ def run_pipeline(
     online_rmse_degradation_pct: float = 0.10,
     online_rmse_check_every_observations: int = 5,
     online_rmse_confirm_checks: int = 2,
+    online_max_correction_rmse_multiple: float = 1.0,
     skip_attention_delta: bool = False,
 ) -> dict[str, Path]:
     """Execute all stages into a new, self-contained run directory.
@@ -249,6 +250,7 @@ def run_pipeline(
         online_rmse_degradation_pct=online_rmse_degradation_pct,
         online_rmse_check_every_observations=online_rmse_check_every_observations,
         online_rmse_confirm_checks=online_rmse_confirm_checks,
+        online_max_correction_rmse_multiple=online_max_correction_rmse_multiple,
         skip_attention_delta=skip_attention_delta,
     )
 
@@ -368,11 +370,17 @@ def run_ab_suite(output: Path, **pipeline_options) -> dict[str, Path]:
         for policy in online_alternatives
     )
 
+    baseline_fits = pd.read_csv(baseline_result["training"] / "results.csv")
+    baseline_failures = baseline_fits.loc[
+        baseline_fits.status.ne("complete"), ["model", "horizon", "status"]
+    ].to_dict("records")
     run_records = [
         {
             "case": "baseline",
             "output": suite_path(baseline_result["output"]),
-            "status": "complete",
+            "status": "complete" if not baseline_failures else "partial",
+            "completed_model_fits": int(baseline_fits.status.eq("complete").sum()),
+            "failed_model_fits": baseline_failures,
         }
     ]
     manifest_path = output / "ab_matrix.json"
@@ -414,11 +422,17 @@ def run_ab_suite(output: Path, **pipeline_options) -> dict[str, Path]:
         run_dir = output / "runs" / case
         try:
             result = run_pipeline(run_dir, snapshot_dir=shared_snapshot, **options)
+            fit_results = pd.read_csv(result["training"] / "results.csv")
+            failures = fit_results.loc[
+                fit_results.status.ne("complete"), ["model", "horizon", "status"]
+            ].to_dict("records")
             run_records.append(
                 {
                     "case": case,
                     "output": suite_path(result["output"]),
-                    "status": "complete",
+                    "status": "complete" if not failures else "partial",
+                    "completed_model_fits": int(fit_results.status.eq("complete").sum()),
+                    "failed_model_fits": failures,
                     "changes": changes,
                 }
             )
@@ -435,7 +449,7 @@ def run_ab_suite(output: Path, **pipeline_options) -> dict[str, Path]:
         write_manifest()
     metric_frames = []
     for record in run_records:
-        if record["status"] != "complete":
+        if record["status"] not in {"complete", "partial"}:
             continue
         run_output = Path(record["output"])
         if not run_output.is_absolute():
@@ -694,6 +708,12 @@ def main(argv: list[str] | None = None) -> int:
         help="Normalized LMS residual learner step size",
     )
     parser.add_argument(
+        "--online-max-correction-rmse-multiple",
+        type=float,
+        default=1.0,
+        help="Maximum online residual correction as a multiple of validation RMSE",
+    )
+    parser.add_argument(
         "--online-rmse-window-observations",
         type=int,
         default=20,
@@ -734,6 +754,7 @@ def main(argv: list[str] | None = None) -> int:
         snapshot_dir=args.snapshot_dir,
         online_update_policy=args.online_update_policy,
         online_learning_rate=args.online_learning_rate,
+        online_max_correction_rmse_multiple=args.online_max_correction_rmse_multiple,
         online_rmse_window_observations=args.online_rmse_window_observations,
         online_rmse_degradation_pct=args.online_rmse_degradation_pct,
         online_rmse_check_every_observations=args.online_rmse_check_every_observations,

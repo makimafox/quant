@@ -424,6 +424,7 @@ def _fit_all_models(
     online_rmse_degradation_pct,
     online_rmse_check_every_observations,
     online_rmse_confirm_checks,
+    online_max_correction_rmse_multiple,
 ):
     predictions, records, update_events, residual_weight_states = [], [], [], []
     torch.set_num_threads(1)
@@ -468,7 +469,7 @@ def _fit_all_models(
                         update_online=False,
                     )
                     validation_rmse_reference = None
-                    if online_update_policy == "rmse-trigger":
+                    if online_update_policy != "none":
                         validation_forecast = predict_one(
                             name,
                             fitted,
@@ -511,6 +512,7 @@ def _fit_all_models(
                                 rmse_degradation_pct=online_rmse_degradation_pct,
                                 rmse_check_every_observations=online_rmse_check_every_observations,
                                 rmse_confirm_checks=online_rmse_confirm_checks,
+                                max_correction_rmse_multiple=online_max_correction_rmse_multiple,
                             )
                         )
                     validate_predictions(
@@ -754,6 +756,7 @@ def run(
     online_rmse_degradation_pct: float = 0.10,
     online_rmse_check_every_observations: int = 5,
     online_rmse_confirm_checks: int = 2,
+    online_max_correction_rmse_multiple: float = 1.0,
     skip_attention_delta: bool = False,
 ):
     if output.exists():
@@ -767,6 +770,8 @@ def run(
         )
     if not 0 < online_learning_rate <= 1:
         raise ValueError("online_learning_rate must be in (0, 1]")
+    if not np.isfinite(online_max_correction_rmse_multiple) or online_max_correction_rmse_multiple <= 0:
+        raise ValueError("online_max_correction_rmse_multiple must be positive and finite")
     if online_rmse_window_observations < 1:
         raise ValueError("online_rmse_window_observations must be positive")
     if online_rmse_degradation_pct < 0:
@@ -835,6 +840,7 @@ def run(
             )
         },
         "learning_rate": online_learning_rate,
+        "max_correction_rmse_multiple": online_max_correction_rmse_multiple,
         "rmse_window_observations": online_rmse_window_observations,
         "rmse_degradation_pct": online_rmse_degradation_pct,
         "rmse_check_every_observations": online_rmse_check_every_observations,
@@ -877,6 +883,7 @@ def run(
         online_rmse_degradation_pct=online_rmse_degradation_pct,
         online_rmse_check_every_observations=online_rmse_check_every_observations,
         online_rmse_confirm_checks=online_rmse_confirm_checks,
+        online_max_correction_rmse_multiple=online_max_correction_rmse_multiple,
     )
     return _write_run_artifacts(output, settings, predictions, records)
 

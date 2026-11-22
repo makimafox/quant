@@ -1,0 +1,94 @@
+{
+  "protocol": "one-factor-at-a-time-ab-suite-v1",
+  "shared_snapshot": "/Users/taechin_kittikraisak/Documents/GitHub/quant/reports/models/gold/ab-suite-2026-11-23-skip-delta-v2/runs/baseline/warehouse_snapshot",
+  "baseline_models": "registered tournament excluding optional Delta-family models",
+  "comparison_policy": "one factor changed per variant; other options match baseline",
+  "runs": [
+    {
+      "case": "baseline",
+      "output": "runs/baseline",
+      "status": "complete",
+      "completed_model_fits": 51,
+      "failed_model_fits": []
+    },
+    {
+      "case": "selection-alternative",
+      "output": "runs/selection-alternative",
+      "status": "complete",
+      "completed_model_fits": 51,
+      "failed_model_fits": [],
+      "changes": {
+        "selection_method": "legacy"
+      }
+    },
+    {
+      "case": "warmup-alternative",
+      "output": "runs/warmup-alternative",
+      "status": "partial",
+      "completed_model_fits": 49,
+      "failed_model_fits": [
+        {
+          "model": "hmm",
+          "horizon": 5,
+          "status": "failed"
+        },
+        {
+          "model": "hmm",
+          "horizon": 20,
+          "status": "failed"
+        }
+      ],
+      "changes": {
+        "warmup_policy": "impute-only"
+      }
+    },
+    {
+      "case": "source-start-alternative",
+      "output": "runs/source-start-alternative",
+      "status": "complete",
+      "completed_model_fits": 51,
+      "failed_model_fits": [],
+      "changes": {
+        "source_start_policy": "gold"
+      }
+    },
+    {
+      "case": "market-asof-alternative",
+      "output": "runs/market-asof-alternative",
+      "status": "complete",
+      "completed_model_fits": 51,
+      "failed_model_fits": [],
+      "changes": {
+        "market_asof_max_age_days": 1
+      }
+    },
+    {
+      "case": "online-every-matured",
+      "output": "runs/online-every-matured",
+      "status": "complete",
+      "completed_model_fits": 51,
+      "failed_model_fits": [],
+      "changes": {
+        "online_update_policy": "every-matured"
+      }
+    },
+    {
+      "case": "online-rmse-trigger",
+      "output": "runs/online-rmse-trigger",
+      "status": "complete",
+      "completed_model_fits": 51,
+      "failed_model_fits": [],
+      "changes": {
+        "online_update_policy": "rmse-trigger"
+      }
+    }
+  ],
+  "comparison_results": "ab_results.csv",
+  "comparison_figures": [
+    "ab_figures/feature_selection_ab.png",
+    "ab_figures/market_asof_ab.png",
+    "ab_figures/missing_warmup_ab.png",
+    "ab_figures/online_update_ab.png",
+    "ab_figures/source_start_ab.png"
+  ]
+}

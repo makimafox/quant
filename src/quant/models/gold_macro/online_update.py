@@ -19,6 +19,7 @@ def adapt_residuals(
     rmse_degradation_pct: float = 0.10,
     rmse_check_every_observations: int = 5,
     rmse_confirm_checks: int = 2,
+    max_correction_rmse_multiple: float = 1.0,
 ):
     """Apply a causal LMS residual correction after labels mature.
 
@@ -45,6 +46,16 @@ def adapt_residuals(
         or rmse_degradation_pct < 0
         or rmse_check_every_observations < 1
         or rmse_confirm_checks < 1
+        or not np.isfinite(max_correction_rmse_multiple)
+        or max_correction_rmse_multiple <= 0
+        or (
+            policy != "none"
+            and (
+                validation_rmse is None
+                or not np.isfinite(validation_rmse)
+                or validation_rmse <= 0
+            )
+        )
         or (
             policy == "rmse-trigger"
             and (validation_rmse is None or not np.isfinite(validation_rmse) or validation_rmse <= 0)
@@ -128,7 +139,16 @@ def adapt_residuals(
                     recent_base_errors.clear()
                     confirmed_checks = 0
 
-        correction[current] = float(weights @ design[current])
+        raw_correction = float(weights @ design[current])
+        if policy == "none":
+            correction[current] = 0.0
+        else:
+            # Keep the online adapter inside a validation-derived trust region.
+            # This prevents a residual fit from overwhelming the frozen model.
+            correction_limit = float(validation_rmse) * max_correction_rmse_multiple
+            correction[current] = float(
+                np.clip(raw_correction, -correction_limit, correction_limit)
+            )
         forecasts[current] = base[current] + correction[current]
         update_counts[current] = consumed
 

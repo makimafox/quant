@@ -23,10 +23,25 @@
     {
       "case": "warmup-alternative",
       "output": "runs/warmup-alternative",
-      "status": "complete",
+      "status": "partial",
       "changes": {
         "warmup_policy": "impute-only"
-      }
+      },
+      "completed_model_fits": 49,
+      "failed_model_fits": [
+        {
+          "model": "hmm",
+          "horizon": 5,
+          "status": "failed",
+          "reason": "strict HMM convergence checks did not pass"
+        },
+        {
+          "model": "hmm",
+          "horizon": 20,
+          "status": "failed",
+          "reason": "strict HMM convergence checks did not pass"
+        }
+      ]
     },
     {
       "case": "source-start-alternative",
@@ -38,14 +53,14 @@
     },
     {
       "case": "market-asof-alternative",
-      "output": "reports/models/gold/ab-suite-2026-11-23-skip-delta-v2/runs/market-asof-alternative-retry",
+      "output": "runs/market-asof-alternative-retry",
       "status": "complete",
       "changes": {
         "market_asof_max_age_days": 1
       },
-      "error": "ValueError: snapshot training rows lack feature support: ['gold_silver_return_1_lagged', 'gold_silver_momentum_5_lagged', 'gold_silver_momentum_20_lagged', 'gold_silver_relative_momentum_20_lagged', 'gold_silver_ratio_z252_lagged', 'gold_silver_return_correlation_60_lagged', 'gold_silver_return_beta_120_lagged', 'gold_dxy_return_1_lagged', 'gold_dxy_momentum_5_lagged', 'gold_dxy_momentum_20_lagged', 'gold_sp500_return_1_lagged', 'gold_sp500_momentum_5_lagged', 'gold_sp500_momentum_20_lagged', 'gold_vix_change_1_lagged', 'gold_vix_change_5_lagged', 'gold_vix_z252_lagged', 'gold_gold_minus_sp500_momentum20_lagged', 'gold_usd_real_yield_joint_headwind', 'gold_usd_real_yield_joint_tailwind', 'gold_resilience_during_joint_headwind', 'gold_sp500_down_vix_up_risk_state']",
-      "previous_attempt": "reports/models/gold/ab-suite-2026-11-23-skip-delta-v2/runs/market-asof-alternative",
-      "previous_attempt_error": "Exact-date alignment left registered market features without training support; rerun used a one-day as-of limit."
+      "previous_attempt": "runs/market-asof-alternative",
+      "previous_attempt_error": "Exact-date alignment left registered market features without training support; rerun used a one-day as-of limit.",
+      "initial_attempt_error": "ValueError: snapshot training rows lack feature support: ['gold_silver_return_1_lagged', 'gold_silver_momentum_5_lagged', 'gold_silver_momentum_20_lagged', 'gold_silver_relative_momentum_20_lagged', 'gold_silver_ratio_z252_lagged', 'gold_silver_return_correlation_60_lagged', 'gold_silver_return_beta_120_lagged', 'gold_dxy_return_1_lagged', 'gold_dxy_momentum_5_lagged', 'gold_dxy_momentum_20_lagged', 'gold_sp500_return_1_lagged', 'gold_sp500_momentum_5_lagged', 'gold_sp500_momentum_20_lagged', 'gold_vix_change_1_lagged', 'gold_vix_change_5_lagged', 'gold_vix_z252_lagged', 'gold_gold_minus_sp500_momentum20_lagged', 'gold_usd_real_yield_joint_headwind', 'gold_usd_real_yield_joint_tailwind', 'gold_resilience_during_joint_headwind', 'gold_sp500_down_vix_up_risk_state']"
     },
     {
       "case": "online-every-matured",
@@ -81,5 +96,6 @@
     "ab_results.csv",
     "ab_figures/*.png",
     "ab_figures/ab_figure_summary.csv"
-  ]
+  ],
+  "post_review_note": "Manifest paths and partial-fit status corrected during review. The saved online-update runs predate the validation-RMSE correction cap now implemented in code; rerun the online variants before using those metrics as evidence for the capped policy."
 }
