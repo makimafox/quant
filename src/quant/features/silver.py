@@ -2,9 +2,10 @@
 
 The output is a descriptive feature matrix indexed by the Silver native trading
 dates.  It contains no future-return target and makes no predictive claim.
-Cross-market joins use exact ``trade_date`` matches; values are never carried
-forward.  The warehouse does not currently prove historical bar-completion or
-first-availability times, so the matrix is not point-in-time validated.
+Cross-market daily context uses backward-as-of alignment, carrying the last
+observation for at most three calendar days. No future values are used. The
+warehouse does not prove historical bar-completion or first-availability
+times, so the matrix is not point-in-time validated.
 
 Run from the repository root with::
 
@@ -25,10 +26,14 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from quant.features.alignment import bounded_backward_asof
+
 
 SILVER_SYMBOL = "XAGUSD"
 GOLD_SYMBOL = "XAUUSD"
 CONTEXT_SYMBOLS = ("^GSPC", "^VIX", "DX-Y.NYB")
+
+
 def _rolling_mad(values: np.ndarray) -> float:
     """Return the median absolute deviation for one finite window."""
     clean = values[np.isfinite(values)]
@@ -91,11 +96,15 @@ def _conditional_rolling_correlation(
     return pd.Series(values, index=silver_returns.index)
 
 
-def _prepare_prices(market_prices: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, pd.Series]]:
+def _prepare_prices(
+    market_prices: pd.DataFrame,
+) -> tuple[pd.DataFrame, dict[str, pd.Series]]:
     required = {"trade_date", "symbol", "close"}
     missing = required.difference(market_prices.columns)
     if missing:
-        raise ValueError(f"market_prices is missing required columns: {sorted(missing)}")
+        raise ValueError(
+            f"market_prices is missing required columns: {sorted(missing)}"
+        )
 
     data = market_prices.copy()
     data["trade_date"] = pd.to_datetime(data["trade_date"], errors="coerce")
@@ -119,7 +128,9 @@ def _prepare_prices(market_prices: pd.DataFrame) -> tuple[pd.DataFrame, dict[str
     for symbol, group in data.groupby("symbol", sort=False):
         group = group.set_index("trade_date").sort_index()
         panels[symbol] = group
-        returns[symbol] = np.log(group["close"] / group["close"].shift(1)).rename(symbol)
+        returns[symbol] = np.log(group["close"] / group["close"].shift(1)).rename(
+            symbol
+        )
 
     if SILVER_SYMBOL not in panels:
         raise ValueError("No observed XAGUSD rows are available")
@@ -142,13 +153,15 @@ def _consecutive_true(mask: pd.Series) -> pd.Series:
     return pd.Series(counts, index=mask.index)
 
 
-def build_silver_features(market_prices: pd.DataFrame) -> pd.DataFrame:
+def build_silver_features(
+    market_prices: pd.DataFrame, *, max_age_days: int = 3
+) -> pd.DataFrame:
     """Build Silver features from cleaned OHLC rows.
 
     ``market_prices`` should contain XAGUSD plus any available XAUUSD, S&P 500,
-    VIX, and DXY rows.  Cross-instrument features require an exact matching
-    date and remain null when the pair/window is insufficient.  No target or
-    forward-looking value is created.
+    VIX, and DXY rows. Cross-instrument features use a backward-as-of source
+    observation within ``max_age_days`` and remain null when the
+    pair/window is insufficient. No target or forward-looking value is created.
 
     Args:
         market_prices: Long-form cleaned rows from ``market_prices``.
@@ -169,12 +182,18 @@ def build_silver_features(market_prices: pd.DataFrame) -> pd.DataFrame:
             xag_close / xag_close.shift(window)
         )
 
-    gold_returns = returns_by_symbol.get(GOLD_SYMBOL, pd.Series(dtype=float)).reindex(dates)
+    gold_returns = bounded_backward_asof(
+        returns_by_symbol.get(GOLD_SYMBOL, pd.Series(dtype=float)),
+        dates,
+        max_age_days=max_age_days,
+    )
     gold_panel = None
-    # The cleaned panel contains only validated rows; exact-date alignment is used.
+    # The cleaned panel contains validated rows; stale prior closes expire.
     gold_rows = market_prices.loc[market_prices["symbol"].eq(GOLD_SYMBOL)].copy()
     if not gold_rows.empty:
-        gold_rows["trade_date"] = pd.to_datetime(gold_rows["trade_date"], errors="coerce")
+        gold_rows["trade_date"] = pd.to_datetime(
+            gold_rows["trade_date"], errors="coerce"
+        )
         if "price_status" in gold_rows:
             gold_rows = gold_rows[
                 gold_rows["price_status"].astype(str).str.lower().eq("observed")
@@ -186,7 +205,9 @@ def build_silver_features(market_prices: pd.DataFrame) -> pd.DataFrame:
         gold_rows = gold_rows[gold_rows["close"] > 0]
         gold_panel = gold_rows.set_index("trade_date").sort_index()
     gold_close = (
-        gold_panel["close"].reindex(dates).astype(float)
+        bounded_backward_asof(
+            gold_panel["close"].astype(float), dates, max_age_days=max_age_days
+        )
         if gold_panel is not None
         else pd.Series(np.nan, index=dates, dtype=float)
     )
@@ -203,15 +224,17 @@ def build_silver_features(market_prices: pd.DataFrame) -> pd.DataFrame:
     ratio_mean = ratio_log.rolling(252, min_periods=126).mean()
     ratio_std = ratio_log.rolling(252, min_periods=126).std()
     features["silver_gold_ratio_zscore_252d"] = (
-        (ratio_log - ratio_mean) / ratio_std.where(ratio_std > 0)
-    )
+        ratio_log - ratio_mean
+    ) / ratio_std.where(ratio_std > 0)
 
     # Rolling co-movement and exposure; these describe a changing relationship.
     for window in (20, 60, 120):
         min_periods = max(15, int(window * 0.75))
-        features[f"silver_gold_correlation_{window}d"] = paired["silver"].rolling(
-            window, min_periods=min_periods
-        ).corr(paired["gold"])
+        features[f"silver_gold_correlation_{window}d"] = (
+            paired["silver"]
+            .rolling(window, min_periods=min_periods)
+            .corr(paired["gold"])
+        )
         features[f"silver_gold_beta_{window}d"] = _rolling_beta(
             paired["silver"], paired["gold"], window, min_periods
         )
@@ -232,9 +255,9 @@ def build_silver_features(market_prices: pd.DataFrame) -> pd.DataFrame:
     valid_pair = paired["silver"].notna() & paired["gold"].notna()
     divergence = valid_pair & (np.sign(paired["silver"]) != np.sign(paired["gold"]))
     divergence = divergence.where(valid_pair)
-    features["silver_gold_divergence_share_20d"] = divergence.astype(float).rolling(
-        20, min_periods=15
-    ).mean()
+    features["silver_gold_divergence_share_20d"] = (
+        divergence.astype(float).rolling(20, min_periods=15).mean()
+    )
     features["silver_gold_divergence_streak_days"] = _consecutive_true(divergence)
 
     # Silver risk is asymmetric and often larger than Gold's; keep both pieces.
@@ -254,7 +277,9 @@ def build_silver_features(market_prices: pd.DataFrame) -> pd.DataFrame:
         if len(down) < 5 or len(up) < 5:
             return float("nan")
         up_var = float(np.sum(up * up))
-        return float(np.sqrt(np.sum(down * down) / up_var)) if up_var > 0 else float("nan")
+        return (
+            float(np.sqrt(np.sum(down * down) / up_var)) if up_var > 0 else float("nan")
+        )
 
     features["silver_downside_to_upside_risk_60d"] = xag_returns.rolling(
         60, min_periods=45
@@ -273,12 +298,12 @@ def build_silver_features(market_prices: pd.DataFrame) -> pd.DataFrame:
         candle_span = (high - low).where((high - low) > 0)
         features["silver_open_gap_1d"] = gap
         features["silver_close_location_value_1d"] = (
-            (2 * xag_close - high - low) / candle_span
-        )
+            2 * xag_close - high - low
+        ) / candle_span
         features["silver_gap_reversal_strength_1d"] = -np.sign(gap) * intraday_body
         prior_range_median = range_log.shift(1).rolling(60, min_periods=30).median()
-        features["silver_intraday_range_shock_vs_60d"] = range_log / prior_range_median.where(
-            prior_range_median > 0
+        features["silver_intraday_range_shock_vs_60d"] = (
+            range_log / prior_range_median.where(prior_range_median > 0)
         )
     else:
         for name in (
@@ -289,10 +314,14 @@ def build_silver_features(market_prices: pd.DataFrame) -> pd.DataFrame:
         ):
             features[name] = np.nan
 
-    # Exact-date daily-market context. No forward-fill or macro/COT carry is used.
+    # Daily context uses bounded backward-as-of; macro/COT alignment is separate.
     context_returns: dict[str, pd.Series] = {}
     for symbol, label in (("^GSPC", "sp500"), ("^VIX", "vix"), ("DX-Y.NYB", "dxy")):
-        factor = returns_by_symbol.get(symbol, pd.Series(dtype=float)).reindex(dates)
+        factor = bounded_backward_asof(
+            returns_by_symbol.get(symbol, pd.Series(dtype=float)),
+            dates,
+            max_age_days=max_age_days,
+        )
         context_returns[label] = factor
         features[f"silver_{label}_correlation_60d"] = xag_returns.rolling(
             60, min_periods=45
@@ -336,12 +365,16 @@ def load_warehouse_market_prices() -> tuple[pd.DataFrame, str]:
     )
     engine = get_engine()
     with engine.connect() as base_connection:
-        connection = base_connection.execution_options(isolation_level="REPEATABLE READ")
+        connection = base_connection.execution_options(
+            isolation_level="REPEATABLE READ"
+        )
         transaction = connection.begin()
         try:
             connection.exec_driver_sql("SET TRANSACTION READ ONLY")
             snapshot_id = str(
-                connection.execute(text("SELECT txid_current_snapshot()::text")).scalar()
+                connection.execute(
+                    text("SELECT txid_current_snapshot()::text")
+                ).scalar()
             )
             rows = connection.execute(query).mappings().all()
             transaction.commit()

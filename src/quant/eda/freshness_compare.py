@@ -36,7 +36,11 @@ def _validate_inventory(inventory: Mapping[str, Any], label: str) -> dict[str, A
 
     normalized: dict[str, dict[str, Any]] = {}
     for symbol, record in symbols.items():
-        if not isinstance(symbol, str) or not symbol.strip() or not isinstance(record, Mapping):
+        if (
+            not isinstance(symbol, str)
+            or not symbol.strip()
+            or not isinstance(record, Mapping)
+        ):
             raise ValueError(f"{label} inventory has an invalid symbol record")
         missing = [field for field in _SYMBOL_FIELDS if field not in record]
         if missing:
@@ -46,21 +50,30 @@ def _validate_inventory(inventory: Mapping[str, Any], label: str) -> dict[str, A
                 if date.fromisoformat(str(record[field])).isoformat() != record[field]:
                     raise ValueError
             except (TypeError, ValueError) as error:
-                raise ValueError(f"{label} inventory for {symbol} has invalid {field}") from error
+                raise ValueError(
+                    f"{label} inventory for {symbol} has invalid {field}"
+                ) from error
         for field in ("row_count", "duplicate_count", "invalid_ohlc_count"):
             value = record[field]
             if isinstance(value, bool) or not isinstance(value, int) or value < 0:
                 raise ValueError(f"{label} inventory for {symbol} has invalid {field}")
         for field in ("identity_hash", "series_input_sha256"):
             value = record[field]
-            if (not isinstance(value, str) or len(value) != 64
-                    or any(character not in "0123456789abcdef" for character in value.lower())):
+            if (
+                not isinstance(value, str)
+                or len(value) != 64
+                or any(
+                    character not in "0123456789abcdef" for character in value.lower()
+                )
+            ):
                 raise ValueError(f"{label} inventory for {symbol} has invalid {field}")
         normalized[symbol] = {field: record[field] for field in _SYMBOL_FIELDS}
     return {"database_snapshot_id": snapshot, "symbols": normalized}
 
 
-def _compare_symbol(before: Mapping[str, Any], after: Mapping[str, Any]) -> dict[str, Any]:
+def _compare_symbol(
+    before: Mapping[str, Any], after: Mapping[str, Any]
+) -> dict[str, Any]:
     row_count_delta = after["row_count"] - before["row_count"]
     duplicate_delta = after["duplicate_count"] - before["duplicate_count"]
     invalid_delta = after["invalid_ohlc_count"] - before["invalid_ohlc_count"]
@@ -68,9 +81,18 @@ def _compare_symbol(before: Mapping[str, Any], after: Mapping[str, Any]) -> dict
     identity_changed = after["identity_hash"] != before["identity_hash"]
     input_hash_changed = after["series_input_sha256"] != before["series_input_sha256"]
     date_range_changed = (after["date_start"], after["date_end"]) != (
-        before["date_start"], before["date_end"])
-    metadata_changed = any(after[field] != before[field] for field in (
-        "latest_row_ingested_at_utc", "row_count", "duplicate_count", "invalid_ohlc_count"))
+        before["date_start"],
+        before["date_end"],
+    )
+    metadata_changed = any(
+        after[field] != before[field]
+        for field in (
+            "latest_row_ingested_at_utc",
+            "row_count",
+            "duplicate_count",
+            "invalid_ohlc_count",
+        )
+    )
 
     if identity_changed or duplicate_delta or invalid_delta:
         classification = "IDENTITY_OR_QUALITY_CHANGED"
@@ -100,8 +122,9 @@ def _compare_symbol(before: Mapping[str, Any], after: Mapping[str, Any]) -> dict
     }
 
 
-def compare_warehouse_inventories(before: Mapping[str, Any],
-                                  after: Mapping[str, Any]) -> dict[str, Any]:
+def compare_warehouse_inventories(
+    before: Mapping[str, Any], after: Mapping[str, Any]
+) -> dict[str, Any]:
     """Compare two read-only aggregate inventories; never infer why a hash changed."""
     baseline = _validate_inventory(before, "before")
     current = _validate_inventory(after, "after")
@@ -123,9 +146,13 @@ def compare_warehouse_inventories(before: Mapping[str, Any],
                 "after": None,
             }
         else:
-            comparisons[symbol] = _compare_symbol(before_symbols[symbol], after_symbols[symbol])
+            comparisons[symbol] = _compare_symbol(
+                before_symbols[symbol], after_symbols[symbol]
+            )
 
-    changed = any(item["classification"] != "UNCHANGED" for item in comparisons.values())
+    changed = any(
+        item["classification"] != "UNCHANGED" for item in comparisons.values()
+    )
     return {
         "schema_version": "1.0.0",
         "status": "OBSERVED_CHANGE" if changed else "NO_OBSERVED_CHANGE",
@@ -148,12 +175,25 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("before", type=Path, help="baseline warehouse_inventory.json")
     parser.add_argument("after", type=Path, help="current warehouse_inventory.json")
-    parser.add_argument("--output", type=Path, help="write comparison JSON; defaults to stdout")
+    parser.add_argument(
+        "--output", type=Path, help="write comparison JSON; defaults to stdout"
+    )
     args = parser.parse_args()
-    result = compare_warehouse_inventories(_read_inventory(args.before), _read_inventory(args.after))
-    result["before_artifact_sha256"] = hashlib.sha256(args.before.read_bytes()).hexdigest()
-    result["after_artifact_sha256"] = hashlib.sha256(args.after.read_bytes()).hexdigest()
-    output = json.dumps(result, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+    result = compare_warehouse_inventories(
+        _read_inventory(args.before), _read_inventory(args.after)
+    )
+    result["before_artifact_sha256"] = hashlib.sha256(
+        args.before.read_bytes()
+    ).hexdigest()
+    result["after_artifact_sha256"] = hashlib.sha256(
+        args.after.read_bytes()
+    ).hexdigest()
+    output = (
+        json.dumps(
+            result, sort_keys=True, indent=2, ensure_ascii=False, allow_nan=False
+        )
+        + "\n"
+    )
     if args.output:
         if args.output.resolve() in {args.before.resolve(), args.after.resolve()}:
             parser.error("output path must differ from both input inventory paths")

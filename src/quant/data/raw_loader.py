@@ -6,7 +6,7 @@ the full cleaning/pipeline alignment steps first.
 """
 
 from pathlib import Path
-from typing import Dict, List, Optional, Union
+from typing import Dict, Optional, Union
 import numpy as np
 import pandas as pd
 
@@ -14,12 +14,28 @@ import pandas as pd
 RAW_DIR = Path(__file__).resolve().parent / "raw"
 
 # Columns expected to be numeric across different asset types
-MARKET_NUMERIC = ("open", "high", "low", "close", "adj_close", "volume", "dividends", "stock_splits")
+MARKET_NUMERIC = (
+    "open",
+    "high",
+    "low",
+    "close",
+    "adj_close",
+    "volume",
+    "dividends",
+    "stock_splits",
+)
 MACRO_NUMERIC = ("value",)
 COT_NUMERIC = (
-    "open_interest", "noncomm_long", "noncomm_short", "noncomm_spread",
-    "comm_long", "comm_short", "reportable_long", "reportable_short",
-    "nonreportable_long", "nonreportable_short",
+    "open_interest",
+    "noncomm_long",
+    "noncomm_short",
+    "noncomm_spread",
+    "comm_long",
+    "comm_short",
+    "reportable_long",
+    "reportable_short",
+    "nonreportable_long",
+    "nonreportable_short",
 )
 
 
@@ -62,12 +78,17 @@ def load_raw_numeric(
     # 2. Coerce numeric columns (invalid characters or dots become np.nan)
     for col in (*MARKET_NUMERIC, *MACRO_NUMERIC, *COT_NUMERIC):
         if col in df.columns:
-            df[col] = pd.to_numeric(df[col].replace(["", ".", "None", "null", "NaN"], np.nan), errors="coerce")
+            df[col] = pd.to_numeric(
+                df[col].replace(["", ".", "None", "null", "NaN"], np.nan),
+                errors="coerce",
+            )
 
     return df
 
 
-def load_all_raw_numeric(raw_dir: Optional[Union[str, Path]] = None) -> Dict[str, pd.DataFrame]:
+def load_all_raw_numeric(
+    raw_dir: Optional[Union[str, Path]] = None,
+) -> Dict[str, pd.DataFrame]:
     """Load all raw CSV files in the raw directory as numeric DataFrames."""
     directory = Path(raw_dir) if raw_dir else RAW_DIR
     result = {}

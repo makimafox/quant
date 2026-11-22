@@ -1,4 +1,5 @@
 """Small row-preserving descriptive diagnostics for serially dependent features."""
+
 from __future__ import annotations
 
 import numpy as np
@@ -80,7 +81,9 @@ def verify_sha256(path, expected: str) -> bool:
     return sha256_file(path) == expected
 
 
-def next_export_basename(directory, basename: str, extensions=("png", "svg", "pdf")) -> str:
+def next_export_basename(
+    directory, basename: str, extensions=("png", "svg", "pdf")
+) -> str:
     """Choose an unused export basename, preserving any existing format files."""
     from pathlib import Path
 

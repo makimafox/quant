@@ -49,8 +49,9 @@ candidate ไว้ให้มากที่สุด ไม่ใช่เก
 
 ## Feature ใหม่รอบ Macro-specific
 
-รายการนี้เป็น **candidate ใหม่ที่เสนอเพิ่มจากรอบก่อน** ยังไม่ได้สร้างลงใน
-`h*_feature.csv` จนกว่าจะผ่าน source, PIT, quality และ walk-forward gates
+รายการนี้เป็น **candidate ที่เสนอเพิ่มจากรอบก่อน** สถานะการนำเข้า pipeline
+สรุปไว้ในหัวข้อ “สถานะ candidate จาก commit” ด้านล่าง ทุก feature ยังคงเป็น
+candidate จนกว่าจะผ่าน source, PIT, quality และ walk-forward gates
 เครื่องหมาย `★ NEW` ใช้แยก feature รอบนี้ให้เห็นชัดเจน
 
 ### `h=1` — Daily shock และ event reaction
@@ -137,9 +138,28 @@ candidate ไว้ให้มากที่สุด ไม่ใช่เก
 | `★ NEW policy_inaction_high_inflation` | `1[CPI สูง AND ΔFED=0]` | Fed ยังไม่ตอบสนองขณะเงินเฟ้อสูง | ต้องสร้าง `CPI_YoY` |
 
 Feature ที่มีคำว่า `DGS10`, `policy_surprise`, `cpi_surprise`, `FOMC` หรือ
-`breakeven` จะยังไม่ถูกสร้างลง CSV จนกว่าจะมี source และ release timing ที่ยืนยัน
-ส่วน feature ที่อาศัย `DFF`, `DFII10` และ `CPIAUCSL` สามารถนำไปทำ candidate
-เพิ่มได้ แต่ต้องรักษา observation date และ availability metadata ไว้เสมอ
+`breakeven` ต้องตรวจ status รายตัวด้านล่าง เพราะบางส่วนสร้างได้จาก FRED ที่เพิ่ม
+เข้ามาแล้ว ขณะที่ event/surprise features ยังติดเงื่อนไขแหล่งข้อมูลและเวลาเผยแพร่
+
+### สถานะ candidate จาก commit `6190151`
+
+นำ feature ที่คำนวณจาก `DFF`, `DFII10`, `DGS10` และ `CPIAUCSL` ซึ่ง align แบบ
+conservative เข้า `macro_specific_features.csv` แล้ว และ `build_timeframe_features.py`
+จะส่งต่อเข้า `h1_feature.csv`, `h5_feature.csv`, `h20_feature.csv` ตาม suffix
+ของ horizon ส่วน feature ที่ใช้ได้ทุก horizon จะถูกส่งเข้าทั้งสามไฟล์
+รายละเอียดชื่อที่สร้างและรายการที่ block จะถูกบันทึกใน
+`macro_modeling_handoff.json` เมื่อรัน pipeline
+
+ยัง block `policy_surprise_1`, `policy_shock_abs_1`, `policy_shock_direction_1`,
+`cpi_surprise_1`, `days_since_fomc` และ `cpi_release_flag_1` จนกว่าจะมีข้อมูล
+expectation หรือปฏิทินพร้อม release timestamp ที่ตรวจสอบได้; `post_fomc_drift_5`
+เป็นผลตอบสนองจากราคาทอง จึงไม่ส่งเข้า predictor; regime ที่ต้องใช้ quantile เช่น
+`cpi_high_regime`, `inflation_regime`, `tightening_high_inflation` และ
+`policy_inaction_high_inflation` ต้อง fit threshold ภายใน training fold ก่อน;
+`yield_shock_x_gold_volatility` จะคำนวณแยกตาม horizon ในตัวสร้าง timeframe
+
+ทุก feature ที่สร้างยังติดสถานะ `PIT_CONSERVATIVE` ไม่ใช่ `PIT_VERIFIED` และ
+ต้องผ่าน fold-safe selection ก่อนนำไปอ้างผล OOS
 
 ## Macro enrichment ที่สร้างแล้ว
 
@@ -147,15 +167,17 @@ Feature ที่มีคำว่า `DGS10`, `policy_surprise`, `cpi_surprise
 ที่ยังไม่มีใน raw inventory (`DGS10`, `DFEDTARU`, `DFEDTARL`) และทำความสะอาด
 ร่วมกับ `DFF`, `DFII10`, `CPIAUCSL` โดยไม่ interpolate หรือแก้ค่า source-null
 ไฟล์ raw ที่เพิ่มจะถูกเก็บแยกใน `src/quant/data/raw/macro_enrichment/` เพื่อไม่
-รบกวน strict inventory ของ baseline clean pipeline
+รบกวน strict inventory ของ baseline clean pipeline; การสร้างและ align macro
+features อยู่ใน `src/quant/features/fred.py`
 
 ผลลัพธ์:
 
 - `cleaned_macro_enrichment.csv`: native observations พร้อม `source_obs_date`,
   `value_status` และ `availability_status`
-- `macro_specific_features.csv`: 2,528 gold sessions และ 50 columns
-- `macro_model_ready_conservative.csv`: 1,809 แถวที่ตัด warm-up แล้ว
-  และไม่มีค่า missing ใน feature columns
+- `macro_specific_features.csv`: one row per gold session; feature count depends
+  on the generated macro candidate set
+- `macro_model_ready_conservative.csv`: complete-case rows after the current
+  candidate set's warm-up periods; row count is recorded in the handoff manifest
 - `h1_feature.csv`, `h5_feature.csv`, `h20_feature.csv`: รวม macro features
   ที่ prefix `macro_` เข้าไปกับ feature เดิมแล้ว พร้อม source-date และ
   availability metadata ของ macro source
@@ -233,6 +255,13 @@ revision policy และ evidence artifact ที่ตรวจสอบ hash 
 | `cot_age_days` | `trade_date - source_report_date` | คำนวณจากสอง field ข้างต้น | audit/availability |
 
 ## Feature ที่คำนวณร่วมกันทุก timeframe
+
+Daily cross-market returns and indicators are first computed on each source's
+native observation dates, then aligned backward to the Gold timeline. The
+latest prior or same-label observation may be carried for at most three
+calendar days; older gaps remain missing. The modeling matrix applies its
+one-Gold-observation feature lag afterward. This is causal by date order but
+does not prove provider publication or bar-close availability.
 
 | Feature | สูตร | ใช้ source | ความหมาย |
 |---|---|---|---|

@@ -16,9 +16,13 @@ def _horizon_spec(value: str) -> tuple[int, str, str]:
         horizon_text, target_column, end_column = value.split(":", 2)
         horizon = int(horizon_text)
     except (ValueError, TypeError) as exc:
-        raise argparse.ArgumentTypeError("horizon must be H:TARGET_COLUMN:LABEL_END_COLUMN") from exc
+        raise argparse.ArgumentTypeError(
+            "horizon must be H:TARGET_COLUMN:LABEL_END_COLUMN"
+        ) from exc
     if horizon < 1 or not target_column or not end_column:
-        raise argparse.ArgumentTypeError("horizon must be positive and column names non-empty")
+        raise argparse.ArgumentTypeError(
+            "horizon must be positive and column names non-empty"
+        )
     return horizon, target_column, end_column
 
 
@@ -27,28 +31,66 @@ def _dataset_spec(value: str) -> tuple[int, Path]:
         horizon_text, path = value.split("=", 1)
         horizon = int(horizon_text)
     except (ValueError, TypeError) as exc:
-        raise argparse.ArgumentTypeError("validated dataset must be HORIZON=PATH") from exc
+        raise argparse.ArgumentTypeError(
+            "validated dataset must be HORIZON=PATH"
+        ) from exc
     if horizon < 1 or not path:
-        raise argparse.ArgumentTypeError("validated dataset needs a positive horizon and path")
+        raise argparse.ArgumentTypeError(
+            "validated dataset needs a positive horizon and path"
+        )
     return horizon, Path(path)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, required=True, help="CSV containing features, target(s), and timing metadata")
+    parser.add_argument(
+        "--input",
+        type=Path,
+        required=True,
+        help="CSV containing features, target(s), and timing metadata",
+    )
     parser.add_argument("--decision-time-column", default="decision_time")
-    parser.add_argument("--feature-columns", nargs="+", help="Explicit frozen feature order; default uses remaining numeric columns")
-    parser.add_argument("--horizon", type=_horizon_spec, action="append", required=True,
-                        metavar="H:TARGET:LABEL_END", help="Repeat for every frozen horizon")
-    parser.add_argument("--family-id", required=True, help="Immutable identifier for the prespecified hypothesis family")
-    parser.add_argument("--mode", choices=("engineering_demo", "verified_development"), default="engineering_demo")
-    parser.add_argument("--validated-dataset", type=_dataset_spec, action="append", default=[],
-                        metavar="HORIZON=PATH", help="Evidence-validated dataset contract; required for verified development")
+    parser.add_argument(
+        "--feature-columns",
+        nargs="+",
+        help="Explicit frozen feature order; default uses remaining numeric columns",
+    )
+    parser.add_argument(
+        "--horizon",
+        type=_horizon_spec,
+        action="append",
+        required=True,
+        metavar="H:TARGET:LABEL_END",
+        help="Repeat for every frozen horizon",
+    )
+    parser.add_argument(
+        "--family-id",
+        required=True,
+        help="Immutable identifier for the prespecified hypothesis family",
+    )
+    parser.add_argument(
+        "--mode",
+        choices=("engineering_demo", "verified_development"),
+        default="engineering_demo",
+    )
+    parser.add_argument(
+        "--validated-dataset",
+        type=_dataset_spec,
+        action="append",
+        default=[],
+        metavar="HORIZON=PATH",
+        help="Evidence-validated dataset contract; required for verified development",
+    )
     parser.add_argument("--n-splits", type=int, default=3)
     parser.add_argument("--min-train-fraction", type=float, default=0.5)
     parser.add_argument("--embargo-observations", type=int, default=0)
     parser.add_argument("--negative-control-shift", type=int, default=5)
-    parser.add_argument("--output", type=Path, required=True, help="New JSON output path; existing files are never overwritten")
+    parser.add_argument(
+        "--output",
+        type=Path,
+        required=True,
+        help="New JSON output path; existing files are never overwritten",
+    )
     args = parser.parse_args()
 
     if not args.input.is_file():
@@ -66,7 +108,8 @@ def main() -> None:
         parser.error(f"input is missing required columns: {missing}")
     excluded = required
     feature_columns = args.feature_columns or [
-        name for name in frame.columns
+        name
+        for name in frame.columns
         if name not in excluded and pd.api.types.is_numeric_dtype(frame[name].dtype)
     ]
     missing_features = sorted(set(feature_columns).difference(frame.columns))
@@ -81,10 +124,15 @@ def main() -> None:
 
     try:
         result = screen_feature_family(
-            features, targets, frame[args.decision_time_column].tolist(), label_ends,
-            family_id=args.family_id, mode=args.mode,
+            features,
+            targets,
+            frame[args.decision_time_column].tolist(),
+            label_ends,
+            family_id=args.family_id,
+            mode=args.mode,
             validated_dataset_dirs=validated_dirs or None,
-            n_splits=args.n_splits, min_train_fraction=args.min_train_fraction,
+            n_splits=args.n_splits,
+            min_train_fraction=args.min_train_fraction,
             embargo_observations=args.embargo_observations,
             negative_control_shift=args.negative_control_shift,
         )
@@ -97,11 +145,21 @@ def main() -> None:
             stream.write(payload)
     except FileExistsError:
         parser.error(f"refusing to overwrite existing output: {args.output}")
-    print(json.dumps({"output": str(args.output), "family_id": args.family_id,
-                      "feature_hypotheses": result["n_hypotheses_frozen"],
-                      "baseline_family_id": f"{args.family_id}:naive-baseline-comparisons-v1",
-                      "baseline_comparison_hypotheses": result["n_baseline_hypotheses_frozen"],
-                      "mode": args.mode}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "output": str(args.output),
+                "family_id": args.family_id,
+                "feature_hypotheses": result["n_hypotheses_frozen"],
+                "baseline_family_id": f"{args.family_id}:naive-baseline-comparisons-v1",
+                "baseline_comparison_hypotheses": result[
+                    "n_baseline_hypotheses_frozen"
+                ],
+                "mode": args.mode,
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

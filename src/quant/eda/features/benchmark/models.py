@@ -3,6 +3,7 @@
 Adapters are inert until ``fit`` is called. This module never loads data,
 constructs targets, or runs experiments by itself.
 """
+
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
@@ -18,7 +19,9 @@ from sklearn.linear_model import ElasticNet, LogisticRegression, Ridge
 TargetType = str
 
 
-def _features(X: Any, expected: tuple[str, ...] | None = None) -> tuple[np.ndarray, tuple[str, ...]]:
+def _features(
+    X: Any, expected: tuple[str, ...] | None = None
+) -> tuple[np.ndarray, tuple[str, ...]]:
     if isinstance(X, pd.DataFrame):
         if X.empty or X.columns.has_duplicates:
             raise ValueError("X must have rows and unique feature columns")
@@ -66,9 +69,13 @@ class ModelAdapter(ABC):
         self._fitted = False
         self._feature_names: tuple[str, ...] | None = None
 
-    def fit(self, X_train: Any, y_train: Any, *, target_type: TargetType) -> "ModelAdapter":
+    def fit(
+        self, X_train: Any, y_train: Any, *, target_type: TargetType
+    ) -> "ModelAdapter":
         if target_type not in self.target_types:
-            raise ValueError(f"{self.adapter_id} is incompatible with target_type={target_type!r}")
+            raise ValueError(
+                f"{self.adapter_id} is incompatible with target_type={target_type!r}"
+            )
         X, names = _features(X_train)
         y = _target(y_train)
         if len(X) != len(y):
@@ -92,7 +99,10 @@ class ModelAdapter(ABC):
             raise RuntimeError("fit must be called before predict")
         values, _ = _features(X, expected=self._feature_names)
         prediction = np.asarray(self._predict(values))
-        if prediction.shape[0] != values.shape[0] or not np.isfinite(prediction.astype(float)).all():
+        if (
+            prediction.shape[0] != values.shape[0]
+            or not np.isfinite(prediction.astype(float)).all()
+        ):
             raise RuntimeError("adapter returned invalid predictions")
         return prediction
 
@@ -126,10 +136,13 @@ class TrainingMeanAdapter(ModelAdapter):
 
 class PersistenceAdapter(ModelAdapter):
     """Use an explicit lagged-target feature as each origin's persistence value."""
+
     adapter_id = "persistence"
     target_types = frozenset({"continuous", "continuous_nonnegative"})
 
-    def __init__(self, *, lagged_target_column: str = "lagged_target", random_seed: int = 0) -> None:
+    def __init__(
+        self, *, lagged_target_column: str = "lagged_target", random_seed: int = 0
+    ) -> None:
         super().__init__(random_seed=random_seed)
         if not lagged_target_column:
             raise ValueError("lagged_target_column is required")
@@ -137,7 +150,9 @@ class PersistenceAdapter(ModelAdapter):
 
     def _fit(self, X: np.ndarray, y: np.ndarray) -> None:
         if self.lagged_target_column not in self._feature_names:
-            raise ValueError("persistence requires its configured lagged-target feature in X_train")
+            raise ValueError(
+                "persistence requires its configured lagged-target feature in X_train"
+            )
         self._column_index = self._feature_names.index(self.lagged_target_column)
 
     def _predict(self, X: np.ndarray) -> np.ndarray:
@@ -193,9 +208,15 @@ class ElasticNetAdapter(ModelAdapter):
     adapter_id = "elastic_net"
     target_types = frozenset({"continuous", "continuous_nonnegative"})
 
-    def __init__(self, *, alpha: float = 0.001, l1_ratio: float = 0.5,
-                 max_iter: int = 10000, tol: float = 1e-5,
-                 random_seed: int = 0) -> None:
+    def __init__(
+        self,
+        *,
+        alpha: float = 0.001,
+        l1_ratio: float = 0.5,
+        max_iter: int = 10000,
+        tol: float = 1e-5,
+        random_seed: int = 0,
+    ) -> None:
         super().__init__(random_seed=random_seed)
         if not np.isfinite(alpha) or alpha <= 0:
             raise ValueError("alpha must be finite and positive")
@@ -210,8 +231,11 @@ class ElasticNetAdapter(ModelAdapter):
 
     def _fit(self, X: np.ndarray, y: np.ndarray) -> None:
         self._estimator = ElasticNet(
-            alpha=self.alpha, l1_ratio=self.l1_ratio, max_iter=self.max_iter,
-            tol=self.tol, random_state=self.random_seed,
+            alpha=self.alpha,
+            l1_ratio=self.l1_ratio,
+            max_iter=self.max_iter,
+            tol=self.tol,
+            random_state=self.random_seed,
         )
         self._estimator.fit(X, y.astype(float))
 
@@ -219,17 +243,28 @@ class ElasticNetAdapter(ModelAdapter):
         return self._estimator.predict(X)
 
     def _parameters(self) -> dict[str, Any]:
-        return {"alpha": self.alpha, "l1_ratio": self.l1_ratio,
-                "max_iter": self.max_iter, "tol": self.tol}
+        return {
+            "alpha": self.alpha,
+            "l1_ratio": self.l1_ratio,
+            "max_iter": self.max_iter,
+            "tol": self.tol,
+        }
 
 
 class RandomForestAdapter(ModelAdapter):
     adapter_id = "random_forest"
     target_types = frozenset({"continuous", "continuous_nonnegative"})
 
-    def __init__(self, *, n_estimators: int = 300, max_depth: int | None = 6,
-                 min_samples_leaf: int = 10, max_features: float | int | str = 0.7,
-                 n_jobs: int = 1, random_seed: int = 0) -> None:
+    def __init__(
+        self,
+        *,
+        n_estimators: int = 300,
+        max_depth: int | None = 6,
+        min_samples_leaf: int = 10,
+        max_features: float | int | str = 0.7,
+        n_jobs: int = 1,
+        random_seed: int = 0,
+    ) -> None:
         super().__init__(random_seed=random_seed)
         if type(n_estimators) is not int or n_estimators < 1:
             raise ValueError("n_estimators must be a positive integer")
@@ -245,9 +280,12 @@ class RandomForestAdapter(ModelAdapter):
 
     def _fit(self, X: np.ndarray, y: np.ndarray) -> None:
         self._estimator = RandomForestRegressor(
-            n_estimators=self.n_estimators, max_depth=self.max_depth,
-            min_samples_leaf=self.min_samples_leaf, max_features=self.max_features,
-            n_jobs=self.n_jobs, random_state=self.random_seed,
+            n_estimators=self.n_estimators,
+            max_depth=self.max_depth,
+            min_samples_leaf=self.min_samples_leaf,
+            max_features=self.max_features,
+            n_jobs=self.n_jobs,
+            random_state=self.random_seed,
         )
         self._estimator.fit(X, y.astype(float))
 
@@ -255,9 +293,13 @@ class RandomForestAdapter(ModelAdapter):
         return self._estimator.predict(X)
 
     def _parameters(self) -> dict[str, Any]:
-        return {"n_estimators": self.n_estimators, "max_depth": self.max_depth,
-                "min_samples_leaf": self.min_samples_leaf, "max_features": self.max_features,
-                "n_jobs": self.n_jobs}
+        return {
+            "n_estimators": self.n_estimators,
+            "max_depth": self.max_depth,
+            "min_samples_leaf": self.min_samples_leaf,
+            "max_features": self.max_features,
+            "n_jobs": self.n_jobs,
+        }
 
 
 class LightGBMAdapter(ModelAdapter):
@@ -266,10 +308,18 @@ class LightGBMAdapter(ModelAdapter):
     adapter_id = "lightgbm"
     target_types = frozenset({"continuous", "continuous_nonnegative"})
 
-    def __init__(self, *, n_estimators: int = 200, max_depth: int = 3,
-                 learning_rate: float = 0.03, num_leaves: int = 7,
-                 min_child_samples: int = 20, reg_lambda: float = 10.0,
-                 n_jobs: int = 1, random_seed: int = 0) -> None:
+    def __init__(
+        self,
+        *,
+        n_estimators: int = 200,
+        max_depth: int = 3,
+        learning_rate: float = 0.03,
+        num_leaves: int = 7,
+        min_child_samples: int = 20,
+        reg_lambda: float = 10.0,
+        n_jobs: int = 1,
+        random_seed: int = 0,
+    ) -> None:
         super().__init__(random_seed=random_seed)
         if type(n_estimators) is not int or n_estimators < 1:
             raise ValueError("n_estimators must be a positive integer")
@@ -295,14 +345,21 @@ class LightGBMAdapter(ModelAdapter):
             installed_version = version("lightgbm")
             from lightgbm import LGBMRegressor
         except (PackageNotFoundError, ImportError) as exc:
-            raise RuntimeError("lightgbm adapter requires the already-installed lightgbm package") from exc
+            raise RuntimeError(
+                "lightgbm adapter requires the already-installed lightgbm package"
+            ) from exc
         self._installed_version = installed_version
         self._estimator = LGBMRegressor(
-            objective="regression", n_estimators=self.n_estimators,
-            max_depth=self.max_depth, learning_rate=self.learning_rate,
-            num_leaves=self.num_leaves, min_child_samples=self.min_child_samples,
-            reg_lambda=self.reg_lambda, n_jobs=self.n_jobs,
-            random_state=self.random_seed, verbosity=-1,
+            objective="regression",
+            n_estimators=self.n_estimators,
+            max_depth=self.max_depth,
+            learning_rate=self.learning_rate,
+            num_leaves=self.num_leaves,
+            min_child_samples=self.min_child_samples,
+            reg_lambda=self.reg_lambda,
+            n_jobs=self.n_jobs,
+            random_state=self.random_seed,
+            verbosity=-1,
         )
         self._estimator.fit(X, y.astype(float))
 
@@ -310,20 +367,33 @@ class LightGBMAdapter(ModelAdapter):
         return self._estimator.predict(X)
 
     def _parameters(self) -> dict[str, Any]:
-        return {"n_estimators": self.n_estimators, "max_depth": self.max_depth,
-                "learning_rate": self.learning_rate, "num_leaves": self.num_leaves,
-                "min_child_samples": self.min_child_samples, "reg_lambda": self.reg_lambda,
-                "n_jobs": self.n_jobs, "installed_version": getattr(self, "_installed_version", None)}
+        return {
+            "n_estimators": self.n_estimators,
+            "max_depth": self.max_depth,
+            "learning_rate": self.learning_rate,
+            "num_leaves": self.num_leaves,
+            "min_child_samples": self.min_child_samples,
+            "reg_lambda": self.reg_lambda,
+            "n_jobs": self.n_jobs,
+            "installed_version": getattr(self, "_installed_version", None),
+        }
 
 
 class LogisticAdapter(ModelAdapter):
     """Deterministic logistic regression for binary/multiclass labels."""
+
     adapter_id = "logistic_regression"
     target_types = frozenset({"classification"})
 
-    def __init__(self, *, l2: float = 1.0, learning_rate: float = 0.1,
-                 max_iter: int = 1000, tolerance: float = 1e-8,
-                 random_seed: int = 0) -> None:
+    def __init__(
+        self,
+        *,
+        l2: float = 1.0,
+        learning_rate: float = 0.1,
+        max_iter: int = 1000,
+        tolerance: float = 1e-8,
+        random_seed: int = 0,
+    ) -> None:
         super().__init__(random_seed=random_seed)
         if not np.isfinite(l2) or l2 <= 0:
             raise ValueError("l2 must be finite and positive")
@@ -336,10 +406,15 @@ class LogisticAdapter(ModelAdapter):
 
     def _fit(self, X: np.ndarray, y: np.ndarray) -> None:
         if len(np.unique(y)) < 2:
-            raise ValueError("logistic_regression requires at least two training classes")
+            raise ValueError(
+                "logistic_regression requires at least two training classes"
+            )
         self._estimator = LogisticRegression(
-            C=1.0 / self.l2, solver="lbfgs", max_iter=self.max_iter,
-            tol=self.tolerance, random_state=self.random_seed,
+            C=1.0 / self.l2,
+            solver="lbfgs",
+            max_iter=self.max_iter,
+            tol=self.tolerance,
+            random_state=self.random_seed,
         )
         self._estimator.fit(X, y)
 
@@ -356,13 +431,19 @@ class LogisticAdapter(ModelAdapter):
         """Return probability-column labels in the fitted estimator's order."""
         if not self._fitted:
             raise RuntimeError("fit must be called before get_classes")
-        return [value.item() if isinstance(value, np.generic) else value
-                for value in self._estimator.classes_]
+        return [
+            value.item() if isinstance(value, np.generic) else value
+            for value in self._estimator.classes_
+        ]
 
     def _parameters(self) -> dict[str, Any]:
-        return {"l2": self.l2, "max_iter": self.max_iter, "tolerance": self.tolerance,
-                "solver": "lbfgs",
-                "class_labels": self.get_classes() if self._fitted else None}
+        return {
+            "l2": self.l2,
+            "max_iter": self.max_iter,
+            "tolerance": self.tolerance,
+            "solver": "lbfgs",
+            "class_labels": self.get_classes() if self._fitted else None,
+        }
 
 
 class EWMAVolatilityAdapter(ModelAdapter):

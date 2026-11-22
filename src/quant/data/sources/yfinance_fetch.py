@@ -50,7 +50,9 @@ class YFinanceSource(BaseDataSource):
         ticker = yf.Ticker(symbol)
 
         if start_date:
-            df = ticker.history(start=start_date, end=end_date, interval=interval, auto_adjust=False)
+            df = ticker.history(
+                start=start_date, end=end_date, interval=interval, auto_adjust=False
+            )
         else:
             df = ticker.history(period=period, interval=interval, auto_adjust=False)
 
@@ -112,6 +114,7 @@ class YFinanceSource(BaseDataSource):
 # CLI: python -m quant.data.sources.yfinance_fetch --symbol GC=F
 # ---------------------------------------------------------------------------
 
+
 def _sanitize_symbol(symbol: str) -> str:
     """Convert ticker symbols with special chars into safe file names."""
     return symbol.replace("=", "_").replace("^", "").replace("/", "_").replace(".", "_")
@@ -137,7 +140,9 @@ def _print_summary(result: RawDataResult, csv_path: str) -> None:
     for col in df.columns:
         print(f"  {col:<16} | Type: {str(df[col].dtype):<12} | Nulls: {null_info[col]}")
 
-    display_cols = [c for c in ["date", "open", "high", "low", "close", "volume"] if c in df.columns]
+    display_cols = [
+        c for c in ["date", "open", "high", "low", "close", "volume"] if c in df.columns
+    ]
     print("\n--- First 5 Rows (Head) ---")
     print(df[display_cols].head(5).to_string(index=False))
     print("\n--- Last 5 Rows (Tail) ---")
@@ -146,13 +151,27 @@ def _print_summary(result: RawDataResult, csv_path: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Fetch raw financial data via yfinance and export to CSV")
-    parser.add_argument("--symbol", type=str, default="^GSPC",
-                        help="Ticker symbol (e.g. '^GSPC', '^VIX', 'DX-Y.NYB'). Default: ^GSPC")
-    parser.add_argument("--period", type=str, default="max",
-                        help="Period (e.g. 'max', '10y', '1y'). Default: max")
-    parser.add_argument("--interval", type=str, default="1d",
-                        help="Interval (e.g. '1d', '1wk'). Default: 1d")
+    parser = argparse.ArgumentParser(
+        description="Fetch raw financial data via yfinance and export to CSV"
+    )
+    parser.add_argument(
+        "--symbol",
+        type=str,
+        default="^GSPC",
+        help="Ticker symbol (e.g. '^GSPC', '^VIX', 'DX-Y.NYB'). Default: ^GSPC",
+    )
+    parser.add_argument(
+        "--period",
+        type=str,
+        default="max",
+        help="Period (e.g. 'max', '10y', '1y'). Default: max",
+    )
+    parser.add_argument(
+        "--interval",
+        type=str,
+        default="1d",
+        help="Interval (e.g. '1d', '1wk'). Default: 1d",
+    )
     args = parser.parse_args()
 
     from quant.data.pipeline.raw_ingestion import RawIngestionPipeline

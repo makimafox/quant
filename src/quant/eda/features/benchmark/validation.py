@@ -21,9 +21,13 @@ class ChronologicalSplit:
 
     def to_dict(self) -> dict[str, Any]:
         return {
-            "train": list(self.train), "validation": list(self.validation), "test": list(self.test),
-            "purged": list(self.purged), "embargoed": list(self.embargoed),
-            "boundaries": dict(self.boundaries), "target_horizon_rows": self.target_horizon_rows,
+            "train": list(self.train),
+            "validation": list(self.validation),
+            "test": list(self.test),
+            "purged": list(self.purged),
+            "embargoed": list(self.embargoed),
+            "boundaries": dict(self.boundaries),
+            "target_horizon_rows": self.target_horizon_rows,
             "embargo_rows": self.embargo_rows,
             "status": "PROTOCOL_BOUNDARIES_ONLY; NO_TARGETS_OR_MODELS_COMPUTED",
         }
@@ -36,10 +40,17 @@ def validate_specification(specification: Mapping[str, Any]) -> None:
     if specification.get("status") != "BENCHMARK_SPECIFIED":
         raise ValueError("specification must remain BENCHMARK_SPECIFIED")
     if specification.get("evaluation_completed") is not False:
-        raise ValueError("benchmark specification cannot claim completed predictive evaluation")
+        raise ValueError(
+            "benchmark specification cannot claim completed predictive evaluation"
+        )
     scope = specification.get("scope", {})
-    if scope.get("target_generation") != "NOT_PERFORMED" or scope.get("model_fitting") != "NOT_PERFORMED":
-        raise ValueError("specification must not claim target generation or model fitting")
+    if (
+        scope.get("target_generation") != "NOT_PERFORMED"
+        or scope.get("model_fitting") != "NOT_PERFORMED"
+    ):
+        raise ValueError(
+            "specification must not claim target generation or model fitting"
+        )
     protocols = specification.get("candidate_protocols")
     if not isinstance(protocols, list) or not protocols:
         raise ValueError("at least one candidate protocol is required")
@@ -50,20 +61,39 @@ def validate_specification(specification: Mapping[str, Any]) -> None:
             raise ValueError("candidate protocol IDs must be present and unique")
         ids.add(protocol_id)
         horizons = protocol.get("horizons_native_rows")
-        if not isinstance(horizons, list) or not horizons or any(type(row) is not int or row <= 0 for row in horizons):
-            raise ValueError(f"protocol {protocol_id} needs positive integer native-row horizons")
-        if not protocol.get("target_definition") or not protocol.get("candidate_metrics"):
-            raise ValueError(f"protocol {protocol_id} needs a target definition and candidate metrics")
-        if not protocol.get("naive_baseline") or not protocol.get("statistical_baseline"):
-            raise ValueError(f"protocol {protocol_id} needs naive and statistical baselines")
+        if (
+            not isinstance(horizons, list)
+            or not horizons
+            or any(type(row) is not int or row <= 0 for row in horizons)
+        ):
+            raise ValueError(
+                f"protocol {protocol_id} needs positive integer native-row horizons"
+            )
+        if not protocol.get("target_definition") or not protocol.get(
+            "candidate_metrics"
+        ):
+            raise ValueError(
+                f"protocol {protocol_id} needs a target definition and candidate metrics"
+            )
+        if not protocol.get("naive_baseline") or not protocol.get(
+            "statistical_baseline"
+        ):
+            raise ValueError(
+                f"protocol {protocol_id} needs naive and statistical baselines"
+            )
     design = specification.get("evaluation_design", {})
     fractions = design.get("split_fractions", {})
     if set(fractions) != {"train", "validation", "test"}:
         raise ValueError("split fractions must define train, validation, and test")
-    if any(not isinstance(v, (int, float)) or v <= 0 for v in fractions.values()) or abs(sum(fractions.values()) - 1) > 1e-9:
+    if (
+        any(not isinstance(v, (int, float)) or v <= 0 for v in fractions.values())
+        or abs(sum(fractions.values()) - 1) > 1e-9
+    ):
         raise ValueError("split fractions must be positive and sum to 1")
     if "training rows only" not in design.get("preprocessing", ""):
-        raise ValueError("preprocessing must explicitly fit learned transforms on training rows only")
+        raise ValueError(
+            "preprocessing must explicitly fit learned transforms on training rows only"
+        )
 
 
 def make_chronological_split(
@@ -91,12 +121,22 @@ def make_chronological_split(
         raise ValueError("target_horizon_rows must be a positive integer")
     if type(embargo_rows) is not int or embargo_rows < 0:
         raise ValueError("embargo_rows must be a nonnegative integer")
-    if not (0 < train_fraction < 1 and 0 < validation_fraction < 1 and train_fraction + validation_fraction < 1):
-        raise ValueError("train and validation fractions must be positive and leave a test interval")
+    if not (
+        0 < train_fraction < 1
+        and 0 < validation_fraction < 1
+        and train_fraction + validation_fraction < 1
+    ):
+        raise ValueError(
+            "train and validation fractions must be positive and leave a test interval"
+        )
 
     train_end = int(n_observations * train_fraction)
     validation_end = int(n_observations * (train_fraction + validation_fraction))
-    if train_end <= 0 or validation_end <= train_end or validation_end >= n_observations:
+    if (
+        train_end <= 0
+        or validation_end <= train_end
+        or validation_end >= n_observations
+    ):
         raise ValueError("fractions produce an empty chronological partition")
     gap = max(target_horizon_rows, embargo_rows)
     post_boundary_embargo = max(0, gap - target_horizon_rows)
@@ -111,13 +151,23 @@ def make_chronological_split(
     excluded = set(range(n_observations)) - used
     embargoed: set[int] = set()
     if post_boundary_embargo:
-        embargoed.update(range(train_end, min(n_observations, train_end + post_boundary_embargo)))
-        embargoed.update(range(validation_end, min(n_observations, validation_end + post_boundary_embargo)))
+        embargoed.update(
+            range(train_end, min(n_observations, train_end + post_boundary_embargo))
+        )
+        embargoed.update(
+            range(
+                validation_end,
+                min(n_observations, validation_end + post_boundary_embargo),
+            )
+        )
     purged = excluded - embargoed
     # Expose nominal boundaries and effective gap separately for auditability.
     return ChronologicalSplit(
-        train=train, validation=validation, test=test,
-        purged=tuple(sorted(purged)), embargoed=tuple(sorted(embargoed)),
+        train=train,
+        validation=validation,
+        test=test,
+        purged=tuple(sorted(purged)),
+        embargoed=tuple(sorted(embargoed)),
         boundaries={
             "train_end_exclusive": train_end,
             "validation_end_exclusive": validation_end,

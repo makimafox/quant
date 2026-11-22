@@ -4,6 +4,7 @@ Observation labels are ordering identifiers, not authenticated market clocks.
 The forward outcome at origin t consumes returns t+1 through t+h; no target is
 available until its ending observation has actually become available.
 """
+
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
@@ -37,14 +38,21 @@ class TargetContract:
         return asdict(self)
 
 
-def target_contracts(horizons: Sequence[int] = SUPPORTED_HORIZONS) -> list[TargetContract]:
+def target_contracts(
+    horizons: Sequence[int] = SUPPORTED_HORIZONS,
+) -> list[TargetContract]:
     hs = tuple(horizons)
-    if not hs or len(set(hs)) != len(hs) or any(isinstance(h, bool) or h not in SUPPORTED_HORIZONS for h in hs):
+    if (
+        not hs
+        or len(set(hs)) != len(hs)
+        or any(isinstance(h, bool) or h not in SUPPORTED_HORIZONS for h in hs)
+    ):
         raise ValueError("horizons must be unique members of 1, 5, 20")
     contracts = []
     for h in hs:
         common = dict(
-            version=TARGET_CONTRACT_VERSION, horizon=h,
+            version=TARGET_CONTRACT_VERSION,
+            horizon=h,
             decision_time="After origin close is assumed complete; actual clock and known_at are unverified.",
             target_start="Origin close at observation t; first return increment ends at t+1.",
             target_end=f"Close at observation t+{h}.",
@@ -52,21 +60,39 @@ def target_contracts(horizons: Sequence[int] = SUPPORTED_HORIZONS) -> list[Targe
             overlap_policy="Adjacent h-row outcomes share h-1 increments; purge overlapping closed label intervals.",
             missingness="Preserve missing trailing h targets; do not fill.",
         )
-        contracts.append(TargetContract(
-            target_id=f"forward_log_return_h{h}", formula=f"log(close[t+{h}]/close[t])",
-            units="log return", interpretation="Future close-to-close log return; execution is not modeled.", **common))
-        contracts.append(TargetContract(
-            target_id=f"forward_realized_volatility_h{h}",
-            formula=f"sqrt(sum(log(close[i]/close[i-1])**2 for i=t+1..t+{h}))",
-            units="root sum squared log returns", interpretation="Future realized return magnitude proxy; not annualized.", **common))
-        contracts.append(TargetContract(
-            target_id=f"forward_realized_variance_h{h}",
-            formula=f"sum(log(close[i]/close[i-1])**2 for i=t+1..t+{h})",
-            units="squared log returns", interpretation="Future cumulative realized variance; unannualized and suitable as QLIKE target.", **common))
+        contracts.append(
+            TargetContract(
+                target_id=f"forward_log_return_h{h}",
+                formula=f"log(close[t+{h}]/close[t])",
+                units="log return",
+                interpretation="Future close-to-close log return; execution is not modeled.",
+                **common,
+            )
+        )
+        contracts.append(
+            TargetContract(
+                target_id=f"forward_realized_volatility_h{h}",
+                formula=f"sqrt(sum(log(close[i]/close[i-1])**2 for i=t+1..t+{h}))",
+                units="root sum squared log returns",
+                interpretation="Future realized return magnitude proxy; not annualized.",
+                **common,
+            )
+        )
+        contracts.append(
+            TargetContract(
+                target_id=f"forward_realized_variance_h{h}",
+                formula=f"sum(log(close[i]/close[i-1])**2 for i=t+1..t+{h})",
+                units="squared log returns",
+                interpretation="Future cumulative realized variance; unannualized and suitable as QLIKE target.",
+                **common,
+            )
+        )
     return contracts
 
 
-def build_targets(close: pd.Series, horizons: Sequence[int] = SUPPORTED_HORIZONS) -> pd.DataFrame:
+def build_targets(
+    close: pd.Series, horizons: Sequence[int] = SUPPORTED_HORIZONS
+) -> pd.DataFrame:
     """Construct targets and their row-label endpoints without fitting parameters."""
     contracts = target_contracts(horizons)
     if not isinstance(close, pd.Series) or close.empty:
@@ -88,6 +114,8 @@ def build_targets(close: pd.Series, horizons: Sequence[int] = SUPPORTED_HORIZONS
         forward_variance = increments.pow(2).rolling(h, min_periods=h).sum().shift(-h)
         out[f"forward_realized_variance_h{h}"] = forward_variance
         out[f"forward_realized_volatility_h{h}"] = forward_variance.pow(0.5)
-        out[f"historical_realized_volatility_h{h}"] = increments.pow(2).rolling(h, min_periods=h).sum().pow(0.5)
+        out[f"historical_realized_volatility_h{h}"] = (
+            increments.pow(2).rolling(h, min_periods=h).sum().pow(0.5)
+        )
         out[f"label_end_h{h}"] = labels.shift(-h)
     return out

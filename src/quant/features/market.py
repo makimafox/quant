@@ -1,11 +1,11 @@
 """Financial-market-condition features (S&P 500, VIX, DXY) for the gold model.
 
-The output is a feature matrix indexed by the Gold (XAUUSD) native trading
-dates.  It contains no future-return target.  Each context series is computed
-on its own native rows first, then joined to Gold by exact ``trade_date``;
-values are never carried forward.  The source data does not prove historical
-bar-completion or first-availability times, so the matrix is not point-in-time
-validated.
+The output is indexed by Gold (XAUUSD) dates. Each context series is computed
+on its own native rows first, then backward-as-of aligned with a three-calendar-
+day age limit. This carries the last available close-derived feature over
+weekends and short market holidays without using a future observation. The
+source data does not prove historical bar-completion or first-availability
+times, so the matrix is not point-in-time validated.
 
 Selected for a 1-day gold-return model (EDA 2008-2026, Spearman IC vs next-day
 gold log return; not walk-forward validated):
@@ -15,11 +15,9 @@ gold log return; not walk-forward validated):
 - ``vix_zscore_252d``          predicts next-day |return| (size), not direction.
 - ``vix_ratio_20d``            IC +0.020, weak but sign-stable.
 
-Known issue: fresh TradingView OANDA ingests label Gold bars by the session
-open (22:00 UTC the evening before), so Gold dates can land Sun-Thu and pair
-with the wrong day's DXY under an exact join.  ``gold_dxy_return_spread`` is
-affected until the team fixes the Gold date convention; the other three
-features use context series only.
+Gold bars are labeled by the provider's session date while other markets use
+their own daily labels. A one-Gold-observation feature lag is applied later in
+the modeling matrix; source timestamps still do not establish exact PIT.
 
 Run from the repository root with::
 
@@ -40,6 +38,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from quant.features.alignment import bounded_backward_asof
+
 
 GOLD_SYMBOL = "XAUUSD"
 CONTEXT_SYMBOLS = ("^GSPC", "^VIX", "DX-Y.NYB")
@@ -50,7 +50,9 @@ def _native_closes(market_prices: pd.DataFrame) -> dict[str, pd.Series]:
     required = {"trade_date", "symbol", "close"}
     missing = required.difference(market_prices.columns)
     if missing:
-        raise ValueError(f"market_prices is missing required columns: {sorted(missing)}")
+        raise ValueError(
+            f"market_prices is missing required columns: {sorted(missing)}"
+        )
 
     data = market_prices.copy()
     data["trade_date"] = pd.to_datetime(data["trade_date"], errors="coerce")
@@ -74,7 +76,9 @@ def _native_closes(market_prices: pd.DataFrame) -> dict[str, pd.Series]:
     return closes
 
 
-def build_market_features(market_prices: pd.DataFrame) -> pd.DataFrame:
+def build_market_features(
+    market_prices: pd.DataFrame, *, max_age_days: int = 3
+) -> pd.DataFrame:
     """Build market-condition features on Gold native dates.
 
     Args:
@@ -101,12 +105,22 @@ def build_market_features(market_prices: pd.DataFrame) -> pd.DataFrame:
     vix_mean_20 = vix.rolling(20, min_periods=20).mean()
 
     features = pd.DataFrame(index=dates)
-    features["dxy_return_1d"] = dxy_return.reindex(dates)
+    features["dxy_return_1d"] = bounded_backward_asof(
+        dxy_return, dates, max_age_days=max_age_days
+    )
     features["gold_dxy_return_spread"] = gold_return - features["dxy_return_1d"]
     features["vix_zscore_252d"] = (
-        ((vix - vix_mean_252) / vix_std_252.where(vix_std_252 > 0)).reindex(dates)
+        bounded_backward_asof(
+            (vix - vix_mean_252) / vix_std_252.where(vix_std_252 > 0),
+            dates,
+            max_age_days=max_age_days,
+        )
     )
-    features["vix_ratio_20d"] = (vix / vix_mean_20.where(vix_mean_20 > 0)).reindex(dates)
+    features["vix_ratio_20d"] = bounded_backward_asof(
+        vix / vix_mean_20.where(vix_mean_20 > 0),
+        dates,
+        max_age_days=max_age_days,
+    )
 
     out = features.replace([np.inf, -np.inf], np.nan)
     out.insert(0, "trade_date", out.index.date)
@@ -128,12 +142,16 @@ def load_warehouse_market_prices() -> tuple[pd.DataFrame, str]:
     )
     engine = get_engine()
     with engine.connect() as base_connection:
-        connection = base_connection.execution_options(isolation_level="REPEATABLE READ")
+        connection = base_connection.execution_options(
+            isolation_level="REPEATABLE READ"
+        )
         transaction = connection.begin()
         try:
             connection.exec_driver_sql("SET TRANSACTION READ ONLY")
             snapshot_id = str(
-                connection.execute(text("SELECT txid_current_snapshot()::text")).scalar()
+                connection.execute(
+                    text("SELECT txid_current_snapshot()::text")
+                ).scalar()
             )
             rows = connection.execute(query).mappings().all()
             transaction.commit()

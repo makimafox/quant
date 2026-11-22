@@ -29,7 +29,7 @@ with DAG(
     default_args={"retries": 2, "retry_delay": timedelta(minutes=5),
                   "execution_timeout": timedelta(hours=2)},
     params={"skip_ingest": Param(False, type="boolean",
-                                 description="Use the existing nine raw CSVs without downloading.")},
+                                 description="Use the existing twelve raw CSVs without downloading.")},
     tags=["quant", "etl", "spark"],
 ) as dag:
     ingest = BashOperator(

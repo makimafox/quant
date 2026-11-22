@@ -118,7 +118,61 @@ PYTHONPATH=src uv run python -m quant.models.delta_pipeline \
   --horizon 1
 ```
 
-The output directory must be new. The runner uses the dataset's frozen chronological split, fits median imputation and scaling on training rows, and updates the online models only after each label matures on the original observation timeline. Hyperparameters are fixed, not selected on the holdout. This is a fixed-feature delta-rule model, not a neural DeltaNet implementation; results retain the dataset's exploratory, unverified-timing status.
+Run the complete macro feature and model evaluation workflow with one CLI. It
+rebuilds all 117 registered Gold, market, and Silver features from the cleaned
+source tables, builds conservative FRED macro features and h1/h5/h20 tables,
+selects features, fits all 40 models, and creates the detailed figures/report.
+The output directory must be unique for each run:
+
+```sh
+uv run quant-gold-macro-pipeline \
+  --output reports/models/gold/macro-run-baseline \
+  --selection-method stable-block \
+  --epochs 50 --patience 5 --device cpu --no-ingest
+```
+
+Use separate output directories to compare missing-data policies on the same
+warehouse snapshot and Gold-window validation/evaluation dates:
+
+```sh
+# Holiday alignment: exact dates only instead of carrying a prior value up to 3 days
+uv run quant-gold-macro-pipeline --output reports/models/gold/macro-run-exact-days \
+  --snapshot-dir reports/models/gold/macro-run-baseline/warehouse_snapshot \
+  --market-asof-max-age-days 0
+
+# Source start: Gold window start instead of waiting for every required source
+uv run quant-gold-macro-pipeline --output reports/models/gold/macro-run-gold-start \
+  --snapshot-dir reports/models/gold/macro-run-baseline/warehouse_snapshot \
+  --source-start-policy gold
+
+# Warm-up: retain all candidates and use train-only imputation without trimming
+uv run quant-gold-macro-pipeline --output reports/models/gold/macro-run-impute-only \
+  --snapshot-dir reports/models/gold/macro-run-baseline/warehouse_snapshot \
+  --warmup-policy impute-only
+
+# Online residual adaptation: update on every newly matured label
+uv run quant-gold-macro-pipeline --output reports/models/gold/macro-run-online-every-label \
+  --snapshot-dir reports/models/gold/macro-run-baseline/warehouse_snapshot \
+  --online-update-policy every-matured
+
+# Online residual adaptation: update after RMSE degradation is confirmed
+uv run quant-gold-macro-pipeline --output reports/models/gold/macro-run-online-rmse-trigger \
+  --snapshot-dir reports/models/gold/macro-run-baseline/warehouse_snapshot \
+  --online-update-policy rmse-trigger \
+  --online-rmse-window-observations 20 \
+  --online-rmse-degradation-pct 0.10 \
+  --online-rmse-check-every-observations 5 \
+  --online-rmse-confirm-checks 2
+```
+
+Use the same command as an Airflow `BashOperator` command, templating `--output`
+with the DAG run ID. The pipeline reads from PostgreSQL and does not fetch
+external data; `--no-ingest` remains only for command compatibility. Source
+tables and derived feature files are saved under each run's
+`warehouse_snapshot/`, with training artifacts and figures in `training/` and
+`report/`.
+
+The output directory must be new. Each run reads one repeatable-read warehouse snapshot unless `--snapshot-dir` reuses the saved `warehouse_snapshot/` from an earlier run; use the same snapshot directory for paired comparisons. Features are built from its full history. `--market-asof-max-age-days` controls prior-value alignment for cross-market features (default 3; 0 means exact dates), and `--source-start-policy common|gold` selects either the latest first-valid date across required sources or the Gold window start. `--warmup-policy train-filter|impute-only` selects train-only candidate filtering and initial lookback trimming or retaining all candidates with train-only imputation; `--max-train-missing-fraction` changes the filter threshold (default 0.05). `--online-update-policy none|every-matured|rmse-trigger` controls a normalized LMS residual adapter across all 40 frozen base forecasts. The RMSE trigger compares rolling base forecast error with validation RMSE; window size, degradation threshold, check interval, and consecutive confirmations are configurable. Outputs include base and adapted predictions, update events, final residual weights, and RMSE change versus base. Split boundaries are anchored to the full Gold window so policy runs use the same validation and evaluation dates. Horizon rows are purged at boundaries, and imputation/scaling/feature selection use training rows only. The historical evaluation period may have been inspected in prior experiments, and source timing remains unverified, so results are exploratory.
 
 Use `--config experiment.json` to load horizons, feature sets, kernel bandwidth candidates, AutoGluon settings, and bootstrap repetitions from JSON; command-line values override the matching settings. Kernel bandwidth is selected using only inner tuning rows.
 
@@ -133,6 +187,15 @@ MPLCONFIGDIR=/private/tmp/quant_mpl python -m quant.models.deltanet2_inference \
 ```
 
 The command checks the checkpoint and frozen benchmark hashes, reloads the trained model, and produces `predictions.csv` and `metrics.json`. Use `--device cuda` where supported. See the [delta tuning report](research/quant/benchmarks/gold_delta_validation_tuning_report.md) for the evaluation results and limitations.
+
+For online variants of all 40 models in the permutation-selected Gold benchmark, run:
+
+```sh
+PYTHONPATH=src uv run python -m quant.models.gold_online_pipeline \
+  --output reports/models/gold/online-40
+```
+
+The output directory must be new, and the three completed Optuna source runs required by `gold_permutation_feature_run` must be present. This computationally intensive pipeline refits the existing 40 models for horizons 1, 5, and 20, then adds an independent normalized-LMS residual learner to each model. Each residual learner starts at zero and updates only when a prior evaluation label has matured on the original observation timeline. The underlying models retain their existing update policies; this is online residual adaptation, not online retraining of every underlying model. The default learning rate is fixed at 0.1 and can be specified with `--learning-rate`. Predictions, update counts, metrics, the original benchmark artifacts, and hashes are saved in the output directory. Results remain exploratory, with unverified source timing and a previously inspected holdout.
 
 For the frozen 117-feature comparison, [the Optuna early-stopping guide](research/quant/benchmarks/gold_optuna_early_stopping.md) documents resumable 30-trial searches, neural early stopping, trial pruning, and the separate evaluation step. The full longer search has not yet been executed.
 

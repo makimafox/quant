@@ -29,7 +29,9 @@ def build_market_supplemental_features(frame: pd.DataFrame) -> pd.DataFrame:
     low = pd.to_numeric(frame["low"], errors="coerce").astype(float)
     valid = close.notna() & open_.gt(0) & high.gt(0) & low.gt(0)
     if "ohlc_valid" in frame:
-        flags = frame["ohlc_valid"].map({True: True, False: False, "true": True, "false": False})
+        flags = frame["ohlc_valid"].map(
+            {True: True, False: False, "true": True, "false": False}
+        )
         valid &= flags.fillna(False).astype(bool)
     previous_high = high.shift(1)
     previous_low = low.shift(1)
@@ -39,8 +41,12 @@ def build_market_supplemental_features(frame: pd.DataFrame) -> pd.DataFrame:
     gap.loc[valid_pair] = 0.0
     gap_up = valid_pair & open_.gt(previous_high)
     gap_down = valid_pair & open_.lt(previous_low)
-    gap.loc[gap_up] = (open_.loc[gap_up] - previous_high.loc[gap_up]) / previous_close.loc[gap_up]
-    gap.loc[gap_down] = (open_.loc[gap_down] - previous_low.loc[gap_down]) / previous_close.loc[gap_down]
+    gap.loc[gap_up] = (
+        open_.loc[gap_up] - previous_high.loc[gap_up]
+    ) / previous_close.loc[gap_up]
+    gap.loc[gap_down] = (
+        open_.loc[gap_down] - previous_low.loc[gap_down]
+    ) / previous_close.loc[gap_down]
     result["opening_gap_to_prior_range_pct"] = gap
     return result.replace([np.inf, -np.inf], np.nan)
 
@@ -50,19 +56,26 @@ def build_macro_supplemental_features(frame: pd.DataFrame) -> pd.DataFrame:
     values = pd.to_numeric(frame["value"], errors="coerce").astype(float)
     mean = values.rolling(20, min_periods=20).mean()
     std = values.rolling(20, min_periods=20).std(ddof=0).where(lambda x: x > 0)
-    return pd.DataFrame({"macro_level_zscore_20": values.sub(mean).div(std)}, index=frame.index)
+    return pd.DataFrame(
+        {"macro_level_zscore_20": values.sub(mean).div(std)}, index=frame.index
+    )
 
 
 def build_cot_supplemental_features(frame: pd.DataFrame) -> pd.DataFrame:
     """Add a 13-report change and net-to-gross positioning ratio."""
-    net = pd.to_numeric(frame["net_speculative_position"], errors="coerce").astype(float)
+    net = pd.to_numeric(frame["net_speculative_position"], errors="coerce").astype(
+        float
+    )
     long = pd.to_numeric(frame["noncomm_long"], errors="coerce").astype(float)
     short = pd.to_numeric(frame["noncomm_short"], errors="coerce").astype(float)
     spread = pd.to_numeric(frame["noncomm_spread"], errors="coerce").astype(float)
     gross = long + short + spread
     change = net.sub(net.shift(13))
     net_to_gross = net.div(gross.where(gross > 0))
-    return pd.DataFrame({
-        "cot_net_position_change_13_reports": change,
-        "cot_net_to_gross_position_share": net_to_gross,
-    }, index=frame.index).replace([np.inf, -np.inf], np.nan)
+    return pd.DataFrame(
+        {
+            "cot_net_position_change_13_reports": change,
+            "cot_net_to_gross_position_share": net_to_gross,
+        },
+        index=frame.index,
+    ).replace([np.inf, -np.inf], np.nan)

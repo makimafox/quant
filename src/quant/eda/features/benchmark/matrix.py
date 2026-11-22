@@ -3,6 +3,7 @@
 The loader consumes a single immutable feature snapshot. It does not construct
 labels, combine datasets, or establish predictive eligibility.
 """
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -36,7 +37,9 @@ def build_research_matrix(
     remain historical descriptive observations irrespective of these choices.
     """
     if not isinstance(dataset, str) or "+" in dataset or "," in dataset:
-        raise ValueError("one dataset must be selected; cross-source joins are unsupported")
+        raise ValueError(
+            "one dataset must be selected; cross-source joins are unsupported"
+        )
     if include_warning and not acknowledge_warning:
         raise ValueError("include_warning requires acknowledge_warning=True")
     if acknowledge_warning and not include_warning:
@@ -72,12 +75,16 @@ def build_research_matrix(
     if snapshot_ids != {expected_snapshot}:
         raise ValueError("matrix rows contain mixed or unexpected source snapshots")
     if frame["dataset_id"].nunique(dropna=False) > 1:
-        raise ValueError("matrix contains multiple datasets; cross-source joins are unsupported")
-    frame.attrs.update({
-        "selection_dispositions": dispositions,
-        "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
-        "predictive_evaluation_eligible": False,
-        "target_generation_performed": False,
-        "cross_source_join_performed": False,
-    })
+        raise ValueError(
+            "matrix contains multiple datasets; cross-source joins are unsupported"
+        )
+    frame.attrs.update(
+        {
+            "selection_dispositions": dispositions,
+            "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+            "predictive_evaluation_eligible": False,
+            "target_generation_performed": False,
+            "cross_source_join_performed": False,
+        }
+    )
     return frame

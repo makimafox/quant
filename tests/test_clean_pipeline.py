@@ -38,7 +38,7 @@ class CleanPipelineContractTests(unittest.TestCase):
             cls.temp.cleanup()
 
     def test_all_sources_and_keys(self):
-        self.assertEqual(len(MARKET) + len(FRED) + 1, 9)
+        self.assertEqual(len(MARKET) + len(FRED) + 1, 12)
         for name, frame, key in (
             ("market_prices", self.data["market_prices"], ["symbol", "trade_date"]),
             ("macro_indicators", self.data["macro_indicators"], ["series_id", "obs_date"]),

@@ -10,7 +10,10 @@ from quant.eda.features.quality.registry import (
     build_feature_quality_registry,
     write_feature_quality_registry,
 )
-from quant.eda.features.quality.research import build_quality_research, write_quality_research
+from quant.eda.features.quality.research import (
+    build_quality_research,
+    write_quality_research,
+)
 
 __all__ = [
     "analyze_feature_pairs",

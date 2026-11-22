@@ -24,7 +24,11 @@ def _date_labels(values: Iterable[object], name: str) -> pd.DatetimeIndex:
     parsed: list[pd.Timestamp] = []
     for value in values:
         if isinstance(value, str):
-            if not pd.Series([value], dtype="string").str.fullmatch(r"\d{4}-\d{2}-\d{2}").iloc[0]:
+            if (
+                not pd.Series([value], dtype="string")
+                .str.fullmatch(r"\d{4}-\d{2}-\d{2}")
+                .iloc[0]
+            ):
                 raise ValueError(f"{name} must contain date-only YYYY-MM-DD labels")
             try:
                 stamp = pd.Timestamp(datetime.strptime(value, "%Y-%m-%d").date())
@@ -33,7 +37,9 @@ def _date_labels(values: Iterable[object], name: str) -> pd.DatetimeIndex:
         elif isinstance(value, (datetime, pd.Timestamp, np.datetime64)):
             stamp = pd.Timestamp(value)
             if stamp.tzinfo is not None or stamp != stamp.normalize():
-                raise ValueError(f"{name} must contain date-only labels, not clock timestamps")
+                raise ValueError(
+                    f"{name} must contain date-only labels, not clock timestamps"
+                )
             stamp = stamp.normalize()
         elif isinstance(value, date):
             stamp = pd.Timestamp(value)
@@ -71,15 +77,27 @@ def build_market_lag_scenarios(
     if not isinstance(source_id, str) or not source_id.strip():
         raise ValueError("source_id must be a nonempty string")
     lag_values = tuple(lags)
-    if not lag_values or len(set(lag_values)) != len(lag_values) or any(
-        isinstance(lag, bool) or not isinstance(lag, (int, np.integer)) or lag not in SUPPORTED_LAGS
-        for lag in lag_values
+    if (
+        not lag_values
+        or len(set(lag_values)) != len(lag_values)
+        or any(
+            isinstance(lag, bool)
+            or not isinstance(lag, (int, np.integer))
+            or lag not in SUPPORTED_LAGS
+            for lag in lag_values
+        )
     ):
         raise ValueError("lags must be unique members of (1, 2, 3)")
-    if isinstance(max_age_days, bool) or not isinstance(max_age_days, int) or max_age_days < 0:
+    if (
+        isinstance(max_age_days, bool)
+        or not isinstance(max_age_days, int)
+        or max_age_days < 0
+    ):
         raise ValueError("max_age_days must be a nonnegative integer")
 
-    closes = pd.to_numeric(pd.Series(list(source_close)), errors="coerce").to_numpy(dtype=float)
+    closes = pd.to_numeric(pd.Series(list(source_close)), errors="coerce").to_numpy(
+        dtype=float
+    )
     if len(closes) != len(observations):
         raise ValueError("source_dates and source_close must have equal lengths")
     if not np.isfinite(closes).all() or (closes <= 0).any():
@@ -101,18 +119,30 @@ def build_market_lag_scenarios(
             if age > max_age_days:
                 records.append((observation_date, age, np.nan, "MISSING_STALE"))
             else:
-                records.append((observation_date, age, float(returns[position]), "ASSUMED_AVAILABILITY"))
-        frame = pd.DataFrame({
-            "decision_date": decisions.strftime("%Y-%m-%d"),
-            "source_id": source_id,
-            "source_observation_date": [None if pd.isna(row[0]) else row[0].strftime("%Y-%m-%d") for row in records],
-            "source_age_days": [row[1] for row in records],
-            "source_log_return": [row[2] for row in records],
-            "availability_status": [row[3] for row in records],
-            "lag": int(lag),
-            "scenario_profile": f"strict_prior_observation_lag_{lag}_max_age_{max_age_days}d",
-            "actual_known_at": "UNKNOWN",
-        })
+                records.append(
+                    (
+                        observation_date,
+                        age,
+                        float(returns[position]),
+                        "ASSUMED_AVAILABILITY",
+                    )
+                )
+        frame = pd.DataFrame(
+            {
+                "decision_date": decisions.strftime("%Y-%m-%d"),
+                "source_id": source_id,
+                "source_observation_date": [
+                    None if pd.isna(row[0]) else row[0].strftime("%Y-%m-%d")
+                    for row in records
+                ],
+                "source_age_days": [row[1] for row in records],
+                "source_log_return": [row[2] for row in records],
+                "availability_status": [row[3] for row in records],
+                "lag": int(lag),
+                "scenario_profile": f"strict_prior_observation_lag_{lag}_max_age_{max_age_days}d",
+                "actual_known_at": "UNKNOWN",
+            }
+        )
         frame.attrs["scenario_metadata"] = {
             "source_id": source_id,
             "formula": RETURN_FORMULA,

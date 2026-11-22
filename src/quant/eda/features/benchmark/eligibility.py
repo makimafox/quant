@@ -42,7 +42,10 @@ def _gate(value: bool | None, *, false_reason: str) -> dict[str, str | None]:
 
 
 def _not_applicable() -> dict[str, str | None]:
-    return {"status": "NOT_APPLICABLE", "reason": "This gate is outside the requested operation scope."}
+    return {
+        "status": "NOT_APPLICABLE",
+        "reason": "This gate is outside the requested operation scope.",
+    }
 
 
 def evaluate_eligibility(evidence: EligibilityEvidence, *, operation: str) -> dict:
@@ -55,7 +58,12 @@ def evaluate_eligibility(evidence: EligibilityEvidence, *, operation: str) -> di
     """
     if not evidence.dataset_id:
         raise ValueError("dataset_id is required")
-    if operation not in {"descriptive_feature_engineering", "target_generation", "model_execution", "research_acceptance"}:
+    if operation not in {
+        "descriptive_feature_engineering",
+        "target_generation",
+        "model_execution",
+        "research_acceptance",
+    }:
         raise ValueError(f"unsupported research operation: {operation}")
 
     dataset_authorization = _gate(
@@ -67,9 +75,24 @@ def evaluate_eligibility(evidence: EligibilityEvidence, *, operation: str) -> di
         false_reason=f"Authorization for operation {operation!r} is explicitly denied.",
     )
     g4_statuses = (dataset_authorization["status"], operation_authorization["status"])
-    g4_status = "FAIL" if "FAIL" in g4_statuses else "UNKNOWN" if "UNKNOWN" in g4_statuses else "PASS"
-    g4_reason = None if g4_status == "PASS" else "; ".join(
-        reason for reason in (dataset_authorization["reason"], operation_authorization["reason"]) if reason
+    g4_status = (
+        "FAIL"
+        if "FAIL" in g4_statuses
+        else "UNKNOWN"
+        if "UNKNOWN" in g4_statuses
+        else "PASS"
+    )
+    g4_reason = (
+        None
+        if g4_status == "PASS"
+        else "; ".join(
+            reason
+            for reason in (
+                dataset_authorization["reason"],
+                operation_authorization["reason"],
+            )
+            if reason
+        )
     )
     gates = {
         "G1_feature_engineering_verified": _gate(
@@ -84,7 +107,10 @@ def evaluate_eligibility(evidence: EligibilityEvidence, *, operation: str) -> di
             evidence.historical_pit_verified,
             false_reason="Historical availability timing failed PIT verification.",
         ),
-        "G4_dataset_and_operation_authorized": {"status": g4_status, "reason": g4_reason},
+        "G4_dataset_and_operation_authorized": {
+            "status": g4_status,
+            "reason": g4_reason,
+        },
         "G4a_dataset_authorized": dataset_authorization,
         "G4b_operation_authorized": operation_authorization,
         "G5_target_construction_eligible": _gate(
@@ -102,9 +128,12 @@ def evaluate_eligibility(evidence: EligibilityEvidence, *, operation: str) -> di
         # G8 applies only after there are completed empirical findings to audit.
         # An absent result can never be represented as an audit pass.
         "G8_independent_research_audit": (
-            _not_applicable() if evidence.evaluation_completed is not True else
-            _gate(evidence.independent_research_audit_completed,
-                  false_reason="Independent research audit failed.")
+            _not_applicable()
+            if evidence.evaluation_completed is not True
+            else _gate(
+                evidence.independent_research_audit_completed,
+                false_reason="Independent research audit failed.",
+            )
         ),
     }
     if operation == "descriptive_feature_engineering":
@@ -115,20 +144,34 @@ def evaluate_eligibility(evidence: EligibilityEvidence, *, operation: str) -> di
         gates["G7_model_execution_eligible"] = _not_applicable()
     # A previously exposed interval is a hard failure for a claim of unexposed
     # holdout integrity; this is kept visible as G6 evidence.
-    if operation != "descriptive_feature_engineering" and evidence.evaluation_interval_previously_exposed is True:
+    if (
+        operation != "descriptive_feature_engineering"
+        and evidence.evaluation_interval_previously_exposed is True
+    ):
         gates["G6_evaluation_interval_integrity_verified"] = {
             "status": "FAIL",
             "reason": "The evaluation interval was previously exposed and cannot be represented as an unexposed holdout.",
         }
-    elif operation != "descriptive_feature_engineering" and evidence.evaluation_interval_previously_exposed is not False:
+    elif (
+        operation != "descriptive_feature_engineering"
+        and evidence.evaluation_interval_previously_exposed is not False
+    ):
         gates["G6_evaluation_interval_integrity_verified"] = {
             "status": "UNKNOWN",
             "reason": "Evaluation interval exposure must be verified as unexposed.",
         }
 
-    required = ["G1_feature_engineering_verified", "G2_source_lineage_verified", "G4_dataset_and_operation_authorized"]
+    required = [
+        "G1_feature_engineering_verified",
+        "G2_source_lineage_verified",
+        "G4_dataset_and_operation_authorized",
+    ]
     if operation != "descriptive_feature_engineering":
-        required += ["G3_historical_pit_verified", "G5_target_construction_eligible", "G6_evaluation_interval_integrity_verified"]
+        required += [
+            "G3_historical_pit_verified",
+            "G5_target_construction_eligible",
+            "G6_evaluation_interval_integrity_verified",
+        ]
     if operation in {"model_execution", "research_acceptance"}:
         required += ["G7_model_execution_eligible"]
     if operation == "research_acceptance":
@@ -142,13 +185,18 @@ def evaluate_eligibility(evidence: EligibilityEvidence, *, operation: str) -> di
         "required_gates": required,
         "status": "ELIGIBLE" if eligible else "INELIGIBLE",
         "eligibility_state": (
-            "PREDICTIVE_EVALUATION_ELIGIBLE" if eligible and operation == "model_execution"
-            else "DESCRIPTIVE_OPERATION_ELIGIBLE" if eligible
-            else "PREDICTIVE_EVALUATION_NOT_ELIGIBLE" if operation != "descriptive_feature_engineering"
+            "PREDICTIVE_EVALUATION_ELIGIBLE"
+            if eligible and operation == "model_execution"
+            else "DESCRIPTIVE_OPERATION_ELIGIBLE"
+            if eligible
+            else "PREDICTIVE_EVALUATION_NOT_ELIGIBLE"
+            if operation != "descriptive_feature_engineering"
             else "DESCRIPTIVE_OPERATION_NOT_ELIGIBLE"
         ),
         "evidence_refs": dict(evidence.evidence_refs),
         "evidence_hashes": dict(evidence.evidence_hashes),
-        "evidence_records": {key: dict(value) for key, value in evidence.evidence_records.items()},
+        "evidence_records": {
+            key: dict(value) for key, value in evidence.evidence_records.items()
+        },
         "interpretation": "Gate results are scoped to this dataset and operation; unknown evidence is not a pass.",
     }

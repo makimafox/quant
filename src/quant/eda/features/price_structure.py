@@ -18,7 +18,9 @@ FEATURE_VERSION = "1.0.0"
 AVAILABILITY_CLASS = "HISTORICAL_DESCRIPTIVE_ONLY"
 
 
-def price_structure_feature_definitions(lookback: int = DEFAULT_LOOKBACK) -> list[dict[str, Any]]:
+def price_structure_feature_definitions(
+    lookback: int = DEFAULT_LOOKBACK,
+) -> list[dict[str, Any]]:
     """Return stable, serializable definitions for the supported transforms."""
     _validate_lookback(lookback)
     return [
@@ -145,6 +147,9 @@ def build_price_structure_features(
     result = pd.DataFrame(
         outputs,
         index=bars.index,
-        columns=[f"price_path_efficiency_{lookback}", f"price_directional_balance_{lookback}"],
+        columns=[
+            f"price_path_efficiency_{lookback}",
+            f"price_directional_balance_{lookback}",
+        ],
     )
     return result.replace([np.inf, -np.inf], np.nan)

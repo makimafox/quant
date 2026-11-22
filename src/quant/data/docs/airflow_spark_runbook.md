@@ -56,12 +56,12 @@ docker compose exec -T airflow-api-server airflow dags list
 at 06:00 Asia/Bangkok after it is unpaused, with catchup disabled and one active
 run at a time. Tasks retry twice, five minutes apart.
 
-1. `ingest_raw`: fetch all nine sources with strict failure reporting.
+1. `ingest_raw`: fetch all twelve sources with strict failure reporting, including six FRED series required by the Gold macro feature pipeline.
 2. `clean_data`: run the existing source validation and pandas cleaning policy.
 3. `validate_with_spark`: submit the real four-CSV validation job to
    `spark://spark-master:7077`; executors check required columns, nonempty data,
    null contracts (including authentic macro source-null values), and unique keys.
-4. `load_warehouse`: publish all four tables atomically using the existing loader.
+4. `load_warehouse`: publish all four tables atomically using the existing loader. Spark blocks publication if any required FRED series is absent.
 
 A failure prevents downstream tasks from publishing data. Spark reads the same
 cleaned directory mounted into Airflow. The driver runs in `airflow-scheduler`
@@ -88,7 +88,7 @@ If `clean_data` fails with `Raw inventory mismatch` and unexpected
 `GC_F_raw.csv` / `SI_F_raw.csv`, these are legacy futures files replaced by
 the TradingView spot sources. Move them out of the raw directory's top level
 into `src/quant/data/raw/archive/legacy_futures/` (keep them for reference).
-The cleaner requires exactly the nine current catalog files; do not disable
+The cleaner requires exactly the twelve current catalog files; do not disable
 that check or substitute futures for spot prices. Clear `clean_data` and its
 downstream tasks for the affected run in Airflow to retry from cleaning.
 

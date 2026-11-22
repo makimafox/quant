@@ -1,4 +1,5 @@
 """Audit, preserve, and consolidate timeframe feature candidates."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -15,17 +16,25 @@ MIN_ABS_SPEARMAN = 0.02
 
 
 def _is_metadata(column: str) -> bool:
-    return (
-        column in {
-            "trade_date", "horizon_observations", "source_report_date",
-            "availability_status", "macro_availability_status",
-            "macro_row_status", "macro_warmup_features",
-            "macro_warmup_feature_count", "macro_source_missing_feature_count",
-        }
-        or column.endswith((
-            "_source", "_source_obs_date", "_age_days", "_age_months",
-            "_is_carried", "_availability_status",
-        ))
+    return column in {
+        "trade_date",
+        "horizon_observations",
+        "source_report_date",
+        "availability_status",
+        "macro_availability_status",
+        "macro_row_status",
+        "macro_warmup_features",
+        "macro_warmup_feature_count",
+        "macro_source_missing_feature_count",
+    } or column.endswith(
+        (
+            "_source",
+            "_source_obs_date",
+            "_age_days",
+            "_age_months",
+            "_is_carried",
+            "_availability_status",
+        )
     )
 
 
@@ -39,17 +48,26 @@ def _audit_one(frame: pd.DataFrame, horizon: int) -> list[dict[str, object]]:
         metadata = _is_metadata(column)
         numeric = pd.api.types.is_numeric_dtype(series)
         pair = pd.DataFrame({"feature": series, "target": target}).dropna()
-        rho = pair["feature"].corr(pair["target"], method="spearman") if numeric else np.nan
+        rho = (
+            pair["feature"].corr(pair["target"], method="spearman")
+            if numeric
+            else np.nan
+        )
         non_null = int(series.notna().sum())
         finite = int(np.isfinite(series.dropna()).sum()) if numeric else 0
         coverage = non_null / len(frame)
         future_named = any(
-            token in column.lower() for token in ("forward", "target", "label_end", "future")
+            token in column.lower()
+            for token in ("forward", "target", "label_end", "future")
         )
         source_date_ok = True
         if column == "source_report_date":
             source_date = pd.to_datetime(series, errors="coerce")
-            source_date_ok = bool((source_date.dropna() < frame.loc[source_date.notna(), "trade_date"]).all())
+            source_date_ok = bool(
+                (
+                    source_date.dropna() < frame.loc[source_date.notna(), "trade_date"]
+                ).all()
+            )
         hard_reasons: list[str] = []
         if future_named:
             hard_reasons.append("future_named_column")
@@ -62,7 +80,8 @@ def _audit_one(frame: pd.DataFrame, horizon: int) -> list[dict[str, object]]:
         if column == "source_report_date" and not source_date_ok:
             hard_reasons.append("source_date_not_strictly_prior")
         leakage_reasons = [
-            reason for reason in hard_reasons
+            reason
+            for reason in hard_reasons
             if reason in {"future_named_column", "source_date_not_strictly_prior"}
         ]
         if hard_reasons:
@@ -118,26 +137,36 @@ def audit_and_consolidate() -> pd.DataFrame:
     for horizon, frame in frames.items():
         candidate = frame.drop(columns=["horizon_observations"]).copy()
         candidate = candidate.rename(
-            columns={column: f"h{horizon}_{column}" for column in candidate.columns if column != "trade_date"}
+            columns={
+                column: f"h{horizon}_{column}"
+                for column in candidate.columns
+                if column != "trade_date"
+            }
         )
-        merged = candidate if merged is None else merged.merge(
-            candidate, on="trade_date", how="outer", validate="one_to_one"
+        merged = (
+            candidate
+            if merged is None
+            else merged.merge(
+                candidate, on="trade_date", how="outer", validate="one_to_one"
+            )
         )
     merged.sort_values("trade_date").to_csv(
         CLEANED / "timeframe_features_all.csv", index=False
     )
 
-    keep = report.loc[
-        report["status"].eq("KEEP"), ["horizon", "feature"]
-    ]
+    keep = report.loc[report["status"].eq("KEEP"), ["horizon", "feature"]]
     ready = None
     for horizon, frame in frames.items():
         columns = keep.loc[keep["horizon"].eq(horizon), "feature"].tolist()
         candidate = frame[["trade_date", *columns]].rename(
             columns={column: f"h{horizon}_{column}" for column in columns}
         )
-        ready = candidate if ready is None else ready.merge(
-            candidate, on="trade_date", how="outer", validate="one_to_one"
+        ready = (
+            candidate
+            if ready is None
+            else ready.merge(
+                candidate, on="trade_date", how="outer", validate="one_to_one"
+            )
         )
     ready.sort_values("trade_date").to_csv(
         CLEANED / "timeframe_features_model_ready.csv", index=False

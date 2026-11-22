@@ -33,9 +33,21 @@ def _hash(value: Any) -> str:
 def calculate_close_location_snapshot(rows: pd.DataFrame) -> dict[str, Any]:
     """Compute current-row close location from one quality-valid OHLC row."""
     required = {
-        "symbol", "trade_date", "open", "high", "low", "close", "price_status",
-        "ohlc_valid", "ingested_at", "source", "provider_symbol", "source_exchange",
-        "source_interval", "source_timestamp_th", "provider_timestamp_raw",
+        "symbol",
+        "trade_date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "price_status",
+        "ohlc_valid",
+        "ingested_at",
+        "source",
+        "provider_symbol",
+        "source_exchange",
+        "source_interval",
+        "source_timestamp_th",
+        "provider_timestamp_raw",
     }
     missing = required.difference(rows.columns)
     if missing:
@@ -49,24 +61,38 @@ def calculate_close_location_snapshot(rows: pd.DataFrame) -> dict[str, Any]:
         raise ValueError("trade_date must be valid")
     if row["symbol"] != "XAUUSD":
         raise ValueError("snapshot feature is defined for XAUUSD source rows only")
-    valid_flag = isinstance(row["ohlc_valid"], (bool, np.bool_)) and bool(row["ohlc_valid"])
+    valid_flag = isinstance(row["ohlc_valid"], (bool, np.bool_)) and bool(
+        row["ohlc_valid"]
+    )
     if row["price_status"] != "observed" or not valid_flag:
         raise ValueError("source row must have observed status and valid OHLC")
     if pd.isna(row["ingested_at"]):
         raise ValueError("source ingestion timestamp is required")
-    source_identity = ("source", "provider_symbol", "source_exchange", "source_interval")
-    if any(pd.isna(row[column]) or str(row[column]).strip() == "" for column in source_identity):
+    source_identity = (
+        "source",
+        "provider_symbol",
+        "source_exchange",
+        "source_interval",
+    )
+    if any(
+        pd.isna(row[column]) or str(row[column]).strip() == ""
+        for column in source_identity
+    ):
         raise ValueError("source identity fields must be present")
 
     prices = {
         field: float(pd.to_numeric(pd.Series([row[field]]), errors="coerce").iloc[0])
         for field in ("open", "high", "low", "close")
     }
-    if not np.isfinite(list(prices.values())).all() or any(value <= 0 for value in prices.values()):
+    if not np.isfinite(list(prices.values())).all() or any(
+        value <= 0 for value in prices.values()
+    ):
         raise ValueError("OHLC values must be finite and positive")
-    if (prices["high"] < prices["low"] or
-            not prices["low"] <= prices["close"] <= prices["high"] or
-            not prices["low"] <= prices["open"] <= prices["high"]):
+    if (
+        prices["high"] < prices["low"]
+        or not prices["low"] <= prices["close"] <= prices["high"]
+        or not prices["low"] <= prices["open"] <= prices["high"]
+    ):
         raise ValueError("OHLC range must contain open and close")
     width = prices["high"] - prices["low"]
     if width <= 0:
@@ -106,48 +132,82 @@ def build_live_close_location_snapshot(engine: Engine | None = None) -> dict[str
     db_engine = engine or get_engine()
     with db_engine.connect() as connection:
         connection.exec_driver_sql("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY")
-        metadata = connection.execute(text(
-            "SELECT current_database() AS database_name, current_user AS database_role, "
-            "current_setting('transaction_read_only') AS transaction_read_only, "
-            "txid_current_snapshot()::text AS snapshot_id, transaction_timestamp() AS snapshot_started_at, "
-            "inet_server_addr()::text AS server_address, inet_server_port() AS server_port"
-        )).mappings().one()
+        metadata = (
+            connection.execute(
+                text(
+                    "SELECT current_database() AS database_name, current_user AS database_role, "
+                    "current_setting('transaction_read_only') AS transaction_read_only, "
+                    "txid_current_snapshot()::text AS snapshot_id, transaction_timestamp() AS snapshot_started_at, "
+                    "inet_server_addr()::text AS server_address, inet_server_port() AS server_port"
+                )
+            )
+            .mappings()
+            .one()
+        )
         if metadata["transaction_read_only"] != "on":
             raise RuntimeError("database transaction is not read-only")
-        rows = pd.read_sql(text(
-            "SELECT symbol, trade_date, open, high, low, close, price_status, ohlc_valid, ingested_at, "
-            "source, provider_symbol, source_exchange, source_interval, source_timestamp_th, "
-            "provider_timestamp_raw FROM public.market_prices WHERE symbol = :symbol "
-            "ORDER BY trade_date DESC LIMIT 1"
-        ), connection, params={"symbol": "XAUUSD"})
+        rows = pd.read_sql(
+            text(
+                "SELECT symbol, trade_date, open, high, low, close, price_status, ohlc_valid, ingested_at, "
+                "source, provider_symbol, source_exchange, source_interval, source_timestamp_th, "
+                "provider_timestamp_raw FROM public.market_prices WHERE symbol = :symbol "
+                "ORDER BY trade_date DESC LIMIT 1"
+            ),
+            connection,
+            params={"symbol": "XAUUSD"},
+        )
         result = calculate_close_location_snapshot(rows)
         available_at = connection.execute(text("SELECT clock_timestamp()")).scalar_one()
         commit_snapshot_transaction(connection)
 
     available_at = pd.Timestamp(available_at)
-    ingested_at = pd.to_datetime(result["dependencies"][0]["ingested_at"], utc=True, errors="coerce")
+    ingested_at = pd.to_datetime(
+        result["dependencies"][0]["ingested_at"], utc=True, errors="coerce"
+    )
     if pd.isna(ingested_at) or ingested_at > available_at.tz_convert("UTC"):
-        raise ValueError("source ingestion timestamp must be valid and no later than computation")
-    result.update({
-        "symbol": "XAUUSD",
-        "source_table": "public.market_prices",
-        "source_columns": ["symbol", "trade_date", "open", "high", "low", "close", "price_status",
-                           "ohlc_valid", "ingested_at", "source", "provider_symbol", "source_exchange",
-                           "source_interval", "source_timestamp_th", "provider_timestamp_raw"],
-        "database": str(metadata["database_name"]),
-        "database_role": str(metadata["database_role"]),
-        "database_server_address": str(metadata["server_address"]),
-        "database_server_port": int(metadata["server_port"]),
-        "transaction_read_only": True,
-        "database_snapshot_id": str(metadata["snapshot_id"]),
-        "snapshot_started_at": pd.Timestamp(metadata["snapshot_started_at"]).isoformat(),
-        "computed_at": available_at.isoformat(),
-        "feature_available_at": available_at.isoformat(),
-        "decision_time": available_at.isoformat(),
-        "implementation_path": "src/quant/eda/features/ohlc_snapshot.py",
-        "implementation_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-        "research_status": "ENGINEERED_FEATURE; snapshot-scoped descriptive transform; not statistically validated or approved for prediction.",
-    })
+        raise ValueError(
+            "source ingestion timestamp must be valid and no later than computation"
+        )
+    result.update(
+        {
+            "symbol": "XAUUSD",
+            "source_table": "public.market_prices",
+            "source_columns": [
+                "symbol",
+                "trade_date",
+                "open",
+                "high",
+                "low",
+                "close",
+                "price_status",
+                "ohlc_valid",
+                "ingested_at",
+                "source",
+                "provider_symbol",
+                "source_exchange",
+                "source_interval",
+                "source_timestamp_th",
+                "provider_timestamp_raw",
+            ],
+            "database": str(metadata["database_name"]),
+            "database_role": str(metadata["database_role"]),
+            "database_server_address": str(metadata["server_address"]),
+            "database_server_port": int(metadata["server_port"]),
+            "transaction_read_only": True,
+            "database_snapshot_id": str(metadata["snapshot_id"]),
+            "snapshot_started_at": pd.Timestamp(
+                metadata["snapshot_started_at"]
+            ).isoformat(),
+            "computed_at": available_at.isoformat(),
+            "feature_available_at": available_at.isoformat(),
+            "decision_time": available_at.isoformat(),
+            "implementation_path": "src/quant/eda/features/ohlc_snapshot.py",
+            "implementation_sha256": hashlib.sha256(
+                Path(__file__).read_bytes()
+            ).hexdigest(),
+            "research_status": "ENGINEERED_FEATURE; snapshot-scoped descriptive transform; not statistically validated or approved for prediction.",
+        }
+    )
     return result
 
 
@@ -156,18 +216,37 @@ def write_live_close_location_snapshot(path: str) -> dict[str, Any]:
     result = build_live_close_location_snapshot()
     output = Path(path)
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    output.write_text(
+        json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
     return result
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build one read-only XAUUSD OHLC snapshot feature")
-    parser.add_argument("output", help="JSON artifact path for value and source lineage")
+    parser = argparse.ArgumentParser(
+        description="Build one read-only XAUUSD OHLC snapshot feature"
+    )
+    parser.add_argument(
+        "output", help="JSON artifact path for value and source lineage"
+    )
     args = parser.parse_args()
     artifact = write_live_close_location_snapshot(args.output)
-    print(json.dumps({key: artifact[key] for key in (
-        "feature_id", "feature_value", "dependency_date", "database_snapshot_id", "computed_at",
-    )}, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                key: artifact[key]
+                for key in (
+                    "feature_id",
+                    "feature_value",
+                    "dependency_date",
+                    "database_snapshot_id",
+                    "computed_at",
+                )
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

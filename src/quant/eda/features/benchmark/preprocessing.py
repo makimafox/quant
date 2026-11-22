@@ -1,4 +1,5 @@
 """Train-only numeric imputation and scaling for benchmark folds."""
+
 from __future__ import annotations
 
 from typing import Any
@@ -46,10 +47,14 @@ class TrainOnlyPreprocessor:
 
     def fit_transform(self, X_train: Any) -> np.ndarray:
         if self._fitted:
-            raise RuntimeError("preprocessor is already fitted; create a new instance per training fold")
+            raise RuntimeError(
+                "preprocessor is already fitted; create a new instance per training fold"
+            )
         values, names = _matrix(X_train)
         if np.isnan(values).all(axis=0).any():
-            raise ValueError("cannot impute a feature that is entirely missing in training data")
+            raise ValueError(
+                "cannot impute a feature that is entirely missing in training data"
+            )
         imputed = self._imputer.fit_transform(values)
         transformed = self._scaler.fit_transform(imputed) if self._scaler else imputed
         self._feature_names = names
@@ -58,10 +63,14 @@ class TrainOnlyPreprocessor:
 
     def transform(self, X: Any) -> np.ndarray:
         if not self._fitted:
-            raise RuntimeError("fit_transform must be called on training rows before transform")
+            raise RuntimeError(
+                "fit_transform must be called on training rows before transform"
+            )
         values, names = _matrix(X)
         if names != self._feature_names:
-            raise ValueError("feature schema differs from the fitted preprocessor schema")
+            raise ValueError(
+                "feature schema differs from the fitted preprocessor schema"
+            )
         imputed = self._imputer.transform(values)
         transformed = self._scaler.transform(imputed) if self._scaler else imputed
         return np.asarray(transformed, dtype=float)
@@ -73,7 +82,13 @@ class TrainOnlyPreprocessor:
             "fit_scope": "training_rows_only",
             "fitted": self._fitted,
             "feature_schema": list(getattr(self, "_feature_names", ())),
-            "training_imputation_values": self._imputer.statistics_.tolist() if self._fitted else None,
-            "training_means": self._scaler.mean_.tolist() if self._fitted and self._scaler else None,
-            "training_scales": self._scaler.scale_.tolist() if self._fitted and self._scaler else None,
+            "training_imputation_values": self._imputer.statistics_.tolist()
+            if self._fitted
+            else None,
+            "training_means": self._scaler.mean_.tolist()
+            if self._fitted and self._scaler
+            else None,
+            "training_scales": self._scaler.scale_.tolist()
+            if self._fitted and self._scaler
+            else None,
         }

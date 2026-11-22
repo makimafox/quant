@@ -4,6 +4,7 @@ This module validates array shape, numeric integrity, scale and coverage only.
 Callers must independently establish source clock synchronization, contract and
 session validity, and quote-age validity before passing observations here.
 """
+
 from __future__ import annotations
 
 from collections.abc import Sequence
@@ -32,13 +33,21 @@ def intraday_cojump_feature(
     there is no imputation, filtering, or scale fitting across sessions.
     """
     if not (clock_validated and contract_session_validated and quote_age_validated):
-        raise ValueError("upstream clock, contract/session, and quote-age validation are required")
+        raise ValueError(
+            "upstream clock, contract/session, and quote-age validation are required"
+        )
     gc, vx = np.asarray(gc_returns, dtype=float), np.asarray(vx_returns, dtype=float)
     if gc.ndim != 1 or vx.ndim != 1 or gc.size == 0 or gc.shape != vx.shape:
-        raise ValueError("paired returns must be nonempty equal-length one-dimensional arrays")
+        raise ValueError(
+            "paired returns must be nonempty equal-length one-dimensional arrays"
+        )
     if not np.isfinite(gc).all() or not np.isfinite(vx).all():
         raise ValueError("paired returns must be finite")
-    if isinstance(expected_bins, bool) or not isinstance(expected_bins, (int, np.integer)) or expected_bins < 1:
+    if (
+        isinstance(expected_bins, bool)
+        or not isinstance(expected_bins, (int, np.integer))
+        or expected_bins < 1
+    ):
         raise ValueError("expected_bins must be a positive integer")
     if not np.isfinite(min_coverage) or not (0 < min_coverage <= 1):
         raise ValueError("min_coverage must be finite and in (0, 1]")

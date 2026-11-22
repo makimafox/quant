@@ -3,6 +3,7 @@
 The split primitive delegates to the repository's generic label-interval
 purging utility. It does not repair, infer, or normalize missing source clocks.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -11,7 +12,10 @@ from typing import Sequence
 import numpy as np
 import pandas as pd
 
-from quant.eda.validation.chronological import PurgedFold, create_purged_walk_forward_splits
+from quant.eda.validation.chronological import (
+    PurgedFold,
+    create_purged_walk_forward_splits,
+)
 
 
 @dataclass(frozen=True)
@@ -48,18 +52,30 @@ def _strict_utc(values: Sequence[object], name: str) -> pd.Series:
         if stamp.tzinfo is None:
             raise ValueError(f"{name} must contain timezone-aware timestamps")
         parsed.append(stamp.tz_convert("UTC"))
-    return pd.Series(pd.DatetimeIndex(parsed), index=getattr(values, "index", None), name=name)
+    return pd.Series(
+        pd.DatetimeIndex(parsed), index=getattr(values, "index", None), name=name
+    )
 
 
-def validate_feature_timing(frame: pd.DataFrame, columns: TemporalColumns = TemporalColumns()) -> pd.DataFrame:
+def validate_feature_timing(
+    frame: pd.DataFrame, columns: TemporalColumns = TemporalColumns()
+) -> pd.DataFrame:
     """Validate explicit feature, observation and cutoff clocks on every row."""
-    required = (columns.observation_time, columns.feature_available_at, columns.prediction_cutoff)
+    required = (
+        columns.observation_time,
+        columns.feature_available_at,
+        columns.prediction_cutoff,
+    )
     missing = [name for name in required if name not in frame]
     if missing:
         raise ValueError(f"missing required explicit timing columns: {missing}")
     result = frame.copy()
-    observation = _strict_utc(result[columns.observation_time], columns.observation_time)
-    available = _strict_utc(result[columns.feature_available_at], columns.feature_available_at)
+    observation = _strict_utc(
+        result[columns.observation_time], columns.observation_time
+    )
+    available = _strict_utc(
+        result[columns.feature_available_at], columns.feature_available_at
+    )
     cutoff = _strict_utc(result[columns.prediction_cutoff], columns.prediction_cutoff)
     if (observation > cutoff).any():
         raise ValueError("observation time cannot be later than prediction cutoff")
@@ -76,26 +92,36 @@ def validate_target_timing(
     columns: TemporalColumns = TemporalColumns(),
 ) -> pd.DataFrame:
     """Require future target intervals and explicit realization/availability."""
-    required = (columns.prediction_cutoff, columns.target_interval_start,
-                columns.target_realization, columns.label_available_at)
+    required = (
+        columns.prediction_cutoff,
+        columns.target_interval_start,
+        columns.target_realization,
+        columns.label_available_at,
+    )
     missing = [name for name in required if name not in frame]
     if missing:
         raise ValueError(f"missing explicit target timing columns: {missing}")
     result = frame.copy()
     cutoff = _strict_utc(result[columns.prediction_cutoff], columns.prediction_cutoff)
-    start = _strict_utc(result[columns.target_interval_start], columns.target_interval_start)
+    start = _strict_utc(
+        result[columns.target_interval_start], columns.target_interval_start
+    )
     end = _strict_utc(result[columns.target_realization], columns.target_realization)
-    available = _strict_utc(result[columns.label_available_at], columns.label_available_at)
+    available = _strict_utc(
+        result[columns.label_available_at], columns.label_available_at
+    )
     if (start <= cutoff).any():
         raise ValueError("target interval must begin strictly after prediction cutoff")
     if (start > end).any():
         raise ValueError("target realization must be at or after target interval start")
     if (available < end).any():
         raise ValueError("label availability must be at or after target realization")
-    for name, values in ((columns.prediction_cutoff, cutoff),
-                         (columns.target_interval_start, start),
-                         (columns.target_realization, end),
-                         (columns.label_available_at, available)):
+    for name, values in (
+        (columns.prediction_cutoff, cutoff),
+        (columns.target_interval_start, start),
+        (columns.target_realization, end),
+        (columns.label_available_at, available),
+    ):
         result[name] = values.to_numpy()
     return result
 
@@ -113,13 +139,21 @@ def assert_non_overlapping_target_intervals(
     order = start.sort_values(kind="stable").index
     sorted_starts = start.loc[order].reset_index(drop=True)
     sorted_ends = end.loc[order].reset_index(drop=True)
-    if len(sorted_starts) > 1 and (sorted_starts.iloc[1:].reset_index(drop=True) <= sorted_ends.iloc[:-1].cummax().reset_index(drop=True)).any():
+    if (
+        len(sorted_starts) > 1
+        and (
+            sorted_starts.iloc[1:].reset_index(drop=True)
+            <= sorted_ends.iloc[:-1].cummax().reset_index(drop=True)
+        ).any()
+    ):
         raise ValueError(f"overlapping {name} are not permitted")
 
 
 def assert_no_train_evaluation_label_overlap(
-    train_indices: Sequence[int], evaluation_indices: Sequence[int],
-    starts: Sequence[object], ends: Sequence[object],
+    train_indices: Sequence[int],
+    evaluation_indices: Sequence[int],
+    starts: Sequence[object],
+    ends: Sequence[object],
 ) -> None:
     """Reject closed target-interval intersections across a split boundary.
 
@@ -170,8 +204,11 @@ def walk_forward_splits(
     evaluation cutoff and supports explicit observation embargoes.
     """
     return create_purged_walk_forward_splits(
-        decision_times, target_realization_times, n_splits=n_splits,
-        min_train_size=min_train_size, embargo_observations=embargo_observations,
+        decision_times,
+        target_realization_times,
+        n_splits=n_splits,
+        min_train_size=min_train_size,
+        embargo_observations=embargo_observations,
     )
 
 
@@ -195,15 +232,29 @@ def train_validation_test_splits(
     decisions = _strict_utc(decision_times, "decision_times")
     labels = _strict_utc(label_available_times, "label_available_times")
     n = len(decisions)
-    if len(labels) != n or n < 2 or not decisions.is_monotonic_increasing or decisions.duplicated().any():
-        raise ValueError("decision and label times must align and decisions must be ordered and unique")
+    if (
+        len(labels) != n
+        or n < 2
+        or not decisions.is_monotonic_increasing
+        or decisions.duplicated().any()
+    ):
+        raise ValueError(
+            "decision and label times must align and decisions must be ordered and unique"
+        )
     if type(test_size) is not int or test_size < 1 or test_size >= n:
         raise ValueError("test_size must be a positive integer smaller than the sample")
-    if test_exposure_status not in {"VERIFIED_UNEXPOSED", "EXPOSED", "UNKNOWN", "SOFTWARE_TEST_ONLY"}:
+    if test_exposure_status not in {
+        "VERIFIED_UNEXPOSED",
+        "EXPOSED",
+        "UNKNOWN",
+        "SOFTWARE_TEST_ONLY",
+    }:
         raise ValueError("test_exposure_status must be explicit")
     test_start = n - test_size
     if test_start <= min_train_size:
-        raise ValueError("test interval leaves insufficient pre-test development observations")
+        raise ValueError(
+            "test interval leaves insufficient pre-test development observations"
+        )
     if type(embargo_observations) is not int or embargo_observations < 0:
         raise ValueError("embargo_observations must be a nonnegative integer")
     validation_folds = None
@@ -211,8 +262,10 @@ def train_validation_test_splits(
     for candidate_train_size in range(min_train_size, max_initial_train + 1):
         try:
             candidate_folds = create_purged_walk_forward_splits(
-                decisions.iloc[:test_start], labels.iloc[:test_start],
-                n_splits=n_validation_splits, min_train_size=candidate_train_size,
+                decisions.iloc[:test_start],
+                labels.iloc[:test_start],
+                n_splits=n_validation_splits,
+                min_train_size=candidate_train_size,
                 embargo_observations=embargo_observations,
             )
         except ValueError:
@@ -221,7 +274,9 @@ def train_validation_test_splits(
             validation_folds = candidate_folds
             break
     if validation_folds is None:
-        raise ValueError("insufficient pre-test rows to meet minimum post-purge validation training size")
+        raise ValueError(
+            "insufficient pre-test rows to meet minimum post-purge validation training size"
+        )
     pretest_ids = list(range(test_start))
     embargoed = pretest_ids[-embargo_observations:] if embargo_observations else []
     embargoed_set = set(embargoed)
@@ -231,10 +286,14 @@ def train_validation_test_splits(
     purged_set = set(purged)
     train = tuple(index for index in candidates if index not in purged_set)
     if len(train) < min_train_size:
-        raise ValueError("final test has fewer than min_train_size rows after purge and embargo")
+        raise ValueError(
+            "final test has fewer than min_train_size rows after purge and embargo"
+        )
     test_indices = tuple(range(test_start, n))
     if not train:
-        raise ValueError("final test has no training observations after purge and embargo")
+        raise ValueError(
+            "final test has no training observations after purge and embargo"
+        )
     test_fold = PurgedFold(
         fold=n_validation_splits + 1,
         train_indices=train,
@@ -252,16 +311,23 @@ def train_validation_test_splits(
     )
 
 
-def validate_snapshot_scope(frame: pd.DataFrame, *, dataset_id: str, instrument_id: str,
-                            snapshot_id: str) -> None:
+def validate_snapshot_scope(
+    frame: pd.DataFrame, *, dataset_id: str, instrument_id: str, snapshot_id: str
+) -> None:
     """Reject mixed dataset, instrument, or snapshot rows before splitting."""
     required = {"dataset_id", "instrument_id", "source_snapshot_id"}
     missing = required - set(frame.columns)
     if missing:
         raise ValueError(f"missing snapshot scope columns: {sorted(missing)}")
-    if frame["dataset_id"].isna().any() or set(frame["dataset_id"].astype(str)) != {dataset_id}:
+    if frame["dataset_id"].isna().any() or set(frame["dataset_id"].astype(str)) != {
+        dataset_id
+    }:
         raise ValueError("feature rows do not match the requested dataset")
-    if frame["instrument_id"].isna().any() or set(frame["instrument_id"].astype(str)) != {instrument_id}:
+    if frame["instrument_id"].isna().any() or set(
+        frame["instrument_id"].astype(str)
+    ) != {instrument_id}:
         raise ValueError("feature rows do not match the requested instrument")
-    if frame["source_snapshot_id"].isna().any() or set(frame["source_snapshot_id"].astype(str)) != {snapshot_id}:
+    if frame["source_snapshot_id"].isna().any() or set(
+        frame["source_snapshot_id"].astype(str)
+    ) != {snapshot_id}:
         raise ValueError("mixed or unexpected source snapshots in feature rows")

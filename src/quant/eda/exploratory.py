@@ -12,7 +12,11 @@ import numpy as np
 import pandas as pd
 
 from quant.eda.datasets import export_dataset
-from quant.eda.features import FEATURE_REGISTRY, FEATURE_REGISTRY_VERSION, build_candidate_features
+from quant.eda.features import (
+    FEATURE_REGISTRY,
+    FEATURE_REGISTRY_VERSION,
+    build_candidate_features,
+)
 
 
 def build_exploratory_xauusd_dataset(
@@ -43,39 +47,65 @@ def build_exploratory_xauusd_dataset(
         raise ValueError(f"market input has no rows for {asset}")
     frame["_observation_label"] = pd.to_datetime(frame["trade_date"], errors="coerce")
     frame["close"] = pd.to_numeric(frame["close"], errors="coerce")
-    frame = frame.sort_values("_observation_label", kind="stable").reset_index(drop=True)
-    if frame["_observation_label"].isna().any() or frame["_observation_label"].duplicated().any():
-        raise ValueError("trade_date observation labels must be valid and unique for the selected asset")
+    frame = frame.sort_values("_observation_label", kind="stable").reset_index(
+        drop=True
+    )
+    if (
+        frame["_observation_label"].isna().any()
+        or frame["_observation_label"].duplicated().any()
+    ):
+        raise ValueError(
+            "trade_date observation labels must be valid and unique for the selected asset"
+        )
     if frame["close"].isna().any() or (frame["close"] <= 0).any():
-        raise ValueError("close must be finite and positive for exploratory target construction")
+        raise ValueError(
+            "close must be finite and positive for exploratory target construction"
+        )
     if frame["source"].isna().any() or frame["source"].nunique() != 1:
-        raise ValueError("exploratory dataset requires one explicit source label across selected rows")
+        raise ValueError(
+            "exploratory dataset requires one explicit source label across selected rows"
+        )
 
-    bars = pd.DataFrame({"close": frame["close"].to_numpy()}, index=pd.RangeIndex(len(frame)))
+    bars = pd.DataFrame(
+        {"close": frame["close"].to_numpy()}, index=pd.RangeIndex(len(frame))
+    )
     all_features = build_candidate_features(bars)
-    feature_columns = [feature_id for feature_id, definition in FEATURE_REGISTRY.items()
-                       if definition.eligible_for_predictive_screening and feature_id in all_features]
+    feature_columns = [
+        feature_id
+        for feature_id, definition in FEATURE_REGISTRY.items()
+        if definition.eligible_for_predictive_screening and feature_id in all_features
+    ]
     features = all_features.loc[:, feature_columns]
     target = np.log(frame["close"].shift(-horizon) / frame["close"])
     usable = features.notna().all(axis=1) & target.notna() & np.isfinite(target)
     retained_features = features.loc[usable].reset_index(drop=True)
-    retained_target = pd.Series(target.loc[usable].to_numpy(dtype=float), name="forward_log_return")
+    retained_target = pd.Series(
+        target.loc[usable].to_numpy(dtype=float), name="forward_log_return"
+    )
     retained_dates = frame.loc[usable, "trade_date"].astype(str).reset_index(drop=True)
-    target_end_labels = frame["trade_date"].shift(-horizon).loc[usable].astype(str).reset_index(drop=True)
-    metadata = pd.DataFrame({
-        "instrument_id": asset,
-        "source_id": frame.loc[usable, "source"].astype(str).to_numpy(),
-        "observation_date": retained_dates,
-        "timing_status": "UNVERIFIED_OBSERVATION_LABEL",
-        "feature_known_at_status": "ASSUMED_AFTER_CLOSE_AT_OBSERVATION_LABEL_UNVERIFIED",
-        "target_start_observation_label": retained_dates,
-        "target_end_observation_label": target_end_labels,
-        "target_entry_price_convention": "input close at origin observation label; bar semantics unverified",
-        "target_exit_price_convention": "input close at future horizon observation label; bar semantics unverified",
-        "target_horizon_observations": horizon,
-        "run_id": row_run_id,
-        "config_version": "xauusd_exploratory_v1",
-    })
+    target_end_labels = (
+        frame["trade_date"]
+        .shift(-horizon)
+        .loc[usable]
+        .astype(str)
+        .reset_index(drop=True)
+    )
+    metadata = pd.DataFrame(
+        {
+            "instrument_id": asset,
+            "source_id": frame.loc[usable, "source"].astype(str).to_numpy(),
+            "observation_date": retained_dates,
+            "timing_status": "UNVERIFIED_OBSERVATION_LABEL",
+            "feature_known_at_status": "ASSUMED_AFTER_CLOSE_AT_OBSERVATION_LABEL_UNVERIFIED",
+            "target_start_observation_label": retained_dates,
+            "target_end_observation_label": target_end_labels,
+            "target_entry_price_convention": "input close at origin observation label; bar semantics unverified",
+            "target_exit_price_convention": "input close at future horizon observation label; bar semantics unverified",
+            "target_horizon_observations": horizon,
+            "run_id": row_run_id,
+            "config_version": "xauusd_exploratory_v1",
+        }
+    )
     source_hash = hashlib.sha256(source.read_bytes()).hexdigest()
     provenance = {
         "evidence": {
@@ -104,14 +134,25 @@ def build_exploratory_xauusd_dataset(
             "run_id": row_run_id,
             "config_version": "xauusd_exploratory_v1",
             "observation_label_column": "trade_date; not asserted to be event close or decision time",
-            "excluded_clock_fields": ["decision_time", "feature_available_at", "bar_completed_at", "available_at"],
+            "excluded_clock_fields": [
+                "decision_time",
+                "feature_available_at",
+                "bar_completed_at",
+                "available_at",
+            ],
             "source_pit_status": "BLOCKED",
         },
     }
-    return export_dataset(retained_features, retained_target, metadata, output_dir,
-                          mode="exploratory_unverified", provenance=provenance,
-                          development_train_fraction=train_fraction,
-                          target_horizon_observations=horizon)
+    return export_dataset(
+        retained_features,
+        retained_target,
+        metadata,
+        output_dir,
+        mode="exploratory_unverified",
+        provenance=provenance,
+        development_train_fraction=train_fraction,
+        target_horizon_observations=horizon,
+    )
 
 
 def main() -> int:
@@ -122,12 +163,26 @@ def main() -> int:
     parser.add_argument("--horizon", type=int, default=1)
     parser.add_argument("--train-fraction", type=float, default=0.8)
     args = parser.parse_args()
-    contract = build_exploratory_xauusd_dataset(args.input, args.output, asset=args.asset,
-                                               horizon=args.horizon,
-                                               train_fraction=args.train_fraction)
-    print(json.dumps({"dataset": str(args.output), "status": contract["status"],
-                      "rows": contract["rows"], "features": contract["feature_columns"],
-                      "warning": contract["warning"]}, indent=2, sort_keys=True))
+    contract = build_exploratory_xauusd_dataset(
+        args.input,
+        args.output,
+        asset=args.asset,
+        horizon=args.horizon,
+        train_fraction=args.train_fraction,
+    )
+    print(
+        json.dumps(
+            {
+                "dataset": str(args.output),
+                "status": contract["status"],
+                "rows": contract["rows"],
+                "features": contract["feature_columns"],
+                "warning": contract["warning"],
+            },
+            indent=2,
+            sort_keys=True,
+        )
+    )
     return 0
 
 

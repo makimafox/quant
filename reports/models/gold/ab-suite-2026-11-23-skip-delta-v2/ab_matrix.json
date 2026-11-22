@@ -1,0 +1,85 @@
+{
+  "protocol": "one-factor-at-a-time-ab-suite-v1",
+  "shared_snapshot": "runs/baseline/warehouse_snapshot",
+  "baseline_models": "registered tournament excluding optional Delta-family models",
+  "comparison_policy": "one factor changed per variant; other options match baseline",
+  "runs": [
+    {
+      "case": "baseline",
+      "output": "runs/baseline",
+      "status": "complete"
+    },
+    {
+      "case": "selection-alternative",
+      "output": "runs/selection-alternative",
+      "status": "complete",
+      "changes": {
+        "selection_method": "legacy"
+      },
+      "error": "KeyError: \"['mean_fold_rank', 'rank_std', 'top_k_fold_frequency'] not in index\"",
+      "recovered_report": "Rebuilt from completed training artifacts after adding legacy-selector report support.",
+      "previous_attempt_error": "KeyError: legacy ranking does not contain stable-block fold-rank columns"
+    },
+    {
+      "case": "warmup-alternative",
+      "output": "runs/warmup-alternative",
+      "status": "complete",
+      "changes": {
+        "warmup_policy": "impute-only"
+      }
+    },
+    {
+      "case": "source-start-alternative",
+      "output": "runs/source-start-alternative",
+      "status": "complete",
+      "changes": {
+        "source_start_policy": "gold"
+      }
+    },
+    {
+      "case": "market-asof-alternative",
+      "output": "reports/models/gold/ab-suite-2026-11-23-skip-delta-v2/runs/market-asof-alternative-retry",
+      "status": "complete",
+      "changes": {
+        "market_asof_max_age_days": 1
+      },
+      "error": "ValueError: snapshot training rows lack feature support: ['gold_silver_return_1_lagged', 'gold_silver_momentum_5_lagged', 'gold_silver_momentum_20_lagged', 'gold_silver_relative_momentum_20_lagged', 'gold_silver_ratio_z252_lagged', 'gold_silver_return_correlation_60_lagged', 'gold_silver_return_beta_120_lagged', 'gold_dxy_return_1_lagged', 'gold_dxy_momentum_5_lagged', 'gold_dxy_momentum_20_lagged', 'gold_sp500_return_1_lagged', 'gold_sp500_momentum_5_lagged', 'gold_sp500_momentum_20_lagged', 'gold_vix_change_1_lagged', 'gold_vix_change_5_lagged', 'gold_vix_z252_lagged', 'gold_gold_minus_sp500_momentum20_lagged', 'gold_usd_real_yield_joint_headwind', 'gold_usd_real_yield_joint_tailwind', 'gold_resilience_during_joint_headwind', 'gold_sp500_down_vix_up_risk_state']",
+      "previous_attempt": "reports/models/gold/ab-suite-2026-11-23-skip-delta-v2/runs/market-asof-alternative",
+      "previous_attempt_error": "Exact-date alignment left registered market features without training support; rerun used a one-day as-of limit."
+    },
+    {
+      "case": "online-every-matured",
+      "output": "runs/online-every-matured",
+      "status": "complete",
+      "changes": {
+        "online_update_policy": "every-matured"
+      }
+    },
+    {
+      "case": "online-rmse-trigger",
+      "output": "runs/online-rmse-trigger",
+      "status": "complete",
+      "changes": {
+        "online_update_policy": "rmse-trigger"
+      }
+    }
+  ],
+  "comparison_results": "ab_results.csv",
+  "comparison_figures": [
+    "ab_figures/feature_selection_ab.png",
+    "ab_figures/missing_warmup_ab.png",
+    "ab_figures/source_start_ab.png",
+    "ab_figures/market_asof_ab.png",
+    "ab_figures/online_update_ab.png"
+  ],
+  "run_output_data_included_in_commit": false,
+  "omitted_large_artifacts": [
+    "AutoGluon learner model binaries",
+    "per-run warehouse snapshot copies"
+  ],
+  "committed_evidence": [
+    "ab_results.csv",
+    "ab_figures/*.png",
+    "ab_figures/ab_figure_summary.csv"
+  ]
+}

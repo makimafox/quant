@@ -44,12 +44,16 @@ class MarketFeatureTest(unittest.TestCase):
         keep = pd.to_datetime(base["trade_date"]) <= cut
         pd.testing.assert_frame_equal(base[keep], alt[keep])
 
-    def test_exact_date_join_does_not_forward_fill(self) -> None:
+    def test_missing_context_date_uses_bounded_prior_observation(self) -> None:
         prices = _prices()
         missing_day = prices["trade_date"].iloc[100]
         prices = prices[~((prices["symbol"] == "DX-Y.NYB") & (prices["trade_date"] == missing_day))]
         out = build_market_features(prices).set_index("trade_date")
-        self.assertTrue(np.isnan(out.loc[missing_day.date(), "dxy_return_1d"]))
+        previous_date = out.index[out.index < missing_day.date()][-1]
+        self.assertAlmostEqual(
+            out.loc[missing_day.date(), "dxy_return_1d"],
+            out.loc[previous_date, "dxy_return_1d"],
+        )
 
 
 if __name__ == "__main__":

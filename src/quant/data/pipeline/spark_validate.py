@@ -10,6 +10,7 @@ from pathlib import Path
 
 from pyspark.sql import SparkSession, functions as F
 
+from quant.data.pipeline.clean_pipeline import FRED
 from quant.data.pipeline.db_loader import TABLES
 
 
@@ -22,14 +23,23 @@ def validate_datasets(spark, cleaned_dir):
         try:
             if tuple(frame.columns) != tuple(columns):
                 raise ValueError(f"{filename}: mismatched column contract")
-            required = [column for column in columns
-                        if not (table == "macro_indicators" and column == "value")]
-            invalid = reduce(lambda a, b: a | b,
-                             (F.col(column).isNull() for column in required))
+            required = [
+                column
+                for column in columns
+                if not (table == "macro_indicators" and column == "value")
+            ]
+            invalid = reduce(
+                lambda a, b: a | b, (F.col(column).isNull() for column in required)
+            )
             if table == "macro_indicators":
-                invalid = (invalid |
-                           ~F.col("value_status").isin("observed", "source_missing") |
-                           (F.col("value").isNull() != (F.col("value_status") == "source_missing")))
+                invalid = (
+                    invalid
+                    | ~F.col("value_status").isin("observed", "source_missing")
+                    | (
+                        F.col("value").isNull()
+                        != (F.col("value_status") == "source_missing")
+                    )
+                )
             summary = frame.agg(
                 F.count("*").alias("rows"),
                 F.sum(F.when(invalid, 1).otherwise(0)).alias("invalid_rows"),
@@ -38,6 +48,16 @@ def validate_datasets(spark, cleaned_dir):
                 raise ValueError(f"{filename}: empty dataset or invalid null contract")
             if frame.groupBy(*key).count().where(F.col("count") > 1).limit(1).count():
                 raise ValueError(f"{filename}: duplicate primary key")
+            if table == "macro_indicators":
+                available_series = {
+                    row.series_id
+                    for row in frame.select("series_id").distinct().collect()
+                }
+                missing_series = sorted(set(FRED).difference(available_series))
+                if missing_series:
+                    raise ValueError(
+                        f"{filename}: missing required FRED series: {missing_series}"
+                    )
             print(f"[Spark] {table}: {summary.rows:,} rows validated", flush=True)
         finally:
             frame.unpersist()
@@ -45,8 +65,11 @@ def validate_datasets(spark, cleaned_dir):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cleaned-dir", type=Path,
-                        default=Path(__file__).resolve().parents[1] / "cleaned")
+    parser.add_argument(
+        "--cleaned-dir",
+        type=Path,
+        default=Path(__file__).resolve().parents[1] / "cleaned",
+    )
     args = parser.parse_args()
     spark = SparkSession.builder.appName("quant-data-validation").getOrCreate()
     try:

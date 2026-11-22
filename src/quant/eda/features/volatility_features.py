@@ -15,7 +15,11 @@ import pandas as pd
 
 
 RESEARCH_STATUS = "HISTORICAL_DESCRIPTIVE_ONLY"
-FEATURE_FAMILIES = ("realized_volatility", "parkinson_volatility", "garman_klass_volatility")
+FEATURE_FAMILIES = (
+    "realized_volatility",
+    "parkinson_volatility",
+    "garman_klass_volatility",
+)
 
 
 def feature_definitions(window: int = 20) -> list[dict[str, Any]]:
@@ -39,7 +43,14 @@ def feature_definitions(window: int = 20) -> list[dict[str, Any]]:
         {
             "feature_id": f"parkinson_volatility_{window}",
             "dataset_id": "public.market_prices",
-            "source_columns": ["symbol", "trade_date", "high", "low", "price_status", "ohlc_valid"],
+            "source_columns": [
+                "symbol",
+                "trade_date",
+                "high",
+                "low",
+                "price_status",
+                "ohlc_valid",
+            ],
             "formula": f"sqrt(mean(log(high_i / low_i)^2, i=t-{window - 1}..t) / (4*log(2)))",
             "lookback": window,
             "required_history": window,
@@ -49,12 +60,23 @@ def feature_definitions(window: int = 20) -> list[dict[str, Any]]:
             "semantic_version": "1.0.0",
             "research_status": RESEARCH_STATUS,
             "prior_work": "Existing family: Parkinson range volatility was previously implemented and screened; this is reusable multi-instrument engineering, not a new finding.",
-            "assumptions": ["Continuous zero-drift diffusion approximation; jumps and session boundaries affect interpretation."],
+            "assumptions": [
+                "Continuous zero-drift diffusion approximation; jumps and session boundaries affect interpretation."
+            ],
         },
         {
             "feature_id": f"garman_klass_volatility_{window}",
             "dataset_id": "public.market_prices",
-            "source_columns": ["symbol", "trade_date", "open", "high", "low", "close", "price_status", "ohlc_valid"],
+            "source_columns": [
+                "symbol",
+                "trade_date",
+                "open",
+                "high",
+                "low",
+                "close",
+                "price_status",
+                "ohlc_valid",
+            ],
             "formula": f"sqrt(mean(0.5*log(high_i/low_i)^2 - (2*log(2)-1)*log(close_i/open_i)^2, i=t-{window - 1}..t))",
             "lookback": window,
             "required_history": window,
@@ -64,7 +86,9 @@ def feature_definitions(window: int = 20) -> list[dict[str, Any]]:
             "semantic_version": "1.0.0",
             "research_status": RESEARCH_STATUS,
             "prior_work": "Existing family: Garman-Klass OHLC variance was previously evaluated; this is reusable multi-instrument engineering, not a new finding.",
-            "assumptions": ["Estimator's diffusion/session assumptions may fail with jumps or market closures."],
+            "assumptions": [
+                "Estimator's diffusion/session assumptions may fail with jumps or market closures."
+            ],
         },
     ]
 
@@ -106,14 +130,18 @@ def build_volatility_features(bars: pd.DataFrame, window: int = 20) -> pd.DataFr
         numeric["close"] = np.where(observed_close, numeric["close"], np.nan)
 
     if "ohlc_valid" in bars.columns:
-        flags = bars["ohlc_valid"].map({True: True, False: False, "true": True, "false": False})
+        flags = bars["ohlc_valid"].map(
+            {True: True, False: False, "true": True, "false": False}
+        )
         if flags.isna().any():
             raise ValueError("ohlc_valid must contain boolean values")
         valid_ohlc = flags.to_numpy(dtype=bool) & observed_close
         for name in ("open", "high", "low"):
             numeric[name] = np.where(valid_ohlc, numeric[name], np.nan)
 
-    observed_ohlc = np.column_stack([np.isfinite(numeric[name]) for name in ("open", "high", "low", "close")]).all(axis=1)
+    observed_ohlc = np.column_stack(
+        [np.isfinite(numeric[name]) for name in ("open", "high", "low", "close")]
+    ).all(axis=1)
     coherent = (
         (numeric["high"] >= numeric["low"])
         & (numeric["low"] <= numeric["open"])
@@ -122,7 +150,9 @@ def build_volatility_features(bars: pd.DataFrame, window: int = 20) -> pd.DataFr
         & (numeric["close"] <= numeric["high"])
     )
     if (observed_ohlc & ~coherent).any():
-        raise ValueError("observed OHLC rows must have a coherent high-low range containing open and close")
+        raise ValueError(
+            "observed OHLC rows must have a coherent high-low range containing open and close"
+        )
 
     if "symbol" in bars.columns:
         if bars["symbol"].isna().any():
@@ -141,19 +171,30 @@ def build_volatility_features(bars: pd.DataFrame, window: int = 20) -> pd.DataFr
         positions = np.asarray(positions, dtype=int)
         group_dates = dates.iloc[positions]
         if group_dates.duplicated().any() or not group_dates.is_monotonic_increasing:
-            raise ValueError("trade_date must be strictly increasing and unique within each symbol")
+            raise ValueError(
+                "trade_date must be strictly increasing and unique within each symbol"
+            )
 
         close = pd.Series(numeric["close"][positions], dtype=float)
         log_return = np.log(close).diff()
         realized_variance = log_return.pow(2).rolling(window, min_periods=window).sum()
-        output[f"realized_volatility_{window}"][positions] = np.sqrt(realized_variance.to_numpy())
+        output[f"realized_volatility_{window}"][positions] = np.sqrt(
+            realized_variance.to_numpy()
+        )
 
         high = pd.Series(numeric["high"][positions], dtype=float)
         low = pd.Series(numeric["low"][positions], dtype=float)
         open_ = pd.Series(numeric["open"][positions], dtype=float)
         log_range = np.log(high.div(low))
-        parkinson_variance = log_range.pow(2).rolling(window, min_periods=window).mean().div(4 * math.log(2))
-        output[f"parkinson_volatility_{window}"][positions] = np.sqrt(parkinson_variance.to_numpy())
+        parkinson_variance = (
+            log_range.pow(2)
+            .rolling(window, min_periods=window)
+            .mean()
+            .div(4 * math.log(2))
+        )
+        output[f"parkinson_volatility_{window}"][positions] = np.sqrt(
+            parkinson_variance.to_numpy()
+        )
 
         log_co = np.log(close.div(open_))
         gk_increment = 0.5 * log_range.pow(2) - (2 * math.log(2) - 1) * log_co.pow(2)

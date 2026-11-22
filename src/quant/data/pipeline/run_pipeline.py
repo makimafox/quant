@@ -20,7 +20,6 @@ Usage:
 """
 
 import argparse
-import os
 from pathlib import Path
 import sys
 import time
@@ -39,9 +38,9 @@ src_dir = root_dir / "src"
 if str(src_dir) not in sys.path:
     sys.path.insert(0, str(src_dir))
 
-from quant.data.pipeline.raw_ingestion import RawIngestionPipeline
-from quant.data.pipeline.clean_pipeline import CleanDataPipeline
-from quant.data.pipeline.db_loader import WarehouseLoader
+from quant.data.pipeline.raw_ingestion import RawIngestionPipeline  # noqa: E402
+from quant.data.pipeline.clean_pipeline import CleanDataPipeline  # noqa: E402
+from quant.data.pipeline.db_loader import WarehouseLoader  # noqa: E402
 
 
 class EndToEndPipeline:
@@ -77,8 +76,12 @@ class EndToEndPipeline:
                 skip_existing=skip_existing_raw,
                 max_retries=max_retries,
             )
-            success_count = sum(1 for r in results if r["status"] in ["SUCCESS", "SKIPPED"])
-            print(f"-> Ingestion finished: {success_count}/{len(results)} series ready in {time.time() - stage1_start:.2f}s")
+            success_count = sum(
+                1 for r in results if r["status"] in ["SUCCESS", "SKIPPED"]
+            )
+            print(
+                f"-> Ingestion finished: {success_count}/{len(results)} series ready in {time.time() - stage1_start:.2f}s"
+            )
         else:
             print("\n[STAGE 1/3] Skipped Ingestion (--skip-ingest)")
 
@@ -106,7 +109,9 @@ class EndToEndPipeline:
 
             if not self.warehouse_loader.check_connection():
                 print("\n[!] Error: Could not connect to PostgreSQL Warehouse.")
-                print("    Please make sure Docker container is running: docker compose up -d postgres-warehouse")
+                print(
+                    "    Please make sure Docker container is running: docker compose up -d postgres-warehouse"
+                )
                 sys.exit(1)
 
             self.warehouse_loader.load_all()
@@ -124,13 +129,36 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Unified End-to-End Quant ETL Pipeline (Ingest -> Clean -> Load to PostgreSQL)"
     )
-    parser.add_argument("--skip-ingest", action="store_true", help="Skip fetching from APIs (use existing raw data)")
-    parser.add_argument("--skip-clean", action="store_true", help="Skip cleaning pipeline")
-    parser.add_argument("--skip-load", action="store_true", help="Skip database ingestion")
-    parser.add_argument("--load-only", action="store_true", help="Only load cleaned CSVs to DB (skip ingest and clean)")
-    parser.add_argument("--skip-existing-raw", action="store_true", help="During ingest, skip series that already exist")
-    parser.add_argument("--check-db", action="store_true", help="Check database connection and exit")
-    parser.add_argument("--max-retries", type=int, default=2, help="Max retry attempts for API downloads (default: 2)")
+    parser.add_argument(
+        "--skip-ingest",
+        action="store_true",
+        help="Skip fetching from APIs (use existing raw data)",
+    )
+    parser.add_argument(
+        "--skip-clean", action="store_true", help="Skip cleaning pipeline"
+    )
+    parser.add_argument(
+        "--skip-load", action="store_true", help="Skip database ingestion"
+    )
+    parser.add_argument(
+        "--load-only",
+        action="store_true",
+        help="Only load cleaned CSVs to DB (skip ingest and clean)",
+    )
+    parser.add_argument(
+        "--skip-existing-raw",
+        action="store_true",
+        help="During ingest, skip series that already exist",
+    )
+    parser.add_argument(
+        "--check-db", action="store_true", help="Check database connection and exit"
+    )
+    parser.add_argument(
+        "--max-retries",
+        type=int,
+        default=2,
+        help="Max retry attempts for API downloads (default: 2)",
+    )
 
     args = parser.parse_args()
 

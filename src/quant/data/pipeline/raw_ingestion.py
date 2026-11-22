@@ -15,7 +15,6 @@ Scheduled Production Mode (Airflow / Cron):
 """
 
 import argparse
-import os
 from pathlib import Path
 import sys
 import time
@@ -34,21 +33,76 @@ from quant.data.sources.cftc_fetch import CFTCSource
 # Core catalog of key data items for Spot Gold prediction pipeline
 CATALOG: List[Dict[str, str]] = [
     # --- TradingView (Spot Precious Metals) ---
-    {"symbol": "XAUUSD", "source": "tradingview", "name": "Spot Gold Price (Target)", "freq": "Daily"},
-    {"symbol": "XAGUSD", "source": "tradingview", "name": "Spot Silver Price (Peer)", "freq": "Daily"},
-
+    {
+        "symbol": "XAUUSD",
+        "source": "tradingview",
+        "name": "Spot Gold Price (Target)",
+        "freq": "Daily",
+    },
+    {
+        "symbol": "XAGUSD",
+        "source": "tradingview",
+        "name": "Spot Silver Price (Peer)",
+        "freq": "Daily",
+    },
     # --- yfinance (Market Indices & Currency) ---
     {"symbol": "^GSPC", "source": "yfinance", "name": "S&P 500 Index", "freq": "Daily"},
-    {"symbol": "^VIX", "source": "yfinance", "name": "CBOE Volatility Index (VIX)", "freq": "Daily"},
-    {"symbol": "DX-Y.NYB", "source": "yfinance", "name": "U.S. Dollar Index", "freq": "Daily"},
-
+    {
+        "symbol": "^VIX",
+        "source": "yfinance",
+        "name": "CBOE Volatility Index (VIX)",
+        "freq": "Daily",
+    },
+    {
+        "symbol": "DX-Y.NYB",
+        "source": "yfinance",
+        "name": "U.S. Dollar Index",
+        "freq": "Daily",
+    },
     # --- FRED (Macroeconomic & Real Yields) ---
-    {"symbol": "DFII10", "source": "fred", "name": "10-Year Real Yield (TIPS)", "freq": "Daily"},
-    {"symbol": "DFF", "source": "fred", "name": "Federal Funds Effective Rate", "freq": "Daily"},
-    {"symbol": "CPIAUCSL", "source": "fred", "name": "Consumer Price Index (CPI)", "freq": "Monthly"},
-
+    {
+        "symbol": "DFII10",
+        "source": "fred",
+        "name": "10-Year Real Yield (TIPS)",
+        "freq": "Daily",
+    },
+    {
+        "symbol": "DGS10",
+        "source": "fred",
+        "name": "10-Year Treasury Constant Maturity Rate",
+        "freq": "Daily",
+    },
+    {
+        "symbol": "DFF",
+        "source": "fred",
+        "name": "Federal Funds Effective Rate",
+        "freq": "Daily",
+    },
+    {
+        "symbol": "DFEDTARU",
+        "source": "fred",
+        "name": "Federal Funds Target Range Upper Limit",
+        "freq": "Daily",
+    },
+    {
+        "symbol": "DFEDTARL",
+        "source": "fred",
+        "name": "Federal Funds Target Range Lower Limit",
+        "freq": "Daily",
+    },
+    {
+        "symbol": "CPIAUCSL",
+        "source": "fred",
+        "name": "Consumer Price Index (CPI)",
+        "freq": "Monthly",
+    },
     # --- CFTC (Futures Commitments of Traders) ---
-    {"symbol": "GOLD_COT", "source": "cftc", "name": "Gold COT Positioning & Open Interest", "freq": "Weekly"},
+    {
+        "symbol": "GOLD_COT",
+        "source": "cftc",
+        "name": "Gold COT Positioning & Open Interest",
+        "freq": "Weekly",
+    },
 ]
 
 
@@ -56,14 +110,22 @@ def _failure_classification(error: Exception) -> str:
     """Classify known retryable transport failures without exposing error text."""
     error_name = type(error).__name__.lower()
     error_message = str(error).lower()
-    if "ratelimit" in error_name or "rate limit" in error_message or "too many requests" in error_message:
+    if (
+        "ratelimit" in error_name
+        or "rate limit" in error_message
+        or "too many requests" in error_message
+    ):
         return "TRANSIENT"
-    if isinstance(error, (TimeoutError, ConnectionError, requests.Timeout,
-                          requests.ConnectionError)):
+    if isinstance(
+        error,
+        (TimeoutError, ConnectionError, requests.Timeout, requests.ConnectionError),
+    ):
         return "TRANSIENT"
 
     response = getattr(error, "response", None)
-    status = getattr(error, "status_code", None) or getattr(response, "status_code", None)
+    status = getattr(error, "status_code", None) or getattr(
+        response, "status_code", None
+    )
     if isinstance(error, UrlHTTPError):
         status = error.code
     if isinstance(status, int):
@@ -106,7 +168,12 @@ class RawIngestionPipeline:
     @staticmethod
     def _sanitize_symbol(symbol: str) -> str:
         """Convert ticker symbols with special characters into safe file names."""
-        return symbol.replace("=", "_").replace("^", "").replace("/", "_").replace(".", "_")
+        return (
+            symbol.replace("=", "_")
+            .replace("^", "")
+            .replace("/", "_")
+            .replace(".", "_")
+        )
 
     @staticmethod
     def _atomic_save_csv(df: pd.DataFrame, path: Path) -> None:
@@ -128,7 +195,9 @@ class RawIngestionPipeline:
         if source is None:
             source = self.sources.get("yfinance", YFinanceSource())
 
-        print(f"[{source.source_name}] Ingesting raw data for symbol: {symbol} (period={period}, interval={interval})...")
+        print(
+            f"[{source.source_name}] Ingesting raw data for symbol: {symbol} (period={period}, interval={interval})..."
+        )
         fetch_kwargs = {"symbol": symbol, "period": period, "interval": interval}
         if start_year is not None:
             if source.source_name != "cftc":
@@ -168,10 +237,16 @@ class RawIngestionPipeline:
             raise ValueError("max_retries must be at least 1")
         targets = CATALOG
         if source_filter:
-            targets = [item for item in targets if item["source"].lower() == source_filter.lower()]
+            targets = [
+                item
+                for item in targets
+                if item["source"].lower() == source_filter.lower()
+            ]
 
         print("\n" + "=" * 75)
-        print(f"STARTING INGESTION: {len(targets)} series (filter={source_filter or 'ALL'})")
+        print(
+            f"STARTING INGESTION: {len(targets)} series (filter={source_filter or 'ALL'})"
+        )
         print(f"Output directory: {self.output_dir}")
         print("=" * 75)
 
@@ -183,34 +258,40 @@ class RawIngestionPipeline:
             safe_name = self._sanitize_symbol(symbol)
             csv_path = self.output_dir / f"{safe_name}_raw.csv"
 
-            print(f"\n[{i}/{len(targets)}] Fetching {symbol} ({desc}) via {src_name}...")
+            print(
+                f"\n[{i}/{len(targets)}] Fetching {symbol} ({desc}) via {src_name}..."
+            )
 
             if skip_existing and csv_path.exists() and csv_path.stat().st_size > 0:
                 print(f"-> Existing file found ({csv_path.name}), skipping.")
-                results.append({
-                    "symbol": symbol,
-                    "name": desc,
-                    "source": src_name,
-                    "status": "SKIPPED",
-                    "rows": 0,
-                    "date_range": "cached",
-                    "file": str(csv_path.name),
-                })
+                results.append(
+                    {
+                        "symbol": symbol,
+                        "name": desc,
+                        "source": src_name,
+                        "status": "SKIPPED",
+                        "rows": 0,
+                        "date_range": "cached",
+                        "file": str(csv_path.name),
+                    }
+                )
                 continue
 
             source_instance = self.sources.get(src_name)
             if not source_instance:
                 print(f"Error: Unknown source '{src_name}'")
-                results.append({
-                    "symbol": symbol,
-                    "name": desc,
-                    "source": src_name,
-                    "status": "FAILED",
-                    "rows": 0,
-                    "date_range": "N/A",
-                    "file": "-",
-                    "failure_classification": "PERMANENT",
-                })
+                results.append(
+                    {
+                        "symbol": symbol,
+                        "name": desc,
+                        "source": src_name,
+                        "status": "FAILED",
+                        "rows": 0,
+                        "date_range": "N/A",
+                        "file": "-",
+                        "failure_classification": "PERMANENT",
+                    }
+                )
                 continue
 
             # Fetch with retry logic
@@ -226,44 +307,58 @@ class RawIngestionPipeline:
                     elapsed = time.time() - start_t
                     file_size_kb = csv_path.stat().st_size / 1024
 
-                    print(f"-> Success (attempt {attempt}): {raw_res.total_rows:,} rows "
-                          f"({raw_res.start_date} to {raw_res.end_date}) [{file_size_kb:.1f} KB in {elapsed:.2f}s]")
+                    print(
+                        f"-> Success (attempt {attempt}): {raw_res.total_rows:,} rows "
+                        f"({raw_res.start_date} to {raw_res.end_date}) [{file_size_kb:.1f} KB in {elapsed:.2f}s]"
+                    )
 
-                    results.append({
-                        "symbol": symbol,
-                        "name": desc,
-                        "source": src_name,
-                        "status": "SUCCESS",
-                        "rows": raw_res.total_rows,
-                        "date_range": f"{raw_res.start_date} to {raw_res.end_date}",
-                        "file": str(csv_path.name),
-                        "failure_classification": None,
-                    })
+                    results.append(
+                        {
+                            "symbol": symbol,
+                            "name": desc,
+                            "source": src_name,
+                            "status": "SUCCESS",
+                            "rows": raw_res.total_rows,
+                            "date_range": f"{raw_res.start_date} to {raw_res.end_date}",
+                            "file": str(csv_path.name),
+                            "failure_classification": None,
+                        }
+                    )
                     success = True
                     break
                 except Exception as e:
                     failure_classification = _failure_classification(e)
                     if failure_classification == "TRANSIENT" and attempt < max_retries:
-                        retry_wait = min(retry_delay_seconds * (2 ** (attempt - 1)), 60.0)
-                        print(f"-> TRANSIENT failure on attempt {attempt}; retrying in {retry_wait}s...")
+                        retry_wait = min(
+                            retry_delay_seconds * (2 ** (attempt - 1)), 60.0
+                        )
+                        print(
+                            f"-> TRANSIENT failure on attempt {attempt}; retrying in {retry_wait}s..."
+                        )
                         time.sleep(retry_wait)
                     elif failure_classification == "TRANSIENT":
-                        print(f"-> TRANSIENT failure after {attempt} attempts for {symbol}.")
+                        print(
+                            f"-> TRANSIENT failure after {attempt} attempts for {symbol}."
+                        )
                     else:
-                        print(f"-> {failure_classification} failure on attempt {attempt} for {symbol}; stopping.")
+                        print(
+                            f"-> {failure_classification} failure on attempt {attempt} for {symbol}; stopping."
+                        )
                         break
 
             if not success:
-                results.append({
-                    "symbol": symbol,
-                    "name": desc,
-                    "source": src_name,
-                    "status": f"FAILED ({failure_classification})",
-                    "failure_classification": failure_classification,
-                    "rows": 0,
-                    "date_range": "N/A",
-                    "file": "-",
-                })
+                results.append(
+                    {
+                        "symbol": symbol,
+                        "name": desc,
+                        "source": src_name,
+                        "status": f"FAILED ({failure_classification})",
+                        "failure_classification": failure_classification,
+                        "rows": 0,
+                        "date_range": "N/A",
+                        "file": "-",
+                    }
+                )
 
             # Small pause between requests to respect API rate limits
             time.sleep(0.3)
@@ -290,37 +385,71 @@ class RawIngestionPipeline:
                 success_count += 1
                 total_rows += r.get("rows", 0)
 
-            print(f"{r['symbol']:<14} | {r['source']:<10} | {stat:<10} | {r.get('rows', 0):<8,} | {r.get('date_range', 'N/A')[:24]:<24} | {r.get('file', '-'):<18}")
+            print(
+                f"{r['symbol']:<14} | {r['source']:<10} | {stat:<10} | {r.get('rows', 0):<8,} | {r.get('date_range', 'N/A')[:24]:<24} | {r.get('file', '-'):<18}"
+            )
 
         print("=" * 80)
-        print(f"Total Series: {len(results)} | Succeeded: {success_count} | Failed: {len(results) - success_count}")
+        print(
+            f"Total Series: {len(results)} | Succeeded: {success_count} | Failed: {len(results) - success_count}"
+        )
         print(f"Total Ingested Rows: {total_rows:,}")
         print("=" * 80 + "\n")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Raw Data Ingestion Pipeline for Quant Research")
-    parser.add_argument("--all", action="store_true", help="Ingest all 9 core series from catalog")
-    parser.add_argument("--source", type=str, default=None, choices=["yfinance", "tradingview", "fred", "cftc"],
-                        help="Ingest all series from a specific source")
-    parser.add_argument("--symbol", type=str, default=None,
-                        help="Ingest a specific symbol")
-    parser.add_argument("--skip-existing", action="store_true",
-                        help="Skip series whose CSV file already exists")
-    parser.add_argument("--cot-start-year", type=int, default=2015,
-                        help="Earliest CFTC archive year for GOLD_COT (default: 2015)")
-    parser.add_argument("--max-retries", type=int, default=2,
-                        help="Max retry attempts for failed downloads (default: 2)")
-    parser.add_argument("--strict", action="store_true",
-                        help="Exit with code 1 if any series fails (recommended for Airflow / Cron)")
+    parser = argparse.ArgumentParser(
+        description="Raw Data Ingestion Pipeline for Quant Research"
+    )
+    parser.add_argument(
+        "--all", action="store_true", help="Ingest all 12 core sources from catalog"
+    )
+    parser.add_argument(
+        "--source",
+        type=str,
+        default=None,
+        choices=["yfinance", "tradingview", "fred", "cftc"],
+        help="Ingest all series from a specific source",
+    )
+    parser.add_argument(
+        "--symbol", type=str, default=None, help="Ingest a specific symbol"
+    )
+    parser.add_argument(
+        "--skip-existing",
+        action="store_true",
+        help="Skip series whose CSV file already exists",
+    )
+    parser.add_argument(
+        "--cot-start-year",
+        type=int,
+        default=2015,
+        help="Earliest CFTC archive year for GOLD_COT (default: 2015)",
+    )
+    parser.add_argument(
+        "--max-retries",
+        type=int,
+        default=2,
+        help="Max retry attempts for failed downloads (default: 2)",
+    )
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="Exit with code 1 if any series fails (recommended for Airflow / Cron)",
+    )
     args = parser.parse_args()
 
     pipeline = RawIngestionPipeline()
 
     if args.symbol:
         src = pipeline.sources.get(args.source or "yfinance")
-        start_year = args.cot_start_year if (args.source or "yfinance").lower() == "cftc" else None
-        pipeline.ingest_symbol(symbol=args.symbol, source=src, start_year=start_year, save_csv=True)
+        start_year = (
+            args.cot_start_year
+            if (args.source or "yfinance").lower() == "cftc"
+            else None
+        )
+        pipeline.ingest_symbol(
+            symbol=args.symbol, source=src, start_year=start_year, save_csv=True
+        )
     elif args.all or args.source:
         results = pipeline.ingest_catalog(
             source_filter=args.source,
@@ -330,7 +459,9 @@ def main() -> None:
         )
         failures = sum(1 for r in results if r["status"] not in ["SUCCESS", "SKIPPED"])
         if args.strict and failures > 0:
-            print(f"Pipeline finished with {failures} failure(s) in strict mode. Exiting with code 1.")
+            print(
+                f"Pipeline finished with {failures} failure(s) in strict mode. Exiting with code 1."
+            )
             sys.exit(1)
     else:
         results = pipeline.ingest_catalog(

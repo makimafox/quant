@@ -5,23 +5,25 @@ publication timestamp or historical first-release vintage.  This pipeline
 therefore uses explicit conservative lags and labels its output
 ``PIT_CONSERVATIVE`` rather than claiming verified release-time provenance.
 """
+
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 from quant.data.sources.fred_fetch import FredSource
+from quant.features.fred import build_fred_macro_features
 
 
 ROOT = Path(__file__).resolve().parents[4]
 RAW = ROOT / "src" / "quant" / "data" / "raw" / "macro_enrichment"
 CLEANED = ROOT / "src" / "quant" / "data" / "cleaned"
 SERIES = ("DFF", "DFII10", "DGS10", "DFEDTARU", "DFEDTARL", "CPIAUCSL")
-DAILY_SERIES = ("DFF", "DFII10", "DGS10", "DFEDTARU", "DFEDTARL")
 
 
 def _safe_name(symbol: str) -> str:
@@ -43,8 +45,19 @@ def ingest_missing_sources() -> list[Path]:
     for symbol in SERIES:
         path = RAW / f"{_safe_name(symbol)}_raw.csv"
         if not path.exists() or path.stat().st_size == 0:
-            result = source.fetch_raw(symbol)
-            result.data.to_csv(path, index=False)
+            existing = (
+                ROOT
+                / "src"
+                / "quant"
+                / "data"
+                / "raw"
+                / f"{_safe_name(symbol)}_raw.csv"
+            )
+            if existing.exists() and existing.stat().st_size > 0:
+                shutil.copy2(existing, path)
+            else:
+                result = source.fetch_raw(symbol)
+                result.data.to_csv(path, index=False)
         paths.append(path)
     return paths
 
@@ -64,11 +77,15 @@ def clean_macro_sources() -> pd.DataFrame:
         frame["obs_date"] = pd.to_datetime(frame["date"], errors="coerce")
         if frame["obs_date"].isna().any():
             raise ValueError(f"{path.name} contains invalid observation dates")
-        frame["value"] = pd.to_numeric(frame["value"].replace(".", pd.NA), errors="coerce")
+        frame["value"] = pd.to_numeric(
+            frame["value"].replace(".", pd.NA), errors="coerce"
+        )
         if frame["obs_date"].duplicated().any():
             raise ValueError(f"{path.name} contains duplicate observation dates")
         frame["series_id"] = symbol
-        frame["value_status"] = np.where(frame["value"].isna(), "source_missing", "observed")
+        frame["value_status"] = np.where(
+            frame["value"].isna(), "source_missing", "observed"
+        )
         frame["source_obs_date"] = frame["obs_date"]
         frame["availability_status"] = "observation_date_only"
         frames.append(
@@ -97,152 +114,16 @@ def clean_macro_sources() -> pd.DataFrame:
     return result
 
 
-def _asof_daily(
-    observations: pd.DataFrame,
-    dates: pd.Series,
-    *,
-    symbol: str,
-    lag_days: int,
-) -> pd.DataFrame:
-    source = observations.loc[
-        observations["series_id"].eq(symbol) & observations["value"].notna(),
-        ["obs_date", "value"],
-    ].sort_values("obs_date")
-    target = pd.DataFrame({"trade_date": pd.to_datetime(dates).sort_values().unique()})
-    target["eligibility_date"] = target["trade_date"] - pd.Timedelta(days=lag_days)
-    joined = pd.merge_asof(
-        target.sort_values("eligibility_date"),
-        source.rename(columns={"obs_date": "source_obs_date", "value": symbol}),
-        left_on="eligibility_date",
-        right_on="source_obs_date",
-        direction="backward",
-        allow_exact_matches=True,
-    )
-    joined[f"{symbol}_source_obs_date"] = joined.pop("source_obs_date")
-    joined[f"{symbol}_availability_status"] = "PIT_CONSERVATIVE"
-    joined[f"{symbol}_age_days"] = (
-        joined["trade_date"] - joined[f"{symbol}_source_obs_date"]
-    ).dt.days
-    return joined.drop(columns="eligibility_date")
-
-
-def _asof_monthly(
-    observations: pd.DataFrame,
-    dates: pd.Series,
-    *,
-    symbol: str,
-    lag_months: int,
-) -> pd.DataFrame:
-    source = observations.loc[
-        observations["series_id"].eq(symbol) & observations["value"].notna(),
-        ["obs_date", "value"],
-    ].sort_values("obs_date")
-    target = pd.DataFrame({"trade_date": pd.to_datetime(dates).sort_values().unique()})
-    target["eligibility_date"] = (
-        target["trade_date"].dt.to_period("M") - lag_months
-    ).dt.to_timestamp()
-    joined = pd.merge_asof(
-        target.sort_values("eligibility_date"),
-        source.rename(columns={"obs_date": "source_obs_date", "value": symbol}),
-        left_on="eligibility_date",
-        right_on="source_obs_date",
-        direction="backward",
-        allow_exact_matches=True,
-    )
-    joined[f"{symbol}_source_obs_date"] = joined.pop("source_obs_date")
-    joined[f"{symbol}_availability_status"] = "PIT_CONSERVATIVE"
-    joined[f"{symbol}_age_months"] = (
-        joined["trade_date"].dt.to_period("M")
-        - joined[f"{symbol}_source_obs_date"].dt.to_period("M")
-    ).apply(lambda value: value.n if pd.notna(value) else np.nan)
-    return joined.drop(columns="eligibility_date")
-
-
 def build_macro_specific_features() -> pd.DataFrame:
-    """Build safe macro features aligned to gold sessions and all horizons."""
+    """Build and persist safe macro features aligned to gold sessions."""
     enrichment = pd.read_csv(
-        CLEANED / "cleaned_macro_enrichment.csv", parse_dates=["obs_date", "source_obs_date"]
+        CLEANED / "cleaned_macro_enrichment.csv",
+        parse_dates=["obs_date", "source_obs_date"],
     )
-    daily = pd.read_csv(CLEANED / "quant_daily_features.csv", parse_dates=["trade_date"])
-    frame = pd.DataFrame({"trade_date": daily["trade_date"].sort_values().unique()})
-    for symbol in DAILY_SERIES:
-        aligned = _asof_daily(enrichment, frame["trade_date"], symbol=symbol, lag_days=1)
-        frame = frame.merge(aligned, on="trade_date", how="left", validate="one_to_one")
-    cpi = _asof_monthly(enrichment, frame["trade_date"], symbol="CPIAUCSL", lag_months=2)
-    frame = frame.merge(cpi, on="trade_date", how="left", validate="one_to_one")
-
-    cpi_history = (
-        enrichment.loc[
-            enrichment["series_id"].eq("CPIAUCSL") & enrichment["value"].notna(),
-            ["obs_date", "value"],
-        ]
-        .drop_duplicates("obs_date")
-        .sort_values("obs_date")
-        .rename(columns={"obs_date": "CPIAUCSL_source_obs_date", "value": "CPIAUCSL"})
+    daily = pd.read_csv(
+        CLEANED / "quant_daily_features.csv", parse_dates=["trade_date"]
     )
-    cpi_history["cpi_yoy"] = cpi_history["CPIAUCSL"].pct_change(12)
-    cpi_history["cpi_mom"] = cpi_history["CPIAUCSL"].pct_change(1)
-    frame = frame.drop(columns=["CPIAUCSL"]).merge(
-        cpi_history[["CPIAUCSL_source_obs_date", "CPIAUCSL", "cpi_yoy", "cpi_mom"]],
-        on="CPIAUCSL_source_obs_date",
-        how="left",
-        validate="many_to_one",
-    )
-    frame["yield_curve_breakeven_10y"] = frame["DGS10"] - frame["DFII10"]
-    frame["term_policy_spread"] = frame["DGS10"] - frame["DFF"]
-    frame["fed_target_mid"] = (frame["DFEDTARU"] + frame["DFEDTARL"]) / 2
-    frame["fed_target_width"] = frame["DFEDTARU"] - frame["DFEDTARL"]
-    frame["fed_target_gap"] = frame["DFF"] - frame["fed_target_mid"]
-    frame["real_policy_rate_ex_post"] = frame["DFF"] - frame["cpi_yoy"] * 100
-    frame["real_yield_zscore_720"] = (
-        (frame["DFII10"] - frame["DFII10"].rolling(720, min_periods=720).mean())
-        / frame["DFII10"].rolling(720, min_periods=720).std()
-    )
-    for horizon in (1, 5, 20):
-        frame[f"nominal_yield_change_{horizon}"] = frame["DGS10"].diff(horizon)
-        frame[f"real_yield_change_{horizon}"] = frame["DFII10"].diff(horizon)
-        frame[f"policy_rate_change_{horizon}"] = frame["DFF"].diff(horizon)
-        frame[f"cpi_momentum_{horizon}"] = frame["cpi_mom"].diff(horizon)
-        frame[f"yield_curve_breakeven_change_{horizon}"] = (
-            frame["yield_curve_breakeven_10y"].diff(horizon)
-        )
-    derived_columns = [
-        "yield_curve_breakeven_10y",
-        "term_policy_spread",
-        "fed_target_mid",
-        "fed_target_width",
-        "fed_target_gap",
-        "real_policy_rate_ex_post",
-        "real_yield_zscore_720",
-        *[
-            f"{prefix}_{horizon}"
-            for horizon in (1, 5, 20)
-            for prefix in (
-                "nominal_yield_change",
-                "real_yield_change",
-                "policy_rate_change",
-                "cpi_momentum",
-                "yield_curve_breakeven_change",
-            )
-        ],
-    ]
-    source_columns = ["DFF", "DFII10", "DGS10", "DFEDTARU", "DFEDTARL", "CPIAUCSL"]
-    frame["warmup_features"] = frame[derived_columns].isna().apply(
-        lambda row: ";".join(row.index[row].tolist()), axis=1
-    )
-    frame["warmup_feature_count"] = frame["warmup_features"].str.count(";").add(
-        frame["warmup_features"].str.len().gt(0).astype(int)
-    )
-    frame["source_missing_feature_count"] = frame[source_columns].isna().sum(axis=1)
-    frame["row_status"] = np.select(
-        [
-            frame["source_missing_feature_count"].gt(0),
-            frame["warmup_feature_count"].gt(0),
-        ],
-        ["SOURCE_MISSING", "WARMUP"],
-        default="READY",
-    )
-    frame.insert(1, "availability_status", "PIT_CONSERVATIVE")
+    frame = build_fred_macro_features(enrichment, daily["trade_date"])
     frame.to_csv(CLEANED / "macro_specific_features.csv", index=False)
     return frame
 
@@ -257,7 +138,8 @@ def build_modeling_handoff(features: pd.DataFrame) -> dict[str, object]:
         or column.endswith("_availability_status")
         or column.endswith("_age_days")
         or column.endswith("_age_months")
-        or column in {
+        or column
+        in {
             "availability_status",
             "warmup_features",
             "warmup_feature_count",
@@ -265,7 +147,9 @@ def build_modeling_handoff(features: pd.DataFrame) -> dict[str, object]:
             "row_status",
         }
     }
-    feature_columns = [column for column in features.columns if column not in metadata_columns]
+    feature_columns = [
+        column for column in features.columns if column not in metadata_columns
+    ]
     warmup = {
         column: int(features[column].isna().sum())
         for column in feature_columns
@@ -274,7 +158,10 @@ def build_modeling_handoff(features: pd.DataFrame) -> dict[str, object]:
     non_finite = [
         column
         for column in feature_columns
-        if not pd.to_numeric(features[column], errors="coerce").dropna().map(np.isfinite).all()
+        if not pd.to_numeric(features[column], errors="coerce")
+        .dropna()
+        .map(np.isfinite)
+        .all()
     ]
     manifest: dict[str, object] = {
         "schema_version": "1.0.0",
@@ -311,10 +198,69 @@ def build_modeling_handoff(features: pd.DataFrame) -> dict[str, object]:
             "FOMC_event",
             "CPI_release_event",
             "expectation_based_features",
+            "days_since_fomc (no validated event calendar)",
+            "cpi_release_flag_1 (no release timestamp source)",
+            "post_fomc_drift_5 (event calendar and target-derived response; excluded from predictors)",
+            "cpi_high_regime/inflation_regime/tightening_high_inflation/policy_inaction_high_inflation (training-fold thresholds required)",
+        ],
+        "candidate_feature_source_commit": "61901516c532e79175a17b4f0c5c2990ef4d9ccc",
+        "implemented_pr_candidates": [
+            "fed_rate_acceleration_1",
+            "fed_rate_percentile_60",
+            "days_since_rate_change",
+            "policy_reversal_flag",
+            "real_yield_zscore_20",
+            "real_yield_rolling_std_5",
+            "real_yield_shock_1",
+            "us10y_change_1",
+            "us10y_zscore_20",
+            "us10y_rolling_std_5",
+            "fed_rate_acceleration_5",
+            "us10y_change_5",
+            "us10y_return_5",
+            "real_yield_zscore_60",
+            "us10y_rolling_std_20",
+            "yield_policy_ratio",
+            "term_policy_spread_change_5",
+            "policy_curve_inversion",
+            "breakeven_10y_change_5",
+            "cpi_mom",
+            "cpi_yoy_change",
+            "real_yield_x_cpi",
+            "fed_policy_regime",
+            "real_policy_rate",
+            "real_policy_rate_change_20",
+            "us10y_level",
+            "us10y_change_20",
+            "real_yield_duration_20",
+            "real_yield_drawdown",
+            "real_yield_regime",
+            "breakeven_10y",
+            "breakeven_10y_change_20",
+            "cpi_yoy",
+            "cpi_mom_annualized",
+            "cpi_3m_annualized",
+            "cpi_6m_annualized",
+            "cpi_trend_slope_6",
+            "cpi_acceleration",
+            "cpi_mom_acceleration",
+            "cpi_direction",
+            "fed_cpi_gap",
+            "fed_minus_cpi_change",
+            "real_policy_rate_zscore",
+            "real_policy_rate_regime",
+            "fed_vs_bond_divergence",
+            "nominal_real_yield_decomposition",
+            "real_share_of_yield_move",
+            "macro_regime_state",
+            "cpi_observation_age_bucket",
+            "yield_shock_x_gold_volatility_{horizon}",
         ],
     }
     path = CLEANED / "macro_modeling_handoff.json"
-    path.write_text(json.dumps(manifest, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")
+    path.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=True) + "\n", encoding="utf-8"
+    )
     return manifest
 
 
@@ -322,36 +268,49 @@ def build_conservative_model_ready(features: pd.DataFrame) -> pd.DataFrame:
     """Export only complete rows; retain the conservative PIT classification."""
     ready = features.loc[features["row_status"].eq("READY")].copy()
     if ready.empty:
-        raise ValueError("no complete rows are available for the conservative model-ready export")
+        raise ValueError(
+            "no complete rows are available for the conservative model-ready export"
+        )
     feature_columns = [
         column
         for column in features.columns
-        if column not in {"row_status", "warmup_features", "warmup_feature_count",
-                          "source_missing_feature_count"}
+        if column
+        not in {
+            "row_status",
+            "warmup_features",
+            "warmup_feature_count",
+            "source_missing_feature_count",
+        }
     ]
     output = ready[feature_columns].reset_index(drop=True)
     if output.isna().any().any():
         missing = output.columns[output.isna().any()].tolist()
-        raise ValueError(f"model-ready export contains unexpected missing values: {missing}")
+        raise ValueError(
+            f"model-ready export contains unexpected missing values: {missing}"
+        )
     path = CLEANED / "macro_model_ready_conservative.csv"
     output.to_csv(path, index=False)
-    feature_columns = [
-        column for column in features.columns
-        if column in {
-            "DFF", "DFII10", "DGS10", "DFEDTARU", "DFEDTARL", "CPIAUCSL",
-            "cpi_yoy", "cpi_mom", "yield_curve_breakeven_10y",
-            "term_policy_spread", "fed_target_mid", "fed_target_width",
-            "fed_target_gap", "real_policy_rate_ex_post", "real_yield_zscore_720",
-            *[
-                f"{prefix}_{horizon}"
-                for horizon in (1, 5, 20)
-                for prefix in (
-                    "nominal_yield_change", "real_yield_change",
-                    "policy_rate_change", "cpi_momentum",
-                    "yield_curve_breakeven_change",
-                )
-            ],
+    metadata_columns = {
+        column
+        for column in features.columns
+        if column == "trade_date"
+        or column.endswith(
+            ("_source_obs_date", "_availability_status", "_age_days", "_age_months")
+        )
+        or column
+        in {
+            "availability_status",
+            "warmup_features",
+            "warmup_feature_count",
+            "source_missing_feature_count",
+            "row_status",
         }
+    }
+    feature_columns = [
+        column
+        for column in features.columns
+        if column not in metadata_columns
+        and pd.api.types.is_numeric_dtype(features[column])
     ]
     train_matrix = output[["trade_date", *feature_columns]]
     train_matrix.to_csv(CLEANED / "macro_model_ready_train.csv", index=False)
@@ -375,7 +334,9 @@ def run() -> tuple[pd.DataFrame, pd.DataFrame]:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--no-ingest", action="store_true", help="Use existing raw files only")
+    parser.add_argument(
+        "--no-ingest", action="store_true", help="Use existing raw files only"
+    )
     args = parser.parse_args()
     if not args.no_ingest:
         ingest_missing_sources()
@@ -389,7 +350,13 @@ if __name__ == "__main__":
     (CLEANED / "macro_modeling_handoff.json").write_text(
         json.dumps(handoff, indent=2, ensure_ascii=True) + "\n", encoding="utf-8"
     )
-    print(f"cleaned_macro_enrichment.csv: {len(pd.read_csv(CLEANED / 'cleaned_macro_enrichment.csv')):,} rows")
-    print(f"macro_specific_features.csv: {len(output):,} rows, {len(output.columns):,} columns")
+    print(
+        f"cleaned_macro_enrichment.csv: {len(pd.read_csv(CLEANED / 'cleaned_macro_enrichment.csv')):,} rows"
+    )
+    print(
+        f"macro_specific_features.csv: {len(output):,} rows, {len(output.columns):,} columns"
+    )
     print(f"macro_model_ready_conservative.csv: {len(ready):,} rows")
-    print(f"modeling_status: {handoff['modeling_status']}; pit_verified_status: {handoff['pit_verified_status']}")
+    print(
+        f"modeling_status: {handoff['modeling_status']}; pit_verified_status: {handoff['pit_verified_status']}"
+    )

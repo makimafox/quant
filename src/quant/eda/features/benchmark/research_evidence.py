@@ -37,8 +37,11 @@ def verify_pit_record(record: Mapping[str, Any]) -> dict[str, Any]:
     A revision marker must be explicitly false for a historical value to pass.
     """
     clocks = (
-        "observation_time", "source_publication_time", "source_available_at",
-        "warehouse_ingested_at", "prediction_cutoff",
+        "observation_time",
+        "source_publication_time",
+        "source_available_at",
+        "warehouse_ingested_at",
+        "prediction_cutoff",
     )
     missing = [name for name in clocks if record.get(name) in (None, "")]
     if missing:
@@ -50,21 +53,53 @@ def verify_pit_record(record: Mapping[str, Any]) -> dict[str, Any]:
     try:
         parsed = {name: _parse_timestamp(record[name], name) for name in clocks}
     except ValueError as exc:
-        return {"status": EvidenceStatus.CONTRADICTED, "missing_clocks": [], "reason": str(exc)}
+        return {
+            "status": EvidenceStatus.CONTRADICTED,
+            "missing_clocks": [],
+            "reason": str(exc),
+        }
     if not record.get("snapshot_id"):
-        return {"status": EvidenceStatus.UNVERIFIED, "missing_clocks": [], "reason": "A single identified source snapshot is required."}
+        return {
+            "status": EvidenceStatus.UNVERIFIED,
+            "missing_clocks": [],
+            "reason": "A single identified source snapshot is required.",
+        }
     if record.get("revised") is True:
-        return {"status": EvidenceStatus.CONTRADICTED, "missing_clocks": [], "reason": "The observation was revised after the recorded value."}
+        return {
+            "status": EvidenceStatus.CONTRADICTED,
+            "missing_clocks": [],
+            "reason": "The observation was revised after the recorded value.",
+        }
     if record.get("revised") is not False:
-        return {"status": EvidenceStatus.UNVERIFIED, "missing_clocks": [], "reason": "Revision/vintage status is not verified as unchanged."}
+        return {
+            "status": EvidenceStatus.UNVERIFIED,
+            "missing_clocks": [],
+            "reason": "Revision/vintage status is not verified as unchanged.",
+        }
     if parsed["source_available_at"] < parsed["source_publication_time"]:
-        return {"status": EvidenceStatus.CONTRADICTED, "missing_clocks": [], "reason": "Availability precedes source publication."}
+        return {
+            "status": EvidenceStatus.CONTRADICTED,
+            "missing_clocks": [],
+            "reason": "Availability precedes source publication.",
+        }
     if parsed["warehouse_ingested_at"] < parsed["source_available_at"]:
-        return {"status": EvidenceStatus.CONTRADICTED, "missing_clocks": [], "reason": "Warehouse ingestion precedes source availability."}
+        return {
+            "status": EvidenceStatus.CONTRADICTED,
+            "missing_clocks": [],
+            "reason": "Warehouse ingestion precedes source availability.",
+        }
     if parsed["warehouse_ingested_at"] > parsed["prediction_cutoff"]:
-        return {"status": EvidenceStatus.CONTRADICTED, "missing_clocks": [], "reason": "Observation was ingested after prediction cutoff."}
+        return {
+            "status": EvidenceStatus.CONTRADICTED,
+            "missing_clocks": [],
+            "reason": "Observation was ingested after prediction cutoff.",
+        }
     if parsed["source_available_at"] > parsed["prediction_cutoff"]:
-        return {"status": EvidenceStatus.CONTRADICTED, "missing_clocks": [], "reason": "Feature was unavailable at prediction cutoff."}
+        return {
+            "status": EvidenceStatus.CONTRADICTED,
+            "missing_clocks": [],
+            "reason": "Feature was unavailable at prediction cutoff.",
+        }
     return {"status": EvidenceStatus.VERIFIED, "missing_clocks": [], "reason": None}
 
 
@@ -78,14 +113,22 @@ def evaluate_prospective_readiness(
     The result never claims that evaluation occurred.
     """
     required = (
-        "written_predictive_authorization_ref", "protocol_preregistered_at",
-        "feature_definitions_frozen_at", "target_definition_frozen_at",
-        "evaluation_interval_sealed_at", "holdout_access_log_ref",
-        "model_configuration_frozen_at", "source_provenance_contract_ref",
-        "authorization_status", "authorization_evidence_sha256",
-        "reviewed_authorization_evidence_sha256", "protocol_ref",
-        "protocol_sha256", "frozen_protocol_sha256",
-        "source_provenance_contract_sha256", "holdout_access_log_sha256",
+        "written_predictive_authorization_ref",
+        "protocol_preregistered_at",
+        "feature_definitions_frozen_at",
+        "target_definition_frozen_at",
+        "evaluation_interval_sealed_at",
+        "holdout_access_log_ref",
+        "model_configuration_frozen_at",
+        "source_provenance_contract_ref",
+        "authorization_status",
+        "authorization_evidence_sha256",
+        "reviewed_authorization_evidence_sha256",
+        "protocol_ref",
+        "protocol_sha256",
+        "frozen_protocol_sha256",
+        "source_provenance_contract_sha256",
+        "holdout_access_log_sha256",
     )
     missing = [key for key in required if not evidence.get(key)]
     for key in required:
@@ -121,13 +164,17 @@ def evaluate_prospective_readiness(
             missing.append(f"{hash_key}:mismatch")
     if evidence.get("authorization_status") != "VERIFIED":
         missing.append("authorization_status:not_verified")
-    if evidence.get("authorization_evidence_sha256") != evidence.get("reviewed_authorization_evidence_sha256"):
+    if evidence.get("authorization_evidence_sha256") != evidence.get(
+        "reviewed_authorization_evidence_sha256"
+    ):
         missing.append("authorization_review_hash:mismatch")
     if evidence.get("protocol_sha256") != evidence.get("frozen_protocol_sha256"):
         missing.append("frozen_protocol_hash:mismatch")
     time_order = (
-        "protocol_preregistered_at", "feature_definitions_frozen_at",
-        "target_definition_frozen_at", "model_configuration_frozen_at",
+        "protocol_preregistered_at",
+        "feature_definitions_frozen_at",
+        "target_definition_frozen_at",
+        "model_configuration_frozen_at",
         "evaluation_interval_sealed_at",
     )
     parsed_times = []
@@ -145,12 +192,20 @@ def evaluate_prospective_readiness(
             missing.append("prospective_observation_started_at")
         else:
             try:
-                if parsed_times and _parse_timestamp(observation_time, "prospective_observation_started_at") <= max(parsed_times):
+                if parsed_times and _parse_timestamp(
+                    observation_time, "prospective_observation_started_at"
+                ) <= max(parsed_times):
                     missing.append("prospective_observation_started_at:before_freeze")
             except ValueError:
                 missing.append("prospective_observation_started_at:invalid")
     missing = sorted(set(missing))
-    status = "BLOCKED" if missing else "READY_FOR_FUTURE_COLLECTION" if observations == 0 else "COLLECTION_IN_PROGRESS"
+    status = (
+        "BLOCKED"
+        if missing
+        else "READY_FOR_FUTURE_COLLECTION"
+        if observations == 0
+        else "COLLECTION_IN_PROGRESS"
+    )
     return {
         "status": status,
         "missing_requirements": sorted(set(missing)),
@@ -163,7 +218,11 @@ def evaluate_prospective_readiness(
 def require_single_snapshot(records: Sequence[Mapping[str, Any]]) -> str:
     """Return the common snapshot ID or reject mixed/missing snapshot inputs."""
     snapshot_ids = {record.get("snapshot_id") for record in records}
-    if not records or None in snapshot_ids or "" in snapshot_ids or len(snapshot_ids) != 1:
+    if (
+        not records
+        or None in snapshot_ids
+        or "" in snapshot_ids
+        or len(snapshot_ids) != 1
+    ):
         raise ValueError("evidence records must use one non-empty source snapshot")
     return str(next(iter(snapshot_ids)))
-

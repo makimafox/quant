@@ -66,19 +66,32 @@ def create_purged_walk_forward_splits(
     if n != len(label_ends):
         raise ValueError("decision_times and label_end_times must have equal lengths")
     if n < 2 or not decisions.is_monotonic_increasing or decisions.has_duplicates:
-        raise ValueError("decision_times must be strictly increasing with at least two rows")
+        raise ValueError(
+            "decision_times must be strictly increasing with at least two rows"
+        )
     if (label_ends < decisions).any():
         raise ValueError("each label_end_time must be at or after its decision_time")
     if isinstance(n_splits, bool) or not isinstance(n_splits, int) or n_splits < 1:
         raise ValueError("n_splits must be a positive integer")
-    if isinstance(min_train_size, bool) or not isinstance(min_train_size, int) or min_train_size < 1 or min_train_size >= n:
+    if (
+        isinstance(min_train_size, bool)
+        or not isinstance(min_train_size, int)
+        or min_train_size < 1
+        or min_train_size >= n
+    ):
         raise ValueError("min_train_size must be between 1 and len(data) - 1")
-    if isinstance(embargo_observations, bool) or not isinstance(embargo_observations, int) or embargo_observations < 0:
+    if (
+        isinstance(embargo_observations, bool)
+        or not isinstance(embargo_observations, int)
+        or embargo_observations < 0
+    ):
         raise ValueError("embargo_observations must be a non-negative integer")
 
     remaining = n - min_train_size
     if n_splits > remaining:
-        raise ValueError("n_splits cannot exceed observations available after min_train_size")
+        raise ValueError(
+            "n_splits cannot exceed observations available after min_train_size"
+        )
     blocks = np.array_split(np.arange(min_train_size, n), n_splits)
     folds: list[PurgedFold] = []
     for fold_number, block in enumerate(blocks, start=1):
@@ -92,16 +105,20 @@ def create_purged_walk_forward_splits(
         purged_set = set(purged)
         train = tuple(idx for idx in eligible if idx not in purged_set)
         if not train:
-            raise ValueError(f"fold {fold_number} has no training observations after purge/embargo")
-        folds.append(PurgedFold(
-            fold=fold_number,
-            train_indices=train,
-            validation_indices=tuple(int(idx) for idx in block),
-            purged_indices=tuple(purged),
-            embargoed_indices=tuple(embargoed),
-            validation_start=validation_start.isoformat(),
-            validation_end=decisions[int(block[-1])].isoformat(),
-        ))
+            raise ValueError(
+                f"fold {fold_number} has no training observations after purge/embargo"
+            )
+        folds.append(
+            PurgedFold(
+                fold=fold_number,
+                train_indices=train,
+                validation_indices=tuple(int(idx) for idx in block),
+                purged_indices=tuple(purged),
+                embargoed_indices=tuple(embargoed),
+                validation_start=validation_start.isoformat(),
+                validation_end=decisions[int(block[-1])].isoformat(),
+            )
+        )
     return tuple(folds)
 
 

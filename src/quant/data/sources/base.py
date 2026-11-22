@@ -9,6 +9,7 @@ import pandas as pd
 @dataclass
 class RawDataResult:
     """Holds metadata and raw data fetched from a source."""
+
     source_name: str
     symbol: str
     data: pd.DataFrame

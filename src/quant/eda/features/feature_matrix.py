@@ -21,9 +21,15 @@ from quant.eda.features.contracts import (
     verify_data_use_authorization,
 )
 from quant.eda.features.cot_dynamics import build_cot_dynamics_features
-from quant.eda.features.dataset_catalog import CATALOG_VERSION, build_multi_dataset_feature_registry
+from quant.eda.features.dataset_catalog import (
+    CATALOG_VERSION,
+    build_multi_dataset_feature_registry,
+)
 from quant.eda.features.macro_dynamics import build_macro_dynamics_features
-from quant.eda.features.macro_cot_features import build_cot_features, build_macro_features
+from quant.eda.features.macro_cot_features import (
+    build_cot_features,
+    build_macro_features,
+)
 from quant.eda.features.market_dynamics import build_market_dynamics_features
 from quant.eda.features.price_structure import build_price_structure_features
 from quant.eda.features.supplemental_features import (
@@ -63,8 +69,12 @@ def _market_transform(frame: pd.DataFrame) -> pd.DataFrame:
     valid &= frame["ohlc_valid"].astype(bool)
     width = (high - low).where(valid & (high > low))
     close_location = (2 * close - high - low).div(width)
-    features = (price.join(volatility).join(market_dynamics).join(volatility_dynamics)
-                .join(build_market_supplemental_features(frame)))
+    features = (
+        price.join(volatility)
+        .join(market_dynamics)
+        .join(volatility_dynamics)
+        .join(build_market_supplemental_features(frame))
+    )
     features["close_location_value"] = close_location.replace([np.inf, -np.inf], np.nan)
     return features
 
@@ -73,17 +83,22 @@ def _macro_transform(frame: pd.DataFrame) -> pd.DataFrame:
     native = build_macro_features(frame)
     dynamics = build_macro_dynamics_features(frame, window=20)
     value_columns = [column for column in dynamics if column.startswith("macro_")]
-    return native.join(dynamics[value_columns]).join(build_macro_supplemental_features(frame))
+    return native.join(dynamics[value_columns]).join(
+        build_macro_supplemental_features(frame)
+    )
 
 
 def _cot_transform(frame: pd.DataFrame) -> pd.DataFrame:
     native = build_cot_features(frame)
     dynamics = build_cot_dynamics_features(frame)
-    return (native.join(dynamics[["cot_noncommercial_spread_share"]])
-            .join(build_cot_supplemental_features(frame)))
+    return native.join(dynamics[["cot_noncommercial_spread_share"]]).join(
+        build_cot_supplemental_features(frame)
+    )
 
 
-def _dataset_definitions(registry: dict[str, FeatureDefinition], dataset_id: str) -> list[FeatureDefinition]:
+def _dataset_definitions(
+    registry: dict[str, FeatureDefinition], dataset_id: str
+) -> list[FeatureDefinition]:
     return [item for item in registry.values() if item.dataset_id == dataset_id]
 
 
@@ -96,18 +111,24 @@ def build_hypothesis_registry(
     implemented = []
     for feature_id in sorted(registry):
         item = registry[feature_id]
-        reused = item.hypothesis_id.startswith("REUSE-") or item.hypothesis_id.startswith("H46-")
-        implemented.append({
-            "hypothesis_id": item.hypothesis_id,
-            "feature_id": feature_id,
-            "status": "REUSED_DESCRIPTIVE_IMPLEMENTATION" if reused else "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED",
-            "dataset_id": item.dataset_id,
-            "availability_status": item.availability_status,
-            "prediction_target": None,
-            "predictive_eligible": False,
-            "formula": item.formula,
-            "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
-        })
+        reused = item.hypothesis_id.startswith(
+            "REUSE-"
+        ) or item.hypothesis_id.startswith("H46-")
+        implemented.append(
+            {
+                "hypothesis_id": item.hypothesis_id,
+                "feature_id": feature_id,
+                "status": "REUSED_DESCRIPTIVE_IMPLEMENTATION"
+                if reused
+                else "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED",
+                "dataset_id": item.dataset_id,
+                "availability_status": item.availability_status,
+                "prediction_target": None,
+                "predictive_eligible": False,
+                "formula": item.formula,
+                "reason": "No historical source availability evidence or eligible predictive evaluation; implementation is for reusable descriptive research only.",
+            }
+        )
     return {
         "schema_version": 1,
         "source_snapshot_id": source_snapshot_id,
@@ -155,76 +176,128 @@ def build_warehouse_feature_matrices(
     cross-source as-of joins, so this builder never joins them.
     """
     if price_lookback != 20 or volatility_window != 20:
-        raise ValueError("the registered multi-dataset feature catalog is frozen at 20-row windows")
+        raise ValueError(
+            "the registered multi-dataset feature catalog is frozen at 20-row windows"
+        )
     db_engine = engine or get_engine()
     registry = build_multi_dataset_feature_registry(price_lookback, volatility_window)
     repository_root = Path(__file__).resolve().parents[4]
-    authorization_path = repository_root / "research/features/data_use_authorization.json"
+    authorization_path = (
+        repository_root / "research/features/data_use_authorization.json"
+    )
     if not authorization_path.is_file():
-        raise ValueError("dataset-specific data-use authorization is required before warehouse access")
+        raise ValueError(
+            "dataset-specific data-use authorization is required before warehouse access"
+        )
     authorization_sha256 = _sha(authorization_path.read_bytes())
-    definitions = {dataset_id: _dataset_definitions(registry, dataset_id) for dataset_id in (
-        "public.market_prices", "public.macro_indicators", "public.cot_positioning"
-    )}
+    definitions = {
+        dataset_id: _dataset_definitions(registry, dataset_id)
+        for dataset_id in (
+            "public.market_prices",
+            "public.macro_indicators",
+            "public.cot_positioning",
+        )
+    }
     authorization_records = {
         dataset_id: verify_data_use_authorization(
-            path=str(authorization_path), sha256=authorization_sha256,
-            dataset_id=dataset_id, purpose="feature_engineering",
+            path=str(authorization_path),
+            sha256=authorization_sha256,
+            dataset_id=dataset_id,
+            purpose="feature_engineering",
         )
         for dataset_id in definitions
     }
 
     with db_engine.connect() as connection:
         connection.exec_driver_sql("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY")
-        snapshot = connection.execute(text(
-            "SELECT current_database() AS database, current_user AS database_role, "
-            "current_setting('transaction_read_only') AS transaction_read_only, "
-            "txid_current_snapshot()::text AS snapshot_id, transaction_timestamp() AS snapshot_started_at"
-        )).mappings().one()
+        snapshot = (
+            connection.execute(
+                text(
+                    "SELECT current_database() AS database, current_user AS database_role, "
+                    "current_setting('transaction_read_only') AS transaction_read_only, "
+                    "txid_current_snapshot()::text AS snapshot_id, transaction_timestamp() AS snapshot_started_at"
+                )
+            )
+            .mappings()
+            .one()
+        )
         if snapshot["transaction_read_only"] != "on":
             raise RuntimeError("source transaction is not read-only")
 
-        market = pd.read_sql(text(
-            "SELECT symbol, trade_date, open, high, low, close, price_status, ohlc_valid, "
-            "source, provider_symbol, source_exchange, source_interval, source_timestamp_th, "
-            "provider_timestamp_raw, ingested_at FROM public.market_prices "
-            "ORDER BY symbol, trade_date"
-        ), connection)
-        macro = pd.read_sql(text(
-            "SELECT series_id, obs_date, source_obs_date, value, value_status, source, ingested_at "
-            "FROM public.macro_indicators ORDER BY series_id, obs_date"
-        ), connection)
-        cot = pd.read_sql(text(
-            "SELECT commodity, report_date, market_name, net_speculative_position, open_interest, "
-            "noncomm_long, noncomm_short, noncomm_spread, source, ingested_at "
-            "FROM public.cot_positioning ORDER BY commodity, report_date"
-        ), connection)
+        market = pd.read_sql(
+            text(
+                "SELECT symbol, trade_date, open, high, low, close, price_status, ohlc_valid, "
+                "source, provider_symbol, source_exchange, source_interval, source_timestamp_th, "
+                "provider_timestamp_raw, ingested_at FROM public.market_prices "
+                "ORDER BY symbol, trade_date"
+            ),
+            connection,
+        )
+        macro = pd.read_sql(
+            text(
+                "SELECT series_id, obs_date, source_obs_date, value, value_status, source, ingested_at "
+                "FROM public.macro_indicators ORDER BY series_id, obs_date"
+            ),
+            connection,
+        )
+        cot = pd.read_sql(
+            text(
+                "SELECT commodity, report_date, market_name, net_speculative_position, open_interest, "
+                "noncomm_long, noncomm_short, noncomm_spread, source, ingested_at "
+                "FROM public.cot_positioning ORDER BY commodity, report_date"
+            ),
+            connection,
+        )
         commit_snapshot_transaction(connection)
 
     snapshot_id = str(snapshot["snapshot_id"])
-    common = {"source_snapshot_id": snapshot_id, "availability_status": HISTORICAL_DESCRIPTIVE_ONLY}
+    common = {
+        "source_snapshot_id": snapshot_id,
+        "availability_status": HISTORICAL_DESCRIPTIVE_ONLY,
+    }
     market_matrix, market_manifest = build_feature_matrix(
-        market, definitions["public.market_prices"], _market_transform,
-        dataset_id="public.market_prices", timestamp_column="trade_date", instrument_column="symbol",
-        lineage_columns=("source", "provider_symbol", "source_exchange", "source_interval",
-                         "source_timestamp_th", "provider_timestamp_raw", "ingested_at"),
+        market,
+        definitions["public.market_prices"],
+        _market_transform,
+        dataset_id="public.market_prices",
+        timestamp_column="trade_date",
+        instrument_column="symbol",
+        lineage_columns=(
+            "source",
+            "provider_symbol",
+            "source_exchange",
+            "source_interval",
+            "source_timestamp_th",
+            "provider_timestamp_raw",
+            "ingested_at",
+        ),
         data_use_authorization_path=str(authorization_path),
         data_use_authorization_sha256=authorization_sha256,
         **common,
     )
     macro_matrix, macro_manifest = build_feature_matrix(
-        macro, definitions["public.macro_indicators"], _macro_transform,
-        dataset_id="public.macro_indicators", timestamp_column="obs_date", instrument_column="series_id",
+        macro,
+        definitions["public.macro_indicators"],
+        _macro_transform,
+        dataset_id="public.macro_indicators",
+        timestamp_column="obs_date",
+        instrument_column="series_id",
         lineage_columns=("source", "source_obs_date", "ingested_at"),
         data_use_authorization_path=str(authorization_path),
-        data_use_authorization_sha256=authorization_sha256, **common,
+        data_use_authorization_sha256=authorization_sha256,
+        **common,
     )
     cot_matrix, cot_manifest = build_feature_matrix(
-        cot, definitions["public.cot_positioning"], _cot_transform,
-        dataset_id="public.cot_positioning", timestamp_column="report_date", instrument_column="commodity",
+        cot,
+        definitions["public.cot_positioning"],
+        _cot_transform,
+        dataset_id="public.cot_positioning",
+        timestamp_column="report_date",
+        instrument_column="commodity",
         lineage_columns=("source", "market_name", "ingested_at"),
         data_use_authorization_path=str(authorization_path),
-        data_use_authorization_sha256=authorization_sha256, **common,
+        data_use_authorization_sha256=authorization_sha256,
+        **common,
     )
 
     matrices = {
@@ -243,7 +316,9 @@ def build_warehouse_feature_matrices(
         "database": str(snapshot["database"]),
         "database_role": str(snapshot["database_role"]),
         "database_snapshot_id": snapshot_id,
-        "snapshot_started_at": pd.Timestamp(snapshot["snapshot_started_at"]).isoformat(),
+        "snapshot_started_at": pd.Timestamp(
+            snapshot["snapshot_started_at"]
+        ).isoformat(),
         "transaction_read_only": True,
         "authorization_evidence": "Owner attestation recorded in EDA_MISSION.md:117; source/vendor terms are not independently verified.",
         "data_use_authorization": {
@@ -267,11 +342,15 @@ def write_warehouse_feature_matrices(output_dir: str | Path) -> dict[str, Any]:
     repository_root = Path(__file__).resolve().parents[4]
     inventory_path = repository_root / "research/features/dataset_inventory.json"
     if not inventory_path.is_file():
-        raise ValueError("read-only dataset inventory is required before feature matrix generation")
+        raise ValueError(
+            "read-only dataset inventory is required before feature matrix generation"
+        )
     inventory = json.loads(inventory_path.read_text(encoding="utf-8"))
     inventory_snapshot = inventory.get("snapshot", {})
     if inventory_snapshot.get("db") != manifest["database"]:
-        raise ValueError("dataset inventory database differs from feature matrix source database")
+        raise ValueError(
+            "dataset inventory database differs from feature matrix source database"
+        )
     # Inventory is schema/count evidence captured in its own read-only
     # transaction. PostgreSQL transaction IDs naturally advance between that
     # inventory and this matrix build, so compare the source populations and
@@ -312,17 +391,23 @@ def write_warehouse_feature_matrices(output_dir: str | Path) -> dict[str, Any]:
         "src/quant/eda/features/supplemental_features.py",
     )
     manifest["implementation_hashes"] = {
-        code_path: _sha((repository_root / code_path).read_bytes()) for code_path in code_paths
+        code_path: _sha((repository_root / code_path).read_bytes())
+        for code_path in code_paths
     }
     catalog_path = output / "feature_registry.json"
-    catalog_path.write_text(json.dumps(catalog, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    catalog_path.write_text(
+        json.dumps(catalog, sort_keys=True, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
     manifest["feature_registry_path"] = catalog_path.name
     manifest["feature_registry_sha256"] = _sha(catalog_path.read_bytes())
     global_registry_path = repository_root / "research/features/registry.json"
     if not global_registry_path.is_file():
         raise ValueError("canonical research/features/registry.json is required")
     global_registry = json.loads(global_registry_path.read_text(encoding="utf-8"))
-    prior_records = {item["feature_id"]: item for item in global_registry.get("features", [])}
+    prior_records = {
+        item["feature_id"]: item for item in global_registry.get("features", [])
+    }
     matrix_root = output.resolve().relative_to(repository_root).as_posix()
     for feature_id, definition in registry.items():
         record = definition.to_record()
@@ -340,21 +425,29 @@ def write_warehouse_feature_matrices(output_dir: str | Path) -> dict[str, Any]:
             "matrix": f"{matrix_root}/{matrix_name}",
             "lineage_contract": "Per-row dependency-window hash, source-group fingerprint, database snapshot ID, source identity, and computation hash.",
             "predictive_eligible": False,
-            "status": "REUSED_DESCRIPTIVE_IMPLEMENTATION" if reused else "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED",
+            "status": "REUSED_DESCRIPTIVE_IMPLEMENTATION"
+            if reused
+            else "DESCRIPTIVE_ENGINEERING_COMPLETE; NOVELTY_NOT_ESTABLISHED",
         }
     global_registry["features"] = [prior_records[key] for key in sorted(prior_records)]
     global_registry_path.write_text(
-        json.dumps(global_registry, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+        json.dumps(global_registry, sort_keys=True, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
     )
     manifest["global_feature_registry"] = {
         "path": "research/features/registry.json",
         "sha256": _sha(global_registry_path.read_bytes()),
     }
-    authorization_path = repository_root / "research/features/data_use_authorization.json"
+    authorization_path = (
+        repository_root / "research/features/data_use_authorization.json"
+    )
     manifest["data_use_authorization"]["sha256"] = _sha(authorization_path.read_bytes())
     hypotheses_path = repository_root / "research/features/hypotheses.json"
     hypotheses = build_hypothesis_registry(registry, manifest["database_snapshot_id"])
-    hypotheses_path.write_text(json.dumps(hypotheses, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    hypotheses_path.write_text(
+        json.dumps(hypotheses, sort_keys=True, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
+    )
     manifest["hypothesis_registry"] = {
         "path": "research/features/hypotheses.json",
         "sha256": _sha(hypotheses_path.read_bytes()),
@@ -368,31 +461,51 @@ def write_warehouse_feature_matrices(output_dir: str | Path) -> dict[str, Any]:
     manifest["matrix_files"] = {}
     for name, frame in matrices.items():
         path = output / f"{name}.csv"
-        frame.to_csv(path, index=False, na_rep="", float_format="%.17g", lineterminator="\n")
+        frame.to_csv(
+            path, index=False, na_rep="", float_format="%.17g", lineterminator="\n"
+        )
         manifest["matrix_files"][name] = {
             "path": path.name,
             "sha256": _sha(path.read_bytes()),
             "rows": len(frame),
             "columns": list(frame.columns),
-            "missing_values": {column: int(frame[column].isna().sum()) for column in frame.columns},
+            "missing_values": {
+                column: int(frame[column].isna().sum()) for column in frame.columns
+            },
         }
     manifest_path = output / "manifest.json"
-    manifest_path.write_text(json.dumps(_to_jsonable(manifest), sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    manifest_path.write_text(
+        json.dumps(_to_jsonable(manifest), sort_keys=True, indent=2, allow_nan=False)
+        + "\n",
+        encoding="utf-8",
+    )
     return manifest
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build read-only multi-dataset historical descriptive feature matrices")
+    parser = argparse.ArgumentParser(
+        description="Build read-only multi-dataset historical descriptive feature matrices"
+    )
     parser.add_argument("--output-dir", default="research/features/matrices")
     args = parser.parse_args()
     manifest = write_warehouse_feature_matrices(args.output_dir)
-    print(json.dumps({
-        "database_snapshot_id": manifest["database_snapshot_id"],
-        "matrices": {name: {"rows": data["row_count"], "features": data["feature_columns"]}
-                     for name, data in manifest["matrices"].items()},
-        "alignment_status": manifest["alignment_status"],
-        "predictive_status": manifest["predictive_status"],
-    }, sort_keys=True))
+    print(
+        json.dumps(
+            {
+                "database_snapshot_id": manifest["database_snapshot_id"],
+                "matrices": {
+                    name: {
+                        "rows": data["row_count"],
+                        "features": data["feature_columns"],
+                    }
+                    for name, data in manifest["matrices"].items()
+                },
+                "alignment_status": manifest["alignment_status"],
+                "predictive_status": manifest["predictive_status"],
+            },
+            sort_keys=True,
+        )
+    )
 
 
 if __name__ == "__main__":

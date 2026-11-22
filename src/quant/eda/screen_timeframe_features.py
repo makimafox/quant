@@ -1,4 +1,5 @@
 """Screen timeframe candidates by descriptive full-sample Spearman correlation."""
+
 from __future__ import annotations
 
 from pathlib import Path
@@ -25,8 +26,7 @@ def _screenable_columns(frame: pd.DataFrame) -> list[str]:
     return [
         column
         for column in frame.columns
-        if column not in excluded
-        and pd.api.types.is_numeric_dtype(frame[column])
+        if column not in excluded and pd.api.types.is_numeric_dtype(frame[column])
     ]
 
 

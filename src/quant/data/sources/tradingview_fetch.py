@@ -71,11 +71,17 @@ class TradingViewSource(BaseDataSource):
         now_utc = datetime.now(timezone.utc).isoformat()
         tv = self._get_tv()
 
-        tv_interval = Interval.in_daily if interval in ("1d", "daily") else Interval.in_1_hour
-        df = tv.get_hist(symbol=symbol, exchange=exchange, interval=tv_interval, n_bars=n_bars)
+        tv_interval = (
+            Interval.in_daily if interval in ("1d", "daily") else Interval.in_1_hour
+        )
+        df = tv.get_hist(
+            symbol=symbol, exchange=exchange, interval=tv_interval, n_bars=n_bars
+        )
 
         if df is None or df.empty:
-            raise ValueError(f"No data returned for symbol '{exchange}:{symbol}' from TradingView.")
+            raise ValueError(
+                f"No data returned for symbol '{exchange}:{symbol}' from TradingView."
+            )
 
         df = df.reset_index()
 
@@ -93,7 +99,9 @@ class TradingViewSource(BaseDataSource):
             # tvDatafeed reconstructs Unix epochs with datetime.fromtimestamp(),
             # which returns naive values in the process's local timezone.
             # Localize before converting; utc=True would relabel wall time as UTC.
-            provider_times = provider_times.dt.tz_localize(tzlocal(), ambiguous="raise", nonexistent="raise")
+            provider_times = provider_times.dt.tz_localize(
+                tzlocal(), ambiguous="raise", nonexistent="raise"
+            )
         df["timestamp_utc"] = provider_times.dt.tz_convert("UTC")
         df["date"] = df["timestamp_utc"].dt.strftime("%Y-%m-%d")
 
@@ -115,17 +123,36 @@ class TradingViewSource(BaseDataSource):
 
         # Reorder columns matching raw format
         cols = [
-            "timestamp", "open", "high", "low", "close", "adj_close",
-            "volume", "dividends", "stock_splits", "timestamp_utc",
-            "date", "symbol", "source", "ingested_at", "provider_timestamp_raw",
-            "provider_symbol", "source_exchange", "source_interval"
+            "timestamp",
+            "open",
+            "high",
+            "low",
+            "close",
+            "adj_close",
+            "volume",
+            "dividends",
+            "stock_splits",
+            "timestamp_utc",
+            "date",
+            "symbol",
+            "source",
+            "ingested_at",
+            "provider_timestamp_raw",
+            "provider_symbol",
+            "source_exchange",
+            "source_interval",
         ]
         df = df[cols].sort_values("date").reset_index(drop=True)
 
         if symbol in ("XAUUSD", "XAGUSD"):
             volume = pd.to_numeric(df["volume"], errors="coerce")
-            if (df.empty or volume.isna().any() or not np.isfinite(volume).all()
-                    or volume.lt(0).any() or not volume.gt(0).any()):
+            if (
+                df.empty
+                or volume.isna().any()
+                or not np.isfinite(volume).all()
+                or volume.lt(0).any()
+                or not volume.gt(0).any()
+            ):
                 raise ValueError(
                     f"{exchange}:{symbol} returned missing, invalid, or all-zero spot volume; "
                     "raw CSV was not saved"
@@ -147,7 +174,13 @@ class TradingViewSource(BaseDataSource):
 
 
 def _sanitize_symbol(symbol: str) -> str:
-    return symbol.replace("=", "_").replace("^", "").replace("/", "_").replace(".", "_").replace(":", "_")
+    return (
+        symbol.replace("=", "_")
+        .replace("^", "")
+        .replace("/", "_")
+        .replace(".", "_")
+        .replace(":", "_")
+    )
 
 
 def _print_summary(result: RawDataResult, csv_path: str) -> None:
@@ -163,15 +196,30 @@ def _print_summary(result: RawDataResult, csv_path: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Fetch raw historical Spot data from TradingView.")
-    parser.add_argument("--symbol", type=str, default="XAUUSD", help="Ticker symbol (default: XAUUSD)")
-    parser.add_argument("--exchange", type=str, default="OANDA", help="Exchange feed (default: OANDA)")
-    parser.add_argument("--n-bars", type=int, default=5000, help="Number of bars to fetch (default: 5000)")
-    parser.add_argument("--output-dir", type=str, default=None, help="Directory to save raw CSV")
+    parser = argparse.ArgumentParser(
+        description="Fetch raw historical Spot data from TradingView."
+    )
+    parser.add_argument(
+        "--symbol", type=str, default="XAUUSD", help="Ticker symbol (default: XAUUSD)"
+    )
+    parser.add_argument(
+        "--exchange", type=str, default="OANDA", help="Exchange feed (default: OANDA)"
+    )
+    parser.add_argument(
+        "--n-bars",
+        type=int,
+        default=5000,
+        help="Number of bars to fetch (default: 5000)",
+    )
+    parser.add_argument(
+        "--output-dir", type=str, default=None, help="Directory to save raw CSV"
+    )
     args = parser.parse_args()
 
     source = TradingViewSource()
-    result = source.fetch_raw(symbol=args.symbol, exchange=args.exchange, n_bars=args.n_bars)
+    result = source.fetch_raw(
+        symbol=args.symbol, exchange=args.exchange, n_bars=args.n_bars
+    )
 
     if args.output_dir:
         out_dir = Path(args.output_dir)

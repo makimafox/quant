@@ -21,7 +21,11 @@ def _feature_family(feature_id: str, dataset_id: str) -> str:
         return "cot_positioning"
     if "volatility" in feature_id or feature_id.startswith("log_range_"):
         return "volatility"
-    if feature_id in {"candle_body_range_fraction", "close_location_value", "open_to_prior_close_log_change"}:
+    if feature_id in {
+        "candle_body_range_fraction",
+        "close_location_value",
+        "open_to_prior_close_log_change",
+    }:
         return "ohlc_structure"
     return "price_path_dynamics"
 
@@ -51,27 +55,40 @@ def build_feature_quality_registry(
         and test_evidence.get("test_file_sha256") == current_test_hash
     )
     declared_implementations = manifest.get("implementation_hashes", {})
-    verified_implementations = verified_bundle["phase68_bundle_verification"]["implementation_hashes"]
-    implementation_hashes_valid = all(
-        verified_implementations.get(path) == digest
-        for path, digest in declared_implementations.items()
-    ) and len(declared_implementations) > 0
+    verified_implementations = verified_bundle["phase68_bundle_verification"][
+        "implementation_hashes"
+    ]
+    implementation_hashes_valid = (
+        all(
+            verified_implementations.get(path) == digest
+            for path, digest in declared_implementations.items()
+        )
+        and len(declared_implementations) > 0
+    )
 
     all_pairs = list(redundancy.get("pairwise_diagnostics", []))
     for group in redundancy.get("groups", []):
         for pair in group.get("pairs", []):
-            all_pairs.append({**pair, "dataset": group["dataset"], "instrument": group["instrument"],
-                              "source_matrix_hash": group["source_matrix_hash"],
-                              "sample_size": pair.get("paired_finite_n"),
-                              "valid_pair_count": pair.get("paired_finite_n"),
-                              "analysis_method": "pairwise complete finite Pearson r and Spearman rho"})
+            all_pairs.append(
+                {
+                    **pair,
+                    "dataset": group["dataset"],
+                    "instrument": group["instrument"],
+                    "source_matrix_hash": group["source_matrix_hash"],
+                    "sample_size": pair.get("paired_finite_n"),
+                    "valid_pair_count": pair.get("paired_finite_n"),
+                    "analysis_method": "pairwise complete finite Pearson r and Spearman rho",
+                }
+            )
     high_pairs = []
     for pair in all_pairs:
         rho = pair.get("spearman_rho")
         if rho is not None and abs(float(rho)) >= 0.98:
-            pair = {**pair,
-                    "feature_a": pair["feature_a"].split("@", 1)[0],
-                    "feature_b": pair["feature_b"].split("@", 1)[0]}
+            pair = {
+                **pair,
+                "feature_a": pair["feature_a"].split("@", 1)[0],
+                "feature_b": pair["feature_b"].split("@", 1)[0],
+            }
             high_pairs.append(pair)
     pairs_by_feature: dict[str, list[dict[str, Any]]] = {}
     for pair in high_pairs:
@@ -85,17 +102,23 @@ def build_feature_quality_registry(
         stats = group.get("features", {})
         for column, half in stats.get("half_comparison", {}).items():
             feature_id = column.split("@", 1)[0]
-            column_windows = [window["feature_stats"][column] for window in stats.get("windows", [])]
+            column_windows = [
+                window["feature_stats"][column] for window in stats.get("windows", [])
+            ]
             valid_count = sum(window["valid_n"] for window in column_windows)
             missing_count = sum(window["missing_n"] for window in column_windows)
             time_rank = stats.get("quarter_median_time_rank_spearman", {}).get(column)
-            temporal_by_feature.setdefault(feature_id, []).append({
-                "instrument": group["instrument"], "valid_count": valid_count,
-                "source_matrix_hash": group["source_matrix_hash"],
-                "missing_count": missing_count, "half_comparison": half,
-                "quarter_median_time_rank_spearman": time_rank,
-                "limitation": stats.get("limitation"),
-            })
+            temporal_by_feature.setdefault(feature_id, []).append(
+                {
+                    "instrument": group["instrument"],
+                    "valid_count": valid_count,
+                    "source_matrix_hash": group["source_matrix_hash"],
+                    "missing_count": missing_count,
+                    "half_comparison": half,
+                    "quarter_median_time_rank_spearman": time_rank,
+                    "limitation": stats.get("limitation"),
+                }
+            )
 
     features = []
     for definition in sorted(definitions, key=lambda item: item["feature_id"]):
@@ -118,17 +141,24 @@ def build_feature_quality_registry(
         for item in instrument_stability:
             comparison = item.get("half_comparison") or {}
             smd = comparison.get("pooled_standardized_mean_difference")
-            if (feature_id == "macro_change_directional_balance_20" and item.get("instrument") == "CPIAUCSL"
-                    and smd is not None):
-                stability_findings.append({
-                    "instrument": item["instrument"],
-                    "valid_n": item["valid_count"],
-                    "source_matrix_hash": item.get("source_matrix_hash"),
-                    "method": "first-versus-second chronological half pooled standardized mean difference",
-                    "metric_value": smd,
-                    "variance_ratio_second_over_first": comparison.get("variance_ratio_second_over_first"),
-                    "interpretation": "large descriptive distribution shift; not evidence of predictive instability or alpha",
-                })
+            if (
+                feature_id == "macro_change_directional_balance_20"
+                and item.get("instrument") == "CPIAUCSL"
+                and smd is not None
+            ):
+                stability_findings.append(
+                    {
+                        "instrument": item["instrument"],
+                        "valid_n": item["valid_count"],
+                        "source_matrix_hash": item.get("source_matrix_hash"),
+                        "method": "first-versus-second chronological half pooled standardized mean difference",
+                        "metric_value": smd,
+                        "variance_ratio_second_over_first": comparison.get(
+                            "variance_ratio_second_over_first"
+                        ),
+                        "interpretation": "large descriptive distribution shift; not evidence of predictive instability or alpha",
+                    }
+                )
         if len(set(flags)) != len(flags):
             flags = list(dict.fromkeys(flags))
 
@@ -144,17 +174,26 @@ def build_feature_quality_registry(
                     f"{feature_id}@{definition.get('version', '1.0.0')}", {}
                 )
                 if metrics:
-                    robust_feature[group["instrument"]] = {**metrics, "_source_matrix_hash": group["source_matrix_hash"]}
+                    robust_feature[group["instrument"]] = {
+                        **metrics,
+                        "_source_matrix_hash": group["source_matrix_hash"],
+                    }
         findings = []
         for instrument, metrics in sorted(robust_feature.items()):
-            findings.append({
-                "instrument": instrument,
-                "valid_n": metrics.get("finite_n", metrics.get("valid_n")),
-                "missing_count": metrics.get("missing_or_nonfinite_n", metrics.get("missing_n")),
-                "coverage": metrics.get("coverage"),
-                "extreme_sensitivity": metrics.get("extreme_sensitivity", metrics.get("outlier_sensitivity")),
-                "source_matrix_hash": metrics.get("_source_matrix_hash"),
-            })
+            findings.append(
+                {
+                    "instrument": instrument,
+                    "valid_n": metrics.get("finite_n", metrics.get("valid_n")),
+                    "missing_count": metrics.get(
+                        "missing_or_nonfinite_n", metrics.get("missing_n")
+                    ),
+                    "coverage": metrics.get("coverage"),
+                    "extreme_sensitivity": metrics.get(
+                        "extreme_sensitivity", metrics.get("outlier_sensitivity")
+                    ),
+                    "source_matrix_hash": metrics.get("_source_matrix_hash"),
+                }
+            )
 
         if redundancy_evidence:
             disposition = "DEPRIORITIZE_AS_REDUNDANT"
@@ -163,64 +202,96 @@ def build_feature_quality_registry(
         else:
             disposition = "RETAIN"
 
-        features.append({
-            "feature_id": feature_id,
-            "formula": definition["formula"],
-            "feature_family": _feature_family(feature_id, definition["dataset_id"]),
-            "source_dataset": definition["dataset_id"],
-            "applicable_instruments": sorted({item["instrument"] for item in instrument_stability}),
-            "availability_status": definition.get("availability_status"),
-            "engineering_validation_status": engineering_status,
-            "engineering_validation_evidence": {
-                "manifest_implementation_hashes_verified": implementation_hashes_valid,
-                "phase69_focused_tests": {
-                    "status": test_evidence.get("status"), "passed": test_evidence.get("passed"),
-                    "test_file_sha256": test_evidence.get("test_file_sha256"),
-                },
-            },
-            "classifications": flags,
-            "redundancy_findings": [{
-                "feature_id": pair["feature_b"] if pair["feature_a"] == feature_id else pair["feature_a"],
-                "dataset": pair["dataset"], "instrument": pair["instrument"],
-                "source_matrix_hash": pair["source_matrix_hash"],
-                "sample_size": pair["sample_size"], "valid_observation_count": pair["valid_pair_count"],
-                "method": pair["analysis_method"], "pearson_r": pair.get("pearson_r"),
-                "spearman_rho": pair.get("spearman_rho"),
-                "uncertainty_or_limitation": pair.get("uncertainty_or_limitation"),
-                "interpretation": "high empirical descriptive overlap; formulas are not thereby mathematically equivalent",
-            } for pair in redundancy_evidence],
-            "temporal_stability_findings": stability_findings,
-            "temporal_series_evidence": [{
-                "instrument": item["instrument"],
-                "source_matrix_hash": item.get("source_matrix_hash"),
-                "valid_n": item["valid_count"], "missing_count": item["missing_count"],
-                "half_comparison": item.get("half_comparison"),
-                "quarter_median_time_rank_spearman": item.get("quarter_median_time_rank_spearman"),
-                "limitation": item.get("limitation"),
-            } for item in instrument_stability],
-            "temporal_evidence_summary": {
-                "series_count": len(instrument_stability),
-                "insufficient_series_count": sum(
-                    1 for item in instrument_stability
-                    if min((item.get("half_comparison") or {}).get("first_half_valid_n", 0),
-                           (item.get("half_comparison") or {}).get("second_half_valid_n", 0)) < 30
+        features.append(
+            {
+                "feature_id": feature_id,
+                "formula": definition["formula"],
+                "feature_family": _feature_family(feature_id, definition["dataset_id"]),
+                "source_dataset": definition["dataset_id"],
+                "applicable_instruments": sorted(
+                    {item["instrument"] for item in instrument_stability}
                 ),
-            },
-            "robustness_findings": findings,
-            "known_limitations": [
-                definition.get("availability_rule", "Historical source availability is unverified."),
-                "Historical descriptive values do not establish predictive usefulness.",
-                "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone.",
-            ],
-            "recommended_descriptive_library_disposition": disposition,
-            "supporting_evidence_paths": [
-                "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
-                "research/features/quality/redundancy_analysis.json",
-                "research/features/quality/temporal_stability.json",
-                "research/features/quality/robustness_analysis.json",
-                "research/features/quality/verification.json",
-            ],
-        })
+                "availability_status": definition.get("availability_status"),
+                "engineering_validation_status": engineering_status,
+                "engineering_validation_evidence": {
+                    "manifest_implementation_hashes_verified": implementation_hashes_valid,
+                    "phase69_focused_tests": {
+                        "status": test_evidence.get("status"),
+                        "passed": test_evidence.get("passed"),
+                        "test_file_sha256": test_evidence.get("test_file_sha256"),
+                    },
+                },
+                "classifications": flags,
+                "redundancy_findings": [
+                    {
+                        "feature_id": pair["feature_b"]
+                        if pair["feature_a"] == feature_id
+                        else pair["feature_a"],
+                        "dataset": pair["dataset"],
+                        "instrument": pair["instrument"],
+                        "source_matrix_hash": pair["source_matrix_hash"],
+                        "sample_size": pair["sample_size"],
+                        "valid_observation_count": pair["valid_pair_count"],
+                        "method": pair["analysis_method"],
+                        "pearson_r": pair.get("pearson_r"),
+                        "spearman_rho": pair.get("spearman_rho"),
+                        "uncertainty_or_limitation": pair.get(
+                            "uncertainty_or_limitation"
+                        ),
+                        "interpretation": "high empirical descriptive overlap; formulas are not thereby mathematically equivalent",
+                    }
+                    for pair in redundancy_evidence
+                ],
+                "temporal_stability_findings": stability_findings,
+                "temporal_series_evidence": [
+                    {
+                        "instrument": item["instrument"],
+                        "source_matrix_hash": item.get("source_matrix_hash"),
+                        "valid_n": item["valid_count"],
+                        "missing_count": item["missing_count"],
+                        "half_comparison": item.get("half_comparison"),
+                        "quarter_median_time_rank_spearman": item.get(
+                            "quarter_median_time_rank_spearman"
+                        ),
+                        "limitation": item.get("limitation"),
+                    }
+                    for item in instrument_stability
+                ],
+                "temporal_evidence_summary": {
+                    "series_count": len(instrument_stability),
+                    "insufficient_series_count": sum(
+                        1
+                        for item in instrument_stability
+                        if min(
+                            (item.get("half_comparison") or {}).get(
+                                "first_half_valid_n", 0
+                            ),
+                            (item.get("half_comparison") or {}).get(
+                                "second_half_valid_n", 0
+                            ),
+                        )
+                        < 30
+                    ),
+                },
+                "robustness_findings": findings,
+                "known_limitations": [
+                    definition.get(
+                        "availability_rule",
+                        "Historical source availability is unverified.",
+                    ),
+                    "Historical descriptive values do not establish predictive usefulness.",
+                    "Source denominators and original dependency windows cannot be fully reconstructed from the feature matrix alone.",
+                ],
+                "recommended_descriptive_library_disposition": disposition,
+                "supporting_evidence_paths": [
+                    "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
+                    "research/features/quality/redundancy_analysis.json",
+                    "research/features/quality/temporal_stability.json",
+                    "research/features/quality/robustness_analysis.json",
+                    "research/features/quality/verification.json",
+                ],
+            }
+        )
 
     return {
         "schema_version": 1,
@@ -228,10 +299,13 @@ def build_feature_quality_registry(
         "source_snapshot_id": manifest.get("database_snapshot_id"),
         "source_manifest": "research/features/matrices/2026-11-13_snapshot_783/manifest.json",
         "source_matrix_hashes": {
-            name: info["sha256"] for name, info in sorted(manifest["matrix_files"].items())
+            name: info["sha256"]
+            for name, info in sorted(manifest["matrix_files"].items())
         },
         "input_verification": verified_bundle,
-        "registry_generator_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "registry_generator_sha256": hashlib.sha256(
+            Path(__file__).read_bytes()
+        ).hexdigest(),
         "scope": "Descriptive engineering and statistical characterization only; no predictive target or model evaluation.",
         "classification_policy": {
             "ENGINEERING_VALID": "Phase 68 implementation hashes and matrix contracts verified; focused Phase 68 tests passed.",
@@ -244,10 +318,13 @@ def build_feature_quality_registry(
     }
 
 
-def write_feature_quality_registry(matrix_directory: str | Path, quality_directory: str | Path) -> dict[str, Any]:
+def write_feature_quality_registry(
+    matrix_directory: str | Path, quality_directory: str | Path
+) -> dict[str, Any]:
     quality_root = Path(quality_directory)
     result = build_feature_quality_registry(matrix_directory, quality_root)
     (quality_root / "feature_quality_registry.json").write_text(
-        json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+        json.dumps(result, sort_keys=True, indent=2, allow_nan=False) + "\n",
+        encoding="utf-8",
     )
     return result

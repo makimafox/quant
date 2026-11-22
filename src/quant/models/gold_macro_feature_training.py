@@ -1,0 +1,17 @@
+"""Compatibility entry point for Gold macro fold-safe feature training."""
+
+from __future__ import annotations
+
+from quant.models.gold_macro import feature_training as _implementation
+
+
+def __getattr__(name: str):
+    return getattr(_implementation, name)
+
+
+def __dir__() -> list[str]:
+    return sorted(set(globals()) | set(dir(_implementation)))
+
+
+if __name__ == "__main__":
+    _implementation.main()

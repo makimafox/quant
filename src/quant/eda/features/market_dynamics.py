@@ -18,7 +18,16 @@ FEATURE_DEFINITIONS: list[dict[str, Any]] = [
     {
         "feature_id": "candle_body_range_fraction",
         "dataset_id": "public.market_prices",
-        "source_columns": ["symbol", "trade_date", "open", "high", "low", "close", "price_status", "ohlc_valid"],
+        "source_columns": [
+            "symbol",
+            "trade_date",
+            "open",
+            "high",
+            "low",
+            "close",
+            "price_status",
+            "ohlc_valid",
+        ],
         "formula": "(close_t - open_t) / (high_t - low_t)",
         "lookback": 0,
         "required_history": 1,
@@ -33,7 +42,16 @@ FEATURE_DEFINITIONS: list[dict[str, Any]] = [
     {
         "feature_id": "open_to_prior_close_log_change",
         "dataset_id": "public.market_prices",
-        "source_columns": ["symbol", "trade_date", "open", "high", "low", "close", "price_status", "ohlc_valid"],
+        "source_columns": [
+            "symbol",
+            "trade_date",
+            "open",
+            "high",
+            "low",
+            "close",
+            "price_status",
+            "ohlc_valid",
+        ],
         "formula": "log(open_t / close_(t-1)), where t-1 is the previous stored native row for the same symbol",
         "lookback": 1,
         "required_history": 2,
@@ -74,12 +92,17 @@ def build_market_dynamics_features(bars: pd.DataFrame) -> pd.DataFrame:
     symbol_column = "symbol" if "symbol" in bars.columns else None
     if symbol_column and bars[symbol_column].isna().any():
         raise ValueError("symbol must be present for every row")
-    groups = (bars.groupby(symbol_column, sort=False, dropna=False).indices.values()
-              if symbol_column else (np.arange(len(bars), dtype=int),))
+    groups = (
+        bars.groupby(symbol_column, sort=False, dropna=False).indices.values()
+        if symbol_column
+        else (np.arange(len(bars), dtype=int),)
+    )
     for positions in groups:
         group_dates = dates.iloc[np.asarray(positions, dtype=int)]
         if group_dates.duplicated().any() or not group_dates.is_monotonic_increasing:
-            raise ValueError("trade_date must be strictly increasing and unique within each symbol")
+            raise ValueError(
+                "trade_date must be strictly increasing and unique within each symbol"
+            )
 
     numeric: dict[str, np.ndarray] = {}
     for column in ("open", "high", "low", "close"):
@@ -96,12 +119,16 @@ def build_market_dynamics_features(bars: pd.DataFrame) -> pd.DataFrame:
             raise ValueError("price_status contains an unsupported value")
         observed &= status.eq("observed").to_numpy()
     if "ohlc_valid" in bars:
-        flags = bars["ohlc_valid"].map({True: True, False: False, "true": True, "false": False})
+        flags = bars["ohlc_valid"].map(
+            {True: True, False: False, "true": True, "false": False}
+        )
         if flags.isna().any():
             raise ValueError("ohlc_valid must contain boolean values")
         observed &= flags.to_numpy(dtype=bool)
 
-    finite = np.column_stack([np.isfinite(numeric[name]) for name in ("open", "high", "low", "close")]).all(axis=1)
+    finite = np.column_stack(
+        [np.isfinite(numeric[name]) for name in ("open", "high", "low", "close")]
+    ).all(axis=1)
     positive = np.ones(len(bars), dtype=bool)
     for values in numeric.values():
         positive &= values > 0
@@ -136,11 +163,16 @@ def build_market_dynamics_features(bars: pd.DataFrame) -> pd.DataFrame:
             numeric["open"][output_positions] / numeric["close"][source_positions]
         )
 
-    result = pd.DataFrame({
-        "candle_body_range_fraction": body_fraction,
-        "open_to_prior_close_log_change": open_to_prior_close,
-    }, index=bars.index)
+    result = pd.DataFrame(
+        {
+            "candle_body_range_fraction": body_fraction,
+            "open_to_prior_close_log_change": open_to_prior_close,
+        },
+        index=bars.index,
+    )
     result.attrs["availability_class"] = AVAILABILITY_CLASS
     result.attrs["feature_definitions"] = feature_definitions()
-    result.attrs["timing_scope"] = "Historical descriptive only; trade_date does not prove bar completion or first availability."
+    result.attrs["timing_scope"] = (
+        "Historical descriptive only; trade_date does not prove bar completion or first availability."
+    )
     return result

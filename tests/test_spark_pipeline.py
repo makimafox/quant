@@ -7,6 +7,7 @@ import unittest
 
 from pyspark.sql import SparkSession
 
+from quant.data.pipeline.clean_pipeline import FRED
 from quant.data.pipeline.db_loader import TABLES
 from quant.data.pipeline.spark_validate import validate_datasets
 
@@ -30,10 +31,20 @@ class SparkPipelineTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.directory = Path(self.temp.name)
         for filename, table, columns, _ in TABLES:
-            row = dict.fromkeys(columns, "1")
             if table == "macro_indicators":
-                row.update(value="", value_status="source_missing")
-            self.write(filename, columns, [row])
+                rows = []
+                for series in FRED:
+                    row = dict.fromkeys(columns, "1")
+                    row.update(
+                        obs_date="2026-01-01",
+                        series_id=series,
+                        value="",
+                        value_status="source_missing",
+                    )
+                    rows.append(row)
+            else:
+                rows = [dict.fromkeys(columns, "1")]
+            self.write(filename, columns, rows)
 
     def write(self, filename, columns, rows):
         with (self.directory / filename).open("w", newline="") as handle:

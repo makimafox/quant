@@ -4,6 +4,7 @@ This run uses the existing horizon-specific top-30 feature sets and chronologica
 train/validation/evaluation partitions. AutoGluon trains its full ``default``
 tabular portfolio; each leaderboard model is scored separately on evaluation.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -22,7 +23,9 @@ from quant.models.gold_benchmark_data import assert_contract_unchanged, load_ben
 
 DEFAULT_OUTPUT = Path("reports/figures/gold_autogluon_candidates_v1")
 SOURCE = Path("src/quant/models/gold_autogluon_candidates.py")
-FEATURE_SELECTION = Path("reports/figures/gold_permutation_top30_v4/selected_features.json")
+FEATURE_SELECTION = Path(
+    "reports/figures/gold_permutation_top30_v4/selected_features.json"
+)
 
 
 def _digest(path: Path) -> str:
@@ -36,7 +39,9 @@ def _frame(windows: np.ndarray, names: tuple[str, ...]) -> pd.DataFrame:
 
 def run(output: Path = DEFAULT_OUTPUT, *, time_limit: int = 300) -> dict:
     if output.exists():
-        raise ValueError(f"output already exists: {output}; choose a new output directory")
+        raise ValueError(
+            f"output already exists: {output}; choose a new output directory"
+        )
     if time_limit < 1:
         raise ValueError("time_limit must be positive")
 
@@ -56,7 +61,9 @@ def run(output: Path = DEFAULT_OUTPUT, *, time_limit: int = 300) -> dict:
         train_ids, train_x, train_y = benchmark.batch(horizon, "train")
         valid_ids, valid_x, valid_y = benchmark.batch(horizon, "validation")
         eval_ids, eval_x, eval_y = benchmark.batch(horizon, "evaluation")
-        train_x, valid_x, eval_x = (np.array(x, copy=True) for x in (train_x, valid_x, eval_x))
+        train_x, valid_x, eval_x = (
+            np.array(x, copy=True) for x in (train_x, valid_x, eval_x)
+        )
         for x in (train_x, valid_x, eval_x):
             x[:, :, ~mask] = 0.0
 
@@ -88,7 +95,9 @@ def run(output: Path = DEFAULT_OUTPUT, *, time_limit: int = 300) -> dict:
         leaderboard = predictor.leaderboard(silent=True)
         leaderboard.insert(0, "horizon", horizon)
         leaderboard["role"] = leaderboard["model"].map(
-            lambda name: "ensemble" if "WeightedEnsemble" in name else "individual_candidate"
+            lambda name: "ensemble"
+            if "WeightedEnsemble" in name
+            else "individual_candidate"
         )
         all_leaderboards.append(leaderboard)
         model_names = predictor.model_names()
@@ -103,31 +112,47 @@ def run(output: Path = DEFAULT_OUTPUT, *, time_limit: int = 300) -> dict:
         }
 
         for model_name in model_names:
-            predicted = predictor.predict(evaluation, model=model_name).to_numpy(dtype=float)
+            predicted = predictor.predict(evaluation, model=model_name).to_numpy(
+                dtype=float
+            )
             if predicted.shape != eval_y.shape or not np.isfinite(predicted).all():
-                raise ValueError(f"invalid evaluation predictions for {model_name}, h={horizon}")
+                raise ValueError(
+                    f"invalid evaluation predictions for {model_name}, h={horizon}"
+                )
             mse = float(mean_squared_error(eval_y, predicted))
-            role = "ensemble" if "WeightedEnsemble" in model_name else "individual_candidate"
-            all_metrics.append({
-                "model": model_name,
-                "role": role,
-                "horizon": horizon,
-                "evaluation_count": len(eval_y),
-                "rmse": float(np.sqrt(mse)),
-                "mae": float(mean_absolute_error(eval_y, predicted)),
-                "mse": mse,
-                "prediction_variance": float(np.var(predicted)),
-                "prediction_target_correlation": float(np.corrcoef(predicted, eval_y)[0, 1]),
-            })
-            all_predictions.append(pd.DataFrame({
-                "model": model_name,
-                "role": role,
-                "horizon": horizon,
-                "sample_id": eval_ids,
-                "observation_date": benchmark.dates[eval_ids],
-                "actual": eval_y,
-                "prediction": predicted,
-            }))
+            role = (
+                "ensemble"
+                if "WeightedEnsemble" in model_name
+                else "individual_candidate"
+            )
+            all_metrics.append(
+                {
+                    "model": model_name,
+                    "role": role,
+                    "horizon": horizon,
+                    "evaluation_count": len(eval_y),
+                    "rmse": float(np.sqrt(mse)),
+                    "mae": float(mean_absolute_error(eval_y, predicted)),
+                    "mse": mse,
+                    "prediction_variance": float(np.var(predicted)),
+                    "prediction_target_correlation": float(
+                        np.corrcoef(predicted, eval_y)[0, 1]
+                    ),
+                }
+            )
+            all_predictions.append(
+                pd.DataFrame(
+                    {
+                        "model": model_name,
+                        "role": role,
+                        "horizon": horizon,
+                        "sample_id": eval_ids,
+                        "observation_date": benchmark.dates[eval_ids],
+                        "actual": eval_y,
+                        "prediction": predicted,
+                    }
+                )
+            )
 
     metrics = pd.DataFrame(all_metrics)
     metrics.to_csv(output / "candidate_metrics.csv", index=False, float_format="%.17g")
@@ -145,7 +170,9 @@ def run(output: Path = DEFAULT_OUTPUT, *, time_limit: int = 300) -> dict:
         "feature_selection_sha256": _digest(FEATURE_SELECTION),
         "benchmark_sha256": benchmark.contract_sha256,
         "source_sha256": _digest(SOURCE),
-        "autogluon_version": __import__("importlib.metadata", fromlist=["version"]).version("autogluon.tabular"),
+        "autogluon_version": __import__(
+            "importlib.metadata", fromlist=["version"]
+        ).version("autogluon.tabular"),
         "hyperparameters": "AutoGluon default portfolio",
         "time_limit_seconds_per_horizon": time_limit,
         "evaluation_policy": "individual leaderboard candidates and weighted ensembles scored on frozen evaluation partition",
@@ -163,7 +190,9 @@ def run(output: Path = DEFAULT_OUTPUT, *, time_limit: int = 300) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--time-limit", type=int, default=300, help="seconds per horizon")
+    parser.add_argument(
+        "--time-limit", type=int, default=300, help="seconds per horizon"
+    )
     args = parser.parse_args()
     print(json.dumps(run(args.output, time_limit=args.time_limit), indent=2))
 

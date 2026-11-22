@@ -181,7 +181,9 @@ def _clean_market_rows(frame: pd.DataFrame, symbol: str) -> pd.DataFrame:
     required = {"trade_date", "close"}
     missing = required - set(rows.columns)
     if missing:
-        raise ValueError(f"market_prices is missing required columns: {sorted(missing)}")
+        raise ValueError(
+            f"market_prices is missing required columns: {sorted(missing)}"
+        )
     rows["trade_date"] = _dates(rows, "trade_date")
     rows["close"] = pd.to_numeric(rows["close"], errors="coerce")
     if "price_status" in rows.columns:
@@ -216,9 +218,15 @@ def _asof_attach(
     left = base[["trade_date"]].copy()
     left["__row_order"] = np.arange(len(left))
     right = panel.copy()
-    right[source_date_column] = pd.to_datetime(right[source_date_column], errors="coerce")
-    right[available_date_column] = pd.to_datetime(right[available_date_column], errors="coerce")
-    right = right.dropna(subset=[available_date_column]).sort_values(available_date_column)
+    right[source_date_column] = pd.to_datetime(
+        right[source_date_column], errors="coerce"
+    )
+    right[available_date_column] = pd.to_datetime(
+        right[available_date_column], errors="coerce"
+    )
+    right = right.dropna(subset=[available_date_column]).sort_values(
+        available_date_column
+    )
     joined = pd.merge_asof(
         left.sort_values("trade_date"),
         right,
@@ -263,7 +271,9 @@ def _lagged_market_panel(
         panel["gold_vix_change_5_lagged"] = close.diff(5).to_numpy()
         mean = close.rolling(252, min_periods=126).mean().shift(1)
         std = close.rolling(252, min_periods=126).std(ddof=0).shift(1)
-        panel["gold_vix_z252_lagged"] = ((close - mean) / std.replace(0, np.nan)).to_numpy()
+        panel["gold_vix_z252_lagged"] = (
+            (close - mean) / std.replace(0, np.nan)
+        ).to_numpy()
     if prefix == "silver":
         panel["silver_close_lagged"] = close.to_numpy()
     return panel
@@ -297,13 +307,15 @@ def _cpi_panel(frame: pd.DataFrame, delay_days: int) -> pd.DataFrame:
     monthly = monthly.reindex(full_months)
     mom = (monthly / monthly.shift(1) - 1.0) * 100.0
     yoy = (monthly / monthly.shift(12) - 1.0) * 100.0
-    panel = pd.DataFrame({
-        "month": full_months,
-        "gold_cpi_level": monthly.to_numpy(),
-        "gold_cpi_mom_pct": mom.to_numpy(),
-        "gold_cpi_yoy_pct": yoy.to_numpy(),
-        "gold_cpi_yoy_change_3m_pp": (yoy - yoy.shift(3)).to_numpy(),
-    })
+    panel = pd.DataFrame(
+        {
+            "month": full_months,
+            "gold_cpi_level": monthly.to_numpy(),
+            "gold_cpi_mom_pct": mom.to_numpy(),
+            "gold_cpi_yoy_pct": yoy.to_numpy(),
+            "gold_cpi_yoy_change_3m_pp": (yoy - yoy.shift(3)).to_numpy(),
+        }
+    )
     # CPI observation dates are month labels, so retain that exact label and
     # wait 45 days before making the month's value available to a gold row.
     obs_dates = panel["month"].dt.to_timestamp()
@@ -330,8 +342,12 @@ def _cot_panel(
     if rows["report_date"].duplicated().any():
         raise ValueError("cot_positioning has duplicate GOLD report dates")
     numeric_columns = (
-        "open_interest", "net_speculative_position", "noncomm_long",
-        "noncomm_short", "comm_long", "comm_short",
+        "open_interest",
+        "net_speculative_position",
+        "noncomm_long",
+        "noncomm_short",
+        "comm_long",
+        "comm_short",
     )
     for column in numeric_columns:
         if column in rows.columns:
@@ -341,10 +357,12 @@ def _cot_panel(
     rows = rows.loc[rows["report_date"].notna() & rows["open_interest"].gt(0)]
     rows = rows.sort_values("report_date").reset_index(drop=True)
     oi = rows["open_interest"].astype(float)
-    panel = pd.DataFrame({
-        "gold_cot_report_date": rows["report_date"],
-        "source_obs_date": rows["report_date"],
-    })
+    panel = pd.DataFrame(
+        {
+            "gold_cot_report_date": rows["report_date"],
+            "source_obs_date": rows["report_date"],
+        }
+    )
     panel["gold_cot_net_spec_share_of_oi"] = rows["net_speculative_position"] / oi
     panel["gold_cot_noncomm_gross_share_of_oi"] = (
         rows["noncomm_long"] + rows["noncomm_short"]
@@ -366,34 +384,42 @@ def _cot_panel(
     ).apply(lambda values: float(np.mean(values <= values[-1])), raw=True)
     percentile = panel["gold_cot_net_spec_share_percentile_156"]
     panel["gold_cot_extreme_long_crowding"] = (
-        (percentile >= 0.90) & (net_share > 0)
-    ).astype(float).where(percentile.notna())
+        ((percentile >= 0.90) & (net_share > 0)).astype(float).where(percentile.notna())
+    )
     panel["gold_cot_extreme_short_crowding"] = (
-        (percentile <= 0.10) & (net_share < 0)
-    ).astype(float).where(percentile.notna())
+        ((percentile <= 0.10) & (net_share < 0)).astype(float).where(percentile.notna())
+    )
 
     # The report's Tuesday date is not its publication date.  Use an actual
     # publication/availability column if one exists, plus one safety day;
     # otherwise wait seven calendar days after the report date.
-    actual_date_column = next((
-        name for name in ("release_date", "available_date", "publication_date")
-        if name in rows.columns
-    ), None)
+    actual_date_column = next(
+        (
+            name
+            for name in ("release_date", "available_date", "publication_date")
+            if name in rows.columns
+        ),
+        None,
+    )
     if actual_date_column:
         actual_release = _dates(rows, actual_date_column)
         panel["available_date"] = actual_release + pd.Timedelta(days=1)
         panel["gold_cot_timing_method"] = f"{actual_date_column}_plus_1_day"
     else:
-        panel["available_date"] = (
-            rows["report_date"] + pd.Timedelta(days=release_delay_days)
+        panel["available_date"] = rows["report_date"] + pd.Timedelta(
+            days=release_delay_days
         )
-        panel["gold_cot_timing_method"] = f"report_date_plus_{release_delay_days}_days_proxy"
+        panel["gold_cot_timing_method"] = (
+            f"report_date_plus_{release_delay_days}_days_proxy"
+        )
     panel["gold_cot_available_date"] = panel["available_date"]
 
     if not gold_history.empty:
-        gold = gold_history[["trade_date", "gold_momentum_20"]].dropna(
-            subset=["trade_date"]
-        ).sort_values("trade_date")
+        gold = (
+            gold_history[["trade_date", "gold_momentum_20"]]
+            .dropna(subset=["trade_date"])
+            .sort_values("trade_date")
+        )
         aligned = pd.merge_asof(
             rows[["report_date"]].sort_values("report_date"),
             gold,
@@ -409,8 +435,10 @@ def _cot_panel(
     cot_change = panel["gold_cot_net_spec_share_change_4w"]
     gold_momentum = panel["gold_cot_gold_momentum_4w_at_report"]
     panel["gold_cot_position_price_divergence_4w"] = (
-        (cot_change * gold_momentum) < 0
-    ).astype(float).where(cot_change.notna() & gold_momentum.notna())
+        ((cot_change * gold_momentum) < 0)
+        .astype(float)
+        .where(cot_change.notna() & gold_momentum.notna())
+    )
     return panel
 
 
@@ -419,7 +447,7 @@ def build_gold_features(
     macro_indicators: pd.DataFrame | None = None,
     cot_positioning: pd.DataFrame | None = None,
     *,
-    max_market_age_days: int = 4,
+    max_market_age_days: int = 3,
     daily_macro_delay_days: int = 1,
     max_daily_macro_age_days: int = 10,
     cpi_delay_days: int = 45,
@@ -448,7 +476,9 @@ def build_gold_features(
     """
     if market_prices.empty:
         raise ValueError("market_prices contains no rows")
-    macro_indicators = macro_indicators if macro_indicators is not None else pd.DataFrame()
+    macro_indicators = (
+        macro_indicators if macro_indicators is not None else pd.DataFrame()
+    )
     cot_positioning = cot_positioning if cot_positioning is not None else pd.DataFrame()
 
     gold = _clean_market_rows(market_prices, _SYMBOLS["gold"])
@@ -467,7 +497,9 @@ def build_gold_features(
         for column in ohlc_columns:
             gold[column] = pd.to_numeric(gold[column], errors="coerce")
         coherent = (
-            gold["open"].gt(0) & gold["high"].gt(0) & gold["low"].gt(0)
+            gold["open"].gt(0)
+            & gold["high"].gt(0)
+            & gold["low"].gt(0)
             & gold["close"].gt(0)
             & gold["low"].le(gold[["open", "close"]].min(axis=1))
             & gold["high"].ge(gold[["open", "close"]].max(axis=1))
@@ -478,8 +510,8 @@ def build_gold_features(
             if pd.api.types.is_bool_dtype(raw_valid):
                 declared_valid = raw_valid.fillna(False)
             else:
-                declared_valid = raw_valid.astype(str).str.lower().isin(
-                    {"true", "1", "t", "yes"}
+                declared_valid = (
+                    raw_valid.astype(str).str.lower().isin({"true", "1", "t", "yes"})
                 )
             coherent &= declared_valid
         ohlc_valid = coherent.reset_index(drop=True)
@@ -491,19 +523,17 @@ def build_gold_features(
     base["gold_log_return_1"] = returns
     for periods in (5, 20, 60):
         base[f"gold_momentum_{periods}"] = log_close.diff(periods)
-    base["gold_momentum_accel_5v20"] = (
-        base["gold_momentum_5"] - base["gold_momentum_20"] * (5.0 / 20.0)
-    )
+    base["gold_momentum_accel_5v20"] = base["gold_momentum_5"] - base[
+        "gold_momentum_20"
+    ] * (5.0 / 20.0)
     ema20 = close.ewm(span=20, adjust=False, min_periods=20).mean()
     base["gold_ema20_distance"] = close / ema20 - 1.0
-    base["gold_directional_balance_20"] = (
-        returns.rolling(20, min_periods=15).sum()
-        / returns.abs().rolling(20, min_periods=15).sum().replace(0, np.nan)
-    )
-    base["gold_path_efficiency_20"] = (
-        base["gold_momentum_20"].abs()
-        / returns.abs().rolling(20, min_periods=15).sum().replace(0, np.nan)
-    )
+    base["gold_directional_balance_20"] = returns.rolling(
+        20, min_periods=15
+    ).sum() / returns.abs().rolling(20, min_periods=15).sum().replace(0, np.nan)
+    base["gold_path_efficiency_20"] = base[
+        "gold_momentum_20"
+    ].abs() / returns.abs().rolling(20, min_periods=15).sum().replace(0, np.nan)
     gains = returns.clip(lower=0).rolling(14, min_periods=10).mean()
     losses = (-returns.clip(upper=0)).rolling(14, min_periods=10).mean()
     relative_strength = gains / losses.replace(0, np.nan)
@@ -517,19 +547,28 @@ def build_gold_features(
     if ohlc_present:
         prior_high20 = gold["high"].shift(1).rolling(20, min_periods=15).max()
         base["gold_failed_high_breakout_20"] = (
-            gold["high"].gt(prior_high20) & gold["close"].le(prior_high20)
-        ).astype(float).where(prior_high20.notna() & ohlc_valid)
+            (gold["high"].gt(prior_high20) & gold["close"].le(prior_high20))
+            .astype(float)
+            .where(prior_high20.notna() & ohlc_valid)
+        )
         previous_close = close.shift(1)
-        true_range = pd.concat([
-            (gold["high"] - gold["low"]).abs(),
-            (gold["high"] - previous_close).abs(),
-            (gold["low"] - previous_close).abs(),
-        ], axis=1).max(axis=1)
+        true_range = pd.concat(
+            [
+                (gold["high"] - gold["low"]).abs(),
+                (gold["high"] - previous_close).abs(),
+                (gold["low"] - previous_close).abs(),
+            ],
+            axis=1,
+        ).max(axis=1)
         atr14 = true_range.rolling(14, min_periods=10).mean()
         base["gold_atr14_pct"] = (atr14 / close).where(ohlc_valid)
         bar_range = (gold["high"] - gold["low"]).replace(0, np.nan)
-        base["gold_ohlc_gap_return"] = np.log(gold["open"] / previous_close).where(ohlc_valid)
-        base["gold_ohlc_log_range"] = np.log(gold["high"] / gold["low"]).where(ohlc_valid)
+        base["gold_ohlc_gap_return"] = np.log(gold["open"] / previous_close).where(
+            ohlc_valid
+        )
+        base["gold_ohlc_log_range"] = np.log(gold["high"] / gold["low"]).where(
+            ohlc_valid
+        )
         base["gold_ohlc_close_location"] = (
             (2 * gold["close"] - gold["high"] - gold["low"]) / bar_range
         ).where(ohlc_valid)
@@ -542,21 +581,21 @@ def build_gold_features(
 
     # Return and volatility risk. Tail cutoffs use only earlier observations.
     for window, min_periods in ((5, 5), (20, 15), (60, 45)):
-        base[f"gold_realized_volatility_{window}"] = (
-            returns.rolling(window, min_periods=min_periods).std(ddof=0) * np.sqrt(252)
-        )
-    base["gold_volatility_ratio_5_60"] = (
-        base["gold_realized_volatility_5"]
-        / base["gold_realized_volatility_60"].replace(0, np.nan)
-    )
+        base[f"gold_realized_volatility_{window}"] = returns.rolling(
+            window, min_periods=min_periods
+        ).std(ddof=0) * np.sqrt(252)
+    base["gold_volatility_ratio_5_60"] = base["gold_realized_volatility_5"] / base[
+        "gold_realized_volatility_60"
+    ].replace(0, np.nan)
     downside_sq = returns.clip(upper=0).pow(2)
     total_sq = returns.pow(2)
-    base["gold_downside_variance_share_20"] = (
-        downside_sq.rolling(20, min_periods=15).sum()
-        / total_sq.rolling(20, min_periods=15).sum().replace(0, np.nan)
-    )
+    base["gold_downside_variance_share_20"] = downside_sq.rolling(
+        20, min_periods=15
+    ).sum() / total_sq.rolling(20, min_periods=15).sum().replace(0, np.nan)
     prior_vol = returns.rolling(60, min_periods=40).std(ddof=0).shift(1)
-    base["gold_downside_shock_z"] = (returns / prior_vol.replace(0, np.nan)).clip(upper=0)
+    base["gold_downside_shock_z"] = (returns / prior_vol.replace(0, np.nan)).clip(
+        upper=0
+    )
     q05 = returns.shift(1).rolling(252, min_periods=126).quantile(0.05)
     q95 = returns.shift(1).rolling(252, min_periods=126).quantile(0.95)
     base["gold_return_past_q05"] = q05
@@ -575,26 +614,36 @@ def build_gold_features(
         panel = _lagged_market_panel(market_prices, _SYMBOLS[symbol_key], prefix)
         panel_feature_names = [name for name in feature_names if name in panel.columns]
         base = _asof_attach(
-            base, panel, feature_columns=panel_feature_names,
-            source_date_column="source_obs_date", available_date_column="available_date",
-            metadata_prefix=prefix, max_age_days=max_age,
+            base,
+            panel,
+            feature_columns=panel_feature_names,
+            source_date_column="source_obs_date",
+            available_date_column="available_date",
+            metadata_prefix=prefix,
+            max_age_days=max_age,
         )
         if prefix == "silver" and "silver_close_lagged" in panel.columns:
             # Keep the lagged close internal to compute relative price value;
             # it is not copied as a raw scale-dependent model input.
-            silver_aux = panel[["source_obs_date", "available_date", "silver_close_lagged"]]
+            silver_aux = panel[
+                ["source_obs_date", "available_date", "silver_close_lagged"]
+            ]
             base = _asof_attach(
-                base, silver_aux, feature_columns=["silver_close_lagged"],
-                source_date_column="source_obs_date", available_date_column="available_date",
-                metadata_prefix="silver_close_aux", max_age_days=max_market_age_days,
+                base,
+                silver_aux,
+                feature_columns=["silver_close_lagged"],
+                source_date_column="source_obs_date",
+                available_date_column="available_date",
+                metadata_prefix="silver_close_aux",
+                max_age_days=max_market_age_days,
             )
             ratio = close / base["silver_close_lagged"].replace(0, np.nan)
             ratio_log = np.log(ratio)
             ratio_mean = ratio_log.rolling(252, min_periods=126).mean().shift(1)
             ratio_std = ratio_log.rolling(252, min_periods=126).std(ddof=0).shift(1)
             base["gold_silver_ratio_z252_lagged"] = (
-                (ratio_log - ratio_mean) / ratio_std.replace(0, np.nan)
-            )
+                ratio_log - ratio_mean
+            ) / ratio_std.replace(0, np.nan)
             base.drop(columns=["silver_close_lagged"], inplace=True)
 
     silver_return = base["gold_silver_return_1_lagged"]
@@ -602,15 +651,19 @@ def build_gold_features(
     # An as-of join can reuse one Friday reading on several gold-session rows.
     # Count a source return once in rolling pair statistics to avoid inflating
     # the sample with repeated values on weekends or source-market holidays.
-    new_silver_observation = silver_obs_date.notna() & silver_obs_date.ne(silver_obs_date.shift(1))
+    new_silver_observation = silver_obs_date.notna() & silver_obs_date.ne(
+        silver_obs_date.shift(1)
+    )
     paired = pd.concat([returns.rename("gold"), silver_return.rename("silver")], axis=1)
     paired["silver"] = paired["silver"].where(new_silver_observation)
-    base["gold_silver_return_correlation_60_lagged"] = paired["gold"].rolling(
-        60, min_periods=45
-    ).corr(paired["silver"])
+    base["gold_silver_return_correlation_60_lagged"] = (
+        paired["gold"].rolling(60, min_periods=45).corr(paired["silver"])
+    )
     covariance = paired["gold"].rolling(120, min_periods=90).cov(paired["silver"])
     silver_variance = paired["silver"].rolling(120, min_periods=90).var(ddof=1)
-    base["gold_silver_return_beta_120_lagged"] = covariance / silver_variance.replace(0, np.nan)
+    base["gold_silver_return_beta_120_lagged"] = covariance / silver_variance.replace(
+        0, np.nan
+    )
     base["gold_silver_relative_momentum_20_lagged"] = (
         base["gold_momentum_20"] - base["gold_silver_momentum_20_lagged"]
     )
@@ -620,14 +673,25 @@ def build_gold_features(
 
     # Daily macro series have an extra calendar-day delay; CPI stays monthly.
     macro_specs = (
-        ("DFII10", "real_yield", (
-            "gold_real_yield_10y_pct", "gold_real_yield_change_1obs_bps",
-            "gold_real_yield_change_5obs_bps", "gold_real_yield_change_20obs_bps",
-        )),
-        ("DFF", "fed_funds", (
-            "gold_fed_funds_rate_pct", "gold_fed_funds_change_1obs_bps",
-            "gold_fed_funds_change_20obs_bps",
-        )),
+        (
+            "DFII10",
+            "real_yield",
+            (
+                "gold_real_yield_10y_pct",
+                "gold_real_yield_change_1obs_bps",
+                "gold_real_yield_change_5obs_bps",
+                "gold_real_yield_change_20obs_bps",
+            ),
+        ),
+        (
+            "DFF",
+            "fed_funds",
+            (
+                "gold_fed_funds_rate_pct",
+                "gold_fed_funds_change_1obs_bps",
+                "gold_fed_funds_change_20obs_bps",
+            ),
+        ),
     )
     for series_id, prefix, names in macro_specs:
         periods = (0, 1, 5, 20) if series_id == "DFII10" else (0, 1, 20)
@@ -635,28 +699,45 @@ def build_gold_features(
         if rows.empty:
             panel = pd.DataFrame()
         else:
-            panel = pd.DataFrame({
-                "source_obs_date": rows["obs_date"],
-                "available_date": rows["obs_date"] + pd.Timedelta(days=daily_macro_delay_days),
-            })
+            panel = pd.DataFrame(
+                {
+                    "source_obs_date": rows["obs_date"],
+                    "available_date": rows["obs_date"]
+                    + pd.Timedelta(days=daily_macro_delay_days),
+                }
+            )
             values = rows["value"].astype(float)
             for name, period in zip(names, periods):
-                panel[name] = values.to_numpy() if period == 0 else (values.diff(period) * 100.0).to_numpy()
+                panel[name] = (
+                    values.to_numpy()
+                    if period == 0
+                    else (values.diff(period) * 100.0).to_numpy()
+                )
         base = _asof_attach(
-            base, panel, feature_columns=names,
-            source_date_column="source_obs_date", available_date_column="available_date",
-            metadata_prefix=prefix, max_age_days=max_daily_macro_age_days,
+            base,
+            panel,
+            feature_columns=names,
+            source_date_column="source_obs_date",
+            available_date_column="available_date",
+            metadata_prefix=prefix,
+            max_age_days=max_daily_macro_age_days,
         )
 
     cpi = _cpi_panel(macro_indicators, cpi_delay_days)
     cpi_names = [
-        "gold_cpi_level", "gold_cpi_mom_pct", "gold_cpi_yoy_pct",
+        "gold_cpi_level",
+        "gold_cpi_mom_pct",
+        "gold_cpi_yoy_pct",
         "gold_cpi_yoy_change_3m_pp",
     ]
     base = _asof_attach(
-        base, cpi, feature_columns=cpi_names,
-        source_date_column="source_obs_date", available_date_column="available_date",
-        metadata_prefix="cpi", max_age_days=max_cpi_age_days,
+        base,
+        cpi,
+        feature_columns=cpi_names,
+        source_date_column="source_obs_date",
+        available_date_column="available_date",
+        metadata_prefix="cpi",
+        max_age_days=max_cpi_age_days,
     )
     base["gold_approx_real_policy_rate_pp"] = (
         base["gold_fed_funds_rate_pct"] - base["gold_cpi_yoy_pct"]
@@ -667,25 +748,35 @@ def build_gold_features(
     # until the likely weekly publication window has passed.
     cot = _cot_panel(
         cot_positioning,
-        pd.DataFrame({
-            "trade_date": base["trade_date"],
-            "gold_momentum_20": base["gold_momentum_20"],
-        }),
+        pd.DataFrame(
+            {
+                "trade_date": base["trade_date"],
+                "gold_momentum_20": base["gold_momentum_20"],
+            }
+        ),
         release_delay_days=cot_release_delay_days,
     )
     base = _asof_attach(
-        base, cot, feature_columns=GOLD_COT_FEATURES,
-        source_date_column="gold_cot_report_date", available_date_column="available_date",
-        metadata_prefix="gold_cot", max_age_days=max_cot_age_days,
+        base,
+        cot,
+        feature_columns=GOLD_COT_FEATURES,
+        source_date_column="gold_cot_report_date",
+        available_date_column="available_date",
+        metadata_prefix="gold_cot",
+        max_age_days=max_cot_age_days,
     )
     if not cot.empty:
-        cot_audit = cot[["available_date", "gold_cot_available_date", "gold_cot_timing_method"]].copy()
+        cot_audit = cot[
+            ["available_date", "gold_cot_available_date", "gold_cot_timing_method"]
+        ].copy()
         left = base[["trade_date"]].copy()
         left["__row_order"] = np.arange(len(left))
         audit = pd.merge_asof(
             left.sort_values("trade_date"),
             cot_audit.sort_values("available_date"),
-            left_on="trade_date", right_on="available_date", direction="backward",
+            left_on="trade_date",
+            right_on="available_date",
+            direction="backward",
         ).sort_values("__row_order")
         base["gold_cot_available_date"] = audit["gold_cot_available_date"].to_numpy()
         base["gold_cot_timing_method"] = audit["gold_cot_timing_method"].to_numpy()
@@ -708,23 +799,40 @@ def build_gold_features(
     joint_known = dxy20.notna() & real_yield20.notna()
     headwind = dxy20.gt(0) & real_yield20.gt(0)
     tailwind = dxy20.lt(0) & real_yield20.lt(0)
-    base["gold_usd_real_yield_joint_headwind"] = headwind.astype(float).where(joint_known)
-    base["gold_usd_real_yield_joint_tailwind"] = tailwind.astype(float).where(joint_known)
+    base["gold_usd_real_yield_joint_headwind"] = headwind.astype(float).where(
+        joint_known
+    )
+    base["gold_usd_real_yield_joint_tailwind"] = tailwind.astype(float).where(
+        joint_known
+    )
     base["gold_resilience_during_joint_headwind"] = (
-        headwind & base["gold_momentum_20"].gt(0)
-    ).astype(float).where(joint_known & base["gold_momentum_20"].notna())
-    risk_known = base["gold_sp500_momentum_5_lagged"].notna() & base["gold_vix_change_5_lagged"].notna()
+        (headwind & base["gold_momentum_20"].gt(0))
+        .astype(float)
+        .where(joint_known & base["gold_momentum_20"].notna())
+    )
+    risk_known = (
+        base["gold_sp500_momentum_5_lagged"].notna()
+        & base["gold_vix_change_5_lagged"].notna()
+    )
     base["gold_sp500_down_vix_up_risk_state"] = (
-        base["gold_sp500_momentum_5_lagged"].lt(0)
-        & base["gold_vix_change_5_lagged"].gt(0)
-    ).astype(float).where(risk_known)
+        (
+            base["gold_sp500_momentum_5_lagged"].lt(0)
+            & base["gold_vix_change_5_lagged"].gt(0)
+        )
+        .astype(float)
+        .where(risk_known)
+    )
     cot_percentile = base["gold_cot_net_spec_share_percentile_156"]
     base["gold_cot_crowded_long_yield_rise"] = (
-        cot_percentile.ge(0.90) & real_yield20.gt(0)
-    ).astype(float).where(cot_percentile.notna() & real_yield20.notna())
+        (cot_percentile.ge(0.90) & real_yield20.gt(0))
+        .astype(float)
+        .where(cot_percentile.notna() & real_yield20.notna())
+    )
     base["gold_cot_crowded_short_yield_fall"] = (
-        cot_percentile.le(0.10) & real_yield20.lt(0)
-    ).astype(float).where(cot_percentile.notna() & real_yield20.notna())
+        (cot_percentile.le(0.10) & real_yield20.lt(0))
+        .astype(float)
+        .where(cot_percentile.notna() & real_yield20.notna())
+    )
 
     # Always return a stable schema so training code can use the same column
     # list even when a source series is absent or its history is too short.
@@ -734,18 +842,27 @@ def build_gold_features(
     for column in GOLD_METADATA_COLUMNS:
         if column not in base.columns:
             base[column] = pd.NaT if column.endswith("date") else np.nan
-    return base[list(GOLD_METADATA_COLUMNS) + list(GOLD_FEATURE_COLUMNS)].sort_values(
-        "trade_date"
-    ).reset_index(drop=True)
+    return (
+        base[list(GOLD_METADATA_COLUMNS) + list(GOLD_FEATURE_COLUMNS)]
+        .sort_values("trade_date")
+        .reset_index(drop=True)
+    )
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build Gold model feature candidates from the warehouse.")
+    parser = argparse.ArgumentParser(
+        description="Build Gold model feature candidates from the warehouse."
+    )
     parser.add_argument(
-        "--output", type=Path, default=Path("data/processed/gold_features.csv"),
+        "--output",
+        type=Path,
+        default=Path("data/processed/gold_features.csv"),
         help="CSV path to write (default: data/processed/gold_features.csv)",
     )
-    parser.add_argument("--start-date", help="Keep output rows on/after this date; history is still loaded for warm-up.")
+    parser.add_argument(
+        "--start-date",
+        help="Keep output rows on/after this date; history is still loaded for warm-up.",
+    )
     parser.add_argument("--end-date", help="Keep output rows on/before this date.")
     args = parser.parse_args()
 
@@ -772,7 +889,9 @@ def main() -> None:
         f"Wrote {len(features):,} rows, {len(GOLD_FEATURE_COLUMNS)} candidate features "
         f"to {args.output}"
     )
-    print("Use GOLD_CORE_FEATURES and GOLD_EXPERIMENTAL_FEATURES to select groups; metadata is not model input.")
+    print(
+        "Use GOLD_CORE_FEATURES and GOLD_EXPERIMENTAL_FEATURES to select groups; metadata is not model input."
+    )
 
 
 if __name__ == "__main__":

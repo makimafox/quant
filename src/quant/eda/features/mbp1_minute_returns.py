@@ -4,6 +4,7 @@ This module accepts already decoded and common-clock-adjusted rows only. It
 does not parse provider files or certify clock, contract, session, or quote-age
 policy. Those validations must be supplied explicitly by the caller.
 """
+
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
@@ -43,7 +44,9 @@ def _validated_flag(value: object, name: str) -> bool:
     return True
 
 
-def _validate_rows(rows: Sequence[Mapping[str, object]], stream: str) -> list[tuple[int, int, float, float, bool]]:
+def _validate_rows(
+    rows: Sequence[Mapping[str, object]], stream: str
+) -> list[tuple[int, int, float, float, bool]]:
     normalized = []
     for row_num, row in enumerate(rows):
         try:
@@ -54,20 +57,35 @@ def _validate_rows(rows: Sequence[Mapping[str, object]], stream: str) -> list[tu
                 raise ValueError("quote_state_updated must be an explicit boolean")
             bid, ask = float(row["bid_px"]), float(row["ask_px"])
         except (KeyError, TypeError) as exc:
-            raise ValueError(f"{stream} row {row_num} is missing a canonical field") from exc
-        if updated and (not np.isfinite(bid) or not np.isfinite(ask) or bid <= 0 or ask <= 0 or ask < bid):
-            raise ValueError(f"{stream} row {row_num} has an invalid quote-state update")
+            raise ValueError(
+                f"{stream} row {row_num} is missing a canonical field"
+            ) from exc
+        if updated and (
+            not np.isfinite(bid)
+            or not np.isfinite(ask)
+            or bid <= 0
+            or ask <= 0
+            or ask < bid
+        ):
+            raise ValueError(
+                f"{stream} row {row_num} has an invalid quote-state update"
+            )
         normalized.append((ts, seq, bid, ask, bool(updated)))
     if not normalized:
         raise ValueError(f"{stream} rows must not be empty")
     keys = [(row[0], row[1]) for row in normalized]
     if any(keys[i] >= keys[i + 1] for i in range(len(keys) - 1)):
-        raise ValueError(f"{stream} canonical rows must be strictly ordered by (ts_recv_ns, sequence)")
+        raise ValueError(
+            f"{stream} canonical rows must be strictly ordered by (ts_recv_ns, sequence)"
+        )
     return normalized
 
 
-def _sample_boundary(rows: list[tuple[int, int, float, float, bool]],
-                     boundaries: np.ndarray, max_quote_age_ns: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def _sample_boundary(
+    rows: list[tuple[int, int, float, float, bool]],
+    boundaries: np.ndarray,
+    max_quote_age_ns: int,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     mid = np.full(boundaries.size, np.nan, dtype=float)
     quote_ts = np.full(boundaries.size, -1, dtype=np.int64)
     quote_age = np.full(boundaries.size, -1, dtype=np.int64)
@@ -118,8 +136,12 @@ def mbp1_to_paired_minute_returns(
     intersection, and diagnostics report interval indices for reconstruction.
     """
     clock_ok = _validated_flag(clock_alignment_validated, "clock_alignment_validated")
-    gc_ok = _validated_flag(gc_contract_session_validated, "gc_contract_session_validated")
-    vx_ok = _validated_flag(vx_contract_session_validated, "vx_contract_session_validated")
+    gc_ok = _validated_flag(
+        gc_contract_session_validated, "gc_contract_session_validated"
+    )
+    vx_ok = _validated_flag(
+        vx_contract_session_validated, "vx_contract_session_validated"
+    )
     max_age = _integer(max_quote_age_ns, "max_quote_age_ns")
     if max_age <= 0:
         raise ValueError("max_quote_age_ns must be positive")
@@ -128,11 +150,15 @@ def mbp1_to_paired_minute_returns(
 
     boundaries = np.asarray(boundary_ns, dtype=object)
     if boundaries.ndim != 1 or boundaries.size < 2:
-        raise ValueError("boundary_ns must contain at least two exact minute boundaries")
+        raise ValueError(
+            "boundary_ns must contain at least two exact minute boundaries"
+        )
     boundary_values = [_integer(v, "boundary_ns element") for v in boundaries.tolist()]
     b = np.asarray(boundary_values, dtype=np.int64)
     if np.any(np.diff(b) != NS_PER_MINUTE):
-        raise ValueError("boundary_ns must be strictly increasing exact one-minute boundaries")
+        raise ValueError(
+            "boundary_ns must be strictly increasing exact one-minute boundaries"
+        )
 
     gc = _validate_rows(gc_rows, "GC")
     vx = _validate_rows(vx_rows, "VX")
@@ -168,21 +194,38 @@ def mbp1_to_paired_minute_returns(
         "vx_quote_state_ts_ns_at_boundaries": vx_quote_ts.astype(object).tolist(),
         "gc_quote_age_ns_at_boundaries": gc_quote_age.astype(object).tolist(),
         "vx_quote_age_ns_at_boundaries": vx_quote_age.astype(object).tolist(),
-        "invalid_gc_boundary_indices": np.flatnonzero(~gc_boundary_valid).astype(int).tolist(),
-        "invalid_vx_boundary_indices": np.flatnonzero(~vx_boundary_valid).astype(int).tolist(),
-        "stale_gc_boundary_indices": np.flatnonzero(gc_quote_age > max_age).astype(int).tolist(),
-        "stale_vx_boundary_indices": np.flatnonzero(vx_quote_age > max_age).astype(int).tolist(),
+        "invalid_gc_boundary_indices": np.flatnonzero(~gc_boundary_valid)
+        .astype(int)
+        .tolist(),
+        "invalid_vx_boundary_indices": np.flatnonzero(~vx_boundary_valid)
+        .astype(int)
+        .tolist(),
+        "stale_gc_boundary_indices": np.flatnonzero(gc_quote_age > max_age)
+        .astype(int)
+        .tolist(),
+        "stale_vx_boundary_indices": np.flatnonzero(vx_quote_age > max_age)
+        .astype(int)
+        .tolist(),
         "max_quote_age_ns": max_age,
     }
     if coverage < min_coverage:
-        raise ValueError(f"paired return coverage {coverage:.6f} is below required {min_coverage:.6f}; diagnostics={diagnostics}")
+        raise ValueError(
+            f"paired return coverage {coverage:.6f} is below required {min_coverage:.6f}; diagnostics={diagnostics}"
+        )
     feature = intraday_cojump_feature(
-        gc_returns, vx_returns, expected_bins=expected_bins,
+        gc_returns,
+        vx_returns,
+        expected_bins=expected_bins,
         clock_validated=clock_ok,
         contract_session_validated=(gc_ok and vx_ok),
-        quote_age_validated=True, min_coverage=min_coverage,
+        quote_age_validated=True,
+        min_coverage=min_coverage,
     )
     return PairedMinuteReturns(
-        interval_end_ns=b[1:][paired_mask].copy(), gc_returns=gc_returns, vx_returns=vx_returns,
-        valid_paired_mask=paired_mask, diagnostics=diagnostics, feature=feature,
+        interval_end_ns=b[1:][paired_mask].copy(),
+        gc_returns=gc_returns,
+        vx_returns=vx_returns,
+        valid_paired_mask=paired_mask,
+        diagnostics=diagnostics,
+        feature=feature,
     )

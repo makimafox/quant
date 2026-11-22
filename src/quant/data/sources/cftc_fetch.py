@@ -27,9 +27,7 @@ class CFTCSource(BaseDataSource):
     """Data source connector for CFTC Commitments of Traders (COT) reports."""
 
     BASE_URL = "https://www.cftc.gov/files/dea/history"
-    HEADERS = {
-        "User-Agent": "Mozilla/5.0"
-    }
+    HEADERS = {"User-Agent": "Mozilla/5.0"}
     GOLD_MARKET = "GOLD - COMMODITY EXCHANGE INC."
 
     @property
@@ -68,7 +66,9 @@ class CFTCSource(BaseDataSource):
             try:
                 resp = requests.get(url, headers=self.HEADERS, timeout=20)
                 if resp.status_code != 200:
-                    print(f"[{self.source_name}] Year {yr} returned status {resp.status_code}")
+                    print(
+                        f"[{self.source_name}] Year {yr} returned status {resp.status_code}"
+                    )
                     continue
                 z = zipfile.ZipFile(io.BytesIO(resp.content))
                 first_file = z.namelist()[0]
@@ -76,7 +76,9 @@ class CFTCSource(BaseDataSource):
                     year_df = pd.read_csv(f, low_memory=False)
                     year_df.columns = [c.strip() for c in year_df.columns]
                     if "Market and Exchange Names" in year_df.columns:
-                        market_col = year_df["Market and Exchange Names"].astype(str).str.strip()
+                        market_col = (
+                            year_df["Market and Exchange Names"].astype(str).str.strip()
+                        )
                         gold_subset = year_df[market_col == self.GOLD_MARKET].copy()
                         if not gold_subset.empty:
                             dfs.append(gold_subset)
@@ -110,7 +112,11 @@ class CFTCSource(BaseDataSource):
 
         # Ensure date format and sort chronologically
         df["date"] = pd.to_datetime(df["date"]).dt.strftime("%Y-%m-%d")
-        df = df.sort_values("date").drop_duplicates(subset=["date"]).reset_index(drop=True)
+        df = (
+            df.sort_values("date")
+            .drop_duplicates(subset=["date"])
+            .reset_index(drop=True)
+        )
 
         # Numeric conversions
         num_cols = [c for c in df.columns if c not in ["date", "market_name"]]
@@ -151,6 +157,7 @@ class CFTCSource(BaseDataSource):
 # CLI: python -m quant.data.sources.cftc_fetch
 # ---------------------------------------------------------------------------
 
+
 def _print_summary(result: RawDataResult, csv_path: str) -> None:
     df = result.data
     path = Path(csv_path)
@@ -161,14 +168,28 @@ def _print_summary(result: RawDataResult, csv_path: str) -> None:
     print(f"- Total Rows:     {result.total_rows:,}")
     print(f"- Date Range:     {result.start_date} to {result.end_date}")
     print(f"- CSV Saved to:   {path}")
-    print(f"- File Size:      {path.stat().st_size / 1024:.2f} KB" if path.exists() else "")
+    print(
+        f"- File Size:      {path.stat().st_size / 1024:.2f} KB"
+        if path.exists()
+        else ""
+    )
 
     print("\n--- Column Types & Null Counts ---")
     null_info = df.isnull().sum()
     for col in df.columns:
         print(f"  {col:<26} | Type: {str(df[col].dtype):<12} | Nulls: {null_info[col]}")
 
-    display_cols = [c for c in ["date", "open_interest", "noncomm_long", "noncomm_short", "net_speculative_position"] if c in df.columns]
+    display_cols = [
+        c
+        for c in [
+            "date",
+            "open_interest",
+            "noncomm_long",
+            "noncomm_short",
+            "net_speculative_position",
+        ]
+        if c in df.columns
+    ]
     print("\n--- First 5 Rows (Head) ---")
     print(df[display_cols].head(5).to_string(index=False))
     print("\n--- Last 5 Rows (Tail) ---")
@@ -177,9 +198,15 @@ def _print_summary(result: RawDataResult, csv_path: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Fetch CFTC Gold Commitments of Traders (COT) report data")
-    parser.add_argument("--start-year", type=int, default=2015,
-                        help="Starting year for historical archives (default: 2015)")
+    parser = argparse.ArgumentParser(
+        description="Fetch CFTC Gold Commitments of Traders (COT) report data"
+    )
+    parser.add_argument(
+        "--start-year",
+        type=int,
+        default=2015,
+        help="Starting year for historical archives (default: 2015)",
+    )
     args = parser.parse_args()
 
     from quant.data.pipeline.raw_ingestion import RawIngestionPipeline

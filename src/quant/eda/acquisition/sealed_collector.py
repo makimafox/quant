@@ -72,21 +72,34 @@ def _check_collection_ingestion_order(root: Path, proposed: pd.Series) -> None:
     for manifest_path in sorted(root.glob("batch-*/manifest.json")):
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         bars_path = manifest_path.parent / "bars.csv"
-        if not bars_path.is_file() or _sha256(bars_path.read_bytes()) != manifest.get("bars_sha256"):
-            raise SealedCollectorConflict(f"prior batch integrity failed: {manifest_path.parent.name}")
+        if not bars_path.is_file() or _sha256(bars_path.read_bytes()) != manifest.get(
+            "bars_sha256"
+        ):
+            raise SealedCollectorConflict(
+                f"prior batch integrity failed: {manifest_path.parent.name}"
+            )
         prior = pd.read_csv(bars_path, usecols=["ingested_at"])
         prior_clocks = _strict_utc_series(prior["ingested_at"], "prior ingested_at")
-        if (not prior_clocks.is_monotonic_increasing or prior_clocks.duplicated().any()):
-            raise SealedCollectorConflict("prior ingestion clocks are not strictly monotonic")
+        if not prior_clocks.is_monotonic_increasing or prior_clocks.duplicated().any():
+            raise SealedCollectorConflict(
+                "prior ingestion clocks are not strictly monotonic"
+            )
         latest = prior_clocks.max()
         prior_latest = latest if prior_latest is None else max(prior_latest, latest)
     if prior_latest is not None and proposed.iloc[0] <= prior_latest:
-        raise SealedCollectorConflict("ingested_at must append strictly after prior batches")
+        raise SealedCollectorConflict(
+            "ingested_at must append strictly after prior batches"
+        )
 
 
-def collect_sealed_batch(collection_root: str | Path, records: pd.DataFrame,
-                         protocol: dict[str, Any], *, raw_response: bytes,
-                         captured_at: Any) -> dict[str, Any]:
+def collect_sealed_batch(
+    collection_root: str | Path,
+    records: pd.DataFrame,
+    protocol: dict[str, Any],
+    *,
+    raw_response: bytes,
+    captured_at: Any,
+) -> dict[str, Any]:
     """Archive exact raw bytes, then append metadata through frozen protocol.
 
     Ingestion timestamps must be strictly increasing within the batch. Existing
@@ -101,16 +114,18 @@ def collect_sealed_batch(collection_root: str | Path, records: pd.DataFrame,
         raise ValueError("records require nonempty ingested_at observations")
     ingested = _strict_utc_series(records["ingested_at"], "ingested_at")
     if not ingested.is_monotonic_increasing or ingested.duplicated().any():
-        raise SealedCollectorConflict("ingested_at observations must be strictly increasing")
+        raise SealedCollectorConflict(
+            "ingested_at observations must be strictly increasing"
+        )
     digest = _sha256(raw_response)
     root = Path(collection_root)
     root.mkdir(parents=True, exist_ok=True)
     _check_collection_ingestion_order(root, ingested)
     raw_path = _archive_raw(root, raw_response, digest)
     try:
-        result = append_forward_batch(root, records, protocol,
-                                      raw_response_sha256=digest,
-                                      captured_at=captured_at)
+        result = append_forward_batch(
+            root, records, protocol, raw_response_sha256=digest, captured_at=captured_at
+        )
     except Exception:
         # The raw object is deliberately retained as an unreferenced immutable
         # capture for crash/retry audit. It is not visible as a sealed batch.
@@ -124,4 +139,3 @@ def collect_sealed_batch(collection_root: str | Path, records: pd.DataFrame,
         "performance_visibility": "PROHIBITED_UNTIL_ONE_TIME_UNSEAL",
         "correction_policy": "REJECT_EXISTING_BAR_KEY; require a new governed protocol for corrections",
     }
-

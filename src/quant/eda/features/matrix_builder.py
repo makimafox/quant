@@ -3,6 +3,7 @@
 This module only reads snapshot bundles already produced by ``feature_matrix``.
 It never queries the warehouse or aligns different source datasets.
 """
+
 from __future__ import annotations
 
 import json
@@ -15,8 +16,12 @@ from quant.eda.features.quality.diagnostics import verify_matrix_bundle
 
 
 _REPOSITORY_ROOT = Path(__file__).resolve().parents[4]
-_DEFAULT_SNAPSHOT = _REPOSITORY_ROOT / "research/features/matrices/2026-11-13_snapshot_783"
-_DEFAULT_QUALITY_REGISTRY = _REPOSITORY_ROOT / "research/features/quality/feature_quality_registry.json"
+_DEFAULT_SNAPSHOT = (
+    _REPOSITORY_ROOT / "research/features/matrices/2026-11-13_snapshot_783"
+)
+_DEFAULT_QUALITY_REGISTRY = (
+    _REPOSITORY_ROOT / "research/features/quality/feature_quality_registry.json"
+)
 _DATASET_FILES = {
     "market_prices": "market_prices",
     "public.market_prices": "market_prices",
@@ -31,7 +36,9 @@ def _dataset_key(dataset: str) -> str:
     try:
         return _DATASET_FILES[dataset]
     except KeyError as exc:
-        raise ValueError(f"unsupported dataset {dataset!r}; choose market_prices, macro_indicators, or cot_positioning") from exc
+        raise ValueError(
+            f"unsupported dataset {dataset!r}; choose market_prices, macro_indicators, or cot_positioning"
+        ) from exc
 
 
 def _feature_id(column: str) -> str:
@@ -82,14 +89,26 @@ def build_feature_matrix(
     definitions = {item["feature_id"]: item for item in registry_items}
 
     available_ids = {_feature_id(column) for column in feature_columns}
-    requested_features = None if features is None else ({features} if isinstance(features, str) else set(features))
+    requested_features = (
+        None
+        if features is None
+        else ({features} if isinstance(features, str) else set(features))
+    )
     if requested_features is not None:
         unknown = requested_features - available_ids - set(feature_columns)
         if unknown:
             raise ValueError(f"features are not in {key} snapshot: {sorted(unknown)}")
         requested_features = {_feature_id(item) for item in requested_features}
 
-    families = None if feature_families is None else ({feature_families} if isinstance(feature_families, str) else set(feature_families))
+    families = (
+        None
+        if feature_families is None
+        else (
+            {feature_families}
+            if isinstance(feature_families, str)
+            else set(feature_families)
+        )
+    )
     selected = []
     for column in feature_columns:
         fid = _feature_id(column)
@@ -102,33 +121,59 @@ def build_feature_matrix(
 
     quality_payload = json.loads(Path(quality_registry).read_text(encoding="utf-8"))
     if verification is not None:
-        if quality_payload.get("source_snapshot_id") != manifest.get("database_snapshot_id"):
-            raise ValueError("quality registry snapshot does not match feature matrix snapshot")
+        if quality_payload.get("source_snapshot_id") != manifest.get(
+            "database_snapshot_id"
+        ):
+            raise ValueError(
+                "quality registry snapshot does not match feature matrix snapshot"
+            )
         if quality_payload.get("source_matrix_hashes") != verification["matrix_sha256"]:
-            raise ValueError("quality registry matrix hashes do not match feature matrix snapshot")
+            raise ValueError(
+                "quality registry matrix hashes do not match feature matrix snapshot"
+            )
     quality = {
         item["feature_id"]: item["recommended_descriptive_library_disposition"]
         for item in quality_payload.get("features", [])
     }
     # Resolve family from the feature quality registry, whose per-feature
     # records are the curated source of research family labels.
-    qfeatures = {item["feature_id"]: item for item in quality_payload.get("features", [])}
+    qfeatures = {
+        item["feature_id"]: item for item in quality_payload.get("features", [])
+    }
     if families is not None:
-        selected = [c for c in selected if qfeatures.get(_feature_id(c), {}).get("feature_family", definitions.get(_feature_id(c), {}).get("feature_family")) in families]
-    allowed_dispositions = None if dispositions is None else ({dispositions} if isinstance(dispositions, str) else set(dispositions))
+        selected = [
+            c
+            for c in selected
+            if qfeatures.get(_feature_id(c), {}).get(
+                "feature_family",
+                definitions.get(_feature_id(c), {}).get("feature_family"),
+            )
+            in families
+        ]
+    allowed_dispositions = (
+        None
+        if dispositions is None
+        else ({dispositions} if isinstance(dispositions, str) else set(dispositions))
+    )
     if allowed_dispositions is not None:
         valid_dispositions = {v for v in quality.values()}
         unknown = allowed_dispositions - valid_dispositions
         if unknown:
             raise ValueError(f"unknown curated dispositions: {sorted(unknown)}")
-        selected = [c for c in selected if quality.get(_feature_id(c)) in allowed_dispositions]
+        selected = [
+            c for c in selected if quality.get(_feature_id(c)) in allowed_dispositions
+        ]
     if not selected:
         raise ValueError("selection produced no feature columns")
 
     result = frame.copy()
     if instruments is not None:
-        requested_instruments = {instruments} if isinstance(instruments, str) else set(instruments)
-        absent = requested_instruments - set(result["instrument_id"].dropna().astype(str))
+        requested_instruments = (
+            {instruments} if isinstance(instruments, str) else set(instruments)
+        )
+        absent = requested_instruments - set(
+            result["instrument_id"].dropna().astype(str)
+        )
         if absent:
             raise ValueError(f"instruments are not present in {key}: {sorted(absent)}")
         result = result[result["instrument_id"].astype(str).isin(requested_instruments)]
@@ -136,35 +181,54 @@ def build_feature_matrix(
         result = result[result["observation_timestamp"] >= pd.Timestamp(start_date)]
     if end_date is not None:
         result = result[result["observation_timestamp"] <= pd.Timestamp(end_date)]
-    if start_date is not None and end_date is not None and pd.Timestamp(start_date) > pd.Timestamp(end_date):
+    if (
+        start_date is not None
+        and end_date is not None
+        and pd.Timestamp(start_date) > pd.Timestamp(end_date)
+    ):
         raise ValueError("start_date must be on or before end_date")
 
     # Stable order independent of input CSV order, without joining populations.
-    result = result.sort_values(["instrument_id", "observation_timestamp"], kind="mergesort")
+    result = result.sort_values(
+        ["instrument_id", "observation_timestamp"], kind="mergesort"
+    )
     columns = [
-        "dataset_id", "instrument_id", "observation_timestamp", "availability_status",
-        "available_at", "source_snapshot_id", *selected,
+        "dataset_id",
+        "instrument_id",
+        "observation_timestamp",
+        "availability_status",
+        "available_at",
+        "source_snapshot_id",
+        *selected,
     ]
     if include_lineage:
         lineage_columns = [
-            "lineage_ref", "source_lineage", "computation_hash", "feature_versions",
-            "data_use_authorization_ref", "data_use_authorization_sha256",
+            "lineage_ref",
+            "source_lineage",
+            "computation_hash",
+            "feature_versions",
+            "data_use_authorization_ref",
+            "data_use_authorization_sha256",
         ]
-        columns[6:6] = [column for column in lineage_columns if column in result.columns]
+        columns[6:6] = [
+            column for column in lineage_columns if column in result.columns
+        ]
     result = result.loc[:, columns].reset_index(drop=True)
-    result.attrs.update({
-        "dataset": key,
-        "snapshot_dir": str(root),
-        "database_snapshot_id": manifest.get("database_snapshot_id"),
-        "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
-        "research_eligibility": {
-            "ENGINEERING_VALID": "manifest/source verification required",
-            "DESCRIPTIVE_ANALYZED": "curated evidence only; not implied by matrix selection",
-            "PIT_VERIFIED": False,
-            "MODEL_ELIGIBLE": False,
-            "MODEL_VALIDATED": False,
-        },
-        "verification": verification,
-        "feature_columns": selected,
-    })
+    result.attrs.update(
+        {
+            "dataset": key,
+            "snapshot_dir": str(root),
+            "database_snapshot_id": manifest.get("database_snapshot_id"),
+            "availability_status": "HISTORICAL_DESCRIPTIVE_ONLY",
+            "research_eligibility": {
+                "ENGINEERING_VALID": "manifest/source verification required",
+                "DESCRIPTIVE_ANALYZED": "curated evidence only; not implied by matrix selection",
+                "PIT_VERIFIED": False,
+                "MODEL_ELIGIBLE": False,
+                "MODEL_VALIDATED": False,
+            },
+            "verification": verification,
+            "feature_columns": selected,
+        }
+    )
     return result
