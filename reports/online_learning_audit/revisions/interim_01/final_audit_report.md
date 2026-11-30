@@ -1,0 +1,43 @@
+# Gold online-learning independent audit — interim
+
+**Classification: INCONCLUSIVE.** This is not a final sign-off: the 40-family independent mathematical/reference audit, state stability experiments, and prospective untouched-test ablations are incomplete. No verified implementation or evaluation bug has yet been found. The saved online residual correction was harmful on this previously inspected evaluation sample for all 120 pairs; this does not prove that online learning is generally worse or identify its causal mechanism.
+
+## Direct answers
+
+1. **Is the benchmark implementation correct?** The saved paths, targets, residual arithmetic, and metrics have been reproduced, but the complete algorithm-by-algorithm audit is not finished and source publication clocks remain unverified. An unconditional correctness claim is not justified.
+2. **Are paired forecasts aligned?** Yes: all 120 sequences use identical model, horizon, ordered original-timeline sample IDs, targets, and saved base forecasts; per-horizon counts are 509, 505, and 490.
+3. **Do residual updates use only matured labels?** Reconstructed source execution applies each eligible prior evaluation label once when `origin+h <= current_origin`, before the current forecast. All 59,120 reconstructed events replay the recorded corrections and update counts. Event rows are reconstructed, not logs captured during the original run.
+4. **Are historical base forecasts used?** Yes: replay uses the saved prediction for each origin, and reproduces every correction exactly. Four base models themselves update online; their saved historical forecasts, not reforecast values, supply residual targets.
+5. **Are RMSEs reproducible?** Yes, all 120 pairs reproduce the reported base and online RMSEs exactly in the independent NumPy calculation.
+6. **Are features comparable?** The frozen registry contains 117 ordered numeric columns, but this experiment selects the same 30 features per horizon for every model. The 87 other standardized columns are zeroed; HMMs use the compact selected columns, while neural/kernel models transform the shared inputs. Different horizons have different selected sets. The common panel is not proof of point-in-time availability.
+7. **Are corrections mathematically and numerically valid?** Signs and units agree; the maximum per-row squared-error decomposition error is 2.78e-17, and all corrections replay exactly. Saved predictions and replayed states are finite. This does not establish optimization stability or that the choice of 0.1 is appropriate.
+8. **Do existing online base models update correctly?** Their code processes eligible labels before predicting; real-label perturbation tests across all three horizons establish no influence before maturity on tested slices. Full forecasts for all 24 classical model/horizon paths reproduce exactly, but the original base update events were not logged.
+9. **Why did performance degrade?** On this sample, correction squared magnitude exceeded twice the residual/correction product in every pair's mean squared-error decomposition. At h=20 the median correction RMS was 0.05426, and median residual/correction correlation was -0.1072. The latter is descriptive, not causal proof. High sensitivity to the fixed rate, horizon overlap, and distribution changes remain hypotheses until controlled experiments.
+10. **What remains unproven?** External reference parity and independent complete mathematical validation for all model families, full state instrumentation, source-clock validity, prospective generalization, and controlled ablations on an untouched test period.
+
+## Dataset and evaluation
+
+The frozen `gold-117-controlled-v1` contract has 2,580 feature rows, 2,582 canonical Gold observations, 117 registered feature columns, 10,941 raw feature-null cells, and zero raw infinities. Median imputation and scaling fit 1,651 training rows. Origin labels are strictly ordered; targets equal `log(close[t+h]/close[t])` on the canonical timeline. See `feature_contract.json` and `target_alignment_report.json` for identities, names, fingerprints, and boundaries.
+
+The current experiment is a static chronological training/validation/evaluation split with prequential updates on evaluation labels once they mature. It is not an expanding or rolling refit of every base model. Source timing and historical vintage availability remain unverified. Earlier model studies and this audit have examined the holdout; repository evidence `research/eligibility/phase73/evaluation_integrity.json` states that no historical interval has a verified unexposed holdout.
+
+## Statistical evidence and limitations
+
+`statistical_comparison.csv` contains all 120 paired squared-loss differences and retrospective circular block-bootstrap intervals, with block length `max(h, ceil(n**(1/3)))`, 2,000 replicates and seed 1729. These exploratory marginal intervals are unadjusted for 120 dependent comparisons. They were chosen for this audit after the original results had been observed and cannot establish confirmatory superiority. Adjacent h=5 and h=20 target returns overlap; the block length accounts for at least the forecast horizon but does not prove all dependence is captured. Rolling 50-observation loss-difference extrema are reported; they are descriptive.
+
+## Gate and experiment status
+
+`validation_gates.json` records PASS for frozen feature contract, target formula, residual arithmetic, RMSE, pairing and documented event scheduling. Chronological source availability, broad algorithm verification, state stability, and confirmatory statistical evaluation remain INCONCLUSIVE. No learning-rate, shrinkage, update-frequency or clipping ablation has been run: the objective explicitly requires correctness validation before optimization and an untouched separate test. `ablation_results.csv` records this as blocked, not as numerical results. The existing inspected evaluation block cannot satisfy that test requirement; fresh eligible observations with documented access history are needed.
+
+## Reproduction
+
+Run from repository root using the repository virtual environment:
+
+```sh
+MPLCONFIGDIR=/private/tmp/quant_mpl PYTHONPATH=src .venv/bin/python scripts/audit_gold_online.py --output /private/tmp/gold-online-audit-replay
+MPLCONFIGDIR=/private/tmp/quant_mpl PYTHONPATH=src .venv/bin/python scripts/audit_gold_checkpoints.py --output /private/tmp/gold-online-audit-replay
+MPLCONFIGDIR=/private/tmp/quant_mpl PYTHONPATH=src .venv/bin/python scripts/audit_gold_classical.py --output /private/tmp/gold-online-audit-replay
+MPLCONFIGDIR=/private/tmp/quant_mpl PYTHONPATH=src .venv/bin/python -m pytest -q tests/models/test_gold_online_audit_real.py tests/models/test_gold_online_pipeline.py tests/models/test_gold_benchmark.py tests/models/test_gold_optuna.py tests/models/test_gold_hmm.py tests/models/test_hmm_delta.py tests/models/test_delta_variants.py tests/models/test_delta_variant_hybrids.py tests/models/test_gated_deltanet2.py tests/models/test_kernel_deltanet2.py tests/models/test_linear_deltanet2.py tests/models/test_hmm_deltanet2.py
+```
+
+The audit scripts refuse to overwrite existing audit files. Choose a new output directory for each reproduction. They do not overwrite the original benchmark run. The expanded focused suite passed 63 tests; the real-data audit suite passed 17 tests. All three audit commands were rerun into a fresh directory and reproduced their evidence files byte-for-byte. HMM fits emitted convergence-retry and joblib CPU-detection warnings.

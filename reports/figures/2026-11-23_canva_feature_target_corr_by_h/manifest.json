@@ -1,0 +1,31 @@
+{
+  "title": "Feature-target Pearson correlation by forecast horizon",
+  "target": "forward log return log(close[t+h]/close[t])",
+  "horizons": [
+    1,
+    5,
+    20
+  ],
+  "cohort": "final development train rows only; horizon targets ending after row 2063 excluded",
+  "features": "30 horizon-specific features selected by training-only permutation importance; chart shows top 10 by absolute Pearson r within each selected set",
+  "sample_counts": {
+    "1": 2062,
+    "5": 2058,
+    "20": 2043
+  },
+  "source_files": {
+    "data/processed/gold-model-dataset-all-features-timeline/X.csv": "45bbaccb6f878442b8c55bce1e2b263a56911859113288a574ce6fd2c3a4f9b1",
+    "data/processed/gold-model-dataset-all-features-timeline/metadata.csv": "a7acec6cc00543fa036776008d8d3feb8ed33d367c0fd7a06ac02cef1ccc247b",
+    "data/processed/gold-model-dataset-all-features-timeline/canonical_timeline.csv": "0ef7921c52d781a01337cf9c1b9948a13fa9711f5636aa416acd5999b553ce3a",
+    "data/processed/gold-model-dataset-all-features-timeline/development_split.json": "ae083cdb9dfb2c68daecea640cd1ecc96cba6da379dec198878d6d98530c9a9b",
+    "reports/figures/gold_permutation_top30_v4/selected_features.json": "3bfaab373ef241486b5c89d1a0e7d5ffb48b3fd2ad7406c4321b7c0e25062ec6"
+  },
+  "outputs": {
+    "feature_target_correlation_h1_h5_h20.png": "870441b5649534e1f8d0fd0888860e4e1082aec4f1c8fecb995191756d22f6d1",
+    "feature_target_correlations.csv": "8bf773c094c73fbd67d0ccd082f0b4d6f37b370b8cdfdbf7bd8a64052c1cfe99"
+  },
+  "notes": [
+    "Correlation is descriptive and does not establish causality.",
+    "Permutation importance, not correlation, produced the horizon-specific top-30 selected sets."
+  ]
+}

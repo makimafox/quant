@@ -1,4 +1,4 @@
-"""Plot held-out RMSE and equity for every model in the capped-v1 Gold suite."""
+"""Plot held-out log-return RMSE and equity for every model in the capped-v1 Gold suite."""
 from __future__ import annotations
 
 import hashlib
@@ -56,7 +56,7 @@ def main() -> None:
             rmse = float(met.loc[model, "return_rmse"])
             axes[0].plot(
                 line.date, line.equity, linewidth=1.05, alpha=0.88,
-                color=colors[model], label=f"{model} (RMSE {rmse:.4f})",
+                color=colors[model], label=f"{model} (return RMSE {rmse:.4f})",
             )
         axes[0].axhline(1, color="#333333", linewidth=0.8, linestyle="--")
         axes[0].set_title(
@@ -85,7 +85,7 @@ def main() -> None:
         fig.colorbar(image, ax=axes[1], fraction=0.018, pad=0.012,
                      label="Monthly return (%)")
         fig.suptitle(
-            "Gold forecasting benchmark · RMSE and equity for every evaluated model\n"
+            "Gold forecasting benchmark · log-return RMSE and equity for every evaluated model\n"
             "15 feature-aware models + 2 no-feature baselines · attention/Delta excluded",
             fontsize=16, y=0.99,
         )
@@ -112,7 +112,7 @@ def main() -> None:
             line = cur.loc[cur.model.eq(model)].dropna(subset=["equity"]).sort_values("date")
             rmse = float(met.loc[model, "return_rmse"])
             curve_ax.plot(line.date, line.equity, linewidth=0.85, alpha=0.88,
-                          color=colors[model], label=f"{model} (RMSE {rmse:.4f})")
+                          color=colors[model], label=f"{model} (return RMSE {rmse:.4f})")
         curve_ax.axhline(1, color="#333333", linewidth=0.8, linestyle="--")
         curve_ax.set_title(f"H{horizon} · held-out cumulative equity · 5 bps/side", fontsize=12)
         curve_ax.set_ylabel("Equity (start = 1)")
@@ -132,7 +132,7 @@ def main() -> None:
         heat_ax.set_xlabel("Month")
 
     fig.suptitle(
-        "Gold benchmark · RMSE and equity for every evaluated model\n"
+        "Gold benchmark · log-return RMSE and equity for every evaluated model\n"
         "H1 · H5 · H20 | 15 feature-aware models + 2 no-feature baselines | no attention/Delta models",
         fontsize=16, y=0.995,
     )

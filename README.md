@@ -10,6 +10,17 @@ Python project managed with [uv](https://docs.astral.sh/uv/).
 uv sync
 ```
 
+## Prevent oversized commits
+
+Enable the repository pre-commit hook once per clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
+The hook blocks staged files larger than 50 MiB. Use Git LFS for large files
+that need versioning, or keep generated and data artifacts out of Git.
+
 ## Run
 
 ```sh

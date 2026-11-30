@@ -1,0 +1,29 @@
+{
+  "feature": "gold_is_upside_tail_252",
+  "source_definition": "return >= previous 252-observation 95th-percentile return",
+  "horizon": 20,
+  "training_windows": 1624,
+  "token_count_in_overlapping_windows": 12992,
+  "window_tokens_are_not_independent_or_unique_dates": true,
+  "binary_values_after_training_imputation_and_inverse_scaling": true,
+  "flag_one_tokens": 712,
+  "flag_zero_tokens": 12280,
+  "states": [
+    {
+      "state": 0,
+      "posterior_weight": 11339.653600525886,
+      "posterior_weighted_flag_one_share": 0.0,
+      "posterior_weighted_flag_one_count": 0.0,
+      "posterior_weighted_flag_zero_count": 11339.653600525888
+    },
+    {
+      "state": 1,
+      "posterior_weight": 1652.346399474115,
+      "posterior_weighted_flag_one_share": 0.430902382349491,
+      "posterior_weighted_flag_one_count": 712.0,
+      "posterior_weighted_flag_zero_count": 940.3463994741151
+    }
+  ],
+  "posterior_note": "training-sequence smoothed state posteriors used by HMM fit; not live filtered probabilities",
+  "caveat": "counts include repeated observations from overlapping windows and any values filled by training-fitted imputation"
+}

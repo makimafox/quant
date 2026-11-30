@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+
+"""Block staged files larger than 50 MiB."""
+
+import subprocess
+import sys
+
+LIMIT = 50 * 1024 * 1024
+
+
+def git(*args: str) -> bytes:
+    return subprocess.check_output(["git", *args])
+
+
+changed = set(git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z").split(b"\0"))
+changed.discard(b"")
+if not changed:
+    sys.exit(0)
+
+index = {}
+for record in git("ls-files", "--stage", "-z").split(b"\0"):
+    if not record:
+        continue
+    metadata, path = record.split(b"\t", 1)
+    mode, oid, stage = metadata.split()
+    if stage == b"0":
+        index[path] = oid
+
+oversized = []
+for path in changed:
+    oid = index.get(path)
+    if oid is None:
+        continue
+    size = int(git("cat-file", "-s", oid))
+    if size > LIMIT:
+        oversized.append((path, size))
+
+if oversized:
+    print("Commit blocked: staged files exceed the 50 MiB limit:", file=sys.stderr)
+    for path, size in sorted(oversized):
+        print(f"  {path.decode(errors='replace')}: {size / (1024 * 1024):.1f} MiB", file=sys.stderr)
+    print("Use Git LFS or keep generated/data artifacts outside Git.", file=sys.stderr)
+    sys.exit(1)

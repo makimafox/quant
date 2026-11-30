@@ -1,0 +1,57 @@
+{
+  "protocol": "paired_fold3_validation_macro_feature_comparison_v1",
+  "status": "EXPLORATORY_UNVERIFIED_TIMING",
+  "comparison": "original pipeline features vs original plus selected new macro candidates",
+  "same_validation_sample_ids": true,
+  "same_actual_targets": true,
+  "horizons": [
+    {
+      "horizon": 1,
+      "models_compared": 40,
+      "original_feature_count": 16,
+      "combined_feature_count": 25,
+      "original_mean_rmse": 0.06030147759444725,
+      "combined_mean_rmse": 0.060287257712682486,
+      "mean_rmse_change_pct": -0.023494651575182077,
+      "models_improved": 25,
+      "models_worse": 15,
+      "ties": 0,
+      "best_original": "kda",
+      "best_original_rmse": 0.060189248442607,
+      "best_combined": "attention_linear_gdn",
+      "best_combined_rmse": 0.0600590883257411
+    },
+    {
+      "horizon": 5,
+      "models_compared": 40,
+      "original_feature_count": 25,
+      "combined_feature_count": 47,
+      "original_mean_rmse": 0.14282667202361415,
+      "combined_mean_rmse": 0.1431776723515978,
+      "mean_rmse_change_pct": 0.2467163661294179,
+      "models_improved": 10,
+      "models_worse": 30,
+      "ties": 0,
+      "best_original": "attention_deltanet2",
+      "best_original_rmse": 0.1418478372690371,
+      "best_combined": "hmm_delta",
+      "best_combined_rmse": 0.1419584422602387
+    },
+    {
+      "horizon": 20,
+      "models_compared": 40,
+      "original_feature_count": 44,
+      "combined_feature_count": 65,
+      "original_mean_rmse": 0.3049008366580823,
+      "combined_mean_rmse": 0.3061464536665016,
+      "mean_rmse_change_pct": 0.4216599089572462,
+      "models_improved": 14,
+      "models_worse": 26,
+      "ties": 0,
+      "best_original": "linear_kda",
+      "best_original_rmse": 0.2988361182607354,
+      "best_combined": "hmm_delta_rule",
+      "best_combined_rmse": 0.2989605121343924
+    }
+  ]
+}

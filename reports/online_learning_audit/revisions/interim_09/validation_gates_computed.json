@@ -1,0 +1,134 @@
+{
+  "status": "INCONCLUSIVE",
+  "optimization_allowed": false,
+  "gate_policy": "All correctness gates and the HMM convergence subcheck must pass before ablations.",
+  "integrity_mismatches": [],
+  "gates": [
+    {
+      "gate_id": "G1",
+      "status": "PASS",
+      "evidence": "117-feature registry and common 30-feature masks checked over 120 pairs.",
+      "test_name": "shared_feature_contract",
+      "source_file": "src/quant/models/gold_benchmark_data.py",
+      "failure_reason": null
+    },
+    {
+      "gate_id": "G2",
+      "status": "PASS",
+      "evidence": "Canonical log(close[t+h]/close[t]) checked for every evaluation target.",
+      "test_name": "canonical_target",
+      "source_file": "src/quant/models/gold_benchmark_data.py",
+      "failure_reason": null
+    },
+    {
+      "gate_id": "G3",
+      "status": "INCONCLUSIVE",
+      "evidence": "Outer split and purging checked; selector preprocessing includes inner ranking features, source clocks remain unverified and holdout was inspected.",
+      "test_name": "chronological_scope",
+      "source_file": "scripts/audit_gold_selector_scope.py",
+      "failure_reason": "Point-in-time availability and untouched evaluation not verified."
+    },
+    {
+      "gate_id": "G4",
+      "status": "INCONCLUSIVE",
+      "evidence": "59120 evaluation-only events checked; an audit-only resumed replay flushes all labels in 120 pairs, but the original validation handoff and tail flush are absent.",
+      "test_name": "matured_queue",
+      "source_file": "src/quant/models/gold_online_pipeline.py",
+      "failure_reason": "Broader cross-partition and original-run persistent queue requirement is unverified.",
+      "subchecks": [
+        {
+          "test_name": "evaluation_only_maturity",
+          "status": "PASS",
+          "evidence": "59120 events",
+          "source_file": "scripts/validate_gold_audit_gates.py",
+          "failure_reason": null
+        },
+        {
+          "test_name": "audit_only_resume_and_flush",
+          "status": "PASS",
+          "evidence": "Independent replay resumes and flushes all evaluation-origin labels; this is not the original runner.",
+          "source_file": "scripts/audit_gold_stateful_queue.py",
+          "failure_reason": null
+        },
+        {
+          "test_name": "validation_handoff",
+          "status": "INCONCLUSIVE",
+          "evidence": "Validation labels are not supplied at evaluation start.",
+          "source_file": "scripts/audit_gold_boundary_scope.py",
+          "failure_reason": "Cross-partition state handoff not implemented."
+        },
+        {
+          "test_name": "final_queue_and_resume",
+          "status": "INCONCLUSIVE",
+          "evidence": "Final matured labels are not flushed and no state checkpoint is saved.",
+          "source_file": "src/quant/models/gold_online_pipeline.py",
+          "failure_reason": "Persistent continuation is not demonstrated."
+        }
+      ]
+    },
+    {
+      "gate_id": "G5",
+      "status": "PASS",
+      "evidence": "Prediction and error-decomposition identities checked; max squared-error identity discrepancy 2.7755575615628914e-17.",
+      "test_name": "residual_arithmetic",
+      "source_file": "src/quant/models/gold_online_pipeline.py",
+      "failure_reason": null
+    },
+    {
+      "gate_id": "G6",
+      "status": "INCONCLUSIVE",
+      "evidence": "Formula evidence checked; all h=20 HMM seeds fail the stricter nonnegative monitor criterion and the returned state is not the last monitored state.",
+      "test_name": "model_formulas_and_hmm",
+      "source_file": "scripts/audit_gold_hmm_seeds.py",
+      "failure_reason": "HMM convergence and external reference parity remain unverified.",
+      "subchecks": [
+        {
+          "test_name": "h20_nonnegative_monitor_change",
+          "status": "FAIL",
+          "evidence": "All ten h=20 seed monitor changes are negative.",
+          "source_file": "scripts/audit_gold_hmm_seeds.py",
+          "failure_reason": "Fails stricter nonnegative convergence rule."
+        },
+        {
+          "test_name": "hmm_returned_state_likelihood",
+          "status": "FAIL",
+          "evidence": "Selected h=20 returned state likelihood is below its last monitored score.",
+          "source_file": "scripts/audit_gold_hmm_seeds.py",
+          "failure_reason": "Returned state fails the stricter nondecrease check."
+        }
+      ]
+    },
+    {
+      "gate_id": "G7",
+      "status": "PASS",
+      "evidence": "120 paired RMSE values independently recomputed; maximum absolute reported difference 0.",
+      "test_name": "rmse_recalculation",
+      "source_file": "src/quant/models/metrics.py",
+      "failure_reason": null
+    },
+    {
+      "gate_id": "G8",
+      "status": "PASS",
+      "evidence": "All paired model/horizon origin IDs, targets and historical base forecasts compared to canonical arrays.",
+      "test_name": "paired_observations",
+      "source_file": "src/quant/models/gold_benchmark_data.py",
+      "failure_reason": null
+    },
+    {
+      "gate_id": "G9",
+      "status": "INCONCLUSIVE",
+      "evidence": "All recorded evaluation update states are finite and each consumed-label step is nonexpansive; alternative clipping/update policies remain untested.",
+      "test_name": "online_state_trace",
+      "source_file": "scripts/audit_gold_residual_stability.py",
+      "failure_reason": "Observed sample does not establish general stability."
+    },
+    {
+      "gate_id": "G10",
+      "status": "INCONCLUSIVE",
+      "evidence": "120 exploratory block-bootstrap results and Holm adjustment checked; previously exposed holdout cannot support the requested confirmatory conclusion.",
+      "test_name": "statistical_evidence",
+      "source_file": "scripts/audit_gold_statistics.py",
+      "failure_reason": "Untouched prospective test is unavailable."
+    }
+  ]
+}

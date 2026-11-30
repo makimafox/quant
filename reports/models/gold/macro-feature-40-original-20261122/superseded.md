@@ -1,0 +1,1 @@
+Superseded: validation targets used a rolled tail, so the final horizon observations wrapped to the beginning of the sample. Do not use this run for comparison. Corrected reruns use forward close[t+h]/close[t] labels and drop rows without future closes.

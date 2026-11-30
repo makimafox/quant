@@ -1,0 +1,122 @@
+{
+  "protocol": "gold-frozen-117-plus-macro-stable-block-permutation-v1-v3",
+  "status": "EXPLORATORY_UNVERIFIED_TIMING",
+  "base_registry_count": 117,
+  "selection": "Ridge(alpha=100); four chronological ranking windows wholly inside training; 5 whole-feature circular block shifts per fold; top 30 by mean fold rank",
+  "selection_method": "stable-block",
+  "hmm_convergence_policy": {
+    "acceptance": "nonnegative monitor likelihood increment and nonnegative returned-model likelihood increment, each below tolerance",
+    "covars_prior_attempt_order": [
+      0.01,
+      0.5
+    ],
+    "fallback_reason": "regularize near-degenerate state-specific diagonal variances when the default prior has no strictly converged seed"
+  },
+  "selection_source_sha256": "dfaddca1de206144d57a351f416429b9bd0fe957be7bc07b6b6d40501157871a",
+  "base_run_manifest_sha256": "62321c5370f62f0260d9b271264c7b28984e532354afb3c09b4dae58cbd4cbf6",
+  "base_selected_features_sha256": "3bfaab373ef241486b5c89d1a0e7d5ffb48b3fd2ad7406c4321b7c0e25062ec6",
+  "contract_sha256": "9d2c36890ec77401f566fb7ce1b770cbcf925e048557bd256f12666d5872ceeb",
+  "models": [
+    "ridge",
+    "online_rls",
+    "linear_delta",
+    "kernel_delta",
+    "neural_deltanet2",
+    "nadaraya_watson",
+    "autogluon",
+    "kernel_deltanet2",
+    "linear_deltanet2",
+    "hmm",
+    "hmm_delta",
+    "hmm_deltanet2",
+    "delta_rule",
+    "gdn",
+    "kda",
+    "kernel_delta_rule",
+    "kernel_gdn",
+    "kernel_kda",
+    "linear_delta_rule",
+    "linear_gdn",
+    "linear_kda",
+    "hmm_delta_rule",
+    "hmm_gdn",
+    "hmm_kda",
+    "attention_deltanet2",
+    "attention_delta_rule",
+    "attention_gdn",
+    "attention_kda",
+    "attention_kernel_deltanet2",
+    "attention_kernel_delta_rule",
+    "attention_kernel_gdn",
+    "attention_kernel_kda",
+    "attention_linear_deltanet2",
+    "attention_linear_delta_rule",
+    "attention_linear_gdn",
+    "attention_linear_kda",
+    "attention_hmm_deltanet2",
+    "attention_hmm_delta_rule",
+    "attention_hmm_gdn",
+    "attention_hmm_kda"
+  ],
+  "horizons": [
+    1,
+    5,
+    20
+  ],
+  "lookback": 8,
+  "selected_count": 30,
+  "permutation_repeats": 5,
+  "epochs": 50,
+  "patience": 5,
+  "device": "cpu",
+  "seed": 1729,
+  "runtime": {
+    "python": "3.13.9",
+    "numpy": "2.3.5",
+    "torch": "2.10.0",
+    "optuna": "5.0.0",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "hmmlearn": "0.3.3",
+    "autogluon.tabular": "1.6.1"
+  },
+  "split": {
+    "train_start": 0,
+    "validation_start": 1652,
+    "evaluation_start": 2065,
+    "end_exclusive": 2582,
+    "outer_boundary_origin": "frozen development_split.json",
+    "validation_rule": "80% of pre-holdout feature rows"
+  },
+  "input_sha256": {
+    "1": {
+      "macro_feature_file": "5f92d990c1a5ddb16dc479b3c75818138ceeca5c0bcb0ed49c091a08b3486915",
+      "candidate_feature_count": 151,
+      "macro_candidate_count": 34
+    },
+    "5": {
+      "macro_feature_file": "95ac59d6c5e4f22d9dc4553b2e37fa0b6a6f0744a156a42931a57f5836a99782",
+      "candidate_feature_count": 155,
+      "macro_candidate_count": 38
+    },
+    "20": {
+      "macro_feature_file": "1e715fa96023e5e95373ebb44726d2e5764f406c167014a5ea2294c765600ccb",
+      "candidate_feature_count": 155,
+      "macro_candidate_count": 38
+    }
+  },
+  "base_feature_generation": "rebuilt each run from quant.features.gold, quant.features.market, and quant.features.silver using the same warehouse snapshot; aligned by frozen feature_observation_date",
+  "base_feature_source_sha256": {
+    "cleaned_market_prices.csv": "8d2e97be210e6a185eaffc100a7221fe20896c15d0a4510818c0c57a3c61b6d5",
+    "cleaned_macro_indicators.csv": "39e17295741e2eaed248501e8eef5d3acd12a179109c5e795f4dde9ae511f6ff",
+    "cleaned_cot_positioning.csv": "1823b5eda6d276925df7c6e3f62cd8c0e35af0f24a5fadda3dc3a790e9765b03",
+    "quant_daily_features.csv": "88e82625ef185bca374329b0b37dedff86f4946e6d35a13504900ece47dfc9f0",
+    "gold.py": "4e42247907119af51b77b77549bd67130f2406c89e2a1b776766ee1d8e438c71",
+    "market.py": "f95257def91aac2d000ec42d4e3247609c9fb5e63543749870b22d5659f918ea",
+    "silver.py": "0071bd929fe148bd9bb6c9719018d36e6fd995875bd5e6eeeabdb85f41b9159f",
+    "gold_registry.py": "46b10f1cb7c5c9e0bba3d6ff0adb129ee1f5a82fcfbe7ef1c84f2e3de06a30a2",
+    "fred.py": "9f0ce0801a560f37889dd154d590f529160c8275ce63362923ce8140ecb5a19e",
+    "timeframe.py": "88b65428d7d9672fee579d856b734cd1d9aa72b71b1057ce4724fda21caf03de"
+  }
+}
